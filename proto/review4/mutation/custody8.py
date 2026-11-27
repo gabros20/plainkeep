@@ -456,7 +456,10 @@ class Store:
             return {"outcome": "refused", "why": "vanished"}
         if h != base:
             self.put_back(op, key)
-            os.unlink(self.tmpp(op, key))
+            try:  # the temp may already be gone (found by proto/real/git-vim: 19 of 960 races)
+                os.unlink(self.tmpp(op, key))
+            except FileNotFoundError:
+                pass
             return {"outcome": "refused", "why": "changed-at-take"}
         r = self.place(self.tmpp(op, key), rel)
         self.hook("replace-placed")

@@ -1,0 +1,2261 @@
+---
+doc: pkf-0.9
+title: "PKF 0.9 · Plainkeep Format specification"
+kind: spec
+status: current
+supersedes: pkf-0.8
+date: 2026-11-27
+---
+# PKF 0.9 · Plainkeep Format specification
+
+**Status:** current · **Date:** 27 Nov 2026 · **Supersedes:** [PKF 0.8](pkf-0.8.md)
+
+**See also:** [Core r9](../engine/core-r9.md) · [Page 21 · Real-world test run](../pages/21-real-world-tests.md) · [Page 22 · Format 0.9](https://claude.ai/artifact/AvudTqbm7uT8AWDRrqTUir)
+
+0.9 folds in the [real-world test run](../pages/21-real-world-tests.md): the design of 0.8 run against
+the real Obsidian app on a Mac and an iPhone, iCloud Drive, Linux file systems under simulated power loss,
+git, vim, Typora, Cursor and Safari. Nothing in the record model changed. What changed is what the hosts
+actually do, and where 0.8 was wrong about them:
+- **device state** moves into git's own directory in a git checkout, stays outside the vault on iCloud,
+  never sits on FAT32 or exFAT, and is located by asking the system rather than reading a path; the
+  context id moves into git's config (§3.2);
+- **safe to edit anywhere** gains two rules: editor scratch files are never records, and extended
+  attributes are never part of one (§14);
+- **absence** distinguishes an unreadable file and a conflict marker from a missing one, counts one item
+  per episode, and treats a placeholder as present; iCloud gets no deletion adapter (§16.4);
+- iCloud's **hidden conflict versions** become siblings (§16.3); a save is **durable** only after its
+  directory is synced (§16.7);
+- the **Obsidian profile** states what Obsidian 1.14.4 and 1.15.1 actually do: its editor, its renames, its
+  resolver, Excluded files; and the editors table holds measured rows for Typora, Cursor and vim (§20);
+- the **header grammar** treats a lone CR as a line ending, as the body already did (Appendix A H1).
+
+Each change cites its finding (W1–W52) on [Page 21](../pages/21-real-world-tests.md). The format stays
+the 0.8 format: §24 lists every change, and migrating a 0.8 vault moves only device state.
+
+The layout stands: `Home.md`, `types/`, the collections and `attachments/` at the root, and the
+format's own files in `plainkeep/` (shared) and device state in `.plainkeep/`, in git's own directory, or
+outside the vault. §24 lists every change. MUST, SHOULD and MAY follow RFC 2119.
+
+Reference implementation and tests:
+- `proto/review4/files/`: the two Files implementations, the differential corpora and the conformance
+  kit (`kit/`);
+- `proto/review4/sync/`, `mutation/`, `transitions/`, `tables/`, `evidence/`: the prototypes of round four;
+- `proto/real/`: the real-world test run (Obsidian on macOS and iOS, iCloud Drive, Linux and power loss,
+  git and vim, Typora, Cursor and Safari);
+- `proto/review3/`, `proto/review2/`, `proto/kernel/`, `proto/rust/`, `proto/obsidian/`,
+  `proto/sync2/`, `proto/extract/`, `proto/media/`, `proto/storage/`, `proto/pk2/`.
+
+## How this document is built
+
+PKF has one small required part and optional profiles.
+
+- **PKF Files (Part I)**, required of every implementation: discovery, the vault layout, identity, the
+  header, opaque Markdown bodies, paths, names and link resolution, plus provenance and sensitivity.
+  **Appendix A is its normative grammar**; the sections of Part I explain it. A vault that uses only Part
+  I is a typed, linked collection of Markdown files that any editor can read and any program can check,
+  with no database and no network.
+- **Profiles (Part II)** add one capability each, and a vault lists the ones it uses:
+  - `tables`: records as rows in a database, with Appendix B as its schema (§15);
+  - `replication`: copies of a vault that converge (§16);
+  - `knowledge`: notes, citations, reviews, freshness and hubs (§17);
+  - `media`: seals, derived data, captured files, drawings and canvases (§18);
+  - `work`: tasks, projects, workflows, the journal (§19);
+  - `obsidian`: what an Obsidian vault needs, where Obsidian differs, and what other editors may rely
+    on (§20).
+  Profiles version separately from Files. Rewriting links inside `.base` files, Excalidraw text elements
+  and canvases is the duty of the profile that defines those files, not of Part I.
+- **Part III** covers versions and transitions, exports and backups, and the conformance suite.
+
+**What belongs in the format.** The format defines data, its meaning, and the **deterministic
+functions** every implementation must compute identically: parsing, the canonical form, hashes, ids,
+name keys, link resolution, section text, the review and seal projections, validation, and how
+replicas' operations combine. Each is specified by rules **and** by shared test vectors (§23), and the
+vectors are normative. Anything that depends on time, state or policy (scheduling, indexing, ranking,
+gates, retention, the wire protocol's transport, retries) is the engine's
+([Core r9](../engine/core-r9.md)).
+
+---
+
+# Part I — PKF Files
+
+## 1. Scope
+
+PKF is an open format for personal and agent-maintained knowledge, work and records: notes,
+research, tasks, people, sources, media, drawings, prompts, skills, workflows and data. Records
+are kept as Markdown files with a flat header, or as rows in one SQLite file, collection by
+collection, organised by type and connected by links.
+
+Goals: readable without tools; parseable without a bespoke SDK; diffable; navigable in Obsidian and
+any Markdown editor; operable by an agent with shell tools alone; stored as files or rows without
+loss; copies that converge.
+
+Non-goals: a fixed taxonomy; a query language of its own; an execution runtime.
+
+## 2. Terms
+
+| Term | Meaning |
+|---|---|
+| Vault | A directory tree that conforms to this format |
+| Record | One thing: id, type, header and body (§5), stored in one encoding |
+| Encoding | How records of a type are stored: `files` (one Markdown file each, Part I) or `table` (one row each, §15) |
+| Type | The contract that records of one kind follow; itself a record in `types/` |
+| Collection | All records of one type, and the folder that holds them |
+| Package | A record whose file is the fixed main file of its own folder; it may own member records (§8.4) |
+| Asset | A non-Markdown file in the vault (§10) |
+| Twin | An asset a record owns, stored beside it under the record's name |
+| Slug | A record's name: its file name without `.md`, or its row's `slug` |
+| Name scope | Where a name must be unique: the vault, or one folder (§9.2) |
+| Section | A heading and its own text, up to the next heading of any level (§11) |
+| Member | One copy of the vault that takes part in replication: a device, or a server (§16) |
+| Operation | One recorded intent: a put, create, move, delete, restore, resolve, revert or transition (§16) |
+| Epoch | The vault's transition counter; every operation is made under one (§21) |
+| Context | Where a copy of the vault lives: its worktree folder and, in a git repository, its branch (§3.2) |
+| Profile | An optional part of the format (Part II) |
+
+## 3. Vault layout
+
+```
+Home.md           the top hub; the only file at the root                always a file
+types/            one contract per type (§8)                           always files
+<collection>/     records of a type stored as files, and every type's twins
+attachments/      assets no record owns (§10)
+plainkeep/        the format's shared files: every copy has the same ones (§3.1)
+.plainkeep/       this device's files, here or outside the vault: never synced (§3.2)
+```
+
+### 3.1 `plainkeep/`: shared by every copy
+
+```
+plainkeep/
+  vault.md          the manifest (§4)                                  always a file
+  modules/          one record per module the vault requests (§12.3)
+  members/          one record per member of the vault (§16.1)
+  transitions/      one record per transition, active or finished (§21)
+  log/<member-id>/  each member's operation log (§16.2)
+```
+
+- **Rule: every file that the format or an engine produces or uses for the vault, and that every
+  copy of the vault must have, lives under `plainkeep/`.** Later versions add subfolders here;
+  nothing of theirs is placed at the root.
+- `plainkeep/` is an ordinary, visible folder, so every file-sync service carries it, Obsidian Sync
+  included. Obsidian Sync never syncs a folder whose name starts with a dot (except Obsidian's own
+  configuration folder), which is why shared files cannot be hidden in a dot-folder.
+- **Under `plainkeep/`, exactly these are records:** `vault.md`, `modules/*.md`, `members/*.md` and
+  `transitions/*.md`. `log/` holds operation segments, which are not records. Nothing else may be
+  placed under `plainkeep/` by a module: module state that every copy needs is records in a
+  collection of the module's own type, or operations in the log.
+- 0.6's `ledger/`, `sync/` and `open/` folders are gone: deletions and row changes are operations
+  in the log (§16), and rows are no longer checked out as files (§15).
+- An Obsidian plugin MAY hide `plainkeep/` from the file explorer, as a reversible preference.
+  Without one, Obsidian lists it among the other folders by name.
+
+### 3.2 `.plainkeep/`: this device only
+
+```
+.plainkeep/
+  vault.sqlite      records of every type stored as table (§15), if any
+  engine/           engine state, one folder per context: index, journals, custody, caches
+```
+
+- **Rule: every file that the format or an engine produces or uses only on this device is device
+  state.** It is never replicated as files.
+- **It is not a cache.** On a device with table collections, `vault.sqlite` holds those records. A copy
+  builds it from the other copies' operations (§16), never by copying the file.
+- **Where device state lives depends on who replicates or cleans the vault folder.** It lives inside the
+  vault, in `.plainkeep/`, only when every service that replicates the folder is **positively known to
+  exclude it**, and no tool that routinely cleans the folder removes it:
+  - Obsidian Sync, which never syncs dot-folders;
+  - Syncthing, with a `.stignore` line the engine can evaluate;
+  - Dropbox, with the `com.dropbox.ignored` (or File Provider `com.apple.fileprovider.ignore#P`)
+    attribute set on the folder.
+
+  **In a git checkout**, device state lives in the per-worktree git directory, `<git-dir>/plainkeep/`
+  (`git rev-parse --git-dir`; in a linked worktree `.git` is a file that names it), or outside the vault,
+  never in the worktree: `git clean -x` and `-X` delete ignored files, `.plainkeep/` among them, without
+  any sign.
+
+  **On iCloud Drive**, device state always lives outside the vault. iCloud uploads dot-folders, and its
+  exclusions (a `.nosync` name, the `com.apple.fileprovider.ignore#P` attribute) work only if they exist
+  before the folder's first upload: excluding a folder that was already uploaded deletes it from the
+  server, and so from every other device (3 of 3 in the test). A fixed name cannot carry `.nosync`, and
+  any tool that copies without attributes loses the other.
+
+  **Outside the vault** means a folder no service replicates (on macOS
+  `~/Library/Application Support/plainkeep/`, on iOS the app's Application Support, excluded from
+  backup) on **the vault's volume** (custody exchanges fail across volumes), keyed by the vault id, the
+  context id and a local key.
+- **Whether a folder is replicated is asked of the system, never guessed from its path.** On macOS a vault
+  root whose `NSURLIsUbiquitousItemKey` is true, or that resolves under `~/Library/Mobile Documents` or
+  `~/Library/CloudStorage`, is replicated by iCloud or a cloud provider; `~/Desktop` and `~/Documents` are
+  replicated only when iCloud's Desktop & Documents setting says so. Only when the system cannot be asked
+  does the path decide, and then it decides "outside". (On the test Mac, `~/Documents` was not synced,
+  which the 0.8 detector, reading the path, could not tell.)
+- **No database file ever lives in a replicated folder.** Measured on iCloud: `-wal` and `-shm` were
+  uploaded as separate files, the `-wal` as snapshots taken in the middle of an append, and a hot
+  rollback journal reached the server while its transaction was open. The database uses WAL everywhere.
+- **No engine state on FAT32 or exFAT.** Under simulated power loss both lost acknowledged data in every
+  variant (§16.7); a vault on such a volume keeps its device state elsewhere and promises *written*.
+- **State is keyed by context.** A context is a worktree and, in a git repository, its branch. The
+  **portable context id** is stored where no carrier carries it and no cleaner removes it:
+  - for a branch, in the repository's config as `branch.<name>.plainkeepContext`: git moves it with
+    `git branch -m`, does not copy it on `checkout -b`, and never pushes or clones it; an id found under
+    two branch names (as `git branch -c` makes) stays with the older branch and is minted anew for the
+    other;
+  - for a detached HEAD, in `<git-dir>/plainkeep-context`, except during a rebase, whose context is the
+    branch being rebased (`rebase-merge/head-name` or `rebase-apply/head-name`);
+  - never in git's common directory, which every worktree shares;
+  - outside git, in `context-id` beside the device state.
+
+  The **local lock key** is the machine id plus the worktree path, because two machines can share a home
+  path. Switching branch switches context and a branch rename does not; the engine never reads one
+  context's state as another's, and a branch switch is never a batch of deletions.
+- A copy of device state made by another member (copied by a service, or restored from a backup) is
+  never opened. A machine-local marker kept outside the vault records the last counter this member used,
+  so a restored state is caught before it reuses one (§16.2).
+- Obsidian neither shows nor indexes dot-folders, and Obsidian Sync never syncs them.
+
+### 3.3 What the tree contains
+
+- **Reserved at the root:** the file `Home.md` and the folders `types/`, `attachments/`, `plainkeep/`
+  and `.plainkeep/`. None of these folders is ever a collection. The name `plainkeep` is reserved only
+  as a root folder: a record MAY have the slug `plainkeep`.
+- **Dot names are reserved.** Files and folders whose names start with a dot are never records, assets or
+  slugs. This covers the `._<name>` companions macOS writes on FAT and exFAT volumes, which every reader
+  and every inventory MUST ignore.
+- **Discovery never follows** a symbolic link, a Windows reparse point, or a mount point onto another
+  volume; each is listed and reported, and nothing is read through it (Appendix A L7).
+- File and folder names are compared after Unicode NFC normalisation, and writers MUST write NFC names.
+- **Four kinds of Markdown.** Every `.md` file outside dot-folders and `plainkeep/` is one of:
+  - **a managed record**: in a collection, placed, named and moved by its type's rules (§8.3);
+  - **an adopted file**: under one of the manifest's `adopted` globs. It is never moved or renamed by
+    placement rules, and its names are scoped to its folder (§9.2). Adoption is a state machine
+    (Appendix A A3): a file is first **discovered** (read-only; its name already takes part in
+    collisions, so links never retarget when it is enrolled), can be **previewed** (a pure operation
+    that shows the header it would get), and becomes a record only through one explicit **enroll**,
+    which is the only act that assigns its id. A file without a header is valid; after enrollment, an
+    observed change never mints or moves an id: a removed id is `id-lost`, a broken header
+    `unparseable`, a missing file `absent`, each a review item;
+  - **unmanaged**: under one of the manifest's `unmanaged` globs: not validated, indexed as records or
+    rewritten; reachable only by root-anchored and Markdown links;
+  - **stray**: outside every collection and every glob: reported, and treated as unmanaged.
+
+  A path matched by both lists goes to the pattern with more leading literal components; on a tie,
+  `unmanaged` wins, because it is the state that never writes (Appendix A A2).
+- A collection folder MAY be divided into subfolders only as its type's `path` template says (§8.3).
+- A reader MUST be able to find every type and every hub before opening any database: the manifest,
+  Home, types and hubs are always files.
+- **Finding a vault:** a folder is a PKF vault when `plainkeep/vault.md` exists and its header has
+  `type: vault`.
+
+## 4. The manifest: `plainkeep/vault.md`
+
+```yaml
+---
+type: vault
+id: pk_9f2c41aa07d3e5b1c2d4
+title: Tamas's vault
+format: "0.9"
+epoch: 3
+profiles: [replication@0.9, knowledge@0.9, media@0.9, work@0.9, obsidian@0.9]
+files_sync: carrier
+adopted: ["projects/legacy-wiki/**"]
+unmanaged: [README.md]
+owner: human:tamas
+timezone: Europe/Budapest
+language: en
+---
+What this vault is for, in a few sentences, for any reader or agent.
+```
+
+It is a record, so it is parsed, hashed and merged like any other. It is Markdown rather than JSON or
+YAML for that reason, and because Obsidian Sync carries Markdown by default.
+
+`format`, `id` and `epoch` are REQUIRED. The other keys:
+- `profiles`: each profile the vault uses, with its version (`knowledge@0.9`). A bare name means the
+  version of `format`.
+- `epoch`: the vault's transition counter (§21). A new vault starts at 1.
+- `files_sync`: who carries file records between copies (§16.3): `carrier` when a file-sync service
+  (Obsidian Sync, iCloud, Syncthing, Dropbox, git) carries the vault, `plainkeep` when only the
+  engine does. Default `carrier`.
+- `adopted` and `unmanaged`: globs (§3.3).
+- `retire_after`: days after which a member that has not been heard from may be retired (§16.1).
+  Default 90.
+- `owner`, `timezone` (what "today" means for journal entries, due dates, freshness and schedules),
+  `language`.
+
+**Write fence.** An implementation MUST NOT write to a vault whose `format` or profile versions it
+does not support; it opens such a vault read-only and says why. During a transition that changes the
+format, `format` is `migrating`, which every implementation treats as unsupported for writing
+(§21). A reader that does not implement a listed profile MUST still read the vault under Part I and
+SHOULD say which profiles it ignores.
+
+## 5. The record model
+
+A record is an **id**, a **type**, a **header** and a **body**.
+
+- **Header**: an ordered map from keys to values. Keys match `[A-Za-z_][A-Za-z0-9_-]*`, are
+  case-sensitive, and appear once.
+- **Values**: string, number, boolean, null, or a list of strings, numbers and booleans (no
+  nulls, no nested lists, no maps).
+- **Numbers** are exact decimals: `-?(0|[1-9][0-9]*)(\.[0-9]+)?`, any number of digits. An
+  implementation MUST NOT pass a number through binary floating point. `1290.50` and `1290.5` are
+  the same number; `9007199254740992` and `9007199254740993` are different numbers.
+- **Portable numbers.** A number is *portable* when its integer part is at most 2^53 − 1 in absolute
+  value and it has at most 15 significant digits. Writers MUST write a non-portable numeric value as
+  a quoted string (`n: "12345678901234567890"`); a `number` property accepts such a string (§8.2).
+  The reason was observed in Obsidian 1.14:
+  - every Obsidian write passes the whole header through JavaScript numbers, including a Properties
+    edit, a Bases edit, and renaming a file that the record links to;
+  - `12345678901234567890` became `12345678901234567000` in records the user never opened;
+  - Bases also sorts such numbers wrongly.
+- **Dates and datetimes are strings** whose text has the form `YYYY-MM-DD` or RFC 3339
+  `YYYY-MM-DDTHH:MM[:SS[.fff]][Z|±HH:MM]`. A contract's `date` and `datetime` datatypes validate
+  the form; the value stays a string.
+- **Body**: Markdown text (CommonMark plus wikilinks, embeds and block anchors, §9).
+
+Core properties, valid on every record:
+
+| Key | Required | Meaning |
+|---|---|---|
+| `type` | yes | Names a contract in `types/` |
+| `id` | yes | Stable identifier, unique across every copy, never reused, never changed. Recommended form `pk_` + 20 lowercase hex or base32 characters |
+| `title` | no | Display name; defaults to the first `# ` heading, then the slug |
+| `kind` | no | A subtype the contract allows |
+| `status` | no | A lifecycle state the contract allows |
+| `created`, `updated` | recommended / no | Dates |
+| `aliases` | no | Former slugs and other names (§9.4) |
+| `tags` | no | Free facets |
+| `description` | no | One sentence |
+| `author` | no | An actor (§12) |
+| `sensitivity` | no | `private`: no module may send this record to a provider outside the machine (§12) |
+| `external_ids` | no | `system:id` strings identifying this record in other systems (§13) |
+| `derived_from`, `generated_by` | written by the kernel | Provenance of a generated record (§12.1) |
+
+Unknown keys MUST be preserved by every writer and MUST NOT make a record invalid.
+
+## 6. The Markdown encoding
+
+A record stored as a file is UTF-8 text: a header between two lines that are exactly `---`, then the
+body. **Appendix A, part H, is the normative grammar of the header**: bytes, lines and delimiters, a
+closed error precedence, line classification, the six value forms, scalars, flow lists, the value model
+and a closed set of 18 error codes. This section explains it.
+
+### 6.1 The header
+
+- The header grammar is **PKF's own**. It reads like YAML and canonical output is valid YAML 1.1 and 1.2,
+  but it is not a subset of YAML: a bare wikilink (`source: [[x]]`) is a string, which no YAML reader
+  would produce.
+- A header line is blank, a comment (`#` after optional spaces), a list item (`- value`, at any
+  indentation, including column 0 as PyYAML writes it) or a key line (`key: value`). Anything else is an
+  error, and a reader MUST NOT guess at an erroneous record: it reports the error code and line and
+  leaves the bytes alone.
+- **A value takes one of six forms**, decided by its first character: empty (null, or a block list that
+  follows), double-quoted (JSON string syntax), single-quoted, a bare wikilink, a flow list `[a, b]`, or
+  plain text. Plain text is typed: `null`, `true`, `false` in three spellings each, and exact decimal
+  numbers (`-?(0|[1-9][0-9]*)(\.[0-9]+)?`). Everything else is a string, so `yes`, `1e3`, `0x1F` and
+  `1_000` are strings.
+- **Whitespace is space and tab only, digits are ASCII, and there are no regular-expression classes**: no
+  result depends on a Unicode version or a regex flavour. The Python and JavaScript codecs disagreed on
+  9,137 of 146,885 documents in 0.4 until these rules were fixed.
+- Comments end a plain value only after whitespace (`a#b` is a string, `a #b` is `a`). Inside a flow
+  list, a comment is an error (`comment-in-flow-list`), and an item starting with `#` is an error.
+- **Headers written by Obsidian** (flow lists turned into block lists, quotes changed, `12.50` written as
+  `12.5`, comments dropped) all parse, and formatting-only rewrites keep the content hash (§7).
+
+### 6.2 Body
+
+Everything after the closing `---` line: **CommonMark 0.31.2**, plus wikilinks, embeds and block anchors
+(§9.3, §11), parsed as Appendix A L1 says. A byte-order mark and CRLF line endings are accepted, and a
+lone CR is a line ending, as in CommonMark.
+
+**Fenced and indented code, code spans, autolinks and raw HTML are opaque.** Inside them, nothing
+counts: headings do not start sections, ` ^id` endings are not anchors, `[[...]]` is not a link, and
+`## Name` does not end a sealed section. Extracted text goes inside a fence (§18), so OCR text that
+contains `# ` or `^t0001` cannot create phantom headings or anchors.
+
+## 7. Canonical form, content hash, revision
+
+Every implementation produces the same bytes for the same record (Appendix A, part C). The canonical form
+depends only on the record, **never on its type contract**, so editing a contract never changes a hash.
+
+1. UTF-8, no byte-order mark, LF line endings.
+2. `---`, then one line per key, then `---`.
+3. **Key order**: `type`, `id`, `title`, `kind`, `status` (those present), then every other key in
+   ascending code-point order.
+4. **Values**: null as `key:`; `true` and `false`; numbers in shortest exact form; lists as flow lists
+   `[a, b]`, `[]` when empty; a string **bare** when the lexical rule BARE holds, otherwise in JSON double
+   quotes with minimal escaping.
+   - **BARE is purely lexical** (Appendix A C2): the string is not empty; it has no control, line or
+     paragraph separators and no byte-order marks; it does not start or end with any of 16 listed space
+     characters; and either it is a date or a datetime, or it contains none of
+     `` : # [ ] { } , & * ! | > ' " % @ ` ``, does not start with a digit or one of `- ? + . ~`, and is
+     not, ignoring ASCII case, one of `true false yes no on off y n null = <<`. 0.7 asked instead what "a
+     YAML 1.1 or 1.2 reader would type", and wrote 8 values bare that YAML 1.1 misreads (`1_000`,
+     `0b101`, `+0x1F`, `=`, `<<`, U+2028 among them); the lexical rule gave 0 misreads against both YAML
+     versions on 200,000 random strings.
+5. **Body**: every CR LF and every lone CR becomes LF; blank lines are removed at both ends; a non-empty
+   body is preceded by one blank line and ends with exactly one LF; everything else is kept byte for
+   byte, with no Unicode normalisation. 0.7 kept a lone CR, so a body ending in one was not a fixed point.
+
+- **Content hash**: lowercase hex SHA-256 of the canonical form.
+- **Revision**: SHA-256 of the NFC slug **as written**, a LF, and the content hash. The slug is not case
+  folded: renaming `Alpha` to `alpha` is a new revision in both encodings. In 0.7 the Files codec
+  lowercased the slug and the table store did not, so the same record had two revisions.
+
+Writers MUST write canonical form. Readers MUST accept any valid form (§6.1). Other writers produce
+non-canonical bytes, and Obsidian does on every save: an engine MUST treat "same content hash, different
+bytes" as no change, and MUST NOT rewrite a file only to restore canonical bytes.
+
+## 8. Types
+
+A type is a record at `types/<name>.md` with `type: type`, in two halves: a **syntactic contract**
+(the header, which programs check) and a **semantic contract** (the body, which explains to people
+and agents what the type means). The body's `## Template` section is the starting body for a new
+record.
+
+### 8.1 Syntactic contract
+
+```yaml
+---
+type: type
+id: pk_2b7e1f0c9a4d3e6f8a1b
+name: source
+collection: sources
+path: "{kind}/{created:yyyy}/{slug}"
+kind_fixed: true                   # an article stays an article
+names: vault                       # vault | folder
+storage: files                     # files | table (profile tables)
+statuses: []
+kinds: [article, post, image, video, pdf, product, recording, bookmark]
+required: [title, kind, captured]
+properties: ["origin: url", "captured: date", "file: file", "price: number @product", "projects: links(project)"]
+append_only: [Highlights]
+suffixes: []
+---
+```
+
+| Key | Meaning |
+|---|---|
+| `name`, `collection` | The type's name and its collection folder |
+| `path` | Where a record goes inside the collection (§8.3) |
+| `names` | The name scope of its records: `vault` (default) or `folder` (§9.2) |
+| `storage` | `files` (default) or `table` (§15). Not allowed for `type`, `vault`, `hub`, `member` and `transition` |
+| `statuses`, `kinds` | Allowed `status` and `kind` values; a kind shares the whole contract |
+| `kind_fixed` | `true` when a record's kind never changes after creation; only then may `path` use `{kind}` |
+| `required` | Properties every record MUST have; `name@kind` requires it only for that kind |
+| `properties` | `"name: datatype"`, optionally `@kind1,kind2` to allow it only for those kinds |
+| `append_only` | Body sections whose lines are only ever added (§16.5) |
+| `suffixes` | Dotted suffixes allowed in slugs, for files that plugins name (`excalidraw`) |
+| `members` | For a package type: the types of the records it may own (§8.4) |
+| `stable` | Properties whose value never changes after creation; only these may appear in `path` |
+
+Profiles add contract keys of their own (`sealed`, `derived`, `max_words`, `volatility`).
+
+### 8.2 Datatypes
+
+`text`, `number`, `boolean`, `date`, `datetime`, `url`, `enum(a, b, …)`, `link(type)`,
+`links(type)`, `file` (a link to an asset), `list` (of text). `type` MAY be `any`. Datatypes
+**validate**: they never change how a value is stored or hashed. A `text` property accepts any
+scalar.
+- A `number` property accepts a number, or a quoted string whose text matches the number grammar
+  and is not portable (§5).
+- Any other quoted string in a `number` property is a validation error, and the string is kept.
+- A `datetime` with a zone is compared as text by Obsidian's Bases (§20). Contracts that need time
+  ordering SHOULD use `date`, or a `datetime` in UTC with `Z`.
+
+### 8.3 Paths
+
+A managed record's path is `<collection>/<path>.md`, with placeholders filled from the record:
+`{slug}`, `{created:yyyy}`, `{created:mm}`, `{created:date}`, `{kind}` (only with `kind_fixed`), and
+`{<property>}` for a single-valued property listed in the contract's `stable` key. **A path uses only
+stable values**, so editing a status, a title or a tag never moves a file.
+
+Every expanded path is checked:
+- each component is a valid name (§9.1), at most 255 UTF-8 bytes and at most 255 UTF-16 code units;
+- a value containing `/` or `\`, or equal to `.` or `..`, is refused (it would invent or climb a
+  folder level);
+- the vault-relative path is at most 1023 UTF-8 bytes. Implementations warn above 200 UTF-16 code
+  units (the Windows path limit with a typical root) and when the NFD form of a component exceeds
+  255 UTF-16 units (HFS+);
+- every folder component is name-keyed (§9.2), so two records cannot create `Acme/` and `acme/`.
+
+A package type's path ends in its fixed main file, e.g. `{slug}/SKILL`; its slug is the folder name.
+Rows keep the path they would have as files.
+
+### 8.4 Packages and members
+
+A package type MAY list `members: [chapter, scene]`. A **member** record belongs to one package:
+- **where it goes**: `<package folder>/<member collection>/<member path>.md`, with its twins beside
+  it. A manuscript keeps its chapters, scenes and figures together, and every record is still typed;
+- **its name scope is the package folder**, whatever its type declares, so two books can both have a
+  chapter named `introduction`;
+- **how it records its package**: in placement, never in the header: the folder for a file, the
+  `package` column for a row (§15). Moving a member between encodings never changes its hash;
+- **links to a member carry the package**: `[[book-a/chapters/introduction]]`. Links to the package
+  itself are written `[[book-a/MAIN]]`, the form Obsidian also resolves; from inside the package,
+  `[[book-a]]` resolves too, because a package's registry name is its folder name.
+
+Moving a package moves its members with it, in one plan (Core r9 §4.4).
+
+### 8.5 When a new type is justified
+
+A new type is justified only when its records need a different lifecycle, storage or treatment.
+Different fields alone are a kind with kind-scoped properties.
+
+## 9. Names and links
+
+### 9.1 Slugs
+
+A slug is a record's name. It is 1 to 200 UTF-8 bytes in NFC, made of:
+- letters, combining marks and decimal digits of any script (Unicode general categories L, Mn, Mc
+  and Nd), the first character a letter or a digit;
+- hyphens, never two in a row and never at the start or end;
+- the joiners U+200C and U+200D, only between two letters or marks, which Persian and Indic writing
+  need; and the separators U+00B7 and U+30FB (`メモ・ノート`);
+- optionally one dotted suffix that its type lists (`system-sketch.excalidraw`).
+
+**Every character rule and the case folding come from one pinned table, Unicode 15.0**, shipped in
+the conformance suite. Validity never depends on the platform's Unicode version: a runtime with
+Unicode 16.0 tables would otherwise accept letters that 15.0 does not have. Writers SHOULD lowercase
+letters in scripts that have case.
+
+These are invalid on every platform, because some file system rejects them:
+- the Windows device names `con`, `prn`, `aux`, `nul`, `com0`–`com9`, `lpt0`–`lpt9`, and `com¹`,
+  `com²`, `com³`, `lpt¹`, `lpt²`, `lpt³`, in any case and with or without a suffix;
+- a trailing dot or space;
+- the characters `< > : " / \ | ? *` and control characters.
+
+Conflict copies are named `<slug>--conflict-<sid>` (§16.6). The double hyphen keeps them outside the
+slug grammar.
+
+### 9.2 Name scopes and the name registry
+
+**A name key** is the NFC form of a name under Unicode full case folding with the pinned 15.0 table.
+`Äpfel` and `äpfel` have one key, as they are one file on a macOS disk; so do `straße` and `strasse`.
+Implementations SHOULD also warn when two names are confusable under the Unicode security skeleton
+(UTS #39).
+
+**A name scope** is where a key must be unique:
+- `names: vault` (the default): unique across the whole vault, in both encodings;
+- `names: folder`: unique within the record's folder. The scope key is the folder path with every
+  component name-keyed;
+- members of a package are scoped to the package folder (§8.4); adopted records to their folder
+  (§3.3).
+
+**One registry holds every name**: record slugs in both encodings, aliases, and assets (§10). A name
+is taken when its key is taken in its scope, by any of them. The full path is unique too: two scopes
+can never both claim `docs/api/index.md`.
+
+- A slug MUST NOT equal a type name or a collection name, except that type's own contract and that
+  collection's hub. The slug `vault` belongs to the manifest.
+- **An alias reserves its key** while any link uses it. In a replicated vault an alias is released
+  only when no link uses it and a checkpoint covering that state is in a durable peer's custody
+  (§16.7).
+- Two adopted files whose names share a key (`notes.md` and `Notes.md`, brought from a
+  case-sensitive disk) are reported for review, and links to that name are `ambiguous`. The engine
+  never renames an adopted file.
+
+### 9.3 Links
+
+| Form | Target |
+|---|---|
+| `[[slug]]`, `[[slug\|label]]` | A record by name (§9.2) |
+| `[[folder/slug]]` | A record by a path suffix: required for folder-scoped records and package members |
+| `[[/full/path]]`, `[[./x]]`, `[[../x]]` | A record by a root-anchored or source-relative path |
+| `[[slug#Heading]]`, `[[slug#A#B]]`, `[[slug#^id]]` | A section (§11), a nested heading, or a block |
+| `[[folder/MAIN]]` | The main file of a package; `[[folder]]` from inside the package |
+| `[[name.ext]]`, `![[folder/name.ext]]` | An asset (§10), linked or embedded |
+| `[text](note.md)`, `[text](../dir/note%20one.md)`, `[text][ref]` | A record by a Markdown link: inline or reference-style, percent-decoded |
+
+**Where links are** is defined on the parsed document (Appendix A L1): header values that are exactly a
+wikilink, then body occurrences in document order: wikilinks, embeds, and Markdown inline and reference
+links and images. Text in code, autolinks and raw HTML is never a link. A wikilink is never split by
+percent-decoding or escapes, except that `[[a\|b]]` (Obsidian's table-cell escape) is the link `a` with
+the label `b`. Reference labels are matched with the pinned case fold, not with a library's own: a widely
+used Markdown library matched `ı` with `I`.
+
+**Resolution** gives exactly one of three results, defined by Appendix A L4–L6:
+- **a target**, when the link names exactly one record or asset;
+- **`ambiguous`**, with the candidates, when it names more than one. An implementation MUST NOT pick
+  one. A path suffix has no precedence over a full path: 0.7's prototype silently retargeted
+  `[[api/index]]` when a full-path match appeared;
+- **`missing`**, with a reason: `no-such-name`, `needs-path` (the only candidates are folder-scoped, and
+  a bare link never resolves to one), `no-such-path`, `bad-path`, `outside-vault`, `bad-encoding`,
+  `not-a-file`, `symlink` or `other-volume`.
+
+A bare name is looked up first in the linking record's own folder scope, when it has one (an adopted
+folder, a package): a name there is unique, so nothing created elsewhere can take the link. Then the
+vault scope. When a vault-scoped name and folder-scoped names coincide, the vault-scoped record wins with
+the warning `shadows-folder-scoped`. Warnings (`stale-link`, `not-enrolled`, `unmanaged-target`,
+`query-ignored`, `spelling-differs`) never change the result. A Markdown path that matches only by case
+is resolved with the warning `spelling-differs`, because it breaks on a case-sensitive host such as
+GitHub. Where Obsidian would show a different file, the `obsidian` profile (§20) reports it; the PKF
+result is what conformance is judged on.
+
+A link to a missing heading or block still links the record, reported as `broken-heading`,
+`broken-anchor` or `ambiguous-heading`. A link in the body is a mention; a link-valued property is a typed
+relation, stored on one side only. A header value written as a Markdown link (`up: "[b](b.md)"`) is not a
+relation, and is reported as such rather than dropped.
+
+### 9.4 Renames, deletion and ambiguity
+
+- A rename keeps `id`, adds the former name to `aliases`, moves the record's twins with it (§10), and
+  rewrites every link to it in Markdown bodies and headers. **A rewrite is held by id**: it means "every
+  link that reaches this id names it", and the engine renders it before the change is acknowledged and
+  verifies it afterwards by re-reading the files (Core r9 §4.4). Rewriting links inside `.base` files,
+  Excalidraw text elements and canvases is the duty of the `obsidian` and `media` profiles.
+- Aliases are a fallback for links from outside the vault. The engine resolves `[[old-slug]]` through an
+  alias and reports it as `stale-link`.
+- **Renaming a heading rewrites links to it**, including citations (§17).
+- **A record that other records cite, or link by relation, is not deleted.** It is superseded or
+  archived, so no link ever comes to point at a different record.
+- When two copies each created a record with the same name in the same scope (§16), links to that name
+  are `ambiguous` until one is renamed.
+
+## 10. Assets
+
+An asset is a non-Markdown file inside the vault. Assets are not records.
+
+- **Asset names are in the name registry** (§9.2). A twin shares its owner's scope: twins of a
+  folder-scoped record or of a package member are scoped to that folder, so `api/index.png` and
+  `infra/index.png` coexist, and links to them carry the path. Twins of a vault-scoped record share
+  the vault scope with unowned assets, so `notes/index.png` and `attachments/index.png` collide.
+- **Twins.** An asset a record owns sits next to the record's path, named `<slug>.<ext>` or
+  `<slug>-<n>.<ext>`. It stays there whichever encoding the record uses. Renaming the record renames
+  its twins and rewrites every link to them. Unowned assets live in `attachments/`.
+- **Properties**: `file` (datatype `file`, the record's main asset), `media_type` (IANA), `bytes`.
+- **Parts.** An asset in a format whose links the vault understands contributes links to its
+  record. Part I names one: **JSON Canvas 1.0** (`.canvas`).
+  - Its file nodes, its node backgrounds and the wikilinks in its text nodes are links of the record
+    that owns the canvas.
+  - A canvas is compared and hashed for change detection as **parsed JSON**, never as bytes, and
+    replicated as one whole-document value (§16.5). Obsidian reformats the file and reorders nodes on every
+    save, and keeps unknown keys, so `pk`-prefixed keys may carry engine data.
+  - Other formats (tldraw, Excalidraw JSON, SQLite schemas, EPUB) MAY be read by engine modules;
+    their links are then reported the same way.
+
+## 11. Sections, anchors and projections
+
+Citations, reviews and seals all depend on "the text of a section", and in 0.7 they used three
+different spans without saying so. 0.8 names one function and three projections.
+
+**Headings.** A heading is an ATX heading (`#` to `######`, a space, the text, an optional closing run
+of `#`), indented by at most three spaces, outside code. Setext headings, lines in block quotes or list
+items, and lines indented by four spaces or a tab are **not** headings. Writers of PKF records write ATX
+headings.
+
+**Own text** of a section: the lines after its heading up to the next heading of any level, so a
+parent's own text excludes its children. Then:
+1. block anchors are removed: a trailing ` ^id` outside code is dropped, and a line that is only `^id`
+   is dropped. **Anchors are identity, not text**: without this, Obsidian adding a block link to a line
+   changed every citation of its section;
+2. NFC; CRLF and lone CR as LF; trailing spaces and tabs removed from each line (so two trailing spaces,
+   a CommonMark hard break, do not count; a backslash break is text and does);
+3. runs of empty lines outside code collapse to one; leading and trailing empty lines are removed.
+
+**The three projections**, each defined once:
+
+| Projection | Span | Used by |
+|---|---|---|
+| **Selector** | the own text of one section, hashed (first 16 hex characters of SHA-256) | citations (§17) |
+| **Seal** | each sealed section's whole **subtree** (its own text and all its child sections), normalised as own text | the `media` profile's seal (§18) |
+| **Review** (`vp2`) | the canonical record, with the lines of append-only sections removed **line by line** where they match the profile's line grammar; any other content under those headings is reviewed | review attestations (§17) |
+
+**Heading matching** for `[[slug#Heading]]` and nested paths: NFC, runs of whitespace collapsed,
+trimmed, the pinned case fold. Nested paths name ancestors in order, not necessarily contiguous
+(Appendix A L6). Two headings that match one link are resolved by selector when the link carries one,
+and are `ambiguous-heading` otherwise.
+
+**Chunks** for retrieval are derived by engines from the same spans (one per section, plus text before
+the first heading); they are an index, not part of a record, and token estimates live only there.
+
+## 12. Provenance and sensitivity
+
+### 12.1 Actors and provenance
+
+An actor is `human:<id>`, `agent:<name>` (e.g. `agent:claude-fable-5.2`) or `process:<id>`. `author`
+names who wrote a record. An actor is **attribution, not authentication**: until membership carries
+authenticated keys (§16.1), anyone who can write the vault can write any actor's name.
+
+**Generated records carry their provenance.** A record written by a module carries
+`generated_by: <module>@<version>` and `derived_from: [<id>, …]`, the records the module read to produce
+it. These keys are written by the kernel, never by the module. A generated record without `derived_from`
+is treated as derived from something private.
+
+### 12.2 Sensitivity
+
+`sensitivity: private` on a record, or on a type contract, means no program may send the record's
+content to a service outside the machine.
+- **It propagates** through everything derived: extracted text, summaries, embeddings, search snippets,
+  chunks, module state, caches, attachments, logs and exports. Propagation is recorded by the kernel,
+  not claimed by modules.
+- **A module instance that can send data to a remote provider only ever receives public input**: its
+  record reads, its query results, its job arguments and progress, and the results of local providers
+  are all filtered before they reach it. (In 0.7 two rules disagreed, and a "fresh instance" leaked
+  private text through its job progress and its queries.)
+- **Declassifying** is a recorded decision by a person, made on the value itself, because a summary can
+  paraphrase what it was meant to hide.
+- **What can be enforced.** An implementation controls what it sends to providers and what it publishes
+  (§22). It does not control a sync service that carries the vault folder: a private record in a
+  carrier-synced vault is as private as that carrier.
+
+### 12.3 Requests, grants and revocations
+
+`plainkeep/modules/<name>.md` records what the vault asks a module to be allowed: the module, a version
+range, the artifact's SHA-256 and the capabilities. Requests from different copies combine with **deny
+on conflict**, and a removal is a revocation. A request **grants nothing by itself**: each member decides,
+and checks a grant **when the call runs**, bound to the provider's local configuration. Revocations are
+operations in the log (§16), and each device remembers every revocation it has seen, and how far it had
+read each member's log, outside the vault: restoring an old log and an old grant database together
+cannot bring a revoked grant back.
+
+## 13. External identity
+
+`external_ids: ["gmail:18c2f…", "x:1795…"]`. Within one vault, a `system:id` pair belongs to at most one
+record.
+
+**A record created from an external object has a deterministic id** (Appendix A C5):
+
+```
+pk_ + first 20 characters of lowercase base32 (RFC 4648, no padding) of
+SHA-256( "pkf-external-id/1" 0x00 vault-id 0x00 claim )
+```
+
+- **The claim is named by the importer**: the one `system:id` pair the record is derived from. It must be
+  among the record's `external_ids`, and it is recorded. A request with `external_ids`, no claim and no
+  explicit id is refused with `claim-required`. 0.7's rule, "the smallest pair", gave one email two ids
+  when two devices had seen different aliases of it.
+- A claim is canonical when its system part (up to the first `:`) is 1–64 ASCII letters, digits or
+  `. + _ -`, starting with a letter or digit, and is ASCII-lowercased; the id part is 1–1,024 UTF-8 bytes,
+  without U+0000, and is used **byte for byte**, so the NFC and NFD spellings of an external id are
+  different objects. Anything else is `bad-external-id`; an empty vault id is `bad-vault-id`.
+- **Ingestion order**: an explicit id wins; then a named claim; then `claim-required` if there are
+  external ids; otherwise a fresh random id.
+- An external id outlives its record as a tombstone, so a re-import does not resurrect a deliberately
+  deleted record. The same object imported through two systems gets two ids; when records with
+  overlapping `external_ids` meet, both are kept and reported.
+
+Record ids that are not derived are opaque random values (`pk_` plus 20 lowercase base32 or hex
+characters). They carry no time: a creation time inside an id travels everywhere and misleads after
+imports and clock drift.
+
+## 14. Conformance
+
+| Level | A vault conforms when |
+|---|---|
+| **Files** | The manifest exists with `format`, `id` and `epoch`. Every record parses (Appendix A H), has `type` and a unique `id`, and has a valid name, unique in its scope (§9) |
+| **Typed** | Files, plus: every type has a contract; required properties are present; statuses, kinds, datatypes and kind scopes match; managed records sit at their computed paths; every link resolves and none is ambiguous; every twin and `file` link resolves; every number is portable (§5) |
+| **Profile** | Typed, plus the rules of each profile the manifest lists |
+
+An implementation states the level and the profiles it supports, and proves Files conformance with the
+**conformance kit** (§23): 1,340 vectors with expected outputs as data. A reader that supports only Files
+reads every file-encoded collection and reports table-encoded ones as unavailable, not invalid.
+
+Bootstrap: `plainkeep/vault.md`, `Home.md`, the contracts, members and transitions are exempt from the
+computed-path rule. A reader MUST NOT reject a vault for unknown properties, unknown types or broken
+links; it reports them.
+
+**Safe to edit anywhere.** Editing a vault in any Markdown editor, with or without plainkeep, is safe in
+this precise sense, which every implementation MUST keep:
+1. bytes written by another editor are preserved, never normalised back;
+2. nothing is deleted because a file failed to parse, left a scope, or disappeared from view;
+3. no id is silently reassigned or minted for an existing record;
+4. every operation that cannot proceed is explained, and any repair is shown before it is made;
+5. **saves are not atomic for readers**: an editor can leave a file empty for a moment (in-place savers
+   truncate, then write: Cursor, under a millisecond) or absent for a moment (savers that replace the
+   file: Typora), and leave scratch files beside a record (`<name>.md.sb-*` from the macOS atomic write,
+   `<name>~.md`, which Typora uses to hold the **old** bytes for about 20 ms, `.<name>.md.swp` from vim).
+   Scratch names are never records, and nothing acts on an empty or missing file until a re-read after a
+   settle interval agrees;
+6. **only a record's bytes are part of it.** Extended attributes (Finder tags, custom attributes) are kept
+   by Typora and Cursor and dropped by vim (29 of 29 saves) and git, so nothing may depend on them.
+
+---
+
+# Part II — Profiles
+
+## 15. Profile `tables`
+
+Records of a type whose contract says `storage: table` are rows in `vault.sqlite`, a SQLite 3 database
+that each copy keeps for itself as device state (§3.2). A reader without this profile reads every file
+collection and reports table collections as unavailable.
+
+**When to use it.** Files, with a rebuildable SQLite index, is the default for every collection, and it
+carries the format's strongest promise: any editor, any tool, any backup. Authoritative tables are a
+**narrow opt-in** for dense collections that are imported or generated and queried as data (saved posts,
+transactions, measurements, logs), where editing in a Markdown editor is secondary. Notes, tasks,
+research, projects, captures with important files, and manuscripts stay files. Converting a collection
+in either direction is a transition (§21), and a verified portable export (§22) always exists.
+
+### 15.1 Schema
+
+**Appendix B is the complete schema** (`tables/1`): there is no other DDL. In summary:
+- `records(id, slug, path, scope_key, name_key, package, header, body, hash, rev, …)` with generated
+  `type`, `title`, `kind` and `status` columns. **Identity is enforced by the schema**: `id` is immutable,
+  and the header's `id` is text and equals the row's. **Package membership is placement**, a column,
+  never a header key, so moving a record between encodings never changes its hash or revision.
+- `pk_names` and `pk_folders`: the name registry of §9.2 for both encodings, with aliases and assets.
+- `pk_external`: external ids, their claims and their tombstones (§13).
+- `pkf_meta`: the database's identity and state, as data: profile `tables/1`, format, vault id, epoch,
+  and the intake policy. SQLite's `application_id` and `user_version` are advisory only: a `.dump` drops
+  them, and changing them is invisible to an open engine.
+- `pk_inbox`, `pk_tokens`, `pk_status`: the interchange (§15.2).
+- Views: `pk_fields` (convenience SQL values; numbers may become floating point above 2^53) and
+  `pk_fields_exact` (exact decimal text, never passed through a binary float), plus `t_<type>` and
+  `t_<type>_exact` per type. In 0.7, `json_extract` turned `12345678901234567890` into a float.
+- **The content hash and the revision are the same in both encodings**, tested on vectors shared by two
+  implementations.
+
+### 15.2 Only the engine writes; everyone can submit
+
+Every engine-owned table is guarded by triggers that call `write_through_pk_inbox()`, a function only the
+engine's connection registers, as an innocuous function (`SQLITE_INNOCUOUS`). Any other connection reads
+everything, and any statement that would write an engine table fails before it runs.
+
+**Other tools write through the inbox**, with nothing but SQL:
+1. read the record's token from `pk_tokens`;
+2. insert a row into `pk_inbox`: `op` is `create`, `put`, `delete` or `move`; `request` is one JSON object
+   (`create {slug, header, body?, package?, claim?}`, `put {header, body?}`, `delete {}`,
+   `move {slug?, package?}`), at most 1 MiB; unknown request keys are refused, so a misspelt field never
+   drops data silently;
+3. read the outcome from `pk_status`, by inbox number or by idempotency key: `pending`, `applied` with the
+   new token, or `rejected` with a reason and the current token.
+
+- **A `put` never changes placement**; a new slug or package is a `move`, and the old name becomes an
+  alias. Plans that span rows and Markdown files are not offered through the inbox.
+- **Idempotency** is scoped to a principal and a key: the same request again is ignored when it is
+  inserted, and a different request with the same key is refused when it is inserted. Across devices,
+  duplicates are prevented by deterministic ids (§13). `principal` is a label, not an identity.
+- **Intake is an explicit local policy**, off by default and allowed per operation. While it is off,
+  requests stay pending and visible.
+- In the test, the `sqlite3` command-line tool alone could create, put, move and delete records.
+
+### 15.3 Tokens
+
+A token names the record's id, its revision, its placement and the vault's epoch. A write whose token is
+stale is refused with the current token. A path-only change (a move, a relocation) makes a token stale
+even when the revision did not change. An operation that arrives through replication (§16) is never
+refused for its epoch: it is imported (§21.3).
+
+### 15.4 Verification and repair
+
+- On open, **before** registering its function, the engine compares the database's schema with a
+  database it builds itself from its own copy of Appendix B, and repeats the check whenever SQLite's
+  `schema_version` changes during a write. A stored fingerprint is not enough: a tool, or a careless
+  recovery, can re-bless one, and in 0.7 a row re-hash left a dropped guard missing.
+- Any difference makes the database read-only until **repair**: a fresh database built from the
+  expected schema, data copied and re-validated, the damaged file kept beside it, the epoch raised so
+  every earlier token is stale, and rows whose stored hash no longer matches their content reported as
+  "changed outside the engine".
+- A host that cannot register an innocuous function may enable `trusted_schema` on the engine's
+  connection only after verification passed: with an unverified schema, a planted trigger rewrote a
+  record in the test.
+- **Feature probe**: JSON functions, the `->` operator (SQLite 3.38 or later), generated columns and FTS5.
+  A build without them opens the database read-only and says why.
+- The guard stops accidents, not tampering. A tool that impersonates the engine and recomputes every
+  revision is indistinguishable from it.
+
+## 16. Profile `replication`
+
+Copies of a vault (two machines, a phone, a server) converge on the same records. This profile fixes
+**what** copies record and agree on. How they move it is the engine's.
+
+**Two modes, one log.** In `files_sync: plainkeep` (managed), the engine carries everything: operations
+and file bytes, through the log and an object transport. In `files_sync: carrier`, a sync service carries
+the file bytes and owns them; the log carries **intent** (create, move, delete, restore, resolve, revert,
+retire, transitions) and every operation on rows. Carrier mode promises less, and says so: it cannot
+recover a concurrent save the carrier never delivered, and it gives up live transitions (§21).
+
+### 16.1 Members
+
+Each copy that replicates is a **member**, recorded in `plainkeep/members/<member-id>.md` with its kind
+(device, server), its portable context id and its state, `active` or `retired`.
+- A member id is drawn from a random source when the copy joins. A join counts only if the sponsoring
+  member's join operation is within that sponsor's accepted operations.
+- **Retiring a member is a ceremony**: every other active member must be reachable and in sync, so all of
+  them agree on the retiree's last accepted operation (its **frontier**). Operations beyond the frontier
+  are refused everywhere and kept as evidence. With two members, retirement is unilateral; two devices
+  retiring each other is a **fork** that halts both until a person chooses.
+- A retired member, a member whose log forked (§16.2), and a member whose state was restored or rolled
+  back all **rejoin as a new member**; their unpublished operations are imported as candidates, and the
+  copy rebuilds its view of the vault.
+
+### 16.2 Operations, segments and forks
+
+Every change is an **operation** in its author's log, `plainkeep/log/<member-id>/`. The operations are
+`create`, `put`, `move`, `delete`, `restore`, `resolve`, `revert`, `transition`, `retire` and `join`.
+
+- **An operation is identified by its uid: its dot `(member, counter)` and the hash of its canonical
+  bytes.** Causal contexts name operations by uid. Identifying them by dot alone, as in 0.7, made two
+  operations that shared a dot indistinguishable after a fork: two copies diverged while their digests
+  reported agreement.
+- Every operation carries the epoch it was made under (§21) and its **causal context**: the uids of the
+  values it supersedes. A save, and a revert, supersede only the value they were made from.
+- **The wire format is versioned** (Appendix C of Core r9): canonical bytes, maximum operation and segment
+  sizes, counter ranges, and segments `<counter-start>-<counter-end>-<hash8>.pkj` written aside, flushed
+  where the host can flush, renamed, and ending in a trailer with the count, the SHA-256 and the hash of
+  the member's previous segment. Naming a segment by its counter range makes republication idempotent.
+- **Peer repair**: any member that applied a verified segment may republish it verbatim into the author's
+  folder; the bytes are identical, so a carrier has nothing to resolve.
+- **Forks.** A member that finds two valid segments for one of its dots, valid segments under its own id
+  that it never wrote, or a peer acknowledging more of its log than it has, **fences** that member id:
+  both branches are kept as evidence, the id writes no more, and the device rejoins as a new member. A
+  machine-local marker (§3.2) catches a restored state before it can reuse a counter; a restored virtual
+  machine, whose marker was restored too, is caught by the fork rule.
+
+### 16.3 Who carries what
+
+| | `files_sync: carrier` | `files_sync: plainkeep` |
+|---|---|---|
+| Markdown records and assets: bytes | The sync service; arrivals update the index, **never the log** | Operations and content-addressed objects in the log |
+| Markdown records: intent (`create`, `move`, `delete`, `restore`, `resolve`, `revert`) | Operations in the log | Operations in the log |
+| Table records | Operations in the log | Operations in the log |
+
+- **A causal base only from a writer that knew it.** A `put` carries the value it supersedes only when the
+  engine or an integrated editor actually read that value. Finder, vim, git and every other writer that
+  is not integrated never carry a base: their bytes become a sibling, never an overwrite. Looser rules
+  ("the last bytes the engine saw") lost writes when a stale editor buffer saved, in 4 to 9 of 300 test
+  histories. The cost is visible: an edit made in another tool, concurrently with another device, shows
+  as a conflict.
+- **Carrier conflict files** (Syncthing `*.sync-conflict-*`, Dropbox `* (… conflicted copy …)`, and the
+  others the suite lists) that carry the id of an existing record become values of that record, kept in
+  custody, so a cleaner or a sync exclusion that removes the visible file leaves the value intact.
+- **iCloud Drive keeps the losing side of a conflict as a hidden file version** (`NSFileVersion`), not as a
+  file: nothing appears in the folder, and the only local signs are the item's unresolved-conflicts flag
+  and an attribute change. One Mac rewriting one file every 0.5 s produced such a conflict twice. On
+  iCloud the engine checks that flag whenever a record's attributes change, imports each unresolved
+  version as a sibling held in custody, and only then marks it resolved. iCloud's `* 2.md` files are name
+  collisions between devices and are handled like any other carrier conflict file.
+- **git's `merge=union` is unsupported on record files**: it turns a header conflict into a valid record
+  with the other side's header lines in its body, and no markers.
+- **Assets in managed mode** travel as content-addressed objects: a file not yet fetched is
+  *unavailable*, and is verified by size and digest when it is.
+- A carrier that keeps only the last version of a file loses concurrent edits whatever the format does;
+  the suite names which services keep concurrent versions.
+
+### 16.4 Absence is an observation
+
+A file that is gone is **missing**.
+- **In carrier mode, a missing file never becomes a delete.** It is a review item. The sync service has
+  already removed the file on every device, so nothing stays visible; what a person confirms is only that
+  the record stays deleted. An acknowledgement that a peer scanned says nothing about what it found, and
+  Finder, git, Obsidian with the plugin off and the carrier itself all move bytes without logging anything
+  first: in 0.7 a one-file sync exclusion produced a tombstone on every member while two of them still had
+  the file.
+- **One item per record per absence episode.** A record that comes back and leaves again with the same
+  last bytes reopens its item rather than adding one.
+- **An unreadable file is not an absence.** A file that no longer parses (a git conflict marker in its
+  header, a half-written file) at the path that last held record X still holds X: X is neither missing nor
+  deleted, and the item is `unreadable`. A body that holds a complete git conflict block (lines beginning
+  `<<<<<<< `, `=======` and `>>>>>>> `, after removing a trailing CR) parses, and raises a
+  `conflict-markers` item; a lone `=======` is a setext underline.
+- **A placeholder is present, never missing.** A file that a cloud provider evicted (`SF_DATALESS` on
+  APFS, iCloud's Optimise Storage) is *unavailable* (Core r9 §4.7).
+- A replicated `delete` comes only from **explicit intent**: a delete through the engine or a plugin that
+  sees it happen (Obsidian's own delete event counts), or a **carrier adapter** that reports
+  authoritative per-file deletion events. An adapter pairs the two halves of a rename when it sees them,
+  treats a removal as a move when the id survives in the carrier's own index, skips events whose bytes a
+  delete already lists, and turns a batch above the mass limit into one review item.
+  - **iCloud Drive has no adapter.** It gives an ordinary process no actor on file events and no readable
+  index, so on iCloud every missing file is a review item. A Finder delete there is a move into iCloud's
+  trash (one rename event, the same inode), so **a rename event alone is never a delete**, nor a rename.
+  Excluding a folder from iCloud after its first upload deletes it on every other device, where it arrives
+  as an ordinary absence; the engine warns before that happens.
+  - **git** offers an adapter as an open question: `D` entries of `git diff --name-status` between the
+  old and new commit of the same branch (a pull, a merge) as authoritative deletions, `R` entries as moves.
+  A branch switch stays a context switch either way.
+- **In managed mode** the engine owns the bytes, so an absence can become a delete under these
+  conditions: a stable context and a stable inventory (Core r9 §4.7), the id missing from a complete
+  inventory, settled, not a folder that vanished, not a mass absence (more than min(20, max(3, 2% of the
+  records))). The delete carries the causal context of the moment the absence was **first seen**, so it
+  never deletes a restore or an edit it never saw.
+- **Old bytes coming back** that a live tombstone lists leave the index and wait as suspect.
+- Measured cost: about 2.4 review items per history with four Finder deletes (model); 37 items over 23 git
+  scenarios with the stable-inventory rule, against 113 without it.
+
+### 16.5 How values combine
+
+| Part | Combines as |
+|---|---|
+| A header key | Keeps every concurrent value; a value whose context covers them replaces them all |
+| A **coupled unit** | One register: `kind` with the properties scoped to kinds; each sealed section with `sha256`; `file` with `file_sha256`, `media_type` and `bytes` |
+| The body | Concurrent bodies are all kept |
+| An `append_only` section | The union of its lines, each identified by its trailing ` ^id`, ordered by leading date or time, then id |
+| **A canvas, a drawing** (JSON Canvas, Excalidraw) | **One whole-document value**; concurrent versions are siblings. Per-node merging produced 1,017 invalid canvases in 2,500 random histories (215 dangling edges); whole documents produced none, and ended with 2 to 4 siblings in most of them, which a person resolves |
+| Existence | `create`, `put` and `move` keep a record alive; a `delete` removes the values it names; a value it did not see survives it; a `restore` supersedes the delete it names |
+| An owned file | Its bytes behave like a body |
+
+After combining, the record is **validated**; a combined record that would be invalid is a record-level
+conflict.
+
+### 16.6 What a copy shows, and how conflicts end
+
+What a copy shows is a pure function of the combined values, identical on every copy.
+- **Each value has a depth**: one more than the deepest value it supersedes. A copy shows the deepest,
+  and among equals the greatest by canonical rendering (header keys) or by SHA-256 (bodies), so a person
+  who fixes a typo in the shown version keeps seeing their edit.
+- Every other value is a **sibling**, shown as a conflict copy at `<slug>--conflict-<sid>` with
+  `conflict_of: "[[slug]]"`, the id `<id>--<sid>`, and `conflict_from: <member>` **only** when an
+  authoring dot establishes where it came from (a carrier's conflict file never gets one, and device
+  names are not written into shared metadata). `sid` is the first 16 hex characters of the value's
+  SHA-256, extended by 4 while it collides. The conflict path must fit the path limits of §8.3.
+- **Saving resolves nothing.** A conflict ends only through `resolve`, which names the siblings the
+  person saw. Deleting a conflict copy through the engine is a resolve; a conflict file removed by a
+  cleaner or a sync exclusion is not.
+
+### 16.7 Checkpoints and pruning
+
+- A **checkpoint** is a set of chunks of at most 4 MB **decoded**, applied row by row as they decompress,
+  with a manifest naming each chunk's hash and its coverage: the uids it contains. A checkpoint holds
+  live values, removal context, tombstones, membership and revocations.
+- **The loaded image** of a copy is the newest verified checkpoint of each member, plus every retained
+  operation outside its coverage.
+- **Custody.** A member takes custody of a checkpoint when it holds it durably, and releases custody of
+  one only when it holds a newer checkpoint that covers it. **Segments are pruned once a checkpoint that
+  covers them is in the custody of one durable, active peer**; members that lag behind fill their gaps
+  from that checkpoint. A phone never counts as a custodian, so a vault of phones alone never prunes. In
+  0.7, pruning waited for receipts from every member, which almost never happened (16 compactions in
+  3,000 histories), and a receipt from a phone that then lost its snapshot lost 250 of 250 rows; with
+  custody, compaction ran tens of thousands of times and lost nothing.
+- **A save has four states**: *written*, *durable*, *received* by a peer, and *checkpointed* (inside a
+  checkpoint in a durable peer's custody). *Durable* means the file's bytes **and its name** reached the
+  medium: on Linux the file and the directories its rename touched were fsynced (on btrfs a file fsync
+  does not make a rename durable: acknowledged steps came back after simulated power cuts until the
+  directories were synced); on macOS a full flush (`F_FULLFSYNC`) and the same directory syncs. A host
+  without a flush (Obsidian's mobile adapter has none) promises *written*, and says so, as does any vault
+  on FAT32 or exFAT, which lost acknowledged data under every variant of the power-loss test.
+- **Segments and checkpoint chunks are written as `<name>.part`** and renamed; readers never open a
+  `.part` file. On an iPhone, 23 kills (8 in the middle of a write) never tore a final name.
+- **Agreement**: copies exchange a digest of their causal state, tombstones included; a mismatch triggers
+  an exchange of checkpoints.
+- Aliases are released, and a retired member's segments removed, under the same custody rule.
+
+## 17. Profile `knowledge`
+
+**Notes.** A note holds one idea, and its title states the idea as a sentence. Its body has these parts:
+1. **Current text**: everything before the first `## `. It is rewritten in place and MUST NOT exceed the
+   contract's `max_words`.
+2. **`## Evidence`**: append-only, one line per source.
+3. **`## Related`**: links in sentences.
+4. **`## Reviews`**: append-only attestations.
+
+### 17.1 Citations
+
+```
+- 2026-11-27 · [[ai-report#Results]] · revenue grew 12% · cite:pk_7d2e91c04ab35f6e8d21/3f2a9c1e5b7d0a42 · "grew 12% year on year" ^e7k2m9
+```
+
+- the **wikilink**, readable and rewritten on rename; it MUST name a section or block that exists;
+- **`cite:<target id>/<selector>`**: the target's id, which survives anything the wikilink does not, and
+  the selector of the cited section (§11) when it was cited;
+- an optional exact **quote**, matched with whitespace collapsed;
+- the trailing ` ^id`, the line's identity.
+
+A writer MUST NOT edit or remove an evidence line. **Corrections are new lines**: `corrects:^e7k2m9`
+replaces the display of the line it names (chains are followed; concurrent corrections are a
+`correction-conflict`). `redacts:^e7k2m9` **removes the named line from the current projection**, on
+every copy. Removing it from history (the log, checkpoints, custody, conflict copies, backups) is a
+separate **purge** operation: it requires a prior redaction, the log commits to payload digests so the
+purge can be verified, and stale copies are stripped when they arrive. A purge reports what it could not
+reach, such as an offline backup or a git history.
+
+**Drift.** For each citation the engine reports: `ok`; `moved` (the selector was found in another section
+or block of the target); `text-changed`, with `quote-present`, `quote-moved`, `quote-gone` or `no-quote`;
+`section-gone`; `target-deleted`; `target-missing`. Renames, title edits, child sections and block
+anchors never drift.
+
+### 17.2 Reviews
+
+A review is a line in `## Reviews`:
+
+```
+- 2026-11-27 · human:tamas · reviewed · vp2:3f2a9c1e5b7d0a42 · ev2:0c1d2e3f4a5b6c7d ^r1a2b3
+```
+
+- The verbs are `reviewed`, `checked` and `disputed`.
+- **`vp2` is the review projection** (§11): the canonical record, with the lines of `## Evidence`,
+  `## Log` and `## Reviews` removed **one by one, only where they match this profile's line grammar**,
+  then blank lines removed, and a heading removed when nothing else is left under it. Anything else
+  under those headings (a nested `### Claim`, free text) is reviewed: in 0.7 a nested claim changed from
+  "The bridge holds" to "The bridge failed" left the review current. The projection also leaves out the
+  keys `verified_rev`, `verified_by`, `verified_at`, `checked` and `updated`. **What it leaves out is
+  fixed by its version**, never read from a type contract.
+- **`ev2`**, optional, is a digest over every live citation: its line id, the **whole evidence line**
+  (its free text is a claim too), the target id, the selector and the match status. When it changes,
+  the record shows `evidence-changed-since-review` without losing its review.
+- **Trust is derived**: among attestations whose digest equals the current projection, any human
+  `reviewed` makes the record *human-reviewed*, unless a `disputed` exists at the same or a later date;
+  only agent or process attestations make it *machine-checked*; none matching makes it
+  *reviewed-earlier-version*. Adding an attestation, or an evidence line, never changes the projection.
+- 0.7's `vp1` attestations still count, but only while nothing other than valid lines sits under
+  `## Evidence`, `## Log` and `## Reviews`. `verified_*` keys from 0.6 are read as one legacy
+  attestation.
+- Sixteen hex characters detect accidental change; attestations relied on between people SHOULD use 32.
+
+### 17.3 Notes, reports, freshness and hubs
+
+Note kinds are `concept`, `fact`, `trend`, `howto` and `question`. **Reports** are long documents kept
+whole, with status `snapshot` once they are no longer maintained. **Supersession**: `status:
+superseded` plus `superseded_by: "[[slug]]"`; the record is kept.
+
+**Freshness.** `checked` (date) and `volatility`. The default windows are `stable` (never due), `slow`
+365 days, `medium` 180, `fast` 90 and `live` 30. A record is due when `checked` plus its window is on or
+before today; `snapshot` and `superseded` records are never due.
+
+**Hubs** (`type: hub`, collection `hubs/`) are records whose job is to link. Kinds: `home` (`Home.md`),
+`collection`, `topic`, and `space` (a saved view in Obsidian's Bases syntax, evaluated in the portable
+subset of §20). A note SHOULD be linked from at least one topic hub. **Tags** SHOULD NOT encode what the
+format already encodes.
+
+## 18. Profile `media`
+
+**Sealed sections.** A record that keeps something captured has `sealed: [Content]` (the sections
+it seals, in order) and `sha256`, the **seal**:
+
+```
+for each name in `sealed`:  part = name + "\n" + text
+  text = the section's seal projection (§11): its whole subtree, normalised as own text,
+         or the marker "\0absent" if the section is missing,
+         with every link to an asset inside it ([[x.ext]], ![[x.ext]]) replaced by [[sha256:<file hash>]]
+         when the asset resolves
+seal = sha256( parts joined by "\n\0\n" )
+```
+
+Renaming a file keeps the seal. Replacing the file's bytes, editing the text, or deleting a sealed
+section breaks it. Sections not named (`Notes`, `Highlights`) are free. Fenced blocks inside a
+sealed section belong to it, including any `## ` lines inside them (§6.2).
+
+**Seal only what was captured or accepted, never what a program extracted.** A seal pins exact
+bytes, and extraction output depends on the engine, the model and the version:
+- Every extractor tested gave identical bytes when rerun (134 of 134 pairs).
+- Different engines, models or versions gave different bytes. Vision and tesseract agreed on 0 of
+  15 inputs, and whisper turbo and small on 4 of 16.
+
+So a sealed machine transcript stops verifying the first time it is re-extracted. Sealable sections
+are text captured as it was (an article snapshot, a platform's own captions) and a transcript a
+person has accepted.
+
+**Captured and working files.** `file_sha256` (the SHA-256 of the bytes) seals a captured
+original, such as a photo, PDF or recording. A working file (canvas, drawing, database) has none,
+because it is meant to change.
+
+**Derived data.** A contract's `derived: [colors, duration, "## Text", "## Transcript"]` names
+properties and sections that a process writes from the record's files and may rewrite. Derived text
+is written inside a fenced `text` block, with a longer fence if the text contains one.
+
+**Provenance of derived text**, as flat header keys:
+
+| Key | Meaning |
+|---|---|
+| `extracted_by` | Extractor name and version; for Apple frameworks, the OS version |
+| `extractor_model` | Model name |
+| `extractor_digest` | The model file's SHA-256, or the ollama digest, or the tesseract data hashes |
+| `extractor_params` | Temperature, seed, `route=text-layer\|ocr`, language mode |
+| `extracted_at` | Datetime |
+| `text_language` | BCP 47 language of the derived text |
+| `text_confidence` | Optional, 0 to 1 |
+| `extracted_sha256` | SHA-256 of the derived section as written |
+
+**Re-extraction.** If the section still hashes to `extracted_sha256`, a new extraction may replace
+it and its provenance keys. If it does not, a person has edited it: the new text is written beside
+it as `## Transcript (<extractor>)`, and the edited section is kept.
+
+**Kinds of source**: `bookmark`, `article`, `post`, `image`, `video`, `pdf`, `product`,
+`recording`.
+
+**Transcripts.** Transcript lines carry their time and an anchor: `- [00:01:12] **Anna:** … ^t0072`.
+- The anchor is `t` plus the start second, at least 4 digits, with more allowed past 2.8 hours.
+- A second line starting in the same second takes a letter suffix (`^t0072b`).
+- One line is one recogniser segment: whisper's segments averaged 11.5 s on a 10-minute talk.
+- Speaker labels are optional. None of the tested engines produced them reliably.
+- Word timings are engine data in `.plainkeep/engine/`, not vault content.
+
+**PDF pages** are `### Page N` headings, linked as `[[doc#Page 2]]`.
+
+**Excalidraw drawings** are records named `<slug>.excalidraw.md` (suffix `excalidraw`, §9.1). The
+record's own header and sections come first, then the plugin's sections. Saving through Excalidraw
+2.29.4 behaves as follows (tested):
+- The header stays byte-identical, and the record's own sections, anchors and seal survive.
+- The plugin adds a level-1 `# Excalidraw Data` heading, which ends any section before it.
+- It may compress the scene and drop the final newline.
+- Links on the drawing are written as plain wikilinks under `## Text Elements`, so a reader needs
+  no Excalidraw parser to see them.
+
+## 19. Profile `work`
+
+**Tasks**: statuses `inbox active waiting done dropped`; properties `projects: links(project)`,
+`parent: link(task)`, `due: date`, `priority: enum(low, normal, high)`, and `repeat` (RFC 5545
+RRULE). `## Log` is append-only.
+
+**Projects** have kinds `project` and `area`.
+
+**Workflows** declare `schedule` (`hourly`, `daily HH:MM`, `weekly <day> HH:MM`) and `steps`;
+which steps exist is the engine's business.
+
+**The journal**: `journal/` holds `entry` records of kinds `day` and `week`. A program that changes
+the vault SHOULD append `- HH:MM <operation> | [[slug]] | detail ^id` to the day's entry. A
+deletion's line includes the record's id (`… | id=pk_…`) for people to read; the machine record of
+deletions is the operation log (§16), which does not depend on this profile.
+
+## 20. Profile `obsidian`
+
+What a vault needs to work in Obsidian, every place where Obsidian behaves differently from PKF, and what
+other editors may rely on. Every rule here was tested in the real app (`proto/obsidian/`,
+`proto/real/obsidian-mac/`) on **Obsidian 1.14.4 and 1.15.1, both on installer 1.14.4, macOS desktop**,
+and on Obsidian 1.15.1 on an iPhone (`proto/real/iphone/`). A rule holds only for the versions it was
+tested on; the plugin gates automatic changes on app version, installer version and platform.
+
+**The editor and the file are two versions.** `Vault.process` reads the file on disk, not the editor:
+with unsaved text it saw none of it (0 of 30), and Obsidian merged its result into the editor character
+by character, garbling overlapping edits (30 of 30). Saving the open views of the file first made a
+precondition refuse every overlapping edit (40 of 40) and apply every other (40 of 40). An external
+rewrite merged with unsaved text 40 of 40 times; two panes on one file never diverged (240 of 240).
+`vault.modify` after a stale read lost the user's text 10 of 10 times once the editor had saved.
+
+**Writes Obsidian makes.**
+- Every Obsidian write re-serialises the whole header: flow lists become block lists, quotes change,
+  `12.50` becomes `12.5`, comments are dropped. Formatting-only rewrites keep the content hash (§7).
+- Properties, `processFrontMatter` and Bases cell edits change only the edited value; everything else
+  they rewrite is presentation-only.
+- **A rename in Obsidian** rewrites Markdown links, header links, canvas file and text nodes and
+  Excalidraw text elements, and does **not** rewrite `.base` files (12 of 12). It re-serialises every
+  record that links to the renamed file, so a non-portable number in one of them is corrupted (§5).
+  Canvas writes the canvas again about 500 ms after the rename. `Vault.rename` skips the Markdown link
+  updater but not Canvas's file-node update.
+- **Opening a canvas rewrites its bytes** (Obsidian's own indentation, no final newline), and moving a node
+  reorders the file; unknown keys survive. Excalidraw rebuilds its text elements from `## Text Elements`
+  when a drawing loads, so a rename that patches that section is complete once the scene reopens with the
+  new link.
+- Linter's default timestamp rule writes keys with spaces (`date created:`), which are not PKF keys, so
+  the record becomes unreadable. A Templater template that carries its own header replaces the record's id
+  when inserted.
+
+**Resolution differences.** Where PKF says `ambiguous` or `missing`, Obsidian picks or finds a file. Its
+rule, read from its resolver and matching every fixture:
+1. candidates are files whose name matches with JavaScript's `toLowerCase` (`.md` added where needed); a
+   unique name resolves directly;
+2. `./` and `../` links match an exact path only, and a `..` above the root is clamped to the root;
+3. a leading `/` is stripped, and an exact full path wins over everything, a same-folder file included;
+4. otherwise, files whose lowercased path **ends with** the link text, a plain string suffix not aligned
+   to path components (`[[ne/n9]]` reaches `only/one/n9.md`); among them, those under the linking
+   note's folder (a string prefix, subfolders included) first, then the shortest path; equal lengths fall
+   in an internal order that changed between versions;
+5. Markdown links use the same search, so `[m](dup1.md)` reaches a `dup1.md` in another folder.
+
+So Obsidian resolves what PKF reports missing: suffixes not aligned to a component, `../` above the root,
+Markdown links by file name, and bare links to folder-scoped names. Its case matching differs from PKF's
+full fold for `ß`/`ss`, ligatures and the Greek final sigma, and agrees for `İ`, `ı`, the Kelvin sign,
+NFC and NFD, and `Ä`. 41 of 70 fixtures agreed. The engine reports Obsidian's choice and writes path-form
+links wherever the two would differ. Obsidian does not resolve `[[alias]]`.
+
+**Bases.** A space hub's ` ```base ` block is evaluated by implementations in a portable subset (strings,
+portable numbers, booleans, bare dates and lists of these; datetimes compare as text); views outside it
+stay native and are reported as unavailable to other tools. Bases rows are files only.
+
+**The vault root.** Obsidian lists folders before files, so the plainkeep plugin opens `Home.md` on start.
+Hiding `plainkeep/` from the explorer is a reversible, CSS-only preference with a command to reveal it.
+Adding it to Obsidian's *Excluded files*, done only with the user's consent, removes it from search and the
+graph and demotes it in the quick switcher; **link suggestions, link resolution and backlinks are
+unchanged**.
+
+### 20.1 Other editors
+
+Part I's **safe-to-edit-anywhere** guarantee (§14) holds for every editor. What else each gives:
+
+| Editor | How it fits |
+|---|---|
+| Typora 1.10.9 (run, `proto/real/gui-editors/`) | Keeps every byte outside the edited block (line endings, a missing final newline, trailing spaces, quotes, header formatting, link style) and keeps extended attributes; rewrites a lone-CR file to LF without its final line break. Saves by replacing the file, with a transient `name~.md`; autosaves when it loses focus. **Overwrites an external change made less than about a second before its save without asking**; later, it asks to reload, and its *Revert* answer can move the typed text into macOS Versions, outside the folder. Wikilinks are plain text |
+| Cursor 3.24, VS Code family (Cursor run; VS Code not installed) | Keeps bytes and extended attributes and saves in place (the file is empty for under a millisecond); converts lone-CR files to CRLF. Refuses to save over any external change since its last read ("the content of the file is newer"); *Overwrite* drops the external change |
+| vim (Apple vim 9.1, run, `proto/real/git-vim/`) | Writes in place under every `backupcopy` setting, keeps `.name.md.swp` beside the file, and drops extended attributes on every save |
+| VS Code with Foam | A good Files editor: wiki, section and block links. Its own ambiguity rules can pick a different file, and generated link definitions must not override PKF identity (not run) |
+| iA Writer, Zettlr | Compatible Markdown and frontmatter; their link-style options change bytes, which the engine re-reads (not run) |
+| Logseq, Bear, Ulysses | **Conversions with a receipt** (not run) |
+| GitHub, MkDocs, Quartz | **Targets of the portable export** (§22), with links checked for case (`spelling-differs`) |
+
+---
+
+# Part III — Around the format
+
+## 21. Versions and transitions
+
+`<major>.<minor>` for Files and separately for each profile. From 1.0, minor versions only add. Before
+1.0 a minor version MAY move or rename, and lists how to migrate (§24).
+
+### 21.1 Transitions
+
+A **transition** changes many records' location or meaning at once: moving a collection between files
+and rows, renaming a type, upgrading the format or a profile. (A backup is not a transition: it changes
+nothing, §22.) A transition is a record in `plainkeep/transitions/<id>.md` plus `transition` operations in
+the log, and carries the new epoch, the inventory, the preconditions, the mapping and its coordinator.
+
+### 21.2 One lineage per vault
+
+- **Transitions form one chain.** Each names its **predecessor** transition and the **frontier** of
+  operations it was planned against. A member refuses to propose a transition while its predecessor has
+  anything in flight.
+- **Admission.** A proposal becomes the next transition when every member of its cohort (frozen when it is
+  planned) has promised it, each promise read back from that member's own log. A proposal whose cohort
+  lost a member that never promised is void and is planned again.
+- **Two proposals made offline**: an admitted proposal wins; otherwise the lower transition id wins. The
+  other coordinator withdraws and members promise again. In 0.7, two disconnected members could each
+  activate a different epoch-4 transition.
+- **A lost coordinator**: once it is retired (§16.1, which fixes its frontier), the lowest-named member of
+  the cohort becomes the successor and decides activation or abort **from published state only**.
+  Without a fixed frontier, a late decision of the old coordinator could contradict its successor.
+
+### 21.3 Phases
+
+1. **Plan**: scan every reference; check every precondition. A destination that exists is a refusal
+   before anything moves.
+2. **Stage**: write the new objects with no-replace; nothing staged is live. A format upgrade sets
+   `format: migrating`.
+3. **Activate**, on each member, only when it holds **every operation up to the frontier** and recomputes
+   the target state's digest. A file of the same id in the new projection does not count: its content
+   must be the transition's (in 0.7 a foreign file satisfied the inventory and was served). Late values
+   are imported before the member flips; which projection a member serves is its own durable state.
+4. **Retire the old projection** only after every cohort member acknowledged activation.
+5. For a format upgrade, **set the new `format` last**.
+
+**Late edits.** An edit made under an older epoch that arrives after activation is mapped and imported:
+an operation against the base it names; file bytes as a sibling that supersedes nothing.
+
+### 21.4 Abort, and carrier mode
+
+- Before anything was written under the new epoch, rollback restores every source and removes only what
+  the transition created, byte for byte. After that, an abort is itself a transition, decided by the
+  coordinator or its successor.
+- **Live transitions need values in the log**, because activation recomputes the target state. In
+  `files_sync: carrier` the bytes are not in the log, so transitions there are **conversions**: first an
+  exclusive cutover (the collection folder is renamed into a conversion area in one step), then export and
+  verification from the cutover copy, then the new projection; edits that arrive late come back as
+  siblings. Exporting first and cutting over second failed loudly under a steady writer in every trial;
+  cutover first converted 45 of 45 with nothing lost. During the cutover the collection is not visible in
+  editors.
+
+## 22. Mappings, exports and backups
+
+- **To OKF** (v0.3): `type` maps to `type`; review attestations map to verification events with their
+  projection digest, so a copied review is never presented as current for a changed record; citations
+  map to `sources`, with the target id; wikilinks become bundle-absolute Markdown links; `checked` +
+  `volatility` map to `stale_after`.
+- **JSONL**: one record per line, `{"header": {...}, "body": "...", "path": "..."}`, lines sorted by `id`.
+- **Bundles**: a zip or SQLite Archive holding records as files plus their assets.
+- **Three exports**, each with a restore test in the suite:
+  - **portable**: the records as a plain Markdown tree, table records included, wikilinks optionally
+    turned into relative Markdown links, which opens in any editor and renders on GitHub, MkDocs or
+    Quartz;
+  - **backup** (§22.1);
+  - **publish**: a chosen subset, rendered **from one pinned snapshot**. Publishing computes the
+    dependency closure (embeds, assets, canvas nodes and backgrounds, transclusions, query results,
+    header values, cached summaries) and re-checks the records it includes as well as those it excludes.
+    By default it is all or nothing: anything private in the closure refuses the whole publish, with the
+    path that reached it. Content that can emit references at render time (Dataview queries, Templater
+    templates, iframes) refuses the publish unless it is resolved first.
+
+### 22.1 Backups
+
+A backup is a **pinned, verified read**, not a transition: it changes nothing shared.
+1. **Pin** after the engine has caught up (its queue of observed changes drained), recording the index's
+   hash of every file and row, and the log frontier. Log pruning and custody release wait while the pin
+   exists.
+2. **Capture** every file, then verify each capture **against the pinned index hash**, not against the
+   file's size and timestamps: an in-place edit that kept the size and restored the modification time
+   passed 0.7's checks, and so did an append. Captures are content-addressed, so a retry reuses every
+   capture whose hash the new pin still names and re-reads only what drifted. Clones (`clonefile` on APFS)
+   make capture of large files instant; they are not a snapshot of the whole set.
+3. A bounded number of retries, then **a loud failure**. Never a silently inconsistent backup: in the
+   test, 240 backups under adversarial writers gave 209 consistent restores, 31 loud failures and no
+   silent inconsistency, against 27 silent ones in 120 under 0.7's rule. A vault with a constant external
+   writer needs that writer paused, or a volume snapshot, to back up.
+4. **The backup is published like a segment**: every captured file and directory fsynced, the attempt
+   folder renamed to its final name, the parent fsynced. Without those flushes a returned backup was
+   missing after a simulated power cut in 27 of 272 states, once present under its final name without
+   verifying; with them, in none of 861.
+5. The manifest separates user data, recoverable local state and machine credentials, with a checksummed
+   inventory in the manner of BagIt (RFC 8493). **A restore verifies the manifest first, starts a new
+   member identity, and restores no credentials.**
+
+## 23. The conformance suite
+
+Shipped with the format and normative.
+
+- **The Files conformance kit** (`proto/review4/files/kit/`): 1,340 vectors with expected outputs as
+  data, covering the header grammar (all 18 error codes), the canonical form, revisions and external ids,
+  name keys, link extraction and resolution, fragments, globs and adoption. Two independently written
+  implementations and a minimal standalone reader pass it; the standalone reader has no Markdown parser
+  and covers the 1,171 vectors that need none. The kit refuses to build unless both implementations agree
+  on every vector.
+- **Differential corpora**: 240,000 generated headers and 224,281 generated link cases with 0
+  disagreements between the two implementations; deliberately injected bugs (a quoting error, a broken
+  extraction, a case-sensitive `.md`) are caught.
+- **The pinned Unicode 15.0 table** for slug characters and case folding, and name vectors across scripts.
+- **Table vectors**: Appendix B as executable DDL, inbox requests with their expected outcomes, revision
+  and external-id vectors checked in two languages.
+- **Obsidian fixtures** (the `obsidian` profile): link resolution and write fixtures produced by the
+  Obsidian CLI on the version named.
+- **Histories** with their expected outcome: operation logs (forks, rewinds, carrier exclusions, phone
+  kills, compaction), transitions (offline rivals, lost coordinators, crashes at every phase), backups
+  under adversarial writers, canvas conflicts, review projections and drift cases.
+- **Export restore tests** for portable, backup and publish.
+- **Real-host records** (`proto/real/`), cited by the rules they ground: Obsidian write, rename and
+  resolution fixtures on 1.14.4 and 1.15.1; iPhone kill rounds; iCloud capability, exclusion, placeholder
+  and conflict probes; power-loss crash states replayed on ext4, XFS, btrfs, FAT32 and exFAT; git
+  scenarios; editor save races.
+- **To regenerate:** the kit's header vectors for lone-CR headers, and both Files implementations, follow
+  0.8's Appendix A H1; they change with 0.9's (W49) and are regenerated before 0.9 is final.
+
+The differential corpus checked in for 0.3 and 0.4 encodes older rules (6,066 accept or reject flips and
+2,041 revision changes against 0.8 on 40,000 documents); it is kept as history, and the kit replaces it.
+
+## 24. Changes from 0.8
+
+All of these come from the [real-world test run](../pages/21-real-world-tests.md) (`proto/real/`); the
+W-numbers name the findings.
+
+| Change | Evidence |
+|---|---|
+| Device state in a git checkout lives in `<git-dir>/plainkeep/`; the context id in `branch.<name>.plainkeepContext`, a detached HEAD's in the git directory, a rebase's in the branch being rebased (W37, W38) | `git clean -x` deleted `.plainkeep/` with no sign; a branch rename and every rebase step became a new context |
+| On iCloud, device state always lives outside the vault; exclusions only before the first upload (W22) | Excluding an uploaded folder deleted it from the server, 3 of 3 |
+| Whether a folder is replicated is asked of the system (W23); no database in a replicated folder (W24); no engine state on FAT32 or exFAT (W34); outside means the vault's volume (W21) | `~/Documents` was not synced but the path said "outside"; iCloud uploaded `-wal` mid-append; FAT and exFAT lost data under every power-loss variant; custody fails across volumes |
+| §14: scratch files are never records, and nothing acts on an empty or missing file until a settled re-read; extended attributes are never part of a record (W44, W47) | Typora parks the old bytes as `name~.md`; Cursor's file is empty for under a millisecond; vim dropped attributes 29 of 29 |
+| §16.3: iCloud's hidden conflict versions become siblings; `merge=union` unsupported (W26, W42) | A real iCloud conflict left no file in the folder; `merge=union` made valid records with the other side's header in the body |
+| §16.4: unreadable files and conflict markers are not absences; one item per episode; placeholders are present; no iCloud adapter; a rename event alone is never a delete (W25, W27, W41) | git conflicts and half-written files looked like absences; iCloud gives no actor and its trash is a rename |
+| §16.7: *durable* includes the directory sync; segments and checkpoint chunks written as `.part` (W14, W30, W32) | btrfs brought acknowledged steps back after power cuts; 23 kills on an iPhone never tore a final name |
+| §20: Obsidian's editor, renames, Canvas, Excalidraw, Linter, Templater, Properties, Bases and resolver as measured on 1.14.4 and 1.15.1; Excluded files still offers link suggestions (W1–W12) | Saving first turned 30 of 30 garbled merges into 40 of 40 clean refusals; 41 of 70 resolution fixtures agree |
+| §20.1: measured rows for Typora, Cursor and vim (W48, W49, W52) | Typora overwrote engine changes 24 of 24 within a second of its save |
+| §22.1: backups published with flushes; a restore verifies first (W33) | 27 of 272 crash states lost a returned backup; 0 of 861 with flushes |
+| Appendix A H1: a lone CR ends a line (W49) | Editors normalise lone-CR files, which under 0.8 had no header |
+
+**Migrating a 0.8 vault**: set `format: "0.9"` and the profile versions. Content hashes, revisions and
+records do not change. Device state moves where §3.2 now says (into the git directory in a git checkout;
+out of the vault on iCloud, on FAT32 or exFAT, or wherever the system reports replication), and the
+context id moves into git's config. A file with lone-CR line endings, which 0.8 reported as `no-header`,
+is now read as a record.
+
+## Changes from 0.7 (in 0.8)
+
+All of these answer the [fourth review](../pages/19-codex-review.md); the decisions and tests are in the
+[response](../pages/19-review-response.md) and `proto/review4/`.
+
+| Change | Evidence |
+|---|---|
+| **PKF Files closed**: Appendix A grammar, a purely lexical BARE rule, an AST link resolver, adoption as a state machine, glob precedence, symlink and volume policy; Part I shrinks; the conformance kit | 0.7 and its own codec disagreed on 19 header cases; the YAML-reader quoting rule wrote 8 values YAML 1.1 misreads; 10 link cases had no single answer. Two implementations now agree on 464,281 cases |
+| **Revision uses the slug as written (NFC)**; **one external-id formula** with a named claim (`claim-required`) | The same record had two revisions; the spec and the prototype computed two ids for one email |
+| **Carrier mode never turns absence into deletes**; carrier bytes never become log operations; bases only from integrated writers | A one-file exclusion produced a tombstone everywhere; 60 of 200 trials lost a value to an arrival logged as `put` |
+| **Operation uids** (dot + content hash), fork fencing, a machine-local marker, custody-based pruning, decoded-size chunks | Copied state made two valid chains that digests called equal; a phone's lost snapshot lost 250 of 250 rows |
+| **Retirement as a ceremony**; **one transition lineage** with admission, a tie rule and a successor; activation by recomputed target state, so live transitions only in managed mode; carrier conversion with cutover first | Two offline transitions both activated; a lost coordinator left nobody able to decide; 0.7's rules broke 154 of 300 random histories |
+| **Backups as pinned reads** verified against the index hash, content-addressed retries, new member on restore | 27 of 120 backups were silently inconsistent; now 0 of 240 |
+| **Tables as a narrow opt-in**, Appendix B as the complete schema, the inbox any SQL tool can use, tokens and status views, exact views, verification against the engine's own schema, repair | No SQL client could use 0.7's published inbox; a dropped guard survived recovery |
+| **Device state outside any folder a sync service replicates**; context id and lock key split | `~/Documents` and iCloud Drive cannot exclude `.plainkeep/` |
+| **Three named projections**; `vp2` and `ev2`; redaction and purge; canvases and drawings as whole documents | A nested claim changed without un-reviewing; 1,017 of 2,500 per-node canvas merges were invalid |
+| **Remote-capable modules get only public input**; revocations remembered outside the vault; publish from a pinned snapshot | Private text leaked through a "fresh instance"; a restore brought a revoked grant back |
+| The `obsidian` profile names the version it was tested on; Excluded files only with consent; other editors listed | 0.7 claimed a 1.15.1 run that did not happen |
+
+**Migrating a 0.7 vault**, as a transition in managed mode or a conversion in carrier mode:
+1. Set `format: migrating`.
+2. Recompute revisions with the slug as written; content hashes do not change.
+3. Tables: rebuild into the Appendix B schema; move `package` from headers into placement; record the
+   claim of every derived id (where the claim cannot be determined, keep the id and record it as explicit).
+4. Device state: move `.plainkeep/` outside the vault where a sync service cannot exclude it.
+5. Replace Canvas and Excalidraw node-level siblings with whole-document siblings.
+6. Keep `vp1` attestations (they count while §17.2's condition holds); write `vp2` on the next review.
+7. Set `format: "0.8"`.
+
+## Changes from 0.6 (in 0.7)
+
+All of these answer the [third review](../pages/17-codex-review.md); the decisions and tests are in
+the [response](../pages/17-review-response.md) and `proto/review3/`.
+
+| Change | Evidence |
+|---|---|
+| **One operation log** per member in `plainkeep/log/`, with dots, epochs, causal context and hash-chained segments; the deletion ledger and row segments are folded into it; delete names what it deletes, restore names the delete it undoes; peer repair of segments | A git branch switch logged 100 tombstones in 0.6, 0 in 0.7; a deliberate restore was blocked 50 of 50 times in 0.6, honoured in 0.7; 3,000 random histories with 0 violations |
+| **Absence is an observation**: deletes need a stable context, a complete inventory, every member's acknowledgement in carrier mode, and no folder or mass absence | A late rename lost 50 of 50 notes in 0.6; with a fixed settle time, still 3 of 3; with acknowledgement, 0 |
+| **Depth** decides what a copy shows | A typo fix went to a conflict copy in 67 of 200 trials in 0.6, in 0 of 200 now |
+| **Members** as records, retirement as an operation, rejoin as a new member; chunked snapshots with coverage; four save states | A phone that loaded an older image missed edits in 200 of 200 runs in 0.6, in 0 now |
+| **One transition mechanism** in `plainkeep/transitions/`: epochs, inventories, preconditions, mappings, per-member activation, acknowledged retirement, late edits as siblings, abort as a transition; backups as pinned generations | 0.6 overwrote an occupied destination, failed its own schema upgrade, and broke an invariant in 300 of 300 random histories; 0.7 broke none in 2,640, and backups restore consistently in 25 of 25 |
+| **Tables**: identity CHECK, engine name keys and one name registry, engine-only writes with an inbox for other tools, tokens with placement and epoch; `dirty`, `seq` and the external-edit trigger removed | 0.6's index refused allowed names and accepted colliding ones; a key change went unnoticed; two imports of one email made two records |
+| **Name scopes** (`names: vault \| folder`), packages with members, adopted folders, assets in their owner's scope, `needs-path`, stable path values, path limits, Unicode 15.0 pinned for characters too | 24 collision pairs agree with the Mac's disk; two books can each have an `introduction` |
+| **Deterministic ids** for records from other systems | Two offline imports of one email make one record |
+| **Sections defined as a function**; citations carry the target id and a selector; corrections and redactions as new lines; drift classes | The prototype and the spec disagreed on one section in 0.6; two implementations agree on 6,000 documents now |
+| **Reviews as attestations** over a fixed projection `vp1`; `verified_rev`, `verified_by` and `verified_at` retired | In 0.6 a record went stale the moment it was verified |
+| **Provenance written by the kernel**; grants checked at dispatch with epochs; publish all-or-nothing over the dependency closure | A queued call ran after a revocation, and publishing leaked three private items in 0.6 |
+| **PKF Files** as the small core; `tables`, `replication` and `obsidian` as profiles; PKF's own header grammar; CommonMark 0.31.2 | The review: a smaller standard an independent reader can implement |
+| `plainkeep/ledger/`, `plainkeep/sync/` and `plainkeep/open/` removed; `members/`, `transitions/` and `log/` added; device state keyed by context | One log, explicit members and transitions; no row drafts in the shared tree |
+
+**Migrating a 0.6 vault** is itself a transition (§21):
+1. Set `format: migrating`; add `epoch: 1` and the 0.7 profile versions.
+2. Write one member record per replica id found in `plainkeep/sync/` and `plainkeep/ledger/`.
+3. Convert each ledger line into a `delete` operation and each sync segment into log operations,
+   re-chained per member; then remove `plainkeep/ledger/` and `plainkeep/sync/`. Commit any open
+   checkout in `plainkeep/open/` and remove the folder.
+4. Rebuild each table with the 0.7 schema: drop 0.6's trigger before the rebuild, compute `name_key`
+   and `scope_key`, create `pk_names` and `pk_inbox`, and install the guard.
+5. Contracts: `qualified_names: true` becomes `names: folder`; a `path` that uses `{kind}` needs
+   `kind_fixed: true` or a path change, which is part of the same transition.
+6. Evidence: each `pin:` is checked with 0.6's function; where it still matches, the line is rewritten
+   as `cite:<target id>/<selector>` with 0.7's function; where it does not, it is kept and reported
+   as drift. `verified_*` keys are read as one legacy attestation until the next review.
+7. Set `format: "0.7"`.
+
+Content hashes change only for the manifest, contracts that change, and records whose evidence lines
+are rewritten.
+
+## Changes from 0.5 (in 0.6)
+
+All of these answer the [second review](../pages/15-codex-review.md); the tests are in
+`proto/review2/`.
+
+| Change | Evidence |
+|---|---|
+| `files_sync: carrier \| plainkeep`: one owner for file records; rows and the ledger always travel as segments; echo detection; carrier conflict files become siblings | Carrying files both ways broke an invariant in 497 of 900 random histories; with one owner, 0 of 2,400 |
+| Deletion ledger in `plainkeep/ledger/`; files equal to a known revision are not resurrected and do not beat a delete; explicit restore, revert and retirement; a scan before each exchange | Without a ledger a restored note came back on all 3 replicas; with it, none did. Deletes made while the engine was off were missed until the scan was added |
+| Saving resolves nothing; explicit resolve with the siblings seen; 16-hex sibling ids extended on collision; the shown body is the one that superseded the previous; coupled units; validation after merge; canvas order as a register | Two real bodies share the 8-hex prefix `997eec9e`. Per-field merge paired a body with another editor's seal in 200 of 200 trials. 2,400 random histories passed |
+| Segments written aside and renamed; snapshots keep the previous generation; dead replicas can be retired | Written in place, 2 of 155 kill points diverged. With a dead replica, compaction never finished |
+| Unicode slugs (L, Mn, Mc, Nd, two joiners, two separators) pinned to Unicode 15.0; full case folding; Windows device names and unsafe characters invalid; confusable warnings; `qualified_names`; `ambiguous` as a result; releasable aliases; no double hyphen | 20 valid and 36 invalid vectors across 9 scripts. `Äpfel`/`äpfel` and `ß`/`ss` collide, as they do on disk |
+| Evidence pins and `citation-drift`; `verified_rev` without append-only sections; ids on append-only lines; heading renames rewrite evidence | A set merge dropped one of two identical lines. Without excluding evidence, every new line voided a review |
+| Synced module requests grant nothing; sensitivity propagates to everything derived | A 480-row truth table |
+| Table authority in `pkf_meta` with a generation; a `seq` column; the trigger also watches `slug` and `path`; derived row paths | A path-only SQL edit left `dirty = 0`; relocation was tested over 1,240 crash and edit cases |
+| Profile versions, the write fence, `format: migrating`, migration plans, `unmanaged` globs, three exports | A naive type rename left 10 unresolved links; the plan left 0 and rolled back byte for byte |
+| Conformance classes Files and Tables | A reader without SQLite can conform |
+
+**Migrating a 0.5 vault**: set `format: "0.6"` and the profile versions, and add `files_sync`.
+Nothing moves, and no record's content hash changes. Conflict copies named with 8 hex characters are
+renamed with 16.
+
+## Changes from 0.4 (in 0.5)
+
+| Change | Why |
+|---|---|
+| All of the format's own files move into two root folders: `plainkeep/` (shared by every copy) and `.plainkeep/` (this device only). New files follow the same rule | The root of the vault, which Obsidian's file explorer shows, held up to five system items beside the user's folders |
+| The manifest moves from `vault.md` to `plainkeep/vault.md` | It must reach every copy, and Obsidian Sync never syncs dot-folders, so it cannot be hidden; it does not need to be at the root |
+| `_sync/` becomes `plainkeep/sync/`; `_open/` becomes `plainkeep/open/` | Both must be visible to Obsidian and carried by Obsidian Sync. A name starting with `_` sorted above every other folder in Obsidian's explorer, which compares names with Unicode collation (punctuation and symbols first) |
+| `vault.sqlite` moves to `.plainkeep/vault.sqlite`; the engine's `.pk/` becomes `.plainkeep/engine/` | Both belong to one device. Obsidian Sync now skips the database without any setting |
+| Only the root folder name `plainkeep` is reserved; slugs may use it | Users keep every ordinary name for their own folders and records |
+| The linking type `map` (folder `maps/`) is renamed `hub` (`hubs/`); its kinds are unchanged | "Map" also means a geographic map, and a format-owned `map` type would block that word from every vault. "Hub" is the network-science and link-analysis term for a node valued for its outgoing links, and Zettelkasten's "hub note". `map` and `maps/` are now free |
+| `Home.md` is the only file at the root | Obsidian lists folders before files, so no file name can put Home at the top; the plugin opens it instead (engine r5) |
+| A vault is found by `plainkeep/vault.md` | The manifest moved |
+| Before 1.0 a minor version may move things | 0.5 does |
+
+**Migrating a 0.4 vault**: move `vault.md` to `plainkeep/vault.md` and set `format: "0.5"`; move
+`maps/` to `hubs/` and change `type: map` to `type: hub` there, in `Home.md`, and in `types/map.md`
+(renamed `types/hub.md`); move `_sync/` to `plainkeep/sync/`; delete `_open/` after committing any
+open checkouts; move `vault.sqlite` and its companions into `.plainkeep/`, and `.pk/` to
+`.plainkeep/engine/`. Links do not change; hubs' hashes change with their `type` line.
+
+## Changes from 0.3 (in 0.4)
+
+All of these come from the [verification run](../pages/11-verification-run.md).
+
+| Change | Evidence |
+|---|---|
+| Character rules: ASCII whitespace, digits and case; raw control characters and lone surrogates in a header are errors; DEL escaped | Python and JavaScript codecs disagreed on 9,137 of 146,885 random documents; 0 after the rules |
+| Non-portable numbers (beyond 2^53, or more than 15 significant digits) MUST be quoted strings; `number` accepts them | Obsidian corrupted `12345678901234567890` on a rename in records nobody opened |
+| Bare `yes`/`no`/`on`/`off` are strings; Obsidian's header rewrites are expected and are not changes | Obsidian writes `yes: yes`; all 6 rewritten headers parsed, with hashes unchanged |
+| Engines never rewrite a file only to restore canonical bytes | It fights the editor and Obsidian |
+| Fenced blocks are opaque | OCR text with `# ` and `^t0001` created phantom headings and anchors in three readers |
+| Markdown links and header wikilinks count as links | Obsidian counts both; the prototype did not (51 against 50 edges) |
+| Renames rewrite links everywhere, including `.base` files; aliases are a fallback that reports `stale-link` | Obsidian leaves `[[old-slug]]` unresolved and does not update `.base` files |
+| Canvases compared and merged as parsed JSON keyed by node id | Obsidian reformats and reorders on save, keeping unknown keys |
+| Excalidraw behaviour specified | The plugin keeps the header and our sections, and adds `# Excalidraw Data` |
+| Portable Bases subset; `_open/` (now `plainkeep/open/`) excluded; table collections never in Bases | Bases sorts big integers wrongly, shifts `Z` datetimes, lists `_open/` files, and has file rows only |
+| Never seal derived text; provenance keys; re-extraction rule; transcript anchors | Different extractors differ in their bytes; reruns of the same one are identical |
+| Deletions take dots; random sessions; version vectors as ranges; digest check after exchange | Two-machine test: invisible deletes, silent loss with a reused session |
+| Values ordered by canonical rendering; conflict copies get `<id>--<hash8>` | List values and mixed types crashed the prototype |
+| NFC names | An NFD name deleted a record's own file on APFS |
+| The exchange folder `_sync/` (now `plainkeep/sync/`) with immutable per-copy segments; `vault.sqlite` never synced as a file | Obsidian Sync and iCloud keep the last modified copy, and iOS cannot rewrite a file atomically |
+
+## Changes from 0.2 (in 0.3)
+
+| Change | Why |
+|---|---|
+| Core and profiles | Rules 1-17 mixed serialization fixes with media and replication choices (review) |
+| A precise header grammar, errors listed | "YAML restricted to flat keys" left ambiguous inputs (review) |
+| Canonical form independent of contracts; key order fixed then alphabetical | A contract edit changed every hash (review) |
+| Exact decimal numbers; date-like strings; quoting rule covers YAML number and boolean forms | Distinct integers collided through floats (review, reproduced) |
+| Revision = slug + content hash | A rename kept the content hash (review) |
+| The table encoding, generated columns, dirty flag, links derived | Database storage as a first-class encoding; stale denormalised columns (review) |
+| `storage` per type; manifest, Home, types and maps always files | Bootstrap without the database |
+| Assets, twins, `file` datatype, unique asset names, JSON Canvas part links | Media fit test |
+| Kind-scoped properties, slug suffixes, block anchors | Media fit test |
+| Seals name their sections in the record; file links inside them hashed by content; a missing section breaks the seal | Rename broke seals; deleting a section evaded them (review, reproduced) |
+| Aliases reserve slugs; cited records are never deleted; slug collisions after merge are reported | Links could silently retarget (review) |
+| Link resolution is Obsidian's; packages linked as `folder/MAIN` | Package links did not match Obsidian (review) |
+| Replication: register semantics, deterministic conflict copies, deletions in the journal | "Each copy keeps its own version" let copies diverge (review) |
+| Evidence must name a heading or block | Anchorless citations were accepted (review, reproduced) |
+| `sensitivity`, `external_ids` | Module data grants; connectors (review) |
+| Manifest example says `0.3`; Core conformance requires `id` | 0.2 contradicted itself (review) |
+| Tag rule is SHOULD NOT | Plugins write tags |
+
+## Appendix: the standard type library
+
+Shipped as profiles, optional to adopt:
+
+| Profile | Types |
+|---|---|
+| `knowledge` | `note`, `report`, `hub`, `source`, `capture`, `person`, `company`, `book`, `tool` |
+| `media` | `drawing`, `canvas`, `dataset`, `meeting` |
+| `work` | `task`, `project`, `entry`, `workflow`, `prompt`, `skill`, `agent`, `instruction` |
+
+Built into Part I: `vault`, `type`, `hub`, `member` and `transition`.
+
+A vault MAY add, rename or drop types; the format is the contract mechanism, not the list.
+
+## Appendix A. The PKF Files grammar (normative)
+
+This appendix is normative for Part I. It is the text the two reference implementations, the
+differential corpora and the conformance kit in `proto/review4/files/` were built from. D- and G-numbers
+refer to decisions and closed gaps recorded in `proto/review4/files/RESULTS.txt`.
+
+Notation: PEG-style. `/` is ordered choice, `*` `+` `?` as usual, `!x` negative look-ahead, `&x` positive
+look-ahead, `'c'` a literal character, `U+XXXX` a code point. All matching is on Unicode code points of
+the decoded text. There are no regular-expression classes: every class is listed.
+
+```
+WS      = U+0020 / U+0009                       ; the only whitespace (D1)
+DIGIT   = '0'..'9'                              ; ASCII only
+ALPHA   = 'A'..'Z' / 'a'..'z'                   ; ASCII only
+CTRL    = U+0000..U+0008 / U+000A..U+001F / U+007F   ; TAB is not CTRL
+```
+
+
+### H. The header
+
+#### H1. Bytes, lines and delimiters
+
+1. The file is decoded as UTF-8. Any invalid sequence (including encoded surrogates and overlong forms)
+   is the error `encoding`.
+2. One U+FEFF at the very start is removed. Any other U+FEFF is an ordinary character.
+3. The text is split into **lines** at every CRLF, every LF and every CR that is not followed by LF. A
+   line's **terminator** is that CRLF, LF or CR. The last line has no terminator when the text does not
+   end with one. A **line's content** is the line without its terminator. (0.8 treated a lone CR as
+   content, so a file with lone-CR line endings had no header until an editor normalised it; 0.9, W49.)
+4. **Opener.** Line 0 must have content exactly `---` and a terminator. Otherwise: `no-header`.
+   (`---` alone with no LF, `--- `, `----` and an empty file are `no-header`.)
+5. **Closer.** The first line i >= 1 whose content is exactly `---`. It may be the last, unterminated
+   line (a header-only file without a final LF is valid, D2). If there is none: `unclosed-header`.
+6. **Header lines** are lines 1 .. i-1. **Body** is all text after the closer's terminator; it is the
+   empty string when the closer has no terminator.
+
+```
+document    = BOM? "---" EOL header-line* "---" (EOL body / EOF)
+EOL         = U+000D U+000A / U+000A / U+000D
+header-line = !("---" (EOL / EOF)) line-content EOL
+```
+
+#### H2. Error precedence
+
+Errors are found in this order, and the first one found is the result (code + line number, line 0 being
+the opener):
+
+1. `encoding`
+2. `no-header`
+3. `unclosed-header`
+4. header lines **in file order**; within one line, in this order:
+   a. `control-char`: the line content contains a CTRL character;
+   b. line classification (H3): `stray-line`, `bad-key-line`;
+   c. `duplicate-key`;
+   d. the value, scanned left to right (H4-H6); the first problem met is the error.
+
+A reader MUST NOT guess at an erroneous record: it reports `code` and `line` and leaves the bytes alone.
+
+#### H3. Line classification (in this order)
+
+1. **Blank**: the content is empty or only WS. Ignored.
+2. **Comment**: after any leading WS, the first character is `#`. Ignored.
+3. **Item**: the content is `WS* '-'` followed by WS or the end of the content. (Zero-indented items
+   `- a` are items, D3.) An item is valid only while a **block list is open**; otherwise `stray-line`.
+4. **Indented other**: the content starts with WS and is not blank, comment or item: `stray-line`.
+5. **Key line**: `KEY ':' (WS / end)`, where `KEY = ('_' / ALPHA) ('_' / '-' / ALPHA / DIGIT)*`.
+   Anything else is `bad-key-line` (this includes `key:value`, `key :`, `Kéy:` and a column-0 `-x`, D4).
+   A key seen before is `duplicate-key` (case-sensitive).
+
+A key line **closes** any open block list. If its value is *empty* (H4 form E) it **opens** a block list
+for that key. Blank and comment lines never close a list. A key whose list received no items is `null`.
+
+#### H4. Values: which form
+
+`V` is the rest of the key line after `':' WS*`, or of the item line after `'-' WS*`. The first matching
+form is used.
+
+| Form | Test on V | Context |
+|---|---|---|
+| E empty | V is empty, or V starts with `#` (it is preceded by WS or by the `:`/`-` and WS) | key: null or list opener; item: `null-list-item` |
+| Q double-quoted | V starts with `"` | all |
+| S single-quoted | V starts with `'` | all |
+| W bare wikilink | V starts with `[[` and `WIKI` matches at the start of V, followed by `TAIL` | key, item |
+| L flow list | V starts with `[` | key only; in an item: `nested-list` |
+| P plain | anything else | all |
+
+```
+WIKI  = "[[" (!('[' / ']' / ',') CHAR)+ "]]"           ; CHAR = any non-CTRL character
+TAIL  = WS* END / WS+ '#' CHAR*                          ; END = end of the line content
+```
+
+If V starts with `[[` but W does not match, a key value falls through to L (and then usually
+`nested-list`); an item value is `nested-list`. `[[a]]` alone is the **string** `[[a]]`, never a list
+holding a list (D5). `[[a, b]]` is not W (a comma) and is therefore `nested-list` (0.7 rule kept).
+
+#### H5. Scalars
+
+**Q, double-quoted** (JSON string syntax, with a raw TAB allowed, D6):
+
+```
+dq      = '"' (dq-char / escape)* '"'
+dq-char = !('"' / '\' / CTRL) CHAR            ; TAB is allowed raw
+escape  = '\' ('"' / '\' / '/' / 'b' / 'f' / 'n' / 'r' / 't' / 'u' HEX HEX HEX HEX)
+HEX     = DIGIT / 'A'..'F' / 'a'..'f'
+```
+
+- A `\` followed by anything else, or a missing closing `"`: `bad-double-quoted`.
+- `\uD800`-`\uDBFF` must be followed immediately by `\uDC00`-`\uDFFF` (the pair is one code point);
+  a high escape without that, or a low escape alone: `lone-surrogate`. Scanning is left to right: the
+  first problem decides between `bad-double-quoted` and `lone-surrogate`.
+- After the closing quote (key or item context): `TAIL` must follow, else `text-after-quoted`.
+- A high escape not followed by `\u` + a low escape is `lone-surrogate` even when what follows is
+  itself malformed or the end of the value (`"\uD800\uZZ"`, `"\uD800`): the problem is met at the
+  high escape (B's G-H2).
+
+**S, single-quoted**: `"'" ( "''" / !"'" CHAR )* "'"`; `''` is one `'`. PEG semantics: no
+backtracking, so `'task''` is unterminated (`bad-single-quoted`), not the string `task` plus a stray quote
+(a backtracking regex reads the latter; the kit reader had this bug until a vector caught it). A missing closing quote:
+`bad-single-quoted`. Then `TAIL`, else `text-after-quoted`.
+
+**W, bare wikilink**: the value is the string `[[T]]` exactly as written.
+
+**P, plain** (key and item context): the text up to (not including) the first `#` that is immediately
+preceded by WS, with trailing WS removed. Call it `s` (never empty here). Checks, in order:
+
+1. first character is one of `{ } [ ] , & * ! | > % @` or a backtick, or, for a flow-list item, `#`:
+   `not-flat-scalar` (D7; amendment A2: `[#a]` is an error, as in YAML, not the string `#a`);
+2. `s` is `-`, `?` or `:`, or starts with one of them followed by WS: `not-flat-scalar`;
+3. `s` contains `:` followed by WS, or ends with `:`: `not-flat-scalar` (a nested map in YAML);
+4. typing, case-sensitive:
+   - `~`, `null`, `Null`, `NULL` -> null (`null-list-item` inside a list);
+   - `true`, `True`, `TRUE` -> true; `false`, `False`, `FALSE` -> false;
+   - `NUMBER = '-'? ('0' / '1'..'9' DIGIT*) ('.' DIGIT+)?` -> the number (exact decimal);
+   - anything else -> the string `s`.
+
+Typing never applies to Q, S or W: `"12"` is a string.
+
+#### H6. Flow lists (form L, key context only)
+
+Scanning starts after the `[`. "Skip WS" means skip SP and TAB.
+
+```
+loop:
+  skip WS
+  END            -> unclosed-list
+  ']'            -> if the previous token was ',' and no item preceded it: empty-list-item
+                    (that is `[,]`); otherwise the list ends (a single trailing comma is allowed, D8)
+  ','            -> if no item since the last ',' (or since '['): empty-list-item
+  '"'  -> Q ; "'" -> S
+  '[' and WIKI matches here -> W
+  '[' / '{' / '}' -> nested-list
+  otherwise plain item: scan to the first of ',' ']' '[' '{' '}' END, or '#' preceded by WS
+       stopped at '[' '{' '}'        -> nested-list
+       stopped at '#' after WS       -> comment-in-flow-list
+       stopped at END                -> unclosed-list
+       item = scanned text with trailing WS removed; apply P checks 1-4 -> not-flat-scalar / null-list-item
+  after a Q, S or W item: skip WS; then ',' or ']' continue;
+       END -> unclosed-list; '#' (after WS) -> comment-in-flow-list; anything else -> text-after-quoted
+after ']': the rest must be TAIL, else text-after-list
+```
+
+A plain item is checked when it ends (at its `,` or `]`), so `[a: b, {` is `not-flat-scalar` and
+`[a, {` is `nested-list`. A flow list never spans lines (D9). After a W item the error code is
+`text-after-quoted` too. "`#` preceded by WS" tests the character just before the `#` in the line, so
+`[ #a]` is `comment-in-flow-list` and `[#a]` is `not-flat-scalar` (A2).
+
+#### H7. The value model
+
+`string | number | true | false | null | list of (string | number | true | false)`. Numbers are kept as
+exact decimal text. Lists never hold null or lists.
+
+#### H8. Error codes (closed set)
+
+`encoding no-header unclosed-header control-char stray-line bad-key-line duplicate-key
+bad-double-quoted lone-surrogate bad-single-quoted text-after-quoted text-after-list unclosed-list
+nested-list empty-list-item null-list-item comment-in-flow-list not-flat-scalar`
+
+
+### C. Canonical form, content hash, revision, external id
+
+#### C1. Document
+
+```
+canonical = "---" LF (key-line LF)* "---" LF (LF body-text)?
+key-line  = KEY ':' (' ' rendered)?          ; null renders as nothing: `key:`
+```
+
+Key order: `type`, `id`, `title`, `kind`, `status` (those present), then the rest in ascending code-point
+order.
+
+#### C2. Values
+
+- null: `key:`; booleans: `true`, `false`; list: `[` items joined by `, ` `]`, empty list `[]`.
+- number: no leading `+` (none can occur), fractional trailing zeros removed, a `.` with no digits after
+  it removed, `-0` -> `0`.
+- string: **bare** when BARE(s) holds, else double-quoted (C3).
+
+**BARE(s)**, purely lexical (D10). All of:
+
+1. `s` is not empty;
+2. `s` contains none of QCHARS: U+0000..U+001F, U+007F, U+0080..U+009F, U+2028, U+2029, U+FEFF,
+   U+FFFE, U+FFFF;
+3. the first and the last character are not in EDGE: U+0009, U+0020, U+00A0, U+1680, U+180E,
+   U+2000..U+200A, U+202F, U+205F, U+3000;
+4. then: if `s` matches DATE or DATETIME, BARE holds;
+   ```
+   DATE     = D D D D '-' D D '-' D D                       ; D = DIGIT
+   DATETIME = DATE 'T' D D ':' D D (':' D D ('.' D+)?)? ('Z' / ('+' / '-') D D ':' D D)?
+   ```
+5. otherwise all of:
+   - `s` contains none of `: # [ ] { } , & * ! | > ' " % @` and backtick;
+   - the first character is not a DIGIT and not one of `- ? + . ~`;
+   - `s` with A-Z mapped to a-z is not one of `true false yes no on off y n null = <<`.
+
+No clause refers to what a YAML reader would do. Every YAML 1.1 and 1.2 number, timestamp, `.inf` and
+`.nan` starts with a digit, a sign or a dot, so clause 5 covers all of them without listing them.
+
+#### C3. Double-quoted output
+
+`"` then each character: `"` -> `\"`, `\` -> `\\`, U+0008 -> `\b`, U+000C -> `\f`, LF -> `\n`, CR -> `\r`,
+TAB -> `\t`, any other QCHARS character -> `\u` + 4 lowercase hex digits; every other character raw.
+Then `"`.
+
+#### C4. Body
+
+1. Every CR LF becomes LF, **and so does every other CR** (amendment A1: PKF 0.7 kept a lone CR, so a
+   body ending in a lone CR became CR LF after the final LF was added, and the canonical form was not a
+   fixed point; CommonMark already treats a lone CR as a line ending).
+2. Split at LF into lines. A line is **blank** if it is empty or only WS.
+3. Remove blank lines from the start and from the end (D11).
+4. If no line is left, the body is empty and the canonical form ends after the closing `---` LF.
+   Otherwise: LF, the lines joined with LF, LF. No Unicode normalisation; everything else byte for byte.
+
+#### C5. Hashes and ids
+
+- content hash = lowercase hex SHA-256 of the UTF-8 canonical form.
+- revision = lowercase hex SHA-256 of UTF-8( NFC(slug as written) + LF + content hash ) (R21, D12).
+- external id = `pk_` + the first 20 characters of lowercase RFC 4648 base32 (no padding) of
+  SHA-256( `pkf-external-id/1` 0x00 vault-id 0x00 claim ). The **claim is named by the connector at
+  ingestion**; there is no default ("smallest pair", 0.7's rule, gave two ids when devices had seen different aliases). external_ids without a claim and without an explicit id is `claim-required`.
+  claim = system `:` id split at the first `:`; system matches `[A-Za-z0-9][A-Za-z0-9.+_-]{0,63}` and is
+  ASCII-lowercased; id is 1..1024 UTF-8 bytes, byte-exact (no folding, no NFC), without U+0000; the vault
+  id is non-empty without U+0000 (else `bad-vault-id`, checked first). Anything else is `bad-external-id`;
+  a claim not among the record's external_ids is `claim-not-in-external-ids` (D13). Vectors:
+  `kit/vectors/external_id.json` (the tables profile's 13 id vectors imported, plus ingestion and refusal cases) and
+  `revision_vectors.json` (copied from `proto/review4/tables/`).
+
+
+### N. Names
+
+`name_key(s) = NFC( fold( NFD(s) ) )`, fold = Unicode 15.0 full case folding from the pinned table
+(`casefold_pinned.json` in the conformance kit). A path key is the path with every component name-keyed. Order: the
+input may be in any normalisation form; NFD first, then fold, then NFC (D14).
+
+
+### L. Links
+
+#### L1. Where links are (AST)
+
+The body is parsed as **CommonMark 0.31.2** with two inline extensions, WIKILINK and EMBED, tried at a
+`[` (resp. `!`) **before** the link and image rules. Constructs CommonMark tries first at an earlier
+position (code spans, autolinks, raw HTML, backslash escapes, entity references) win by position, as in
+CommonMark: scanning is left to right.
+
+```
+WIKILINK = "[[" T "]]"          EMBED = "![[" T "]]"
+T        = (!('[' / ']' / '`' / LF / CR) CHAR)+       ; no backtick, no line ending (D15)
+```
+
+- A `[` preceded by a backslash escape is text: `\[[a]]` is not a wikilink.
+- A wikilink can appear inside the text of a Markdown link (`[see [[a]]](b.md)` gives two
+  occurrences: the link to `b.md` and the wikilink `a`).
+- `[[a]](b.md)` is the wikilink `a` followed by the text `(b.md)`.
+
+For the CommonMark parse, CR LF and a lone CR are line endings (B's G-L1); tabs in block indentation
+expand to the next multiple of 4 columns (G-L21). A link whose destination is empty (`[t]()`, `[t](<>)`,
+`[x]: <>`) is consumed as a link, so its text is not re-scanned, but it is not an occurrence (G-L20). A
+full reference with a blank label (`[x][ ]`) is not a link and does not fall back to a shortcut (G-L16).
+
+Link **occurrences**, in this order:
+1. header string values (scalars, and list items in order) whose whole text matches WIKILINK below
+   (`source: "[[x]]"`, `related: ["[[a]]", "[[b]]"]`), in file order of the keys. The body's WIKILINK
+   grammar applies, so a header string `[[a`b]]` (valid as header form W) is not an occurrence (G-L18);
+2. body occurrences in document order of their opening character: WIKILINK, EMBED, Markdown inline
+   links and images, full/collapsed/shortcut reference links and images. A reference definition is not
+   an occurrence; a definition that no link uses is ignored. Text inside fenced or indented code, code
+   spans, autolinks and raw HTML (inline or block) is never a link.
+
+For a Markdown link or image, the **destination** is the CommonMark destination after backslash
+escapes and entity references are decoded (no percent-decoding yet, no URL normalisation). Reference
+labels are matched by: trim SP/TAB/LF, collapse each run of them to one space, then the pinned full
+case fold, code point by code point, with no normalisation (D16, G-L16; CommonMark says "Unicode case fold"; markdown-it and commonmark.js use
+`toLowerCase().toUpperCase()`, which differ for U+0131 and U+0130). The first definition of a label wins.
+
+#### L2. Wikilink text
+
+`T` is split: **label** after the first `|`; if the text before that `|` ends in `\`, that `\` is
+dropped (the table-cell escape `[[a\|b]]`, D17). The rest is split at the first `#` into **path** P and
+**fragment** F. P is trimmed of WS. No escapes, entities or percent-decoding apply to wikilink text (D18).
+
+#### L3. The inventory
+
+Resolution works on an inventory of entries, each with a vault-relative NFC `path` and, for entries in
+the name registry, a **scope**: `""` for the vault scope, else the folder path of its folder scope (the
+record's own folder for `names: folder` types and adopted files, the package folder for package
+members; a twin has its owner's scope):
+
+| kind | in name registry | matched by |
+|---|---|---|
+| `record` (managed or enrolled adopted) | yes, by slug, scope `vault` or `folder` | names and paths |
+| (package main file) | its registry name is the entry's `name`, the package folder name, not `MAIN` (A3) | `[[book-a]]` by name, `[[book-a/MAIN]]` by path |
+| `unenrolled` (adopted, discovered, no id yet) | yes, as a pending name | names and paths; result carries `not-enrolled` |
+| `asset` | yes, by file name, scope `vault` or `folder` | names and paths |
+| `alias` (of a record) | yes, in the record's scope; its path is `<record folder>/<alias>` | names and wikilink paths |
+| `unmanaged` file | no | Markdown paths and root-anchored wikilinks only (`unmanaged-target`) |
+| `symlink`, `other-volume` | no | never: `missing` with that reason |
+
+A record's (or unenrolled file's) **name path** is its path without a final `.md` (ASCII
+case-insensitive); an asset's is its full path; an unmanaged, symlink or other-volume entry uses the
+record rule when it ends in `.md`, else its full path (G-L3). Only `record` entries contribute aliases
+(G-L2). An entry without `scope` is in the vault scope. A source's own scope counts only when the source
+is a registry kind (G-L4). Scopes are compared by path key (A4).
+
+#### L4. Wikilink resolution
+
+Let P' = P with a final `.md` removed (ASCII case-insensitive). Then, in this order:
+
+1. P empty: a link to the **source record itself** (status `self`), fragment checked against it.
+2. P starts with `/`: **root-anchored**. The rest, split at `/`, must have no empty, `.` or `..`
+   component (else `missing bad-path`). Candidates: entries whose name path key equals the key of P'
+   (unmanaged files included, warning `unmanaged-target`).
+3. P starts with `./` or `../`: **source-relative**. Leading `.`/`..` components are applied to the
+   source's folder; a `..` above the vault root is `missing outside-vault`; `.`/`..` after a normal
+   component, or an empty component, is `missing bad-path`. Then as root-anchored.
+4. P contains `/`: **suffix path**. No empty, `.` or `..` component (else `missing bad-path`).
+   Candidates: every entry whose name-path key equals the key of P' or ends with `/` + key of P'
+   (component-aligned). **There is no precedence between a full match and a suffix match** (D19).
+5. Otherwise a **bare name** K = name_key(P'):
+   - Ss = when the source itself has a folder scope S: registry entries whose scope has the same
+     **path key** as S (A4) and whose registry name has key K. One distinct target in Ss: resolved (a name in one's own folder scope is
+     unique there, so nothing created elsewhere can take it, D30). Several: `ambiguous`. None: go on;
+   - Vv = vault-scope registry entries with key K (records, unenrolled, assets, aliases);
+   - Ff = folder-scope registry entries whose last name component has key K.
+   - one distinct target in Vv: resolved; warning `stale-link` if only an alias matched,
+     `shadows-folder-scoped` if Ff is not empty;
+   - two or more distinct targets in Vv: `ambiguous` (a live slug and another record's alias are both
+     candidates: no alias precedence, D20);
+   - none in Vv, some in Ff: `missing needs-path`, hints = Ff paths;
+   - none: `missing no-such-name`.
+
+For 2-4: one distinct target: resolved (`stale-link` if only through an alias); several: `ambiguous`
+with the sorted candidate paths; none: `missing no-such-path`, or `missing symlink` / `missing
+other-volume` when such an entry matches by the same rule (key equality, plus component-aligned suffix
+for 4; the first in inventory order decides, G-L8). Root-anchored and source-relative forms include
+unmanaged files (G-L6); suffix and bare forms never do. Path checks run in one left-to-right pass and the
+first problem wins (`../../x//y` from a root-level source is `outside-vault`, G-L7). `stale-link` and
+`not-enrolled` apply in every step; `shadows-folder-scoped` only to a resolved Vv result, never to an
+ambiguous one (G-L5, G-L9). Candidates and hints are distinct target paths (an alias contributes its
+record's path), sorted by code point. A final `.md` is removed only when something remains (`.md` alone
+stays `.md`).
+
+#### L5. Markdown link resolution (inline, reference, image)
+
+Destination D (L1). In this order:
+
+1. D is empty: not an occurrence (D21).
+2. D starts with `//`, or with a scheme `ALPHA (ALPHA / DIGIT / '+' / '.' / '-')* ':'`: `external`.
+   (`C:/x` is therefore external, D22.)
+3. Split D at the first `#`: fragment F (percent-decoded as in 5; if that is not UTF-8 the raw text
+   is used, G-L13) and the rest; split the rest at the first `?`: the query is ignored with warning
+   `query-ignored`, which is kept on every result, `self` included, even for an empty query (G-L10).
+4. Path part empty: `self` with F.
+5. Leading `/`: base is the vault root; else the source's folder. Split the path at `/`. All segments
+   are decoded and checked first (bad-encoding, then bad-path), then step 6 runs. Every segment
+   is percent-decoded: each `%` followed by two HEX is one byte; a `%` not followed by two HEX is kept
+   as `%`; the bytes must be valid UTF-8, else `missing bad-encoding`. A decoded segment containing `/`
+   or `\` is `missing bad-path` (an encoded separator is never a separator, D23).
+6. An empty segment (`a//b`) is `missing bad-path`; a final empty segment (`dir/`) is
+   `missing not-a-file`. Decoded `.` is skipped and decoded `..` removes one component; going above the
+   root is `missing outside-vault` (never clamped, D24).
+7. R = the resulting path (`a/..`, `x/.` are looked up like any other path, G-L12). Candidates: entries whose file path key equals key(R), and, when R does
+   not end in `.md` (ASCII case-insensitive), entries whose file path key equals key(R + `.md`). Aliases
+   never match a Markdown path. Several distinct targets: `ambiguous`; none: `missing no-such-path`
+   (or `symlink`/`other-volume`).
+8. When the target's path differs byte for byte from R **as written** (decoded, dot segments applied,
+   not NFC-normalised; plus `.md` when only R + `.md` matched), warning `spelling-differs` (it would
+   break on a case-sensitive host such as GitHub, G-L11).
+
+#### L6. Fragments
+
+F empty: no fragment. Assets, and any target whose path does not end in `.md`: `not-checked`
+(G-L15). A heading's text is the inventory's text as given, with no inline Markdown processing (G-L17).
+The ancestor chain of a heading of level L is the nearest earlier heading of lower level, then the
+nearest earlier one below that, and so on; c1..c(n-1) must be a not necessarily contiguous subsequence
+of it, outermost first (G-L14). `^id`: the block id must exist in the target (exact
+match): `ok` or `broken-anchor`. Otherwise F is split at `#` into a heading path c1..cn. A heading's
+key: NFC, runs of WS collapsed to one space, trimmed, pinned full case fold. Matches for cn are the
+headings with key(cn) that have, among their ancestors (by ATX level), headings matching c1..c(n-1) in
+that order. 0 -> `broken-heading`, 1 -> `ok`, 2+ -> `ambiguous-heading`. A fragment problem never changes
+the record target.
+
+#### L7. Symlinks, volumes, the vault boundary
+
+Inventory discovery never follows a symbolic link (file or folder), a Windows reparse point, or a mount
+point onto another volume (`st_dev` differs). Each is listed as a `symlink` or `other-volume` entry and
+reported; it is never a record or an asset, and nothing is read through it. Resolution is purely on
+vault-relative paths, so no link can reach outside the vault (D25).
+
+
+### A. Adoption and globs
+
+#### A1. Globs
+
+Patterns in `adopted` and `unmanaged` are vault-relative, `/`-separated, NFC. `*` matches any run of
+characters within one component, `?` one character within one component, `**` (a whole component) zero
+or more components. `[`, `{`, a leading `/`, `.` or `..` components are invalid patterns (reported,
+ignored). Matching compares name keys (case-insensitive) component by component. A pattern also matches
+everything below a folder it matches (`legacy` == `legacy/**`).
+
+#### A2. Precedence (D26)
+
+For a path matched by both lists, the pattern with more **leading literal components** (components
+before the first one containing `*`, `?`) wins; on a tie, `unmanaged` wins (it is the state that never
+writes). Paths under a type's collection folder, under `types/`, `plainkeep/`, dot folders and `Home.md`
+are never adopted or unmanaged (`glob-ignored-reserved`). A Markdown file outside collections and outside
+every glob is `stray`: reported, treated as unmanaged.
+
+#### A3. The enrollment state machine (D27)
+
+```
+            preview(path)                 enroll(path, token, id?)
+discovered ───────────────▶ previewed ───────────────────────────▶ enrolled
+    ▲   bytes changed            │                                     │ observed: id removed, header broken,
+    └────────────────────────────┘                                     │ path left the adopted scope, file absent
+                                                                       ▼
+                                                     id-lost / unparseable / out-of-scope / absent
+                                                     (the id stays bound; repair is an explicit act)
+```
+
+- **headerless files** (D31): adopted Markdown with no header reads as an empty header plus the whole
+  text as body; a file whose first line is `---` must parse, or it is `unparseable` (no guessing).
+- **discovered**: a `.md` file under an adopted glob that the vault has not enrolled. An `id` already in
+  its header does not enroll it. Read-only: it is
+  indexed as an `unenrolled` entry so that its name takes part in collisions and links do not later
+  retarget when it is enrolled.
+- **preview** is pure: no byte, mtime or index change. It returns the proposed header (with the id it
+  would assign, the header the file would get), diagnostics, and a token = SHA-256 of the file bytes.
+- **enroll** is the only act that assigns an id. It refuses when the bytes changed since the preview
+  (`stale-preview`). It writes `id` (a new one, or the file's existing `id` if that id is not taken in
+  the vault; a taken id needs an explicit `new_id=true`, D28). A file with no header gets one.
+- After enrollment, an observed change never mints or moves an id: a removed `id` is `id-lost` with a
+  repair preview (re-insert the bound id), a broken header is `unparseable` (bytes kept, id still
+  bound), a path outside the adopted scope is `out-of-scope`, a missing file is `absent` (a review
+  item, never a delete).
+- Contract paths may use `{p}` only when `p` is listed in the contract's `stable:` key (D29).
+- A header value written as a Markdown link (`up: "[b](b.md)"`) is not a relation; observation reports
+  it as `header-markdown-link` rather than dropping it silently (D32).
+
+
+### R. Result shapes (shared by both implementations, the kit and the corpora)
+
+Header parse: `{"ok": true, "header": [[key, value], ...] (file order), "body": str}` or
+`{"ok": false, "code": <H8 code>, "line": <line index, opener = 0; -1 for encoding/no-header/
+unclosed-header>}`. Values: `["s", text]`, `["n", canonical decimal text]`, `["b", true|false]`,
+`["null"]`, `["list", [value, ...]]`.
+
+Link occurrence:
+```
+{"kind": "header"|"wikilink"|"embed"|"link"|"image",
+ "text": T (wikilinks, header) or D (Markdown, after escapes/entities),
+ "status": "resolved"|"self"|"ambiguous"|"missing"|"external",
+ "target": path or null, "id": id or null,
+ "candidates": sorted paths ([] unless ambiguous, or the hints of needs-path),
+ "reason": null or one of no-such-name needs-path no-such-path bad-path outside-vault bad-encoding
+           not-a-file symlink other-volume,
+ "warnings": sorted subset of stale-link shadows-folder-scoped unmanaged-target not-enrolled
+             query-ignored spelling-differs,
+ "fragment": "none"|"ok"|"broken-heading"|"broken-anchor"|"ambiguous-heading"|"not-checked"}
+```
+`target` is the record's path for an alias match; `self` has the source path as target and the source's
+id (G-L19); `id` is the target entry's `id` field, null when absent. `external` and
+`missing` have `target: null` and fragment `none`.
+
+Inventory entry: `{"path", "kind": record|unenrolled|asset|unmanaged|symlink|other-volume, "id",
+"scope" ("" or folder path; registry kinds only), "aliases": [...], "headings": [[level, text], ...],
+"blocks": [...]}`.
+
+## Appendix B. The `tables/1` schema (normative)
+
+The complete schema of a table database for the `tables` profile (§15). An engine executes it as
+written (statements separated by a line holding only `;;`), then the per-type views from
+`tables-1-views.sql.tmpl` (`t_<type>` and `t_<type>_exact`), both in `proto/review4/tables/`.
+
+```sql
+-- PKF 0.8 profile `tables`, schema version tables/1: the COMPLETE schema of a table database.
+-- The engine executes this file as written (statements separated by a line holding only ";;"), then
+-- the per-type views from tables-1-views.sql.tmpl, then sets PRAGMA application_id = 1347110449
+-- ('PKF1') and PRAGMA user_version = 1 (advisory: .dump drops them and changing them does not move
+-- schema_version). Schema verification compares sqlite_master with a database built from these two
+-- files, and pkf_meta('profile') with 'tables/1'. There is no other DDL.
+--
+-- Engine-owned tables are guarded: a write needs write_through_pk_inbox(), which only the engine's
+-- connection registers (SQLITE_INNOCUOUS, or trusted_schema=ON after verification). Every other
+-- connection reads everything, writes pk_inbox rows only, and acquires tokens from pk_tokens.
+
+CREATE TABLE pkf_meta(
+  key   TEXT PRIMARY KEY NOT NULL,          -- format, profile, vault_id, epoch, intake
+  value TEXT NOT NULL
+) WITHOUT ROWID
+;;
+CREATE TABLE records(
+  id        TEXT PRIMARY KEY NOT NULL CHECK (typeof(id) = 'text' AND id GLOB 'pk_?*'),
+  slug      TEXT NOT NULL CHECK (typeof(slug) = 'text' AND length(slug) > 0),  -- as written, NFC
+  path      TEXT NOT NULL,                  -- the path the record would have as a file (PKF 8.3)
+  scope_key TEXT NOT NULL,                  -- '' = vault scope, else the name-keyed folder
+  name_key  TEXT NOT NULL,                  -- PKF 9.2, computed by the engine
+  package   TEXT CHECK (package IS NULL OR package GLOB 'pk_?*'),  -- placement, never a header key
+  header    TEXT NOT NULL CHECK (json_valid(header) AND json_type(header) = 'object'),
+  body      TEXT NOT NULL,                  -- the canonical body (PKF 7 step 5)
+  hash      TEXT NOT NULL,                  -- content hash (PKF 7)
+  rev       TEXT NOT NULL,                  -- SHA-256(NFC(slug) || 0x0A || hash), lowercase hex
+  type      TEXT GENERATED ALWAYS AS (json_extract(header, '$.type'))   VIRTUAL,
+  title     TEXT GENERATED ALWAYS AS (CASE WHEN json_type(header, '$.title') IN ('integer', 'real')
+                 THEN header -> '$.title' ELSE json_extract(header, '$.title') END)  VIRTUAL,
+  kind      TEXT GENERATED ALWAYS AS (json_extract(header, '$.kind'))   VIRTUAL,
+  status    TEXT GENERATED ALWAYS AS (json_extract(header, '$.status')) VIRTUAL,
+  CHECK (json_type(header, '$.id') IS 'text' AND json_extract(header, '$.id') IS id)
+)
+;;
+CREATE UNIQUE INDEX records_name ON records(scope_key, name_key)
+;;
+CREATE INDEX records_type ON records(type)
+;;
+CREATE INDEX records_package ON records(package) WHERE package IS NOT NULL
+;;
+CREATE TABLE pk_names(
+  scope_key TEXT NOT NULL,
+  name_key  TEXT NOT NULL,
+  kind      TEXT NOT NULL CHECK (kind IN ('record', 'alias', 'asset')),
+  target    TEXT NOT NULL,                  -- record id, or the asset path
+  raw       TEXT NOT NULL,                  -- the name as written
+  path      TEXT NOT NULL,
+  stem_key  TEXT NOT NULL,                  -- the name-keyed path without .md
+  leaf_key  TEXT NOT NULL,
+  file      INTEGER NOT NULL CHECK (file IN (0, 1)),
+  PRIMARY KEY (scope_key, name_key)
+) WITHOUT ROWID
+;;
+CREATE INDEX pk_names_target ON pk_names(target)
+;;
+CREATE INDEX pk_names_leaf ON pk_names(leaf_key)
+;;
+CREATE UNIQUE INDEX pk_names_path ON pk_names(stem_key) WHERE kind <> 'alias'
+;;
+CREATE TABLE pk_folders(key TEXT PRIMARY KEY NOT NULL, raw TEXT NOT NULL) WITHOUT ROWID
+;;
+CREATE TABLE pk_external(
+  system_id TEXT PRIMARY KEY NOT NULL,      -- canonical pair: ASCII-lowercased system ':' id as written
+  id        TEXT NOT NULL,
+  claim     INTEGER NOT NULL DEFAULT 0 CHECK (claim IN (0, 1)),  -- 1 = the pair the id was derived from
+  deleted   INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1))
+) WITHOUT ROWID
+;;
+CREATE INDEX pk_external_id ON pk_external(id)
+;;
+CREATE TABLE pk_inbox(
+  n               INTEGER PRIMARY KEY AUTOINCREMENT,
+  principal       TEXT NOT NULL DEFAULT '' CHECK (typeof(principal) = 'text' AND length(principal) <= 200),
+  op              TEXT NOT NULL CHECK (op IN ('create', 'put', 'delete', 'move')),
+  request         TEXT NOT NULL CHECK (typeof(request) = 'text' AND length(CAST(request AS BLOB)) <= 1048576
+                                       AND json_valid(request) AND json_type(request) = 'object'),
+  token           TEXT CHECK (token IS NULL OR (typeof(token) = 'text' AND length(token) <= 4096)),
+  idempotency_key TEXT CHECK (idempotency_key IS NULL OR (typeof(idempotency_key) = 'text'
+                                       AND length(idempotency_key) BETWEEN 1 AND 200)),
+  state           TEXT NOT NULL DEFAULT 'pending' CHECK (state IN ('pending', 'applied', 'rejected')),
+  result          TEXT CHECK (result IS NULL OR json_valid(result)),
+  submitted       TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  done            TEXT
+)
+;;
+CREATE UNIQUE INDEX pk_inbox_idem ON pk_inbox(principal, idempotency_key) WHERE idempotency_key IS NOT NULL
+;;
+CREATE INDEX pk_inbox_pending ON pk_inbox(n) WHERE state = 'pending'
+;;
+CREATE TRIGGER pk_inbox_submit BEFORE INSERT ON pk_inbox
+BEGIN
+  SELECT RAISE(ABORT, 'pk_inbox: submit-shape: insert pending rows without a result')
+   WHERE NEW.state IS NOT 'pending' OR NEW.result IS NOT NULL OR NEW.done IS NOT NULL;
+  SELECT RAISE(ABORT, 'pk_inbox: queue-full')
+   WHERE (SELECT count(*) FROM (SELECT 1 FROM pk_inbox WHERE state = 'pending' LIMIT 10000)) >= 10000;
+  SELECT RAISE(ABORT, 'pk_inbox: idempotency-key-reused: same principal and key, different request')
+   WHERE NEW.idempotency_key IS NOT NULL AND EXISTS (
+     SELECT 1 FROM pk_inbox o WHERE o.principal = NEW.principal AND o.idempotency_key = NEW.idempotency_key
+        AND (o.op IS NOT NEW.op OR o.token IS NOT NEW.token OR json(o.request) IS NOT json(NEW.request)));
+  SELECT RAISE(IGNORE)
+   WHERE NEW.idempotency_key IS NOT NULL AND EXISTS (
+     SELECT 1 FROM pk_inbox o WHERE o.principal = NEW.principal AND o.idempotency_key = NEW.idempotency_key);
+END
+;;
+CREATE TRIGGER records_id_immutable BEFORE UPDATE OF id ON records WHEN NEW.id IS NOT OLD.id
+BEGIN SELECT RAISE(ABORT, 'records.id is immutable'); END
+;;
+CREATE TRIGGER pkf_meta_guard_i BEFORE INSERT ON pkf_meta BEGIN SELECT write_through_pk_inbox(); END
+;;
+CREATE TRIGGER pkf_meta_guard_u BEFORE UPDATE ON pkf_meta BEGIN SELECT write_through_pk_inbox(); END
+;;
+CREATE TRIGGER pkf_meta_guard_d BEFORE DELETE ON pkf_meta BEGIN SELECT write_through_pk_inbox(); END
+;;
+CREATE TRIGGER records_guard_i BEFORE INSERT ON records BEGIN SELECT write_through_pk_inbox(); END
+;;
+CREATE TRIGGER records_guard_u BEFORE UPDATE ON records BEGIN SELECT write_through_pk_inbox(); END
+;;
+CREATE TRIGGER records_guard_d BEFORE DELETE ON records BEGIN SELECT write_through_pk_inbox(); END
+;;
+CREATE TRIGGER pk_names_guard_i BEFORE INSERT ON pk_names BEGIN SELECT write_through_pk_inbox(); END
+;;
+CREATE TRIGGER pk_names_guard_u BEFORE UPDATE ON pk_names BEGIN SELECT write_through_pk_inbox(); END
+;;
+CREATE TRIGGER pk_names_guard_d BEFORE DELETE ON pk_names BEGIN SELECT write_through_pk_inbox(); END
+;;
+CREATE TRIGGER pk_folders_guard_i BEFORE INSERT ON pk_folders BEGIN SELECT write_through_pk_inbox(); END
+;;
+CREATE TRIGGER pk_folders_guard_u BEFORE UPDATE ON pk_folders BEGIN SELECT write_through_pk_inbox(); END
+;;
+CREATE TRIGGER pk_folders_guard_d BEFORE DELETE ON pk_folders BEGIN SELECT write_through_pk_inbox(); END
+;;
+CREATE TRIGGER pk_external_guard_i BEFORE INSERT ON pk_external BEGIN SELECT write_through_pk_inbox(); END
+;;
+CREATE TRIGGER pk_external_guard_u BEFORE UPDATE ON pk_external BEGIN SELECT write_through_pk_inbox(); END
+;;
+CREATE TRIGGER pk_external_guard_d BEFORE DELETE ON pk_external BEGIN SELECT write_through_pk_inbox(); END
+;;
+CREATE TRIGGER pk_inbox_guard_u BEFORE UPDATE ON pk_inbox BEGIN SELECT write_through_pk_inbox(); END
+;;
+CREATE TRIGGER pk_inbox_guard_d BEFORE DELETE ON pk_inbox BEGIN SELECT write_through_pk_inbox(); END
+;;
+-- Tokens for every row, readable by any tool. Opaque to tools; the engine parses them.
+CREATE VIEW pk_tokens(id, token) AS
+  SELECT r.id, 'pkt1.t.' || m.value || '.' || r.id || '.' || r.rev || '.' || lower(hex(r.path))
+  FROM records r JOIN pkf_meta m ON m.key = 'epoch'
+;;
+-- Operation status, by inbox number or by (principal, idempotency_key): pending | applied | rejected.
+CREATE VIEW pk_status(n, principal, idempotency_key, op, state, error, id, token, result) AS
+  SELECT n, principal, idempotency_key, op, state, json_extract(result, '$.error'),
+         json_extract(result, '$.id'), json_extract(result, '$.token'), result
+  FROM pk_inbox
+;;
+-- Convenience values: SQL types, numbers may be REAL (lossy above 2^63 and for long decimals).
+CREATE VIEW pk_fields(id, key, type, value) AS
+  SELECT r.id, j.key, j.type, j.value FROM records r, json_each(r.header) j
+;;
+-- Exact values: TEXT. Strings decoded; numbers as their exact decimal text from the header; true/false
+-- as text; null as NULL; lists as their JSON text. Never passes a number through a binary float.
+CREATE VIEW pk_fields_exact(id, key, type, value) AS
+  SELECT r.id, j.key, j.type,
+         CASE j.type WHEN 'text' THEN j.value WHEN 'null' THEN NULL WHEN 'true' THEN 'true'
+                     WHEN 'false' THEN 'false' ELSE r.header -> j.fullkey END
+  FROM records r, json_each(r.header) j
+```

@@ -2,13 +2,14 @@
 doc: core-r8
 title: "Core r8 · plainkeep-core engine design"
 kind: engine
-status: current
+status: superseded
+superseded_by: core-r9
 supersedes: core-r7
 date: 2026-11-27
 ---
 # Core r8 · plainkeep-core engine design
 
-**Status:** current · **Date:** 27 Nov 2026 · **Supersedes:** [Core r7](core-r7.md)
+**Status:** superseded by [Core r9](core-r9.md) · **Date:** 27 Nov 2026 · **Supersedes:** [Core r7](core-r7.md)
 
 **See also:** [PKF 0.8](../spec/pkf-0.8.md) · [Page 19 · Response to the fourth review](../pages/19-review-response.md) · [Page 20 · Format 0.8](https://claude.ai/artifact/GmviPX6dtszvp5SLGLneLB)
 

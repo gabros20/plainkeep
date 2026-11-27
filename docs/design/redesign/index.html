@@ -222,21 +222,21 @@ a.pg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <p>One file per version, never overwritten. The highest number in each series is the current one. Files are in <code>docs/design/redesign/</code>.</p>
   </div>
   <div class="cur-grid">
-    <a class="pg" href="https://claude.ai/artifact/GmviPX6dtszvp5SLGLneLB">
-      <div class="row"><h3>PKF 0.8 · Plainkeep Format specification</h3><span class="badge b-cur">latest</span></div>
-      <p>The format. The spec stays Markdown, with its grammar and table schema as appendices; Page 20 explains it. Older versions PKF 0.7 to 0.1 are kept, each marked superseded.</p>
-      <span class="file">spec/pkf-0.8.md</span>
-      <span class="go">Page 20 →</span>
+    <a class="pg" href="https://claude.ai/artifact/AvudTqbm7uT8AWDRrqTUir">
+      <div class="row"><h3>PKF 0.9 · Plainkeep Format specification</h3><span class="badge b-cur">latest</span></div>
+      <p>The format. The spec stays Markdown, with its grammar and table schema as appendices; Page 22 explains it. Older versions PKF 0.8 to 0.1 are kept, each marked superseded.</p>
+      <span class="file">spec/pkf-0.9.md</span>
+      <span class="go">Page 22 →</span>
     </a>
     <div class="pg">
-      <div class="row"><h3>Core r8 · plainkeep-core engine design</h3><span class="badge b-cur">latest</span></div>
-      <p>The engine. Older revisions Core r7 to r0 are kept, each marked superseded.</p>
-      <span class="file">engine/core-r8.md</span>
+      <div class="row"><h3>Core r9 · plainkeep-core engine design</h3><span class="badge b-cur">latest</span></div>
+      <p>The engine. Older revisions Core r8 to r0 are kept, each marked superseded.</p>
+      <span class="file">engine/core-r9.md</span>
     </div>
-    <a class="pg" href="https://claude.ai/artifact/GmviPX6dtszvp5SLGLneLB">
-      <div class="row"><h3>Page 20 · Format 0.8</h3><span class="badge b-cur">latest</span></div>
+    <a class="pg" href="https://claude.ai/artifact/AvudTqbm7uT8AWDRrqTUir">
+      <div class="row"><h3>Page 22 · Format 0.9</h3><span class="badge b-cur">latest</span></div>
       <p>The newest page. Pages are numbered in the order they were made; a new number is a new page, not a new version of an old one.</p>
-      <span class="file">pages/20-format-0.8.html</span>
+      <span class="file">pages/22-format-0.9.html</span>
       <span class="go">Open →</span>
     </a>
   </div>
@@ -263,46 +263,51 @@ a.pg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <p>What the design is today, in reading order. <em>Record</em> means a review, decision or test whose results are folded into the current spec and engine.</p>
   </div>
   <div class="cur-grid">
-    <a class="pg" href="https://claude.ai/artifact/GmviPX6dtszvp5SLGLneLB">
-      <div class="row"><h3>1 · Page 20 · Format 0.8</h3><span class="badge b-cur">current</span></div>
-      <p>The format explained: what 0.8 changed and why, with the measured result for each change; who carries what; links resolved one way everywhere; safe editing in other editors; every folder; and the changes from 0.7.</p>
-      <span class="file">spec/pkf-0.8.md · engine/core-r8.md</span>
-      <span class="go">Page 20 →</span>
+    <a class="pg" href="https://claude.ai/artifact/AvudTqbm7uT8AWDRrqTUir">
+      <div class="row"><h3>1 · Page 22 · Format 0.9</h3><span class="badge b-cur">current</span></div>
+      <p>The format explained: what the real hosts showed and what changed, with the measured result for each fix; where device state lives; measured editor rows; and the changes from 0.8.</p>
+      <span class="file">spec/pkf-0.9.md · engine/core-r9.md</span>
+      <span class="go">Page 22 →</span>
     </a>
     <div class="pg">
-      <div class="row"><h3>2 · PKF 0.8 · Plainkeep Format specification</h3><span class="badge b-cur">current</span></div>
-      <p>The specification: PKF Files with its normative grammar (Appendix A), six profiles, the tables schema (Appendix B), transitions and backups, and §24, the changes from 0.7.</p>
-      <span class="file">spec/pkf-0.8.md</span>
+      <div class="row"><h3>2 · PKF 0.9 · Plainkeep Format specification</h3><span class="badge b-cur">current</span></div>
+      <p>The specification: PKF Files with its normative grammar (Appendix A), six profiles, the tables schema (Appendix B), transitions and backups, and §24, the changes from 0.8.</p>
+      <span class="file">spec/pkf-0.9.md</span>
     </div>
     <div class="pg">
-      <div class="row"><h3>3 · Core r8 · plainkeep-core engine design</h3><span class="badge b-cur">current</span></div>
-      <p>The engine: retention and verified plans, agent runs, carrier-mode sync, transitions and backups, the tables contract, the plugin&#x27;s safety contract, a web host, the editor API and the log wire format. §16 lists the changes from r7.</p>
-      <span class="file">engine/core-r8.md</span>
+      <div class="row"><h3>3 · Core r9 · plainkeep-core engine design</h3><span class="badge b-cur">current</span></div>
+      <p>The engine: durable plans with directory syncs, applied-but-unconfirmed, stable inventories, carrier-mode sync with iCloud and git rules, the plugin&#x27;s verified safety contract, the web host, the editor API and the log wire format. §16 lists the changes from r8.</p>
+      <span class="file">engine/core-r9.md</span>
     </div>
     <div class="pg">
-      <div class="row"><h3>4 · Page 19 · Response to the fourth review</h3><span class="badge b-part">record</span></div>
-      <p>The fourth review distilled, the decisions R13–R25, where we changed our mind, the other assistant&#x27;s ideas decided, and what six prototypes found and changed.</p>
+      <div class="row"><h3>4 · Page 21 · Real-world test run</h3><span class="badge b-part">record</span></div>
+      <p>The real-world test run: 52 findings from Obsidian, an iPhone, iCloud, Linux power loss, git, vim, Typora, Cursor and Safari, each with its fix and where it landed, and what is still untested.</p>
+      <span class="file">pages/21-real-world-tests.md</span>
+    </div>
+    <div class="pg">
+      <div class="row"><h3>5 · Page 19 · Response to the fourth review</h3><span class="badge b-part">record</span></div>
+      <p>The fourth review distilled, the decisions R13–R25, and what six prototypes found and changed.</p>
       <span class="file">pages/19-review-response.md · pages/19-codex-review.md</span>
     </div>
     <div class="pg">
-      <div class="row"><h3>5 · Page 17 · Response to the third review</h3><span class="badge b-part">record</span></div>
+      <div class="row"><h3>6 · Page 17 · Response to the third review</h3><span class="badge b-part">record</span></div>
       <p>The third review&#x27;s five root causes and twelve redesigns, with their tests.</p>
       <span class="file">pages/17-review-response.md</span>
     </div>
     <a class="pg" href="https://claude.ai/artifact/1wuzApWwNDhX5fMy3LgMCH">
-      <div class="row"><h3>6 · Page 12 · Names and layers</h3><span class="badge b-cur">current</span></div>
+      <div class="row"><h3>7 · Page 12 · Names and layers</h3><span class="badge b-cur">current</span></div>
       <p>The big picture: the format, the engine (plainkeep-core, in Rust) and the products, with the boundary rule, the hosts and the packages.</p>
       <span class="file">pages/12-names-and-layers.html</span>
       <span class="go">Page 12 →</span>
     </a>
     <a class="pg" href="https://claude.ai/artifact/288MvgXdYJR4Y2St5C7YwR">
-      <div class="row"><h3>7 · Page 04 · The working loop</h3><span class="badge b-cur">current</span></div>
+      <div class="row"><h3>8 · Page 04 · The working loop</h3><span class="badge b-cur">current</span></div>
       <p>How the system behaves, built and tested: atomic notes, gates, freshness, review, scheduling, the two-model test.</p>
       <span class="file">pages/04-working-loop.html</span>
       <span class="go">Page 04 →</span>
     </a>
     <a class="pg" href="https://claude.ai/artifact/Fjr7WHHfHXTbskYbdJTZN7">
-      <div class="row"><h3>8 · Page 11 · Verification run</h3><span class="badge b-part">record</span></div>
+      <div class="row"><h3>9 · Page 11 · Verification run</h3><span class="badge b-part">record</span></div>
       <p>The seven unverified items, built and tested: SQLite on iOS, the real Obsidian app, Rust speed, two Macs syncing offline, real OCR and speech, the module sandbox.</p>
       <span class="file">pages/11-verification-run.html</span>
       <span class="go">Page 11 →</span>
@@ -313,7 +318,7 @@ a.pg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <section>
   <div class="sec-head">
     <h2>Everything, in the order we made it</h2>
-    <p>All 52 pages, documents and prototype reports, one entry each. Linked titles open the page; the rest are files in <code>docs/design/redesign/</code> or <code>proto/</code>.</p>
+    <p>All 56 pages, documents and prototype reports, one entry each. Linked titles open the page; the rest are files in <code>docs/design/redesign/</code> or <code>proto/</code>.</p>
   </div>
   <div class="path">
     <div class="step x"><span class="n">1 · PAGE · 24 NOV</span><a href="https://claude.ai/artifact/VNMUxEEP8d643wio5PdokL">Page 01 · Ten shelves</a><p>Ten numbered folders sorted by purpose.</p><p class="fl"><span class="mono">pages/01-ten-shelves.md</span> <span class="mono">pages/01-ten-shelves.html</span></p><p class="kept drop"><b>Superseded by Page 02.</b> Dropped: filing by purpose; 27 of 37 real notes had more than one defensible home.</p></div>
@@ -365,9 +370,13 @@ a.pg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <div class="step x"><span class="n">47 · PAGE · 27 NOV</span><a href="https://claude.ai/artifact/NPR3XW77pBWQhmSK2Z9wuo">Page 18 · Format 0.7</a><p>The format explained, with a redesign explorer (what went wrong in 0.6, the redesign and the measured result for each of R1–R12), who carries what, PKF Files and its six profiles, and the changes from 0.6.</p><p class="fl"><span class="mono">pages/18-format-0.7.html</span></p><p class="kept drop"><b>Superseded by Page 20.</b></p></div>
     <div class="step"><span class="n">48 · PAGE · 27 NOV</span><span class="t">Page 19 · Fourth review (Codex, verbatim)</span><p>gpt-6.2-sol at xhigh effort on PKF 0.7 and Core r7: 7/10, up from 6. Of 23 earlier findings, 3 fixed and 20 partly fixed; 14 gaps, 5 critical, with four new reproductions (a wrong-record move reported done, a custody release under a memory mapping, an inconsistent backup that passed its checksums, a tombstone from a one-file sync exclusion); a review of the other assistant&#x27;s ideas.</p><p class="fl"><span class="mono">pages/19-codex-review.md</span></p><p class="kept"><b>Record.</b> Answered on the same page number by the response.</p></div>
     <div class="step"><span class="n">49 · PAGE · 27 NOV</span><span class="t">Page 19 · Response to the fourth review</span><p>What holds and what is staged: R13–R25, where we changed our mind (backups, carrier absences, Canvas merging, the database location under iCloud), what we keep, the other assistant&#x27;s ideas decided, and the test round planned in proto/review4/.</p><p class="fl"><span class="mono">pages/19-review-response.md</span> <span class="mono">proto/review4/</span></p><p class="kept"><b>Record.</b> Folded into PKF 0.8 and Core r8.</p></div>
-    <div class="step"><span class="n">50 · SPEC · 27 NOV</span><span class="t">PKF 0.8 · Plainkeep Format specification</span><p>PKF Files closed by a normative grammar (Appendix A) and a 1,340-vector kit; carrier mode that never infers deletes; operation uids, fenced forks and custody-based pruning; one transition lineage; backups as verified reads; tables as an opt-in with its complete schema (Appendix B); three named projections; device state outside folders a sync service cannot exclude.</p><p class="fl"><span class="mono">spec/pkf-0.8.md</span></p><p class="kept"><b>Current.</b></p></div>
-    <div class="step"><span class="n">51 · ENGINE · 27 NOV</span><span class="t">Core r8 · plainkeep-core engine design</span><p>Retention by default and cleanup as a command; verified moves and re-reading post-validation; one plan state machine across stores with an outbox; agent runs and revert; carrier-mode sync; the plugin&#x27;s version-gated safety contract; a web host; the log wire format.</p><p class="fl"><span class="mono">engine/core-r8.md</span></p><p class="kept"><b>Current.</b></p></div>
-    <div class="step"><span class="n">52 · PAGE · 27 NOV</span><a href="https://claude.ai/artifact/GmviPX6dtszvp5SLGLneLB">Page 20 · Format 0.8</a><p>The format explained, with an explorer of what 0.8 changed (R13–R25: what went wrong in 0.7, the change, the measured result), who carries what, links resolved one way everywhere, safe editing in other editors, and the changes from 0.7.</p><p class="fl"><span class="mono">pages/20-format-0.8.html</span></p><p class="kept"><b>Current.</b></p></div>
+    <div class="step x"><span class="n">50 · SPEC · 27 NOV</span><span class="t">PKF 0.8 · Plainkeep Format specification</span><p>PKF Files closed by a normative grammar (Appendix A) and a 1,340-vector kit; carrier mode that never infers deletes; operation uids, fenced forks and custody-based pruning; one transition lineage; backups as verified reads; tables as an opt-in with its complete schema (Appendix B); three named projections; device state outside folders a sync service cannot exclude.</p><p class="fl"><span class="mono">spec/pkf-0.8.md</span></p><p class="kept drop"><b>Superseded by PKF 0.9.</b></p></div>
+    <div class="step x"><span class="n">51 · ENGINE · 27 NOV</span><span class="t">Core r8 · plainkeep-core engine design</span><p>Retention by default and cleanup as a command; verified moves and re-reading post-validation; one plan state machine across stores with an outbox; agent runs and revert; carrier-mode sync; the plugin&#x27;s version-gated safety contract; a web host; the log wire format.</p><p class="fl"><span class="mono">engine/core-r8.md</span></p><p class="kept drop"><b>Superseded by Core r9.</b></p></div>
+    <div class="step x"><span class="n">52 · PAGE · 27 NOV</span><a href="https://claude.ai/artifact/GmviPX6dtszvp5SLGLneLB">Page 20 · Format 0.8</a><p>The format explained, with an explorer of what 0.8 changed (R13–R25: what went wrong in 0.7, the change, the measured result), who carries what, links resolved one way everywhere, safe editing in other editors, and the changes from 0.7.</p><p class="fl"><span class="mono">pages/20-format-0.8.html</span></p><p class="kept drop"><b>Superseded by Page 22.</b></p></div>
+    <div class="step"><span class="n">53 · PAGE · 27 NOV</span><span class="t">Page 21 · Real-world test run</span><p>The 0.8 design run against real hosts: Obsidian 1.14.4 and 1.15.1 on a Mac, Obsidian on an iPhone, iCloud Drive, Linux file systems with every write replayed to every crash point, git and vim, Typora, Cursor and Safari. 52 findings (W1–W52), each with its fix and the section it changes, and what is still untested.</p><p class="fl"><span class="mono">pages/21-real-world-tests.md</span> <span class="mono">proto/real/</span></p><p class="kept"><b>Record.</b> Folded into PKF 0.9 and Core r9.</p></div>
+    <div class="step"><span class="n">54 · SPEC · 27 NOV</span><span class="t">PKF 0.9 · Plainkeep Format specification</span><p>Device state in git&#x27;s own directory under git, outside the vault on iCloud, never on FAT32 or exFAT, and located by asking the system; safe to edit anywhere with scratch files and extended attributes; absence that tells unreadable files, conflict markers and placeholders from missing ones; iCloud&#x27;s hidden conflict versions; durable saves that sync their directories; the Obsidian profile as measured; a lone CR ends a header line.</p><p class="fl"><span class="mono">spec/pkf-0.9.md</span></p><p class="kept"><b>Current.</b></p></div>
+    <div class="step"><span class="n">55 · ENGINE · 27 NOV</span><span class="t">Core r9 · plainkeep-core engine design</span><p>Directory syncs after every rename; capability columns for Linux and iCloud; applied-but-unconfirmed for editors that overwrite engine changes; stable inventories keyed on git; placeholders scanned without download; the plugin&#x27;s safety contract as verified in the real app (save before Vault.process, a 600 ms rename settle); no iCloud adapter; the web host in Safari.</p><p class="fl"><span class="mono">engine/core-r9.md</span></p><p class="kept"><b>Current.</b></p></div>
+    <div class="step"><span class="n">56 · PAGE · 27 NOV</span><a href="https://claude.ai/artifact/AvudTqbm7uT8AWDRrqTUir">Page 22 · Format 0.9</a><p>The format explained, with an explorer of what the real hosts showed (W1–W52: what the host did, the fix, the measured result), measured rows for Typora, Cursor and vim, where device state lives, and the changes from 0.8.</p><p class="fl"><span class="mono">pages/22-format-0.9.html</span></p><p class="kept"><b>Current.</b></p></div>
   </div>
 </section>
 
@@ -395,9 +404,9 @@ a.pg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   </div>
   <div class="files">
     <div><code>README.md</code><span>this map as text, with the naming rules</span></div>
-    <div><code>spec/pkf-0.1.md … pkf-0.8.md</code><span>the format spec by version; 0.8 is current; pkf-0.4.html is 0.4 as a page</span></div>
-    <div><code>engine/core-r0.md … core-r8.md</code><span>the engine design by revision; r8 is current</span></div>
-    <div><code>pages/NN-slug.html, .md</code><span>pages 01–20; a .md with the same name is that page as text</span></div>
+    <div><code>spec/pkf-0.1.md … pkf-0.9.md</code><span>the format spec by version; 0.9 is current; pkf-0.4.html is 0.4 as a page</span></div>
+    <div><code>engine/core-r0.md … core-r9.md</code><span>the engine design by revision; r9 is current</span></div>
+    <div><code>pages/NN-slug.html, .md</code><span>pages 01–22; a .md with the same name is that page as text</span></div>
     <div><code>rename-map.tsv</code><span>every old file name and its current name</span></div>
     <div><code>proto/</code><span>the prototypes and their reports</span></div>
   </div>

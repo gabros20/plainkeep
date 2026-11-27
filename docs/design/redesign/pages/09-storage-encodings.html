@@ -1,0 +1,402 @@
+<title>Plainkeep · Page 09 · Storage encodings</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a filing cabinet read top to bottom. Call numbers (00–90) are the recurring mark;
+   dark "file tree" panels show what a person sees in an editor; everything else is quiet paper. */
+:root{
+  --bg:oklch(97.4% .006 250); --surface:oklch(99.5% .003 250); --sunk:oklch(94.6% .008 250);
+  --ink:oklch(23% .03 262); --muted:oklch(47% .025 262); --line:oklch(87% .012 255);
+  --accent:oklch(47% .19 266); --accent-soft:oklch(93% .04 266); --on-accent:oklch(99% 0 0);
+  --old:oklch(52% .15 45); --old-soft:oklch(94% .035 60);
+  --new:oklch(46% .11 165); --new-soft:oklch(94% .035 165);
+  --panel:oklch(22% .022 262); --panel-2:oklch(27% .024 262); --panel-ink:oklch(90% .012 255);
+  --panel-dim:oklch(64% .02 258); --panel-hl:oklch(80% .12 165); --panel-bad:oklch(76% .13 55);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:750;font-stretch:92%;letter-spacing:-.012em}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--sunk);padding:.08em .36em;border-radius:4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-block:56px 36px}
+.kicker{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.16rem;color:var(--muted);margin-top:18px;max-width:60ch}
+.spine{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px}
+.spine span{font:600 .76rem/1 var(--mono);padding:8px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.spine b{color:var(--accent);font-weight:600}
+nav.toc{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:14px;border-block:1px solid var(--line);font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--accent)}
+
+section{padding-block:60px 12px}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.grid>*{min-width:0}
+
+/* file-tree panel */
+.tree{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.tree header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--panel-2);font:600 .76rem/1.3 var(--mono);letter-spacing:.05em}
+.tree header em{font-style:normal;color:var(--panel-dim);font-weight:400}
+.tree pre{margin:0;padding:16px;overflow-x:auto;font:400 .82rem/1.72 var(--mono);flex:1}
+.tree .c{color:var(--panel-dim)} .tree .hl{color:var(--panel-hl)} .tree .bad{color:var(--panel-bad)}
+.tree .n{color:var(--panel-hl);font-weight:600}
+.tag{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:5px 7px;border-radius:3px}
+.tag.old{background:var(--old-soft);color:var(--old)} .tag.new{background:var(--new-soft);color:var(--new)}
+.tag.acc{background:var(--accent-soft);color:var(--accent)}
+
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.tally div{display:grid;gap:2px}
+.tally b{font:800 2.3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tally span{font-size:.86rem;color:var(--muted);max-width:22ch}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start}
+.card p{font-size:.93rem;color:var(--muted)}
+.card .ev{font:400 .8rem/1.5 var(--mono);color:var(--old)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.no{color:var(--muted)}
+
+/* axes */
+.axes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+.axis{border-top:3px solid var(--accent);background:var(--surface);padding:16px;display:grid;gap:6px;border-radius:0 0 8px 8px}
+.axis q{quotes:none;font:700 1.05rem/1.25 var(--display)}
+.axis .by{font:500 .82rem/1.4 var(--mono);color:var(--accent)}
+.axis p{font-size:.88rem;color:var(--muted)}
+
+/* shelves */
+.shelves{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.shelves{grid-template-columns:1fr}}
+.shelf-list{display:grid;gap:4px}
+.shelf-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:baseline;padding:9px 12px;border-radius:6px;border:1px solid transparent}
+.shelf-list button:hover{background:var(--sunk)}
+.shelf-list button:focus-visible{outline:2px solid var(--accent)}
+.shelf-list button[aria-pressed="true"]{background:var(--surface);border-color:var(--line)}
+.shelf-list .no{font:600 .95rem/1 var(--mono);color:var(--accent)}
+.shelf-list .nm{font:700 1rem/1.2 var(--display)}
+.shelf-list .key{grid-column:2;font-size:.8rem;color:var(--muted)}
+.shelf-detail{display:grid;gap:14px}
+.shelf-detail .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.shelf-detail .meta div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:3px}
+.shelf-detail .meta span{font:600 .68rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.shelf-detail .meta b{font-weight:500;font-size:.9rem}
+
+/* picker */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 .86rem/1 var(--body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.answer{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:10px}
+.answer .path{font:600 clamp(.86rem,2.3vw,1.06rem)/1.4 var(--mono);color:var(--new);overflow-wrap:anywhere}
+.answer dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.9rem}
+.answer dt{font:600 .7rem/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.answer dd{margin:0}
+
+/* code block */
+.code{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow-x:auto}
+.code pre{margin:0;padding:18px;font:400 .82rem/1.7 var(--mono)}
+.code .k{color:var(--panel-hl)} .code .c{color:var(--panel-dim)} .code .b{color:var(--panel-bad)}
+.notes{display:grid;gap:10px;align-content:start}
+.notes li{font-size:.93rem;color:var(--muted)} .notes ul{margin:0;padding-left:18px;display:grid;gap:9px}
+.notes b{color:var(--ink);font-weight:600}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.col{background:var(--sunk);border-radius:8px;padding:10px;display:grid;gap:8px;align-content:start;min-height:150px}
+.col h4{margin:0;font:600 .72rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.tk{all:unset;cursor:pointer;display:grid;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:.86rem;line-height:1.35}
+.tk:hover{border-color:var(--accent)} .tk:focus-visible{outline:2px solid var(--accent)}
+.tk small{font:400 .72rem/1.2 var(--mono);color:var(--muted)}
+.diff{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.diff>div{border-radius:8px;padding:14px;display:grid;gap:8px;min-width:0}
+.diff .was{background:var(--old-soft)} .diff .now{background:var(--new-soft)}
+.diff pre{margin:0;font:400 .8rem/1.6 var(--mono);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:0;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.rung{padding:16px;border-right:1px solid var(--line);display:grid;gap:6px;align-content:start;position:relative}
+.rung:last-child{border-right:0}
+.rung i{font:600 .68rem/1 var(--mono);font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.rung b{font:700 1.05rem/1.2 var(--display)}
+.rung p{font-size:.84rem;color:var(--muted)}
+.rung code{justify-self:start}
+
+/* readers */
+.readers{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.reader{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.reader b{font:700 .98rem/1.2 var(--display)}
+.reader p{font-size:.86rem;color:var(--muted)}
+.reader code{justify-self:start}
+.core{background:var(--accent);color:var(--on-accent);border-radius:8px;padding:16px 18px;display:grid;gap:4px;margin-bottom:10px}
+.core b{font:800 1.15rem/1.2 var(--display)} .core span{font-size:.9rem;opacity:.9}
+
+.phases{display:grid;gap:8px;counter-reset:p}
+.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;counter-increment:p}
+.phase::before{content:counter(p);font:800 1.5rem/1 var(--display);color:var(--accent)}
+.phase p{font-size:.9rem;color:var(--muted)} .phase b{font-weight:600}
+.dec{display:grid;gap:10px}
+.dec>div{display:grid;gap:4px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}
+.dec p{font-size:.9rem;color:var(--muted)}
+footer{padding-block:44px 64px;color:var(--muted);font-size:.86rem}
+footer p{max-width:80ch}
+/* pk-nav: standard Pages section */
+.pk-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.pk-nav a,.pk-nav div{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--ink)}
+.pk-nav a:hover{border-color:var(--accent)}
+.pk-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-nav small{font:600 .68rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pk-nav b{font:700 .98rem/1.25 var(--display)}
+.pk-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+<style>
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.vd{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:6px;align-content:start}
+.vd .n{font:800 1.9rem/1 var(--display);font-variant-numeric:tabular-nums;color:var(--new)}
+.vd.acc .n{color:var(--accent)}
+.vd p{font-size:.9rem;color:var(--muted)}
+.stack{display:grid;gap:8px}
+.st{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:12px 14px;display:grid;gap:6px}
+.st .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.st b{font:700 1rem/1.2 var(--display)}
+.st .h span{font:600 .7rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.st p{font-size:.88rem;color:var(--muted)}
+.st.new{border-left:4px solid var(--new)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:640px){.split{grid-template-columns:1fr}}
+.split .st{background:var(--sunk)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 72px;gap:10px;align-items:center;font-size:.88rem}
+@media (max-width:560px){.bar{grid-template-columns:1fr 64px}.bar .track{grid-column:1 / -1;grid-row:2}}
+.bar .track{height:14px;background:var(--sunk);border-radius:3px;overflow:hidden}
+.bar .fill{height:100%;background:var(--accent)}
+.bar .fill.old{background:var(--old)} .bar .fill.new{background:var(--new)}
+.bar .v{font:600 .82rem/1 var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.reasons td:last-child{white-space:nowrap}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Plainkeep · Page 09 · test · 26 Nov 2026 · record, folded into PKF 0.3 and Core r3</div>
+  <h1 style="margin-top:16px">Markdown files, database rows, or both.</h1>
+  <p class="lede">Craft keeps documents and collections in a database and exports Markdown; Obsidian keeps Markdown files. One record model with two encodings can do both, per collection, in one vault, and move between them without loss. I tested it on the media vault and on 20,000 saved posts.</p>
+</header>
+<nav class="toc" aria-label="Sections">
+  <a href="#verdict">Verdict</a><a href="#why">Why a database</a><a href="#model">The model</a><a href="#numbers">Measurements</a><a href="#db">Which database</a><a href="#format">Format changes</a><a href="#engine">Engine changes</a><a href="#obsidian">Obsidian</a><a href="#limits">Not tested</a><a href="#pages">Pages</a>
+</nav>
+
+<section id="verdict">
+  <div class="sec-head"><h2>Verdict</h2><p>Feasible, and closer than it looks: the record and its content hash already ignore where it is stored. It needs seven format rules, a record-store layer in the kernel, and a plugin that does real work in Obsidian.</p></div>
+  <div class="verdict">
+    <div class="vd"><span class="n">0</span><b>records changed by a round trip</b><p>Files to rows and back, for the media vault and for 20,000 posts. A second round trip is byte-identical.</p></div>
+    <div class="vd"><span class="n">=</span><b>same results in a mixed vault</b><p>Sources, captures and meetings as rows, notes and drawings as files: links, backlinks, search, saved views and file checks all match.</p></div>
+    <div class="vd acc"><span class="n">9</span><b>tests pass</b><p>Plus the 22 media tests, unchanged. One changeset spans files and rows; a stale record stops all of it.</p></div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="sec-head"><h2>Why you would want a database</h2><p>Four different reasons. Only the last needs the records themselves in a database.</p></div>
+  <div class="tbl reasons"><table>
+    <thead><tr><th>Reason</th><th>Served by</th><th>Records move?</th></tr></thead>
+    <tbody>
+    <tr><td>Fast queries, filters, tag search</td><td>The engine's index in <code>.pk/</code>, already a database, over both encodings</td><td><span class="tag acc">no</span></td></tr>
+    <tr><td>Semantic search over posts and images</td><td>Embeddings in the index: tied to one model, rebuildable</td><td><span class="tag acc">no</span></td></tr>
+    <tr><td>Another app or a server owns the data</td><td>A database remote through sync or bridge (Postgres, libSQL)</td><td><span class="tag acc">a copy</span></td></tr>
+    <tr><td>Thousands of small records: file count, disk, load time, clutter</td><td>The table encoding: rows in <code>vault.sqlite</code></td><td><span class="tag new">yes</span></td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:12px;color:var(--muted)">So: bookmarks, saved posts, reading logs, transactions and measurements as rows; notes, maps and anything you write by hand as Markdown.</p>
+</section>
+
+<section id="model">
+  <div class="sec-head"><h2>The model</h2><p>Everything above the record stores already works on records, not files. That is why the mixed vault behaves the same.</p></div>
+  <div class="stack">
+    <div class="st"><div class="h"><b>Editors, agents, views, modules</b><span>unchanged</span></div><p>Get a record (header and Markdown body), never a file. A block editor works over the Markdown's blocks; block identity is the <code>^id</code> anchor.</p></div>
+    <div class="st"><div class="h"><b>Index, graph, validation, operations</b><span>unchanged</span></div><p>One index over every record. Changesets carry each record's base hash, whatever stores it.</p></div>
+    <div class="st new"><div class="h"><b>Record stores</b><span>new kernel layer</span></div>
+      <div class="split">
+        <div class="st"><b>files</b><p>One Markdown file per record at its computed path. What Obsidian reads. Default.</p></div>
+        <div class="st"><b>table</b><p>One row per record in <code>vault.sqlite</code>. Header as JSON, body as Markdown text, same hash.</p></div>
+      </div>
+    </div>
+    <div class="st"><div class="h"><b>Owned files</b><span>never move</span></div><p>Images, videos, PDFs, EPUBs, 3D models sit at the record's computed path in both encodings, held by <code>file</code>, <code>file_sha256</code> and the path rule.</p></div>
+  </div>
+  <div class="pair" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:16px">
+    <div class="code"><pre><span class="c"># types/source.md: the only change a move makes</span>
+---
+<span class="k">type</span>: type
+<span class="k">name</span>: source
+<span class="k">collection</span>: sources
+<span class="k">path</span>: "{kind}/{created:yyyy}/{slug}"
+<span class="k">storage</span>: table      <span class="c"># files | table</span>
+---</pre></div>
+    <div class="code"><pre><span class="c"># the same record, as a row</span>
+<span class="k">sqlite</span>&gt; SELECT slug, price, currency
+   ...&gt; FROM source WHERE kind = 'product';
+ergonomic-chair|1290|EUR
+
+<span class="c"># the move, verified before anything is removed</span>
+read → check → write target → read back,
+compare every hash → switch storage → remove source</pre></div>
+  </div>
+</section>
+
+<section id="numbers">
+  <div class="sec-head"><h2>Measurements: 20,000 saved posts</h2><p>Disk use of the text only. The Python prototype, on this Mac.</p></div>
+  <div class="bars">
+    <div class="bar"><span>Markdown files, on disk</span><div class="track"><div class="fill old" style="width:100%"></div></div><span class="v">80 MB</span></div>
+    <div class="bar"><span>SQLite, <code>vault.sqlite</code></span><div class="track"><div class="fill" style="width:35%"></div></div><span class="v">28 MB</span></div>
+    <div class="bar"><span>JSONL</span><div class="track"><div class="fill" style="width:26%"></div></div><span class="v">20.8 MB</span></div>
+    <div class="bar"><span>JSONL, gzip -9</span><div class="track"><div class="fill new" style="width:5.2%"></div></div><span class="v">4.2 MB</span></div>
+    <div class="bar"><span>JSONL, zstd -19</span><div class="track"><div class="fill new" style="width:3.6%"></div></div><span class="v">2.9 MB</span></div>
+  </div>
+  <div class="tbl" style="margin-top:16px"><table>
+    <thead><tr><th>Measured</th><th>Result</th></tr></thead>
+    <tbody>
+    <tr><td>Read every record</td><td>1.20 s from files, 0.10 s from rows</td></tr>
+    <tr><td>Move to rows, and back</td><td>4.0 s and 4.6 s, each fully verified; hashes equal both ways</td></tr>
+    <tr><td>Tag search in SQL</td><td>20 ms over 20,000 rows, no index</td></tr>
+    <tr><td>Why the files take 80 MB for 18 MB of text</td><td>At least one 4 KB block per file</td></tr>
+    <tr><td>One 150 KB image per post</td><td>About 3 GB: the text is about 1 % of the total</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:12px;color:var(--muted)">The database saves disk by removing per-file overhead, not by compressing: SQLite stores text as is. Compress backups and exports instead.</p>
+</section>
+
+<section id="db">
+  <div class="sec-head"><h2>Which database, and where the files go</h2><p>SQLite inside the vault; servers and analytics outside it; binaries as files.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Database</th><th>Role</th></tr></thead>
+    <tbody>
+    <tr><td><b>SQLite</b></td><td>The table encoding (<code>vault.sqlite</code>) and the engine's index. One portable file the US Library of Congress recommends for archiving; JSON functions, transactions, full-text search, an official WebAssembly build; one row updates without rewriting the file.</td></tr>
+    <tr><td>sqlite-vec, LanceDB</td><td>Vectors and image embeddings in the index; LanceDB at very large scale</td></tr>
+    <tr><td>Postgres, libSQL</td><td>Remotes: a server copy, other apps, more than one user</td></tr>
+    <tr><td>DuckDB</td><td>Analysis over the SQLite file or Parquet exports; built for columns, not row edits</td></tr>
+    <tr><td>SQLite with a compression extension</td><td>Not recommended: a reader without the extension cannot open the vault</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid three" style="margin-top:14px">
+    <div class="card"><h3>Files stay outside the database</h3><p>SQLite's own measurements favour separate files above about 100 KB; videos are gigabytes; apps open files directly; sync moves them by hash; a damaged database keeps your media.</p></div>
+    <div class="card"><h3>They cannot drift apart</h3><p>Same path in both encodings, so a move never touches them. <code>file</code>, <code>file_sha256</code> and the path rule bind them; the engine reports missing, orphan and changed files; rename moves both.</p></div>
+    <div class="card"><h3>One file to carry</h3><p>For a single portable file, export a bundle: a zip or a SQLite Archive of records and files. A transport format, not storage.</p></div>
+  </div>
+</section>
+
+<section id="format">
+  <div class="sec-head"><h2>Format changes</h2><p>Proposed for 0.3, numbered after the ten media rules.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Rule</th><th>Found by</th></tr></thead>
+    <tbody>
+    <tr><td class="no">11</td><td><b>Record model separate from encoding.</b> The record is (id, type, header, body); a Markdown file and a table row are two encodings of it.</td><td>design</td></tr>
+    <tr><td class="no">12</td><td><b><code>storage: files | table</code></b> per type, default files. One encoding per collection. Types, <code>vault.md</code> and maps are always files, so everything is findable before any database opens.</td><td>refusal tests</td></tr>
+    <tr><td class="no">13</td><td><b>The table encoding.</b> SQLite 3 file <code>vault.sqlite</code>; <code>records(id, type, slug, path, title, kind, status, created, updated, hash, header, body)</code> plus <code>pkf_meta</code>. Header as JSON in canonical order with declared types; hash of the canonical Markdown form.</td><td>round trip</td></tr>
+    <tr><td class="no">14</td><td><b>Links are derived</b> and live in the index, not the store, so a database never holds two truths.</td><td>design</td></tr>
+    <tr><td class="no">15</td><td><b>File paths ignore the encoding.</b> An owned file sits at the record's computed path in both.</td><td>every asset hash survives a move</td></tr>
+    <tr><td class="no">16</td><td><b>Reserved:</b> <code>vault.sqlite</code> and its <code>-wal</code> and <code>-shm</code> files are not assets.</td><td>the database showed up as an orphan file</td></tr>
+    <tr><td class="no">17</td><td><b>Canonical numbers</b> in their shortest JSON form.</td><td>hashes must agree across encodings</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="engine">
+  <div class="sec-head"><h2>Engine changes</h2><p>One new kernel layer; the rest is already shaped for records.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Where</th><th>Change</th></tr></thead>
+    <tbody>
+    <tr><td>Record stores</td><td><code>list</code>, <code>get</code>, <code>apply</code> in one transaction, <code>changes_since</code>. Two built in: Markdown files on the host's store, and SQLite.</td></tr>
+    <tr><td>Host interface</td><td><code>open_database</code>: the file natively; SQLite WebAssembly in Obsidian desktop; whole-file load and write-back on Obsidian mobile, fine to tens of megabytes.</td></tr>
+    <tr><td>Operations</td><td>Base hashes per record in any store. Database transaction first, then files, with an intent record in <code>.pk/</code> to finish or undo after a crash.</td></tr>
+    <tr><td><code>relocate</code></td><td>Read, check, write, read back and compare, switch, remove. Refuses types and maps, duplicate ids and slugs; a refusal leaves the vault untouched (tested).</td></tr>
+    <tr><td>Events</td><td>Edits to <code>vault.sqlite</code> by other programs are noticed and checked like hand-edited files (tested: a sealed-text edit made in SQL is reported).</td></tr>
+    <tr><td>Sync</td><td>Merges records by id through record stores, never copies <code>vault.sqlite</code> as a file. Keep it out of git and away from iCloud or Dropbox: a live SQLite file copied mid-write is corrupted. Commit a JSONL snapshot for line history.</td></tr>
+    <tr><td>Interop and index</td><td>Bundles, JSONL, Craft and Notion imports into either encoding. Readers for EPUB and STL, previews in <code>.pk/</code>.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="obsidian">
+  <div class="sec-head"><h2>Obsidian</h2><p>Obsidian's core knows files only. A table collection is invisible to its search, graph, Bases, quick switcher and backlinks, and links to it look unresolved. The plugin supplies all of it from the engine.</p></div>
+  <div class="grid two">
+    <div class="notes"><ul>
+      <li><b>Views.</b> A record view and grid, table and board views for table collections.</li>
+      <li><b>Links.</b> Clicking or hovering a link to a row opens it from the engine.</li>
+      <li><b>Search and switcher</b> over both encodings.</li>
+      <li><b>Backlinks</b> from the engine's graph, in both directions.</li>
+      <li><b>Checkout editing.</b> While a row is open, the plugin writes it as a temporary Markdown file so Obsidian's own editor works; every change goes through the engine; the file goes away on close.</li>
+    </ul></div>
+    <div class="card"><h3>Rule of thumb</h3><p>Put a collection in rows only if you rarely need Obsidian's core features on it. Moving it back to files restores them in seconds: 20,000 records took under five.</p></div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="sec-head"><h2>Not tested, and decisions</h2><p>What the prototype does not show yet, and the choices that are yours.</p></div>
+  <div class="grid two">
+    <div class="tbl"><table>
+      <thead><tr><th>Not tested</th></tr></thead>
+      <tbody>
+      <tr><td>A crash mid-move or mid-changeset (intent record designed, not built)</td></tr>
+      <tr><td>The plugin's views, checkout editing, SQLite in WebAssembly on mobile</td></tr>
+      <tr><td>Two machines syncing a table collection</td></tr>
+      <tr><td>Another program writing <code>vault.sqlite</code> while the engine runs</td></tr>
+      <tr><td>Rust speed; EPUB and STL readers</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Decision</th><th>Leaning</th></tr></thead>
+      <tbody>
+      <tr><td>One <code>vault.sqlite</code> or one per collection</td><td>one</td></tr>
+      <tr><td><code>vault.sqlite</code> in git</td><td>no; JSONL snapshots</td></tr>
+      <tr><td>Notes allowed as rows</td><td>yes, with a warning</td></tr>
+      <tr><td>Compression inside the store</td><td>no; compress exports</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="pages">
+  <div class="sec-head"><h2>Pages</h2><p>Every page keeps its own link. The <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB">Design Map</a> lists every page and document.</p></div>
+  <nav class="pk-nav" aria-label="Related pages">
+    <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB"><small>Map</small><b>Plainkeep · Design Map</b></a>
+    <a href="https://claude.ai/artifact/WQEtTTuzh53CMrhWsskQR6"><small>Previous page</small><b>Page 08 · Media fit test</b></a>
+    <a href="https://claude.ai/artifact/7JgvCDCmSnib5sGHkGMdES"><small>Next page</small><b>Page 10 · Response to the first review</b></a>
+    <a href="https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i"><small>Current format</small><b>Page 16 · Format 0.6</b></a>
+    <a class="cur" href="#" aria-current="page"><small>This page</small><b>Page 09 · Storage encodings</b></a>
+  </nav>
+</section>
+
+<footer>
+  <p>Tested proposal. Document: <span class="mono">docs/design/redesign/pages/09-storage-encodings.md</span>. Code: <span class="mono">proto/storage/</span> (record stores, relocate, 9 tests, <span class="mono">bench.py</span>).</p>
+</footer>
+</div>

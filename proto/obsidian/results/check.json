@@ -1,0 +1,304 @@
+{
+ "checks": [
+  {
+   "case": 1,
+   "claim": "bare dates and datetimes arrive as strings, null as null, lists as arrays",
+   "verdict": "MATCHES",
+   "evidence": {
+    "created": [
+     "string",
+     "2026-11-26"
+    ],
+    "at": [
+     "string",
+     "2026-11-26T10:00:00Z"
+    ],
+    "price": [
+     "number",
+     "12.5"
+    ],
+    "n": [
+     "number",
+     "12345678901234567000"
+    ],
+    "code": [
+     "string",
+     "007"
+    ],
+    "flag": [
+     "boolean",
+     "true"
+    ],
+    "due": [
+     "null",
+     "null"
+    ],
+    "tags": [
+     "array",
+     "a,b"
+    ]
+   }
+  },
+  {
+   "case": 1,
+   "claim": "n = 12345678901234567890 survives in Obsidian's parsed header",
+   "verdict": "DIFFERS",
+   "evidence": [
+    "number",
+    "12345678901234567000"
+   ]
+  },
+  {
+   "case": 1,
+   "claim": "frontmatter links count in resolvedLinks and backlinks",
+   "verdict": "MATCHES",
+   "evidence": [
+    {
+     "key": "source",
+     "link": "note-a",
+     "original": "[[note-a]]"
+    },
+    {
+     "key": "related.0",
+     "link": "note-a",
+     "original": "[[note-a]]"
+    },
+    {
+     "key": "related.1",
+     "link": "note-b",
+     "original": "[[note-b]]"
+    }
+   ]
+  },
+  {
+   "case": 2,
+   "claim": "no-op processFrontMatter leaves the header bytes alone",
+   "verdict": "DIFFERS",
+   "evidence": {
+    "canonical_input_changed_bytes": true
+   }
+  },
+  {
+   "case": 2,
+   "claim": "strict codec accepts what Obsidian wrote",
+   "verdict": "MATCHES",
+   "evidence": "all 6 accepted"
+  },
+  {
+   "case": 2,
+   "claim": "hash unchanged by formatting-only rewrites (ignoring n)",
+   "verdict": "MATCHES",
+   "evidence": {
+    "x-header-noop": true,
+    "x-canon-noop": true
+   }
+  },
+  {
+   "case": 2,
+   "claim": "no value changes (hash unchanged)",
+   "verdict": "DIFFERS",
+   "evidence": {
+    "x-header-noop": {
+     "n": [
+      "12345678901234567890",
+      "12345678901234567000"
+     ]
+    },
+    "x-canon-noop": {
+     "n": [
+      "12345678901234567890",
+      "12345678901234567000"
+     ]
+    }
+   }
+  },
+  {
+   "case": 3,
+   "claim": "identical link graph with pkmedia on the same vault (M3 exit test)",
+   "verdict": "DIFFERS",
+   "evidence": {
+    "resolved_only_obsidian": [
+     "archive/links-archive.md -> notes/alpha.md x1",
+     "archive/links-archive.md -> notes/note-a.md x1",
+     "notes/board.canvas -> notes/alpha.md x1",
+     "notes/links-notes.md -> notes/alpha.md x7",
+     "notes/links-notes.md -> notes/note-a.md x1",
+     "notes/refs.md -> notes/note-a.md x1"
+    ],
+    "resolved_only_pkmedia": [
+     "archive/links-archive.md -> archive/alpha.md x1",
+     "archive/links-archive.md -> notes/zeta.md x1",
+     "notes/board.canvas -> archive/alpha.md x1",
+     "notes/links-notes.md -> archive/alpha.md x7",
+     "notes/links-notes.md -> notes/zeta.md x1"
+    ],
+    "unresolved_only_obsidian": [
+     "archive/links-archive.md -> old-zeta x1",
+     "notes/links-notes.md -> old-zeta x1"
+    ],
+    "unresolved_only_pkmedia": []
+   }
+  },
+  {
+   "case": 3,
+   "claim": "[[alias]] resolves (format 10.3)",
+   "verdict": "DIFFERS",
+   "evidence": {
+    "first-alpha": 1,
+    "old-zeta": 1,
+    "missing": 1,
+    "missing.png": 1
+   }
+  },
+  {
+   "case": 4,
+   "claim": "canvas file nodes and text-node links are backlinks of note-a",
+   "verdict": "MATCHES",
+   "evidence": {
+    "notes/note-a.md": 2,
+    "notes/alpha.md": 1,
+    "attachments/photo.png": 1,
+    "notes/note-b.md": 1
+   }
+  },
+  {
+   "case": 4,
+   "claim": "unknown keys survive a GUI node move",
+   "verdict": "MATCHES",
+   "evidence": "node-level and top-level pk kept"
+  },
+  {
+   "case": 4,
+   "claim": "bytes stable on a GUI edit (spec silent; informs hashing of canvases)",
+   "verdict": "DIFFERS",
+   "evidence": "file reformatted, group node moved first"
+  },
+  {
+   "case": 5,
+   "claim": "header untouched by an Excalidraw save",
+   "verdict": "MATCHES",
+   "evidence": "diff starts at body line 16"
+  },
+  {
+   "case": 5,
+   "claim": "own ## Notes section, ^anchor and seal survive",
+   "verdict": "MATCHES",
+   "evidence": "seal recomputed equal"
+  },
+  {
+   "case": 5,
+   "claim": "Excalidraw adds no content outside its own sections",
+   "verdict": "DIFFERS",
+   "evidence": "adds a level-1 heading '# Excalidraw Data'"
+  },
+  {
+   "case": 6,
+   "claim": "_open/ files are not query results",
+   "verdict": "DIFFERS",
+   "evidence": [
+    "_open/rec-open.md",
+    "records/rec-04.md",
+    "records/rec-01.md",
+    "records/rec-02.md",
+    "records/rec-05.md",
+    "records/rec-canon.md",
+    "records/rec-header.md",
+    "records/rec-03.md"
+   ]
+  },
+  {
+   "case": 6,
+   "claim": "sort by big integer is exact (rec-02 ...891 before rec-01 ...890)",
+   "verdict": "DIFFERS",
+   "evidence": [
+    "rec-01",
+    "rec-02",
+    "rec-canon",
+    "rec-header",
+    "rec-03",
+    "rec-04",
+    "rec-05",
+    "rec-open"
+   ]
+  },
+  {
+   "case": 6,
+   "claim": "datetime with Z is returned unchanged",
+   "verdict": "DIFFERS",
+   "evidence": "returned local time without zone"
+  },
+  {
+   "case": 7,
+   "claim": "rename touches only the link text in referencing files",
+   "verdict": "DIFFERS",
+   "evidence": "rewrites the whole header of every referencing record"
+  },
+  {
+   "case": 7,
+   "claim": ".base files are updated on rename",
+   "verdict": "DIFFERS",
+   "evidence": "not updated"
+  },
+  {
+   "case": 8,
+   "claim": "process/modify/external writes under a live editor lose nothing",
+   "verdict": "DIFFERS",
+   "evidence": [
+    [
+     "modify_stale",
+     2600
+    ]
+   ]
+  },
+  {
+   "case": 9,
+   "claim": ".pk/ not indexed",
+   "verdict": "MATCHES",
+   "evidence": []
+  },
+  {
+   "case": 9,
+   "claim": "_open/ is indexed (design: visible, links work)",
+   "verdict": "MATCHES",
+   "evidence": [
+    "_open/rec-open.md"
+   ]
+  }
+ ],
+ "graph_diff": {
+  "pkmedia_dupes_dropped": [
+   [
+    "alpha",
+    "archive/alpha.md",
+    "notes/alpha.md"
+   ]
+  ],
+  "pkmedia_asset_dupes": [],
+  "resolved_only_obsidian": [
+   "archive/links-archive.md -> notes/alpha.md x1",
+   "archive/links-archive.md -> notes/note-a.md x1",
+   "notes/board.canvas -> notes/alpha.md x1",
+   "notes/links-notes.md -> notes/alpha.md x7",
+   "notes/links-notes.md -> notes/note-a.md x1",
+   "notes/refs.md -> notes/note-a.md x1"
+  ],
+  "resolved_only_pkmedia": [
+   "archive/links-archive.md -> archive/alpha.md x1",
+   "archive/links-archive.md -> notes/zeta.md x1",
+   "notes/board.canvas -> archive/alpha.md x1",
+   "notes/links-notes.md -> archive/alpha.md x7",
+   "notes/links-notes.md -> notes/zeta.md x1"
+  ],
+  "unresolved_only_obsidian": [
+   "archive/links-archive.md -> old-zeta x1",
+   "notes/links-notes.md -> old-zeta x1"
+  ],
+  "unresolved_only_pkmedia": [],
+  "counts": {
+   "obsidian_resolved_edges": 51,
+   "pkmedia_resolved_edges": 50,
+   "obsidian_unresolved": 8,
+   "pkmedia_unresolved": 6
+  }
+ }
+}

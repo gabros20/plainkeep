@@ -1,0 +1,648 @@
+<title>Plainkeep · Page 13 · Format 0.4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a filing cabinet read top to bottom. Call numbers (00–90) are the recurring mark;
+   dark "file tree" panels show what a person sees in an editor; everything else is quiet paper. */
+:root{
+  --bg:oklch(97.4% .006 250); --surface:oklch(99.5% .003 250); --sunk:oklch(94.6% .008 250);
+  --ink:oklch(23% .03 262); --muted:oklch(47% .025 262); --line:oklch(87% .012 255);
+  --accent:oklch(47% .19 266); --accent-soft:oklch(93% .04 266); --on-accent:oklch(99% 0 0);
+  --old:oklch(52% .15 45); --old-soft:oklch(94% .035 60);
+  --new:oklch(46% .11 165); --new-soft:oklch(94% .035 165);
+  --panel:oklch(22% .022 262); --panel-2:oklch(27% .024 262); --panel-ink:oklch(90% .012 255);
+  --panel-dim:oklch(64% .02 258); --panel-hl:oklch(80% .12 165); --panel-bad:oklch(76% .13 55);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:750;font-stretch:92%;letter-spacing:-.012em}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--sunk);padding:.08em .36em;border-radius:4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-block:56px 36px}
+.kicker{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.16rem;color:var(--muted);margin-top:18px;max-width:60ch}
+.spine{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px}
+.spine span{font:600 .76rem/1 var(--mono);padding:8px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.spine b{color:var(--accent);font-weight:600}
+nav.toc{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:14px;border-block:1px solid var(--line);font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--accent)}
+
+section{padding-block:60px 12px}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.grid>*{min-width:0}
+
+/* file-tree panel */
+.tree{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.tree header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--panel-2);font:600 .76rem/1.3 var(--mono);letter-spacing:.05em}
+.tree header em{font-style:normal;color:var(--panel-dim);font-weight:400}
+.tree pre{margin:0;padding:16px;overflow-x:auto;font:400 .82rem/1.72 var(--mono);flex:1}
+.tree .c{color:var(--panel-dim)} .tree .hl{color:var(--panel-hl)} .tree .bad{color:var(--panel-bad)}
+.tree .n{color:var(--panel-hl);font-weight:600}
+.tag{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:5px 7px;border-radius:3px}
+.tag.old{background:var(--old-soft);color:var(--old)} .tag.new{background:var(--new-soft);color:var(--new)}
+.tag.acc{background:var(--accent-soft);color:var(--accent)}
+
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.tally div{display:grid;gap:2px}
+.tally b{font:800 2.3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tally span{font-size:.86rem;color:var(--muted);max-width:22ch}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start}
+.card p{font-size:.93rem;color:var(--muted)}
+.card .ev{font:400 .8rem/1.5 var(--mono);color:var(--old)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.no{color:var(--muted)}
+
+/* axes */
+.axes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+.axis{border-top:3px solid var(--accent);background:var(--surface);padding:16px;display:grid;gap:6px;border-radius:0 0 8px 8px}
+.axis q{quotes:none;font:700 1.05rem/1.25 var(--display)}
+.axis .by{font:500 .82rem/1.4 var(--mono);color:var(--accent)}
+.axis p{font-size:.88rem;color:var(--muted)}
+
+/* shelves */
+.shelves{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.shelves{grid-template-columns:1fr}}
+.shelf-list{display:grid;gap:4px}
+.shelf-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:baseline;padding:9px 12px;border-radius:6px;border:1px solid transparent}
+.shelf-list button:hover{background:var(--sunk)}
+.shelf-list button:focus-visible{outline:2px solid var(--accent)}
+.shelf-list button[aria-pressed="true"]{background:var(--surface);border-color:var(--line)}
+.shelf-list .no{font:600 .95rem/1 var(--mono);color:var(--accent)}
+.shelf-list .nm{font:700 1rem/1.2 var(--display)}
+.shelf-list .key{grid-column:2;font-size:.8rem;color:var(--muted)}
+.shelf-detail{display:grid;gap:14px}
+.shelf-detail .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.shelf-detail .meta div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:3px}
+.shelf-detail .meta span{font:600 .68rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.shelf-detail .meta b{font-weight:500;font-size:.9rem}
+
+/* picker */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 .86rem/1 var(--body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.answer{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:10px}
+.answer .path{font:600 clamp(.86rem,2.3vw,1.06rem)/1.4 var(--mono);color:var(--new);overflow-wrap:anywhere}
+.answer dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.9rem}
+.answer dt{font:600 .7rem/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.answer dd{margin:0}
+
+/* code block */
+.code{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow-x:auto}
+.code pre{margin:0;padding:18px;font:400 .82rem/1.7 var(--mono)}
+.code .k{color:var(--panel-hl)} .code .c{color:var(--panel-dim)} .code .b{color:var(--panel-bad)}
+.notes{display:grid;gap:10px;align-content:start}
+.notes li{font-size:.93rem;color:var(--muted)} .notes ul{margin:0;padding-left:18px;display:grid;gap:9px}
+.notes b{color:var(--ink);font-weight:600}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.col{background:var(--sunk);border-radius:8px;padding:10px;display:grid;gap:8px;align-content:start;min-height:150px}
+.col h4{margin:0;font:600 .72rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.tk{all:unset;cursor:pointer;display:grid;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:.86rem;line-height:1.35}
+.tk:hover{border-color:var(--accent)} .tk:focus-visible{outline:2px solid var(--accent)}
+.tk small{font:400 .72rem/1.2 var(--mono);color:var(--muted)}
+.diff{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.diff>div{border-radius:8px;padding:14px;display:grid;gap:8px;min-width:0}
+.diff .was{background:var(--old-soft)} .diff .now{background:var(--new-soft)}
+.diff pre{margin:0;font:400 .8rem/1.6 var(--mono);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:0;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.rung{padding:16px;border-right:1px solid var(--line);display:grid;gap:6px;align-content:start;position:relative}
+.rung:last-child{border-right:0}
+.rung i{font:600 .68rem/1 var(--mono);font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.rung b{font:700 1.05rem/1.2 var(--display)}
+.rung p{font-size:.84rem;color:var(--muted)}
+.rung code{justify-self:start}
+
+/* readers */
+.readers{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.reader{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.reader b{font:700 .98rem/1.2 var(--display)}
+.reader p{font-size:.86rem;color:var(--muted)}
+.reader code{justify-self:start}
+.core{background:var(--accent);color:var(--on-accent);border-radius:8px;padding:16px 18px;display:grid;gap:4px;margin-bottom:10px}
+.core b{font:800 1.15rem/1.2 var(--display)} .core span{font-size:.9rem;opacity:.9}
+
+.phases{display:grid;gap:8px;counter-reset:p}
+.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;counter-increment:p}
+.phase::before{content:counter(p);font:800 1.5rem/1 var(--display);color:var(--accent)}
+.phase p{font-size:.9rem;color:var(--muted)} .phase b{font-weight:600}
+.dec{display:grid;gap:10px}
+.dec>div{display:grid;gap:4px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}
+.dec p{font-size:.9rem;color:var(--muted)}
+footer{padding-block:44px 64px;color:var(--muted);font-size:.86rem}
+footer p{max-width:80ch}
+/* pk-nav: standard Pages section */
+.pk-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.pk-nav a,.pk-nav div{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--ink)}
+.pk-nav a:hover{border-color:var(--accent)}
+.pk-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-nav small{font:600 .68rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pk-nav b{font:700 .98rem/1.25 var(--display)}
+.pk-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+<style>
+.stack{display:grid;gap:10px}
+.layer{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,220px);gap:16px;align-items:center;border-radius:10px;padding:16px 18px;border:1px solid var(--line);background:var(--surface)}
+@media (max-width:760px){.layer{grid-template-columns:1fr;gap:6px}}
+.layer b{font:800 1.25rem/1.15 var(--display)}
+.layer .what{font-size:.92rem;color:var(--muted)}
+.layer .eg{font:500 .8rem/1.5 var(--mono);color:var(--muted)}
+.layer.f{border-left:4px solid var(--new)} .layer.e{border-left:4px solid var(--accent)} .layer.p{border-left:4px solid var(--old)}
+.chip{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:3px}
+.chip.f{background:var(--new-soft);color:var(--new)} .chip.e{background:var(--accent-soft);color:var(--accent)} .chip.p{background:var(--old-soft);color:var(--old)}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filter button{font:500 .86rem/1 var(--body);padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.filter button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.four div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.four b{font:700 1.05rem/1.2 var(--display)} .four p{font-size:.88rem;color:var(--muted)}
+.vers{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.vers a{display:grid;gap:4px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;color:var(--ink)}
+.vers a:hover{border-color:var(--accent)}
+.vers b{font:700 1rem/1.2 var(--display)} .vers span{font-size:.86rem;color:var(--muted)}
+.vers .cur{border-color:var(--accent);background:var(--accent-soft)}
+.rulebox{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface);padding:18px 20px;font-size:1.08rem;line-height:1.55}
+</style>
+
+<style>
+.views{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.views button{font:500 .86rem/1 var(--body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.views button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.views button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hashrow{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font:500 .8rem/1.5 var(--mono);color:var(--muted)}
+.hashrow b{color:var(--new);font-weight:600}
+.prof{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.prof>div{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--new);border-radius:0 0 8px 8px;padding:16px;display:grid;gap:8px;align-content:start}
+.prof h3{font:750 1.08rem/1.2 var(--display)}
+.prof p,.prof li{font-size:.88rem;color:var(--muted)}
+.prof ul{margin:0;padding-left:18px;display:grid;gap:5px}
+.prof code{font-size:.8em}
+.lineage{display:grid;gap:0;grid-template-columns:repeat(4,minmax(170px,1fr));overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.lineage>div{padding:16px;border-right:1px solid var(--line);display:grid;gap:6px;align-content:start}
+.lineage>div:last-child{border-right:0;background:var(--accent-soft)}
+.lineage i{font:600 .68rem/1 var(--mono);font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.lineage b{font:800 1.5rem/1 var(--display)}
+.lineage p{font-size:.84rem;color:var(--muted)}
+.lineage a{font:600 .78rem/1.3 var(--mono)}
+.tree .grp{color:var(--panel-dim);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.pages-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.pages-nav a{display:grid;gap:4px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;color:var(--ink)}
+.pages-nav a:hover{border-color:var(--accent)}
+.pages-nav b{font:700 1rem/1.2 var(--display)} .pages-nav span{font-size:.86rem;color:var(--muted)}
+.pages-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+td.w{white-space:normal}
+</style>
+
+<div class="wrap">
+<header class="top" id="top">
+  <div class="kicker">Plainkeep · Page 13 · explainer · 27 Nov 2026 · superseded by Page 14 · Format 0.5</div>
+  <h1 style="margin-top:16px">Plainkeep Format 0.4.</h1>
+  <p class="lede">PKF is an open file format for personal and agent-kept knowledge, work and records. Records are Markdown files with a flat header, or rows in one SQLite file, organised by type and connected by links. A person with a text editor can follow every rule, and shared test vectors make every rule checkable. This page explains version 0.4; the full text is <span class="mono">spec/pkf-0.4.md</span>.</p>
+  <div class="tally">
+    <div><b>1 + 4</b><span>a required Core and four optional profiles</span></div>
+    <div><b>2</b><span>encodings, files or rows, with one content hash</span></div>
+    <div><b>190k</b><span>generated inputs; Rust, Python and JavaScript agree on all</span></div>
+    <div><b>15</b><span>changes from 0.3, each from a measured failure</span></div>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections">
+  <a href="#vault">A vault</a><a href="#record">A record</a><a href="#hash">One hash</a><a href="#types">Types</a><a href="#links">Links</a><a href="#assets">Assets</a><a href="#levels">Conformance</a><a href="#profiles">Profiles</a><a href="#changed">Changes from 0.3</a><a href="#tested">How it is tested</a><a href="#lineage">Versions</a><a href="#pages">Pages</a>
+</nav>
+
+<section id="vault">
+  <div class="sec-head">
+    <h2>A vault, every folder</h2>
+    <p>A vault is a folder with one collection folder per type. The manifest, the home map and the type contracts are always files, so a reader finds every type and map before it opens the database. Below is a vault that uses all four profiles and the whole standard type library, with an example record in each folder.</p>
+  </div>
+  <div class="grid two">
+    <div class="tree">
+      <header><span>my-vault/</span><em>§3 · 21 standard types</em></header>
+<pre><span class="hl">vault.md</span>          <span class="c">the manifest: format, profiles, owner</span>
+<span class="hl">Home.md</span>           <span class="c">the home map: links every collection</span>
+<span class="n">types/</span>            <span class="c">one contract per type: note.md, task.md, source.md …</span>
+
+<span class="grp">knowledge</span>
+<span class="n">notes/</span>            <span class="c">local-first-beats-sync.md</span>
+<span class="n">reports/</span>          <span class="c">sqlite-on-ios.md</span>
+<span class="n">maps/</span>             <span class="c">ai-models.md · outreach.md</span>
+<span class="n">sources/</span>          <span class="c">article/2026/local-first-software.md</span>
+                  <span class="c">pdf/2026/apple-review-rules.md + .pdf twin</span>
+<span class="n">captures/</span>         <span class="c">2026/idea-0412.md + idea-0412.m4a</span>
+<span class="n">people/</span>           <span class="c">anna-kovacs.md</span>
+<span class="n">companies/</span>        <span class="c">racehub.md</span>
+<span class="n">books/</span>             <span class="c">working-in-public.md</span>
+<span class="n">tools/</span>             <span class="c">dagu.md</span>
+
+<span class="grp">media</span>
+<span class="n">drawings/</span>         <span class="c">system-sketch.excalidraw.md</span>
+<span class="n">canvases/</span>         <span class="c">roadmap.md + roadmap.canvas</span>
+<span class="n">datasets/</span>         <span class="c">expenses.md + expenses.sqlite</span>
+<span class="n">meetings/</span>         <span class="c">2026/racehub-kickoff.md + .m4a</span>
+
+<span class="grp">work</span>
+<span class="n">tasks/</span>            <span class="c">2026/ship-m1.md</span>
+<span class="n">projects/</span>         <span class="c">plainkeep.md · career.md</span>
+<span class="n">journal/</span>          <span class="c">2026/11/2026-11-27.md</span>
+<span class="n">workflows/</span>         <span class="c">weekly-review.md</span>
+<span class="n">prompts/</span>          <span class="c">release-review.md</span>
+<span class="n">skills/</span>           <span class="c">web-research/SKILL.md</span>
+<span class="n">agents/</span>           <span class="c">research-lead/AGENT.md</span>
+<span class="n">instructions/</span>     <span class="c">coding-style.md</span>
+
+<span class="grp">shared</span>
+<span class="n">attachments/</span>      <span class="c">files no record owns</span>
+<span class="hl">vault.sqlite</span>      <span class="c">collections stored as rows, if any</span>
+<span class="n">_open/</span>            <span class="c">temporary editing copies of rows</span>
+<span class="n">_sync/</span>            <span class="c">&lt;copy-id&gt;/1-40-9f2c41aa.pkj segments</span>
+<span class="bad">.pk/</span>              <span class="c">engine state: index, txlog, lock; never synced</span></pre>
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="code"><pre><span class="c"># vault.md</span>
+---
+type: vault
+id: pk_9f2c41aa07d3e5b1c2d4
+title: My vault
+<span class="k">format</span>: <span class="b">"0.4"</span>
+<span class="k">profiles</span>: [knowledge, media, work, replication]
+owner: human:me
+timezone: Europe/Budapest
+language: en
+---
+What this vault is for, in a few sentences,
+for any reader or agent.</pre></div>
+      <div class="notes"><ul>
+        <li><b>One folder per type.</b> A record's place follows from its type and its header, never from a choice made while filing. Grouping by subject is done by maps, not folders.</li>
+        <li><b>Twins live beside their record:</b> <code>idea-0412.md</code> owns <code>idea-0412.m4a</code>, and they move and rename together.</li>
+        <li><b>Any collection can be stored as rows</b> (<code>storage: table</code>) except types, maps and the manifest. Its records then live in <code>vault.sqlite</code>; its folder keeps only their owned files.</li>
+        <li><b>Reserved names</b> (<code>vault.md</code>, <code>Home.md</code>, <code>types/</code>, <code>attachments/</code>, <code>_open/</code>, <code>_sync/</code>, <code>vault.sqlite</code> and anything starting with a dot) are never records or assets.</li>
+        <li><b>Names are NFC.</b> macOS treats an NFD name and its NFC form as one file; treating them as two deleted a record's own file in the two-machine test.</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <h3 style="margin:34px 0 12px">The standard type library</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Profile</th><th>Type</th><th>Folder</th><th>Path inside it</th><th>Kinds</th><th>Statuses</th></tr></thead>
+    <tbody>
+    <tr><td><span class="chip f">knowledge</span></td><td><code>note</code></td><td><code>notes/</code></td><td><code>{slug}</code></td><td class="w">concept · fact · trend · howto · question</td><td class="w">draft · active · contested · superseded</td></tr>
+    <tr><td><span class="chip f">knowledge</span></td><td><code>report</code></td><td><code>reports/</code></td><td><code>{slug}</code></td><td class="w">research · analysis · runbook · answer · reference · log</td><td class="w">draft · active · snapshot · superseded</td></tr>
+    <tr><td><span class="chip f">knowledge</span></td><td><code>map</code></td><td><code>maps/</code></td><td><code>{slug}</code></td><td class="w">home · collection · topic · space</td><td class="w">—</td></tr>
+    <tr><td><span class="chip f">knowledge</span></td><td><code>source</code></td><td><code>sources/</code></td><td><code>{kind}/{created:yyyy}/{slug}</code></td><td class="w">bookmark · article · post · image · video · pdf · product · recording</td><td class="w">—</td></tr>
+    <tr><td><span class="chip f">knowledge</span></td><td><code>capture</code></td><td><code>captures/</code></td><td><code>{created:yyyy}/{slug}</code></td><td class="w">text · voice · screenshot</td><td class="w">—</td></tr>
+    <tr><td><span class="chip f">knowledge</span></td><td><code>person</code></td><td><code>people/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td></tr>
+    <tr><td><span class="chip f">knowledge</span></td><td><code>company</code></td><td><code>companies/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td></tr>
+    <tr><td><span class="chip f">knowledge</span></td><td><code>book</code></td><td><code>books/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td></tr>
+    <tr><td><span class="chip f">knowledge</span></td><td><code>tool</code></td><td><code>tools/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">evaluating · using · dropped</td></tr>
+    <tr><td><span class="chip f">media</span></td><td><code>drawing</code></td><td><code>drawings/</code></td><td><code>{slug}</code></td><td class="w">excalidraw · tldraw</td><td class="w">—</td></tr>
+    <tr><td><span class="chip f">media</span></td><td><code>canvas</code></td><td><code>canvases/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td></tr>
+    <tr><td><span class="chip f">media</span></td><td><code>dataset</code></td><td><code>datasets/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td></tr>
+    <tr><td><span class="chip f">media</span></td><td><code>meeting</code></td><td><code>meetings/</code></td><td><code>{created:yyyy}/{slug}</code></td><td class="w">—</td><td class="w">—</td></tr>
+    <tr><td><span class="chip f">work</span></td><td><code>task</code></td><td><code>tasks/</code></td><td><code>{created:yyyy}/{slug}</code></td><td class="w">—</td><td class="w">inbox · active · waiting · done · dropped</td></tr>
+    <tr><td><span class="chip f">work</span></td><td><code>project</code></td><td><code>projects/</code></td><td><code>{slug}</code></td><td class="w">project · area</td><td class="w">idea · active · paused · done</td></tr>
+    <tr><td><span class="chip f">work</span></td><td><code>entry</code></td><td><code>journal/</code></td><td><code>{created:yyyy}/{created:mm}/{created:date}</code></td><td class="w">day · week</td><td class="w">—</td></tr>
+    <tr><td><span class="chip f">work</span></td><td><code>workflow</code></td><td><code>workflows/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">active · paused</td></tr>
+    <tr><td><span class="chip f">work</span></td><td><code>prompt</code></td><td><code>prompts/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td></tr>
+    <tr><td><span class="chip f">work</span></td><td><code>skill</code></td><td><code>skills/</code></td><td><code>{slug}/SKILL</code></td><td class="w">—</td><td class="w">draft · stable</td></tr>
+    <tr><td><span class="chip f">work</span></td><td><code>agent</code></td><td><code>agents/</code></td><td><code>{slug}/AGENT</code></td><td class="w">—</td><td class="w">—</td></tr>
+    <tr><td><span class="chip f">work</span></td><td><code>instruction</code></td><td><code>instructions/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:12px;color:var(--muted);font-size:.9rem">Two types are built in: <code>vault</code> (the manifest) and <code>type</code> (a contract). The library is optional; a vault may add, rename or drop types, because the format is the contract mechanism, not the list. Folder names and path templates belong to each type's contract: these are the ones the prototypes' contracts use, and <code>book</code>, <code>prompt</code>, <code>agent</code> and <code>instruction</code> follow the same pattern. A record's path is <code>&lt;folder&gt;&lt;path&gt;.md</code>, so a task created in 2026 lands at <code>tasks/2026/ship-m1.md</code>.</p>
+  <div class="notes" style="margin-top:12px"><ul>
+    <li><b>Goals:</b> readable without tools, parseable without a special SDK, diffable, navigable in Obsidian and any Markdown editor, operable by an agent with shell tools alone, stored as files or rows without loss, copies that converge.</li>
+    <li><b>Non-goals:</b> a fixed taxonomy, a query language of its own, an execution runtime.</li>
+  </ul></div>
+</section>
+
+<section id="record">
+  <div class="sec-head">
+    <h2>A record</h2>
+    <p>A record is an id, a type, a header and a body. The header is a flat map: strings, numbers, booleans, null, or lists of those. No nested maps.</p>
+  </div>
+  <div class="grid two">
+    <div class="tree">
+      <header><span>sources/article/2026/local-first-software.md</span><em>canonical</em></header>
+<pre>---
+<span class="k">type</span>: source
+<span class="k">id</span>: pk_4c1d9e2a7b3f5a8c0d6e
+<span class="k">title</span>: Local-first software
+<span class="k">kind</span>: article
+captured: 2026-11-20
+created: 2026-11-20
+origin: "https://www.inkandswitch.com/local-first/"
+projects: ["[[plainkeep]]"]
+---
+
+Why software should keep working without the cloud.
+
+## Highlights
+- 2026-11-20 · "You own your data, in spite of the cloud."</pre>
+    </div>
+    <div class="notes"><ul>
+      <li><b>Every record has <code>type</code> and <code>id</code>.</b> The id is stable across every copy and never reused. <code>title</code>, <code>kind</code>, <code>status</code>, <code>created</code>, <code>aliases</code>, <code>tags</code>, <code>author</code>, <code>sensitivity</code> and <code>external_ids</code> are optional core keys.</li>
+      <li><b>Unknown keys are kept</b> by every writer and never make a record invalid.</li>
+      <li><b>Numbers are exact decimals</b>, never passed through floating point. A number beyond 2^53 or with more than 15 significant digits is written as a quoted string, because Obsidian rounded <code>12345678901234567890</code> in records nobody opened.</li>
+      <li><b>Dates are strings</b> in <code>YYYY-MM-DD</code> or RFC 3339 form.</li>
+      <li><b>The header grammar is strict YAML.</b> Bare <code>yes</code> and <code>no</code> are strings, whitespace is space and tab only, digits are 0–9. A bad header is reported and left untouched; a reader never guesses.</li>
+      <li><b>Fenced code is opaque.</b> Nothing inside a fence is a heading, an anchor or a link, so OCR text cannot create phantom structure.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="hash">
+  <div class="sec-head">
+    <h2>Three ways to write it, one hash</h2>
+    <p>Obsidian and people write headers their own way. Every implementation computes the same canonical form, and the content hash is its SHA-256. Same hash, different bytes means no change: an engine never rewrites a file only to make it canonical. Computed with the reference codec, <span class="mono">proto/kernel/codec.py</span>.</p>
+  </div>
+  <div class="views" role="group" aria-label="Choose a form">
+    <button type="button" id="v-messy" data-v="messy" aria-pressed="true">As written in Obsidian</button>
+    <button type="button" id="v-canon" data-v="canon" aria-pressed="false">Canonical file</button>
+    <button type="button" id="v-row" data-v="row" aria-pressed="false">Database row</button>
+  </div>
+  <div class="tree">
+    <header><span id="v-title">local-first-software.md, as an editor saved it</span><em id="v-note">keys in any order, a block list, quotes dropped</em></header>
+<pre id="v-messy-pre">---
+title: Local-first software
+type: source
+origin: https://www.inkandswitch.com/local-first/
+projects:
+  - "[[plainkeep]]"
+kind: article
+id: pk_4c1d9e2a7b3f5a8c0d6e
+created: 2026-11-20
+captured: 2026-11-20
+---
+Why software should keep working without the cloud.
+
+## Highlights
+- 2026-11-20 · "You own your data, in spite of the cloud."</pre>
+<pre id="v-canon-pre" hidden>---
+<span class="hl">type</span>: source                     <span class="c"># 1. type, id, title, kind, status</span>
+<span class="hl">id</span>: pk_4c1d9e2a7b3f5a8c0d6e
+<span class="hl">title</span>: Local-first software
+<span class="hl">kind</span>: article
+captured: 2026-11-20             <span class="c"># 2. then the rest by code point</span>
+created: 2026-11-20
+origin: "https://www.inkandswitch.com/local-first/"   <span class="c"># quoted: contains ":"</span>
+projects: ["[[plainkeep]]"]      <span class="c"># lists are flow lists</span>
+---
+
+Why software should keep working without the cloud.
+
+## Highlights
+- 2026-11-20 · "You own your data, in spite of the cloud."</pre>
+<pre id="v-row-pre" hidden><span class="c">-- vault.sqlite, table records</span>
+id      pk_4c1d9e2a7b3f5a8c0d6e
+slug    local-first-software
+path    sources/article/2026/local-first-software
+header  {"type":"source","id":"pk_4c1d9e2a7b3f5a8c0d6e",
+         "title":"Local-first software","kind":"article",
+         "captured":"2026-11-20","created":"2026-11-20",
+         "origin":"https://www.inkandswitch.com/local-first/",
+         "projects":["[[plainkeep]]"]}
+body    Why software should keep working without the cloud.
+        …
+rev     8692faf6db7b7a78…
+dirty   0
+<span class="c">type, title, kind, status: generated from header</span></pre>
+  </div>
+  <div class="hashrow"><span>content hash <b>50dd4c8e78a42194…6a7a</b></span><span>the same for all three</span><span>revision = SHA-256(slug + "\n" + hash) = 8692faf6…eed</span></div>
+</section>
+
+<section id="types">
+  <div class="sec-head">
+    <h2>Types</h2>
+    <p>A type is itself a record, at <code>types/&lt;name&gt;.md</code>. Its header is the checked contract; its body explains to people and agents what the type means.</p>
+  </div>
+  <div class="grid two">
+    <div class="code"><pre><span class="c"># types/source.md</span>
+---
+type: type
+id: pk_2b7e1f0c9a4d3e6f8a1b
+name: source
+collection: sources
+<span class="k">path</span>: "{kind}/{created:yyyy}/{slug}"
+<span class="k">storage</span>: files          <span class="c"># files | table</span>
+kinds: [article, post, image, video, pdf,
+        product, recording, bookmark]
+<span class="k">required</span>: [title, kind, captured]
+<span class="k">properties</span>: ["origin: url", "captured: date",
+  "file: file", "price: number @product",
+  "projects: links(project)"]
+append_only: [Highlights]
+---</pre></div>
+    <div class="notes"><ul>
+      <li><b>Path is computed.</b> The record above lives at <code>sources/article/2026/local-first-software.md</code> because the contract says so. A row keeps the path it would have as a file.</li>
+      <li><b>Storage is per type.</b> <code>files</code> or <code>table</code>; moving a type between them never touches its owned files.</li>
+      <li><b>Datatypes validate, they never change storage or the hash:</b> <code>text number boolean date datetime url enum(…) link(type) links(type) file list</code>.</li>
+      <li><b>Kinds before types.</b> Different fields alone make a kind with kind-scoped properties (<code>price @product</code>). A new type needs a different lifecycle, storage or treatment.</li>
+      <li><b>Editing a contract never changes a hash</b>: the canonical form depends only on the record.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="links">
+  <div class="sec-head">
+    <h2>Links resolve as Obsidian resolves them</h2>
+    <p>The conformance fixtures are produced by running the real Obsidian app over them, so "what links where" means what Obsidian shows.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Written</th><th>Points to</th></tr></thead>
+    <tbody>
+    <tr><td><code>[[slug]]</code>, <code>[[slug|label]]</code></td><td class="w">A record</td></tr>
+    <tr><td><code>[[slug#Heading]]</code>, <code>[[slug#^id]]</code></td><td class="w">A heading, or a line ending in <code> ^id</code></td></tr>
+    <tr><td><code>[[name.ext]]</code>, <code>![[name.ext]]</code></td><td class="w">An asset, linked or embedded</td></tr>
+    <tr><td><code>[text](note.md)</code></td><td class="w">A record by relative path. New in 0.4: Obsidian counts these, so the format does too</td></tr>
+    <tr><td><code>source: "[[x]]"</code> in a header</td><td class="w">A typed relation. New in 0.4: a header value that is exactly a wikilink is a link</td></tr>
+    </tbody>
+  </table></div>
+  <div class="notes" style="margin-top:14px"><ul>
+    <li><b>Slugs are unique across the vault</b>, in both encodings, compared case-insensitively: lowercase ASCII, digits and hyphens, up to 80 characters. So every link in a conformant vault has exactly one target.</li>
+    <li><b>A rename rewrites every link to it</b>: in bodies, headers, canvases, Excalidraw text and <code>.base</code> files. Obsidian rewrites all of these except <code>.base</code> files; the engine fixes those. The old slug becomes an alias, kept only as a fallback that reports <code>stale-link</code>.</li>
+    <li><b>Cited records are never deleted.</b> They are superseded or archived, so no link ever comes to point at a different record.</li>
+  </ul></div>
+</section>
+
+<section id="assets">
+  <div class="sec-head">
+    <h2>Assets</h2>
+    <p>Any non-Markdown file. Asset names are unique, like slugs.</p>
+  </div>
+  <div class="grid three">
+    <div class="card"><h3>Twins</h3><p>A file a record owns sits beside it as <code>&lt;slug&gt;.&lt;ext&gt;</code>, and moves and renames with it. Unowned files go in <code>attachments/</code>.</p></div>
+    <div class="card"><h3>Canvases</h3><p>JSON Canvas files contribute links. They are compared and merged as parsed JSON keyed by node id, because Obsidian reformats and reorders them on every save.</p></div>
+    <div class="card"><h3>Other formats</h3><p>Excalidraw, tldraw, EPUB and SQLite schemas may be read by engine modules, which report their links the same way.</p></div>
+  </div>
+</section>
+
+<section id="levels">
+  <div class="sec-head">
+    <h2>Three conformance levels</h2>
+    <p>A reader never rejects a vault for unknown properties, unknown types or broken links. It reports them.</p>
+  </div>
+  <div class="ladder" style="grid-template-columns:repeat(3,minmax(200px,1fr))">
+    <div class="rung"><i>Level 1</i><b>Core</b><p>A manifest with <code>format</code> and <code>id</code>. Every record parses, has a type, a unique id and a valid unique slug, and lives in one encoding only.</p></div>
+    <div class="rung"><i>Level 2</i><b>Typed</b><p>Every type has a contract; required properties, statuses, kinds and datatypes match; records sit at their computed paths; every link resolves; numbers are portable; names are NFC.</p></div>
+    <div class="rung"><i>Level 3</i><b>Profile</b><p>Typed, plus the rules of each profile the manifest lists.</p></div>
+  </div>
+</section>
+
+<section id="profiles">
+  <div class="sec-head">
+    <h2>Four profiles</h2>
+    <p>Optional parts that add meaning for one kind of use. Each versions separately from Core.</p>
+  </div>
+  <div class="prof">
+    <div><h3>knowledge</h3><ul>
+      <li>A note holds one idea, titled as a sentence, with current text under <code>max_words</code>.</li>
+      <li><code>## Evidence</code> is append-only: <code>- date · [[source#Heading]] · what it shows</code>.</li>
+      <li>Reports are kept whole; supersession keeps the old record.</li>
+      <li>Freshness: <code>checked</code> plus a volatility window (slow 365 days, medium 180, fast 90, live 30).</li>
+    </ul></div>
+    <div><h3>media</h3><ul>
+      <li>A capture seals its sections with a SHA-256 <b>seal</b>; renaming a file keeps it, editing the text breaks it.</li>
+      <li>Never seal what a program extracted. OCR and transcripts carry provenance keys and <code>extracted_sha256</code>.</li>
+      <li>Extracted text sits in a fence; transcripts get <code>^tSSSS</code> time anchors.</li>
+    </ul></div>
+    <div><h3>work</h3><ul>
+      <li>Tasks: <code>inbox active waiting done dropped</code>, due dates, priority, RFC 5545 repeats, an append-only log.</li>
+      <li>Projects and areas; workflows with a schedule.</li>
+      <li>The journal records every change; a deletion's line includes the record's id.</li>
+    </ul></div>
+    <div><h3>replication</h3><ul>
+      <li>Every change, deletes included, carries a dot <code>(session, counter)</code>; sessions are random on every start.</li>
+      <li>Concurrent values are all kept; every copy shows the same winner, and the rest as conflict copies.</li>
+      <li><code>_sync/</code>: each copy writes immutable segment files only to its own folder, so iCloud or Syncthing never has a conflict to resolve.</li>
+      <li><code>vault.sqlite</code> is never synced as a file.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="changed">
+  <div class="sec-head">
+    <h2>What changed from 0.3</h2>
+    <p>Every change came out of the verification run: the real Obsidian app, two Macs syncing, an iPhone, real OCR and speech, and a Rust codec.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Change</th><th>Why</th></tr></thead>
+    <tbody>
+    <tr><td class="w">ASCII character rules; control characters in a header are errors</td><td class="w">The Python and JavaScript codecs disagreed on 9,137 of 146,885 random documents; on none after</td></tr>
+    <tr><td class="w">Non-portable numbers are quoted strings</td><td class="w">Obsidian corrupted a 20-digit number on a rename</td></tr>
+    <tr><td class="w">Bare yes/no are strings; Obsidian's rewrites are not changes</td><td class="w">All six headers Obsidian rewrote parsed, with hashes unchanged</td></tr>
+    <tr><td class="w">Never rewrite a file only to make it canonical</td><td class="w">It fights the editor and causes sync churn</td></tr>
+    <tr><td class="w">Fenced blocks are opaque</td><td class="w">OCR text created phantom headings and anchors in three readers</td></tr>
+    <tr><td class="w">Markdown links and header wikilinks count</td><td class="w">Obsidian counts both: 51 edges against the prototype's 50</td></tr>
+    <tr><td class="w">Renames rewrite links everywhere, including <code>.base</code></td><td class="w">Obsidian leaves old slugs unresolved and skips <code>.base</code> files</td></tr>
+    <tr><td class="w">Canvases merged as parsed JSON; Excalidraw behaviour specified</td><td class="w">Obsidian reorders canvases on save; the Excalidraw plugin adds its own data section</td></tr>
+    <tr><td class="w">A portable Bases subset</td><td class="w">Bases sorts big integers wrongly and shifts UTC datetimes</td></tr>
+    <tr><td class="w">Never seal derived text</td><td class="w">Different extractors give different bytes for the same file</td></tr>
+    <tr><td class="w">Deletions take dots; random sessions; a digest check after exchange</td><td class="w">Two real machines showed invisible deletes and silent loss after a restore</td></tr>
+    <tr><td class="w">Values ordered by canonical rendering</td><td class="w">Lists and mixed types crashed the prototype's merge</td></tr>
+    <tr><td class="w">NFC names</td><td class="w">An NFD name deleted a record's own file on APFS</td></tr>
+    <tr><td class="w">The <code>_sync/</code> exchange folder; <code>vault.sqlite</code> never synced as a file</td><td class="w">Sync services keep the last copy of a database; iOS cannot rewrite a file atomically</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="tested">
+  <div class="sec-head">
+    <h2>How it is tested</h2>
+    <p>The conformance suite ships with the format and is normative. Every implementation runs the same data.</p>
+  </div>
+  <div class="grid three">
+    <div class="card"><h3>34 vectors</h3><p>Header inputs with their canonical form, hash and row JSON, and 11 that must be rejected. Rust (native, WebAssembly, Python binding), Python and JavaScript agree on all.</p></div>
+    <div class="card"><h3>190,000 generated inputs</h3><p>160,000 documents and 30,000 row forms from a seeded generator; 0 disagreements. This corpus found the character-rule bugs the vectors missed.</p></div>
+    <div class="card"><h3>The Obsidian oracle</h3><p>A fixture vault opened in the real app; its CLI reports links, backlinks, unresolved links and Bases results. An implementation must report the same graph.</p></div>
+    <div class="card"><h3>Obsidian write fixtures</h3><p>Headers as Obsidian rewrites them on Properties, Bases and rename edits; each must parse and keep its hash.</p></div>
+    <div class="card"><h3>Replication histories</h3><p>Expected results for merges, including the two-machine scenarios.</p></div>
+    <div class="card"><h3>Seals and Bases</h3><p>Seal vectors, the portable Bases subset, and example vaults with their expected findings.</p></div>
+  </div>
+</section>
+
+<section id="lineage">
+  <div class="sec-head">
+    <h2>Versions</h2>
+    <p>Each version is kept as a file in <code>spec/</code>. Minor versions only add.</p>
+  </div>
+  <div class="lineage">
+    <div><i>25 Nov</i><b>0.1</b><p>The first written specification: records, types, links, the manifest.</p><a href="https://claude.ai/artifact/JpVZcLaHmwEpqx15AnS22o">Page 05 →</a></div>
+    <div><i>25 Nov</i><b>0.2</b><p>Required ids, canonical form, the database row form, copies and merging.</p><a href="https://claude.ai/artifact/GtK3qEEePKtMzkYvCitBoo">Page 07 →</a></div>
+    <div><i>26 Nov</i><b>0.3</b><p>A small Core plus profiles, the fit-test rules, a strict codec with shared vectors.</p><a href="https://claude.ai/artifact/7JgvCDCmSnib5sGHkGMdES">Page 10 →</a></div>
+    <div><i>26 Nov</i><b>0.4</b><p>Fifteen rules from the verification run. Current.</p><a href="#top">This page</a></div>
+  </div>
+</section>
+
+<section id="pages">
+  <div class="sec-head"><h2>Pages</h2><p>Every page keeps its own link. The <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB">Design Map</a> lists every page and document.</p></div>
+  <nav class="pk-nav" aria-label="Related pages">
+    <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB"><small>Map</small><b>Plainkeep · Design Map</b></a>
+    <a href="https://claude.ai/artifact/1wuzApWwNDhX5fMy3LgMCH"><small>Previous page</small><b>Page 12 · Names and layers</b></a>
+    <a href="https://claude.ai/artifact/V3iueLYNQCC8KbnW9SoTjp"><small>Next page</small><b>Page 14 · Format 0.5</b></a>
+    <a href="https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i"><small>Current format</small><b>Page 16 · Format 0.6</b></a>
+    <a class="cur" href="#top" aria-current="page"><small>This page</small><b>Page 13 · Format 0.4</b></a>
+  </nav>
+</section>
+
+<footer>
+  <p>Source: <span class="mono">docs/design/redesign/spec/pkf-0.4.md</span>, working draft of 26 November 2026. The example record's hashes were computed with <span class="mono">proto/kernel/codec.py</span>.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var T = {
+    messy:["local-first-software.md, as an editor saved it","keys in any order, a block list, quotes dropped"],
+    canon:["local-first-software.md, canonical","what every implementation writes"],
+    row:["the same record as a row","table encoding, §8"]
+  };
+  var btns = document.querySelectorAll('.views button');
+  btns.forEach(function(b){ b.addEventListener('click', function(){
+    var v = b.dataset.v;
+    btns.forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    ['messy','canon','row'].forEach(function(k){ document.getElementById('v-'+k+'-pre').hidden = (k !== v); });
+    document.getElementById('v-title').textContent = T[v][0];
+    document.getElementById('v-note').textContent = T[v][1];
+  }); });
+})();
+</script>

@@ -1,0 +1,1 @@
+{"direct": {"exists": true, "bytes": 8388608, "gen": 907, "consistent": true}, "swap": {"exists": true, "bytes": 8388608, "gen": 907, "consistent": true}, "swapNext": {"exists": false}, "segments": {"total": 20, "lastChecked": 5, "complete": 5, "incomplete": []}}

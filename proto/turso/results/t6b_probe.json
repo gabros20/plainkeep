@@ -1,0 +1,50 @@
+{
+  "explain_slug_nocase": "Init 0 ; OpenRead 0 ; Rewind 0 ; Column 0 ; Ne 3 ; Column 0 ; ResultRow 1 ; Next 0 ; Halt 0 ; Transaction 0 ; String8 0 ; Goto 0",
+  "explain_update_cas": "Init OpenEphemeral OpenRead OpenRead String8 SeekGE IdxGT DeferredSeek Column Ne RowId MakeRecord Insert Next OpenWrite Rewind RowId NotExists ColumnRange HaltIfNull HaltIfNull HaltIfNull Affinity ColumnRange Column Function Affinity Column Function Affinity Column Function Affinity Column Function Affinity Copy Function Affinity Copy Function Affinity Copy Function Affinity Copy Function Affinity MakeRecord NotExists Delete Insert Copy Function Affinity Copy Function Affinity Copy Function Affinity Copy Function Affinity Copy Function Affinity Copy Function Affinity Copy Function Affinity Copy Function Affinity ResetOnce Copy Copy Integer Eq ZeroOrNull IfNot Program Next Halt Transaction String8 String8 String8 Integer String8 String8 String8 String8 String8 String8 String8 String8 String8 String8 String8 String8 String8 String8 String8 String8 Goto Init OpenWrite OpenWrite Variable IsN",
+  "rows": 100000,
+  "sel_id_eq": {
+    "n": 200,
+    "p50_ms": 0.007958000000000002,
+    "p95_ms": 0.009584
+  },
+  "sel_slug_collate_on_column": {
+    "n": 200,
+    "p50_ms": 17.643124999999998,
+    "p95_ms": 19.215958
+  },
+  "sel_slug_nocase_collate_on_param": {
+    "n": 200,
+    "p50_ms": 18.290083,
+    "p95_ms": 20.960959000000003
+  },
+  "sel_slug_plain_binary_eq (no collate; cannot use nocase index)": {
+    "n": 200,
+    "p50_ms": 16.299917,
+    "p95_ms": 18.409041000000002
+  },
+  "upd_by_id_only": {
+    "n": 200,
+    "p50_ms": 0.307083,
+    "p95_ms": 0.37029100000000004
+  },
+  "upd_by_id_only_after_dropping_trigger": {
+    "n": 200,
+    "p50_ms": 0.048458,
+    "p95_ms": 0.055042
+  },
+  "upd_by_id_only_after_dropping_trigger_and_slug_index": {
+    "n": 200,
+    "p50_ms": 0.050167,
+    "p95_ms": 0.08304199999999999
+  },
+  "upd_cas_id_rev_with_trigger_and_nocase_index": {
+    "n": 200,
+    "p50_ms": 0.29595899999999997,
+    "p95_ms": 0.374084
+  },
+  "upd_dirty_only_no_body_no_trigger": {
+    "n": 200,
+    "p50_ms": 0.049292,
+    "p95_ms": 0.055083
+  }
+}

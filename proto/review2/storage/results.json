@@ -1,0 +1,318 @@
+{
+ "finding2": {
+  "f2t_relocate_returned": 12,
+  "f2t_report": [
+   [
+    "delete-skipped",
+    "bookmarks/post/post-003.md",
+    "changed since it was read; kept"
+   ]
+  ],
+  "f2t_intent_state": "done",
+  "f2t_contract_storage": "table",
+  "f2t_file_still_exists": true,
+  "f2t_row_exists": true,
+  "f2t_file_has_edit": true,
+  "f2t_row_has_edit": false,
+  "f2t_index_errors": [
+   "duplicate-id",
+   "wrong-store"
+  ],
+  "f2t_other_records_moved": 12,
+  "t2f_report": [
+   [
+    "delete-skipped",
+    "bookmarks/post/post-003.md",
+    "changed since it was read; kept"
+   ]
+  ],
+  "t2f_intent_state": "done",
+  "t2f_contract_storage": "files",
+  "t2f_row_exists": true,
+  "t2f_row_has_edit": true,
+  "t2f_file_exists": true,
+  "t2f_file_has_edit": false,
+  "t2f_index_errors": [
+   "duplicate-id",
+   "external-edit"
+  ],
+  "t2f_authoritative_copy_has_edit": false
+ },
+ "clean_transition_seconds": {
+  "files->table": 0.136,
+  "table->files": 0.2,
+  "records": 240
+ },
+ "late_edit_race": {
+  "f2t": {
+   "result": {
+    "state": "done",
+    "gen": 1,
+    "attempts": 3,
+    "note": null
+   },
+   "phases": [
+    "begun",
+    "stage-1",
+    "staged",
+    "verified",
+    "publish-start",
+    "moved-1",
+    "rolled-back",
+    "stage-1",
+    "restaged",
+    "verified",
+    "publish-start",
+    "moved-1",
+    "moved-all",
+    "pre-flip",
+    "in-tx",
+    "flipped",
+    "mirrored",
+    "done"
+   ],
+   "edit_preserved": true,
+   "authority": [
+    "table",
+    1,
+    "table"
+   ]
+  },
+  "t2f": {
+   "result": {
+    "state": "done",
+    "gen": 1,
+    "attempts": 3,
+    "note": null
+   },
+   "phases": [
+    "begun",
+    "stage-1",
+    "staged",
+    "verified",
+    "publish-start",
+    "pre-commit",
+    "rolled-back",
+    "stage-1",
+    "restaged",
+    "verified",
+    "publish-start",
+    "pre-commit",
+    "in-tx",
+    "flipped",
+    "placed-1",
+    "placed-all",
+    "mirrored",
+    "done"
+   ],
+   "edit_preserved": true,
+   "authority": [
+    "files",
+    1,
+    "files"
+   ]
+  }
+ },
+ "churn": {
+  "f2t": {
+   "result": {
+    "state": "aborted",
+    "gen": 0,
+    "attempts": null,
+    "note": "sources kept changing after 3 re-stages"
+   },
+   "storage": "files",
+   "gen": 0,
+   "staged_rows": 0,
+   "index_errors": []
+  },
+  "t2f": {
+   "result": {
+    "state": "aborted",
+    "gen": 0,
+    "attempts": null,
+    "note": "sources kept changing after 3 re-stages"
+   },
+   "storage": "table",
+   "gen": 0,
+   "staged_rows": 0,
+   "index_errors": []
+  }
+ },
+ "matrix": {
+  "cases": 1240,
+  "failures": 0,
+  "seconds": 92.1,
+  "records_per_vault": 303,
+  "by_direction_and_kind": {
+   "f2t/collision": {
+    "cases": 155,
+    "crashed": 133,
+    "applied": 14,
+    "not_applicable": 0,
+    "unreached": 45,
+    "rejected": 96,
+    "done": 98,
+    "aborted_or_recovered_back": 57,
+    "reconciled": 0,
+    "wrong_store_records": 14
+   },
+   "f2t/create": {
+    "cases": 155,
+    "crashed": 144,
+    "applied": 110,
+    "not_applicable": 0,
+    "unreached": 45,
+    "rejected": 0,
+    "done": 91,
+    "aborted_or_recovered_back": 64,
+    "reconciled": 0,
+    "wrong_store_records": 4
+   },
+   "f2t/delete": {
+    "cases": 155,
+    "crashed": 144,
+    "applied": 94,
+    "not_applicable": 16,
+    "unreached": 45,
+    "rejected": 0,
+    "done": 100,
+    "aborted_or_recovered_back": 55,
+    "reconciled": 0,
+    "wrong_store_records": 0
+   },
+   "f2t/edit": {
+    "cases": 155,
+    "crashed": 144,
+    "applied": 110,
+    "not_applicable": 0,
+    "unreached": 45,
+    "rejected": 0,
+    "done": 94,
+    "aborted_or_recovered_back": 61,
+    "reconciled": 4,
+    "wrong_store_records": 0
+   },
+   "t2f/collision": {
+    "cases": 155,
+    "crashed": 97,
+    "applied": 87,
+    "not_applicable": 30,
+    "unreached": 38,
+    "rejected": 0,
+    "done": 51,
+    "aborted_or_recovered_back": 104,
+    "reconciled": 0,
+    "wrong_store_records": 70
+   },
+   "t2f/create": {
+    "cases": 155,
+    "crashed": 144,
+    "applied": 117,
+    "not_applicable": 0,
+    "unreached": 38,
+    "rejected": 0,
+    "done": 99,
+    "aborted_or_recovered_back": 56,
+    "reconciled": 0,
+    "wrong_store_records": 0
+   },
+   "t2f/delete": {
+    "cases": 155,
+    "crashed": 144,
+    "applied": 100,
+    "not_applicable": 17,
+    "unreached": 38,
+    "rejected": 0,
+    "done": 99,
+    "aborted_or_recovered_back": 56,
+    "reconciled": 0,
+    "wrong_store_records": 0
+   },
+   "t2f/edit": {
+    "cases": 155,
+    "crashed": 144,
+    "applied": 117,
+    "not_applicable": 0,
+    "unreached": 38,
+    "rejected": 0,
+    "done": 99,
+    "aborted_or_recovered_back": 56,
+    "reconciled": 0,
+    "wrong_store_records": 0
+   }
+  },
+  "failed_cases": []
+ },
+ "double_crash": {
+  "cases": 120,
+  "failures": 0
+ },
+ "real_kill": {
+  "cases": 22,
+  "failures": 0
+ },
+ "readers": {
+  "views_checked": 315,
+  "failures": 0
+ },
+ "finding11": {
+  "external_update_path": {
+   "before": [
+    "bookmarks/post/post-003.md",
+    "863ca24e9487832da8bae74571c8f89f169c9b0e18021e9d7729e4f32f5c4596",
+    0
+   ],
+   "after": [
+    "elsewhere/moved.md",
+    "863ca24e9487832da8bae74571c8f89f169c9b0e18021e9d7729e4f32f5c4596",
+    0
+   ],
+   "rev_unchanged": true,
+   "dirty_after": 0
+  },
+  "path_only_put": {
+   "commit": "accepted",
+   "row_path_after": "elsewhere/moved.md",
+   "dirty_after": 0,
+   "silently_ignored": true
+  },
+  "index_reports_path_problem": []
+ },
+ "d11_triggers": {
+  "spec05": {
+   "header": 1,
+   "body": 1,
+   "slug": 0,
+   "path": 0,
+   "engine_path_only_write": "accepted",
+   "engine_write_row": {
+    "path": "bookmarks/article/post-020.md",
+    "dirty_after_engine_write": 1
+   }
+  },
+  "literal-d11": {
+   "header": 1,
+   "body": 1,
+   "slug": 1,
+   "path": 1,
+   "engine_path_only_write": "accepted",
+   "engine_write_row": {
+    "path": "bookmarks/article/post-020.md",
+    "dirty_after_engine_write": 1
+   }
+  },
+  "seq": {
+   "header": 1,
+   "body": 1,
+   "slug": 1,
+   "path": 1,
+   "engine_path_only_write": "accepted",
+   "engine_write_row": {
+    "path": "bookmarks/article/post-020.md",
+    "dirty_after_engine_write": 0
+   }
+  }
+ },
+ "d11_cas": "revision, path and generation each refuse independently"
+}

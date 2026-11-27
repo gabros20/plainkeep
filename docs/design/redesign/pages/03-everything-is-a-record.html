@@ -1,0 +1,572 @@
+<title>Plainkeep · Page 03 · Everything is a record</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a filing cabinet read top to bottom. Call numbers (00–90) are the recurring mark;
+   dark "file tree" panels show what a person sees in an editor; everything else is quiet paper. */
+:root{
+  --bg:oklch(97.4% .006 250); --surface:oklch(99.5% .003 250); --sunk:oklch(94.6% .008 250);
+  --ink:oklch(23% .03 262); --muted:oklch(47% .025 262); --line:oklch(87% .012 255);
+  --accent:oklch(47% .19 266); --accent-soft:oklch(93% .04 266); --on-accent:oklch(99% 0 0);
+  --old:oklch(52% .15 45); --old-soft:oklch(94% .035 60);
+  --new:oklch(46% .11 165); --new-soft:oklch(94% .035 165);
+  --panel:oklch(22% .022 262); --panel-2:oklch(27% .024 262); --panel-ink:oklch(90% .012 255);
+  --panel-dim:oklch(64% .02 258); --panel-hl:oklch(80% .12 165); --panel-bad:oklch(76% .13 55);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:750;font-stretch:92%;letter-spacing:-.012em}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--sunk);padding:.08em .36em;border-radius:4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-block:56px 36px}
+.kicker{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.16rem;color:var(--muted);margin-top:18px;max-width:60ch}
+.spine{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px}
+.spine span{font:600 .76rem/1 var(--mono);padding:8px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.spine b{color:var(--accent);font-weight:600}
+nav.toc{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:14px;border-block:1px solid var(--line);font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--accent)}
+
+section{padding-block:60px 12px}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.grid>*{min-width:0}
+
+/* file-tree panel */
+.tree{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.tree header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--panel-2);font:600 .76rem/1.3 var(--mono);letter-spacing:.05em}
+.tree header em{font-style:normal;color:var(--panel-dim);font-weight:400}
+.tree pre{margin:0;padding:16px;overflow-x:auto;font:400 .82rem/1.72 var(--mono);flex:1}
+.tree .c{color:var(--panel-dim)} .tree .hl{color:var(--panel-hl)} .tree .bad{color:var(--panel-bad)}
+.tree .n{color:var(--panel-hl);font-weight:600}
+.tag{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:5px 7px;border-radius:3px}
+.tag.old{background:var(--old-soft);color:var(--old)} .tag.new{background:var(--new-soft);color:var(--new)}
+.tag.acc{background:var(--accent-soft);color:var(--accent)}
+
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.tally div{display:grid;gap:2px}
+.tally b{font:800 2.3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tally span{font-size:.86rem;color:var(--muted);max-width:22ch}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start}
+.card p{font-size:.93rem;color:var(--muted)}
+.card .ev{font:400 .8rem/1.5 var(--mono);color:var(--old)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.no{color:var(--muted)}
+
+/* axes */
+.axes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+.axis{border-top:3px solid var(--accent);background:var(--surface);padding:16px;display:grid;gap:6px;border-radius:0 0 8px 8px}
+.axis q{quotes:none;font:700 1.05rem/1.25 var(--display)}
+.axis .by{font:500 .82rem/1.4 var(--mono);color:var(--accent)}
+.axis p{font-size:.88rem;color:var(--muted)}
+
+/* shelves */
+.shelves{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.shelves{grid-template-columns:1fr}}
+.shelf-list{display:grid;gap:4px}
+.shelf-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:baseline;padding:9px 12px;border-radius:6px;border:1px solid transparent}
+.shelf-list button:hover{background:var(--sunk)}
+.shelf-list button:focus-visible{outline:2px solid var(--accent)}
+.shelf-list button[aria-pressed="true"]{background:var(--surface);border-color:var(--line)}
+.shelf-list .no{font:600 .95rem/1 var(--mono);color:var(--accent)}
+.shelf-list .nm{font:700 1rem/1.2 var(--display)}
+.shelf-list .key{grid-column:2;font-size:.8rem;color:var(--muted)}
+.shelf-detail{display:grid;gap:14px}
+.shelf-detail .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.shelf-detail .meta div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:3px}
+.shelf-detail .meta span{font:600 .68rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.shelf-detail .meta b{font-weight:500;font-size:.9rem}
+
+/* picker */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 .86rem/1 var(--body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.answer{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:10px}
+.answer .path{font:600 clamp(.86rem,2.3vw,1.06rem)/1.4 var(--mono);color:var(--new);overflow-wrap:anywhere}
+.answer dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.9rem}
+.answer dt{font:600 .7rem/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.answer dd{margin:0}
+
+/* code block */
+.code{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow-x:auto}
+.code pre{margin:0;padding:18px;font:400 .82rem/1.7 var(--mono)}
+.code .k{color:var(--panel-hl)} .code .c{color:var(--panel-dim)} .code .b{color:var(--panel-bad)}
+.notes{display:grid;gap:10px;align-content:start}
+.notes li{font-size:.93rem;color:var(--muted)} .notes ul{margin:0;padding-left:18px;display:grid;gap:9px}
+.notes b{color:var(--ink);font-weight:600}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.col{background:var(--sunk);border-radius:8px;padding:10px;display:grid;gap:8px;align-content:start;min-height:150px}
+.col h4{margin:0;font:600 .72rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.tk{all:unset;cursor:pointer;display:grid;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:.86rem;line-height:1.35}
+.tk:hover{border-color:var(--accent)} .tk:focus-visible{outline:2px solid var(--accent)}
+.tk small{font:400 .72rem/1.2 var(--mono);color:var(--muted)}
+.diff{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.diff>div{border-radius:8px;padding:14px;display:grid;gap:8px;min-width:0}
+.diff .was{background:var(--old-soft)} .diff .now{background:var(--new-soft)}
+.diff pre{margin:0;font:400 .8rem/1.6 var(--mono);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:0;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.rung{padding:16px;border-right:1px solid var(--line);display:grid;gap:6px;align-content:start;position:relative}
+.rung:last-child{border-right:0}
+.rung i{font:600 .68rem/1 var(--mono);font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.rung b{font:700 1.05rem/1.2 var(--display)}
+.rung p{font-size:.84rem;color:var(--muted)}
+.rung code{justify-self:start}
+
+/* readers */
+.readers{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.reader{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.reader b{font:700 .98rem/1.2 var(--display)}
+.reader p{font-size:.86rem;color:var(--muted)}
+.reader code{justify-self:start}
+.core{background:var(--accent);color:var(--on-accent);border-radius:8px;padding:16px 18px;display:grid;gap:4px;margin-bottom:10px}
+.core b{font:800 1.15rem/1.2 var(--display)} .core span{font-size:.9rem;opacity:.9}
+
+.phases{display:grid;gap:8px;counter-reset:p}
+.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;counter-increment:p}
+.phase::before{content:counter(p);font:800 1.5rem/1 var(--display);color:var(--accent)}
+.phase p{font-size:.9rem;color:var(--muted)} .phase b{font-weight:600}
+.dec{display:grid;gap:10px}
+.dec>div{display:grid;gap:4px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}
+.dec p{font-size:.9rem;color:var(--muted)}
+footer{padding-block:44px 64px;color:var(--muted);font-size:.86rem}
+footer p{max-width:80ch}
+/* pk-nav: standard Pages section */
+.pk-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.pk-nav a,.pk-nav div{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--ink)}
+.pk-nav a:hover{border-color:var(--accent)}
+.pk-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-nav small{font:600 .68rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pk-nav b{font:700 .98rem/1.25 var(--display)}
+.pk-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+<style>
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;display:grid;gap:8px;align-content:start}
+.rule i{font:800 2rem/1 var(--display);font-style:normal;color:var(--accent)}
+.rule p{font-size:.93rem;color:var(--muted)}
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 24px;display:grid;gap:12px;align-content:start}
+.doc .fn{font:600 .72rem/1 var(--mono);letter-spacing:.07em;color:var(--muted)}
+.doc h4{margin:0;font:750 1.3rem/1.15 var(--display)}
+.doc p{font-size:.93rem}
+.wl{color:var(--accent);background:var(--accent-soft);padding:.05em .3em;border-radius:3px;font-size:.92em;white-space:nowrap}
+.grp{display:grid;grid-template-columns:70px 1fr;gap:6px 12px;align-items:baseline;font-size:.93rem}
+.grp b{font:600 .7rem/1.9 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.grp span{display:flex;flex-wrap:wrap;gap:5px}
+.test{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+@media (max-width:720px){.test{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.test div{background:var(--surface);padding:12px;display:grid;gap:6px;align-content:start;font-size:.86rem}
+.test .h{background:var(--sunk);font:600 .7rem/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.yes{color:var(--new);font-weight:600} .nope{color:var(--old);font-weight:600}
+.chipset{display:flex;flex-wrap:wrap;gap:5px}
+.shelf-list.cols{grid-template-columns:1fr 1fr}
+.shelf-list.cols button{grid-template-columns:1fr;padding:8px 10px}
+.shelf-list.cols .key{grid-column:1}
+.vers{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.vers a{display:grid;gap:4px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;color:var(--ink)}
+.vers a:hover{border-color:var(--accent)}
+.vers b{font:700 1rem/1.2 var(--display)} .vers span{font-size:.86rem;color:var(--muted)}
+.vers .cur{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Plainkeep · Page 03 · proposal · 25 Nov 2026 · superseded by Page 05 · Two primitives</div>
+  <h1 style="margin-top:16px">Everything is a record.</h1>
+  <p class="lede">You asked why people sat in <span class="mono">records/</span> and prompts in <span class="mono">kit/</span>, when a task, a project and a journal day are records too. There was no good reason. This draft starts from that question and removes every folder that could not answer it.</p>
+  <div class="spine" aria-label="The model in one line">
+    <span><b>record</b> = one file</span><span><b>collection</b> = one folder</span><span><b>type</b> = its contract</span><span><b>property</b> = a fact</span><span><b>link</b> = a relation</span>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections">
+  <a href="#why">The why</a><a href="#folders-why">Why folders at all</a><a href="#model">The model</a><a href="#tree">Today and proposed</a><a href="#types">When a type exists</a><a href="#collections">The collections</a><a href="#split">Splitting a collection</a><a href="#home">Where grouping went</a><a href="#kept">What carried over</a><a href="#lineage">What came from where</a><a href="#decide">Your decisions</a><a href="#pages">Pages</a>
+</nav>
+
+<section id="why">
+  <div class="sec-head">
+    <span class="tag old">Draft 2, examined</span>
+    <h2>Where each grouping folder came from</h2>
+    <p>Tracing every folder in draft 2 back to its actual reason. Most were borrowed from the systems I studied instead of derived.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Draft 2 folder</th><th>Why it was there</th><th>Verdict</th></tr></thead>
+    <tbody>
+    <tr><td><code>records/</code></td><td>To keep the root short, and because Craft separates catalogs from documents.</td><td><span class="nope">No principle.</span> Everything in the vault is a record, so the name says nothing.</td></tr>
+    <tr><td><code>kit/</code></td><td>Pronto expects <code>prompts/</code>, <code>skills/</code>, <code>agents/</code> side by side.</td><td><span class="nope">An integration detail posing as a category.</span> Pronto's layout is those folders at a vault root, which top-level collections already give.</td></tr>
+    <tr><td><code>projects/&lt;p&gt;/</code></td><td>Habit from PARA: a project is a folder.</td><td><span class="nope">Unprincipled.</span> A project is a record like any other.</td></tr>
+    <tr><td><code>system/</code></td><td>Somewhere to put the registry and views.</td><td><span class="nope">A junk drawer.</span> A type definition is a record. A view is a record.</td></tr>
+    <tr><td><code>notes/</code> with four types</td><td>So a note-versus-report disagreement costs nothing.</td><td><span class="yes">Right outcome, wrong framing.</span> They share one contract, so they are one type.</td></tr>
+    <tr><td><code>sources/</code></td><td>Captured material must never be edited.</td><td><span class="yes">A real difference in behaviour.</span> It stays, as one collection.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="folders-why">
+  <div class="sec-head">
+    <h2>Why have folders at all</h2>
+    <p>A file has exactly one path, so a folder can state exactly one thing about it. Four tests decide what that thing should be.</p>
+  </div>
+  <div class="test" role="table" aria-label="Which property should the folder state">
+    <div class="h">Candidate</div><div class="h">A fact, so filers agree</div><div class="h">Exclusive and permanent</div><div class="h">What you would ask for</div>
+    <div><strong>Topic</strong></div><div><span class="nope">No.</span> 23 of 37 notes had two defensible topics.</div><div><span class="nope">No.</span> A note has several.</div><div><span class="yes">Yes</span></div>
+    <div><strong>Project</strong></div><div><span class="nope">Often not</span></div><div><span class="nope">No.</span> A note can serve two, and projects end.</div><div><span class="yes">Yes</span></div>
+    <div><strong>Status</strong></div><div><span class="yes">Yes</span></div><div><span class="nope">No.</span> It changes weekly.</div><div><span class="yes">Yes</span></div>
+    <div><strong>Type</strong></div><div><span class="yes">Yes.</span> A person is a person.</div><div><span class="yes">Yes.</span> It never becomes a task.</div><div><span class="yes">Yes.</span> "Show me all my books."</div>
+  </div>
+  <p style="margin-top:16px;font-size:1.06rem"><strong>So the folder states the type, and nothing else.</strong> Topic, project and status are still there. They are properties and links, where a thing can have several and where they can change.</p>
+</section>
+
+<section id="model">
+  <div class="sec-head">
+    <span class="tag new">Draft 3</span>
+    <h2>Five words, one meaning each</h2>
+    <p>There is no other concept in the vault. A task, a person, a prompt, a journal day and a type definition are all records in collections.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Word</th><th>Meaning</th><th>On disk</th><th>In a database</th></tr></thead>
+    <tbody>
+    <tr><td>Record</td><td>One thing</td><td>One file, or one folder with a main file when it carries attachments</td><td>Row</td></tr>
+    <tr><td>Collection</td><td>All records of one type</td><td>One top-level folder</td><td>Table</td></tr>
+    <tr><td>Type</td><td>The contract a collection's records follow</td><td>One file in <code>types/</code></td><td>Schema</td></tr>
+    <tr><td>Property</td><td>A fact about a record</td><td>A flat key in the header</td><td>Column</td></tr>
+    <tr><td>Link</td><td>A relation between records</td><td><code>[[slug]]</code> in a property or in a sentence</td><td>Foreign key</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:14px;color:var(--muted);font-size:.93rem">A <strong>view</strong> is a saved query across collections, such as the task board. <strong>Home</strong> and <strong>maps</strong> are records whose job is to link. The file-to-row mapping is exact, which is what makes moving to a database and back mechanical.</p>
+</section>
+
+<section id="tree">
+  <div class="sec-head">
+    <h2>Today, and proposed</h2>
+    <p>Left: your live vault. Right: the same content as collections. Every folder name is a plain noun for the things inside it.</p>
+  </div>
+  <div class="grid two">
+    <div class="tree">
+      <header><span>CURRENT</span><em>17 root items, 4 are yours</em></header>
+<pre><span class="bad">docs/</span>                 <span class="c">engine documentation</span>
+inbox/
+<span class="bad">jobs/</span>
+journal/2026/11/
+<span class="bad">plugins/</span>
+tasks/
+  active/  inbox/  waiting/
+  done/               <span class="c">T-20261017-01.md</span>
+<span class="bad">templates/</span>
+wiki/
+  areas/  bookmarks/  clients/
+  files/              <span class="c">brief-9.md</span>
+  notes/  people/  projects/
+  research/           <span class="bad">55 in one flat list</span>
+  runbooks/  skills/
+<span class="bad">AGENTS  CHANGELOG  CLAUDE  CONTRIBUTING
+LICENSE  plainkeep.json  README
+requirements  requirements-search</span></pre>
+    </div>
+    <div class="tree">
+      <header><span>PROPOSED</span><em>one folder per type</em></header>
+<pre><span class="hl">Home.md</span>          <span class="c">start here; groups the collections</span>
+agents/          <span class="c">research-lead/AGENT.md</span>
+books/
+companies/       <span class="c">racehub.md · relationship: client</span>
+docs/            <span class="c">anysource/design-0-1.md</span>
+inbox/
+journal/         <span class="c">2026/11/2026-11-24.md</span>
+<span class="n">maps/</span>            <span class="c">ai-models.md · outreach.md</span>
+meetings/        <span class="c">2026/2026-11-24 racehub-kickoff.md</span>
+notes/           <span class="c">hungarian-stt-models-2026.md</span>
+people/
+projects/        <span class="c">anysource.md · career.md</span>
+prompts/         <span class="c">release-review.md</span>
+skills/          <span class="c">web-research/SKILL.md</span>
+sources/         <span class="c">bookmarks/ · files/ · transcripts/</span>
+tasks/           <span class="c">2026/qualify-core.md</span>
+tools/           <span class="c">dagu.md</span>
+<span class="n">types/</span>           <span class="c">task.md · person.md · note.md</span>
+views/           <span class="c">board.base · clients.base</span>
+workflows/       <span class="c">weekly-review.yaml</span>
+<span class="hl">AGENTS  CLAUDE</span></pre>
+    </div>
+  </div>
+</section>
+
+<section id="types">
+  <div class="sec-head">
+    <h2>When does something deserve its own type?</h2>
+    <p>This decides the folder list. It is made once per type by whoever designs the vault, never per note by whoever files.</p>
+  </div>
+  <div class="grid three">
+    <div class="rule"><i>a</i><h3>Different properties</h3><p>A person has a company and a role. A task has a due date and a priority. They cannot share a table.</p></div>
+    <div class="rule"><i>b</i><h3>A different lifecycle</h3><p>A task runs from inbox to done. A source has no lifecycle; it never changes after capture.</p></div>
+    <div class="rule"><i>c</i><h3>Different behaviour</h3><p>A map is what Home lists and what an agent reads first. A skill is a package an agent loads.</p></div>
+  </div>
+  <p style="margin:16px 0 12px;font-size:1.02rem"><strong>If none of the three applies, it is the same type with a <code>kind</code>.</strong> A wrong kind is one word in the header. It never moves a file.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Looked like a type</th><th>Is actually</th><th>Why</th></tr></thead>
+    <tbody>
+    <tr><td>report · runbook · decision · question</td><td><code>note</code> with a <code>kind</code></td><td>Same properties and lifecycle; only the body template differs</td></tr>
+    <tr><td>area</td><td><code>project</code> with <code>kind: area</code></td><td>Whether it ends is one value, and people disagree on it</td></tr>
+    <tr><td>client · prospect · employer</td><td><code>company</code> with a <code>relationship</code></td><td>The same thing, in a different relation to you</td></tr>
+    <tr><td>letter · chapter · spec</td><td><code>doc</code> with a <code>kind</code></td><td>All written to hand over to someone</td></tr>
+    <tr><td>bookmark · file · transcript · clip</td><td><code>source</code> with a <code>kind</code></td><td>All captured, immutable, carrying origin and hash</td></tr>
+    <tr><td>day · week</td><td><code>journal</code> with a <code>kind</code></td><td>The same periodic log</td></tr>
+    <tr><td>map</td><td>its own type</td><td>Test c: it is navigation, and the system treats it so</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="collections">
+  <div class="sec-head">
+    <h2>The collections</h2>
+    <p>Flat, top level, plural nouns. A collection appears when its first record does. Pick one to see its contract.</p>
+  </div>
+  <div class="shelves">
+    <div class="shelf-list cols" id="collList" role="group" aria-label="Collections"></div>
+    <div class="shelf-detail" id="collDetail" aria-live="polite"></div>
+  </div>
+  <h3 style="margin:30px 0 10px">A type is a record too</h3>
+  <div class="grid two">
+    <div class="code"><pre><span class="c"># types/task.md</span>
+---
+<span class="k">type</span>: type
+<span class="k">name</span>: task
+<span class="k">collection</span>: tasks
+<span class="k">path</span>: "{created.year}/{slug}"
+<span class="b">status</span>: [inbox, active, waiting, done, dropped]
+<span class="b">properties</span>: [projects, priority, due, repeat]
+---
+A task is one thing to do, tracked from
+capture to done or dropped. Link it to a
+project when it serves one; leave projects
+empty when it does not.
+
+## Template
+## Intent
+## Plan
+## Outcome
+## Log</pre></div>
+    <div class="notes"><ul>
+      <li><b>The description is for the agent.</b> It reads this file before creating a record of the type, so the rules sit next to the thing they govern.</li>
+      <li><b>Adding a collection is adding one file here.</b> A recipes collection, a clients-meetings collection, a patients collection: nothing in the engine names a type.</li>
+      <li><b>This is what makes it shareable.</b> Someone with a different life keeps the model and swaps the type files.</li>
+      <li><b>The verb computes the path</b> from <code>collection</code> and <code>path</code>. Nobody composes one by hand.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="split">
+  <div class="sec-head">
+    <h2>One optional split per collection</h2>
+    <p>A collection may be divided by one property, if that property holds a single value and never changes. Anything multi-valued or changeable stays a property.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Collection</th><th>Split by</th><th>Example</th><th>Why it qualifies</th></tr></thead>
+    <tbody>
+    <tr><td><code>journal/</code> · <code>meetings/</code></td><td>date</td><td><code>journal/2026/11/2026-11-24.md</code></td><td>The day it happened is fixed</td></tr>
+    <tr><td><code>tasks/</code></td><td>year created</td><td><code>tasks/2026/qualify-core.md</code></td><td>Creation year never changes; status does, so status is not used</td></tr>
+    <tr><td><code>sources/</code></td><td>kind</td><td><code>sources/bookmarks/…</code></td><td>A bookmark does not become a transcript</td></tr>
+    <tr><td><code>docs/</code></td><td>project</td><td><code>docs/my-book/01-opening.md</code></td><td>A chapter belongs to one book for good</td></tr>
+    <tr><td><code>notes/</code></td><td class="no">nothing</td><td><code>notes/a-cluster-adds-capacity-not-speed.md</code></td><td class="no">Topic and project are multi-valued, so neither may split it</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:14px;color:var(--muted);font-size:.93rem">So a book is <code>projects/my-book.md</code>, its chapters are <code>docs/my-book/…</code>, and its research is in <code>notes/</code> with <code>projects: [[my-book]]</code>. The project page shows all three through embedded views.</p>
+</section>
+
+<section id="home">
+  <div class="sec-head">
+    <h2>Where grouping went</h2>
+    <p>Twenty folders is a longer sidebar than six. Grouping them helps a person and means nothing to the system, so it is a link, not a path. Home carries it, and the headings are yours to rename.</p>
+  </div>
+  <div class="grid two">
+    <div class="doc">
+      <span class="fn">Home.md · example content, not your data</span>
+      <h4>Home</h4>
+      <div class="grp">
+        <b>Do</b><span><span class="wl">tasks</span><span class="wl">projects</span><span class="wl">docs</span><span class="wl">meetings</span></span>
+        <b>Know</b><span><span class="wl">maps</span><span class="wl">notes</span><span class="wl">sources</span></span>
+        <b>World</b><span><span class="wl">people</span><span class="wl">companies</span><span class="wl">books</span><span class="wl">tools</span></span>
+        <b>Agents</b><span><span class="wl">prompts</span><span class="wl">skills</span><span class="wl">agents</span><span class="wl">workflows</span></span>
+        <b>When</b><span><span class="wl">journal</span><span class="wl">inbox</span></span>
+      </div>
+      <p><strong>Active projects</strong> · <span class="wl">anysource</span> <span class="wl">eagle-website</span> <span class="wl">career</span></p>
+      <p><strong>Maps</strong> · <span class="wl">ai-models</span> <span class="wl">outreach</span> <span class="wl">agent-infrastructure</span></p>
+    </div>
+    <div class="notes"><ul>
+      <li><b>The tree stays honest.</b> No folder name needs explaining, and no folder is a category someone invented.</li>
+      <li><b>The grouping is editable.</b> Moving <span class="mono">tools</span> from World to Agents is editing one line of a note, not restructuring the vault.</li>
+      <li><b>Prompts and skills are plain collections.</b> Their types follow Pronto's formats, and Pronto's own layout is those folders at a vault root. So the vault can be opened as a Pronto vault directly, if Pronto ignores folders it does not know.</li>
+      <li><b>A tool and a skill differ only by contract.</b> A tool record points at docs, package and repo. A skill record is a package an agent loads.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="kept">
+  <div class="sec-head">
+    <h2>Carried over from draft 2</h2>
+    <p>The review-tested parts are unchanged. Draft 2's page shows them in detail, including the board demo and the atomic-notes example.</p>
+  </div>
+  <div class="grid three">
+    <div class="card"><h3>Flat header keys</h3><p><code>id</code>, <code>type</code>, <code>kind</code>, <code>title</code>, <code>description</code>, <code>status</code>, <code>projects</code>, <code>sources</code>, <code>author</code>, <code>verified_by</code>, <code>review_after</code>. Single values or simple lists.</p></div>
+    <div class="card"><h3>Meaning in properties and links</h3><p><code>projects</code> is a list. Topics are maps that link to notes, and a note can sit in several maps.</p></div>
+    <div class="card"><h3>Nothing moves when state changes</h3><p>Done and archived are status values. The board is a view over <code>tasks/</code> grouped by status.</p></div>
+    <div class="card"><h3>Atomic notes on demand</h3><p>Long reports stay whole. Single ideas are distilled into their own notes, linked in sentences that state the relation.</p></div>
+    <div class="card"><h3>Sources stay untouched</h3><p>Captured material is immutable. Notes cite it through <code>sources</code>.</p></div>
+    <div class="card"><h3>For machines</h3><p><code>catalog.jsonl</code> has one line per record. Search and embedding indexes are rebuildable caches. OKF comes from an export.</p></div>
+  </div>
+  <h3 style="margin:30px 0 12px">Costs, stated plainly</h3>
+  <div class="grid two">
+    <div class="card"><h3>A long, alphabetical sidebar</h3><p>Around twenty folders, with <span class="mono">agents</span> first and <span class="mono">workflows</span> last. Home is where the order makes sense.</p></div>
+    <div class="card"><h3>A wrong type still moves a file</h3><p>A wrong kind costs nothing. The cross-collection calls that remain: note or map, note or source, note or doc.</p></div>
+    <div class="card"><h3>Skill and agent links in Obsidian</h3><p>They are folders with a main file called <span class="mono">SKILL.md</span> or <span class="mono">AGENT.md</span>. A link resolves through plainkeep but not by clicking in Obsidian.</p></div>
+    <div class="card"><h3>The type list needs discipline</h3><p>Someone who adds a type for every nuance rebuilds the mess one level up. The three-part test is the guard.</p></div>
+  </div>
+</section>
+
+<section id="lineage">
+  <div class="sec-head">
+    <h2>What came from where</h2>
+    <p>The design is a synthesis, and not an equal one. Some systems shaped it heavily; others left only a trace. Strongest influence first.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>System</th><th>Weight</th><th>What we took</th><th>What we left</th></tr></thead>
+    <tbody>
+    <tr><td>Zettelkasten</td><td><span class="yes">Strong</span></td><td>One idea per note. Links carry structure, not folders. Every note has a stable identity.</td><td class="no">Numeric ids as filenames; no folders at all</td></tr>
+    <tr><td>Evergreen notes</td><td><span class="yes">Strong</span></td><td>Atomic, concept-oriented notes that link densely and prefer association over hierarchy.</td><td class="no">Not yet written as rules: titles as claims, notes revised in place as thinking changes</td></tr>
+    <tr><td>Linking Your Thinking</td><td><span class="yes">Strong</span></td><td>Maps of content as the way in. A note can sit in several maps. Home as the top map.</td><td class="no">The Atlas / Calendar / Efforts folder split</td></tr>
+    <tr><td>Karpathy's LLM wiki</td><td><span class="yes">Strong</span></td><td>Sources stay untouched and your notes are compiled from them. The agent reads the rules before it writes. One catalogue of everything.</td><td class="no">A wiki layer owned entirely by the model; hand-kept <span class="mono">index.md</span> and <span class="mono">log.md</span></td></tr>
+    <tr><td>OpenKnowledge</td><td>Medium</td><td>Rules written for the agent, kept next to the thing they govern (here, the type files). Draft and settled as explicit states.</td><td class="no">Separate folders for drafts and articles</td></tr>
+    <tr><td>Google OKF</td><td>Medium</td><td><span class="mono">type</span> as the one required key. <span class="mono">description</span>. Provenance and trust fields: what it came from, who wrote it, who checked it, when to doubt it.</td><td class="no">Nested keys and standard links as the native format; conformance comes through an export</td></tr>
+    <tr><td>nvk/llm-wiki · nashsu/llm_wiki</td><td>Medium</td><td>An inbox as the drop zone. Entities, concepts and sources as different kinds of thing. Idea before project.</td><td class="no">One isolated wiki per topic; app-owned chat state in the vault</td></tr>
+    <tr><td>Pronto</td><td>Medium</td><td>The formats and folder names for prompts, skills, agents and instructions. A stable id beside a readable slug. A rebuildable catalogue.</td><td class="no">A separate vault for agent artifacts</td></tr>
+    <tr><td>Your Craft guide</td><td>Medium</td><td>Documents versus catalogs, which became "a type has its own properties". Folders say where, tags say what. A project starts with an overview.</td><td class="no">Numbered areas; archive as a mirrored folder</td></tr>
+    <tr><td>Obsidian task tools</td><td>Medium</td><td>A task is a note; its state is a property; the board is a view that rewrites that property.</td><td class="no">Board files and plugin-specific task syntax</td></tr>
+    <tr><td>PARA</td><td>Light</td><td>Sorting work by whether it ends. It became a <span class="mono">kind</span> on a project and a status, not folders.</td><td class="no">Projects, Areas, Resources, Archive as the top-level tree</td></tr>
+    <tr><td>Johnny.Decimal · Dewey</td><td>Light</td><td>Stable addresses that never change, and a shallow tree.</td><td class="no">The numbers themselves, and classification by subject</td></tr>
+    <tr><td>Warp · Dagu</td><td>Light</td><td>A workflow as a small declaration: name, typed params, steps.</td><td class="no">A scheduler or runner</td></tr>
+    <tr><td>OpenClaw dreaming</td><td><span class="nope">Thin</span></td><td>The idea that recurring signals get proposed for promotion, with a readable trail of what moved.</td><td class="no">Everything about how: scoring, thresholds, automatic promotion. This still needs its own design.</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin:30px 0 12px">How well it fits each reader</h3>
+  <div class="grid two">
+    <div class="card"><h3>You, in an editor</h3><p>Good, not perfect. Plain folder names, readable files, Home and maps for topics. The sidebar is long, boards need Obsidian, and maps rot unless someone curates them.</p></div>
+    <div class="card"><h3>Agents through a CLI or MCP</h3><p>The best fit. Filing is a lookup, the type file states the contract before the agent writes, and a wrong guess is usually a one-word fix.</p></div>
+    <div class="card"><h3>Search without an index</h3><p>Works. The type is the folder, filenames are titles, and every record has a one-line description, so listing and grepping go a long way. A full-text and embedding index adds recall for fuzzy questions.</p></div>
+    <div class="card"><h3>As a graph, with only shell tools</h3><p>Yes, with limits. A link is the target's filename, so one search finds everything pointing at a note, and <span class="mono">catalog.jsonl</span> holds the whole graph. No semantic matching, and skill and agent packages break the filename rule.</p></div>
+  </div>
+  <h3 style="margin:30px 0 12px">Still unproven</h3>
+  <div class="grid three">
+    <div class="card"><h3>Not attacked, not used</h3><p>Draft 3 has had no adversarial review and has never held real data.</p></div>
+    <div class="card"><h3>Upkeep</h3><p>Whether maps stay alive and the type list stays short depends on habit, and on the agent proposing map updates as part of normal work.</p></div>
+    <div class="card"><h3>The promotion loop</h3><p>How captures and drafts get surfaced for review is one sentence in this design.</p></div>
+  </div>
+</section>
+
+<section id="decide">
+  <div class="sec-head"><h2>Four decisions that are yours</h2></div>
+  <div class="dec">
+    <div><h3>Flat collections with grouping in Home, or grouping folders?</h3><p>Recommended: flat. Cost: the long sidebar. The alternative brings back folder names that need explaining.</p></div>
+    <div><h3><span class="mono">types/</span> and <span class="mono">views/</span> visible, or hidden?</h3><p>Recommended: visible. They are how you change the vault, and they are records like the rest.</p></div>
+    <div><h3>Which collections to start with?</h3><p>Recommended: inbox, journal, tasks, projects, notes, maps, sources, people, companies, types, views. Add the others when the first record needs them.</p></div>
+    <div><h3><span class="mono">docs/</span> split by project?</h3><p>Recommended: yes. It is the one place a folder per project earns its keep: chapters, in order, together.</p></div>
+  </div>
+</section>
+
+<section id="pages">
+  <div class="sec-head"><h2>Pages</h2><p>Every page keeps its own link. The <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB">Design Map</a> lists every page and document.</p></div>
+  <nav class="pk-nav" aria-label="Related pages">
+    <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB"><small>Map</small><b>Plainkeep · Design Map</b></a>
+    <a href="https://claude.ai/artifact/A5D7q9yVTGN3xW9kL6EoQy"><small>Previous page</small><b>Page 02 · Folders hold facts</b></a>
+    <a href="https://claude.ai/artifact/288MvgXdYJR4Y2St5C7YwR"><small>Next page</small><b>Page 04 · The working loop</b></a>
+    <a href="https://claude.ai/artifact/JpVZcLaHmwEpqx15AnS22o"><small>Replaced by</small><b>Page 05 · Two primitives</b></a>
+    <a href="https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i"><small>Current format</small><b>Page 16 · Format 0.6</b></a>
+    <a class="cur" href="#" aria-current="page"><small>This page</small><b>Page 03 · Everything is a record</b></a>
+  </nav>
+</section>
+
+<footer>
+  <p>Design reference, draft 3. Nothing in the vault or the engine has changed. Clean-slate: no migration plan. Specification: <span class="mono">docs/design/redesign/pages/03-everything-is-a-record.md</span>. Draft 3 has not been through adversarial review. Collection, map and note names shown are illustrative.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const C = [
+    ['inbox','a raw capture with no type yet','text, captured','none','—','inbox/\n  2026-11-24-1412-nvme-price-idea.md'],
+    ['journal','a day or a week','kind (day, week), date','none','date','journal/\n  2026/\n    2026-W48.md\n    11/2026-11-24.md'],
+    ['meetings','a conversation that happened','date, people, projects','none','date','meetings/\n  2026/\n    2026-11-24 racehub-kickoff.md   <c>projects: [[eagle-website]]</c>'],
+    ['tasks','one thing to do','projects, priority, due, repeat','inbox · active · waiting · done · dropped','year created','tasks/\n  2026/\n    get-hosting-quote.md                    <c>waiting</c>\n    qualify-core-against-synthetic-app.md   <c>active</c>'],
+    ['projects','a commitment','kind (project, area), repo, files','idea · active · paused · done','—','projects/\n  anysource.md        <c>kind: project</c>\n  career.md           <c>kind: area</c>\n  eagle-website.md    <c>client: [[racehub]]</c>'],
+    ['docs','something written to hand over','kind (letter, chapter, spec), project','draft · final · sent','project','docs/\n  anysource/\n    design-0-1.md\n  my-book/\n    01-opening.md\n    02-the-argument.md'],
+    ['notes','something written to know','kind (idea, report, runbook, decision, question), projects, sources','draft · active · snapshot · superseded','—','notes/\n  a-cluster-adds-capacity-not-speed.md    <c>idea</c>\n  anysource-architecture-research.md      <c>report</c>\n  daily-linkedin-job-hunt.md              <c>runbook</c>\n  hu-nvme-ssd-market-2026-11.md           <c>report · snapshot</c>'],
+    ['maps','a topic\'s table of contents','description; its links are its content','none','—','maps/\n  agent-infrastructure.md\n  ai-models.md\n  outreach.md\n  plainkeep.md'],
+    ['sources','something captured from elsewhere','kind, origin, captured, sha256','none: never edited','kind','sources/\n  bookmarks/whisper-large-v3-model-card.md\n  files/racehub-brief-2026-10.md       <c>points into ~/files</c>\n  transcripts/'],
+    ['people','a person','company, role, contact','none','—','people/\n  tamas-gabor.md'],
+    ['companies','an organisation','relationship (client, prospect, employer), site','none','—','companies/\n  peak-fintech.md     <c>relationship: prospect</c>\n  racehub.md          <c>relationship: client</c>'],
+    ['books','a book','author, state (to read, reading, read), rating','none','—','books/\n  the-timeless-way-of-building.md'],
+    ['tools','a tool you use or evaluate','docs, repo, package, licence','none','—','tools/\n  dagu.md\n  lancedb.md'],
+    ['models','an AI model','provider, context, price, licence','none','—','models/\n  whisper-large-v3.md'],
+    ['prompts','a reusable prompt','variables; Pronto prompt format','draft · stable','—','prompts/\n  release-review.md\n  weekly-plan.md'],
+    ['skills','a package an agent loads','SKILL.md plus scripts and references','draft · stable','—','skills/\n  web-research/\n    SKILL.md\n    scripts/  references/'],
+    ['agents','an agent persona','AGENT.md plus per-tool overlays','draft · stable','—','agents/\n  research-lead/\n    AGENT.md\n    overlays/'],
+    ['instructions','a rule module for agents','scope; plain markdown','draft · stable','—','instructions/\n  coding-style.md'],
+    ['workflows','a declared sequence of steps','params, steps, optional schedule','draft · stable','—','workflows/\n  weekly-review.yaml'],
+    ['types','the contract for one collection','collection, path, status, properties','none','—','types/\n  note.md\n  person.md\n  task.md'],
+    ['views','a saved query','filters, grouping, layout','none','—','views/\n  board.base      <c>tasks by status</c>\n  clients.base    <c>companies where relationship is client</c>\n  review.base     <c>agent drafts awaiting you</c>']
+  ];
+  const list = document.getElementById('collList'), detail = document.getElementById('collDetail');
+  function show(i){
+    const c = C[i];
+    [...list.children].forEach((b,j)=>b.setAttribute('aria-pressed', j===i));
+    const tree = esc(c[5]).replace(/&lt;c>/g,'<span class="c">').replace(/&lt;\/c>/g,'</span>');
+    detail.innerHTML = `<p>A record in <code>${c[0]}/</code> is <strong>${esc(c[1])}</strong>.</p>
+      <div class="meta"><div><span>Its own properties</span><b>${esc(c[2])}</b></div><div><span>Status values</span><b>${esc(c[3])}</b></div><div><span>Split by</span><b>${esc(c[4])}</b></div></div>
+      <div class="tree"><header><span>${c[0]}/</span><em>example</em></header><pre>${tree}</pre></div>`;
+  }
+  C.forEach((c,i)=>{
+    const b = document.createElement('button'); b.type='button'; b.id='coll-'+c[0];
+    b.innerHTML = `<span class="nm">${c[0]}</span>`;
+    b.addEventListener('click',()=>show(i)); list.appendChild(b);
+  });
+  show(6);
+})();
+</script>

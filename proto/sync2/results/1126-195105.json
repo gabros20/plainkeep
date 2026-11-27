@@ -1,0 +1,212 @@
+{
+ "run": "1126-195105",
+ "results": [
+  {
+   "scenario": 11,
+   "name": "Randomised: 40 rounds, 3 replicas, real files, random sync pairs (seed 11)",
+   "ok": true,
+   "checks": [
+    {
+     "check": "40 rounds then full convergence: A, M, C file digests and state digests identical",
+     "ok": true,
+     "detail": "[{'files': '7fbde8692c4b394277bf65ddd488b70bcddbde38956aa6a0ec2a47bb11fdde4c', 'n_files': 43, 'state': 'fb8ac2ceda996382fcfabbc2b0812406646d6db78843e9afee62a3124d2e322a', 'n_records': 52, 'alive': 41}, {'files': '7fbde8692c4b394277bf65ddd488b70bcddbde38956aa6a0ec2a47bb11fdde4c', 'n_files': 43, 'stat"
+    },
+    {
+     "check": "oracle: M's registers equal the independent model (alive set, every key's values, bodies, log lines)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "oracle: C's registers equal the independent model (alive set, every key's values, bodies, log lines)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "M's real registers (pksync inspect) equal the oracle",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "C's real registers (pksync inspect) equal the oracle",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "no lost write and no resurrected write: 52 records, 0 mismatches against the oracle",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "check": "conflict copies on disk = bodies in conflict (3)",
+     "ok": true,
+     "detail": "['nc39--conflict-374b4f02.md', 'seed2--conflict-438eb85f.md']"
+    }
+   ],
+   "notes": [
+    "round 10: {'new': 6, 'set': 26, 'unset': 5, 'body': 8, 'append': 8, 'delete': 5, 'syncs': 7, 'pulls': 10}",
+    "round 20: {'new': 13, 'set': 46, 'unset': 8, 'body': 19, 'append': 17, 'delete': 10, 'syncs': 16, 'pulls': 22}",
+    "round 30: {'new': 30, 'set': 59, 'unset': 11, 'body': 29, 'append': 27, 'delete': 23, 'syncs': 24, 'pulls': 34}",
+    "round 40: {'new': 47, 'set': 91, 'unset': 13, 'body': 38, 'append': 35, 'delete': 28, 'syncs': 32, 'pulls': 45}",
+    "totals: edits {'new': 47, 'set': 91, 'unset': 13, 'body': 38, 'append': 35, 'delete': 28, 'syncs': 32, 'pulls': 45}; records 52 (41 alive, 11 deleted); key conflicts 2; body conflicts 3; conflict files 2; bundles 59 (168115 bytes)"
+   ],
+   "secs": 31.7
+  },
+  {
+   "scenario": "11b",
+   "name": "Randomised: 60 rounds, 3 replicas, real files, random sync pairs (seed 12)",
+   "ok": true,
+   "checks": [
+    {
+     "check": "60 rounds then full convergence: A, M, C file digests and state digests identical",
+     "ok": true,
+     "detail": "[{'files': 'd0c43be541790ee884b0ca06465e5d163116098c9fc01481c79f88cce1eea6a3', 'n_files': 60, 'state': '292b60915625e3403ec44db4e6e598a2f382b6037a9c2ae3d7f1f5a7447b01fe', 'n_records': 73, 'alive': 60}, {'files': 'd0c43be541790ee884b0ca06465e5d163116098c9fc01481c79f88cce1eea6a3', 'n_files': 60, 'stat"
+    },
+    {
+     "check": "oracle: M's registers equal the independent model (alive set, every key's values, bodies, log lines)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "oracle: C's registers equal the independent model (alive set, every key's values, bodies, log lines)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "M's real registers (pksync inspect) equal the oracle",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "C's real registers (pksync inspect) equal the oracle",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "no lost write and no resurrected write: 73 records, 0 mismatches against the oracle",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "check": "conflict copies on disk = bodies in conflict (0)",
+     "ok": true,
+     "detail": "[]"
+    }
+   ],
+   "notes": [
+    "round 10: {'new': 9, 'set': 26, 'unset': 4, 'body': 10, 'append': 14, 'delete': 4, 'syncs': 7, 'pulls': 10}",
+    "round 20: {'new': 23, 'set': 41, 'unset': 5, 'body': 18, 'append': 28, 'delete': 4, 'syncs': 15, 'pulls': 23}",
+    "round 30: {'new': 32, 'set': 77, 'unset': 6, 'body': 26, 'append': 38, 'delete': 10, 'syncs': 22, 'pulls': 33}",
+    "round 40: {'new': 39, 'set': 103, 'unset': 7, 'body': 37, 'append': 45, 'delete': 13, 'syncs': 32, 'pulls': 48}",
+    "round 50: {'new': 55, 'set': 129, 'unset': 9, 'body': 47, 'append': 57, 'delete': 20, 'syncs': 40, 'pulls': 62}",
+    "round 60: {'new': 68, 'set': 156, 'unset': 9, 'body': 51, 'append': 69, 'delete': 24, 'syncs': 47, 'pulls': 74}",
+    "totals: edits {'new': 68, 'set': 156, 'unset': 9, 'body': 51, 'append': 69, 'delete': 24, 'syncs': 47, 'pulls': 74}; records 73 (60 alive, 13 deleted); key conflicts 2; body conflicts 0; conflict files 0; bundles 147 (445757 bytes)"
+   ],
+   "secs": 45.2
+  },
+  {
+   "scenario": "11c",
+   "name": "Randomised (hot set, rare syncs): 60 rounds, 3 replicas, real files, random sync pairs (seed 13)",
+   "ok": true,
+   "checks": [
+    {
+     "check": "60 rounds then full convergence: A, M, C file digests and state digests identical",
+     "ok": true,
+     "detail": "[{'files': '22f6c204b8dd9fc4e9fb03c2ff4049471e09ff86b73199d9c77af8c4e779b544', 'n_files': 44, 'state': '8e5ef1cea4b09e7349dc8fbdd1a885f05a5aeb9e836871182e140ca8a4cc3512', 'n_records': 40, 'alive': 39}, {'files': '22f6c204b8dd9fc4e9fb03c2ff4049471e09ff86b73199d9c77af8c4e779b544', 'n_files': 44, 'stat"
+    },
+    {
+     "check": "oracle: M's registers equal the independent model (alive set, every key's values, bodies, log lines)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "oracle: C's registers equal the independent model (alive set, every key's values, bodies, log lines)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "M's real registers (pksync inspect) equal the oracle",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "C's real registers (pksync inspect) equal the oracle",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "no lost write and no resurrected write: 40 records, 0 mismatches against the oracle",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "check": "conflict copies on disk = bodies in conflict (4)",
+     "ok": true,
+     "detail": "['na34--conflict-7e563919.md', 'seed1--conflict-855a3418.md', 'seed1--conflict-85c3faaa.md', 'seed4--conflict-1a024538.md', 'seed5--conflict-38296ebc.md']"
+    }
+   ],
+   "notes": [
+    "round 10: {'new': 4, 'set': 17, 'unset': 2, 'body': 16, 'append': 9, 'delete': 2, 'syncs': 3, 'pulls': 3}",
+    "round 20: {'new': 5, 'set': 53, 'unset': 6, 'body': 25, 'append': 19, 'delete': 2, 'syncs': 6, 'pulls': 8}",
+    "round 30: {'new': 11, 'set': 81, 'unset': 11, 'body': 32, 'append': 29, 'delete': 5, 'syncs': 9, 'pulls': 14}",
+    "round 40: {'new': 21, 'set': 113, 'unset': 17, 'body': 44, 'append': 39, 'delete': 9, 'syncs': 14, 'pulls': 22}",
+    "round 50: {'new': 26, 'set': 151, 'unset': 24, 'body': 52, 'append': 51, 'delete': 11, 'syncs': 18, 'pulls': 30}",
+    "round 60: {'new': 34, 'set': 171, 'unset': 29, 'body': 60, 'append': 62, 'delete': 17, 'syncs': 22, 'pulls': 35}",
+    "totals: edits {'new': 34, 'set': 171, 'unset': 29, 'body': 60, 'append': 62, 'delete': 17, 'syncs': 22, 'pulls': 35}; records 40 (39 alive, 1 deleted); key conflicts 6; body conflicts 4; conflict files 5; bundles 196 (646464 bytes)"
+   ],
+   "secs": 28.6
+  }
+ ],
+ "extra": [
+  {
+   "scenario": 11,
+   "counts": {
+    "new": 47,
+    "set": 91,
+    "unset": 13,
+    "body": 38,
+    "append": 35,
+    "delete": 28,
+    "syncs": 32,
+    "pulls": 45,
+    "records": 52,
+    "alive": 41,
+    "key_conflicts": 2,
+    "body_conflicts": 3
+   }
+  },
+  {
+   "scenario": "11b",
+   "counts": {
+    "new": 68,
+    "set": 156,
+    "unset": 9,
+    "body": 51,
+    "append": 69,
+    "delete": 24,
+    "syncs": 47,
+    "pulls": 74,
+    "records": 73,
+    "alive": 60,
+    "key_conflicts": 2,
+    "body_conflicts": 0
+   }
+  },
+  {
+   "scenario": "11c",
+   "counts": {
+    "new": 34,
+    "set": 171,
+    "unset": 29,
+    "body": 60,
+    "append": 62,
+    "delete": 17,
+    "syncs": 22,
+    "pulls": 35,
+    "records": 40,
+    "alive": 39,
+    "key_conflicts": 6,
+    "body_conflicts": 4
+   }
+  }
+ ]
+}

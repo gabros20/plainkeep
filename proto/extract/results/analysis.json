@@ -1,0 +1,23 @@
+{
+ "same_engine_rerun": {
+  "ocr": "52/52 (engine,fixture) pairs byte-identical on rerun",
+  "speech": "82/82 (engine,fixture) pairs byte-identical on rerun"
+ },
+ "cross_engine_bytes": {
+  "vision vs tesseract": "raw bytes equal 0/15; after case+punct normalisation 4/15",
+  "vision vs qwen3-vl": "raw bytes equal 4/15; after case+punct normalisation 7/15",
+  "tesseract vs qwen3-vl": "raw bytes equal 0/15; after case+punct normalisation 5/15",
+  "whisper-turbo-auto vs whisper-small-auto": "raw bytes equal 4/16; after case+punct normalisation 6/16",
+  "whisper-turbo-forced vs whisper-turbo-auto": "raw bytes equal 16/16; after case+punct normalisation 16/16",
+  "whisper-turbo-auto vs apple-speech": "raw bytes equal 4/10; after case+punct normalisation 7/10",
+  "whisper-small-forced vs whisper-small-auto": "raw bytes equal 16/16; after case+punct normalisation 16/16"
+ },
+ "pdf_extractors": {
+  "pdftotext_sha": "9c3de682d2dc",
+  "pypdf_sha": "9c3de682d2dc",
+  "bytes_equal": true,
+  "normalised_equal": true,
+  "pypdf_cer_vs_gt": 0.0,
+  "pdftotext_cer_vs_gt": 0.0
+ }
+}

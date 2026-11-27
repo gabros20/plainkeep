@@ -1,0 +1,74 @@
+[
+  {
+    "engine": "turso-default",
+    "error": null,
+    "ok": true,
+    "step": "pkf_meta"
+  },
+  {
+    "engine": "turso-default",
+    "error": "Parse error: Generated columns require --experimental-generated-columns flag",
+    "ok": false,
+    "step": "records"
+  },
+  {
+    "engine": "turso-default",
+    "error": "Parse error: no such table: main.records",
+    "ok": false,
+    "step": "records_slug"
+  },
+  {
+    "engine": "turso-default",
+    "error": "Parse error: no such table: main.records",
+    "ok": false,
+    "step": "records_external"
+  },
+  {
+    "engine": "turso+experimental_generated_columns",
+    "error": null,
+    "ok": true,
+    "step": "pkf_meta"
+  },
+  {
+    "engine": "turso+experimental_generated_columns",
+    "error": null,
+    "ok": true,
+    "step": "records"
+  },
+  {
+    "engine": "turso+experimental_generated_columns",
+    "error": null,
+    "ok": true,
+    "step": "records_slug"
+  },
+  {
+    "engine": "turso+experimental_generated_columns",
+    "error": null,
+    "ok": true,
+    "step": "records_external"
+  },
+  {
+    "engine": "rusqlite",
+    "error": null,
+    "ok": true,
+    "step": "pkf_meta"
+  },
+  {
+    "engine": "rusqlite",
+    "error": null,
+    "ok": true,
+    "step": "records"
+  },
+  {
+    "engine": "rusqlite",
+    "error": null,
+    "ok": true,
+    "step": "records_slug"
+  },
+  {
+    "engine": "rusqlite",
+    "error": null,
+    "ok": true,
+    "step": "records_external"
+  }
+]

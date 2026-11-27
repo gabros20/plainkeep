@@ -1,0 +1,1 @@
+await app.fileManager.processFrontMatter(app.vault.getAbstractFileByPath('records/x-big.md'), fm=>{}); return 'ok'

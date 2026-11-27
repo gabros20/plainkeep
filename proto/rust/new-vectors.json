@@ -1,0 +1,95 @@
+[
+ {
+  "name": "whitespace: U+001F is stripped by Python str.strip but not by JavaScript trim()",
+  "input": "---\ntype: note\nid: pk_1\na: \u001fx\n---\n",
+  "error": true,
+  "reason": "CodecError: control character in a header line: 'a: \\x1fx'",
+  "js_reproduces": true
+ },
+ {
+  "name": "whitespace: U+FEFF is not whitespace in Python but is stripped by JavaScript trim()",
+  "input": "---\ntype: note\nid: pk_1\na: ﻿x\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\na: ﻿x\n---\n",
+  "hash": "3e669409a8d09bbe182aadc2d82807770859a15558992619f48fb2dc9e46a170",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"a\":\"﻿x\"}",
+  "js_reproduces": true
+ },
+ {
+  "name": "whitespace: a no-break space around a value is stripped",
+  "input": "---\ntype: note\nid: pk_1\na:  x \n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\na:  x \n---\n",
+  "hash": "021cca164b91cb4d7ed878cda3368c960922912c2cf34d6ac3da12c058ae40c9",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"a\":\" x \"}",
+  "js_reproduces": true
+ },
+ {
+  "name": "digits: Python's \\d matches Arabic-Indic digits, so this datetime is written bare; JavaScript's \\d does not and quotes it",
+  "input": "---\ntype: note\nid: pk_1\nd: \"٢٠٢٦-١١-٢٥T٠٨:١٢\"\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\nd: \"٢٠٢٦-١١-٢٥T٠٨:١٢\"\n---\n",
+  "hash": "d000dbffd0f5c166971606f0accae7fd1b5f93d100ef5ad0f27f167207a7453d",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"d\":\"٢٠٢٦-١١-٢٥T٠٨:١٢\"}",
+  "js_reproduces": true
+ },
+ {
+  "name": "digits: a datetime of Unicode-16 digits (Garay) is quoted under Unicode 15 and bare under 16: version-dependent",
+  "input": "---\ntype: note\nid: pk_1\nd: \"𐵀𐵁𐵂𐵃-𐵀𐵁-𐵀𐵁T𐵀𐵁:𐵀𐵁\"\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\nd: \"𐵀𐵁𐵂𐵃-𐵀𐵁-𐵀𐵁T𐵀𐵁:𐵀𐵁\"\n---\n",
+  "hash": "fa5bfc0c2e0bfed7325e20cfe7f2595f741ec9d17afb921e4c55c409decc2dad",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"d\":\"𐵀𐵁𐵂𐵃-𐵀𐵁-𐵀𐵁T𐵀𐵁:𐵀𐵁\"}",
+  "js_reproduces": true
+ },
+ {
+  "name": "re.I folding: dotless i matches 'i' in Python's .inf, not in JavaScript's non-unicode /i",
+  "input": "---\ntype: note\nid: pk_1\na: \".ınf\"\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\na: .ınf\n---\n",
+  "hash": "fddc4afced463229900866c00bf7407ca9e62d678c00389afb1bd36f9b2eeb65",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"a\":\".ınf\"}",
+  "js_reproduces": true
+ },
+ {
+  "name": "re.I folding: long s matches 's' in 'yes'",
+  "input": "---\ntype: note\nid: pk_1\na: \"yeſ\"\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\na: yeſ\n---\n",
+  "hash": "14f7c8a50029b6dad87c6bbfac1651862910f29085c8bf3a9b8f90791b8d6db3",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"a\":\"yeſ\"}",
+  "js_reproduces": true
+ },
+ {
+  "name": "lone surrogate escape: Python parses it and fails when encoding, so the record is rejected",
+  "input": "---\ntype: note\nid: pk_1\na: \"\\ud800\"\n---\n",
+  "error": true,
+  "reason": "CodecError: lone surrogate in string: \"\\ud800\"",
+  "js_reproduces": true
+ },
+ {
+  "name": "surrogate pair escape is one astral character",
+  "input": "---\ntype: note\nid: pk_1\na: \"\\ud83e\\uddea\"\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\na: 🧪\n---\n",
+  "hash": "692ac16e72d64f1852b5e9371696b2a81df4710258b1e82805f084d208298d21",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"a\":\"🧪\"}",
+  "js_reproduces": true
+ },
+ {
+  "name": "trailing backslash inside a double-quoted list item: the reference raises IndexError, not CodecError",
+  "input": "---\ntype: note\nid: pk_1\na: [\"x\\]\n---\n",
+  "error": true,
+  "reason": "CodecError: unterminated string in a list",
+  "js_reproduces": true
+ },
+ {
+  "name": "NUL in a body is kept",
+  "input": "---\ntype: note\nid: pk_1\n---\n\nx\u0000y\n",
+  "canonical": "---\ntype: note\nid: pk_1\n---\n\nx\u0000y\n",
+  "hash": "5a486e682d79d6864629300350348f60799aa619af20ddf4111c0bd146f578df",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\"}",
+  "js_reproduces": true
+ },
+ {
+  "name": "a header comment line and a blank line are skipped",
+  "input": "---\ntype: note\nid: pk_1\n# c\n\na: 1\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\na: 1\n---\n",
+  "hash": "1731a29a0a6fb33d89eaa8d29e1134ac2fc3171d179b393b07a78eb4eeeccc16",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"a\":1}",
+  "js_reproduces": true
+ }
+]

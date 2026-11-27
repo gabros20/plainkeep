@@ -1,0 +1,89 @@
+{
+ "run": "1126-195320",
+ "results": [],
+ "extra": [
+  {
+   "measurements": {
+    "ssh_rtt_s": 0.036,
+    "ssh_plus_python_start_s": 0.082,
+    "tailscale_ping": [
+     "2026/11/26 19:53:21 error looking up IP of \"mini\": lookup mini: no such host"
+    ],
+    "initial_1000": {
+     "records": 1000,
+     "gen_files_s": 0.21,
+     "A_scan_s": 0.13,
+     "A_export_s": 0.1,
+     "bundle_bytes": 832222,
+     "bundle_gzip_bytes": 110060,
+     "bytes_per_record": 832,
+     "gz_bytes_per_record": 110,
+     "ssh_transfer_plus_M_import_materialize_s": 1.14,
+     "total_s": 1.37,
+     "converged": true
+    },
+    "incremental_1_on_1000": {
+     "A->M": {
+      "latency_s": 1.02,
+      "bundle_bytes": 988,
+      "bytes_per_edit": 988
+     },
+     "M->A": {
+      "latency_s": 0.61,
+      "bundle_bytes": 1009,
+      "bytes_per_edit": 1009
+     }
+    },
+    "incremental_100_on_1000": {
+     "A->M": {
+      "latency_s": 0.98,
+      "bundle_bytes": 85227,
+      "bytes_per_edit": 852
+     },
+     "M->A": {
+      "latency_s": 0.61,
+      "bundle_bytes": 87511,
+      "bytes_per_edit": 875
+     }
+    },
+    "initial_10000": {
+     "records": 10000,
+     "gen_files_s": 2.56,
+     "A_scan_s": 1.23,
+     "A_export_s": 0.97,
+     "bundle_bytes": 8441153,
+     "bundle_gzip_bytes": 1094560,
+     "bytes_per_record": 844,
+     "gz_bytes_per_record": 109,
+     "ssh_transfer_plus_M_import_materialize_s": 10.86,
+     "total_s": 13.05,
+     "converged": true
+    },
+    "incremental_1_on_10000": {
+     "A->M": {
+      "latency_s": 7.6,
+      "bundle_bytes": 988,
+      "bytes_per_edit": 988
+     },
+     "M->A": {
+      "latency_s": 4.51,
+      "bundle_bytes": 1009,
+      "bytes_per_edit": 1009
+     }
+    },
+    "incremental_100_on_10000": {
+     "A->M": {
+      "latency_s": 7.15,
+      "bundle_bytes": 85364,
+      "bytes_per_edit": 854
+     },
+     "M->A": {
+      "latency_s": 4.48,
+      "bundle_bytes": 87648,
+      "bytes_per_edit": 876
+     }
+    }
+   }
+  }
+ ]
+}

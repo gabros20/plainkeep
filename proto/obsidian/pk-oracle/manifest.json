@@ -1,0 +1,9 @@
+{
+  "id": "pk-oracle",
+  "name": "PK Oracle",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Compatibility oracle for the Plainkeep format: dumps Obsidian's metadata and runs file-dropped jobs. Test use only.",
+  "author": "plainkeep prototype",
+  "isDesktopOnly": true
+}

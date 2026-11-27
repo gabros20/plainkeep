@@ -1,0 +1,289 @@
+{
+  "body_mb": 63.02708625793457,
+  "notes": 10000,
+  "separate_file_design_plain_sqlite_main_ok": "ok",
+  "sqlite3_after": {
+    "count_notes": "Parse error in 2nd command line argument: malformed database schema (__turso_internal_fts_dir_notes_fts_key) - near \"USING\": syntax error (11)",
+    "integrity_check": "Parse error in 2nd command line argument: malformed database schema (__turso_internal_fts_dir_notes_fts_key) - near \"USING\": syntax error (11)",
+    "journal_mode": "Parse error in 2nd command line argument: malformed database schema (__turso_internal_fts_dir_notes_fts_key) - near \"USING\": syntax error (11)",
+    "schema": "Parse error in 2nd command line argument: malformed database schema (__turso_internal_fts_dir_notes_fts_key) - near \"USING\": syntax error (11)",
+    "write_row": "Parse error in 2nd command line argument: malformed database schema (__turso_internal_fts_dir_notes_fts_key) - near \"USING\": syntax error (11)"
+  },
+  "sqlite3_while_turso_open_count": "Parse error in 2nd command line argument: database is locked (5)",
+  "sqlite_fts5_db_mb": 94.70703125,
+  "sqlite_fts5_insert_and_index_10k_ms": 1656.941875,
+  "sqlite_fts5_queries": [
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "term",
+      "p50_ms": 2.692583,
+      "q": "nedorquilen"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "term",
+      "p50_ms": 1.463667,
+      "q": "ixlenvodor"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "term",
+      "p50_ms": 0.465875,
+      "q": "banesuto"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "term",
+      "p50_ms": 0.15970900000000002,
+      "q": "dornelen"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "term",
+      "p50_ms": 0.10258300000000001,
+      "q": "ixixananmi"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "term",
+      "p50_ms": 0.088375,
+      "q": "tobarapho"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "and",
+      "p50_ms": 1.641,
+      "q": "batalneba AND toixtobalen"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "and",
+      "p50_ms": 0.445417,
+      "q": "keba AND talsu"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "and",
+      "p50_ms": 0.119792,
+      "q": "tolentalmi AND misutal"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "or",
+      "p50_ms": 3.080625,
+      "q": "batalneba OR toixtobalen"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "or",
+      "p50_ms": 0.5707909999999999,
+      "q": "talsu OR nevoix"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "prefix",
+      "p50_ms": 81.73504199999999,
+      "q": "ke*"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "prefix",
+      "p50_ms": 75.76537499999999,
+      "q": "le*"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "prefix",
+      "p50_ms": 76.78533399999999,
+      "q": "ba*"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "phrase",
+      "p50_ms": 1.4719170000000001,
+      "q": "\"miphonekedor batal\""
+    }
+  ],
+  "sqlite_fts5_query_p50_ms": 1.456,
+  "sqlite_fts5_query_p95_by_kind_ms": {
+    "and": 1.648208,
+    "or": 3.095625,
+    "phrase": 1.54975,
+    "prefix": 82.0535,
+    "term": 2.702208
+  },
+  "sqlite_fts5_query_p95_ms": 81.50958299999999,
+  "turso_create_fts_index": {
+    "error": null,
+    "ms": 704.293459,
+    "ok": true
+  },
+  "turso_db_mb_incl_wal": 92.75439453125,
+  "turso_files_after_close": [
+    [
+      "turso-fts.db",
+      97177600
+    ],
+    [
+      "turso-fts.db-wal",
+      82432
+    ]
+  ],
+  "turso_files_while_open": [
+    [
+      "turso-fts.db",
+      97177600
+    ],
+    [
+      "turso-fts.db-wal",
+      82432
+    ]
+  ],
+  "turso_fts_on_text_pk_table_with_generated_col": {
+    "error": null,
+    "ok": true
+  },
+  "turso_index_follows_insert_delete": {
+    "after_delete": [],
+    "after_insert": [
+      99999
+    ]
+  },
+  "turso_insert_10k_ms": 170.62225,
+  "turso_queries": [
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "term",
+      "p50_ms": 0.305917,
+      "q": "nedorquilen"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "term",
+      "p50_ms": 0.28620799999999996,
+      "q": "ixlenvodor"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "term",
+      "p50_ms": 0.293167,
+      "q": "banesuto"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "term",
+      "p50_ms": 0.277375,
+      "q": "dornelen"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "term",
+      "p50_ms": 0.27349999999999997,
+      "q": "ixixananmi"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "term",
+      "p50_ms": 0.274792,
+      "q": "tobarapho"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "and",
+      "p50_ms": 0.337417,
+      "q": "batalneba AND toixtobalen"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "and",
+      "p50_ms": 0.297458,
+      "q": "keba AND talsu"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "and",
+      "p50_ms": 0.281875,
+      "q": "tolentalmi AND misutal"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "or",
+      "p50_ms": 0.39916700000000005,
+      "q": "batalneba OR toixtobalen"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "or",
+      "p50_ms": 0.313708,
+      "q": "talsu OR nevoix"
+    },
+    {
+      "error": null,
+      "hits_top20": 0,
+      "kind": "prefix",
+      "p50_ms": 0.263208,
+      "q": "ke*"
+    },
+    {
+      "error": null,
+      "hits_top20": 0,
+      "kind": "prefix",
+      "p50_ms": 0.267416,
+      "q": "le*"
+    },
+    {
+      "error": null,
+      "hits_top20": 0,
+      "kind": "prefix",
+      "p50_ms": 0.2635,
+      "q": "ba*"
+    },
+    {
+      "error": null,
+      "hits_top20": 20,
+      "kind": "phrase",
+      "p50_ms": 0.85675,
+      "q": "\"miphonekedor batal\""
+    }
+  ],
+  "turso_query_p50_ms": 0.286833,
+  "turso_query_p95_by_kind_ms": {
+    "and": 0.343625,
+    "or": 0.409625,
+    "phrase": 0.903208,
+    "prefix": 0.2745,
+    "term": 0.319417
+  },
+  "turso_query_p95_ms": 0.8229580000000001,
+  "turso_reopen_after_sqlite_write": {
+    "count": 10000,
+    "fts_finds_sqlite_written_row": "[]"
+  },
+  "turso_version": "0.9.0-pre.6"
+}

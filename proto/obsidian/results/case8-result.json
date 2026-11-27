@@ -1,0 +1,165 @@
+{
+ "ok": true,
+ "result": [
+  {
+   "kind": "process",
+   "delay_ms": 0,
+   "user_text_on_disk": true,
+   "op_text_on_disk": true,
+   "user_text_in_editor": true,
+   "op_text_in_editor": true,
+   "editor_equals_disk": true,
+   "disk_tail": "USER-TYPED\nPLUGIN-PROCESS\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 800,
+   "user_text_on_disk": true,
+   "op_text_on_disk": true,
+   "user_text_in_editor": true,
+   "op_text_in_editor": true,
+   "editor_equals_disk": true,
+   "disk_tail": "USER-TYPED\nPLUGIN-PROCESS\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 1800,
+   "user_text_on_disk": true,
+   "op_text_on_disk": true,
+   "user_text_in_editor": true,
+   "op_text_in_editor": true,
+   "editor_equals_disk": true,
+   "disk_tail": "USER-TYPED\nPLUGIN-PROCESS\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 2600,
+   "user_text_on_disk": true,
+   "op_text_on_disk": true,
+   "user_text_in_editor": true,
+   "op_text_in_editor": true,
+   "editor_equals_disk": true,
+   "disk_tail": "USER-TYPED\nPLUGIN-PROCESS\n"
+  },
+  {
+   "kind": "modify_fresh",
+   "delay_ms": 0,
+   "user_text_on_disk": true,
+   "op_text_on_disk": true,
+   "user_text_in_editor": true,
+   "op_text_in_editor": true,
+   "editor_equals_disk": true,
+   "disk_tail": "USER-TYPED\nPLUGIN-MODIFY\n"
+  },
+  {
+   "kind": "modify_fresh",
+   "delay_ms": 800,
+   "user_text_on_disk": true,
+   "op_text_on_disk": true,
+   "user_text_in_editor": true,
+   "op_text_in_editor": true,
+   "editor_equals_disk": true,
+   "disk_tail": "USER-TYPED\nPLUGIN-MODIFY\n"
+  },
+  {
+   "kind": "modify_fresh",
+   "delay_ms": 1800,
+   "user_text_on_disk": true,
+   "op_text_on_disk": true,
+   "user_text_in_editor": true,
+   "op_text_in_editor": true,
+   "editor_equals_disk": true,
+   "disk_tail": "USER-TYPED\nPLUGIN-MODIFY\n"
+  },
+  {
+   "kind": "modify_fresh",
+   "delay_ms": 2600,
+   "user_text_on_disk": true,
+   "op_text_on_disk": true,
+   "user_text_in_editor": true,
+   "op_text_in_editor": true,
+   "editor_equals_disk": true,
+   "disk_tail": "USER-TYPED\nPLUGIN-MODIFY\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 0,
+   "user_text_on_disk": true,
+   "op_text_on_disk": true,
+   "user_text_in_editor": true,
+   "op_text_in_editor": true,
+   "editor_equals_disk": true,
+   "disk_tail": "USER-TYPED\nPLUGIN-MODIFY\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 800,
+   "user_text_on_disk": true,
+   "op_text_on_disk": true,
+   "user_text_in_editor": true,
+   "op_text_in_editor": true,
+   "editor_equals_disk": true,
+   "disk_tail": "USER-TYPED\nPLUGIN-MODIFY\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 1800,
+   "user_text_on_disk": true,
+   "op_text_on_disk": true,
+   "user_text_in_editor": true,
+   "op_text_in_editor": true,
+   "editor_equals_disk": true,
+   "disk_tail": "USER-TYPED\nPLUGIN-MODIFY\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 2600,
+   "user_text_on_disk": false,
+   "op_text_on_disk": true,
+   "user_text_in_editor": false,
+   "op_text_in_editor": true,
+   "editor_equals_disk": true,
+   "disk_tail": "PLUGIN-MODIFY\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 0,
+   "user_text_on_disk": true,
+   "op_text_on_disk": true,
+   "user_text_in_editor": true,
+   "op_text_in_editor": true,
+   "editor_equals_disk": true,
+   "disk_tail": "USER-TYPED\nEXTERNAL\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 800,
+   "user_text_on_disk": true,
+   "op_text_on_disk": true,
+   "user_text_in_editor": true,
+   "op_text_in_editor": true,
+   "editor_equals_disk": true,
+   "disk_tail": "USER-TYPED\nEXTERNAL\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 1800,
+   "user_text_on_disk": true,
+   "op_text_on_disk": true,
+   "user_text_in_editor": true,
+   "op_text_in_editor": true,
+   "editor_equals_disk": true,
+   "disk_tail": "USER-TYPED\nEXTERNAL\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 2600,
+   "user_text_on_disk": true,
+   "op_text_on_disk": true,
+   "user_text_in_editor": true,
+   "op_text_in_editor": true,
+   "editor_equals_disk": true,
+   "disk_tail": "USER-TYPED\nEXTERNAL\n"
+  }
+ ]
+}

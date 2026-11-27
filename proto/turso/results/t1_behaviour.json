@@ -1,0 +1,593 @@
+{
+  "diffs": 7,
+  "steps": [
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      },
+      "step": "insert-ok",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"post\", \"T1\", \"article\", \"live\"]])"
+      },
+      "step": "gen-cols",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"post\", \"T1\", \"article\", \"live\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      },
+      "step": "gen-cols-missing-key",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"post\", \"NULL\", \"NULL\", \"NULL\"]])"
+      },
+      "step": "gen-cols-missing-read",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"post\", \"NULL\", \"NULL\", \"NULL\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"a\"]])"
+      },
+      "step": "gen-col-filter",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"a\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      },
+      "step": "gen-col-json-number",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"12.5\", \"text\", \"1\", \"text\"]])"
+      },
+      "step": "gen-col-json-number-read",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"12.5\", \"text\", \"1\", \"text\"]])"
+      }
+    },
+    {
+      "same": false,
+      "sqlite": {
+        "ok": false,
+        "out": "Err(\"malformed JSON\")"
+      },
+      "step": "check-rejects-bad-json",
+      "turso": {
+        "ok": false,
+        "out": "Err(\"Parse error: malformed JSON\")"
+      }
+    },
+    {
+      "same": false,
+      "sqlite": {
+        "ok": false,
+        "out": "Err(\"malformed JSON\")"
+      },
+      "step": "check-rejects-bad-json-update",
+      "turso": {
+        "ok": false,
+        "out": "Err(\"Parse error: malformed JSON\")"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": false,
+        "out": "Err(\"UNIQUE constraint failed: records.slug\")"
+      },
+      "step": "nocase-unique-insert-dup",
+      "turso": {
+        "ok": false,
+        "out": "Err(\"UNIQUE constraint failed: records.slug\")"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": false,
+        "out": "Err(\"UNIQUE constraint failed: records.slug\")"
+      },
+      "step": "nocase-unique-insert-dup2",
+      "turso": {
+        "ok": false,
+        "out": "Err(\"UNIQUE constraint failed: records.slug\")"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      },
+      "step": "nocase-unique-nonascii-ok",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      },
+      "step": "nocase-unique-nonascii-dup",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"5\"]])"
+      },
+      "step": "count-after-rejections",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"5\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      },
+      "step": "default-dirty-is-1",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"1\"]])"
+      },
+      "step": "default-dirty-read",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"1\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      },
+      "step": "trg-body-same-rev",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"1\"]])"
+      },
+      "step": "trg-body-same-rev-read",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"1\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      },
+      "step": "reset-dirty",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"0\"]])"
+      },
+      "step": "reset-dirty-read",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"0\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      },
+      "step": "trg-header-same-rev",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"1\", \"T9\"]])"
+      },
+      "step": "trg-header-same-rev-read",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"1\", \"T9\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      },
+      "step": "reset-dirty2",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      },
+      "step": "trg-body-new-rev",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"0\", \"r2\"]])"
+      },
+      "step": "trg-body-new-rev-read",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"0\", \"r2\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      },
+      "step": "trg-path-only",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"0\"]])"
+      },
+      "step": "trg-path-only-read",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"0\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      },
+      "step": "trg-dirty-only-no-recursion",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"1\"]])"
+      },
+      "step": "trg-dirty-only-read",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"1\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      },
+      "step": "trg-body-same-value",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      },
+      "step": "trg-body-same-value2",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"changes=1\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"1\"]])"
+      },
+      "step": "trg-body-same-value-read",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"1\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"changes=6\"]])"
+      },
+      "step": "trg-multirow",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"changes=6\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"a\", \"1\"], [\"d\", \"1\"], [\"e1\", \"1\"], [\"e2\", \"1\"], [\"m\", \"1\"], [\"n\", \"1\"]])"
+      },
+      "step": "trg-multirow-read",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"a\", \"1\"], [\"d\", \"1\"], [\"e1\", \"1\"], [\"e2\", \"1\"], [\"m\", \"1\"], [\"n\", \"1\"]])"
+      }
+    },
+    {
+      "same": false,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"changes=6\"]])"
+      },
+      "step": "index-on-generated",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"changes=0\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"a\"]])"
+      },
+      "step": "index-on-generated-use",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"a\"]])"
+      }
+    },
+    {
+      "same": false,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"3\", \"0\", \"61\", \"SEARCH records USING INDEX records_type (type=? AND kind=?)\"]])"
+      },
+      "step": "explain-plan",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"1\", \"0\", \"0\", \"SCAN records\"]])"
+      }
+    },
+    {
+      "same": false,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"3\", \"0\", \"39\", \"SEARCH records USING INDEX records_slug (slug=?)\"]])"
+      },
+      "step": "explain-plan-slug-nocase",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"1\", \"0\", \"0\", \"SCAN records\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"a\"]])"
+      },
+      "step": "slug-lookup-nocase",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"a\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"1\", \"0\", \"NULL\"]])"
+      },
+      "step": "json_valid-fn",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"1\", \"0\", \"NULL\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"12345678901234567000\", \"1.1\"]])"
+      },
+      "step": "json_extract-number-exact",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"12345678901234567000\", \"1.1\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"[\\\"x\\\",\\\"y\\\"]\", \"y\"]])"
+      },
+      "step": "json_extract-array",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"[\\\"x\\\",\\\"y\\\"]\", \"y\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"x\"], [\"y\"]])"
+      },
+      "step": "json_each",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"x\"], [\"y\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"changes=2\"]])"
+      },
+      "step": "insert-or-ignore-meta",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"changes=2\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"encoding\", \"table/1\"], [\"format\", \"0.4\"]])"
+      },
+      "step": "meta-read",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"encoding\", \"table/1\"], [\"format\", \"0.4\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"ok\"]])"
+      },
+      "step": "pragma-integrity",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"ok\"]])"
+      }
+    },
+    {
+      "same": false,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"changes=2\"]])"
+      },
+      "step": "alter-add-col",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"changes=0\"]])"
+      }
+    },
+    {
+      "same": false,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"changes=2\"]])"
+      },
+      "step": "view-typed",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"changes=0\"]])"
+      }
+    },
+    {
+      "same": true,
+      "sqlite": {
+        "ok": true,
+        "out": "Ok([[\"3\"]])"
+      },
+      "step": "view-read",
+      "turso": {
+        "ok": true,
+        "out": "Ok([[\"3\"]])"
+      }
+    }
+  ]
+}

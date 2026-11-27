@@ -1,0 +1,6 @@
+target/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+raw_output.txt

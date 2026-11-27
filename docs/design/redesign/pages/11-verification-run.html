@@ -1,0 +1,361 @@
+<title>Plainkeep · Page 11 · Verification run</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a filing cabinet read top to bottom. Call numbers (00–90) are the recurring mark;
+   dark "file tree" panels show what a person sees in an editor; everything else is quiet paper. */
+:root{
+  --bg:oklch(97.4% .006 250); --surface:oklch(99.5% .003 250); --sunk:oklch(94.6% .008 250);
+  --ink:oklch(23% .03 262); --muted:oklch(47% .025 262); --line:oklch(87% .012 255);
+  --accent:oklch(47% .19 266); --accent-soft:oklch(93% .04 266); --on-accent:oklch(99% 0 0);
+  --old:oklch(52% .15 45); --old-soft:oklch(94% .035 60);
+  --new:oklch(46% .11 165); --new-soft:oklch(94% .035 165);
+  --panel:oklch(22% .022 262); --panel-2:oklch(27% .024 262); --panel-ink:oklch(90% .012 255);
+  --panel-dim:oklch(64% .02 258); --panel-hl:oklch(80% .12 165); --panel-bad:oklch(76% .13 55);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:750;font-stretch:92%;letter-spacing:-.012em}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--sunk);padding:.08em .36em;border-radius:4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-block:56px 36px}
+.kicker{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.16rem;color:var(--muted);margin-top:18px;max-width:60ch}
+.spine{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px}
+.spine span{font:600 .76rem/1 var(--mono);padding:8px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.spine b{color:var(--accent);font-weight:600}
+nav.toc{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:14px;border-block:1px solid var(--line);font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--accent)}
+
+section{padding-block:60px 12px}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.grid>*{min-width:0}
+
+/* file-tree panel */
+.tree{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.tree header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--panel-2);font:600 .76rem/1.3 var(--mono);letter-spacing:.05em}
+.tree header em{font-style:normal;color:var(--panel-dim);font-weight:400}
+.tree pre{margin:0;padding:16px;overflow-x:auto;font:400 .82rem/1.72 var(--mono);flex:1}
+.tree .c{color:var(--panel-dim)} .tree .hl{color:var(--panel-hl)} .tree .bad{color:var(--panel-bad)}
+.tree .n{color:var(--panel-hl);font-weight:600}
+.tag{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:5px 7px;border-radius:3px}
+.tag.old{background:var(--old-soft);color:var(--old)} .tag.new{background:var(--new-soft);color:var(--new)}
+.tag.acc{background:var(--accent-soft);color:var(--accent)}
+
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.tally div{display:grid;gap:2px}
+.tally b{font:800 2.3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tally span{font-size:.86rem;color:var(--muted);max-width:22ch}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start}
+.card p{font-size:.93rem;color:var(--muted)}
+.card .ev{font:400 .8rem/1.5 var(--mono);color:var(--old)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.no{color:var(--muted)}
+
+/* axes */
+.axes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+.axis{border-top:3px solid var(--accent);background:var(--surface);padding:16px;display:grid;gap:6px;border-radius:0 0 8px 8px}
+.axis q{quotes:none;font:700 1.05rem/1.25 var(--display)}
+.axis .by{font:500 .82rem/1.4 var(--mono);color:var(--accent)}
+.axis p{font-size:.88rem;color:var(--muted)}
+
+/* shelves */
+.shelves{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.shelves{grid-template-columns:1fr}}
+.shelf-list{display:grid;gap:4px}
+.shelf-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:baseline;padding:9px 12px;border-radius:6px;border:1px solid transparent}
+.shelf-list button:hover{background:var(--sunk)}
+.shelf-list button:focus-visible{outline:2px solid var(--accent)}
+.shelf-list button[aria-pressed="true"]{background:var(--surface);border-color:var(--line)}
+.shelf-list .no{font:600 .95rem/1 var(--mono);color:var(--accent)}
+.shelf-list .nm{font:700 1rem/1.2 var(--display)}
+.shelf-list .key{grid-column:2;font-size:.8rem;color:var(--muted)}
+.shelf-detail{display:grid;gap:14px}
+.shelf-detail .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.shelf-detail .meta div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:3px}
+.shelf-detail .meta span{font:600 .68rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.shelf-detail .meta b{font-weight:500;font-size:.9rem}
+
+/* picker */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 .86rem/1 var(--body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.answer{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:10px}
+.answer .path{font:600 clamp(.86rem,2.3vw,1.06rem)/1.4 var(--mono);color:var(--new);overflow-wrap:anywhere}
+.answer dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.9rem}
+.answer dt{font:600 .7rem/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.answer dd{margin:0}
+
+/* code block */
+.code{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow-x:auto}
+.code pre{margin:0;padding:18px;font:400 .82rem/1.7 var(--mono)}
+.code .k{color:var(--panel-hl)} .code .c{color:var(--panel-dim)} .code .b{color:var(--panel-bad)}
+.notes{display:grid;gap:10px;align-content:start}
+.notes li{font-size:.93rem;color:var(--muted)} .notes ul{margin:0;padding-left:18px;display:grid;gap:9px}
+.notes b{color:var(--ink);font-weight:600}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.col{background:var(--sunk);border-radius:8px;padding:10px;display:grid;gap:8px;align-content:start;min-height:150px}
+.col h4{margin:0;font:600 .72rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.tk{all:unset;cursor:pointer;display:grid;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:.86rem;line-height:1.35}
+.tk:hover{border-color:var(--accent)} .tk:focus-visible{outline:2px solid var(--accent)}
+.tk small{font:400 .72rem/1.2 var(--mono);color:var(--muted)}
+.diff{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.diff>div{border-radius:8px;padding:14px;display:grid;gap:8px;min-width:0}
+.diff .was{background:var(--old-soft)} .diff .now{background:var(--new-soft)}
+.diff pre{margin:0;font:400 .8rem/1.6 var(--mono);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:0;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.rung{padding:16px;border-right:1px solid var(--line);display:grid;gap:6px;align-content:start;position:relative}
+.rung:last-child{border-right:0}
+.rung i{font:600 .68rem/1 var(--mono);font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.rung b{font:700 1.05rem/1.2 var(--display)}
+.rung p{font-size:.84rem;color:var(--muted)}
+.rung code{justify-self:start}
+
+/* readers */
+.readers{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.reader{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.reader b{font:700 .98rem/1.2 var(--display)}
+.reader p{font-size:.86rem;color:var(--muted)}
+.reader code{justify-self:start}
+.core{background:var(--accent);color:var(--on-accent);border-radius:8px;padding:16px 18px;display:grid;gap:4px;margin-bottom:10px}
+.core b{font:800 1.15rem/1.2 var(--display)} .core span{font-size:.9rem;opacity:.9}
+
+.phases{display:grid;gap:8px;counter-reset:p}
+.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;counter-increment:p}
+.phase::before{content:counter(p);font:800 1.5rem/1 var(--display);color:var(--accent)}
+.phase p{font-size:.9rem;color:var(--muted)} .phase b{font-weight:600}
+.dec{display:grid;gap:10px}
+.dec>div{display:grid;gap:4px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}
+.dec p{font-size:.9rem;color:var(--muted)}
+footer{padding-block:44px 64px;color:var(--muted);font-size:.86rem}
+footer p{max-width:80ch}
+/* pk-nav: standard Pages section */
+.pk-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.pk-nav a,.pk-nav div{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--ink)}
+.pk-nav a:hover{border-color:var(--accent)}
+.pk-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-nav small{font:600 .68rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pk-nav b{font:700 .98rem/1.25 var(--display)}
+.pk-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+<style>
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.vd{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:6px;align-content:start}
+.vd .n{font:800 1.9rem/1 var(--display);font-variant-numeric:tabular-nums;color:var(--new)}
+.vd p{font-size:.88rem;color:var(--muted)}
+.stack{display:grid;gap:8px}
+.st{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:12px 14px;display:grid;gap:6px}
+.st .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.st b{font:700 1rem/1.2 var(--display)}
+.st .h span{font:600 .7rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.st p{font-size:.88rem;color:var(--muted)}
+.st.core{border-left:4px solid var(--accent)}
+td .tag{white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Plainkeep · Page 11 · test · 26 Nov 2026 · record, folded into PKF 0.4 and Core r4</div>
+  <h1 style="margin-top:16px">Everything we had not proven, tested.</h1>
+  <p class="lede">Revision 3 listed seven things as unverified. Each one was built and run, or researched from primary sources: SQLite on iOS, the real Obsidian app, Rust speed, two machines syncing offline, real OCR and speech, and the module sandbox. Most of the design held. Where it did not, the evidence produced a rule, now in Format 0.4 and engine revision 4.</p>
+</header>
+<nav class="toc" aria-label="Sections">
+  <a href="#verdict">Where it stands</a><a href="#items">The seven items</a><a href="#ios">iOS</a><a href="#obsidian">Obsidian</a><a href="#rust">Rust</a><a href="#sync">Two machines</a><a href="#extract">OCR and speech</a><a href="#sandbox">Sandbox</a><a href="#changes">What changed</a><a href="#open">Still open</a><a href="#pages">Pages</a>
+</nav>
+
+<section id="verdict">
+  <div class="sec-head"><h2>Where it stands</h2><p>Numbers from this run. Benchmarks shared the machine with other jobs, so they are upper bounds.</p></div>
+  <div class="verdict">
+    <div class="vd"><span class="n">1.3 s</span><b>first index, 10,000 notes</b><p>Rust prototype with links, tags and FTS5. Target was 2 s. Search p95 6 ms, reindex p95 2.1 ms.</p></div>
+    <div class="vd"><span class="n">0</span><b>codec disagreements</b><p>Python, JavaScript, Rust, WebAssembly and PyO3 on 34 vectors and 190,000 generated inputs, after new character rules.</p></div>
+    <div class="vd"><span class="n">13/13</span><b>sync scenarios, two real Macs</b><p>Offline edits over Tailscale, 160 random rounds, no lost write. Four bugs found and fixed.</p></div>
+    <div class="vd"><span class="n">15/15</span><b>sandbox tests</b><p>Runaway modules stopped while unrelated commits complete. Four budget rules added.</p></div>
+  </div>
+</section>
+
+<section id="items">
+  <div class="sec-head"><h2>The seven items</h2><p>One agent per item, checked by the main session. Code and reports are in <span class="mono">proto/</span>.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Item</th><th>What was run</th><th>Verdict</th></tr></thead>
+    <tbody>
+    <tr><td>SQLite in the Obsidian plugin on iOS</td><td>Apple, WebKit, sqlite.org, Capacitor source, the Obsidian API, existing plugins</td><td><span class="tag acc">changed design</span> Read-only copy in memory; edits as segment files</td></tr>
+    <tr><td>Real Obsidian: Bases, Canvas, Excalidraw</td><td>Obsidian 1.14.4 driven through computer use and its CLI, with an oracle plugin</td><td><span class="tag acc">13 rules</span> Big numbers, renames, links, Bases subset</td></tr>
+    <tr><td>Rust speed</td><td>Codec, stores, index, commit protocol with crash tests, benchmarks</td><td><span class="tag new">targets met</span> Durability cost measured</td></tr>
+    <tr><td>Two machines offline</td><td>This Mac and the Mac mini over SSH, real files</td><td><span class="tag new">converges</span> One silent-loss path closed</td></tr>
+    <tr><td>Real OCR and speech</td><td>34 fixtures with ground truth; Vision, tesseract, qwen3-vl, whisper, Apple speech, gemma4</td><td><span class="tag new">defaults chosen</span> Never seal derived text</td></tr>
+    <tr><td>Module sandbox</td><td>wasmtime 51 components, 15 adversarial modules</td><td><span class="tag new">holds</span> Four budget fixes</td></tr>
+    <tr><td>Found on the way: codec agreement</td><td>A generated corpus across three implementations</td><td><span class="tag acc">new rules</span> ASCII-only characters</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="ios">
+  <div class="sec-head"><h2>SQLite in the plugin on iOS</h2><p>Plugins run as JavaScript in Apple's web view. They have no Node, no native code and no background time.</p></div>
+  <div class="stack">
+    <div class="st"><div class="h"><b>SQL works, on a copy in memory</b><span>confirmed</span></div><p>sql.js and wa-sqlite give full SQL with FTS5 and already run in iOS plugins. The WebAssembly must be inlined in the plugin, because fetching a file from the plugin folder fails on iOS. Browser storage (OPFS, IndexedDB) is best-effort and can be evicted, so it can only be a cache.</p></div>
+    <div class="st"><div class="h"><b>Writing the file back is not safe</b><span>confirmed</span></div><p>Capacitor's writes truncate in place, and its rename deletes before it moves. Apple suspends an app about five seconds after it leaves the screen and may kill it without notice. iOS aborts open storage transactions on suspend. Obsidian has no pause event.</p></div>
+    <div class="st core"><div class="h"><b>Design: the phone writes only new files</b><span>PKF 0.4 §18</span></div><p>The plugin loads <code>vault.sqlite</code> read-only and writes each change as a new, self-checking segment in <code>_sync/&lt;id&gt;/</code>. Every other copy applies the segments. Because no file is written by two devices, iCloud, Dropbox, Syncthing and Obsidian Sync never meet a conflict. <code>vault.sqlite</code> itself is never synced as a file.</p></div>
+    <div class="st core"><div class="h"><b>Measured on your iPhone</b><span>proto/ios-probe</span></div><p>Obsidian 1.15.1 on iOS 26, a test vault, JavaScript run over USB through the Web Inspector. A 26 MB database writes in 287 ms, reads in 21 ms and opens in 2 ms. A force-quit during <code>writeBinary</code> left a <b>torn file</b> (4 of 8 MB), while the swap protocol and the segment files stayed whole. OPFS works but is not persisted. <code>copy</code> overwrites silently. sql.js has no full-text search, so the plugin bundles a SQLite build that has it.</p></div>
+    <div class="st"><div class="h"><b>Apple's rules and Bases</b><span>confirmed</span></div><p>JavaScript run by WebKit is how Obsidian plugins exist under App Review 2.5.2, and nothing forbids bundling WebAssembly. Bases rows are files only (the plugin API hands each row a <code>TFile</code>), so database rows show in the plugin's own views, never in Bases.</p></div>
+  </div>
+</section>
+
+<section id="obsidian">
+  <div class="sec-head"><h2>The real Obsidian app</h2><p>A test vault, an isolated profile, the app driven through computer use, and the Obsidian CLI as the oracle.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Case</th><th>What Obsidian did</th><th>Rule now</th></tr></thead>
+    <tbody>
+    <tr><td>Large numbers</td><td><code>12345678901234567890</code> became <code>…567000</code>, even in records nobody opened, when a file they link to was renamed</td><td>Non-portable numbers are quoted strings</td></tr>
+    <tr><td>Header rewrites</td><td>Every write rewrites the whole header: block lists, dropped quotes, <code>12.5</code>. All parsed, and hashes held where only formatting changed</td><td>Same hash, different bytes is no change</td></tr>
+    <tr><td>Links</td><td>Counts Markdown links and header wikilinks; prefers the same folder for duplicate names; leaves <code>[[alias]]</code> unresolved</td><td>Resolution fixtures come from the CLI</td></tr>
+    <tr><td>Rename</td><td>Rewrites bodies, header links, canvas cards and Excalidraw text, but not <code>.base</code> files</td><td>Engine rewrites links, and fixes <code>.base</code></td></tr>
+    <tr><td>Canvas</td><td>Links count as backlinks; unknown keys kept; file reformatted and reordered on save</td><td>Compare canvases as parsed JSON</td></tr>
+    <tr><td>Excalidraw 2.29.4</td><td>Header byte-identical; our sections and seal survive; adds <code># Excalidraw Data</code></td><td>Specified in the media profile</td></tr>
+    <tr><td>Bases</td><td>Wrong order beyond 2^53; <code>Z</code> datetimes shifted; <code>_open/</code> files listed</td><td>A portable Bases subset; checkouts carry no <code>type</code></td></tr>
+    <tr><td>Live editor</td><td><code>Vault.process</code> merged with unsaved text 4 of 4 times; <code>vault.modify</code> after a read lost it</td><td>Plugin writes through <code>process</code> only</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="rust">
+  <div class="sec-head"><h2>Rust speed</h2><p>10,000 generated notes (40 MB), medians of five fresh-process runs on an M3 Pro.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Measure</th><th>Target</th><th>Result</th></tr></thead>
+    <tbody>
+    <tr><td>First index</td><td class="num">&lt; 2 s</td><td class="num">1.31 s, 209 MB</td></tr>
+    <tr><td>Reindex after a save, p95</td><td class="num">&lt; 5 ms</td><td class="num">2.1 ms</td></tr>
+    <tr><td>Durable commit on macOS, p95</td><td class="num">&lt; 15 ms</td><td class="num">10.1 ms</td></tr>
+    <tr><td>Search, FTS5, p95</td><td class="num">&lt; 15 ms</td><td class="num">6.0 ms</td></tr>
+    <tr><td>100,000 table rows, first index</td><td class="num">&lt; 3 s</td><td class="num">1.96 s, 502 MB</td></tr>
+    <tr><td>Move 20,000 records to rows and back, hashes verified</td><td class="num">—</td><td class="num">8.5 s, 5.9 s</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid three" style="margin-top:14px">
+    <div class="card"><h3>fsync on a Mac does not reach the disk</h3><p><code>F_FULLFSYNC</code> does, at about 3 ms. The commit flushes the intent once and orders the rest with 0.3 ms barriers. A full flush per file made a move take 137 s instead of 5.9 s.</p></div>
+    <div class="card"><h3>One codec, three languages</h3><p>The Rust codec matched Python on 190,000 inputs. Its WebAssembly build is 70 KB and its Python binding runs at 367 MB/s, six times the Python codec.</p></div>
+    <div class="card"><h3>The vectors had missed a 6% gap</h3><p>The JavaScript and Python codecs disagreed on 9,137 of 146,885 random documents: Unicode spaces, non-ASCII digits, case folding, lone carriage returns. ASCII-only rules fixed all of them.</p></div>
+  </div>
+</section>
+
+<section id="sync">
+  <div class="sec-head"><h2>Two machines, offline</h2><p>This Mac (ARM, Python 3.12) and the Mac mini (Intel, Python 3.9). Edits on real files with no exchange, then a sync over Tailscale SSH.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Scenario</th><th>Result</th></tr></thead>
+    <tbody>
+    <tr><td>Disjoint edits; key and body conflicts; edit against delete; append-only sections</td><td><span class="tag new">pass</span> Conflict copies byte-identical on both machines</td></tr>
+    <tr><td>Relay A↔M↔C, where A and C never talk</td><td><span class="tag new">pass</span></td></tr>
+    <tr><td>8 corrupt bundles; kills at three points; ssh killed mid-stream</td><td><span class="tag new">pass</span> Refused with state unchanged; retries converge</td></tr>
+    <tr><td>160 random rounds against an independent oracle</td><td><span class="tag new">pass</span> 0 lost writes</td></tr>
+    <tr><td>Restore from backup without a new session</td><td><span class="tag acc">fixed in design</span> A reused id on another record was silently lost. Now random sessions, range-set vectors and a digest check after each exchange</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:10px;color:var(--muted);font-size:.9rem">Bugs fixed in the prototype: list values crashed, mixed types did not compare, deletes took no id, conflict names were not cut. Initial sync of 10,000 records: 13 s, 1.1 MB gzipped.</p>
+</section>
+
+<section id="extract">
+  <div class="sec-head"><h2>Real OCR and speech</h2><p>34 fixtures with ground truth, including real scans, LibriSpeech English and FLEURS Hungarian.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Engine</th><th>Result</th><th>Cost</th></tr></thead>
+    <tbody>
+    <tr><td>Apple Vision</td><td>CER 0.000 on clean text and phone photos; no Hungarian (ő→ö)</td><td class="num">0.2 s, 67 MB</td></tr>
+    <tr><td>tesseract eng+hun</td><td>Hungarian 0.000; empty on the hardest photo</td><td class="num">0.36 s, 80 MB</td></tr>
+    <tr><td>qwen3-vl:4b</td><td>Accurate, but silently dropped every price on a receipt</td><td class="num">7 s, 5 GB</td></tr>
+    <tr><td>whisper large-v3-turbo</td><td>WER 0.006 English, 0.17 Hungarian</td><td class="num">RTF 0.1–0.2</td></tr>
+    <tr><td>Apple speech, on device</td><td>WER 0.006 English; no Hungarian</td><td class="num">RTF 0.017, 22 MB</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid three" style="margin-top:14px">
+    <div class="card"><h3>Never seal what a program extracted</h3><p>Every engine repeats itself byte for byte (134 of 134 pairs), but different engines or models differ. A sealed transcript would break on the first re-extraction.</p></div>
+    <div class="card"><h3>Provenance and re-extraction</h3><p>Records carry the extractor, model digest and the hash of what was written. An edited transcript is kept, and new text goes beside it.</p></div>
+    <div class="card"><h3>Fences are opaque</h3><p>OCR text containing <code># </code> and <code>^t0001</code> created phantom headings and anchors in three readers. Derived text now sits in a fence that nothing reads into.</p></div>
+  </div>
+</section>
+
+<section id="sandbox">
+  <div class="sec-head"><h2>Module sandbox</h2><p>wasmtime 51, 15 misbehaving modules, an unrelated commit loop running through each one: the M7 exit test.</p></div>
+  <div class="stack">
+    <div class="st"><div class="h"><b>Held as designed</b><span>15 of 15</span></div><p>Infinite loops stop at the exact fuel budget, memory bombs at 64 MiB, recursion at the stack limit, a 300 MB return before the host copies it. No files, network, environment or real clock unless granted. A job killed at item 424 resumed at 400 and wrote each record once.</p></div>
+    <div class="st core"><div class="h"><b>Four fixes</b><span>core r4 §6.5</span></div><p>An outer timeout, because a module blocked in a host call ran 2 s past a 300 ms deadline. Host-call and host-time budgets, because fuel does not count host time. Privacy by grant shape, because declared ids could be left out. A queued committer, because a spamming module slowed other commits up to 159 ms.</p></div>
+    <div class="st"><div class="h"><b>Cheap enough for per-record hooks</b><span>measured</span></div><p>Instantiate 9–13 µs, call 0.9 µs, host call about 0.1 µs, a tagging module at 600,000 records per second.</p></div>
+  </div>
+</section>
+
+<section id="changes">
+  <div class="sec-head"><h2>What changed</h2><p>New versions; the previous ones are kept.</p></div>
+  <div class="grid two">
+    <div class="card"><h3>Plainkeep Format 0.4</h3><p>Character rules; portable numbers; fences opaque; Obsidian's link rules and rename rewrites; canvases as parsed JSON; Excalidraw specified; a portable Bases subset; never seal derived text, with provenance keys; deletes take ids, random sessions, a digest check, NFC names, and the <code>_sync/</code> exchange folder.</p></div>
+    <div class="card"><h3>plainkeep-core revision 4</h3><p>The phone never rewrites <code>vault.sqlite</code>; the desktop plugin runs the native engine. One flush per commit. Targets split by path and tightened. FTS5 chosen. Sandbox budgets. Sync with SQLite state and the exchange folder. Default extractors. Build plan with prototype status: M0 one week, about five months to a synced vault on desktop and phone.</p></div>
+  </div>
+</section>
+
+<section id="open">
+  <div class="sec-head"><h2>Still open</h2><p>Each is a measurement or a build step, not an unknown in the design.</p></div>
+  <div class="tbl"><table>
+    <tbody>
+    <tr><td>SQLite WebAssembly on a real iPhone: load time and memory for 30 MB, FTS5 in the build</td><td>needs a device</td></tr>
+    <tr><td>The mobile segment path end to end, and the exchange folder through iCloud, Syncthing and Obsidian Sync</td><td>to build (M3, M5)</td></tr>
+    <tr><td>Twin files in sync; Linux and Windows; real power loss; idle-machine and cold-cache benchmarks</td><td>to run</td></tr>
+    <tr><td>Diarization, handwriting, complex tables</td><td>no engine tried produced results</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="pages">
+  <div class="sec-head"><h2>Pages</h2><p>Every page keeps its own link. The <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB">Design Map</a> lists every page and document.</p></div>
+  <nav class="pk-nav" aria-label="Related pages">
+    <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB"><small>Map</small><b>Plainkeep · Design Map</b></a>
+    <a href="https://claude.ai/artifact/7JgvCDCmSnib5sGHkGMdES"><small>Previous page</small><b>Page 10 · Response to the first review</b></a>
+    <a href="https://claude.ai/artifact/1wuzApWwNDhX5fMy3LgMCH"><small>Next page</small><b>Page 12 · Names and layers</b></a>
+    <a href="https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i"><small>Current format</small><b>Page 16 · Format 0.6</b></a>
+    <a class="cur" href="#" aria-current="page"><small>This page</small><b>Page 11 · Verification run</b></a>
+  </nav>
+</section>
+
+<footer>
+  <p>Documents: <span class="mono">11-verification-run.md</span>, <span class="mono">../spec/pkf-0.4.md</span>, <span class="mono">../engine/core-r4.md</span> (revision 4; r3 kept). Code and reports: <span class="mono">proto/rust/</span>, <span class="mono">proto/sandbox/</span>, <span class="mono">proto/obsidian/</span>, <span class="mono">proto/sync2/</span>, <span class="mono">proto/extract/</span>, with fixes in <span class="mono">proto/kernel/</span>, <span class="mono">proto/pk2/</span> and <span class="mono">proto/media/</span>.</p>
+</footer>
+</div>

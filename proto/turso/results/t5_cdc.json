@@ -1,0 +1,346 @@
+{
+  "capture_overhead_3000_updates_one_txn_s": {
+    "off": 0.684528125,
+    "on_full": 0.681082833
+  },
+  "cdc_columns": [
+    [
+      "change_id"
+    ],
+    [
+      "change_time"
+    ],
+    [
+      "change_txn_id"
+    ],
+    [
+      "change_type"
+    ],
+    [
+      "table_name"
+    ],
+    [
+      "id"
+    ],
+    [
+      "before"
+    ],
+    [
+      "after"
+    ],
+    [
+      "updates"
+    ]
+  ],
+  "cdc_table_schema": [
+    [
+      "CREATE TABLE turso_cdc (change_id INTEGER PRIMARY KEY AUTOINCREMENT, change_time INTEGER, change_txn_id INTEGER, change_type INTEGER, table_name TEXT, id, \"before\" BLOB, \"after\" BLOB, updates BLOB)"
+    ],
+    [
+      "CREATE TABLE turso_cdc_version (table_name TEXT PRIMARY KEY, version TEXT NOT NULL)"
+    ]
+  ],
+  "decode_raw_first": "1 | 1 | 1 | NULL | {\"id\":\"pk_0000000000000000\",\"slug\":\"post-0\",\"path\":\"posts/post-0.md\",\"header\":\"{\\\"type\\\":\\\"post\\\",\\\"id\\\":\\\"pk_0000000000000000\\\",\\\"title\\\":\\\"Post 0 volenix phobaixne Ünï ✓ 日本語 😀\\\",\\\"kind\\\":\\\"note\\\",\\\"status\\\":\\\"draft\\\",\\\"created\\\":\\\"2026-05-18\\\",\\\"price\\\":1518.51,\\\"tags\\\":[\\\"phophoquisu\\\"]}\",\"body\":\"vomivomilen dorlentoto tallenba kephoanmi lenkeansu tallenmi vophodor lenquiphobaqui \\nÜnïcode ✓ 日本語 😀 \\\\ \\\" tail\\n\",\"rev\":\"a9d398c5880153b37d167ffc1b79e964886f05c0c0b973f141e40d014ab7d109\",\"dirty\":0}",
+  "decode_with_table_columns_json_array_on_generated_table": [
+    [
+      "ERR bin_record_json_object: binary record has fewer columns than specified in the columns argument"
+    ]
+  ],
+  "enable": "Ok([])",
+  "feed_decoded_before_after": [
+    {
+      "after": "{\"id\":\"pk_0000000000000000\",\"slug\":\"post-0\",\"path\":\"posts/post-0.md\",\"header\":\"{\\\"type\\\":\\\"post\\\",\\\"id\\\":\\\"pk_0000000000000000\\\",\\\"title\\\":\\\"Post 0 volenix phobaixne Ünï ✓ 日本語 😀\\\",\\\"kind\\\":\\\"note\\\",\\\"status\\\":\\\"draft\\\",\\",
+      "before": "NULL",
+      "change_id": "1",
+      "id": "1",
+      "type": "1"
+    },
+    {
+      "after": "{\"id\":\"pk_009e3779b97f4a7c\",\"slug\":\"post-1\",\"path\":\"posts/post-1.md\",\"header\":\"{\\\"type\\\":\\\"post\\\",\\\"id\\\":\\\"pk_009e3779b97f4a7c\\\",\\\"title\\\":\\\"Post 1 toqui sudorrasumi\\\",\\\"kind\\\":\\\"image\\\",\\\"status\\\":\\\"draft\\\",\\\"created\\\":",
+      "before": "NULL",
+      "change_id": "3",
+      "id": "2",
+      "type": "1"
+    },
+    {
+      "after": "{\"id\":\"pk_003c6ef372fe94f8\",\"slug\":\"post-2\",\"path\":\"posts/post-2.md\",\"header\":\"{\\\"type\\\":\\\"post\\\",\\\"id\\\":\\\"pk_003c6ef372fe94f8\\\",\\\"title\\\":\\\"Post 2 anix suandorpho\\\",\\\"kind\\\":\\\"article\\\",\\\"status\\\":\\\"live\\\",\\\"created\\\":\\",
+      "before": "NULL",
+      "change_id": "4",
+      "id": "3",
+      "type": "1"
+    },
+    {
+      "after": "{\"id\":\"pk_0000000000000000\",\"slug\":\"post-0\",\"path\":\"posts/post-0.md\",\"header\":\"{\\\"type\\\":\\\"post\\\",\\\"id\\\":\\\"pk_0000000000000000\\\",\\\"title\\\":\\\"Post 0 volenix phobaixne Ünï ✓ 日本語 😀\\\",\\\"kind\\\":\\\"note\\\",\\\"status\\\":\\\"draft\\\",\\",
+      "before": "{\"id\":\"pk_0000000000000000\",\"slug\":\"post-0\",\"path\":\"posts/post-0.md\",\"header\":\"{\\\"type\\\":\\\"post\\\",\\\"id\\\":\\\"pk_0000000000000000\\\",\\\"title\\\":\\\"Post 0 volenix phobaixne Ünï ✓ 日本語 😀\\\",\\\"kind\\\":\\\"note\\\",\\\"status\\\":\\\"draft\\\",\\",
+      "change_id": "5",
+      "id": "1",
+      "type": "0"
+    },
+    {
+      "after": "NULL",
+      "before": "{\"id\":\"pk_009e3779b97f4a7c\",\"slug\":\"post-1\",\"path\":\"posts/post-1.md\",\"header\":\"{\\\"type\\\":\\\"post\\\",\\\"id\\\":\\\"pk_009e3779b97f4a7c\\\",\\\"title\\\":\\\"Post 1 toqui sudorrasumi\\\",\\\"kind\\\":\\\"image\\\",\\\"status\\\":\\\"draft\\\",\\\"created\\\":",
+      "change_id": "6",
+      "id": "2",
+      "type": "-1"
+    },
+    {
+      "after": "{\"id\":\"pk_0000000000000000\",\"slug\":\"post-0\",\"path\":\"posts/post-0.md\",\"header\":\"{\\\"type\\\":\\\"post\\\",\\\"id\\\":\\\"pk_0000000000000000\\\",\\\"title\\\":\\\"Post 0 volenix phobaixne Ünï ✓ 日本語 😀\\\",\\\"kind\\\":\\\"note\\\",\\\"status\\\":\\\"archived\\",
+      "before": "{\"id\":\"pk_0000000000000000\",\"slug\":\"post-0\",\"path\":\"posts/post-0.md\",\"header\":\"{\\\"type\\\":\\\"post\\\",\\\"id\\\":\\\"pk_0000000000000000\\\",\\\"title\\\":\\\"Post 0 volenix phobaixne Ünï ✓ 日本語 😀\\\",\\\"kind\\\":\\\"note\\\",\\\"status\\\":\\\"draft\\\",\\",
+      "change_id": "8",
+      "id": "1",
+      "type": "0"
+    },
+    {
+      "after": "{\"id\":\"pk_0000000000000000\",\"slug\":\"post-0\",\"path\":\"posts/post-0.md\",\"header\":\"{\\\"type\\\":\\\"post\\\",\\\"id\\\":\\\"pk_0000000000000000\\\",\\\"title\\\":\\\"Post 0 volenix phobaixne Ünï ✓ 日本語 😀\\\",\\\"kind\\\":\\\"note\\\",\\\"status\\\":\\\"archived\\",
+      "before": "{\"id\":\"pk_0000000000000000\",\"slug\":\"post-0\",\"path\":\"posts/post-0.md\",\"header\":\"{\\\"type\\\":\\\"post\\\",\\\"id\\\":\\\"pk_0000000000000000\\\",\\\"title\\\":\\\"Post 0 volenix phobaixne Ünï ✓ 日本語 😀\\\",\\\"kind\\\":\\\"note\\\",\\\"status\\\":\\\"archived\\",
+      "change_id": "9",
+      "id": "1",
+      "type": "0"
+    },
+    {
+      "after": "{\"id\":\"pk_0000000000000000\",\"slug\":\"post-0\",\"path\":\"moved/posts/post-0.md\",\"header\":\"{\\\"type\\\":\\\"post\\\",\\\"id\\\":\\\"pk_0000000000000000\\\",\\\"title\\\":\\\"Post 0 volenix phobaixne Ünï ✓ 日本語 😀\\\",\\\"kind\\\":\\\"note\\\",\\\"status\\\":\\\"arc",
+      "before": "{\"id\":\"pk_0000000000000000\",\"slug\":\"post-0\",\"path\":\"posts/post-0.md\",\"header\":\"{\\\"type\\\":\\\"post\\\",\\\"id\\\":\\\"pk_0000000000000000\\\",\\\"title\\\":\\\"Post 0 volenix phobaixne Ünï ✓ 日本語 😀\\\",\\\"kind\\\":\\\"note\\\",\\\"status\\\":\\\"archived\\",
+      "change_id": "12",
+      "id": "1",
+      "type": "0"
+    },
+    {
+      "after": "{\"id\":\"pk_003c6ef372fe94f8\",\"slug\":\"post-2\",\"path\":\"moved/posts/post-2.md\",\"header\":\"{\\\"type\\\":\\\"post\\\",\\\"id\\\":\\\"pk_003c6ef372fe94f8\\\",\\\"title\\\":\\\"Post 2 anix suandorpho\\\",\\\"kind\\\":\\\"article\\\",\\\"status\\\":\\\"live\\\",\\\"creat",
+      "before": "{\"id\":\"pk_003c6ef372fe94f8\",\"slug\":\"post-2\",\"path\":\"posts/post-2.md\",\"header\":\"{\\\"type\\\":\\\"post\\\",\\\"id\\\":\\\"pk_003c6ef372fe94f8\\\",\\\"title\\\":\\\"Post 2 anix suandorpho\\\",\\\"kind\\\":\\\"article\\\",\\\"status\\\":\\\"live\\\",\\\"created\\\":\\",
+      "change_id": "13",
+      "id": "3",
+      "type": "0"
+    },
+    {
+      "after": "{\"id\":\"pk_0078dde6e5fd29f0\",\"slug\":\"post-4\",\"path\":\"moved/posts/post-4.md\",\"header\":\"{\\\"type\\\":\\\"post\\\",\\\"id\\\":\\\"pk_0078dde6e5fd29f0\\\",\\\"title\\\":\\\"Post 4 quisutovovo pholenneto\\\",\\\"kind\\\":\\\"article\\\",\\\"status\\\":\\\"archive",
+      "before": "{\"id\":\"pk_0078dde6e5fd29f0\",\"slug\":\"post-4\",\"path\":\"posts/post-4.md\",\"header\":\"{\\\"type\\\":\\\"post\\\",\\\"id\\\":\\\"pk_0078dde6e5fd29f0\\\",\\\"title\\\":\\\"Post 4 quisutovovo pholenneto\\\",\\\"kind\\\":\\\"article\\\",\\\"status\\\":\\\"archived\\\",\\\"",
+      "change_id": "14",
+      "id": "4",
+      "type": "0"
+    }
+  ],
+  "feed_raw": [
+    [
+      "1",
+      "1",
+      "1",
+      "records",
+      "1",
+      "null",
+      "blob",
+      "null"
+    ],
+    [
+      "2",
+      "1",
+      "2",
+      "NULL",
+      "NULL",
+      "null",
+      "null",
+      "null"
+    ],
+    [
+      "3",
+      "3",
+      "1",
+      "records",
+      "2",
+      "null",
+      "blob",
+      "null"
+    ],
+    [
+      "4",
+      "3",
+      "1",
+      "records",
+      "3",
+      "null",
+      "blob",
+      "null"
+    ],
+    [
+      "5",
+      "3",
+      "0",
+      "records",
+      "1",
+      "blob",
+      "blob",
+      "blob"
+    ],
+    [
+      "6",
+      "3",
+      "-1",
+      "records",
+      "2",
+      "blob",
+      "null",
+      "null"
+    ],
+    [
+      "7",
+      "3",
+      "2",
+      "NULL",
+      "NULL",
+      "null",
+      "null",
+      "null"
+    ],
+    [
+      "8",
+      "8",
+      "0",
+      "records",
+      "1",
+      "blob",
+      "blob",
+      "blob"
+    ],
+    [
+      "9",
+      "8",
+      "0",
+      "records",
+      "1",
+      "blob",
+      "blob",
+      "blob"
+    ],
+    [
+      "10",
+      "8",
+      "2",
+      "NULL",
+      "NULL",
+      "null",
+      "null",
+      "null"
+    ],
+    [
+      "11",
+      "8",
+      "2",
+      "NULL",
+      "NULL",
+      "null",
+      "null",
+      "null"
+    ],
+    [
+      "12",
+      "12",
+      "0",
+      "records",
+      "1",
+      "blob",
+      "blob",
+      "blob"
+    ],
+    [
+      "13",
+      "12",
+      "0",
+      "records",
+      "3",
+      "blob",
+      "blob",
+      "blob"
+    ],
+    [
+      "14",
+      "12",
+      "0",
+      "records",
+      "4",
+      "blob",
+      "blob",
+      "blob"
+    ],
+    [
+      "15",
+      "12",
+      "2",
+      "NULL",
+      "NULL",
+      "null",
+      "null",
+      "null"
+    ]
+  ],
+  "feed_updates_column": [
+    [
+      "5",
+      "{\"id\":0,\"slug\":0,\"path\":0,\"header\":0,\"body\":1,\"rev\":1,\"dirty\":0}"
+    ],
+    [
+      "8",
+      "{\"id\":0,\"slug\":0,\"path\":0,\"header\":1,\"body\":0,\"rev\":0,\"dirty\":0}"
+    ],
+    [
+      "9",
+      "{\"id\":0,\"slug\":0,\"path\":0,\"header\":0,\"body\":0,\"rev\":0,\"dirty\":1}"
+    ],
+    [
+      "12",
+      "{\"id\":0,\"slug\":0,\"path\":1,\"header\":0,\"body\":0,\"rev\":0,\"dirty\":0}"
+    ],
+    [
+      "13",
+      "{\"id\":0,\"slug\":0,\"path\":1,\"header\":0,\"body\":0,\"rev\":0,\"dirty\":0}"
+    ],
+    [
+      "14",
+      "{\"id\":0,\"slug\":0,\"path\":1,\"header\":0,\"body\":0,\"rev\":0,\"dirty\":0}"
+    ]
+  ],
+  "max_change_id": [
+    [
+      "15"
+    ]
+  ],
+  "new_connection_write_captured": [
+    [
+      "15"
+    ]
+  ],
+  "plain_conn_sees_feed": [
+    [
+      "15"
+    ]
+  ],
+  "pragma_probe": {
+    "PRAGMA capture_data_changes_conn('full')": "Ok([])",
+    "PRAGMA capture_data_changes_conn('off')": "Ok([])"
+  },
+  "pragma_read_back": [
+    [
+      "full",
+      "turso_cdc",
+      "v2"
+    ]
+  ],
+  "reopen_new_conn_capture_default_off": {
+    "rows_after": [
+      [
+        "15"
+      ]
+    ],
+    "rows_before": "15"
+  },
+  "sqlite3_integrity": "ok",
+  "sqlite3_reads_feed_after_close": "15|1,2,0,-1",
+  "sqlite3_schema_cdc_tables": "turso_cdc,turso_cdc_version",
+  "sqlite3_write_captured": {
+    "feed_rows_after": "15",
+    "feed_rows_before": "15"
+  },
+  "table_columns_json_array": [
+    [
+      "[\"id\",\"slug\",\"path\",\"header\",\"body\",\"rev\",\"dirty\",\"type\",\"title\",\"kind\",\"status\"]"
+    ]
+  ]
+}

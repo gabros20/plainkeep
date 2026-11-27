@@ -1,0 +1,1678 @@
+{
+ "apiVersion": "1.14.4",
+ "files": [
+  "README.md",
+  "_open/rec-open.md",
+  "archive/alpha.md",
+  "archive/links-archive.md",
+  "attachments/photo-2.png",
+  "attachments/photo.png",
+  "notes/alpha.md",
+  "notes/board.canvas",
+  "notes/board.md",
+  "notes/links-notes.md",
+  "notes/links-to-a.base",
+  "notes/live-a.md",
+  "notes/live-b.md",
+  "notes/live-c.md",
+  "notes/note-a.base",
+  "notes/note-a.md",
+  "notes/note-b.md",
+  "notes/refs.md",
+  "notes/zeta.md",
+  "records/other-note.md",
+  "records/rec-01.md",
+  "records/rec-02.md",
+  "records/rec-03.md",
+  "records/rec-04.md",
+  "records/rec-05.md",
+  "records/rec-canon.md",
+  "records/rec-header.md",
+  "records/records.base",
+  "types/archivednote.md",
+  "types/drawing.md",
+  "types/note.md",
+  "types/record.md",
+  "vault.sqlite"
+ ],
+ "hasGetBacklinksForFile": "function",
+ "resolvedLinks": {
+  "README.md": {},
+  "notes/board.canvas": {
+   "notes/note-a.md": 2,
+   "notes/alpha.md": 1,
+   "attachments/photo.png": 1,
+   "notes/note-b.md": 1
+  },
+  "_open/rec-open.md": {},
+  "archive/alpha.md": {},
+  "archive/links-archive.md": {
+   "archive/alpha.md": 7,
+   "notes/alpha.md": 1,
+   "notes/note-a.md": 3,
+   "notes/note-b.md": 1,
+   "attachments/photo-2.png": 1,
+   "attachments/photo.png": 1
+  },
+  "types/archivednote.md": {},
+  "types/drawing.md": {},
+  "types/note.md": {},
+  "types/record.md": {},
+  "notes/alpha.md": {},
+  "notes/board.md": {
+   "notes/board.canvas": 1
+  },
+  "notes/links-notes.md": {
+   "notes/alpha.md": 7,
+   "archive/alpha.md": 1,
+   "notes/note-a.md": 3,
+   "notes/note-b.md": 1,
+   "attachments/photo-2.png": 1,
+   "attachments/photo.png": 1
+  },
+  "notes/live-a.md": {},
+  "notes/live-b.md": {},
+  "notes/live-c.md": {},
+  "notes/note-a.md": {},
+  "notes/note-b.md": {},
+  "notes/refs.md": {
+   "notes/note-a.md": 7,
+   "notes/note-b.md": 1,
+   "attachments/photo.png": 1
+  },
+  "records/other-note.md": {},
+  "records/rec-01.md": {},
+  "records/rec-02.md": {},
+  "records/rec-03.md": {},
+  "records/rec-04.md": {},
+  "records/rec-05.md": {},
+  "records/rec-canon.md": {
+   "notes/note-a.md": 2,
+   "notes/note-b.md": 2
+  },
+  "records/rec-header.md": {
+   "notes/note-a.md": 2,
+   "notes/note-b.md": 2
+  },
+  "notes/zeta.md": {}
+ },
+ "unresolvedLinks": {
+  "README.md": {},
+  "notes/board.canvas": {},
+  "_open/rec-open.md": {},
+  "archive/alpha.md": {},
+  "archive/links-archive.md": {
+   "first-alpha": 1,
+   "old-zeta": 1,
+   "missing": 1,
+   "missing.png": 1
+  },
+  "types/archivednote.md": {},
+  "types/drawing.md": {},
+  "types/note.md": {},
+  "types/record.md": {},
+  "notes/alpha.md": {},
+  "notes/board.md": {},
+  "notes/links-notes.md": {
+   "first-alpha": 1,
+   "old-zeta": 1,
+   "missing": 1,
+   "missing.png": 1
+  },
+  "notes/live-a.md": {},
+  "notes/live-b.md": {},
+  "notes/live-c.md": {},
+  "notes/note-a.md": {},
+  "notes/note-b.md": {},
+  "notes/refs.md": {},
+  "records/other-note.md": {},
+  "records/rec-01.md": {},
+  "records/rec-02.md": {},
+  "records/rec-03.md": {},
+  "records/rec-04.md": {},
+  "records/rec-05.md": {},
+  "records/rec-canon.md": {},
+  "records/rec-header.md": {},
+  "notes/zeta.md": {}
+ },
+ "caches": {
+  "vault.sqlite": {
+   "frontmatter": null,
+   "fmTypes": {},
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [],
+   "blocks": []
+  },
+  "types/record.md": {
+   "frontmatter": {
+    "type": "type",
+    "name": "record",
+    "collection": "records",
+    "path": "{slug}",
+    "properties": [
+     "aliases",
+     "tags"
+    ]
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "type"
+    ],
+    "name": [
+     "string",
+     "record"
+    ],
+    "collection": [
+     "string",
+     "records"
+    ],
+    "path": [
+     "string",
+     "{slug}"
+    ],
+    "properties": [
+     "array",
+     "aliases,tags"
+    ]
+   },
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [],
+   "blocks": []
+  },
+  "types/note.md": {
+   "frontmatter": {
+    "type": "type",
+    "name": "note",
+    "collection": "notes",
+    "path": "{slug}",
+    "properties": [
+     "aliases",
+     "tags"
+    ]
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "type"
+    ],
+    "name": [
+     "string",
+     "note"
+    ],
+    "collection": [
+     "string",
+     "notes"
+    ],
+    "path": [
+     "string",
+     "{slug}"
+    ],
+    "properties": [
+     "array",
+     "aliases,tags"
+    ]
+   },
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [],
+   "blocks": []
+  },
+  "types/drawing.md": {
+   "frontmatter": {
+    "type": "type",
+    "name": "drawing",
+    "collection": "drawings",
+    "path": "{slug}",
+    "properties": [
+     "aliases",
+     "tags"
+    ]
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "type"
+    ],
+    "name": [
+     "string",
+     "drawing"
+    ],
+    "collection": [
+     "string",
+     "drawings"
+    ],
+    "path": [
+     "string",
+     "{slug}"
+    ],
+    "properties": [
+     "array",
+     "aliases,tags"
+    ]
+   },
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [],
+   "blocks": []
+  },
+  "types/archivednote.md": {
+   "frontmatter": {
+    "type": "type",
+    "name": "archivednote",
+    "collection": "archive",
+    "path": "{slug}",
+    "properties": [
+     "aliases",
+     "tags"
+    ]
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "type"
+    ],
+    "name": [
+     "string",
+     "archivednote"
+    ],
+    "collection": [
+     "string",
+     "archive"
+    ],
+    "path": [
+     "string",
+     "{slug}"
+    ],
+    "properties": [
+     "array",
+     "aliases,tags"
+    ]
+   },
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [],
+   "blocks": []
+  },
+  "records/records.base": {
+   "frontmatter": null,
+   "fmTypes": {},
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [],
+   "blocks": []
+  },
+  "records/rec-header.md": {
+   "frontmatter": {
+    "type": "record",
+    "id": "pk_header0000001",
+    "title": "Cafe\u0301 U\u0308ni\u0308",
+    "created": "2026-11-26",
+    "at": "2026-11-26T10:00:00Z",
+    "price": 12.5,
+    "n": 12345678901234567000,
+    "code": "007",
+    "flag": true,
+    "off": false,
+    "due": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "authors": [
+     "Ann",
+     "Bob"
+    ],
+    "source": "[[note-a]]",
+    "related": [
+     "[[note-a]]",
+     "[[note-b]]"
+    ],
+    "yes": "yes",
+    "sci": "1e3",
+    "colon": "a: b"
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "record"
+    ],
+    "id": [
+     "string",
+     "pk_header0000001"
+    ],
+    "title": [
+     "string",
+     "Cafe\u0301 U\u0308ni\u0308"
+    ],
+    "created": [
+     "string",
+     "2026-11-26"
+    ],
+    "at": [
+     "string",
+     "2026-11-26T10:00:00Z"
+    ],
+    "price": [
+     "number",
+     "12.5"
+    ],
+    "n": [
+     "number",
+     "12345678901234567000"
+    ],
+    "code": [
+     "string",
+     "007"
+    ],
+    "flag": [
+     "boolean",
+     "true"
+    ],
+    "off": [
+     "boolean",
+     "false"
+    ],
+    "due": [
+     "null",
+     "null"
+    ],
+    "tags": [
+     "array",
+     "a,b"
+    ],
+    "authors": [
+     "array",
+     "Ann,Bob"
+    ],
+    "source": [
+     "string",
+     "[[note-a]]"
+    ],
+    "related": [
+     "array",
+     "[[note-a]],[[note-b]]"
+    ],
+    "yes": [
+     "string",
+     "yes"
+    ],
+    "sci": [
+     "string",
+     "1e3"
+    ],
+    "colon": [
+     "string",
+     "a: b"
+    ]
+   },
+   "links": [
+    {
+     "link": "note-b",
+     "original": "[[note-b]]",
+     "displayText": "note-b"
+    }
+   ],
+   "embeds": [],
+   "frontmatterLinks": [
+    {
+     "key": "source",
+     "link": "note-a",
+     "original": "[[note-a]]"
+    },
+    {
+     "key": "related.0",
+     "link": "note-a",
+     "original": "[[note-a]]"
+    },
+    {
+     "key": "related.1",
+     "link": "note-b",
+     "original": "[[note-b]]"
+    }
+   ],
+   "tags": [],
+   "headings": [
+    "Header fixture"
+   ],
+   "blocks": []
+  },
+  "records/rec-canon.md": {
+   "frontmatter": {
+    "type": "record",
+    "id": "pk_canon0000001",
+    "title": "Cafe\u0301 U\u0308ni\u0308",
+    "at": "2026-11-26T10:00:00Z",
+    "authors": [
+     "Ann",
+     "Bob"
+    ],
+    "code": "007",
+    "colon": "a: b",
+    "created": "2026-11-26",
+    "due": null,
+    "flag": true,
+    "n": 12345678901234567000,
+    "off": false,
+    "price": 12.5,
+    "related": [
+     "[[note-a]]",
+     "[[note-b]]"
+    ],
+    "sci": "1e3",
+    "source": "[[note-a]]",
+    "tags": [
+     "a",
+     "b"
+    ],
+    "yes": "yes"
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "record"
+    ],
+    "id": [
+     "string",
+     "pk_canon0000001"
+    ],
+    "title": [
+     "string",
+     "Cafe\u0301 U\u0308ni\u0308"
+    ],
+    "at": [
+     "string",
+     "2026-11-26T10:00:00Z"
+    ],
+    "authors": [
+     "array",
+     "Ann,Bob"
+    ],
+    "code": [
+     "string",
+     "007"
+    ],
+    "colon": [
+     "string",
+     "a: b"
+    ],
+    "created": [
+     "string",
+     "2026-11-26"
+    ],
+    "due": [
+     "null",
+     "null"
+    ],
+    "flag": [
+     "boolean",
+     "true"
+    ],
+    "n": [
+     "number",
+     "12345678901234567000"
+    ],
+    "off": [
+     "boolean",
+     "false"
+    ],
+    "price": [
+     "number",
+     "12.5"
+    ],
+    "related": [
+     "array",
+     "[[note-a]],[[note-b]]"
+    ],
+    "sci": [
+     "string",
+     "1e3"
+    ],
+    "source": [
+     "string",
+     "[[note-a]]"
+    ],
+    "tags": [
+     "array",
+     "a,b"
+    ],
+    "yes": [
+     "string",
+     "yes"
+    ]
+   },
+   "links": [
+    {
+     "link": "note-b",
+     "original": "[[note-b]]",
+     "displayText": "note-b"
+    }
+   ],
+   "embeds": [],
+   "frontmatterLinks": [
+    {
+     "key": "related.0",
+     "link": "note-a",
+     "original": "[[note-a]]"
+    },
+    {
+     "key": "related.1",
+     "link": "note-b",
+     "original": "[[note-b]]"
+    },
+    {
+     "key": "source",
+     "link": "note-a",
+     "original": "[[note-a]]"
+    }
+   ],
+   "tags": [],
+   "headings": [
+    "Header fixture"
+   ],
+   "blocks": []
+  },
+  "records/rec-05.md": {
+   "frontmatter": {
+    "type": "record",
+    "id": "pk_rec05000",
+    "title": "rec-05",
+    "due": "2026-11-26T10:00:00Z",
+    "n": 5,
+    "price": 12.5,
+    "tags": [
+     "a",
+     "c"
+    ]
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "record"
+    ],
+    "id": [
+     "string",
+     "pk_rec05000"
+    ],
+    "title": [
+     "string",
+     "rec-05"
+    ],
+    "due": [
+     "string",
+     "2026-11-26T10:00:00Z"
+    ],
+    "n": [
+     "number",
+     "5"
+    ],
+    "price": [
+     "number",
+     "12.5"
+    ],
+    "tags": [
+     "array",
+     "a,c"
+    ]
+   },
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [],
+   "blocks": []
+  },
+  "records/rec-04.md": {
+   "frontmatter": {
+    "type": "record",
+    "id": "pk_rec04000",
+    "title": "rec-04",
+    "due": null,
+    "n": 9007199254740992,
+    "price": 2.5,
+    "tags": [
+     "c"
+    ]
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "record"
+    ],
+    "id": [
+     "string",
+     "pk_rec04000"
+    ],
+    "title": [
+     "string",
+     "rec-04"
+    ],
+    "due": [
+     "null",
+     "null"
+    ],
+    "n": [
+     "number",
+     "9007199254740992"
+    ],
+    "price": [
+     "number",
+     "2.5"
+    ],
+    "tags": [
+     "array",
+     "c"
+    ]
+   },
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [],
+   "blocks": []
+  },
+  "records/rec-03.md": {
+   "frontmatter": {
+    "type": "record",
+    "id": "pk_rec03000",
+    "title": "rec-03",
+    "due": "2026-12-01",
+    "n": 9007199254740992,
+    "price": 100,
+    "tags": [
+     "a"
+    ]
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "record"
+    ],
+    "id": [
+     "string",
+     "pk_rec03000"
+    ],
+    "title": [
+     "string",
+     "rec-03"
+    ],
+    "due": [
+     "string",
+     "2026-12-01"
+    ],
+    "n": [
+     "number",
+     "9007199254740992"
+    ],
+    "price": [
+     "number",
+     "100"
+    ],
+    "tags": [
+     "array",
+     "a"
+    ]
+   },
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [],
+   "blocks": []
+  },
+  "records/rec-02.md": {
+   "frontmatter": {
+    "type": "record",
+    "id": "pk_rec02000",
+    "title": "rec-02",
+    "due": "2026-11-26",
+    "n": 12345678901234567000,
+    "price": 12.5,
+    "tags": [
+     "b"
+    ]
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "record"
+    ],
+    "id": [
+     "string",
+     "pk_rec02000"
+    ],
+    "title": [
+     "string",
+     "rec-02"
+    ],
+    "due": [
+     "string",
+     "2026-11-26"
+    ],
+    "n": [
+     "number",
+     "12345678901234567000"
+    ],
+    "price": [
+     "number",
+     "12.5"
+    ],
+    "tags": [
+     "array",
+     "b"
+    ]
+   },
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [],
+   "blocks": []
+  },
+  "records/rec-01.md": {
+   "frontmatter": {
+    "type": "record",
+    "id": "pk_rec01000",
+    "title": "rec-01",
+    "due": "2026-11-20",
+    "n": 12345678901234567000,
+    "price": 9.99,
+    "tags": [
+     "a",
+     "b"
+    ]
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "record"
+    ],
+    "id": [
+     "string",
+     "pk_rec01000"
+    ],
+    "title": [
+     "string",
+     "rec-01"
+    ],
+    "due": [
+     "string",
+     "2026-11-20"
+    ],
+    "n": [
+     "number",
+     "12345678901234567000"
+    ],
+    "price": [
+     "number",
+     "9.99"
+    ],
+    "tags": [
+     "array",
+     "a,b"
+    ]
+   },
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [],
+   "blocks": []
+  },
+  "records/other-note.md": {
+   "frontmatter": {
+    "type": "note",
+    "id": "pk_othernote0001",
+    "title": "Other",
+    "tags": [
+     "a"
+    ],
+    "price": 1
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "note"
+    ],
+    "id": [
+     "string",
+     "pk_othernote0001"
+    ],
+    "title": [
+     "string",
+     "Other"
+    ],
+    "tags": [
+     "array",
+     "a"
+    ],
+    "price": [
+     "number",
+     "1"
+    ]
+   },
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [],
+   "blocks": []
+  },
+  "notes/zeta.md": {
+   "frontmatter": {
+    "type": "note",
+    "id": "pk_zeta00000001",
+    "title": "Zeta",
+    "aliases": [
+     "old-zeta"
+    ]
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "note"
+    ],
+    "id": [
+     "string",
+     "pk_zeta00000001"
+    ],
+    "title": [
+     "string",
+     "Zeta"
+    ],
+    "aliases": [
+     "array",
+     "old-zeta"
+    ]
+   },
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [
+    "Zeta"
+   ],
+   "blocks": []
+  },
+  "notes/refs.md": {
+   "frontmatter": {
+    "type": "note",
+    "id": "pk_refs00000001",
+    "title": "Refs",
+    "source": "[[note-a]]",
+    "related": [
+     "[[note-a]]",
+     "[[note-b]]"
+    ]
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "note"
+    ],
+    "id": [
+     "string",
+     "pk_refs00000001"
+    ],
+    "title": [
+     "string",
+     "Refs"
+    ],
+    "source": [
+     "string",
+     "[[note-a]]"
+    ],
+    "related": [
+     "array",
+     "[[note-a]],[[note-b]]"
+    ]
+   },
+   "links": [
+    {
+     "link": "note-a",
+     "original": "[[note-a]]",
+     "displayText": "note-a"
+    },
+    {
+     "link": "note-a#Heading",
+     "original": "[[note-a#Heading]]",
+     "displayText": "note-a > Heading"
+    },
+    {
+     "link": "note-a",
+     "original": "[[note-a|shown]]",
+     "displayText": "shown"
+    },
+    {
+     "link": "note-a#^block",
+     "original": "[[note-a#^block]]",
+     "displayText": "note-a > ^block"
+    },
+    {
+     "link": "note-a.md",
+     "original": "[md](note-a.md)",
+     "displayText": "md"
+    }
+   ],
+   "embeds": [
+    {
+     "link": "photo.png",
+     "original": "![[photo.png]]",
+     "displayText": "photo.png"
+    }
+   ],
+   "frontmatterLinks": [
+    {
+     "key": "source",
+     "link": "note-a",
+     "original": "[[note-a]]"
+    },
+    {
+     "key": "related.0",
+     "link": "note-a",
+     "original": "[[note-a]]"
+    },
+    {
+     "key": "related.1",
+     "link": "note-b",
+     "original": "[[note-b]]"
+    }
+   ],
+   "tags": [],
+   "headings": [
+    "Refs"
+   ],
+   "blocks": []
+  },
+  "notes/note-b.md": {
+   "frontmatter": {
+    "type": "note",
+    "id": "pk_noteb000",
+    "title": "Note B"
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "note"
+    ],
+    "id": [
+     "string",
+     "pk_noteb000"
+    ],
+    "title": [
+     "string",
+     "Note B"
+    ]
+   },
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [
+    "Note B",
+    "Heading"
+   ],
+   "blocks": [
+    "block"
+   ]
+  },
+  "notes/note-a.md": {
+   "frontmatter": {
+    "type": "note",
+    "id": "pk_notea000",
+    "title": "Note A"
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "note"
+    ],
+    "id": [
+     "string",
+     "pk_notea000"
+    ],
+    "title": [
+     "string",
+     "Note A"
+    ]
+   },
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [
+    "Note A",
+    "Heading"
+   ],
+   "blocks": [
+    "block"
+   ]
+  },
+  "notes/note-a.base": {
+   "frontmatter": null,
+   "fmTypes": {},
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [],
+   "blocks": []
+  },
+  "notes/live-c.md": {
+   "frontmatter": {
+    "type": "note",
+    "id": "pk_livec0001",
+    "title": "live-c"
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "note"
+    ],
+    "id": [
+     "string",
+     "pk_livec0001"
+    ],
+    "title": [
+     "string",
+     "live-c"
+    ]
+   },
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [
+    "Live"
+   ],
+   "blocks": []
+  },
+  "notes/live-b.md": {
+   "frontmatter": {
+    "type": "note",
+    "id": "pk_liveb0001",
+    "title": "live-b"
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "note"
+    ],
+    "id": [
+     "string",
+     "pk_liveb0001"
+    ],
+    "title": [
+     "string",
+     "live-b"
+    ]
+   },
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [
+    "Live"
+   ],
+   "blocks": []
+  },
+  "notes/live-a.md": {
+   "frontmatter": {
+    "type": "note",
+    "id": "pk_livea0001",
+    "title": "live-a"
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "note"
+    ],
+    "id": [
+     "string",
+     "pk_livea0001"
+    ],
+    "title": [
+     "string",
+     "live-a"
+    ]
+   },
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [
+    "Live"
+   ],
+   "blocks": []
+  },
+  "notes/links-to-a.base": {
+   "frontmatter": null,
+   "fmTypes": {},
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [],
+   "blocks": []
+  },
+  "notes/links-notes.md": {
+   "frontmatter": {
+    "type": "note",
+    "id": "pk_linksnotes001",
+    "title": "Links from notes"
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "note"
+    ],
+    "id": [
+     "string",
+     "pk_linksnotes001"
+    ],
+    "title": [
+     "string",
+     "Links from notes"
+    ]
+   },
+   "links": [
+    {
+     "link": "alpha",
+     "original": "[[alpha]]",
+     "displayText": "alpha"
+    },
+    {
+     "link": "ALPHA",
+     "original": "[[ALPHA]]",
+     "displayText": "ALPHA"
+    },
+    {
+     "link": "alpha",
+     "original": "[[alpha|x]]",
+     "displayText": "x"
+    },
+    {
+     "link": "alpha#Heading",
+     "original": "[[alpha#Heading]]",
+     "displayText": "alpha > Heading"
+    },
+    {
+     "link": "alpha#^block",
+     "original": "[[alpha#^block]]",
+     "displayText": "alpha > ^block"
+    },
+    {
+     "link": "alpha.md",
+     "original": "[[alpha.md]]",
+     "displayText": "alpha.md"
+    },
+    {
+     "link": "notes/alpha",
+     "original": "[[notes/alpha]]",
+     "displayText": "notes/alpha"
+    },
+    {
+     "link": "archive/alpha",
+     "original": "[[archive/alpha]]",
+     "displayText": "archive/alpha"
+    },
+    {
+     "link": "first-alpha",
+     "original": "[[first-alpha]]",
+     "displayText": "first-alpha"
+    },
+    {
+     "link": "old-zeta",
+     "original": "[[old-zeta]]",
+     "displayText": "old-zeta"
+    },
+    {
+     "link": "note-a#Heading",
+     "original": "[[note-a#Heading]]",
+     "displayText": "note-a > Heading"
+    },
+    {
+     "link": "note-a#Nope",
+     "original": "[[note-a#Nope]]",
+     "displayText": "note-a > Nope"
+    },
+    {
+     "link": "note-b",
+     "original": "[[note-b]]",
+     "displayText": "note-b"
+    },
+    {
+     "link": "photo-2.png",
+     "original": "[[photo-2.png]]",
+     "displayText": "photo-2.png"
+    },
+    {
+     "link": "missing",
+     "original": "[[missing]]",
+     "displayText": "missing"
+    },
+    {
+     "link": "note-a.md",
+     "original": "[md](note-a.md)",
+     "displayText": "md"
+    }
+   ],
+   "embeds": [
+    {
+     "link": "photo.png",
+     "original": "![[photo.png]]",
+     "displayText": "photo.png"
+    },
+    {
+     "link": "missing.png",
+     "original": "![[missing.png]]",
+     "displayText": "missing.png"
+    }
+   ],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [
+    "Links from notes"
+   ],
+   "blocks": []
+  },
+  "notes/board.md": {
+   "frontmatter": {
+    "type": "note",
+    "id": "pk_board0000001",
+    "title": "Board"
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "note"
+    ],
+    "id": [
+     "string",
+     "pk_board0000001"
+    ],
+    "title": [
+     "string",
+     "Board"
+    ]
+   },
+   "links": [
+    {
+     "link": "board.canvas",
+     "original": "[[board.canvas]]",
+     "displayText": "board.canvas"
+    }
+   ],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [
+    "Board"
+   ],
+   "blocks": []
+  },
+  "notes/board.canvas": {
+   "frontmatter": null,
+   "fmTypes": {},
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [],
+   "blocks": []
+  },
+  "notes/alpha.md": {
+   "frontmatter": {
+    "type": "note",
+    "id": "pk_alphanotes0001",
+    "title": "Alpha (notes)",
+    "aliases": [
+     "first-alpha"
+    ]
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "note"
+    ],
+    "id": [
+     "string",
+     "pk_alphanotes0001"
+    ],
+    "title": [
+     "string",
+     "Alpha (notes)"
+    ],
+    "aliases": [
+     "array",
+     "first-alpha"
+    ]
+   },
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [
+    "Alpha",
+    "Heading"
+   ],
+   "blocks": [
+    "block"
+   ]
+  },
+  "attachments/photo.png": {
+   "frontmatter": null,
+   "fmTypes": {},
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [],
+   "blocks": []
+  },
+  "attachments/photo-2.png": {
+   "frontmatter": null,
+   "fmTypes": {},
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [],
+   "blocks": []
+  },
+  "archive/links-archive.md": {
+   "frontmatter": {
+    "type": "archivednote",
+    "id": "pk_linksarch0001",
+    "title": "Links from archive"
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "archivednote"
+    ],
+    "id": [
+     "string",
+     "pk_linksarch0001"
+    ],
+    "title": [
+     "string",
+     "Links from archive"
+    ]
+   },
+   "links": [
+    {
+     "link": "alpha",
+     "original": "[[alpha]]",
+     "displayText": "alpha"
+    },
+    {
+     "link": "ALPHA",
+     "original": "[[ALPHA]]",
+     "displayText": "ALPHA"
+    },
+    {
+     "link": "alpha",
+     "original": "[[alpha|x]]",
+     "displayText": "x"
+    },
+    {
+     "link": "alpha#Heading",
+     "original": "[[alpha#Heading]]",
+     "displayText": "alpha > Heading"
+    },
+    {
+     "link": "alpha#^block",
+     "original": "[[alpha#^block]]",
+     "displayText": "alpha > ^block"
+    },
+    {
+     "link": "alpha.md",
+     "original": "[[alpha.md]]",
+     "displayText": "alpha.md"
+    },
+    {
+     "link": "notes/alpha",
+     "original": "[[notes/alpha]]",
+     "displayText": "notes/alpha"
+    },
+    {
+     "link": "archive/alpha",
+     "original": "[[archive/alpha]]",
+     "displayText": "archive/alpha"
+    },
+    {
+     "link": "first-alpha",
+     "original": "[[first-alpha]]",
+     "displayText": "first-alpha"
+    },
+    {
+     "link": "old-zeta",
+     "original": "[[old-zeta]]",
+     "displayText": "old-zeta"
+    },
+    {
+     "link": "note-a#Heading",
+     "original": "[[note-a#Heading]]",
+     "displayText": "note-a > Heading"
+    },
+    {
+     "link": "note-a#Nope",
+     "original": "[[note-a#Nope]]",
+     "displayText": "note-a > Nope"
+    },
+    {
+     "link": "note-b",
+     "original": "[[note-b]]",
+     "displayText": "note-b"
+    },
+    {
+     "link": "photo-2.png",
+     "original": "[[photo-2.png]]",
+     "displayText": "photo-2.png"
+    },
+    {
+     "link": "missing",
+     "original": "[[missing]]",
+     "displayText": "missing"
+    },
+    {
+     "link": "note-a.md",
+     "original": "[md](note-a.md)",
+     "displayText": "md"
+    }
+   ],
+   "embeds": [
+    {
+     "link": "photo.png",
+     "original": "![[photo.png]]",
+     "displayText": "photo.png"
+    },
+    {
+     "link": "missing.png",
+     "original": "![[missing.png]]",
+     "displayText": "missing.png"
+    }
+   ],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [
+    "Links from archive"
+   ],
+   "blocks": []
+  },
+  "archive/alpha.md": {
+   "frontmatter": {
+    "type": "archivednote",
+    "id": "pk_alphaarch0001",
+    "title": "Alpha (archive)"
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "archivednote"
+    ],
+    "id": [
+     "string",
+     "pk_alphaarch0001"
+    ],
+    "title": [
+     "string",
+     "Alpha (archive)"
+    ]
+   },
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [
+    "Alpha",
+    "Heading"
+   ],
+   "blocks": [
+    "block"
+   ]
+  },
+  "_open/rec-open.md": {
+   "frontmatter": {
+    "type": "record",
+    "id": "pk_recopen00001",
+    "title": "Checked out",
+    "due": "2026-11-26",
+    "n": 1,
+    "price": 1,
+    "tags": [
+     "a"
+    ]
+   },
+   "fmTypes": {
+    "type": [
+     "string",
+     "record"
+    ],
+    "id": [
+     "string",
+     "pk_recopen00001"
+    ],
+    "title": [
+     "string",
+     "Checked out"
+    ],
+    "due": [
+     "string",
+     "2026-11-26"
+    ],
+    "n": [
+     "number",
+     "1"
+    ],
+    "price": [
+     "number",
+     "1"
+    ],
+    "tags": [
+     "array",
+     "a"
+    ]
+   },
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [],
+   "blocks": []
+  },
+  "README.md": {
+   "frontmatter": null,
+   "fmTypes": {},
+   "links": [],
+   "embeds": [],
+   "frontmatterLinks": [],
+   "tags": [],
+   "headings": [
+    "oracle vault"
+   ],
+   "blocks": []
+  }
+ },
+ "backlinks": {
+  "vault.sqlite": [],
+  "types/record.md": [],
+  "types/note.md": [],
+  "types/drawing.md": [],
+  "types/archivednote.md": [],
+  "records/records.base": [],
+  "records/rec-header.md": [],
+  "records/rec-canon.md": [],
+  "records/rec-05.md": [],
+  "records/rec-04.md": [],
+  "records/rec-03.md": [],
+  "records/rec-02.md": [],
+  "records/rec-01.md": [],
+  "records/other-note.md": [],
+  "notes/zeta.md": [],
+  "notes/refs.md": [],
+  "notes/note-b.md": [
+   "archive/links-archive.md",
+   "notes/board.canvas",
+   "notes/links-notes.md",
+   "notes/refs.md",
+   "records/rec-canon.md",
+   "records/rec-header.md"
+  ],
+  "notes/note-a.md": [
+   "archive/links-archive.md",
+   "notes/board.canvas",
+   "notes/links-notes.md",
+   "notes/refs.md",
+   "records/rec-canon.md",
+   "records/rec-header.md"
+  ],
+  "notes/note-a.base": [],
+  "notes/live-c.md": [],
+  "notes/live-b.md": [],
+  "notes/live-a.md": [],
+  "notes/links-to-a.base": [],
+  "notes/links-notes.md": [],
+  "notes/board.md": [],
+  "notes/board.canvas": [
+   "notes/board.md"
+  ],
+  "notes/alpha.md": [
+   "archive/links-archive.md",
+   "notes/board.canvas",
+   "notes/links-notes.md"
+  ],
+  "attachments/photo.png": [
+   "archive/links-archive.md",
+   "notes/board.canvas",
+   "notes/links-notes.md",
+   "notes/refs.md"
+  ],
+  "attachments/photo-2.png": [
+   "archive/links-archive.md",
+   "notes/links-notes.md"
+  ],
+  "archive/links-archive.md": [],
+  "archive/alpha.md": [
+   "archive/links-archive.md",
+   "notes/links-notes.md"
+  ],
+  "_open/rec-open.md": [],
+  "README.md": []
+ }
+}

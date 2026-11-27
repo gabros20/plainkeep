@@ -1,0 +1,65 @@
+{
+ "run": "1126-194317",
+ "results": [
+  {
+   "scenario": 9,
+   "name": "Restore from backup on the mini",
+   "ok": true,
+   "checks": [
+    {
+     "check": "fresh sessions: converged after restore",
+     "ok": true,
+     "detail": "[{'files': '9d8fb2b3992921dd6984294c5551981379d8cbb22531cd9fd9553dfa02f7e982', 'n_files': 6, 'state': 'ca3101bc912e1233df7b19e8db4794365fcd3f87fab66467313effc41a3045ba', 'n_records': 6, 'alive': 6}, {'files': '9d8fb2b3992921dd6984294c5551981379d8cbb22531cd9fd9553dfa02f7e982', 'n_files': 6, 'state': "
+    },
+    {
+     "check": "fresh sessions: nothing lost (T2 edits came back from A; T2/T3 title kept as a conflict)",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "check": "fresh sessions: no DotReused, no refusal",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "persisted session, same record+field: DotReused detected, import refused (rc=2)",
+     "ok": true,
+     "detail": "pksync: refused: DotReused: ('M.215d4249', 1): 'M-T3-title' vs 'M-T2-title'"
+    },
+    {
+     "check": "refusal leaves M's files and state untouched (the unscanned edit is still in its file)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "and it stays refused: a replica with a reused session cannot import until it takes a new session (rc=2)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "after a restart with a fresh session id: converged, T2 and T3 titles both kept",
+     "ok": true,
+     "detail": "[{'files': '780e625d31831c768c10eca9570ff6df417e7656f39d52e2a6406838fe1b9c16', 'n_files': 4, 'state': '93312b6c139e35b3063d31ac83be932fb3830d0bf71955bffb1c3441c838856a', 'n_records': 4, 'alive': 4}, {'files': '780e625d31831c768c10eca9570ff6df417e7656f39d52e2a6406838fe1b9c16', 'n_files': 4, 'state': "
+    },
+    {
+     "check": "persisted session, different records: SILENT divergence under delta sync (expected to fail to converge)",
+     "ok": true,
+     "detail": "[{'files': 'b7dfeb746340b2b8d276b5630907bd80bc46b46f88aa9b02144a19265c443a19', 'n_files': 5, 'state': 'e1a91c3a0c997af38504fba9c744b5194c2f1dcac3be9e9e288210e845ca437e', 'n_records': 5, 'alive': 5}, {'files': 'd60fa1841eab3b83025e69c9f985c3564551bcc868a060c1487864eeca7871bf', 'n_files': 6, 'state': "
+    },
+    {
+     "check": "a full-state exchange (no --since) heals it",
+     "ok": true,
+     "detail": "[{'files': 'd60fa1841eab3b83025e69c9f985c3564551bcc868a060c1487864eeca7871bf', 'n_files': 6, 'state': 'a956aff5c441b7610672d8c971d0024dd1c18479751e337d63e2498a834bd446', 'n_records': 6, 'alive': 6}, {'files': 'd60fa1841eab3b83025e69c9f985c3564551bcc868a060c1487864eeca7871bf', 'n_files': 6, 'state': "
+    }
+   ],
+   "notes": [
+    "fresh sessions: M restored from backup; T2 edits exist only on A",
+    "rec0.title register after restore+edit (concurrent T2 and T3): ['M-T2-title', 'M-T3-title']",
+    "stderr: pksync: refused: DotReused: ('M.215d4249', 1): 'M-T3-title' vs 'M-T2-title'",
+    "persisted session, different records, 3 delta syncs: converged=False, A has m-t3-new: False, M has m-t2-new: True"
+   ],
+   "secs": 22.9
+  }
+ ],
+ "extra": []
+}

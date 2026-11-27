@@ -1,0 +1,403 @@
+<title>Plainkeep · Page 07 · Modules and sync</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a filing cabinet read top to bottom. Call numbers (00–90) are the recurring mark;
+   dark "file tree" panels show what a person sees in an editor; everything else is quiet paper. */
+:root{
+  --bg:oklch(97.4% .006 250); --surface:oklch(99.5% .003 250); --sunk:oklch(94.6% .008 250);
+  --ink:oklch(23% .03 262); --muted:oklch(47% .025 262); --line:oklch(87% .012 255);
+  --accent:oklch(47% .19 266); --accent-soft:oklch(93% .04 266); --on-accent:oklch(99% 0 0);
+  --old:oklch(52% .15 45); --old-soft:oklch(94% .035 60);
+  --new:oklch(46% .11 165); --new-soft:oklch(94% .035 165);
+  --panel:oklch(22% .022 262); --panel-2:oklch(27% .024 262); --panel-ink:oklch(90% .012 255);
+  --panel-dim:oklch(64% .02 258); --panel-hl:oklch(80% .12 165); --panel-bad:oklch(76% .13 55);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:750;font-stretch:92%;letter-spacing:-.012em}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--sunk);padding:.08em .36em;border-radius:4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-block:56px 36px}
+.kicker{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.16rem;color:var(--muted);margin-top:18px;max-width:60ch}
+.spine{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px}
+.spine span{font:600 .76rem/1 var(--mono);padding:8px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.spine b{color:var(--accent);font-weight:600}
+nav.toc{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:14px;border-block:1px solid var(--line);font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--accent)}
+
+section{padding-block:60px 12px}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.grid>*{min-width:0}
+
+/* file-tree panel */
+.tree{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.tree header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--panel-2);font:600 .76rem/1.3 var(--mono);letter-spacing:.05em}
+.tree header em{font-style:normal;color:var(--panel-dim);font-weight:400}
+.tree pre{margin:0;padding:16px;overflow-x:auto;font:400 .82rem/1.72 var(--mono);flex:1}
+.tree .c{color:var(--panel-dim)} .tree .hl{color:var(--panel-hl)} .tree .bad{color:var(--panel-bad)}
+.tree .n{color:var(--panel-hl);font-weight:600}
+.tag{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:5px 7px;border-radius:3px}
+.tag.old{background:var(--old-soft);color:var(--old)} .tag.new{background:var(--new-soft);color:var(--new)}
+.tag.acc{background:var(--accent-soft);color:var(--accent)}
+
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.tally div{display:grid;gap:2px}
+.tally b{font:800 2.3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tally span{font-size:.86rem;color:var(--muted);max-width:22ch}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start}
+.card p{font-size:.93rem;color:var(--muted)}
+.card .ev{font:400 .8rem/1.5 var(--mono);color:var(--old)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.no{color:var(--muted)}
+
+/* axes */
+.axes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+.axis{border-top:3px solid var(--accent);background:var(--surface);padding:16px;display:grid;gap:6px;border-radius:0 0 8px 8px}
+.axis q{quotes:none;font:700 1.05rem/1.25 var(--display)}
+.axis .by{font:500 .82rem/1.4 var(--mono);color:var(--accent)}
+.axis p{font-size:.88rem;color:var(--muted)}
+
+/* shelves */
+.shelves{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.shelves{grid-template-columns:1fr}}
+.shelf-list{display:grid;gap:4px}
+.shelf-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:baseline;padding:9px 12px;border-radius:6px;border:1px solid transparent}
+.shelf-list button:hover{background:var(--sunk)}
+.shelf-list button:focus-visible{outline:2px solid var(--accent)}
+.shelf-list button[aria-pressed="true"]{background:var(--surface);border-color:var(--line)}
+.shelf-list .no{font:600 .95rem/1 var(--mono);color:var(--accent)}
+.shelf-list .nm{font:700 1rem/1.2 var(--display)}
+.shelf-list .key{grid-column:2;font-size:.8rem;color:var(--muted)}
+.shelf-detail{display:grid;gap:14px}
+.shelf-detail .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.shelf-detail .meta div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:3px}
+.shelf-detail .meta span{font:600 .68rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.shelf-detail .meta b{font-weight:500;font-size:.9rem}
+
+/* picker */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 .86rem/1 var(--body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.answer{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:10px}
+.answer .path{font:600 clamp(.86rem,2.3vw,1.06rem)/1.4 var(--mono);color:var(--new);overflow-wrap:anywhere}
+.answer dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.9rem}
+.answer dt{font:600 .7rem/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.answer dd{margin:0}
+
+/* code block */
+.code{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow-x:auto}
+.code pre{margin:0;padding:18px;font:400 .82rem/1.7 var(--mono)}
+.code .k{color:var(--panel-hl)} .code .c{color:var(--panel-dim)} .code .b{color:var(--panel-bad)}
+.notes{display:grid;gap:10px;align-content:start}
+.notes li{font-size:.93rem;color:var(--muted)} .notes ul{margin:0;padding-left:18px;display:grid;gap:9px}
+.notes b{color:var(--ink);font-weight:600}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.col{background:var(--sunk);border-radius:8px;padding:10px;display:grid;gap:8px;align-content:start;min-height:150px}
+.col h4{margin:0;font:600 .72rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.tk{all:unset;cursor:pointer;display:grid;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:.86rem;line-height:1.35}
+.tk:hover{border-color:var(--accent)} .tk:focus-visible{outline:2px solid var(--accent)}
+.tk small{font:400 .72rem/1.2 var(--mono);color:var(--muted)}
+.diff{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.diff>div{border-radius:8px;padding:14px;display:grid;gap:8px;min-width:0}
+.diff .was{background:var(--old-soft)} .diff .now{background:var(--new-soft)}
+.diff pre{margin:0;font:400 .8rem/1.6 var(--mono);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:0;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.rung{padding:16px;border-right:1px solid var(--line);display:grid;gap:6px;align-content:start;position:relative}
+.rung:last-child{border-right:0}
+.rung i{font:600 .68rem/1 var(--mono);font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.rung b{font:700 1.05rem/1.2 var(--display)}
+.rung p{font-size:.84rem;color:var(--muted)}
+.rung code{justify-self:start}
+
+/* readers */
+.readers{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.reader{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.reader b{font:700 .98rem/1.2 var(--display)}
+.reader p{font-size:.86rem;color:var(--muted)}
+.reader code{justify-self:start}
+.core{background:var(--accent);color:var(--on-accent);border-radius:8px;padding:16px 18px;display:grid;gap:4px;margin-bottom:10px}
+.core b{font:800 1.15rem/1.2 var(--display)} .core span{font-size:.9rem;opacity:.9}
+
+.phases{display:grid;gap:8px;counter-reset:p}
+.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;counter-increment:p}
+.phase::before{content:counter(p);font:800 1.5rem/1 var(--display);color:var(--accent)}
+.phase p{font-size:.9rem;color:var(--muted)} .phase b{font-weight:600}
+.dec{display:grid;gap:10px}
+.dec>div{display:grid;gap:4px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}
+.dec p{font-size:.9rem;color:var(--muted)}
+footer{padding-block:44px 64px;color:var(--muted);font-size:.86rem}
+footer p{max-width:80ch}
+/* pk-nav: standard Pages section */
+.pk-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.pk-nav a,.pk-nav div{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--ink)}
+.pk-nav a:hover{border-color:var(--accent)}
+.pk-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-nav small{font:600 .68rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pk-nav b{font:700 .98rem/1.25 var(--display)}
+.pk-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+<style>
+.layers{display:grid;gap:10px}
+.ly{border-radius:10px;padding:14px 16px;display:grid;gap:8px;border:1px solid var(--line);background:var(--surface)}
+.ly .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.ly b{font:800 1.1rem/1.2 var(--display)}
+.ly .h span{font:600 .72rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ly.k{border-left:4px solid var(--accent)} .ly.m{border-left:4px solid var(--new)} .ly.a{border-left:4px solid var(--old)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{font:500 .84rem/1 var(--body);padding:7px 10px;border-radius:999px;background:var(--sunk)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;counter-reset:s}
+.flow div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:4px;counter-increment:s;align-content:start}
+.flow div::before{content:counter(s);font:800 1.3rem/1 var(--display);color:var(--accent)}
+.flow b{font:700 .95rem/1.2 var(--display)} .flow p{font-size:.84rem;color:var(--muted)}
+.sync{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+@media (max-width:700px){.sync{grid-template-columns:1fr}.sync .mid{transform:rotate(90deg);justify-self:center}}
+.sync .mid{font:800 1.4rem/1 var(--display);color:var(--accent)}
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
+.mc{background:var(--sunk);border-radius:8px;padding:10px 12px;display:grid;gap:4px;align-content:start}
+.mc b{font:700 .95rem/1.2 var(--display)} .mc p{font-size:.8rem;color:var(--muted)}
+.mc .pv{font:600 .7rem/1.3 var(--mono);letter-spacing:.04em;color:var(--old)}
+.mc .pv.none{color:var(--muted)}
+.hostif{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.84rem;color:var(--muted)}
+.hostif span{font:600 .74rem/1 var(--mono);padding:7px 9px;border:1px dashed var(--line);border-radius:6px;color:var(--ink)}
+.dep{font:500 .86rem/1.6 var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;white-space:nowrap}
+.dep b{color:var(--accent)}
+.vers{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.vers a{display:grid;gap:4px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--ink)}
+.vers a:hover{border-color:var(--accent)}
+.vers b{font:700 .95rem/1.2 var(--display)} .vers span{font-size:.82rem;color:var(--muted)}
+.vers .cur{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Plainkeep · Page 07 · explainer · 25 Nov 2026 · superseded by Core r6</div>
+  <h1 style="margin-top:16px">Universal kernel, opt-in everything else.</h1>
+  <p class="lede">One format and one small engine that any person, agent or app can use. Semantic search, AI assistance, databases and sync plug in as modules you turn on. Sync is native to the format, so a vault can live on several machines and in a database without Obsidian Sync, iCloud or git.</p>
+</header>
+<nav class="toc" aria-label="Sections">
+  <a href="#layers">Kernel, modules, providers</a><a href="#rules">Module rules</a><a href="#db">Files and databases</a><a href="#sync">Sync</a><a href="#why">Why the format makes sync safe</a><a href="#spec">Format 0.2</a><a href="#open">Open questions</a><a href="#pages">Pages</a>
+</nav>
+
+<section id="layers">
+  <div class="sec-head">
+    <h2>Kernel, modules, providers</h2>
+    <p>Two layers and one word. The kernel is always on. Every feature beyond it is a module you turn on. A module that talks to something outside names its providers: the parts you swap.</p>
+  </div>
+  <div class="layers">
+    <div class="ly k">
+      <div class="h"><b>Kernel</b><span>always on · every host</span></div>
+      <div class="pills"><span>Codec and canonical writer</span><span>Index (metadata cache)</span><span>Graph</span><span>Exact lookup</span><span>Validation</span><span>Operations and changesets</span><span>Rules runtime</span><span>Module host</span><span>Journal</span></div>
+      <div class="hostif">Host interface, supplied by whatever embeds the engine: <span>Store</span><span>Events</span><span>Clock</span> — the filesystem in the CLI, the vault API in Obsidian.</div>
+    </div>
+    <div class="ly m">
+      <div class="h"><b>Modules</b><span>each opt-in</span></div>
+      <div class="mcards">
+        <div class="mc"><b>Full-text search</b><p>Ranked keyword search</p><span class="pv none">no provider</span></div>
+        <div class="mc"><b>Semantic search</b><p>Meaning-based, blended with full-text</p><span class="pv">embedding provider</span></div>
+        <div class="mc"><b>AI assist</b><p>Distill, triage, describe; proposes only</p><span class="pv">language-model provider</span></div>
+        <div class="mc"><b>Upkeep</b><p>Freshness, review queue, themes</p><span class="pv none">no provider</span></div>
+        <div class="mc"><b>Schedule</b><p>Due workflows, the agent queue</p><span class="pv none">no provider</span></div>
+        <div class="mc"><b>Sync</b><p>Copies on machines and databases</p><span class="pv">remote provider</span></div>
+        <div class="mc"><b>Bridge</b><p>Keep a database in step with the files</p><span class="pv">database remote</span></div>
+        <div class="mc"><b>Interop</b><p>Import and export</p><span class="pv">format and extractor providers</span></div>
+      </div>
+    </div>
+  </div>
+  <h3 style="margin:22px 0 10px">Who depends on whom</h3>
+  <div class="dep">host ──supplies──▶ host interface ──▶ <b>KERNEL</b> ◀──uses── <b>MODULE</b> ──uses──▶ <b>PROVIDER</b></div>
+  <div class="grid three" style="margin-top:12px">
+    <div class="card"><h3>The kernel imports nothing</h3><p>It depends only on the host interface. Modules can ship, change or be removed without touching it.</p></div>
+    <div class="card"><h3>Modules use the kernel</h3><p>A module reads and writes only through the kernel's public API. It never calls another module directly; a dependency is declared and read through the kernel.</p></div>
+    <div class="card"><h3>Providers know no vaults</h3><p>A provider implements one narrow interface: embed text, complete a prompt, store and fetch changes. Swap Ollama for a hosted model without touching the module.</p></div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="sec-head">
+    <h2>Rules for modules and providers</h2>
+  </div>
+  <div class="grid two">
+    <div class="code"><pre><span class="c"># a module's manifest, shown before you enable it</span>
+<span class="k">name</span>: semantic-search
+<span class="k">version</span>: 0.1.0
+<span class="k">kernel_api</span>: "&gt;=1,&lt;2"
+<span class="b">needs_providers</span>: [embedding]
+<span class="k">depends_on</span>: [full-text-search]
+<span class="b">writes</span>: false
+<span class="b">network</span>: via-provider
+<span class="b">state</span>: rebuildable
+<span class="k">events</span>: [created, changed, deleted, renamed]</pre></div>
+    <div class="notes"><ul>
+      <li><b>Declared, then enabled.</b> A module states its providers, whether it writes, whether it reaches the network, and what state it keeps. Nothing is on by default except the kernel.</li>
+      <li><b>Writes go through the kernel.</b> Validation, the gates and the journal apply to modules like to anyone else.</li>
+      <li><b>Two kinds of state.</b> Rebuildable (a search index: losing it costs time) and durable (sync's base versions: losing it loses information). Durable state is kept to a minimum.</li>
+      <li><b>Providers are per machine.</b> The same vault can use a local model on the laptop and a hosted one on a server. Credentials are references, never stored in the vault.</li>
+      <li><b>Third party, sandboxed.</b> First-party modules compile in. Third-party modules run as WebAssembly components with only what they declared; asking for more needs your approval again.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="db">
+  <div class="sec-head">
+    <h2>Files and databases, both ways</h2>
+    <p>The format defines one canonical row form. A vault written into a database and back out gives the same files, byte for byte.</p>
+  </div>
+  <div class="sync">
+    <div class="code"><pre><span class="c">notes/a-cluster-adds-capacity-not-speed.md</span>
+---
+<span class="k">type</span>: note
+<span class="k">id</span>: pk-a650db8fde
+<span class="k">title</span>: "A cluster adds capacity, not speed"
+<span class="k">kind</span>: concept
+<span class="k">status</span>: active
+---
+
+# A cluster adds capacity, not speed
+…</pre></div>
+    <div class="mid" aria-hidden="true">⇄</div>
+    <div class="tbl"><table style="min-width:0">
+      <thead><tr><th>Table</th><th>Holds</th></tr></thead>
+      <tbody>
+      <tr><td>records</td><td>id, type, slug, path, title, kind, status, dates, hash, header as JSON, body verbatim</td></tr>
+      <tr><td>links</td><td>from, to, heading, and which property or the body</td></tr>
+      <tr><td>types</td><td>each contract as JSON</td></tr>
+      <tr><td><span class="no">per type</span></td><td class="no">optional typed tables, derived as views</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <p style="margin-top:12px;color:var(--muted);font-size:.92rem">Byte-identical round trips need a canonical form: one key order, one quoting rule, one list style. Format 0.2 defines it, and the content hash of that form is what "same version" means.</p>
+</section>
+
+<section id="sync">
+  <div class="sec-head">
+    <h2>Sync, native to the format</h2>
+    <p>Sync is a module. Copies of a vault exchange changes with remotes: another machine, object storage, a database or a plainkeep server.</p>
+  </div>
+  <div class="flow">
+    <div><b>Pull</b><p>Fetch the remote's changes since the last round.</p></div>
+    <div><b>Compare</b><p>Per record by id: changed on one side, take it; changed on both, merge.</p></div>
+    <div><b>Merge</b><p>Properties per key, lists by union, append-only sections by union of lines, other text three-way.</p></div>
+    <div><b>Conflict</b><p>What cannot merge becomes a visible sibling record, resolved by hand or by an agent.</p></div>
+    <div><b>Apply and push</b><p>One changeset locally through the kernel; then push what the remote lacks.</p></div>
+  </div>
+  <div class="grid three" style="margin-top:16px">
+    <div class="card"><h3>Ordering without trusted clocks</h3><p>Each change carries a hybrid logical clock timestamp and the copy's id, so changes order the same way on every machine.</p></div>
+    <div class="card"><h3>A base for every merge</h3><p>Each copy keeps the last version it agreed on with each remote, so merges are three-way, not guesses.</p></div>
+    <div class="card"><h3>Renames and deletions</h3><p>Renames follow <code>id</code>, so an edit on one machine and a rename on another end up as one record. Deletions are remembered until every remote has seen them.</p></div>
+  </div>
+  <div class="tbl" style="margin-top:16px"><table>
+    <thead><tr><th>Remote provider</th><th>Stores</th></tr></thead>
+    <tbody>
+    <tr><td>Another folder or machine (SSH)</td><td>Another vault; both sides run the engine</td></tr>
+    <tr><td>Object storage (S3)</td><td>Canonical files plus a change log</td></tr>
+    <tr><td>Database (SQLite, Postgres)</td><td>The canonical row form plus a change log table; also how a vault gets into an app's database and back down to files</td></tr>
+    <tr><td>plainkeep server</td><td>The same behind an API, for phones and many devices</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="why">
+  <div class="sec-head">
+    <h2>Why the format makes sync safe</h2>
+    <p>The format was shaped before sync was a goal. Its earlier choices turn out to make most concurrent edits merge with no conflict.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Format choice</th><th>What it gives sync</th></tr></thead>
+    <tbody>
+    <tr><td>Flat headers</td><td>Properties merge per key; two people changing different properties never conflict</td></tr>
+    <tr><td>Append-only Evidence and Log sections</td><td>Merge by union of lines, like a conflict-free data type</td></tr>
+    <tr><td>Stable <code>id</code> on every record</td><td>Renames are recognised, not mistaken for delete plus create</td></tr>
+    <tr><td>Canonical form and content hash</td><td>"Same version" is a hash comparison on any machine</td></tr>
+    <tr><td>One-sided relations</td><td>Adding a task to a project edits only the task, never both files</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="spec">
+  <div class="sec-head">
+    <h2>What changed in Format 0.2</h2>
+    <p>0.1 is kept; 0.2 lists its changes at the end.</p>
+  </div>
+  <div class="grid two">
+    <div class="card"><h3><code>id</code> is required</h3><p>Copies identify records by it, across renames and machines.</p></div>
+    <div class="card"><h3>Canonical form and content hash</h3><p>Implementations in any language write the same bytes for the same record.</p></div>
+    <div class="card"><h3><code>append_only</code> in contracts</h3><p>A type declares which sections only grow, and sync merges them by union.</p></div>
+    <div class="card"><h3>Canonical row form and copy rules</h3><p>The database tables, the merge rules, conflict records as visible siblings, and deletions as engine state.</p></div>
+  </div>
+</section>
+
+<section id="open">
+  <div class="sec-head"><h2>Open questions</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Question</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Hybrid clocks plus three-way merge, or a CRDT library such as Automerge for bodies</td><td>decision</td></tr>
+    <tr><td>Phones: a server, or object storage only</td><td>decision</td></tr>
+    <tr><td>What a third-party module may declare, and how the host shows it</td><td>decision</td></tr>
+    <tr><td>Round trip: vault to Postgres to a fresh vault, byte-identical</td><td>prototype</td></tr>
+    <tr><td>Two machines editing the same notes offline, then syncing, measured for conflicts</td><td>prototype</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="pages">
+  <div class="sec-head"><h2>Pages</h2><p>Every page keeps its own link. The <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB">Design Map</a> lists every page and document.</p></div>
+  <nav class="pk-nav" aria-label="Related pages">
+    <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB"><small>Map</small><b>Plainkeep · Design Map</b></a>
+    <a href="https://claude.ai/artifact/FiCGECKvchYshaYpF266Nx"><small>Previous page</small><b>Page 06 · The engine</b></a>
+    <a href="https://claude.ai/artifact/WQEtTTuzh53CMrhWsskQR6"><small>Next page</small><b>Page 08 · Media fit test</b></a>
+    <div><small>Replaced by</small><b>Core r6 · plainkeep-core engine design (engine/core-r6.md)</b></div>
+    <a href="https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i"><small>Current format</small><b>Page 16 · Format 0.6</b></a>
+    <a class="cur" href="#" aria-current="page"><small>This page</small><b>Page 07 · Modules and sync</b></a>
+  </nav>
+</section>
+
+<footer>
+  <p>Design, not built. Documents: <span class="mono">../spec/pkf-0.2.md</span> (format, §17 and §18) and <span class="mono">../engine/core-r4.md</span> (engine, §2 and §5 to §7).</p>
+</footer>
+</div>

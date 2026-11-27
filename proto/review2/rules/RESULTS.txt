@@ -1,0 +1,94 @@
+review2/rules RESULTS  (python3 stdlib; 29 tests, all pass; run: python3 test_rules.py)
+Unicode data pinned snapshot: 15.0.0 (casefold_pinned.json, 1530 fold entries)
+
+D8 names (names.py, names_vectors.json): PASS, 8 tests
+  - 20 valid slugs (ja, hu, ar, el, ru, hi, Turkish), ~36 invalid vectors, 15 collision vectors.
+  - Straße/strasse, ß/ss, Äpfel/äpfel, NFC/NFD, final sigma collide. Turkish: I/i collide, ı and İ do NOT
+    collide with i (full folding is locale-independent). con, CON.md, lpt1, LPT9.txt, name., emoji rejected.
+  - Pinned folding: ship CaseFolding.txt (C+F rows) of one Unicode version as a data file with the spec /
+    engine (here generated into casefold_pinned.json with its unidata_version). The engine folds with that
+    table, not with the language runtime; a Unicode bump is a format minor version plus a re-key collision
+    check migration.
+  - Qualified resolution returns ambiguous + candidates for [[index]]; [[docs/api/index]] resolves; partial
+    path [[api/index]] resolves. Alias release is blocked while a link uses the alias.
+  Problems / changes needed:
+  1. "Letters and digits" is too narrow: combining marks (Mn/Mc) are needed for Hindi, Arabic harakat, Thai,
+     Vietnamese. I allow L, M, Nd. ZWNJ/ZWJ (category Cf) are required by Persian/Indic orthography but are
+     rejected here; allow U+200C/U+200D between letters or document the loss. Japanese middle dot U+30FB
+     (メモ・ノート) is rejected (punctuation).
+  2. The allowed-character set must be pinned to the same Unicode version as folding (characters assigned
+     later would validate differently across engines). Ship the category table too.
+  3. Homoglyph collisions (Cyrillic а vs Latin a) and NFKC (fullwidth Ａ vs A) are NOT detected by case
+     folding. Optional: a UTS #39 skeleton key as a warning.
+  4. Windows reserved: I reject com0-9 / lpt0-9 (spec lists 1-9); "CON.anything" is reserved even with
+     several dots, so test the part before the FIRST dot. 200 UTF-8 bytes = 66 Japanese characters.
+  5. A bare link to a unique qualified-type record still resolves; I return a warning
+     (unqualified-link-to-qualified-type). Spec says links "must carry the path": decide error vs warning.
+  6. A bare slug existing once in a global type and once in a qualified type is ambiguous; 10.1 must state
+     how global names + aliases and per-folder names interact.
+
+D9 citations (cite.py): PASS, 8 tests
+  - Pin = sha256(normalise(section))[:16]. normalise: NFC, CRLF/CR->LF, strip trailing spaces/tabs per line,
+    drop leading/trailing blank lines, keep interior blank lines and indentation, no final newline.
+    Trailing whitespace, CRLF, extra trailing blank lines, NFD do not change the pin; text edits do.
+  - Section = text below the heading up to the next heading of the same or higher level (sub-sections
+    included); '#' lines inside fences are not headings. Block citations (#^id) pin the paragraph.
+  - citation-drift is reported with hint quote-still-present / quote-gone; also broken-heading, broken-link,
+    unpinned.
+  - Append-only ids: two identical lines in the same minute from two devices both survive; the same line
+    arriving twice collapses by id; a naive set merge loses one (shown). Order = leading date/time, then id.
+    A missing section is appended at the end of the winning body.
+  Problems / changes needed:
+  1. verified_rev: if it hashes the whole body, every appended Evidence/Log line marks the note "verified an
+     earlier revision". I hash the body with append_only sections removed. The spec must say that.
+  2. A parent section pin covers sub-sections, so edits to a sub-section drift the parent's citation. Cite
+     the narrowest heading, or define pins as excluding sub-sections (author choice needed).
+  3. Duplicate headings: first wins, flagged ambiguous-heading. Renaming a heading breaks pin AND link
+     (reported as broken-heading, not drift); rename rewriting must also update evidence lines elsewhere.
+  4. Ids are 6 base36 chars (2.1e9). Same id with different text is a conflict (both kept, reported). The
+     spec needs a rule for a human editing an id-carrying line (edit = new line + supersede?).
+  5. Hand-written lines have no id and dedupe by text (identical same-minute hand lines collapse).
+  6. Pin normalisation strips trailing whitespace inside fenced code too (mostly harmless).
+
+D7 grants (grants.py): PASS, 4 tests incl. a 480-row truth table
+  - Requests combine with deny on conflict (order independent). An effective grant requires: combined
+    request not denied, a local (or verified-policy) approval bound to exactly (sha256, capability,
+    provider), and no unseen revocation. Synced approvals grant nothing. New hash, new provider, deny and
+    revocation all cancel.
+  - Sensitivity: extract / summary / embedding / snippet / export / segment of a private record are
+    private (transitive, multi-parent mixes, cycles). Derived artifacts with missing provenance fail closed.
+  Problems / changes needed:
+  1. Revocation vs re-approval needs an ordering. Wall clocks skew between devices, so each approval is bound
+     to the set of revocation ids it has seen (clock-free). The spec must define this; "synced revocation
+     cancels" alone does not say how a later approval wins.
+  2. Revocation granularity (module / capability / provider / hash) must be specified; I match any subset.
+  3. Fail-closed propagation makes any summary that mixes one private note private; declassification needs an
+     explicit human operation the spec lacks. Provenance edges must be stored for every derived artifact, or
+     everything unprovable becomes private.
+  4. A carrier that syncs the folder is outside enforcement (as the decision states).
+
+D12 migration (migrate.py): PASS, 9 tests
+  - Fixture: map->hub, maps/->hubs/, types/map.md->types/hub.md. Scan finds 22 affected refs in managed
+    files (+4 in unmanaged files) of 12 kinds: header links, [[types/map]], Markdown links with #fragment and
+    title, contracts (link(map), links(map), name:, collection:), .base filters, ```base blocks, canvas file
+    and text nodes. Not touched: fenced links, inline code, prose "map", the base view "type: table".
+  - A naive folder move leaves 10+ unresolved items; plan + apply leaves 0; rollback is byte-identical
+    (files and directories); resume after interruption and rollback from a partial state both verified.
+  - unmanaged [README.md, "docs/**"]: not records (no header needed, not type-checked), anchored at the
+    vault root.
+  Problems / changes needed:
+  1. Spec 22 says format is changed LAST. In the migration window an old engine (format still "0.5-draft")
+     can still write and corrupt the plan. I added a fence FIRST: set format to "migrating", then the target
+     last; engines that do not know the value open read-only. The spec should say this. Replicas that have
+     not yet received the manifest change are still not fenced (carrier lag).
+  2. Bare slugs change too: [[map]] (type contract) and [[maps]] (collection hub maps/maps.md) must be
+     rewritten to [[hub]] / [[hubs]]. Adding aliases would reserve map/maps and contradict "map and maps/ are
+     now free", so rewrite, no alias. Spec 22 should list this.
+  3. Links from unmanaged files into managed paths break. Default: report, do not edit (they are not
+     records); an opt-in rewrite flag exists. Needs a spec decision.
+  4. NOT scanned: table rows in vault.sqlite, Excalidraw text, plainkeep/modules/*.md, journal lines, sync
+     segments. Segments/ledger from other devices that hold old paths are a replay hazard; the migration
+     needs an epoch marker in the ledger.
+  5. Content hashes of every rewritten record change; replicas comparing hashes would see mass edits, so the
+     migration must be recorded as one causal event, not N edits.
+  6. Percent-encoded md links are handled; reference-style links ([x]: path) and HTML <a href> are not.

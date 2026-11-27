@@ -1,0 +1,142 @@
+{
+ "slug_valid": [
+  "日本語-メモ",
+  "アーキテクチャー",
+  "árvíztűrő-tükörfúrógép",
+  "Őszi-ütem",
+  "مرحبا-بالعالم",
+  "αλφάβητο-ελληνικά",
+  "Привет-мир",
+  "apple-2",
+  "हिन्दी-नोट",
+  "Äpfel",
+  "straße",
+  "istanbul",
+  "ıstanbul",
+  "İstanbul",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "ああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ",
+  "con-notes",
+  "console",
+  "lpt10",
+  "name-suffix-free"
+ ],
+ "slug_invalid": {
+  "con": "windows-device-name",
+  "CON.md": "windows-device-name",
+  "Con": "windows-device-name",
+  "lpt1": "windows-device-name",
+  "LPT9.txt": "windows-device-name",
+  "nul": "windows-device-name",
+  "com3": "windows-device-name",
+  "name.": "trailing-dot-or-space",
+  "name ": "trailing-dot-or-space",
+  "a:b": "forbidden-char",
+  "a/b": "forbidden-char",
+  "a\\b": "forbidden-char",
+  "a|b": "forbidden-char",
+  "a?b": "forbidden-char",
+  "a*b": "forbidden-char",
+  "a<b": "forbidden-char",
+  "a>b": "forbidden-char",
+  "a\"b": "forbidden-char",
+  "a\u0007b": "control-char",
+  "a\tb": "control-char",
+  "a\nb": "control-char",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "too-long",
+  "あああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ": "too-long",
+  "a--conflict-b": "conflict-marker",
+  "a--CONFLICT-b": "conflict-marker",
+  "rocket-🚀": "disallowed-char",
+  "star-★": "disallowed-char",
+  "heart❤️": "disallowed-char",
+  "メモ・ノート": "disallowed-char",
+  "a_b": "disallowed-char",
+  "a b": "disallowed-char",
+  "Café": "not-nfc",
+  "": "empty"
+ },
+ "collisions": [
+  {
+   "a": "Äpfel",
+   "b": "äpfel",
+   "collide": true
+  },
+  {
+   "a": "Straße",
+   "b": "strasse",
+   "collide": true
+  },
+  {
+   "a": "ß",
+   "b": "ss",
+   "collide": true
+  },
+  {
+   "a": "Ä",
+   "b": "Ä",
+   "collide": true,
+   "note": "NFD vs NFC"
+  },
+  {
+   "a": "Ő",
+   "b": "ő",
+   "collide": true
+  },
+  {
+   "a": "ΣΑΣ",
+   "b": "σας",
+   "collide": true,
+   "note": "final sigma folds to sigma"
+  },
+  {
+   "a": "ΜΑΪΟΣ",
+   "b": "μαϊος",
+   "collide": true
+  },
+  {
+   "a": "Привет",
+   "b": "привет",
+   "collide": true
+  },
+  {
+   "a": "ISTANBUL",
+   "b": "istanbul",
+   "collide": true
+  },
+  {
+   "a": "ISTANBUL",
+   "b": "ıstanbul",
+   "collide": false,
+   "note": "Turkish dotless i is NOT folded to i (no locale-dependent folding)"
+  },
+  {
+   "a": "İstanbul",
+   "b": "istanbul",
+   "collide": false,
+   "note": "U+0130 full-folds to i+U+0307, not i"
+  },
+  {
+   "a": "İstanbul",
+   "b": "i̇stanbul",
+   "collide": true
+  },
+  {
+   "a": "日本語",
+   "b": "日本語",
+   "collide": true
+  },
+  {
+   "a": "Ａ",
+   "b": "a",
+   "collide": false,
+   "note": "fullwidth Latin is not NFKC-folded"
+  },
+  {
+   "a": "а",
+   "b": "a",
+   "collide": false,
+   "note": "Cyrillic a vs Latin a: homoglyph, NOT detected (design gap)"
+  }
+ ]
+}

@@ -1,0 +1,378 @@
+<title>Plainkeep · Page 06 · The engine</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a filing cabinet read top to bottom. Call numbers (00–90) are the recurring mark;
+   dark "file tree" panels show what a person sees in an editor; everything else is quiet paper. */
+:root{
+  --bg:oklch(97.4% .006 250); --surface:oklch(99.5% .003 250); --sunk:oklch(94.6% .008 250);
+  --ink:oklch(23% .03 262); --muted:oklch(47% .025 262); --line:oklch(87% .012 255);
+  --accent:oklch(47% .19 266); --accent-soft:oklch(93% .04 266); --on-accent:oklch(99% 0 0);
+  --old:oklch(52% .15 45); --old-soft:oklch(94% .035 60);
+  --new:oklch(46% .11 165); --new-soft:oklch(94% .035 165);
+  --panel:oklch(22% .022 262); --panel-2:oklch(27% .024 262); --panel-ink:oklch(90% .012 255);
+  --panel-dim:oklch(64% .02 258); --panel-hl:oklch(80% .12 165); --panel-bad:oklch(76% .13 55);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:750;font-stretch:92%;letter-spacing:-.012em}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--sunk);padding:.08em .36em;border-radius:4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-block:56px 36px}
+.kicker{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.16rem;color:var(--muted);margin-top:18px;max-width:60ch}
+.spine{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px}
+.spine span{font:600 .76rem/1 var(--mono);padding:8px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.spine b{color:var(--accent);font-weight:600}
+nav.toc{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:14px;border-block:1px solid var(--line);font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--accent)}
+
+section{padding-block:60px 12px}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.grid>*{min-width:0}
+
+/* file-tree panel */
+.tree{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.tree header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--panel-2);font:600 .76rem/1.3 var(--mono);letter-spacing:.05em}
+.tree header em{font-style:normal;color:var(--panel-dim);font-weight:400}
+.tree pre{margin:0;padding:16px;overflow-x:auto;font:400 .82rem/1.72 var(--mono);flex:1}
+.tree .c{color:var(--panel-dim)} .tree .hl{color:var(--panel-hl)} .tree .bad{color:var(--panel-bad)}
+.tree .n{color:var(--panel-hl);font-weight:600}
+.tag{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:5px 7px;border-radius:3px}
+.tag.old{background:var(--old-soft);color:var(--old)} .tag.new{background:var(--new-soft);color:var(--new)}
+.tag.acc{background:var(--accent-soft);color:var(--accent)}
+
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.tally div{display:grid;gap:2px}
+.tally b{font:800 2.3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tally span{font-size:.86rem;color:var(--muted);max-width:22ch}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start}
+.card p{font-size:.93rem;color:var(--muted)}
+.card .ev{font:400 .8rem/1.5 var(--mono);color:var(--old)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.no{color:var(--muted)}
+
+/* axes */
+.axes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+.axis{border-top:3px solid var(--accent);background:var(--surface);padding:16px;display:grid;gap:6px;border-radius:0 0 8px 8px}
+.axis q{quotes:none;font:700 1.05rem/1.25 var(--display)}
+.axis .by{font:500 .82rem/1.4 var(--mono);color:var(--accent)}
+.axis p{font-size:.88rem;color:var(--muted)}
+
+/* shelves */
+.shelves{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.shelves{grid-template-columns:1fr}}
+.shelf-list{display:grid;gap:4px}
+.shelf-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:baseline;padding:9px 12px;border-radius:6px;border:1px solid transparent}
+.shelf-list button:hover{background:var(--sunk)}
+.shelf-list button:focus-visible{outline:2px solid var(--accent)}
+.shelf-list button[aria-pressed="true"]{background:var(--surface);border-color:var(--line)}
+.shelf-list .no{font:600 .95rem/1 var(--mono);color:var(--accent)}
+.shelf-list .nm{font:700 1rem/1.2 var(--display)}
+.shelf-list .key{grid-column:2;font-size:.8rem;color:var(--muted)}
+.shelf-detail{display:grid;gap:14px}
+.shelf-detail .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.shelf-detail .meta div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:3px}
+.shelf-detail .meta span{font:600 .68rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.shelf-detail .meta b{font-weight:500;font-size:.9rem}
+
+/* picker */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 .86rem/1 var(--body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.answer{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:10px}
+.answer .path{font:600 clamp(.86rem,2.3vw,1.06rem)/1.4 var(--mono);color:var(--new);overflow-wrap:anywhere}
+.answer dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.9rem}
+.answer dt{font:600 .7rem/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.answer dd{margin:0}
+
+/* code block */
+.code{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow-x:auto}
+.code pre{margin:0;padding:18px;font:400 .82rem/1.7 var(--mono)}
+.code .k{color:var(--panel-hl)} .code .c{color:var(--panel-dim)} .code .b{color:var(--panel-bad)}
+.notes{display:grid;gap:10px;align-content:start}
+.notes li{font-size:.93rem;color:var(--muted)} .notes ul{margin:0;padding-left:18px;display:grid;gap:9px}
+.notes b{color:var(--ink);font-weight:600}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.col{background:var(--sunk);border-radius:8px;padding:10px;display:grid;gap:8px;align-content:start;min-height:150px}
+.col h4{margin:0;font:600 .72rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.tk{all:unset;cursor:pointer;display:grid;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:.86rem;line-height:1.35}
+.tk:hover{border-color:var(--accent)} .tk:focus-visible{outline:2px solid var(--accent)}
+.tk small{font:400 .72rem/1.2 var(--mono);color:var(--muted)}
+.diff{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.diff>div{border-radius:8px;padding:14px;display:grid;gap:8px;min-width:0}
+.diff .was{background:var(--old-soft)} .diff .now{background:var(--new-soft)}
+.diff pre{margin:0;font:400 .8rem/1.6 var(--mono);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:0;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.rung{padding:16px;border-right:1px solid var(--line);display:grid;gap:6px;align-content:start;position:relative}
+.rung:last-child{border-right:0}
+.rung i{font:600 .68rem/1 var(--mono);font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.rung b{font:700 1.05rem/1.2 var(--display)}
+.rung p{font-size:.84rem;color:var(--muted)}
+.rung code{justify-self:start}
+
+/* readers */
+.readers{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.reader{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.reader b{font:700 .98rem/1.2 var(--display)}
+.reader p{font-size:.86rem;color:var(--muted)}
+.reader code{justify-self:start}
+.core{background:var(--accent);color:var(--on-accent);border-radius:8px;padding:16px 18px;display:grid;gap:4px;margin-bottom:10px}
+.core b{font:800 1.15rem/1.2 var(--display)} .core span{font-size:.9rem;opacity:.9}
+
+.phases{display:grid;gap:8px;counter-reset:p}
+.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;counter-increment:p}
+.phase::before{content:counter(p);font:800 1.5rem/1 var(--display);color:var(--accent)}
+.phase p{font-size:.9rem;color:var(--muted)} .phase b{font-weight:600}
+.dec{display:grid;gap:10px}
+.dec>div{display:grid;gap:4px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}
+.dec p{font-size:.9rem;color:var(--muted)}
+footer{padding-block:44px 64px;color:var(--muted);font-size:.86rem}
+footer p{max-width:80ch}
+/* pk-nav: standard Pages section */
+.pk-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.pk-nav a,.pk-nav div{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--ink)}
+.pk-nav a:hover{border-color:var(--accent)}
+.pk-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-nav small{font:600 .68rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pk-nav b{font:700 .98rem/1.25 var(--display)}
+.pk-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+<style>
+.arch{display:grid;gap:10px}
+.hostbar{display:flex;flex-wrap:wrap;gap:8px}
+.hostbar span{flex:1 1 120px;text-align:center;background:var(--old-soft);color:var(--old);border-radius:8px;padding:10px;font:600 .86rem/1.2 var(--body)}
+.iface{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.iface span{font:600 .76rem/1 var(--mono);letter-spacing:.05em;padding:8px 10px;border:1px dashed var(--line);border-radius:6px;background:var(--surface)}
+.corebox{border:2px solid var(--accent);border-radius:12px;padding:14px;display:grid;gap:10px;background:var(--surface)}
+.corebox .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.corebox .h b{font:800 1.2rem/1 var(--display);color:var(--accent)}
+.corebox .h span{font:500 .78rem/1 var(--mono);color:var(--muted)}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.mod{background:var(--accent-soft);border-radius:8px;padding:10px;display:grid;gap:4px}
+.mod b{font:700 .95rem/1.2 var(--display)} .mod p{font-size:.8rem;color:var(--muted)}
+.fmt{text-align:center;background:var(--new-soft);color:var(--new);border-radius:8px;padding:12px;font:600 .9rem/1.3 var(--body)}
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.fam div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:4px}
+.fam code{justify-self:start;font-size:.86rem;background:transparent;padding:0;color:var(--accent);font-weight:600}
+.fam span{font-size:.84rem;color:var(--muted)}
+.vers{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.vers a{display:grid;gap:4px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;color:var(--ink)}
+.vers a:hover{border-color:var(--accent)}
+.vers b{font:700 .98rem/1.2 var(--display)} .vers span{font-size:.84rem;color:var(--muted)}
+.vers .cur{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Plainkeep · Page 06 · explainer · 25 Nov 2026 · superseded by Core r6</div>
+  <h1 style="margin-top:16px">One engine, every host.</h1>
+  <p class="lede">plainkeep-core runs a vault completely: parsing, indexing, links, search, validation, operations, rules and upkeep. A person in an editor, an agent, a scheduled job, the CLI, an Obsidian plugin and our own app all embed the same engine, so they all behave the same.</p>
+</header>
+<nav class="toc" aria-label="Sections">
+  <a href="#names">Names</a><a href="#obsidian">Why not Obsidian</a><a href="#speed">Where speed comes from</a><a href="#arch">Architecture</a><a href="#rules">Rules</a><a href="#conc">Concurrency</a><a href="#hosts">Hosts</a><a href="#rust">Why Rust</a><a href="#open">Open questions</a><a href="#pages">Pages</a>
+</nav>
+
+<section id="names">
+  <div class="sec-head">
+    <h2>The family</h2>
+    <p>One prefix for everything. <code>plainkeep-core</code> is the Rust project; <code>libplainkeep</code> is the C library it compiles to. Both names are right, for different things.</p>
+  </div>
+  <div class="fam">
+    <div><code>Plainkeep Format</code><span>The specification: what a valid vault is</span></div>
+    <div><code>plainkeep-core</code><span>The engine, a Rust project</span></div>
+    <div><code>libplainkeep</code><span>The compiled C library, for any language</span></div>
+    <div><code>plainkeep-core</code><span>On PyPI: the Python binding</span></div>
+    <div><code>@plainkeep/core</code><span>On npm: native for Node, Bun, Electron; WebAssembly for Obsidian and browsers</span></div>
+    <div><code>plainkeep</code><span>The CLI command (package plainkeep-cli)</span></div>
+    <div><code>plainkeep-mcp</code><span>MCP server</span></div>
+    <div><code>plainkeep-skill</code><span>The agent playbook</span></div>
+    <div><code>plainkeep-obsidian</code><span>Obsidian plugin, plugin id plainkeep</span></div>
+    <div><code>plainkeep-app</code> <code>plainkeep-server</code><span>Later products</span></div>
+  </div>
+</section>
+
+<section id="obsidian">
+  <div class="sec-head">
+    <h2>Why Obsidian can't be the engine</h2>
+  </div>
+  <div class="grid two">
+    <div class="card"><h3>Its CLI is not headless</h3><p>Obsidian's CLI needs the desktop app running and launches it if it isn't. There is no way to run it as a background engine.</p><span class="ev">obsidian.md/help/cli</span></div>
+    <div class="card"><h3>Its parser and index are closed</h3><p>Obsidian is closed source and has no library for its metadata cache. So it is a host to integrate with, not a foundation to build on.</p></div>
+  </div>
+</section>
+
+<section id="speed">
+  <div class="sec-head">
+    <h2>Where Obsidian's speed comes from</h2>
+    <p>Not the language: Obsidian is an Electron app. Its speed comes from a metadata cache. The engine adopts that model.</p>
+  </div>
+  <div class="grid two">
+    <div class="card"><h3>Obsidian, and plainkeep-core</h3><p>Parse each file once into links, headings and properties. Keep the result and save it. When a file changes, re-parse only that file. On start, compare size, time and hash to catch edits made while it was closed.</p></div>
+    <div class="card"><h3>The prototype today</h3><p>Re-reads and re-parses the whole vault on every command. That is the real speed problem, and fixing it matters more than which language the engine is written in.</p></div>
+  </div>
+</section>
+
+<section id="arch">
+  <div class="sec-head">
+    <h2>Architecture</h2>
+    <p>The host supplies three things. The core does everything else.</p>
+  </div>
+  <div class="arch">
+    <div class="hostbar"><span>CLI</span><span>Obsidian plugin</span><span>Own app (Tauri)</span><span>MCP server</span><span>Agent</span><span>Scheduler</span></div>
+    <div class="iface"><span>Store · list, read, apply changeset</span><span>Events · created, changed, deleted, renamed, folder</span><span>Clock · passed in</span><span>Embeddings · optional</span></div>
+    <div class="corebox">
+      <div class="h"><b>plainkeep-core</b><span>Rust · libplainkeep · Python · npm · WebAssembly</span></div>
+      <div class="mods">
+        <div class="mod"><b>Parser</b><p>Header, links, headings, sections, evidence; lossless</p></div>
+        <div class="mod"><b>Index</b><p>The metadata cache; one file per event</p></div>
+        <div class="mod"><b>Graph</b><p>Links, backlinks, inverses</p></div>
+        <div class="mod"><b>Search</b><p>Full-text; embeddings optional</p></div>
+        <div class="mod"><b>Validate</b><p>Conformance, on every change</p></div>
+        <div class="mod"><b>Ops</b><p>Plans into changesets, all or nothing</p></div>
+        <div class="mod"><b>Rules</b><p>Event to proposal or change</p></div>
+        <div class="mod"><b>Upkeep</b><p>Freshness, review, themes</p></div>
+        <div class="mod"><b>Schedule</b><p>Due workflows, agent queue</p></div>
+        <div class="mod"><b>Export</b><p>Catalog, OKF, database rows</p></div>
+      </div>
+    </div>
+    <div class="fmt">Plainkeep Format: Markdown files, flat headers, types, links</div>
+  </div>
+  <p style="margin-top:12px;color:var(--muted);font-size:.92rem">The core never calls a network or a language model on its own. Models are optional providers the host passes in.</p>
+</section>
+
+<section id="rules">
+  <div class="sec-head">
+    <h2>Rules: events that cause work</h2>
+    <p>Your example, a new folder that should get a type, is one of these. Each rule has a mode per vault: propose, apply, or off.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Event</th><th>Rule</th><th>Default</th></tr></thead>
+    <tbody>
+    <tr><td>A folder appears with no matching type</td><td>Draft a type contract for it</td><td>propose</td></tr>
+    <tr><td>A record has no <code>id</code> or <code>created</code></td><td>Fill them in</td><td>apply</td></tr>
+    <tr><td>A record is renamed</td><td>Keep the old slug in <code>aliases</code>; rewrite links</td><td>apply</td></tr>
+    <tr><td>A note is superseded</td><td>Flag maps that still link it</td><td>propose</td></tr>
+    <tr><td>A source's body changes</td><td>Report it; sources never change</td><td>propose</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:10px;color:var(--muted);font-size:.9rem">Identity fixes apply by default. Anything that creates or rewrites content is proposed for review.</p>
+</section>
+
+<section id="conc">
+  <div class="sec-head">
+    <h2>Two writers at once</h2>
+    <p>In draft 4's test, two agents filing in parallel each created a map for the same topic. The engine prevents silent overwrites.</p>
+  </div>
+  <div class="grid two">
+    <div class="card"><h3>Changesets know what they expect</h3><p>Each changeset records the content hash every file had when the plan was made. If a file changed since, nothing is written and the second writer re-plans against the new state.</p></div>
+    <div class="card"><h3>One writer at a time</h3><p>A lock in <code>.pk/</code> serialises writes per vault. Reading is never blocked.</p></div>
+  </div>
+</section>
+
+<section id="hosts">
+  <div class="sec-head">
+    <h2>Hosts</h2>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Host</th><th>Storage</th><th>Events</th><th>Notes</th></tr></thead>
+    <tbody>
+    <tr><td>CLI</td><td>Filesystem</td><td>File watcher, or a scan on start</td><td>Every module, plus commands and output</td></tr>
+    <tr><td>Obsidian plugin</td><td>Obsidian's vault API</td><td>Obsidian's vault events</td><td>WebAssembly build; writes through Obsidian so its editor stays in sync</td></tr>
+    <tr><td>Own app</td><td>Filesystem</td><td>File watcher</td><td>Tauri: the same Rust core in the backend, a web editor in front</td></tr>
+    <tr><td>MCP server</td><td colspan="2">Through the CLI or a binding</td><td>Context, search, plan, validate, review as tools</td></tr>
+    <tr><td>Agent, nothing installed</td><td colspan="2">None</td><td>Writes plan JSON; any host applies it</td></tr>
+    <tr><td>Scheduler</td><td colspan="2">None</td><td>Calls the CLI's due-workflow command every 15 minutes</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="rust">
+  <div class="sec-head">
+    <h2>Why Rust</h2>
+  </div>
+  <div class="grid three">
+    <div class="card"><h3>One codebase, every host</h3><p>A native library for Python and Node, WebAssembly for Obsidian (mobile Obsidian can't load native modules) and browsers, a C interface for anything else.</p></div>
+    <div class="card"><h3>The hard parts exist</h3><p>Markdown parsing, full-text search (tantivy), file watching, and the bridges to Python, Node and WebAssembly are mature libraries. Zig, behind libghostty, would mean writing them.</p></div>
+    <div class="card"><h3>Correct by the same tests</h3><p>The Python prototype stays as the reference. Both pass one conformance suite of example vaults and plans with expected results, starting from the prototype's 26 tests.</p></div>
+  </div>
+  <p style="margin-top:14px;color:var(--muted);font-size:.92rem">Performance targets, to measure rather than assume: first index of 10,000 notes under 2 seconds, one file update under 10 ms, search under 50 ms, under 200 MB of memory.</p>
+</section>
+
+<section id="open">
+  <div class="sec-head">
+    <h2>Open questions</h2>
+    <p>Each is a ticket for a wayfinder map: research, a prototype, or a decision.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Question</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Does tantivy run in WebAssembly, or does Obsidian mobile need a lighter search backend?</td><td>research</td></tr>
+    <tr><td>What do Obsidian plugins allow for WebAssembly size, threads and storage?</td><td>research</td></tr>
+    <tr><td>How does the core's index stay in step with Obsidian's own cache?</td><td>research</td></tr>
+    <tr><td>A Rust parser and index over the pilot vault, timed against the prototype</td><td>prototype</td></tr>
+    <tr><td>Where rule modes and policies live: the manifest or a settings record</td><td>decision</td></tr>
+    <tr><td>The exact host interface: event, store and changeset shapes</td><td>decision</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="pages">
+  <div class="sec-head"><h2>Pages</h2><p>Every page keeps its own link. The <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB">Design Map</a> lists every page and document.</p></div>
+  <nav class="pk-nav" aria-label="Related pages">
+    <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB"><small>Map</small><b>Plainkeep · Design Map</b></a>
+    <a href="https://claude.ai/artifact/JpVZcLaHmwEpqx15AnS22o"><small>Previous page</small><b>Page 05 · Two primitives</b></a>
+    <a href="https://claude.ai/artifact/GtK3qEEePKtMzkYvCitBoo"><small>Next page</small><b>Page 07 · Modules and sync</b></a>
+    <div><small>Replaced by</small><b>Core r6 · plainkeep-core engine design (engine/core-r6.md)</b></div>
+    <a href="https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i"><small>Current format</small><b>Page 16 · Format 0.6</b></a>
+    <a class="cur" href="#" aria-current="page"><small>This page</small><b>Page 06 · The engine</b></a>
+  </nav>
+</section>
+
+<footer>
+  <p>Design, not yet built. Document: <span class="mono">docs/design/redesign/engine/core-r1.md</span>; it supersedes the libplainkeep sketch. The format: <span class="mono">../spec/pkf-0.1.md</span>.</p>
+</footer>
+</div>

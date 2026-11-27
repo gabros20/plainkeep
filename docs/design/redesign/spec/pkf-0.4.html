@@ -1,0 +1,1731 @@
+<title>Plainkeep · PKF 0.4 · Full text</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a specification reader. Contents rail on the left at desktop width, the text on the right;
+   same tokens as the other redesign pages. */
+:root{
+  --bg:oklch(97.4% .006 250); --surface:oklch(99.5% .003 250); --sunk:oklch(94.6% .008 250);
+  --ink:oklch(23% .03 262); --muted:oklch(47% .025 262); --line:oklch(87% .012 255);
+  --accent:oklch(47% .19 266); --accent-soft:oklch(93% .04 266); --on-accent:oklch(99% 0 0);
+  --old:oklch(52% .15 45); --old-soft:oklch(94% .035 60);
+  --new:oklch(46% .11 165); --new-soft:oklch(94% .035 165);
+  --panel:oklch(22% .022 262); --panel-2:oklch(27% .024 262); --panel-ink:oklch(90% .012 255);
+  --panel-dim:oklch(64% .02 258); --panel-hl:oklch(80% .12 165); --panel-bad:oklch(76% .13 55);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:750;font-stretch:92%;letter-spacing:-.012em}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--sunk);padding:.08em .36em;border-radius:4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-block:56px 36px}
+.kicker{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.16rem;color:var(--muted);margin-top:18px;max-width:60ch}
+.spine{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px}
+.spine span{font:600 .76rem/1 var(--mono);padding:8px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.spine b{color:var(--accent);font-weight:600}
+nav.toc{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:14px;border-block:1px solid var(--line);font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--accent)}
+
+section{padding-block:60px 12px}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.grid>*{min-width:0}
+
+/* file-tree panel */
+.tree{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.tree header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--panel-2);font:600 .76rem/1.3 var(--mono);letter-spacing:.05em}
+.tree header em{font-style:normal;color:var(--panel-dim);font-weight:400}
+.tree pre{margin:0;padding:16px;overflow-x:auto;font:400 .82rem/1.72 var(--mono);flex:1}
+.tree .c{color:var(--panel-dim)} .tree .hl{color:var(--panel-hl)} .tree .bad{color:var(--panel-bad)}
+.tree .n{color:var(--panel-hl);font-weight:600}
+.tag{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:5px 7px;border-radius:3px}
+.tag.old{background:var(--old-soft);color:var(--old)} .tag.new{background:var(--new-soft);color:var(--new)}
+.tag.acc{background:var(--accent-soft);color:var(--accent)}
+
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.tally div{display:grid;gap:2px}
+.tally b{font:800 2.3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tally span{font-size:.86rem;color:var(--muted);max-width:22ch}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start}
+.card p{font-size:.93rem;color:var(--muted)}
+.card .ev{font:400 .8rem/1.5 var(--mono);color:var(--old)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.no{color:var(--muted)}
+
+/* axes */
+.axes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+.axis{border-top:3px solid var(--accent);background:var(--surface);padding:16px;display:grid;gap:6px;border-radius:0 0 8px 8px}
+.axis q{quotes:none;font:700 1.05rem/1.25 var(--display)}
+.axis .by{font:500 .82rem/1.4 var(--mono);color:var(--accent)}
+.axis p{font-size:.88rem;color:var(--muted)}
+
+/* shelves */
+.shelves{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.shelves{grid-template-columns:1fr}}
+.shelf-list{display:grid;gap:4px}
+.shelf-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:baseline;padding:9px 12px;border-radius:6px;border:1px solid transparent}
+.shelf-list button:hover{background:var(--sunk)}
+.shelf-list button:focus-visible{outline:2px solid var(--accent)}
+.shelf-list button[aria-pressed="true"]{background:var(--surface);border-color:var(--line)}
+.shelf-list .no{font:600 .95rem/1 var(--mono);color:var(--accent)}
+.shelf-list .nm{font:700 1rem/1.2 var(--display)}
+.shelf-list .key{grid-column:2;font-size:.8rem;color:var(--muted)}
+.shelf-detail{display:grid;gap:14px}
+.shelf-detail .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.shelf-detail .meta div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:3px}
+.shelf-detail .meta span{font:600 .68rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.shelf-detail .meta b{font-weight:500;font-size:.9rem}
+
+/* picker */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 .86rem/1 var(--body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.answer{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:10px}
+.answer .path{font:600 clamp(.86rem,2.3vw,1.06rem)/1.4 var(--mono);color:var(--new);overflow-wrap:anywhere}
+.answer dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.9rem}
+.answer dt{font:600 .7rem/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.answer dd{margin:0}
+
+/* code block */
+.code{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow-x:auto}
+.code pre{margin:0;padding:18px;font:400 .82rem/1.7 var(--mono)}
+.code .k{color:var(--panel-hl)} .code .c{color:var(--panel-dim)} .code .b{color:var(--panel-bad)}
+.notes{display:grid;gap:10px;align-content:start}
+.notes li{font-size:.93rem;color:var(--muted)} .notes ul{margin:0;padding-left:18px;display:grid;gap:9px}
+.notes b{color:var(--ink);font-weight:600}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.col{background:var(--sunk);border-radius:8px;padding:10px;display:grid;gap:8px;align-content:start;min-height:150px}
+.col h4{margin:0;font:600 .72rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.tk{all:unset;cursor:pointer;display:grid;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:.86rem;line-height:1.35}
+.tk:hover{border-color:var(--accent)} .tk:focus-visible{outline:2px solid var(--accent)}
+.tk small{font:400 .72rem/1.2 var(--mono);color:var(--muted)}
+.diff{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.diff>div{border-radius:8px;padding:14px;display:grid;gap:8px;min-width:0}
+.diff .was{background:var(--old-soft)} .diff .now{background:var(--new-soft)}
+.diff pre{margin:0;font:400 .8rem/1.6 var(--mono);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:0;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.rung{padding:16px;border-right:1px solid var(--line);display:grid;gap:6px;align-content:start;position:relative}
+.rung:last-child{border-right:0}
+.rung i{font:600 .68rem/1 var(--mono);font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.rung b{font:700 1.05rem/1.2 var(--display)}
+.rung p{font-size:.84rem;color:var(--muted)}
+.rung code{justify-self:start}
+
+/* readers */
+.readers{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.reader{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.reader b{font:700 .98rem/1.2 var(--display)}
+.reader p{font-size:.86rem;color:var(--muted)}
+.reader code{justify-self:start}
+.core{background:var(--accent);color:var(--on-accent);border-radius:8px;padding:16px 18px;display:grid;gap:4px;margin-bottom:10px}
+.core b{font:800 1.15rem/1.2 var(--display)} .core span{font-size:.9rem;opacity:.9}
+
+.phases{display:grid;gap:8px;counter-reset:p}
+.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;counter-increment:p}
+.phase::before{content:counter(p);font:800 1.5rem/1 var(--display);color:var(--accent)}
+.phase p{font-size:.9rem;color:var(--muted)} .phase b{font-weight:600}
+.dec{display:grid;gap:10px}
+.dec>div{display:grid;gap:4px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}
+.dec p{font-size:.9rem;color:var(--muted)}
+footer{padding-block:44px 64px;color:var(--muted);font-size:.86rem}
+footer p{max-width:80ch}
+/* pk-nav: standard Pages section */
+.pk-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.pk-nav a,.pk-nav div{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--ink)}
+.pk-nav a:hover{border-color:var(--accent)}
+.pk-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-nav small{font:600 .68rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pk-nav b{font:700 .98rem/1.25 var(--display)}
+.pk-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+<style>
+.layout{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:48px;align-items:start;padding-bottom:64px}
+@media (max-width:900px){.layout{grid-template-columns:1fr;gap:16px}}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);max-height:calc(100vh - 32px);overflow:auto;font-size:.84rem;padding-right:6px}
+@media (max-width:900px){.rail{position:static;max-height:none;border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--surface)}}
+.rail h2{font:600 .72rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.rail ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.rail ul ul{padding-left:12px;margin:2px 0 6px}
+.rail a{color:var(--muted);text-decoration:none;display:block;padding:2px 0;line-height:1.35}
+.rail a:hover{color:var(--accent)}
+.rail>ul>li>a{color:var(--ink);font-weight:600;margin-top:6px}
+.prose{min-width:0;max-width:78ch}
+.prose h1{font-size:clamp(1.6rem,3.6vw,2.3rem);margin:56px 0 14px;padding-top:18px;border-top:2px solid var(--ink)}
+.prose h2{font-size:clamp(1.3rem,2.6vw,1.65rem);margin:44px 0 12px}
+.prose h3{font-size:1.08rem;margin:28px 0 8px}
+.prose h1,.prose h2,.prose h3{scroll-margin-top:16px}
+.prose p,.prose li{max-width:72ch}
+.prose p{margin:0 0 12px}
+.prose ul,.prose ol{margin:0 0 14px;padding-left:22px;display:grid;gap:5px}
+.prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+.prose pre{background:var(--panel);color:var(--panel-ink);border-radius:8px;padding:14px 16px;overflow-x:auto;font:400 .8rem/1.65 var(--mono);margin:0 0 16px}
+.prose pre code{background:transparent;padding:0;font-size:inherit;color:inherit}
+.prose code{overflow-wrap:anywhere}
+.prose .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);margin:0 0 16px}
+.prose table{min-width:560px;font-size:.86rem}
+.prose td:first-child{white-space:normal}
+.prose blockquote{margin:0 0 14px;padding:8px 16px;border-left:3px solid var(--accent);color:var(--muted);background:var(--surface)}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.facts span{font:600 .74rem/1 var(--mono);padding:7px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.facts b{color:var(--accent);font-weight:600}
+</style>
+
+<div class="wrap">
+<header class="top" id="top">
+  <div class="kicker">Plainkeep · PKF 0.4 · full text · 26 Nov 2026 · superseded by PKF 0.5</div>
+  <h1 style="margin-top:16px">PKF 0.4 · Plainkeep Format specification</h1>
+  <p class="lede">The specification: a required Core plus optional profiles, with shared test vectors that make every rule checkable. Working draft of 26 November 2026; this page is the repository file rendered as it is, for reference. The explainer is <a href="https://claude.ai/artifact/QDhKkwp4cmQ76H1RbmvxGK">page 13</a>.</p>
+  <div class="facts"><span><b>Core</b> Part I</span><span><b>Profiles</b> knowledge · media · work · replication</span><span><b>34</b> shared vectors</span><span><b>Supersedes</b> 0.3</span><span><b>Engine</b> plainkeep-core r4</span></div>
+</header>
+<div class="layout">
+<nav class="rail" aria-label="Contents"><h2>Contents</h2>
+<ul>
+<li><a href="#top">Opening</a>
+<ul>
+<li><a href="#how-this-document-is-built"
+id="toc-how-this-document-is-built">How this document is built</a></li>
+</ul></li>
+<li><a href="#part-i--core" id="toc-part-i--core">Part I — Core</a>
+<ul>
+<li><a href="#1-scope" id="toc-1-scope">1. Scope</a></li>
+<li><a href="#2-terms" id="toc-2-terms">2. Terms</a></li>
+<li><a href="#3-vault-layout" id="toc-3-vault-layout">3. Vault
+layout</a></li>
+<li><a href="#4-the-manifest-vaultmd" id="toc-4-the-manifest-vaultmd">4.
+The manifest: <code>vault.md</code></a></li>
+<li><a href="#5-the-record-model" id="toc-5-the-record-model">5. The
+record model</a></li>
+<li><a href="#6-the-markdown-encoding"
+id="toc-6-the-markdown-encoding">6. The Markdown encoding</a></li>
+<li><a href="#7-canonical-form-content-hash-revision"
+id="toc-7-canonical-form-content-hash-revision">7. Canonical form,
+content hash, revision</a></li>
+<li><a href="#8-the-table-encoding" id="toc-8-the-table-encoding">8. The
+table encoding</a></li>
+<li><a href="#9-types" id="toc-9-types">9. Types</a></li>
+<li><a href="#10-identity-and-links" id="toc-10-identity-and-links">10.
+Identity and links</a></li>
+<li><a href="#11-assets" id="toc-11-assets">11. Assets</a></li>
+<li><a href="#12-provenance-and-sensitivity"
+id="toc-12-provenance-and-sensitivity">12. Provenance and
+sensitivity</a></li>
+<li><a href="#13-external-identity" id="toc-13-external-identity">13.
+External identity</a></li>
+<li><a href="#14-conformance" id="toc-14-conformance">14.
+Conformance</a></li>
+</ul></li>
+<li><a href="#part-ii--profiles" id="toc-part-ii--profiles">Part II —
+Profiles</a>
+<ul>
+<li><a href="#15-profile-knowledge" id="toc-15-profile-knowledge">15.
+Profile <code>knowledge</code></a></li>
+<li><a href="#16-profile-media" id="toc-16-profile-media">16. Profile
+<code>media</code></a></li>
+<li><a href="#17-profile-work" id="toc-17-profile-work">17. Profile
+<code>work</code></a></li>
+<li><a href="#18-profile-replication"
+id="toc-18-profile-replication">18. Profile
+<code>replication</code></a></li>
+</ul></li>
+<li><a href="#part-iii--around-the-format"
+id="toc-part-iii--around-the-format">Part III — Around the format</a>
+<ul>
+<li><a href="#19-mappings" id="toc-19-mappings">19. Mappings</a></li>
+<li><a href="#20-the-conformance-suite"
+id="toc-20-the-conformance-suite">20. The conformance suite</a></li>
+<li><a href="#21-versioning" id="toc-21-versioning">21.
+Versioning</a></li>
+<li><a href="#22-changes-from-03" id="toc-22-changes-from-03">22.
+Changes from 0.3</a></li>
+<li><a href="#changes-from-02-in-03"
+id="toc-changes-from-02-in-03">Changes from 0.2 (in 0.3)</a></li>
+<li><a href="#appendix-the-standard-type-library"
+id="toc-appendix-the-standard-type-library">Appendix: the standard type
+library</a></li>
+</ul></li>
+</ul>
+
+</nav>
+<article class="prose">
+
+
+<p>Status: working draft, 2026-11-26. Supersedes 0.3 (<span class="mono">spec/pkf-0.3.md</span>), which is kept. 0.4 folds in the <a
+href="https://claude.ai/artifact/Fjr7WHHfHXTbskYbdJTZN7">verification run</a>:</p>
+<ul>
+<li>real Obsidian 1.14.4 driven through its CLI and GUI;</li>
+<li>two machines syncing over SSH;</li>
+<li>iOS and Obsidian mobile research;</li>
+<li>real OCR and speech models;</li>
+<li>a Rust codec.</li>
+</ul>
+<p>Every change and the evidence for it is in §22. MUST, SHOULD and MAY
+follow RFC 2119.</p>
+<p>Reference implementation and tests:</p>
+<ul>
+<li><code>proto/kernel/</code>: codec, both encodings, commit protocol,
+replication;</li>
+<li><code>proto/rust/</code>: the Rust codec and kernel;</li>
+<li><code>proto/obsidian/</code>: the Obsidian oracle;</li>
+<li><code>proto/sync2/</code>: two-machine replication;</li>
+<li><code>proto/extract/</code>;</li>
+<li><code>proto/media/</code>, <code>proto/storage/</code>,
+<code>proto/pk2/</code>.</li>
+</ul>
+<h2 id="how-this-document-is-built">How this document is built</h2>
+<p>PKF has one required part and optional profiles.</p>
+<ul>
+<li><strong>Core (Part I)</strong>, required of every implementation:
+the record model, its two encodings (Markdown files and database rows),
+the canonical form and hashes, types, identity, links and files. A vault
+that only uses Core is a typed, linked, Obsidian-readable collection of
+records.</li>
+<li><strong>Profiles (Part II)</strong> add meaning for one kind of use,
+and a vault lists the ones it uses: <code>knowledge</code> (notes,
+evidence, reports, freshness, maps), <code>media</code> (seals, derived
+data, captured files), <code>work</code> (tasks, projects, workflows,
+journal), <code>replication</code> (copies of a vault and how they
+converge). Profiles version separately from Core.</li>
+</ul>
+<p><strong>What belongs in the format.</strong> The format defines data,
+its meaning, and the <strong>deterministic functions</strong> every
+implementation must compute identically: parsing, the canonical form,
+hashes, link resolution, validation, seals, and how replicas' values
+combine. Each of these is specified by rules <strong>and</strong> by the
+shared test vectors (§20), and the vectors are normative. A person can
+follow every rule with a text editor; the vectors make "follow"
+checkable. Anything that depends on time, state or policy (scheduling,
+indexing, ranking, gates, the sync protocol on the wire, retries) is the
+engine's (plainkeep-core (<span class="mono">docs/design/redesign/engine/core-r4.md</span>)).</p>
+<hr />
+<h1 id="part-i--core">Part I — Core</h1>
+<h2 id="1-scope">1. Scope</h2>
+<p>PKF is an open format for personal and agent-maintained knowledge,
+work and records: notes, research, tasks, people, sources, media,
+drawings, prompts, skills, workflows and data. Records are kept as
+Markdown files with a flat header, or as rows in one SQLite file,
+collection by collection, organised by type and connected by links.</p>
+<p>Goals: readable without tools; parseable without a bespoke SDK;
+diffable; navigable in Obsidian and any Markdown editor; operable by an
+agent with shell tools alone; stored as files or rows without loss;
+copies that converge.</p>
+<p>Non-goals: a fixed taxonomy; a query language of its own; an
+execution runtime.</p>
+<h2 id="2-terms">2. Terms</h2>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vault</td>
+<td>A directory tree that conforms to this format</td>
+</tr>
+<tr>
+<td>Record</td>
+<td>One thing: id, type, header and body (§5), stored in one encoding
+(§6, §8)</td>
+</tr>
+<tr>
+<td>Encoding</td>
+<td>How records of a type are stored: <code>files</code> (one Markdown
+file each) or <code>table</code> (one row each)</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>The contract that records of one kind follow; itself a record in
+<code>types/</code></td>
+</tr>
+<tr>
+<td>Collection</td>
+<td>All records of one type</td>
+</tr>
+<tr>
+<td>Asset</td>
+<td>A non-Markdown file in the vault (§11)</td>
+</tr>
+<tr>
+<td>Twin</td>
+<td>An asset a record owns, stored beside it under the record's
+name</td>
+</tr>
+<tr>
+<td>Slug</td>
+<td>A record's name: its file name without <code>.md</code>, or its
+row's <code>slug</code></td>
+</tr>
+<tr>
+<td>Profile</td>
+<td>An optional part of the format (Part II)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-vault-layout">3. Vault layout</h2>
+<pre><code>vault.md          the manifest (§4)                                   always a file
+Home.md           the top map                                          always a file
+types/            one contract per type (§9)                           always files
+&lt;collection&gt;/     records of a type stored as files, and every type&#39;s twins
+attachments/      assets no record owns (§11)
+vault.sqlite      records of every type stored as table (§8), if any
+.pk/              engine state: never part of the format, never synced as files
+_open/            temporary editing views of table records (§8); not records
+_sync/            the exchange folder of the replication profile (§18), if used</code></pre>
+<ul>
+<li>Reserved names: <code>vault.md</code>, <code>Home.md</code>,
+<code>types/</code>, <code>attachments/</code>, <code>_open/</code>,
+<code>_sync/</code>, <code>vault.sqlite</code> with its
+<code>-wal</code>, <code>-shm</code> and <code>-journal</code>
+companions and <code>vault.sqlite.next</code>, and every name starting
+with a dot. They are never assets and never slugs.</li>
+<li>File and folder names are compared after Unicode NFC normalisation,
+and writers MUST write NFC names. macOS file systems treat an NFD name
+and its NFC form as one file. Treating them as two deleted a record's
+own file in the two-machine test.</li>
+<li>Every <code>.md</code> file outside dot-folders and
+<code>_open/</code> is a record or an error. A file in
+<code>_open/</code> is a checked-out copy of a table record, written and
+removed by the engine. A collection folder MAY be divided into
+subfolders only as its type's <code>path</code> template says
+(§9.3).</li>
+<li>A reader MUST be able to find every type and every map before
+opening <code>vault.sqlite</code>. That is why the manifest, Home, types
+and maps are always files.</li>
+</ul>
+<h2 id="4-the-manifest-vaultmd">4. The manifest:
+<code>vault.md</code></h2>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">type</span><span class="kw">:</span><span class="at"> vault</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">id</span><span class="kw">:</span><span class="at"> pk_9f2c41aa07d3e5b1c2d4</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> Tamas&#39;s vault</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0.4&quot;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">profiles</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">knowledge</span><span class="kw">,</span><span class="at"> media</span><span class="kw">,</span><span class="at"> work</span><span class="kw">,</span><span class="at"> replication</span><span class="kw">]</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">owner</span><span class="kw">:</span><span class="at"> human:tamas</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">timezone</span><span class="kw">:</span><span class="at"> Europe/Budapest</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="fu">language</span><span class="kw">:</span><span class="at"> en</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="at">What this vault is for, in a few sentences, for any reader or agent.</span></span></code></pre></div>
+<p><code>format</code> and <code>id</code> are REQUIRED.
+<code>profiles</code> lists the profiles the vault uses; a reader that
+does not implement a listed profile MUST still read the vault as Core
+and SHOULD say which profiles it ignores.</p>
+<h2 id="5-the-record-model">5. The record model</h2>
+<p>A record is an <strong>id</strong>, a <strong>type</strong>, a
+<strong>header</strong> and a <strong>body</strong>.</p>
+<ul>
+<li><strong>Header</strong>: an ordered map from keys to values. Keys
+match <code>[A-Za-z_][A-Za-z0-9_-]*</code>, are case-sensitive, and
+appear once.</li>
+<li><strong>Values</strong>: string, number, boolean, null, or a list of
+strings, numbers and booleans (no nulls, no nested lists, no maps).</li>
+<li><strong>Numbers</strong> are exact decimals:
+<code>-?(0|[1-9][0-9]*)(\.[0-9]+)?</code>, any number of digits. An
+implementation MUST NOT pass a number through binary floating point.
+<code>1290.50</code> and <code>1290.5</code> are the same number;
+<code>9007199254740992</code> and <code>9007199254740993</code> are
+different numbers.</li>
+<li><strong>Portable numbers.</strong> A number is <em>portable</em>
+when its integer part is at most 2^53 − 1 in absolute value and it has
+at most 15 significant digits. Writers MUST write a non-portable numeric
+value as a quoted string (<code>n: "12345678901234567890"</code>); a
+<code>number</code> property accepts such a string (§9.2). The reason
+was observed in Obsidian 1.14:
+<ul>
+<li>every Obsidian write passes the whole header through JavaScript
+numbers, including a Properties edit, a Bases edit, and renaming a file
+that the record links to;</li>
+<li><code>12345678901234567890</code> became
+<code>12345678901234567000</code> in records the user never opened;</li>
+<li>Bases also sorts such numbers wrongly.</li>
+</ul></li>
+<li><strong>Dates and datetimes are strings</strong> whose text has the
+form <code>YYYY-MM-DD</code> or RFC 3339
+<code>YYYY-MM-DDTHH:MM[:SS[.fff]][Z|±HH:MM]</code>. A contract's
+<code>date</code> and <code>datetime</code> datatypes validate the form;
+the value stays a string.</li>
+<li><strong>Body</strong>: Markdown text (CommonMark plus wikilinks,
+embeds and block anchors, §10).</li>
+</ul>
+<p>Core properties, valid on every record:</p>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>yes</td>
+<td>Names a contract in <code>types/</code></td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>yes</td>
+<td>Stable identifier, unique across every copy, never reused, never
+changed. Recommended form <code>pk_</code> + 20 lowercase hex or base32
+characters</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>no</td>
+<td>Display name; defaults to the first <code># </code> heading, then
+the slug</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>no</td>
+<td>A subtype the contract allows</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>no</td>
+<td>A lifecycle state the contract allows</td>
+</tr>
+<tr>
+<td><code>created</code>, <code>updated</code></td>
+<td>recommended / no</td>
+<td>Dates</td>
+</tr>
+<tr>
+<td><code>aliases</code></td>
+<td>no</td>
+<td>Former slugs and other names (§10.3)</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>no</td>
+<td>Free facets</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>no</td>
+<td>One sentence</td>
+</tr>
+<tr>
+<td><code>author</code></td>
+<td>no</td>
+<td>An actor (§12)</td>
+</tr>
+<tr>
+<td><code>sensitivity</code></td>
+<td>no</td>
+<td><code>private</code>: no module may send this record to a provider
+outside the machine (§12)</td>
+</tr>
+<tr>
+<td><code>external_ids</code></td>
+<td>no</td>
+<td><code>system:id</code> strings identifying this record in other
+systems (§13)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Unknown keys MUST be preserved by every writer and MUST NOT make a
+record invalid.</p>
+<h2 id="6-the-markdown-encoding">6. The Markdown encoding</h2>
+<p>A record stored as a file is UTF-8 text: a header between two lines
+that are exactly <code>---</code>, then the body.</p>
+<h3 id="61-header-grammar">6.1 Header grammar</h3>
+<p>The header is a strict subset of YAML. A reader reads it as the YAML
+1.2 core schema does, with the restrictions below. Other writers may
+legally write strings bare that a YAML 1.1 reader would type
+differently. Obsidian, for example, writes the string "yes" as
+<code>yes: yes</code>. So <code>yes</code>, <code>no</code>,
+<code>on</code>, <code>off</code>, <code>y</code> and <code>n</code>
+written bare are <strong>strings</strong>:</p>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>key: value</code></td>
+<td>A scalar</td>
+</tr>
+<tr>
+<td><code>key: [a, b, c]</code></td>
+<td>A flow list of scalars</td>
+</tr>
+<tr>
+<td><code>key:</code> followed by lines <code>  - item</code></td>
+<td>A block list of scalars</td>
+</tr>
+<tr>
+<td><code>key:</code> with no items</td>
+<td>null</td>
+</tr>
+<tr>
+<td>a blank line, or a line starting with <code>#</code></td>
+<td>Ignored; header comments are not part of the record</td>
+</tr>
+</tbody>
+</table></div>
+<p>A scalar is one of:</p>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Written as</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"..."</code></td>
+<td>A string, with JSON escapes only (RFC 8259)</td>
+</tr>
+<tr>
+<td><code>'...'</code></td>
+<td>A string; <code>''</code> is a quote</td>
+</tr>
+<tr>
+<td>empty, <code>~</code>, <code>null</code>, <code>Null</code>,
+<code>NULL</code></td>
+<td>null</td>
+</tr>
+<tr>
+<td><code>true</code>, <code>True</code>, <code>TRUE</code>,
+<code>false</code>, <code>False</code>, <code>FALSE</code></td>
+<td>boolean</td>
+</tr>
+<tr>
+<td>text matching the number grammar (§5)</td>
+<td>number</td>
+</tr>
+<tr>
+<td><code>[[...]]</code> with no comma</td>
+<td>the string <code>[[...]]</code> (a bare wikilink; YAML would misread
+it)</td>
+</tr>
+<tr>
+<td>anything else, with a trailing <code> #comment</code> removed</td>
+<td>a string</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bare text that YAML reads as a number but PKF's grammar does not
+(<code>1e3</code>, <code>0x1F</code>, <code>+5</code>, <code>.5</code>,
+<code>01234</code>) is a <strong>string</strong> in PKF. The canonical
+form quotes it, so YAML readers agree with PKF on canonical files.</p>
+<p><strong>Headers written by Obsidian.</strong> On every write,
+Obsidian rewrites the whole header:</p>
+<ul>
+<li>flow lists become block lists;</li>
+<li>quotes are dropped or changed;</li>
+<li><code>12.50</code> becomes <code>12.5</code>;</li>
+<li>comments are dropped.</li>
+</ul>
+<p>Every header Obsidian 1.14 wrote in the test parsed under this
+grammar. Formatting-only rewrites leave the content hash unchanged
+(§7).</p>
+<p><strong>Characters.</strong> No result may depend on a Unicode
+version or on a programming language's regex flavour:</p>
+<ul>
+<li>whitespace is space and tab only, and trimming removes only
+these;</li>
+<li>digits are <code>0</code>–<code>9</code>;</li>
+<li>case-insensitive comparisons are ASCII-only;</li>
+<li>one byte-order mark at the start of the file is removed; anywhere
+else it is an ordinary character.</li>
+</ul>
+<p>The Python and JavaScript codecs disagreed on 9,137 of 146,885 random
+documents until these rules were fixed. The causes were Unicode
+whitespace, <code>\d</code> matching Arabic-Indic digits,
+<code>re.I</code> folding <code>ſ</code> to <code>s</code>, and lone
+carriage returns. With the rules applied they disagree on none.</p>
+<p>These are <strong>errors</strong>:</p>
+<ul>
+<li>no header, or an unclosed header;</li>
+<li>a duplicate key, or a key outside the key grammar;</li>
+<li>an indented line that is not a list item (a nested map);</li>
+<li>a nested list, or a null list item;</li>
+<li>a double-quoted string with non-JSON escapes, or one whose escapes
+produce a lone surrogate;</li>
+<li>a value starting with <code>{ &amp; * ! | &gt; % @</code> or a
+backtick;</li>
+<li><strong>a raw control character</strong> (U+0000–U+0008,
+U+000A–U+001F, U+007F) in a header line, which includes a lone carriage
+return.</li>
+</ul>
+<p>A reader MUST NOT guess at an erroneous record. It reports it and
+leaves it untouched.</p>
+<h3 id="62-body">6.2 Body</h3>
+<p>Everything after the closing <code>---</code> line. A byte-order mark
+and CRLF line endings are accepted.</p>
+<p><strong>Fenced code blocks are opaque.</strong> A fence opens with
+three or more backticks or tildes, indented by at most three spaces, and
+closes with at least as many of the same character. Inside it, nothing
+counts:</p>
+<ul>
+<li>headings do not start sections;</li>
+<li><code> ^id</code> endings are not anchors;</li>
+<li><code>[[...]]</code> is not a link;</li>
+<li><code>## Name</code> does not end a sealed section.</li>
+</ul>
+<p>Extracted text goes inside a fence (§16), so OCR text that contains
+<code># </code> or <code>^t0001</code> cannot create phantom headings or
+anchors. Three readers in the prototype had this bug; it was found by
+the extraction test.</p>
+<h2 id="7-canonical-form-content-hash-revision">7. Canonical form,
+content hash, revision</h2>
+<p>Every implementation produces the same bytes for the same record. The
+canonical form depends only on the record, <strong>never on its type
+contract</strong>, so editing a contract never changes a hash.</p>
+<ol type="1">
+<li>UTF-8, no byte-order mark, LF line endings.</li>
+<li><code>---</code>, then one line per key, then <code>---</code>.</li>
+<li><strong>Key order</strong>: <code>type</code>, <code>id</code>,
+<code>title</code>, <code>kind</code>, <code>status</code> (those
+present), then every other key in ascending code-point order.</li>
+<li><strong>Values</strong>:
+<ul>
+<li>null is written as <code>key:</code> with nothing after the
+colon;</li>
+<li>booleans as <code>true</code> and <code>false</code>;</li>
+<li>numbers in shortest exact form: no exponent, no leading
+<code>+</code>, no trailing fractional zeros, no <code>.</code> without
+digits, <code>0</code> for negative zero;</li>
+<li>lists as flow lists <code>[a, b]</code>, with an empty list written
+<code>[]</code>;</li>
+<li>a string is written bare when all of these hold, and otherwise in
+JSON double quotes with minimal escaping (<code>\"</code>,
+<code>\\</code>, <code>\b \f \n \r \t</code>, <code>\u00XX</code>
+lowercase for other control characters, including <code>\u007f</code>):
+<ul>
+<li>it is non-empty, without leading or trailing whitespace, and has no
+control characters;</li>
+<li>either it matches the date or datetime form, or it contains none of
+<code>: # [ ] { } , &amp; * ! | &gt; ' " % @ `</code>, does not start
+with <code>-</code> or <code>?</code>, and is not something a YAML 1.1
+or 1.2 reader would type: numbers in any YAML form,
+<code>true false yes no on off y n null ~</code> in any case,
+<code>.inf</code>, <code>.nan</code>.</li>
+</ul></li>
+</ul></li>
+<li>If the body is non-empty after normalising: one blank line, then the
+body with leading blank lines removed, trailing newlines reduced to
+exactly one, and everything else <strong>byte for byte</strong>. There
+is no Unicode normalisation: <code>é</code> and <code>e</code> +
+combining accent stay different.</li>
+</ol>
+<ul>
+<li><strong>Content hash</strong>: lowercase hex SHA-256 of the
+canonical form.</li>
+<li><strong>Revision</strong>: SHA-256 of
+<code>slug + "\n" + content hash</code>. It changes when the content or
+the name changes, and it is what the engine's concurrency checks
+compare.</li>
+</ul>
+<p>Writers MUST write canonical form. Readers MUST accept any valid form
+(§6.1).</p>
+<p>Other writers produce non-canonical bytes; Obsidian does on every
+save. An engine MUST treat "same content hash, different bytes" as no
+change. It MUST NOT rewrite a file only to restore canonical bytes,
+because that fights the user's editor and Obsidian, and creates sync
+churn.</p>
+<h2 id="8-the-table-encoding">8. The table encoding</h2>
+<p>Records of a type whose contract says <code>storage: table</code> are
+rows in <code>vault.sqlite</code>, a SQLite 3 database at the vault
+root.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> pkf_meta(<span class="kw">key</span> TEXT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>, <span class="fu">value</span> TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>);   <span class="co">-- format, encoding version</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> records(</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">id</span>     TEXT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  slug   TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,                 <span class="co">-- unique, case-insensitive</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  path   TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,                 <span class="co">-- the path the record would have as a file (§9.3)</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">header</span> TEXT <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">CHECK</span> (json_valid(<span class="kw">header</span>)),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="kw">body</span>   TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,                 <span class="co">-- the canonical body (§7 step 5)</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  rev    TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,                 <span class="co">-- the revision (§7), written by the engine</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  dirty  <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">1</span>,    <span class="co">-- 1 = changed outside the engine</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">type</span>   TEXT <span class="kw">GENERATED</span> ALWAYS <span class="kw">AS</span> (json_extract(<span class="kw">header</span>, <span class="st">&#39;$.type&#39;</span>))   VIRTUAL,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  title  TEXT <span class="kw">GENERATED</span> ALWAYS <span class="kw">AS</span> (json_extract(<span class="kw">header</span>, <span class="st">&#39;$.title&#39;</span>))  VIRTUAL,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  kind   TEXT <span class="kw">GENERATED</span> ALWAYS <span class="kw">AS</span> (json_extract(<span class="kw">header</span>, <span class="st">&#39;$.kind&#39;</span>))   VIRTUAL,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  status TEXT <span class="kw">GENERATED</span> ALWAYS <span class="kw">AS</span> (json_extract(<span class="kw">header</span>, <span class="st">&#39;$.status&#39;</span>)) VIRTUAL);</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">UNIQUE</span> <span class="kw">INDEX</span> records_slug <span class="kw">ON</span> records(slug COLLATE NOCASE);</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TRIGGER</span> records_external <span class="kw">AFTER</span> <span class="kw">UPDATE</span> <span class="kw">OF</span> <span class="kw">header</span>, <span class="kw">body</span> <span class="kw">ON</span> records</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">WHEN</span> <span class="kw">NEW</span>.rev <span class="op">=</span> <span class="kw">OLD</span>.rev <span class="cf">BEGIN</span> <span class="kw">UPDATE</span> records <span class="kw">SET</span> dirty <span class="op">=</span> <span class="dv">1</span> <span class="kw">WHERE</span> <span class="kw">id</span> <span class="op">=</span> <span class="kw">NEW</span>.<span class="kw">id</span>; <span class="cf">END</span>;</span></code></pre></div>
+<ul>
+<li><code>header</code> is a JSON object with keys in canonical order
+and values as in §5: numbers are JSON numbers holding the exact decimal
+text, and dates are strings.</li>
+<li>A record read from a row and written as a file yields the canonical
+form; a file written as a row and read back yields the same canonical
+form. <strong>The content hash is the same in both encodings.</strong>
+This is tested on every vector and on 20,000 records both ways.</li>
+<li>Columns derived from the header are <strong>generated</strong>, so
+they cannot go stale. Links are not stored: the engine derives them (one
+truth).</li>
+<li><strong>Edits from other tools are allowed and are checked like a
+hand-edited file.</strong> A row inserted or updated without the engine
+has <code>dirty = 1</code> (the default, or the trigger), or a
+<code>rev</code> that does not match its content. The engine
+re-validates it, re-indexes it, and refuses any change planned against
+the old revision.</li>
+<li>Implementations MAY create read-only typed views (one per type, one
+column per declared property). Views are derived.</li>
+<li>Owned files stay files at the record's <code>path</code> (§11).
+Moving a type between encodings never touches them.</li>
+</ul>
+<h2 id="9-types">9. Types</h2>
+<p>A type is a record at <code>types/&lt;name&gt;.md</code> with
+<code>type: type</code>, in two halves: a <strong>syntactic
+contract</strong> (the header, which programs check) and a
+<strong>semantic contract</strong> (the body, which explains to people
+and agents what the type means). The body's <code>## Template</code>
+section is the starting body for a new record.</p>
+<h3 id="91-syntactic-contract">9.1 Syntactic contract</h3>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">type</span><span class="kw">:</span><span class="at"> type</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">id</span><span class="kw">:</span><span class="at"> pk_2b7e1f0c9a4d3e6f8a1b</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> source</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">collection</span><span class="kw">:</span><span class="at"> sources</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">path</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{kind}/{created:yyyy}/{slug}&quot;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="fu">storage</span><span class="kw">:</span><span class="at"> files</span><span class="co">                     # files | table</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">statuses</span><span class="kw">:</span><span class="at"> </span><span class="kw">[]</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="fu">kinds</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">article</span><span class="kw">,</span><span class="at"> post</span><span class="kw">,</span><span class="at"> image</span><span class="kw">,</span><span class="at"> video</span><span class="kw">,</span><span class="at"> pdf</span><span class="kw">,</span><span class="at"> product</span><span class="kw">,</span><span class="at"> recording</span><span class="kw">,</span><span class="at"> bookmark</span><span class="kw">]</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu">required</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">title</span><span class="kw">,</span><span class="at"> kind</span><span class="kw">,</span><span class="at"> captured</span><span class="kw">]</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="fu">properties</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;origin: url&quot;</span><span class="kw">,</span><span class="at"> </span><span class="st">&quot;captured: date&quot;</span><span class="kw">,</span><span class="at"> </span><span class="st">&quot;file: file&quot;</span><span class="kw">,</span><span class="at"> </span><span class="st">&quot;price: number @product&quot;</span><span class="kw">,</span><span class="at"> </span><span class="st">&quot;projects: links(project)&quot;</span><span class="kw">]</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="fu">append_only</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">Highlights</span><span class="kw">]</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="fu">suffixes</span><span class="kw">:</span><span class="at"> </span><span class="kw">[]</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code>, <code>collection</code></td>
+<td>The type's name and its collection folder</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>Where a record goes inside the collection (§9.3)</td>
+</tr>
+<tr>
+<td><code>storage</code></td>
+<td><code>files</code> (default) or <code>table</code>. Not allowed for
+<code>type</code>, <code>vault</code> and <code>map</code></td>
+</tr>
+<tr>
+<td><code>statuses</code>, <code>kinds</code></td>
+<td>Allowed <code>status</code> and <code>kind</code> values; a kind
+shares the whole contract</td>
+</tr>
+<tr>
+<td><code>required</code></td>
+<td>Properties every record MUST have; <code>name@kind</code> requires
+it only for that kind</td>
+</tr>
+<tr>
+<td><code>properties</code></td>
+<td><code>"name: datatype"</code>, optionally <code>@kind1,kind2</code>
+to allow it only for those kinds</td>
+</tr>
+<tr>
+<td><code>append_only</code></td>
+<td>Body sections whose lines are only ever added (§18)</td>
+</tr>
+<tr>
+<td><code>suffixes</code></td>
+<td>Dotted suffixes allowed in slugs, for files that plugins name
+(<code>excalidraw</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Profiles add contract keys of their own (<code>sealed</code>,
+<code>derived</code>, <code>max_words</code>,
+<code>volatility</code>).</p>
+<h3 id="92-datatypes">9.2 Datatypes</h3>
+<p><code>text</code>, <code>number</code>, <code>boolean</code>,
+<code>date</code>, <code>datetime</code>, <code>url</code>,
+<code>enum(a, b, …)</code>, <code>link(type)</code>,
+<code>links(type)</code>, <code>file</code> (a link to an asset),
+<code>list</code> (of text). <code>type</code> MAY be <code>any</code>.
+Datatypes <strong>validate</strong>: they never change how a value is
+stored or hashed. A <code>text</code> property accepts any scalar.</p>
+<ul>
+<li>A <code>number</code> property accepts a number, or a quoted string
+whose text matches the number grammar and is not portable (§5).</li>
+<li>Any other quoted string in a <code>number</code> property is a
+validation error, and the string is kept.</li>
+<li>A <code>datetime</code> with a zone is compared as text by
+Obsidian's Bases, which also shifts it to local time for display.
+Contracts that need time ordering SHOULD use <code>date</code>, or a
+<code>datetime</code> in UTC with <code>Z</code>.</li>
+</ul>
+<h3 id="93-paths">9.3 Paths</h3>
+<p>A record's path is <code>&lt;collection&gt;/&lt;path&gt;.md</code>,
+with placeholders filled from the record: <code>{slug}</code>,
+<code>{kind}</code>, <code>{created:yyyy}</code>,
+<code>{created:mm}</code>, <code>{created:date}</code>, and
+<code>{&lt;property&gt;}</code> for a single-valued property that never
+changes. A package type's path ends in its fixed main file, e.g.
+<code>{slug}/SKILL</code>; its slug is the folder name. Rows keep the
+path they would have as files.</p>
+<h3 id="94-when-a-new-type-is-justified">9.4 When a new type is
+justified</h3>
+<p>A new type is justified only when its records need a different
+lifecycle, storage or treatment. Different fields alone are a kind with
+kind-scoped properties.</p>
+<h2 id="10-identity-and-links">10. Identity and links</h2>
+<h3 id="101-slugs">10.1 Slugs</h3>
+<p>A slug is lowercase ASCII letters, digits and hyphens, 1 to 80
+characters, optionally followed by one dotted suffix that its type lists
+(<code>system-sketch.excalidraw</code>).</p>
+<ul>
+<li>Slugs are unique across the whole vault, in both encodings, compared
+case-insensitively.</li>
+<li><strong>An alias reserves its slug.</strong> No other record may
+take a slug that is any record's alias.</li>
+<li>A slug MUST NOT equal a reserved name, a type name or a collection
+name, except that type's own contract and that collection's map.</li>
+</ul>
+<h3 id="102-links">10.2 Links</h3>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[[slug]]</code>, <code>[[slug|label]]</code></td>
+<td>A record</td>
+</tr>
+<tr>
+<td><code>[[slug#Heading]]</code></td>
+<td>A heading in it</td>
+</tr>
+<tr>
+<td><code>[[slug#^id]]</code></td>
+<td>The line or block ending in <code> ^id</code> (an Obsidian block
+reference)</td>
+</tr>
+<tr>
+<td><code>[[folder/MAIN]]</code></td>
+<td>The main file of a package</td>
+</tr>
+<tr>
+<td><code>[[name.ext]]</code>, <code>![[name.ext]]</code></td>
+<td>An asset (§11), linked or embedded</td>
+</tr>
+</tbody>
+</table></div>
+<p>| <code>[text](note.md)</code>, <code>[text](../dir/note.md)</code> |
+A record, by relative path (Markdown link) |</p>
+<ul>
+<li><p><strong>Resolution is Obsidian's</strong>, and the conformance
+fixtures are produced by running the Obsidian CLI over them (§20).</p>
+<ul>
+<li>A link matches a file by name, and a qualified path selects among
+same-named files.</li>
+<li>Because slugs and asset names are unique, every link in a conformant
+vault has exactly one target.</li>
+<li>Package main files, which share a name, are always written with
+their folder.</li>
+<li>A record stored as a row resolves exactly as its file would.</li>
+<li>In a non-conformant vault with duplicate names, the engine picks the
+target Obsidian picks and reports <code>ambiguous-name</code>. The
+oracle showed that Obsidian prefers the same-named file in the linking
+record's own folder.</li>
+</ul></li>
+<li><p><strong>What counts as a link,</strong> as Obsidian counts
+it:</p>
+<ul>
+<li>wikilinks and embeds in the body;</li>
+<li>Markdown links to <code>.md</code> files and to assets;</li>
+<li>header values that are exactly a wikilink
+(<code>source: "[[x]]"</code>,
+<code>related: ["[[a]]", "[[b]]"]</code>).</li>
+</ul>
+<p>A link to a missing heading or block still links the record. It is
+reported as <code>broken-heading</code> or
+<code>broken-anchor</code>.</p></li>
+<li><p>Text in code spans and fenced code is not a link (§6.2). A link
+in the body is a mention; a link-valued property is a typed relation,
+stored on one side only (the side with a single natural owner). Inverses
+are derived.</p></li>
+</ul>
+<h3 id="103-renames-deletion-and-ambiguity">10.3 Renames, deletion and
+ambiguity</h3>
+<ul>
+<li>A rename keeps <code>id</code>, adds the former slug to
+<code>aliases</code>, moves the record's twins with it (§11), and
+<strong>rewrites every link to it</strong>: in bodies, in header values,
+in canvas file nodes and text nodes, in Excalidraw
+<code>## Text Elements</code>, and in <code>.base</code> files and
+<code>base</code> blocks.
+<ul>
+<li>Obsidian rewrites all of these except <code>.base</code> files. The
+engine fixes those, including after a rename made in Obsidian.</li>
+<li>Aliases are a fallback for links from outside the vault (agents,
+imports, other apps). The engine resolves <code>[[old-slug]]</code>
+through an alias and reports it as <code>stale-link</code>. Obsidian
+shows such a link as unresolved, which is why rewriting is the
+rule.</li>
+<li>An alias is never reused (§10.1).</li>
+</ul></li>
+<li><strong>A record that other records cite in evidence, or link by
+relation, is not deleted.</strong> It is superseded or archived
+(status), so no link ever comes to point at a different record.</li>
+<li>When two copies of a vault each created a record with the same slug
+(§18), neither copy guesses. Links to that slug are
+<strong>ambiguous</strong>: they are reported with both candidates until
+one record is renamed.</li>
+</ul>
+<h2 id="11-assets">11. Assets</h2>
+<p>An asset is a non-Markdown file inside the vault. Assets are not
+records.</p>
+<ul>
+<li><strong>Names are unique</strong> across the vault, like slugs. A
+link with a file extension other than <code>.md</code> resolves to an
+asset by name.</li>
+<li><strong>Twins.</strong> An asset a record owns sits next to the
+record's path, named <code>&lt;slug&gt;.&lt;ext&gt;</code> or
+<code>&lt;slug&gt;-&lt;n&gt;.&lt;ext&gt;</code>. It stays there
+whichever encoding the record uses. Renaming the record renames its
+twins and rewrites every link to them. Unowned assets live in
+<code>attachments/</code>.</li>
+<li><strong>Properties</strong>: <code>file</code> (datatype
+<code>file</code>, the record's main asset), <code>media_type</code>
+(IANA), <code>bytes</code>.</li>
+<li><strong>Parts.</strong> An asset in a format whose links the vault
+understands contributes links to its record. Core names one:
+<strong>JSON Canvas 1.0</strong> (<code>.canvas</code>).
+<ul>
+<li>Its file nodes and the wikilinks in its text nodes are links of the
+record that owns the canvas. Obsidian counts them as backlinks too
+(tested).</li>
+<li>A canvas is compared, hashed for change detection and merged as
+<strong>parsed JSON</strong>, with nodes and edges keyed by
+<code>id</code>, never as bytes. Obsidian reformats the file and
+reorders nodes on every save. It keeps unknown keys, at node level and
+at the top level, so <code>pk</code>-prefixed keys may carry engine
+data.</li>
+<li>Other formats (tldraw, Excalidraw JSON, SQLite schemas, EPUB) MAY be
+read by engine modules; their links are then reported the same way.</li>
+</ul></li>
+</ul>
+<h2 id="12-provenance-and-sensitivity">12. Provenance and
+sensitivity</h2>
+<p>An actor is <code>human:&lt;id&gt;</code>,
+<code>agent:&lt;name&gt;</code> (e.g.
+<code>agent:claude-fable-5.2</code>) or <code>process:&lt;id&gt;</code>.
+<code>author</code> names who wrote a record; <code>verified_by</code>
+(list) and <code>verified_at</code> record checks. Trust is derived: no
+verifier means unverified; only <code>agent:</code> or
+<code>process:</code> verifiers mean machine-checked; any
+<code>human:</code> verifier means human-reviewed.</p>
+<p><code>sensitivity: private</code> on a record, or on a type contract
+(which then applies to all its records), means no program may send the
+record's content to a service outside the machine.</p>
+<h2 id="13-external-identity">13. External identity</h2>
+<p><code>external_ids: ["gmail:18c2f…", "x:1795…"]</code>. Within one
+vault, a <code>system:id</code> pair belongs to at most one record.
+Connectors use it to update a record instead of creating a
+duplicate.</p>
+<h2 id="14-conformance">14. Conformance</h2>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>A vault conforms when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Core</strong></td>
+<td>The manifest exists with <code>format</code> and <code>id</code>.
+Every record parses (§6, §8), has <code>type</code> and a unique
+<code>id</code>, and has a unique, valid slug. No record exists in both
+encodings</td>
+</tr>
+<tr>
+<td><strong>Typed</strong></td>
+<td>Core, plus: every type has a contract; required properties are
+present; statuses, kinds, datatypes and kind scopes match; records sit
+at their computed paths and in their declared encoding; every link
+resolves unambiguously; every twin and <code>file</code> link resolves;
+every number is portable (§5); every name is NFC (§3)</td>
+</tr>
+<tr>
+<td><strong>Profile</strong></td>
+<td>Typed, plus the rules of each profile the manifest lists</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bootstrap: <code>vault.md</code>, <code>Home.md</code> and the
+contracts are exempt from the computed-path rule. Contracts themselves
+are checked against the built-in <code>type</code> contract.</p>
+<p>A reader MUST NOT reject a vault for unknown properties, unknown
+types or broken links; it reports them. A reader without SQLite reads
+every file-encoded collection and reports table-encoded ones as
+unavailable, not invalid.</p>
+<hr />
+<h1 id="part-ii--profiles">Part II — Profiles</h1>
+<h2 id="15-profile-knowledge">15. Profile <code>knowledge</code></h2>
+<p><strong>Notes.</strong> A note holds one idea, and its title states
+the idea as a sentence. Its body has three parts:</p>
+<ol type="1">
+<li><strong>Current text</strong>: everything before the first
+<code>## </code>. It is rewritten in place and MUST NOT exceed the
+contract's <code>max_words</code>.</li>
+<li><strong><code>## Evidence</code></strong>: append-only, one line per
+source: <code>- YYYY-MM-DD · [[slug#Heading]] · what it shows</code>.
+The link MUST name a heading or block (<code>#^id</code>) that exists. A
+writer MUST NOT edit or remove an evidence line. A note SHOULD have at
+least one.</li>
+<li><strong><code>## Related</code></strong>: links in sentences.</li>
+</ol>
+<p>Note kinds are <code>concept</code>, <code>fact</code>,
+<code>trend</code>, <code>howto</code> and <code>question</code>.</p>
+<p><strong>Reports</strong> are long documents kept whole, with status
+<code>snapshot</code> once they are no longer maintained.
+<strong>Supersession</strong>: <code>status: superseded</code> plus
+<code>superseded_by: "[[slug]]"</code>. The record is kept.</p>
+<p><strong>Freshness.</strong> <code>checked</code> (date) and
+<code>volatility</code>. The profile's default windows are
+<code>stable</code> (never due), <code>slow</code> 365 days,
+<code>medium</code> 180, <code>fast</code> 90 and <code>live</code> 30.
+A contract MAY override them. A record is due when <code>checked</code>
+plus its window is on or before today; <code>snapshot</code> and
+<code>superseded</code> records are never due.</p>
+<p><strong>Maps.</strong> Records whose job is to link, of these
+kinds:</p>
+<ul>
+<li><p><code>home</code>: <code>Home.md</code>;</p></li>
+<li><p><code>collection</code>: introduces a collection;</p></li>
+<li><p><code>topic</code>: links a subject's records in
+sentences;</p></li>
+<li><p><code>space</code>: a saved view, a <code>```base</code> block in
+Obsidian's Bases syntax. Implementations evaluate the subset listed in
+the conformance suite and report filters outside it. The portable subset
+is limited to these values:</p>
+<ul>
+<li>strings;</li>
+<li>portable numbers;</li>
+<li>booleans;</li>
+<li>bare dates;</li>
+<li>lists of these.</li>
+</ul>
+<p>The subset also has these limits:</p>
+<ul>
+<li>It excludes <code>_open/</code>
+(<code>!file.inFolder("_open")</code>).</li>
+<li>Datetimes compare as text.</li>
+<li>Bases rows are files only (the plugin API's rows carry a
+<code>TFile</code>). So a saved view over a table collection is
+evaluated by the engine and shown by the plainkeep plugin, never by
+Bases.</li>
+</ul></li>
+</ul>
+<p>A note SHOULD be linked from at least one topic map.</p>
+<p><strong>Tags</strong> SHOULD NOT encode what the format already
+encodes: type, status, kind or project. Tags written by plugins are
+exempt.</p>
+<h2 id="16-profile-media">16. Profile <code>media</code></h2>
+<p><strong>Sealed sections.</strong> A record that keeps something
+captured has <code>sealed: [Content]</code> (the sections it seals, in
+order) and <code>sha256</code>, the <strong>seal</strong>:</p>
+<pre><code>for each name in `sealed`:  part = name + &quot;\n&quot; + text
+  text = the section&#39;s text (lines after its &quot;## name&quot; heading up to the next level-1 or level-2 heading, trimmed),
+         or the marker &quot;\0absent&quot; if the section is missing,
+         with every link to an asset inside it ([[x.ext]], ![[x.ext]]) replaced by [[sha256:&lt;file hash&gt;]]
+         when the asset resolves
+seal = sha256( parts joined by &quot;\n\0\n&quot; )</code></pre>
+<p>Renaming a file keeps the seal. Replacing the file's bytes, editing
+the text, or deleting a sealed section breaks it. Sections not named
+(<code>Notes</code>, <code>Highlights</code>) are free. Fenced blocks
+inside a sealed section belong to it, including any <code>## </code>
+lines inside them (§6.2).</p>
+<p><strong>Seal only what was captured or accepted, never what a program
+extracted.</strong> A seal pins exact bytes, and extraction output
+depends on the engine, the model and the version:</p>
+<ul>
+<li>Every extractor tested gave identical bytes when rerun (134 of 134
+pairs).</li>
+<li>Different engines, models or versions gave different bytes. Vision
+and tesseract agreed on 0 of 15 inputs, and whisper turbo and small on 4
+of 16.</li>
+</ul>
+<p>So a sealed machine transcript stops verifying the first time it is
+re-extracted. Sealable sections are text captured as it was (an article
+snapshot, a platform's own captions) and a transcript a person has
+accepted.</p>
+<p><strong>Captured and working files.</strong> <code>file_sha256</code>
+(the SHA-256 of the bytes) seals a captured original, such as a photo,
+PDF or recording. A working file (canvas, drawing, database) has none,
+because it is meant to change.</p>
+<p><strong>Derived data.</strong> A contract's
+<code>derived: [colors, duration, "## Text", "## Transcript"]</code>
+names properties and sections that a process writes from the record's
+files and may rewrite. Derived text is written inside a fenced
+<code>text</code> block, with a longer fence if the text contains
+one.</p>
+<p><strong>Provenance of derived text</strong>, as flat header keys:</p>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>extracted_by</code></td>
+<td>Extractor name and version; for Apple frameworks, the OS
+version</td>
+</tr>
+<tr>
+<td><code>extractor_model</code></td>
+<td>Model name</td>
+</tr>
+<tr>
+<td><code>extractor_digest</code></td>
+<td>The model file's SHA-256, or the ollama digest, or the tesseract
+data hashes</td>
+</tr>
+<tr>
+<td><code>extractor_params</code></td>
+<td>Temperature, seed, <code>route=text-layer|ocr</code>, language
+mode</td>
+</tr>
+<tr>
+<td><code>extracted_at</code></td>
+<td>Datetime</td>
+</tr>
+<tr>
+<td><code>text_language</code></td>
+<td>BCP 47 language of the derived text</td>
+</tr>
+<tr>
+<td><code>text_confidence</code></td>
+<td>Optional, 0 to 1</td>
+</tr>
+<tr>
+<td><code>extracted_sha256</code></td>
+<td>SHA-256 of the derived section as written</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Re-extraction.</strong> If the section still hashes to
+<code>extracted_sha256</code>, a new extraction may replace it and its
+provenance keys. If it does not, a person has edited it: the new text is
+written beside it as <code>## Transcript (&lt;extractor&gt;)</code>, and
+the edited section is kept.</p>
+<p><strong>Kinds of source</strong>: <code>bookmark</code>,
+<code>article</code>, <code>post</code>, <code>image</code>,
+<code>video</code>, <code>pdf</code>, <code>product</code>,
+<code>recording</code>.</p>
+<p><strong>Transcripts.</strong> Transcript lines carry their time and
+an anchor: <code>- [00:01:12] **Anna:** … ^t0072</code>.</p>
+<ul>
+<li>The anchor is <code>t</code> plus the start second, at least 4
+digits, with more allowed past 2.8 hours.</li>
+<li>A second line starting in the same second takes a letter suffix
+(<code>^t0072b</code>).</li>
+<li>One line is one recogniser segment: whisper's segments averaged 11.5
+s on a 10-minute talk.</li>
+<li>Speaker labels are optional. None of the tested engines produced
+them reliably.</li>
+<li>Word timings are engine data in <code>.pk/</code>, not vault
+content.</li>
+</ul>
+<p><strong>PDF pages</strong> are <code>### Page N</code> headings,
+linked as <code>[[doc#Page 2]]</code>.</p>
+<p><strong>Excalidraw drawings</strong> are records named
+<code>&lt;slug&gt;.excalidraw.md</code> (suffix <code>excalidraw</code>,
+§10.1). The record's own header and sections come first, then the
+plugin's sections. Saving through Excalidraw 2.29.4 behaves as follows
+(tested):</p>
+<ul>
+<li>The header stays byte-identical, and the record's own sections,
+anchors and seal survive.</li>
+<li>The plugin adds a level-1 <code># Excalidraw Data</code> heading,
+which ends any section before it.</li>
+<li>It may compress the scene and drop the final newline.</li>
+<li>Links on the drawing are written as plain wikilinks under
+<code>## Text Elements</code>, so a reader needs no Excalidraw parser to
+see them.</li>
+</ul>
+<h2 id="17-profile-work">17. Profile <code>work</code></h2>
+<p><strong>Tasks</strong>: statuses
+<code>inbox active waiting done dropped</code>; properties
+<code>projects: links(project)</code>, <code>parent: link(task)</code>,
+<code>due: date</code>, <code>priority: enum(low, normal, high)</code>,
+and <code>repeat</code> (RFC 5545 RRULE). <code>## Log</code> is
+append-only.</p>
+<p><strong>Projects</strong> have kinds <code>project</code> and
+<code>area</code>.</p>
+<p><strong>Workflows</strong> declare <code>schedule</code>
+(<code>hourly</code>, <code>daily HH:MM</code>,
+<code>weekly &lt;day&gt; HH:MM</code>) and <code>steps</code>; which
+steps exist is the engine's business.</p>
+<p><strong>The journal</strong>: <code>journal/</code> holds
+<code>entry</code> records of kinds <code>day</code> and
+<code>week</code>. A program that changes the vault SHOULD append
+<code>- HH:MM &lt;operation&gt; | [[slug]] | detail</code> to the day's
+entry. A deletion's line MUST include the record's id
+(<code>… | id=pk_…</code>), so deletions survive in the vault itself
+(§18).</p>
+<h2 id="18-profile-replication">18. Profile
+<code>replication</code></h2>
+<p>Copies of a vault (two machines, a phone, a server) converge on the
+same records. This profile fixes <strong>what</strong> copies agree on.
+How they exchange changes is the engine's.</p>
+<p><strong>Identity.</strong> Records are identified by <code>id</code>
+across copies. A path or slug change with the same id is a rename.</p>
+<p><strong>Changes and dots.</strong> Every change to a record carries a
+<strong>dot</strong>, <code>(session, counter)</code>, and
+<strong>deletions are changes</strong>: a delete takes a dot like any
+edit.</p>
+<ul>
+<li>A session id is drawn from a random source on every engine start. It
+is never derived from anything a backup could restore.</li>
+<li>Counters start at 1 in each session.</li>
+<li>Without a fresh session, a copy restored from a backup reuses dots.
+When a reused dot meets a different value for the same field, it is
+detected and refused (<code>dot-reused</code>). When it names a
+different record, it is invisible to version vectors, and data is lost
+silently. Both were observed between two real machines.</li>
+</ul>
+<p><strong>How concurrent values combine.</strong> Each record behaves
+as a set of registers. Two changes are <em>concurrent</em> when neither
+copy had seen the other. Combining is order-independent: any copies that
+have seen the same changes show the same records.</p>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Combines as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Each header key</td>
+<td>Keeps every concurrent value; a later write that saw them replaces
+them all</td>
+</tr>
+<tr>
+<td>The body</td>
+<td>The same: concurrent bodies are all kept</td>
+</tr>
+<tr>
+<td>Each <code>append_only</code> section</td>
+<td>The union of lines, ordered by their leading date or time, then
+text</td>
+</tr>
+<tr>
+<td>Existence</td>
+<td>An edit wins over a concurrent deletion</td>
+</tr>
+<tr>
+<td>An owned file</td>
+<td>Its bytes behave like a body: concurrent versions are all kept</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What a copy shows</strong>, a pure function of those values,
+identical on every copy:</p>
+<ul>
+<li>A key with several values shows the greatest (by canonical
+rendering, then code point). The others are reported as a conflict on
+that key; nothing extra is written to the file.</li>
+<li>A body with several values shows the one whose SHA-256 is greatest
+at the record's path. Each other value appears as a <strong>conflict
+copy</strong>: a record at
+<code>&lt;slug&gt;--conflict-&lt;first 8 hex of its SHA-256&gt;</code>
+(the slug part cut to fit 80 characters) with
+<code>conflict_of: "[[slug]]"</code> and the id
+<code>&lt;id&gt;--&lt;same 8 hex&gt;</code>. Saving the main record or
+any copy resolves the conflict with that text; deleting a copy keeps the
+main.</li>
+<li>A file with several versions shows the same way:
+<code>&lt;name&gt;--conflict-&lt;hash8&gt;.&lt;ext&gt;</code>.</li>
+<li>Values are ordered by their canonical rendering (§7), so values of
+different datatypes and lists compare without error.</li>
+</ul>
+<p><strong>Deletions</strong> take a dot (above) and are also recorded
+in the journal (§17). A copy holding a record whose id was deleted,
+without a later edit, removes it.</p>
+<p><strong>Agreement check.</strong> After any exchange, two copies
+compare a digest of their state for the records exchanged. On a mismatch
+they exchange full state for those records. This heals the silent loss a
+reused session causes. Version vectors are kept per session as
+<strong>sets of counter ranges</strong>, not as a maximum, because a
+record's context holds only that record's dots.</p>
+<p><strong>The exchange folder</strong> <code>_sync/</code> lets copies
+converge through any file-sync service (iCloud, Dropbox, Syncthing,
+Obsidian Sync), and through a phone that cannot run the engine.</p>
+<ul>
+<li>Each copy writes only to its own folder,
+<code>_sync/&lt;session-or-replica-id&gt;/</code>. Each change batch is
+a new, immutable <strong>segment</strong> file:
+<code>&lt;counter-start&gt;-&lt;counter-end&gt;-&lt;hash8&gt;.pkj</code>.</li>
+<li>A segment is JSON lines: one line per change, holding the record id,
+dot, part and value.</li>
+<li>Its last line is a trailer
+<code>{"count": n, "sha256": "..."}</code>. A segment without a valid
+trailer is incomplete and is ignored until it is whole.</li>
+<li>Because no file is ever written by two copies, a file-sync service
+never has a conflict to resolve.</li>
+<li>Every copy applies the other copies' segments with the rules
+above.</li>
+<li>A snapshot segment may replace a copy's older segments once every
+known copy has acknowledged them, by writing
+<code>_sync/&lt;id&gt;/ack.json</code>.</li>
+</ul>
+<p>Files and services:</p>
+<ul>
+<li><code>vault.sqlite</code> is never synced as a file. Every file-sync
+service tested or researched (Obsidian Sync, iCloud, Syncthing) treats
+it as an opaque file: the last modified copy wins.</li>
+<li>Markdown records MAY still sync as files; the engine then sees the
+service's merge as an edit from outside.</li>
+<li>The <code>-wal</code> and <code>-shm</code> companions must never be
+separated from their database. An engine using <code>vault.sqlite</code>
+inside a file-synced folder keeps it in rollback-journal mode, a single
+file at rest.</li>
+</ul>
+<hr />
+<h1 id="part-iii--around-the-format">Part III — Around the format</h1>
+<h2 id="19-mappings">19. Mappings</h2>
+<ul>
+<li><strong>To OKF</strong>:
+<ul>
+<li><code>type</code> maps to <code>type</code>;</li>
+<li><code>verified_by</code> and <code>verified_at</code> map to
+<code>verified</code>;</li>
+<li>evidence lines map to <code>sources</code>;</li>
+<li>wikilinks become bundle-absolute Markdown links;</li>
+<li><code>checked</code> + <code>volatility</code> map to
+<code>stale_after</code>.</li>
+</ul></li>
+<li><strong>JSONL</strong>: one record per line,
+<code>{"header": {...}, "body": "...", "path": "..."}</code>, with the
+header as in §8 and lines sorted by <code>id</code>. This is the form
+for exports, backups and version history.</li>
+<li><strong>Bundles</strong>: a zip or SQLite Archive holding records as
+files plus their assets.</li>
+</ul>
+<h2 id="20-the-conformance-suite">20. The conformance suite</h2>
+<p>Shipped with the format and normative:</p>
+<ul>
+<li><code>vectors/codec.json</code>: header inputs with their canonical
+form, content hash and row JSON, plus inputs that MUST be rejected (34
+cases, 11 of them rejections). Python, JavaScript and Rust (native,
+WebAssembly and the Python binding) agree on all of them.</li>
+<li><strong>A generated differential corpus</strong>: 160,000 documents
+and 30,000 row forms from a seeded generator, judged by the reference
+implementation. Conformance means 0 disagreements on accept or reject,
+error kind, canonical bytes, hash, revision and row JSON. The
+hand-written vectors alone missed the character-rule differences (§6.1);
+the corpus found them.</li>
+<li><strong>Link-resolution fixtures produced by the Obsidian
+oracle</strong>: a fixture vault opened in the Obsidian app, with
+<code>obsidian-cli</code> reporting <code>links</code>,
+<code>backlinks</code>, <code>unresolved</code> and
+<code>base:query</code> results as JSON. An implementation must report
+the same graph (<code>proto/obsidian/</code>).</li>
+<li><strong>Obsidian write fixtures</strong>: headers as Obsidian
+re-serialises them on Properties, Bases and rename edits. Each must
+parse, and keep its content hash when only formatting changed.</li>
+<li>Seal vectors, the Bases subset, and replication histories with their
+expected materialisation, including the two-machine scenarios
+(<code>proto/sync2/</code>).</li>
+<li>Example vaults with their expected findings.</li>
+</ul>
+<h2 id="21-versioning">21. Versioning</h2>
+<p><code>&lt;major&gt;.&lt;minor&gt;</code> for Core and separately for
+each profile. Minor versions only add. A reader that does not know a
+minor version reads best-effort. <code>pkf_meta</code> in
+<code>vault.sqlite</code> records the encoding version
+(<code>table/1</code>).</p>
+<h2 id="22-changes-from-03">22. Changes from 0.3</h2>
+<p>All of these come from the <a
+href="https://claude.ai/artifact/Fjr7WHHfHXTbskYbdJTZN7">verification run</a>.</p>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Character rules: ASCII whitespace, digits and case; raw control
+characters and lone surrogates in a header are errors; DEL escaped</td>
+<td>Python and JavaScript codecs disagreed on 9,137 of 146,885 random
+documents; 0 after the rules</td>
+</tr>
+<tr>
+<td>Non-portable numbers (beyond 2^53, or more than 15 significant
+digits) MUST be quoted strings; <code>number</code> accepts them</td>
+<td>Obsidian corrupted <code>12345678901234567890</code> on a rename in
+records nobody opened</td>
+</tr>
+<tr>
+<td>Bare
+<code>yes</code>/<code>no</code>/<code>on</code>/<code>off</code> are
+strings; Obsidian's header rewrites are expected and are not
+changes</td>
+<td>Obsidian writes <code>yes: yes</code>; all 6 rewritten headers
+parsed, with hashes unchanged</td>
+</tr>
+<tr>
+<td>Engines never rewrite a file only to restore canonical bytes</td>
+<td>It fights the editor and Obsidian</td>
+</tr>
+<tr>
+<td>Fenced blocks are opaque</td>
+<td>OCR text with <code># </code> and <code>^t0001</code> created
+phantom headings and anchors in three readers</td>
+</tr>
+<tr>
+<td>Markdown links and header wikilinks count as links</td>
+<td>Obsidian counts both; the prototype did not (51 against 50
+edges)</td>
+</tr>
+<tr>
+<td>Renames rewrite links everywhere, including <code>.base</code>
+files; aliases are a fallback that reports <code>stale-link</code></td>
+<td>Obsidian leaves <code>[[old-slug]]</code> unresolved and does not
+update <code>.base</code> files</td>
+</tr>
+<tr>
+<td>Canvases compared and merged as parsed JSON keyed by node id</td>
+<td>Obsidian reformats and reorders on save, keeping unknown keys</td>
+</tr>
+<tr>
+<td>Excalidraw behaviour specified</td>
+<td>The plugin keeps the header and our sections, and adds
+<code># Excalidraw Data</code></td>
+</tr>
+<tr>
+<td>Portable Bases subset; <code>_open/</code> excluded; table
+collections never in Bases</td>
+<td>Bases sorts big integers wrongly, shifts <code>Z</code> datetimes,
+lists <code>_open/</code> files, and has file rows only</td>
+</tr>
+<tr>
+<td>Never seal derived text; provenance keys; re-extraction rule;
+transcript anchors</td>
+<td>Different extractors differ in their bytes; reruns of the same one
+are identical</td>
+</tr>
+<tr>
+<td>Deletions take dots; random sessions; version vectors as ranges;
+digest check after exchange</td>
+<td>Two-machine test: invisible deletes, silent loss with a reused
+session</td>
+</tr>
+<tr>
+<td>Values ordered by canonical rendering; conflict copies get
+<code>&lt;id&gt;--&lt;hash8&gt;</code></td>
+<td>List values and mixed types crashed the prototype</td>
+</tr>
+<tr>
+<td>NFC names</td>
+<td>An NFD name deleted a record's own file on APFS</td>
+</tr>
+<tr>
+<td>The exchange folder <code>_sync/</code> with immutable per-copy
+segments; <code>vault.sqlite</code> never synced as a file</td>
+<td>Obsidian Sync and iCloud keep the last modified copy, and iOS cannot
+rewrite a file atomically</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="changes-from-02-in-03">Changes from 0.2 (in 0.3)</h2>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core and profiles</td>
+<td>Rules 1-17 mixed serialization fixes with media and replication
+choices (review)</td>
+</tr>
+<tr>
+<td>A precise header grammar, errors listed</td>
+<td>"YAML restricted to flat keys" left ambiguous inputs (review)</td>
+</tr>
+<tr>
+<td>Canonical form independent of contracts; key order fixed then
+alphabetical</td>
+<td>A contract edit changed every hash (review)</td>
+</tr>
+<tr>
+<td>Exact decimal numbers; date-like strings; quoting rule covers YAML
+number and boolean forms</td>
+<td>Distinct integers collided through floats (review, reproduced)</td>
+</tr>
+<tr>
+<td>Revision = slug + content hash</td>
+<td>A rename kept the content hash (review)</td>
+</tr>
+<tr>
+<td>The table encoding, generated columns, dirty flag, links
+derived</td>
+<td>Database storage as a first-class encoding; stale denormalised
+columns (review)</td>
+</tr>
+<tr>
+<td><code>storage</code> per type; manifest, Home, types and maps always
+files</td>
+<td>Bootstrap without the database</td>
+</tr>
+<tr>
+<td>Assets, twins, <code>file</code> datatype, unique asset names, JSON
+Canvas part links</td>
+<td>Media fit test</td>
+</tr>
+<tr>
+<td>Kind-scoped properties, slug suffixes, block anchors</td>
+<td>Media fit test</td>
+</tr>
+<tr>
+<td>Seals name their sections in the record; file links inside them
+hashed by content; a missing section breaks the seal</td>
+<td>Rename broke seals; deleting a section evaded them (review,
+reproduced)</td>
+</tr>
+<tr>
+<td>Aliases reserve slugs; cited records are never deleted; slug
+collisions after merge are reported</td>
+<td>Links could silently retarget (review)</td>
+</tr>
+<tr>
+<td>Link resolution is Obsidian's; packages linked as
+<code>folder/MAIN</code></td>
+<td>Package links did not match Obsidian (review)</td>
+</tr>
+<tr>
+<td>Replication: register semantics, deterministic conflict copies,
+deletions in the journal</td>
+<td>"Each copy keeps its own version" let copies diverge (review)</td>
+</tr>
+<tr>
+<td>Evidence must name a heading or block</td>
+<td>Anchorless citations were accepted (review, reproduced)</td>
+</tr>
+<tr>
+<td><code>sensitivity</code>, <code>external_ids</code></td>
+<td>Module data grants; connectors (review)</td>
+</tr>
+<tr>
+<td>Manifest example says <code>0.3</code>; Core conformance requires
+<code>id</code></td>
+<td>0.2 contradicted itself (review)</td>
+</tr>
+<tr>
+<td>Tag rule is SHOULD NOT</td>
+<td>Plugins write tags</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="appendix-the-standard-type-library">Appendix: the standard type
+library</h2>
+<p>Shipped as profiles, optional to adopt:</p>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Types</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>knowledge</code></td>
+<td><code>note</code>, <code>report</code>, <code>map</code>,
+<code>source</code>, <code>capture</code>, <code>person</code>,
+<code>company</code>, <code>book</code>, <code>tool</code></td>
+</tr>
+<tr>
+<td><code>media</code></td>
+<td><code>drawing</code>, <code>canvas</code>, <code>dataset</code>,
+<code>meeting</code></td>
+</tr>
+<tr>
+<td><code>work</code></td>
+<td><code>task</code>, <code>project</code>, <code>entry</code>,
+<code>workflow</code>, <code>prompt</code>, <code>skill</code>,
+<code>agent</code>, <code>instruction</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A vault MAY add, rename or drop types; the format is the contract
+mechanism, not the list.</p>
+
+</article>
+<section id="pages">
+  <div class="sec-head"><h2>Pages</h2><p>Every page keeps its own link. The <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB">Design Map</a> lists every page and document.</p></div>
+  <nav class="pk-nav" aria-label="Related pages">
+    <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB"><small>Map</small><b>Plainkeep · Design Map</b></a>
+    <a href="https://claude.ai/artifact/QDhKkwp4cmQ76H1RbmvxGK"><small>Explained on</small><b>Page 13 · Format 0.4</b></a>
+    <div><small>Replaced by</small><b>PKF 0.5 · Plainkeep Format specification (spec/pkf-0.5.md)</b></div>
+    <a href="https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i"><small>Current format</small><b>Page 16 · Format 0.6</b></a>
+    <a class="cur" href="#top" aria-current="page"><small>This page</small><b>PKF 0.4 · Full text</b></a>
+  </nav>
+</section>
+</div>
+</div>

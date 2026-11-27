@@ -1,0 +1,434 @@
+{
+  "rusqlite+turso-default": {
+    "detail": [
+      {
+        "acked": 1500,
+        "errors": [
+          {},
+          null
+        ],
+        "lost_or_dup": false,
+        "open_error": "Locking error: Failed locking file '/private/tmp/claude-501/-Users-tamas-Documents-Persona",
+        "requested_total": 3000,
+        "sqlite3_first_line": "ok",
+        "sqlite3_integrity_ok": true,
+        "worker_panic": false
+      },
+      {
+        "acked": 1500,
+        "errors": [
+          {},
+          null
+        ],
+        "lost_or_dup": false,
+        "open_error": "Locking error: Failed locking file '/private/tmp/claude-501/-Users-tamas-Documents-Persona",
+        "requested_total": 3000,
+        "sqlite3_first_line": "ok",
+        "sqlite3_integrity_ok": true,
+        "worker_panic": false
+      },
+      {
+        "acked": 1500,
+        "errors": [
+          {},
+          null
+        ],
+        "lost_or_dup": false,
+        "open_error": "Locking error: Failed locking file '/private/tmp/claude-501/-Users-tamas-Documents-Persona",
+        "requested_total": 3000,
+        "sqlite3_first_line": "ok",
+        "sqlite3_integrity_ok": true,
+        "worker_panic": false
+      },
+      {
+        "acked": 1500,
+        "errors": [
+          {},
+          null
+        ],
+        "lost_or_dup": false,
+        "open_error": "Locking error: Failed locking file '/private/tmp/claude-501/-Users-tamas-Documents-Persona",
+        "requested_total": 3000,
+        "sqlite3_first_line": "ok",
+        "sqlite3_integrity_ok": true,
+        "worker_panic": false
+      },
+      {
+        "acked": 1500,
+        "errors": [
+          {},
+          null
+        ],
+        "lost_or_dup": false,
+        "open_error": "Locking error: Failed locking file '/private/tmp/claude-501/-Users-tamas-Documents-Persona",
+        "requested_total": 3000,
+        "sqlite3_first_line": "ok",
+        "sqlite3_integrity_ok": true,
+        "worker_panic": false
+      },
+      {
+        "acked": 1500,
+        "errors": [
+          {},
+          null
+        ],
+        "lost_or_dup": false,
+        "open_error": "Locking error: Failed locking file '/private/tmp/claude-501/-Users-tamas-Documents-Persona",
+        "requested_total": 3000,
+        "sqlite3_first_line": "ok",
+        "sqlite3_integrity_ok": true,
+        "worker_panic": false
+      }
+    ],
+    "runs": 6,
+    "runs_corrupt_per_sqlite3": 0,
+    "runs_where_one_side_refused_to_open": 6,
+    "runs_with_lost_writes_or_panic": 0
+  },
+  "rusqlite+turso-multiproc": {
+    "detail": [
+      {
+        "acked": 1500,
+        "errors": [
+          {},
+          null
+        ],
+        "lost_or_dup": true,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "*** in database main ***",
+        "sqlite3_integrity_ok": false,
+        "worker_panic": false
+      },
+      {
+        "acked": 1500,
+        "errors": [
+          {},
+          null
+        ],
+        "lost_or_dup": false,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "*** in database main ***",
+        "sqlite3_integrity_ok": false,
+        "worker_panic": true
+      },
+      {
+        "acked": 1500,
+        "errors": [
+          {},
+          null
+        ],
+        "lost_or_dup": false,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "*** in database main ***",
+        "sqlite3_integrity_ok": false,
+        "worker_panic": false
+      },
+      {
+        "acked": 1500,
+        "errors": [
+          {},
+          null
+        ],
+        "lost_or_dup": true,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "*** in database main ***",
+        "sqlite3_integrity_ok": false,
+        "worker_panic": false
+      },
+      {
+        "acked": 1500,
+        "errors": [
+          {},
+          null
+        ],
+        "lost_or_dup": false,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "*** in database main ***",
+        "sqlite3_integrity_ok": false,
+        "worker_panic": false
+      },
+      {
+        "acked": 1500,
+        "errors": [
+          {},
+          null
+        ],
+        "lost_or_dup": false,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "*** in database main ***",
+        "sqlite3_integrity_ok": false,
+        "worker_panic": true
+      }
+    ],
+    "runs": 6,
+    "runs_corrupt_per_sqlite3": 6,
+    "runs_where_one_side_refused_to_open": 0,
+    "runs_with_lost_writes_or_panic": 4
+  },
+  "turso-default+rusqlite": {
+    "detail": [
+      {
+        "acked": 3000,
+        "errors": [
+          {},
+          {}
+        ],
+        "lost_or_dup": false,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "ok",
+        "sqlite3_integrity_ok": true,
+        "worker_panic": false
+      },
+      {
+        "acked": 3000,
+        "errors": [
+          {},
+          {}
+        ],
+        "lost_or_dup": false,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "ok",
+        "sqlite3_integrity_ok": true,
+        "worker_panic": false
+      },
+      {
+        "acked": 3000,
+        "errors": [
+          {},
+          {}
+        ],
+        "lost_or_dup": false,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "ok",
+        "sqlite3_integrity_ok": true,
+        "worker_panic": false
+      },
+      {
+        "acked": 3000,
+        "errors": [
+          {},
+          {}
+        ],
+        "lost_or_dup": false,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "ok",
+        "sqlite3_integrity_ok": true,
+        "worker_panic": false
+      },
+      {
+        "acked": 3000,
+        "errors": [
+          {},
+          {}
+        ],
+        "lost_or_dup": false,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "ok",
+        "sqlite3_integrity_ok": true,
+        "worker_panic": false
+      },
+      {
+        "acked": 3000,
+        "errors": [
+          {},
+          {}
+        ],
+        "lost_or_dup": false,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "ok",
+        "sqlite3_integrity_ok": true,
+        "worker_panic": false
+      }
+    ],
+    "runs": 6,
+    "runs_corrupt_per_sqlite3": 0,
+    "runs_where_one_side_refused_to_open": 0,
+    "runs_with_lost_writes_or_panic": 0
+  },
+  "turso-multiproc+rusqlite": {
+    "detail": [
+      {
+        "acked": 1500,
+        "errors": [
+          null,
+          {}
+        ],
+        "lost_or_dup": true,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "*** in database main ***",
+        "sqlite3_integrity_ok": false,
+        "worker_panic": true
+      },
+      {
+        "acked": 1500,
+        "errors": [
+          null,
+          {}
+        ],
+        "lost_or_dup": true,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "*** in database main ***",
+        "sqlite3_integrity_ok": false,
+        "worker_panic": true
+      },
+      {
+        "acked": 3000,
+        "errors": [
+          {
+            "other: Invalid page type: 0": 25
+          },
+          {}
+        ],
+        "lost_or_dup": true,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "*** in database main ***",
+        "sqlite3_integrity_ok": false,
+        "worker_panic": false
+      },
+      {
+        "acked": 3000,
+        "errors": [
+          {},
+          {}
+        ],
+        "lost_or_dup": true,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "*** in database main ***",
+        "sqlite3_integrity_ok": false,
+        "worker_panic": false
+      },
+      {
+        "acked": 1500,
+        "errors": [
+          null,
+          {}
+        ],
+        "lost_or_dup": true,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "*** in database main ***",
+        "sqlite3_integrity_ok": false,
+        "worker_panic": false
+      },
+      {
+        "acked": 1500,
+        "errors": [
+          null,
+          {}
+        ],
+        "lost_or_dup": true,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "ok",
+        "sqlite3_integrity_ok": true,
+        "worker_panic": true
+      }
+    ],
+    "runs": 6,
+    "runs_corrupt_per_sqlite3": 5,
+    "runs_where_one_side_refused_to_open": 0,
+    "runs_with_lost_writes_or_panic": 6
+  },
+  "turso-multiproc+turso-multiproc": {
+    "detail": [
+      {
+        "acked": 3000,
+        "errors": [
+          {},
+          {}
+        ],
+        "lost_or_dup": false,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "ok",
+        "sqlite3_integrity_ok": true,
+        "worker_panic": false
+      },
+      {
+        "acked": 3000,
+        "errors": [
+          {},
+          {}
+        ],
+        "lost_or_dup": false,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "ok",
+        "sqlite3_integrity_ok": true,
+        "worker_panic": false
+      },
+      {
+        "acked": 3000,
+        "errors": [
+          {},
+          {}
+        ],
+        "lost_or_dup": false,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "ok",
+        "sqlite3_integrity_ok": true,
+        "worker_panic": false
+      },
+      {
+        "acked": 3000,
+        "errors": [
+          {},
+          {}
+        ],
+        "lost_or_dup": false,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "ok",
+        "sqlite3_integrity_ok": true,
+        "worker_panic": false
+      },
+      {
+        "acked": 3000,
+        "errors": [
+          {},
+          {}
+        ],
+        "lost_or_dup": false,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "ok",
+        "sqlite3_integrity_ok": true,
+        "worker_panic": false
+      },
+      {
+        "acked": 3000,
+        "errors": [
+          {},
+          {}
+        ],
+        "lost_or_dup": false,
+        "open_error": null,
+        "requested_total": 3000,
+        "sqlite3_first_line": "ok",
+        "sqlite3_integrity_ok": true,
+        "worker_panic": false
+      }
+    ],
+    "runs": 6,
+    "runs_corrupt_per_sqlite3": 0,
+    "runs_where_one_side_refused_to_open": 0,
+    "runs_with_lost_writes_or_panic": 0
+  }
+}

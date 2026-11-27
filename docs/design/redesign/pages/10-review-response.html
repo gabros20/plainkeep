@@ -1,0 +1,383 @@
+<title>Plainkeep · Page 10 · Response to the first review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a filing cabinet read top to bottom. Call numbers (00–90) are the recurring mark;
+   dark "file tree" panels show what a person sees in an editor; everything else is quiet paper. */
+:root{
+  --bg:oklch(97.4% .006 250); --surface:oklch(99.5% .003 250); --sunk:oklch(94.6% .008 250);
+  --ink:oklch(23% .03 262); --muted:oklch(47% .025 262); --line:oklch(87% .012 255);
+  --accent:oklch(47% .19 266); --accent-soft:oklch(93% .04 266); --on-accent:oklch(99% 0 0);
+  --old:oklch(52% .15 45); --old-soft:oklch(94% .035 60);
+  --new:oklch(46% .11 165); --new-soft:oklch(94% .035 165);
+  --panel:oklch(22% .022 262); --panel-2:oklch(27% .024 262); --panel-ink:oklch(90% .012 255);
+  --panel-dim:oklch(64% .02 258); --panel-hl:oklch(80% .12 165); --panel-bad:oklch(76% .13 55);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:750;font-stretch:92%;letter-spacing:-.012em}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--sunk);padding:.08em .36em;border-radius:4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-block:56px 36px}
+.kicker{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.16rem;color:var(--muted);margin-top:18px;max-width:60ch}
+.spine{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px}
+.spine span{font:600 .76rem/1 var(--mono);padding:8px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.spine b{color:var(--accent);font-weight:600}
+nav.toc{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:14px;border-block:1px solid var(--line);font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--accent)}
+
+section{padding-block:60px 12px}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.grid>*{min-width:0}
+
+/* file-tree panel */
+.tree{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.tree header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--panel-2);font:600 .76rem/1.3 var(--mono);letter-spacing:.05em}
+.tree header em{font-style:normal;color:var(--panel-dim);font-weight:400}
+.tree pre{margin:0;padding:16px;overflow-x:auto;font:400 .82rem/1.72 var(--mono);flex:1}
+.tree .c{color:var(--panel-dim)} .tree .hl{color:var(--panel-hl)} .tree .bad{color:var(--panel-bad)}
+.tree .n{color:var(--panel-hl);font-weight:600}
+.tag{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:5px 7px;border-radius:3px}
+.tag.old{background:var(--old-soft);color:var(--old)} .tag.new{background:var(--new-soft);color:var(--new)}
+.tag.acc{background:var(--accent-soft);color:var(--accent)}
+
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.tally div{display:grid;gap:2px}
+.tally b{font:800 2.3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tally span{font-size:.86rem;color:var(--muted);max-width:22ch}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start}
+.card p{font-size:.93rem;color:var(--muted)}
+.card .ev{font:400 .8rem/1.5 var(--mono);color:var(--old)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.no{color:var(--muted)}
+
+/* axes */
+.axes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+.axis{border-top:3px solid var(--accent);background:var(--surface);padding:16px;display:grid;gap:6px;border-radius:0 0 8px 8px}
+.axis q{quotes:none;font:700 1.05rem/1.25 var(--display)}
+.axis .by{font:500 .82rem/1.4 var(--mono);color:var(--accent)}
+.axis p{font-size:.88rem;color:var(--muted)}
+
+/* shelves */
+.shelves{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.shelves{grid-template-columns:1fr}}
+.shelf-list{display:grid;gap:4px}
+.shelf-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:baseline;padding:9px 12px;border-radius:6px;border:1px solid transparent}
+.shelf-list button:hover{background:var(--sunk)}
+.shelf-list button:focus-visible{outline:2px solid var(--accent)}
+.shelf-list button[aria-pressed="true"]{background:var(--surface);border-color:var(--line)}
+.shelf-list .no{font:600 .95rem/1 var(--mono);color:var(--accent)}
+.shelf-list .nm{font:700 1rem/1.2 var(--display)}
+.shelf-list .key{grid-column:2;font-size:.8rem;color:var(--muted)}
+.shelf-detail{display:grid;gap:14px}
+.shelf-detail .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.shelf-detail .meta div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:3px}
+.shelf-detail .meta span{font:600 .68rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.shelf-detail .meta b{font-weight:500;font-size:.9rem}
+
+/* picker */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 .86rem/1 var(--body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.answer{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:10px}
+.answer .path{font:600 clamp(.86rem,2.3vw,1.06rem)/1.4 var(--mono);color:var(--new);overflow-wrap:anywhere}
+.answer dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.9rem}
+.answer dt{font:600 .7rem/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.answer dd{margin:0}
+
+/* code block */
+.code{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow-x:auto}
+.code pre{margin:0;padding:18px;font:400 .82rem/1.7 var(--mono)}
+.code .k{color:var(--panel-hl)} .code .c{color:var(--panel-dim)} .code .b{color:var(--panel-bad)}
+.notes{display:grid;gap:10px;align-content:start}
+.notes li{font-size:.93rem;color:var(--muted)} .notes ul{margin:0;padding-left:18px;display:grid;gap:9px}
+.notes b{color:var(--ink);font-weight:600}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.col{background:var(--sunk);border-radius:8px;padding:10px;display:grid;gap:8px;align-content:start;min-height:150px}
+.col h4{margin:0;font:600 .72rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.tk{all:unset;cursor:pointer;display:grid;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:.86rem;line-height:1.35}
+.tk:hover{border-color:var(--accent)} .tk:focus-visible{outline:2px solid var(--accent)}
+.tk small{font:400 .72rem/1.2 var(--mono);color:var(--muted)}
+.diff{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.diff>div{border-radius:8px;padding:14px;display:grid;gap:8px;min-width:0}
+.diff .was{background:var(--old-soft)} .diff .now{background:var(--new-soft)}
+.diff pre{margin:0;font:400 .8rem/1.6 var(--mono);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:0;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.rung{padding:16px;border-right:1px solid var(--line);display:grid;gap:6px;align-content:start;position:relative}
+.rung:last-child{border-right:0}
+.rung i{font:600 .68rem/1 var(--mono);font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.rung b{font:700 1.05rem/1.2 var(--display)}
+.rung p{font-size:.84rem;color:var(--muted)}
+.rung code{justify-self:start}
+
+/* readers */
+.readers{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.reader{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.reader b{font:700 .98rem/1.2 var(--display)}
+.reader p{font-size:.86rem;color:var(--muted)}
+.reader code{justify-self:start}
+.core{background:var(--accent);color:var(--on-accent);border-radius:8px;padding:16px 18px;display:grid;gap:4px;margin-bottom:10px}
+.core b{font:800 1.15rem/1.2 var(--display)} .core span{font-size:.9rem;opacity:.9}
+
+.phases{display:grid;gap:8px;counter-reset:p}
+.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;counter-increment:p}
+.phase::before{content:counter(p);font:800 1.5rem/1 var(--display);color:var(--accent)}
+.phase p{font-size:.9rem;color:var(--muted)} .phase b{font-weight:600}
+.dec{display:grid;gap:10px}
+.dec>div{display:grid;gap:4px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}
+.dec p{font-size:.9rem;color:var(--muted)}
+footer{padding-block:44px 64px;color:var(--muted);font-size:.86rem}
+footer p{max-width:80ch}
+/* pk-nav: standard Pages section */
+.pk-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.pk-nav a,.pk-nav div{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--ink)}
+.pk-nav a:hover{border-color:var(--accent)}
+.pk-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-nav small{font:600 .68rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pk-nav b{font:700 .98rem/1.25 var(--display)}
+.pk-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+<style>
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.vd{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:6px;align-content:start}
+.vd .n{font:800 1.9rem/1 var(--display);font-variant-numeric:tabular-nums;color:var(--new)}
+.vd p{font-size:.88rem;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;counter-reset:s}
+.flow div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:4px;counter-increment:s;align-content:start}
+.flow div::before{content:counter(s);font:800 1.3rem/1 var(--display);color:var(--accent)}
+.flow b{font:700 .95rem/1.2 var(--display)} .flow p{font-size:.84rem;color:var(--muted)}
+.stack{display:grid;gap:8px}
+.st{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:12px 14px;display:grid;gap:6px}
+.st .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.st b{font:700 1rem/1.2 var(--display)}
+.st .h span{font:600 .7rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.st p{font-size:.88rem;color:var(--muted)}
+.st.core{border-left:4px solid var(--accent)}
+.profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}
+.profiles div{background:var(--sunk);border-radius:8px;padding:10px 12px;display:grid;gap:4px}
+.profiles b{font:700 .92rem/1.2 var(--mono)} .profiles p{font-size:.82rem;color:var(--muted)}
+td .tag{white-space:nowrap}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Plainkeep · Page 10 · decision · 26 Nov 2026 · record, folded into PKF 0.3 and Core r3</div>
+  <h1 style="margin-top:16px">Files and rows, made safe instead of cut.</h1>
+  <p class="lede">An independent review (Codex, gpt-6.2-sol) rated the design 6/10 overall and 4/10 on engineering. It reproduced real bugs and proposed dropping database storage from v1. Database interop stays. Instead, the format and the engine were rebuilt around one commit protocol, a strict codec and convergent replication, and each fix was proven in code.</p>
+</header>
+<nav class="toc" aria-label="Sections">
+  <a href="#verdict">Where it stands</a><a href="#findings">Findings and fixes</a><a href="#commit">Commit protocol</a><a href="#external">Outside edits</a><a href="#format">Format 0.3</a><a href="#sync">Replication</a><a href="#modules">Modules</a><a href="#plan">Build plan</a><a href="#open">Still open</a><a href="#pages">Pages</a>
+</nav>
+
+<section id="verdict">
+  <div class="sec-head"><h2>Where it stands</h2><p>Every fix below has a test. These are prototypes in Python; the Rust engine follows the same contracts.</p></div>
+  <div class="verdict">
+    <div class="vd"><span class="n">80</span><b>tests pass</b><p>Kernel 17, pk2 27, media 25, storage 11.</p></div>
+    <div class="vd"><span class="n">24/24</span><b>vectors agree</b><p>Two codecs, Python and JavaScript, produce the same canonical bytes, hashes and rows.</p></div>
+    <div class="vd"><span class="n">0</span><b>half states after a crash</b><p>A real process killed at every checkpoint of a mixed commit and of moves both ways; recovery twice.</p></div>
+    <div class="vd"><span class="n">120</span><b>random histories converge</b><p>Three copies, 6,815 writes, 723 deletes, 313 backup restores, duplicated deliveries. No write lost.</p></div>
+  </div>
+</section>
+
+<section id="findings">
+  <div class="sec-head"><h2>Findings and fixes</h2><p>The review's ten risks and its reproduced bugs. The full list of 22 is in the review-response document.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Finding</th><th>Fix</th><th>Proof</th></tr></thead>
+    <tbody>
+    <tr><td>Editors overwritten between base check and write</td><td>Compare-and-swap writes; Obsidian via <code>Vault.process</code>; re-check right before the atomic rename; a lost race becomes a conflict copy</td><td><span class="tag new">tested</span></td></tr>
+    <tr><td>Copies diverge, deletes resurrect</td><td>Each record a causal CRDT; deterministic conflict copies; fresh session per start; deletions also in the journal</td><td><span class="tag new">simulated</span></td></tr>
+    <tr><td>Rows commit before files fail; moves half done</td><td>Intent log with full targets; idempotent recovery; a move is one changeset</td><td><span class="tag new">crash-tested</span></td></tr>
+    <tr><td>Distinct integers hash the same; YAML typing; contract edits change hashes</td><td>Strict grammar, exact decimals, quoting rule, canonical form independent of contracts</td><td><span class="tag new">2 codecs</span></td></tr>
+    <tr><td>Links silently retarget</td><td>Aliases reserve slugs; cited records never deleted; collisions reported; revision includes the slug</td><td><span class="tag acc">specified</span></td></tr>
+    <tr><td>Seals break on rename, miss deleted sections</td><td>The record names its sealed sections; a missing one counts; files inside hashed by content</td><td><span class="tag new">tested</span></td></tr>
+    <tr><td>Rows hide a same-slug file</td><td>One authority per record; duplicates across stores reported</td><td><span class="tag new">tested</span></td></tr>
+    <tr><td>SQL edits leave stale columns</td><td>Generated columns; a <code>dirty</code> flag; old bases refused</td><td><span class="tag new">tested</span></td></tr>
+    <tr><td>pk2 wrote invalid records, then linted</td><td>The result is validated in memory before anything is written; evidence must name a section</td><td><span class="tag new">tested</span></td></tr>
+    <tr><td>Module grants too wide; no budgets</td><td>Reads and writes per type, provider send lists, <code>sensitivity: private</code>, wasmtime fuel and memory caps</td><td><span class="tag acc">M7 exit test</span></td></tr>
+    <tr><td>Gates reward paperwork</td><td>Context tokens prove what was shown; semantic similarity; propose before refusing</td><td><span class="tag acc">M2 exit test</span></td></tr>
+    <tr><td>Rules 1–17 accreting</td><td>Core plus four versioned profiles</td><td><span class="tag acc">PKF 0.3</span></td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:12px;color:var(--muted)">Building the fixes surfaced one more bug: two engines opening a vault at the same moment failed with "database is locked". Opening the stores now happens under the writer lease.</p>
+</section>
+
+<section id="commit">
+  <div class="sec-head"><h2>One commit protocol for files and rows</h2><p>The same steps whether a changeset touches Markdown files, database rows, or both.</p></div>
+  <div class="flow">
+    <div><b>Lock</b><p>One writer at a time across every process. No daemon.</p></div>
+    <div><b>Recover</b><p>Finish anything a crash left pending.</p></div>
+    <div><b>Validate and check</b><p>The result in memory against the contracts and gates; every base revision. A failure writes nothing.</p></div>
+    <div><b>Log the intent</b><p>The full target of every change, durably.</p></div>
+    <div><b>Rows</b><p>One SQLite transaction, each row compare-and-swap.</p></div>
+    <div><b>Files</b><p>Temp file, re-check the base, atomic rename.</p></div>
+    <div><b>Done</b><p>Mark the intent, update the index, release.</p></div>
+  </div>
+  <div class="grid three" style="margin-top:14px">
+    <div class="card"><h3>Nothing is lost</h3><p>After the intent is logged, every change ends applied or kept as a conflict copy. A change made by someone else is never overwritten.</p></div>
+    <div class="card"><h3>No half state survives</h3><p>A crash leaves an intent that recovery finishes, idempotently. While it is pending, readers are told a commit is in progress.</p></div>
+    <div class="card"><h3>Moving a collection is one changeset</h3><p>The contract switch, a delete in one store and a put in the other for every record. Files never move; hashes stay equal.</p></div>
+  </div>
+</section>
+
+<section id="external">
+  <div class="sec-head"><h2>Edits from outside the engine</h2><p>The review's top risk. Every path is either prevented, kept as a conflict copy, or flagged.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Who</th><th>Outcome</th></tr></thead>
+    <tbody>
+    <tr><td>Obsidian's editor</td><td>Writes go through <code>Vault.process</code>, atomic with the editor: never overwritten</td></tr>
+    <tr><td>Another editor saving during a commit</td><td>Its text stays; ours becomes a conflict copy (tested)</td></tr>
+    <tr><td>A stale editor buffer saved over an engine write</td><td>Detected as a revert; offered for review</td></tr>
+    <tr><td>A SQL tool editing a row</td><td>Caught by the <code>dirty</code> flag or revision; re-validated; old plans refused (tested)</td></tr>
+    <tr><td>A SQL tool writing during a commit</td><td>Its write stays; ours becomes a conflict copy (tested)</td></tr>
+    <tr><td>A foreign editor in the microseconds between re-check and rename</td><td>Residual risk on POSIX file systems; flagged if it matches the pre-image</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="format">
+  <div class="sec-head"><h2>Format 0.3: a small core, optional profiles</h2><p>The format holds data, meaning and deterministic functions, each defined by rules and by normative test vectors. Time, state and policy belong to the engine.</p></div>
+  <div class="stack">
+    <div class="st core"><div class="h"><b>Core</b><span>required</span></div><p>The record model with exact decimal numbers; a strict header grammar with listed errors; the canonical form, independent of contracts; content hash and revision; the Markdown and table encodings, with the same hash in both; types; identity, with aliases reserving slugs; links resolved as Obsidian resolves them; assets and twins; sensitivity and external ids; conformance.</p></div>
+    <div class="profiles">
+      <div><b>knowledge</b><p>Notes and evidence citing a section; reports; supersession; freshness; maps and spaces.</p></div>
+      <div><b>media</b><p>Seals over named sections, safe under renames; captured vs working files; derived data.</p></div>
+      <div><b>work</b><p>Tasks, projects, workflows; the journal, which also records deletions.</p></div>
+      <div><b>replication</b><p>How concurrent values combine, and what every copy shows.</p></div>
+    </div>
+  </div>
+  <div class="code" style="margin-top:14px"><pre><span class="c"># the same record: Python and JavaScript write these exact bytes (vector "large integers")</span>
+---
+<span class="k">type</span>: note
+<span class="k">id</span>: pk_1
+<span class="k">a</span>: 9007199254740992
+<span class="k">b</span>: 9007199254740993        <span class="c"># 0.2's prototype hashed a and b the same through a float</span>
+<span class="k">code</span>: "01234"              <span class="c"># bare 01234 is text in PKF; quoted so YAML readers agree</span>
+<span class="k">d</span>: 2026-11-25               <span class="c"># dates stay bare strings</span>
+---</pre></div>
+</section>
+
+<section id="sync">
+  <div class="sec-head"><h2>Replication that converges by construction</h2><p>The proven model of Syncthing, version vectors and conflict copies, applied per record with finer parts.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Part of a record</th><th>Concurrent changes combine as</th><th>What every copy shows</th></tr></thead>
+    <tbody>
+    <tr><td>Each header key</td><td>All concurrent values kept</td><td>The greatest; the others reported</td></tr>
+    <tr><td>The body</td><td>All concurrent values kept</td><td>The greatest at the path; others as <code>&lt;slug&gt;--conflict-&lt;hash8&gt;</code></td></tr>
+    <tr><td>Evidence, logs</td><td>Union of lines</td><td>All lines, in date order</td></tr>
+    <tr><td>Existence</td><td>An edit beats a concurrent delete</td><td>The record</td></tr>
+    <tr><td>Owned files</td><td>All versions kept</td><td><code>&lt;name&gt;--conflict-&lt;hash8&gt;.&lt;ext&gt;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid three" style="margin-top:14px">
+    <div class="card"><h3>Fresh session per start</h3><p>A copy restored from a backup can never reuse a write id. The simulation shows reuse is what breaks convergence, and the engine detects it.</p></div>
+    <div class="card"><h3>Losing sync state costs no data</h3><p>It is rebuilt from the files under a new session; equal values collapse, differing ones show as conflicts.</p></div>
+    <div class="card"><h3>Text merging later</h3><p>A text CRDT (Loro or Automerge) can replace the body register for live co-editing, behind the same interface.</p></div>
+  </div>
+</section>
+
+<section id="modules">
+  <div class="sec-head"><h2>Modules: policy moved out of the kernel</h2><p>The kernel writes generic changesets. Each profile is implemented by a module.</p></div>
+  <div class="grid three">
+    <div class="card"><h3>Scoped grants</h3><p>Reads and writes per type; per-provider <code>send</code> lists with <code>remote_ok</code>; <code>sensitivity: private</code> never leaves the machine.</p></div>
+    <div class="card"><h3>Bounded jobs</h3><p>Budgets, cancellation, resumable progress and idempotency keys. Agent loops write plans through the commit protocol.</p></div>
+    <div class="card"><h3>Connectors</h3><p>Calendar, email and X bookmarks upsert by <code>external_ids</code>, keep cursors as durable state, and draft rather than send.</p></div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="sec-head"><h2>Build plan</h2><p>One developer with agents. Each milestone ends with tests that must pass. About five to six months to a synced vault in files and rows.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Milestone</th><th>Exit tests</th><th>Weeks</th></tr></thead>
+    <tbody>
+    <tr><td class="no">M0</td><td>Spec Core, vectors, Rust codec with Python binding</td><td>Rust, Python and JavaScript agree on every vector</td><td>2–3</td></tr>
+    <tr><td class="no">M1</td><td>Kernel on files, commit protocol, index, CLI</td><td>Crash tests; editor race; 10k notes: index under 2 s, update and search p95 targets</td><td>5–6</td></tr>
+    <tr><td class="no">M2</td><td>Knowledge module, skill, MCP</td><td>pk2's 27 tests as conformance cases; labeled gate evaluation</td><td>3–4</td></tr>
+    <tr><td class="no">M3</td><td>Obsidian plugin on files</td><td>Obsidian CLI oracle: identical link graph; writes under a live editor</td><td>3–4</td></tr>
+    <tr><td class="no">M4</td><td>Table store, relocation, SQL views, plugin table views</td><td>Relocation crash tests; SQL edits; 100k records</td><td>3</td></tr>
+    <tr><td class="no">M5</td><td>Sync between two machines, then object storage</td><td>Simulation ported to Rust; two machines offline, then converged</td><td>5–6</td></tr>
+    <tr><td class="no">M6</td><td>Media and capture modules</td><td>Media suite on real files; a real OCR and speech model</td><td>4</td></tr>
+    <tr><td class="no">M7</td><td>Module ABI, then WebAssembly third-party modules</td><td>Out-of-grant and over-budget modules stopped mid-commit</td><td>4–6</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="open">
+  <div class="sec-head"><h2>Where we disagree, and what is still open</h2><p>The review is kept verbatim in the repository, beside the response.</p></div>
+  <div class="grid two">
+    <div class="notes"><ul>
+      <li><b>Database interop stays in v1.</b> The review was right that it was unsafe; the answer was to make it safe.</li>
+      <li><b>The boundary rule stays</b> as a guide; the normative test is the shared vectors.</li>
+      <li><b>No text CRDT first.</b> Turning whole-file editor saves into CRDT operations is the riskiest part and is not needed for one person on several devices. Registers and conflict copies first.</li>
+    </ul></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Still unverified</th><th>Closed by</th></tr></thead>
+      <tbody>
+      <tr><td>Real Obsidian: Bases, Canvas backlinks, Excalidraw saves</td><td>M3 oracle</td></tr>
+      <tr><td>SQLite WebAssembly on mobile</td><td>M4</td></tr>
+      <tr><td>Rust speed</td><td>M1</td></tr>
+      <tr><td>Two physical machines offline</td><td>M5</td></tr>
+      <tr><td>Real extractors; module sandbox</td><td>M6, M7</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="pages">
+  <div class="sec-head"><h2>Pages</h2><p>Every page keeps its own link. The <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB">Design Map</a> lists every page and document.</p></div>
+  <nav class="pk-nav" aria-label="Related pages">
+    <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB"><small>Map</small><b>Plainkeep · Design Map</b></a>
+    <a href="https://claude.ai/artifact/UkMqE3eQB35EmQmQGSVacD"><small>Previous page</small><b>Page 09 · Storage encodings</b></a>
+    <a href="https://claude.ai/artifact/Fjr7WHHfHXTbskYbdJTZN7"><small>Next page</small><b>Page 11 · Verification run</b></a>
+    <a href="https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i"><small>Current format</small><b>Page 16 · Format 0.6</b></a>
+    <a class="cur" href="#" aria-current="page"><small>This page</small><b>Page 10 · Response to the first review</b></a>
+  </nav>
+</section>
+
+<footer>
+  <p>Documents: <span class="mono">../spec/pkf-0.3.md</span>, <span class="mono">../engine/core-r3.md</span> (revision 3), <span class="mono">10-review-response.md</span>, <span class="mono">10-codex-review.md</span>. Code: <span class="mono">proto/kernel/</span> plus fixes in <span class="mono">proto/pk2</span>, <span class="mono">proto/media</span> and <span class="mono">proto/storage</span>.</p>
+</footer>
+</div>

@@ -1,0 +1,20 @@
+### CHANGED records/x-big.md
+--- before/records/x-big.md
++++ after/records/x-big.md
+@@ -4,11 +4,10 @@
+ title: Big
+ at: 2026-11-26T10:00:00Z
+ big_str: "12345678901234567890"
+-big_num: 12345678901234567890
+-edge: 9007199254740993
+-# a header comment
+-neg_zero: -0
+-dec: 0.1000000000000000055511151231257827
++big_num: 12345678901234567000
++edge: 9007199254740992
++neg_zero: 0
++dec: 0.1
+ ---
+ 
+ body
+

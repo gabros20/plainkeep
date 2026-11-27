@@ -1,0 +1,50 @@
+filters:
+  and:
+    - note.type == "record"
+views:
+  - type: table
+    name: "all by price"
+    order:
+      - file.name
+      - price
+      - n
+      - due
+      - tags
+    sort:
+      - property: price
+        direction: ASC
+  - type: table
+    name: "tag a"
+    filters:
+      and:
+        - file.hasTag("a")
+    order:
+      - file.name
+      - tags
+  - type: table
+    name: "tags contains b"
+    filters:
+      and:
+        - 'tags.contains("b")'
+    order:
+      - file.name
+      - tags
+  - type: table
+    name: "by n desc"
+    order:
+      - file.name
+      - n
+    sort:
+      - property: n
+        direction: DESC
+  - type: table
+    name: "due since 2026-11-25"
+    filters:
+      and:
+        - 'due >= date("2026-11-25")'
+    order:
+      - file.name
+      - due
+    sort:
+      - property: due
+        direction: ASC

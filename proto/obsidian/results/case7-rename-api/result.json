@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "result": {
+  "alwaysUpdateLinks": true,
+  "resolved_refs": {
+   "notes/note-a-renamed.md": 7,
+   "notes/note-b.md": 1,
+   "attachments/photo-renamed.png": 1
+  },
+  "unres_refs": {},
+  "canvas_resolved": {
+   "notes/note-a-renamed.md": 2,
+   "notes/alpha.md": 1,
+   "attachments/photo-renamed.png": 1,
+   "notes/note-b.md": 1
+  }
+ }
+}

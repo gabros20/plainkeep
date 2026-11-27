@@ -1,0 +1,2 @@
+const f=app.vault.getAbstractFileByPath('drawings/sketch.excalidraw.md'); const c=app.metadataCache.getFileCache(f);
+return {resolved: app.metadataCache.resolvedLinks[f.path], unresolved: app.metadataCache.unresolvedLinks[f.path], fm: c.frontmatter, links:(c.links||[]).map(l=>l.original), note_b_backlinks: Object.keys(app.metadataCache.getBacklinksForFile(app.vault.getAbstractFileByPath('notes/note-b.md')).data instanceof Map ? Object.fromEntries(app.metadataCache.getBacklinksForFile(app.vault.getAbstractFileByPath('notes/note-b.md')).data):{}) }

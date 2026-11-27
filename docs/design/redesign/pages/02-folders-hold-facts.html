@@ -1,0 +1,746 @@
+<title>Plainkeep · Page 02 · Folders hold facts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a filing cabinet read top to bottom. Call numbers (00–90) are the recurring mark;
+   dark "file tree" panels show what a person sees in an editor; everything else is quiet paper. */
+:root{
+  --bg:oklch(97.4% .006 250); --surface:oklch(99.5% .003 250); --sunk:oklch(94.6% .008 250);
+  --ink:oklch(23% .03 262); --muted:oklch(47% .025 262); --line:oklch(87% .012 255);
+  --accent:oklch(47% .19 266); --accent-soft:oklch(93% .04 266); --on-accent:oklch(99% 0 0);
+  --old:oklch(52% .15 45); --old-soft:oklch(94% .035 60);
+  --new:oklch(46% .11 165); --new-soft:oklch(94% .035 165);
+  --panel:oklch(22% .022 262); --panel-2:oklch(27% .024 262); --panel-ink:oklch(90% .012 255);
+  --panel-dim:oklch(64% .02 258); --panel-hl:oklch(80% .12 165); --panel-bad:oklch(76% .13 55);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:750;font-stretch:92%;letter-spacing:-.012em}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--sunk);padding:.08em .36em;border-radius:4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-block:56px 36px}
+.kicker{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.16rem;color:var(--muted);margin-top:18px;max-width:60ch}
+.spine{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px}
+.spine span{font:600 .76rem/1 var(--mono);padding:8px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.spine b{color:var(--accent);font-weight:600}
+nav.toc{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:14px;border-block:1px solid var(--line);font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--accent)}
+
+section{padding-block:60px 12px}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.grid>*{min-width:0}
+
+/* file-tree panel */
+.tree{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.tree header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--panel-2);font:600 .76rem/1.3 var(--mono);letter-spacing:.05em}
+.tree header em{font-style:normal;color:var(--panel-dim);font-weight:400}
+.tree pre{margin:0;padding:16px;overflow-x:auto;font:400 .82rem/1.72 var(--mono);flex:1}
+.tree .c{color:var(--panel-dim)} .tree .hl{color:var(--panel-hl)} .tree .bad{color:var(--panel-bad)}
+.tree .n{color:var(--panel-hl);font-weight:600}
+.tag{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:5px 7px;border-radius:3px}
+.tag.old{background:var(--old-soft);color:var(--old)} .tag.new{background:var(--new-soft);color:var(--new)}
+.tag.acc{background:var(--accent-soft);color:var(--accent)}
+
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.tally div{display:grid;gap:2px}
+.tally b{font:800 2.3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tally span{font-size:.86rem;color:var(--muted);max-width:22ch}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start}
+.card p{font-size:.93rem;color:var(--muted)}
+.card .ev{font:400 .8rem/1.5 var(--mono);color:var(--old)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.no{color:var(--muted)}
+
+/* axes */
+.axes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+.axis{border-top:3px solid var(--accent);background:var(--surface);padding:16px;display:grid;gap:6px;border-radius:0 0 8px 8px}
+.axis q{quotes:none;font:700 1.05rem/1.25 var(--display)}
+.axis .by{font:500 .82rem/1.4 var(--mono);color:var(--accent)}
+.axis p{font-size:.88rem;color:var(--muted)}
+
+/* shelves */
+.shelves{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.shelves{grid-template-columns:1fr}}
+.shelf-list{display:grid;gap:4px}
+.shelf-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:baseline;padding:9px 12px;border-radius:6px;border:1px solid transparent}
+.shelf-list button:hover{background:var(--sunk)}
+.shelf-list button:focus-visible{outline:2px solid var(--accent)}
+.shelf-list button[aria-pressed="true"]{background:var(--surface);border-color:var(--line)}
+.shelf-list .no{font:600 .95rem/1 var(--mono);color:var(--accent)}
+.shelf-list .nm{font:700 1rem/1.2 var(--display)}
+.shelf-list .key{grid-column:2;font-size:.8rem;color:var(--muted)}
+.shelf-detail{display:grid;gap:14px}
+.shelf-detail .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.shelf-detail .meta div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:3px}
+.shelf-detail .meta span{font:600 .68rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.shelf-detail .meta b{font-weight:500;font-size:.9rem}
+
+/* picker */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 .86rem/1 var(--body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.answer{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:10px}
+.answer .path{font:600 clamp(.86rem,2.3vw,1.06rem)/1.4 var(--mono);color:var(--new);overflow-wrap:anywhere}
+.answer dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.9rem}
+.answer dt{font:600 .7rem/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.answer dd{margin:0}
+
+/* code block */
+.code{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow-x:auto}
+.code pre{margin:0;padding:18px;font:400 .82rem/1.7 var(--mono)}
+.code .k{color:var(--panel-hl)} .code .c{color:var(--panel-dim)} .code .b{color:var(--panel-bad)}
+.notes{display:grid;gap:10px;align-content:start}
+.notes li{font-size:.93rem;color:var(--muted)} .notes ul{margin:0;padding-left:18px;display:grid;gap:9px}
+.notes b{color:var(--ink);font-weight:600}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.col{background:var(--sunk);border-radius:8px;padding:10px;display:grid;gap:8px;align-content:start;min-height:150px}
+.col h4{margin:0;font:600 .72rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.tk{all:unset;cursor:pointer;display:grid;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:.86rem;line-height:1.35}
+.tk:hover{border-color:var(--accent)} .tk:focus-visible{outline:2px solid var(--accent)}
+.tk small{font:400 .72rem/1.2 var(--mono);color:var(--muted)}
+.diff{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.diff>div{border-radius:8px;padding:14px;display:grid;gap:8px;min-width:0}
+.diff .was{background:var(--old-soft)} .diff .now{background:var(--new-soft)}
+.diff pre{margin:0;font:400 .8rem/1.6 var(--mono);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:0;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.rung{padding:16px;border-right:1px solid var(--line);display:grid;gap:6px;align-content:start;position:relative}
+.rung:last-child{border-right:0}
+.rung i{font:600 .68rem/1 var(--mono);font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.rung b{font:700 1.05rem/1.2 var(--display)}
+.rung p{font-size:.84rem;color:var(--muted)}
+.rung code{justify-self:start}
+
+/* readers */
+.readers{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.reader{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.reader b{font:700 .98rem/1.2 var(--display)}
+.reader p{font-size:.86rem;color:var(--muted)}
+.reader code{justify-self:start}
+.core{background:var(--accent);color:var(--on-accent);border-radius:8px;padding:16px 18px;display:grid;gap:4px;margin-bottom:10px}
+.core b{font:800 1.15rem/1.2 var(--display)} .core span{font-size:.9rem;opacity:.9}
+
+.phases{display:grid;gap:8px;counter-reset:p}
+.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;counter-increment:p}
+.phase::before{content:counter(p);font:800 1.5rem/1 var(--display);color:var(--accent)}
+.phase p{font-size:.9rem;color:var(--muted)} .phase b{font-weight:600}
+.dec{display:grid;gap:10px}
+.dec>div{display:grid;gap:4px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}
+.dec p{font-size:.9rem;color:var(--muted)}
+footer{padding-block:44px 64px;color:var(--muted);font-size:.86rem}
+footer p{max-width:80ch}
+/* pk-nav: standard Pages section */
+.pk-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.pk-nav a,.pk-nav div{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--ink)}
+.pk-nav a:hover{border-color:var(--accent)}
+.pk-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-nav small{font:600 .68rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pk-nav b{font:700 .98rem/1.25 var(--display)}
+.pk-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+<style>
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;display:grid;gap:8px;align-content:start}
+.rule i{font:800 2rem/1 var(--display);font-style:normal;color:var(--accent)}
+.rule p{font-size:.93rem;color:var(--muted)}
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 24px;display:grid;gap:12px;align-content:start}
+.doc .fn{font:600 .72rem/1 var(--mono);letter-spacing:.07em;color:var(--muted)}
+.doc h4{margin:0;font:750 1.3rem/1.15 var(--display)}
+.doc p,.doc li{font-size:.93rem}
+.doc ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.wl{color:var(--accent);background:var(--accent-soft);padding:.05em .3em;border-radius:3px;font-size:.92em;white-space:nowrap}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mini div{background:var(--sunk);border-radius:6px;padding:8px;font-size:.78rem;display:grid;gap:4px;align-content:start}
+.mini b{font:600 .66rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mini span{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:4px 6px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr);gap:14px;align-items:center}
+@media (max-width:760px){.split{grid-template-columns:1fr}.split .arrow{transform:rotate(90deg);justify-self:center}}
+.arrow{font:800 1.6rem/1 var(--display);color:var(--accent)}
+.atoms{display:grid;gap:8px}
+.atom{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--new);border-radius:0 6px 6px 0;padding:10px 12px;font-size:.88rem}
+.atom small{display:block;font:400 .74rem/1.4 var(--mono);color:var(--muted)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.who>div{border-radius:8px;padding:14px;display:grid;gap:6px}
+.who .m{background:var(--accent-soft)} .who .v{background:var(--new-soft)}
+.who span{font:600 .7rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.who .m span{color:var(--accent)} .who .v span{color:var(--new)}
+.who code{background:transparent;padding:0;font-size:.84rem;overflow-wrap:anywhere}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Plainkeep · Page 02 · proposal · 24 Nov 2026 · superseded by Page 03 · Everything is a record</div>
+  <h1 style="margin-top:16px">Folders hold facts.<br>Links hold meaning.</h1>
+  <p class="lede">A person finds things by topic and project. A model files things reliably only by fact. This design gives each of them what they are good at: a file's folder follows from its type, and everything you navigate by is a link, a property or a view.</p>
+  <div class="spine" aria-label="The folders">
+    <span>inbox</span><span>journal</span><span><b>maps</b></span><span>notes</span><span>projects</span><span>tasks</span><span>records</span><span>sources</span><span>kit</span><span>system</span>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections">
+  <a href="#today">Today and proposed</a><a href="#review">What the review found</a><a href="#rules">Three rules</a><a href="#folders">The folders</a><a href="#where">Where does it go?</a><a href="#header">The header</a><a href="#navigate">How you navigate</a><a href="#work">Projects and tasks</a><a href="#kit">Kit</a><a href="#machines">For machines</a><a href="#cases">Hard cases</a><a href="#decide">Your decisions</a><a href="#pages">Pages</a>
+</nav>
+
+<section id="today">
+  <div class="sec-head">
+    <h2>What you open today, and what you would open</h2>
+    <p>Left: your live vault on 24 November 2026, the sidebar from your screenshot with folders expanded. Right: the same content under this design.</p>
+  </div>
+  <div class="grid two">
+    <div class="tree">
+      <header><span>CURRENT</span><em>17 root items, 4 are yours</em></header>
+<pre><span class="bad">docs/</span>                 <span class="c">engine documentation</span>
+inbox/                <span class="c">cap-20260812-222311-826.md</span>
+<span class="bad">jobs/</span>
+journal/2026/11/
+<span class="bad">plugins/</span>
+tasks/
+  active/  inbox/  waiting/
+  done/               <span class="c">T-20261017-01.md</span>
+<span class="bad">templates/</span>
+wiki/
+  areas/        <span class="c">1</span>
+  bookmarks/    <span class="c">1</span>
+  clients/      <span class="c">7</span>
+  files/       <span class="c">17   brief-9.md</span>
+  notes/       <span class="c">21</span>
+  people/       <span class="c">1</span>
+  projects/     <span class="c">5</span>
+  research/    <span class="bad">55   one flat list, no way in</span>
+  runbooks/     <span class="c">9</span>
+  skills/       <span class="c">6</span>
+<span class="bad">AGENTS  CHANGELOG  CLAUDE  CONTRIBUTING
+LICENSE  plainkeep.json  README
+requirements  requirements-search</span></pre>
+    </div>
+    <div class="tree">
+      <header><span>PROPOSED</span><em>10 folders, 3 files</em></header>
+<pre><span class="hl">Home.md</span>               <span class="c">start here</span>
+inbox/                <span class="c">raw captures</span>
+journal/2026/11/      <span class="c">days, weeks, meetings</span>
+<span class="n">maps/</span>                 <span class="c">your topics, as a table of contents</span>
+  ai-models.md
+  outreach.md
+  agent-infrastructure.md
+notes/                <span class="c">everything written as knowledge</span>
+  hungarian-stt-models-2026.md
+  daily-linkedin-job-hunt.md
+projects/
+  anysource/          <span class="c">hub + deliverables</span>
+  career/
+tasks/2026/           <span class="c">qualify-core-against-synthetic-app.md</span>
+records/              <span class="c">people/ companies/ tools/ books/</span>
+sources/              <span class="c">bookmarks/ files/ transcripts/</span>
+kit/                  <span class="c">prompts/ skills/ agents/ workflows/</span>
+system/               <span class="c">types, tags, templates, views</span>
+<span class="hl">AGENTS  CLAUDE</span></pre>
+    </div>
+  </div>
+  <div class="grid three" style="margin-top:24px">
+    <div class="card"><h3>The root is yours again</h3><p>Engine documentation, changelog, licence and requirements leave the vault. Three files remain, and the first is your landing page.</p></div>
+    <div class="card"><h3>Topics get a front door</h3><p><code>maps/</code> is a short list of subjects you actually think in. Each map leads into the notes, and a note can sit in several maps.</p></div>
+    <div class="card"><h3>Names you can read</h3><p>Every file is named by its title. Ids such as <code>T-20261017-01</code> move into the header, where views and scripts use them.</p></div>
+  </div>
+</section>
+
+<section id="review">
+  <div class="sec-head">
+    <span class="tag old">First draft, rejected</span>
+    <h2>What the review found</h2>
+    <p>The first draft sorted notes into folders by purpose: project, area, topic. Two adversarial reviewers tested it on your real notes. This second draft is built on what they found.</p>
+  </div>
+  <div class="tally" style="margin-top:0">
+    <div><b>27 / 37</b><span>real notes had two or more defensible folders under the purpose-based rule</span></div>
+    <div><b>23 / 37</b><span>still ambiguous with broad topic folders such as ai, business, engineering</span></div>
+    <div><b>4</b><span>note types whose home the draft stated two or three different ways</span></div>
+  </div>
+  <p style="margin-top:8px;font-size:.84rem;color:var(--muted)">One reviewer's two-reading analysis on a sample tilted toward hard cases, not a measured rate across models.</p>
+  <div class="grid three" style="margin-top:22px">
+    <div class="card"><h3>Purpose is a judgment</h3><p>"Is this for the project or is it lasting knowledge?" has no fixed answer. Stored as a path, every disagreement becomes a file move.</p><span class="ev">AnySource architecture research</span></div>
+    <div class="card"><h3>One path, one parent</h3><p>A folder can hold a note once. Your consultancy hub notes belong to an area and a project at the same time.</p><span class="ev">5 hub notes, 2 owners each</span></div>
+    <div class="card"><h3>Archiving buried knowledge</h3><p>Research kept inside a project folder left the library when the project was archived.</p><span class="ev">archive = folder move</span></div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="sec-head">
+    <span class="tag new">Second draft</span>
+    <h2>Three rules</h2>
+    <p>Everything below follows from these. Where a judgment cannot be avoided, it is made to land inside one folder, so it never touches the tree.</p>
+  </div>
+  <div class="grid three">
+    <div class="rule"><i>1</i><h3>The path is a lookup</h3><p>A file's folder follows from its <code>type</code> alone, plus a date or its one parent where the type says so. Two filers who agree on the type always produce the same path.</p></div>
+    <div class="rule"><i>2</i><h3>Meaning is a property or a link</h3><p>Which projects a note serves and which topics it belongs to can hold several values and show up in a diff. A wrong guess is a one-line fix.</p></div>
+    <div class="rule"><i>3</i><h3>Nothing moves when state changes</h3><p>Draft to active, active to done, done to archived are status changes. A path is stable for the life of a note, so links and ids stay valid.</p></div>
+  </div>
+  <div class="who">
+    <div class="m"><span>The model decides</span><p style="font-size:.92rem">The type, the title, the description, which projects it serves, tags, what it cites.</p><code>type: report · projects: [[anysource]]</code></div>
+    <div class="v"><span>The verb computes</span><p style="font-size:.92rem">The folder, the filename, the id. No one composes a path by hand.</p><code>notes/anysource-architecture-research.md</code></div>
+  </div>
+</section>
+
+<section id="folders">
+  <div class="sec-head">
+    <h2>The folders</h2>
+    <p>Each one is defined by a fact about the file, not by what the file is about. Pick one.</p>
+  </div>
+  <div class="shelves">
+    <div class="shelf-list" id="shelfList" role="group" aria-label="Folders"></div>
+    <div class="shelf-detail" id="shelfDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="where">
+  <div class="sec-head">
+    <h2>Where does it go?</h2>
+    <p>There is no rule to interpret. The type registry is one table, and adding a kind of record is one line in it.</p>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Things to file"></div>
+  <div class="answer" id="answer" aria-live="polite"></div>
+  <div class="grid two" style="margin-top:18px">
+    <div class="code"><pre><span class="c"># system/types.yaml — the only placement authority</span>
+<span class="k">capture</span>:  inbox/{date}-{time}-{slug}
+<span class="k">day</span>:      journal/{yyyy}/{mm}/{date}
+<span class="k">week</span>:     journal/{yyyy}/{yyyy}-W{ww}
+<span class="k">meeting</span>:  journal/{yyyy}/{mm}/{date} {slug}
+<span class="k">map</span>:      maps/{slug}
+<span class="k">note</span>:     notes/{slug}
+<span class="k">report</span>:   notes/{slug}
+<span class="k">runbook</span>:  notes/{slug}
+<span class="k">decision</span>: notes/{slug}
+<span class="k">question</span>: notes/{slug}
+<span class="k">project</span>:  projects/{slug}/{slug}
+<span class="k">area</span>:     projects/{slug}/{slug}
+<span class="k">doc</span>:      projects/{project}/{slug}
+<span class="k">task</span>:     tasks/{yyyy}/{slug}
+<span class="k">person</span>:   records/people/{slug}
+<span class="k">company</span>:  records/companies/{slug}
+<span class="k">tool</span>:     records/tools/{slug}
+<span class="k">book</span>:     records/books/{slug}
+<span class="k">bookmark</span>: sources/bookmarks/{slug}
+<span class="k">file</span>:     sources/files/{slug}</pre></div>
+    <div class="tbl"><table style="min-width:0">
+      <thead><tr><th>Family</th><th>The test</th></tr></thead>
+      <tbody>
+      <tr><td>Time</td><td>It happened on a date: <code>day</code> <code>week</code> <code>meeting</code></td></tr>
+      <tr><td>Knowledge</td><td>You or your agent wrote it to know something: <code>note</code> (one idea), <code>report</code> (a dated investigation, kept whole), <code>runbook</code>, <code>decision</code>, <code>question</code>, <code>map</code></td></tr>
+      <tr><td>Work</td><td>Something to do or deliver: <code>project</code>, <code>area</code>, <code>task</code>, <code>doc</code> (letter, chapter, spec)</td></tr>
+      <tr><td>Records</td><td>The thing itself, one file per thing: <code>person</code> <code>company</code> <code>tool</code> <code>book</code> <code>model</code></td></tr>
+      <tr><td>Sources</td><td>Someone else wrote it and you captured it: <code>bookmark</code> <code>file</code> <code>extract</code> <code>transcript</code> <code>clip</code></td></tr>
+      <tr><td>Kit</td><td>An agent loads or runs it: <code>prompt</code> <code>skill</code> <code>agent</code> <code>instruction</code> <code>workflow</code></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="header">
+  <div class="sec-head">
+    <h2>The header</h2>
+    <p>Flat keys only: every value is a single value or a simple list. That is what Obsidian's properties panel, Bases and a small parser all read without trouble.</p>
+  </div>
+  <div class="grid two">
+    <div class="code"><pre>---
+<span class="k">id</span>: 01JDK7W2M8Q4
+<span class="k">type</span>: report
+<span class="k">title</span>: Hungarian STT models 2026
+<span class="k">description</span>: Which speech-to-text models handle
+  Hungarian well enough for triage.
+<span class="k">status</span>: snapshot
+<span class="k">created</span>: 2026-11-02
+<span class="k">updated</span>: 2026-11-20
+<span class="k">tags</span>: [stt, hungarian]
+<span class="b">projects</span>: ["[[plainkeep]]"]
+<span class="b">sources</span>: ["[[whisper-large-v3-model-card]]"]
+<span class="b">author</span>: agent              <span class="c"># human | agent | tool</span>
+<span class="b">written_by</span>: claude-code/fable-5.2
+<span class="b">verified_by</span>: human:tamas
+<span class="b">verified_at</span>: 2026-11-20
+<span class="b">review_after</span>: 2027-05-01
+<span class="b">superseded_by</span>:
+---</pre></div>
+    <div class="notes"><ul>
+      <li><b>Two names.</b> The filename is the readable slug and the link target. The <code>id</code> never changes and is the key a database uses. A task's <code>T-…</code> number is its id.</li>
+      <li><b>Membership is a list.</b> A note can serve two projects, or none.</li>
+      <li><b>Topics are not declared here.</b> A map links to the note, and backlinks show which maps do. Tags carry facets from a list kept in <code>system/tags.md</code>.</li>
+      <li><b>Who wrote it, who checked it.</b> An empty <code>verified_by</code> means unverified. A <code>human:</code> value means you reviewed it.</li>
+      <li><b>When to look again.</b> <code>review_after</code> is a plain date a view can filter on.</li>
+    </ul></div>
+  </div>
+  <div class="tbl" style="margin-top:18px"><table>
+    <thead><tr><th>Family</th><th>Status values</th><th>Where they come from</th></tr></thead>
+    <tbody>
+    <tr><td>Knowledge</td><td><code>draft</code> <code>active</code> <code>snapshot</code> <code>superseded</code></td><td>What your notes use today: 109 active, 8 snapshot, 3 superseded-in-part. A missing status reads as draft.</td></tr>
+    <tr><td>Tasks</td><td><code>inbox</code> <code>active</code> <code>waiting</code> <code>done</code> <code>dropped</code></td><td>Your four, plus a way to close a task that will not be done.</td></tr>
+    <tr><td>Projects</td><td><code>idea</code> <code>active</code> <code>paused</code> <code>done</code></td><td>Finished projects stay in place; views hide them.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="navigate">
+  <div class="sec-head">
+    <h2>How you navigate</h2>
+    <p>The tree no longer carries topics, so three things do: a landing page, maps, and saved views. This is the part of the design made for you, not for the agent.</p>
+  </div>
+  <div class="grid two">
+    <div class="doc">
+      <span class="fn">Home.md</span>
+      <h4>Home</h4>
+      <p style="color:var(--muted)">Example content, not your data.</p>
+      <p><strong>Today</strong> · <span class="wl">2026-11-24</span></p>
+      <div class="mini">
+        <div><b>Active</b><span>Qualify core</span><span>Rewrite headline</span></div>
+        <div><b>Waiting</b><span>Hosting quote</span></div>
+        <div><b>Done</b><span>Init docs repo</span></div>
+      </div>
+      <p><strong>Projects</strong> · <span class="wl">anysource</span> <span class="wl">eagle-website</span> <span class="wl">career</span></p>
+      <p><strong>Maps</strong> · <span class="wl">ai-models</span> <span class="wl">outreach</span> <span class="wl">agent-infrastructure</span> <span class="wl">plainkeep</span></p>
+      <p><strong>To review</strong> · 4 drafts written by agents</p>
+    </div>
+    <div class="doc">
+      <span class="fn">maps/ai-models.md · type: map</span>
+      <h4>AI models</h4>
+      <p>What I know about choosing and running models, newest thinking first.</p>
+      <ul>
+        <li>Start with <span class="wl">self-host-open-models-pareto</span>, the comparison everything else refers to.</li>
+        <li>Hardware sets the ceiling: <span class="wl">local-llm-clustering</span> explains why two machines add capacity, not speed.</li>
+        <li>For Hungarian, <span class="wl">hungarian-stt-models-2026</span> and <span class="wl">hungarian-llm-benchmarks</span> are the only tested sources.</li>
+        <li>Prices move; <span class="wl">hu-nvme-ssd-market-2026-11</span> is a snapshot, re-check before buying.</li>
+      </ul>
+      <p style="color:var(--muted);font-size:.84rem">The clustering note also appears in the self-hosting map. A folder could not do that.</p>
+    </div>
+  </div>
+  <h3 style="margin:30px 0 6px">Atomic notes, distilled on demand</h3>
+  <p style="color:var(--muted);font-size:.93rem;margin-bottom:14px">A long report stays whole, because its argument is the knowledge. Single ideas are drawn out of it into their own notes, which cite the report and link to each other in sentences that state the relation.</p>
+  <div class="split">
+    <div class="doc"><span class="fn">notes/self-host-open-models-pareto.md · report · snapshot</span><h4 style="font-size:1.05rem">Self-hosting open models: Pareto and hardware</h4><p style="color:var(--muted)">One long investigation covering models, memory limits, three machines and their prices. Kept as written.</p></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="atoms">
+      <div class="atom">Quantization trades accuracy for memory<small>note · sources: [[self-host-open-models-pareto]]</small></div>
+      <div class="atom">Unified memory decides the largest model a Mac can load<small>note · links to [[quantization-trades-accuracy-for-memory]]</small></div>
+      <div class="atom">A cluster adds capacity, not speed<small>note · listed in two maps</small></div>
+    </div>
+  </div>
+  <p style="margin-top:12px;color:var(--muted);font-size:.9rem">The agent proposes the split as drafts when a report is touched or gets cited from a second topic. You apply it. It is never a batch rewrite of your notes.</p>
+</section>
+
+<section id="work">
+  <div class="sec-head">
+    <h2>Projects and tasks</h2>
+    <p>A project folder holds only what cannot outlive the project: its hub and its deliverables. Tasks, research and meetings point at the project and appear in its hub as views.</p>
+  </div>
+  <div class="grid two">
+    <div class="tree">
+      <header><span>projects/anysource/</span><em>hub + deliverables</em></header>
+<pre>anysource.md          <span class="c">summary, status, timeline,</span>
+                      <span class="c">repo: and files: pointers,</span>
+                      <span class="c">embedded views:</span>
+                      <span class="hl">  tasks where projects has anysource</span>
+                      <span class="hl">  notes where projects has anysource</span>
+                      <span class="hl">  meetings where projects has anysource</span>
+design-0-1.md         <span class="c">type: doc</span>
+relay-migration-plan.md
+
+<span class="c">a book is the same shape</span>
+projects/my-book/
+  my-book.md
+  01-opening.md       <span class="c">type: doc</span>
+  02-the-argument.md</pre>
+    </div>
+    <div class="code"><pre>---
+<span class="k">id</span>: T-20261124-01
+<span class="k">type</span>: task
+<span class="k">title</span>: Qualify core against synthetic app
+<span class="b">status</span>: active
+<span class="b">projects</span>: ["[[anysource]]"]
+<span class="k">priority</span>: high
+<span class="k">due</span>: 2026-12-05
+<span class="k">repeat</span>:
+---
+## Intent
+## Plan
+## Outcome
+## Log
+
+<span class="c"># path: tasks/2026/qualify-core-against-synthetic-app.md</span>
+<span class="c"># the year it was created; it never changes</span></pre></div>
+  </div>
+  <h3 style="margin:28px 0 6px">The board is a view</h3>
+  <p style="color:var(--muted);font-size:.93rem;margin-bottom:14px">Example tasks, not your data. Select a card to move it to the next column and see what changes on disk. Obsidian Bases has a Kanban layout that groups by a property and rewrites it when a card is dragged.</p>
+  <div class="board" id="board"></div>
+  <div class="diff">
+    <div class="was"><span class="tag old">Today</span><pre id="diffOld"></pre></div>
+    <div class="now"><span class="tag new">Proposed</span><pre id="diffNew"></pre></div>
+  </div>
+  <div class="grid three" style="margin-top:22px">
+    <div class="card"><h3>One encoding of state</h3><p>A task with no project is a task with an empty <code>projects</code>. There is no inbox folder for tasks and no status folder.</p></div>
+    <div class="card"><h3>Finishing hides nothing</h3><p>A done project keeps its folder. Its research was never inside it, so the notes stay in every map that links them.</p></div>
+    <div class="card"><h3>Checklists stay light</h3><p>A <code>- [ ]</code> line inside a note is a checklist. A tracked task is a note of its own.</p></div>
+  </div>
+</section>
+
+<section id="kit">
+  <div class="sec-head">
+    <h2>The kit</h2>
+    <p>Prompts, skills, agent personas, instructions and workflows live in <code>kit/</code>, laid out the way Pronto expects so it can open the folder as its vault.</p>
+  </div>
+  <div class="grid two">
+    <div class="tree">
+      <header><span>kit/</span><em>Pronto's canonical layout</em></header>
+<pre>prompts/
+  release-review.md
+skills/
+  web-research/
+    SKILL.md  scripts/  references/
+agents/
+  research-lead/
+    AGENT.md  overlays/
+instructions/
+  coding-style.md
+<span class="hl">workflows/</span>
+  <span class="hl">weekly-review.yaml</span>   <span class="c">Pronto ignores this folder</span>
+resources/</pre>
+    </div>
+    <div class="code"><pre><span class="k">name</span>: weekly-review
+<span class="k">description</span>: Close the week, list stale
+  tasks, draft next week's plan for review.
+<span class="k">params</span>:
+  - name: week
+    type: string
+    default: current
+<span class="k">steps</span>:
+  - id: close
+    <span class="b">run</span>: plainkeep week --json
+  - id: stale
+    <span class="b">run</span>: plainkeep task list --status waiting
+  - id: plan
+    <span class="b">agent</span>: planner
+    <span class="b">prompt</span>: weekly-plan
+    needs: [close, stale]</pre></div>
+  </div>
+  <div class="grid three" style="margin-top:18px">
+    <div class="card"><h3>Pronto owns these files</h3><p>Plainkeep indexes them for search and reads their identity from Pronto's catalog. It never rewrites them.</p></div>
+    <div class="card"><h3>A tool is a record</h3><p><code>records/tools/dagu.md</code> describes the tool and points at its docs, package and repo. It is not a kit file.</p></div>
+    <div class="card"><h3>A workflow is a declaration</h3><p>Name, typed params and steps. Each step is a plainkeep verb or a kit prompt given to a kit agent. Running one is a later decision.</p></div>
+  </div>
+</section>
+
+<section id="machines">
+  <div class="sec-head">
+    <h2>For machines</h2>
+    <p>The files are the truth. Everything else is produced from them and can be thrown away.</p>
+  </div>
+  <div class="core"><b>The vault: markdown, flat YAML headers, wikilinks, git</b><span>Produced from it: <span class="mono">system/catalog.jsonl</span>, the full-text and embedding indexes, and exports.</span></div>
+  <div class="readers">
+    <div class="reader"><b>You, in an editor</b><p>Home, maps, the board, the tree. Nothing to install beyond Obsidian.</p><code>Home.md</code></div>
+    <div class="reader"><b>Agents with the CLI</b><p>Search, typed verbs, JSON out. The verb computes every path.</p><code>plainkeep &lt;verb&gt;</code></div>
+    <div class="reader"><b>Agents without it</b><p>The contract, then Home and the maps. The same route a person takes.</p><code>AGENTS.md → maps/</code></div>
+    <div class="reader"><b>Scripts and databases</b><p>One line per object: id, type, slug, path, title, description, status, tags, links. An object is a row; a link is an edge.</p><code>catalog.jsonl</code></div>
+    <div class="reader"><b>OKF consumers</b><p>An export writes nested trust keys, standard links and index files. The vault itself makes no conformance claim.</p><code>export okf</code></div>
+    <div class="reader"><b>Pronto</b><p>Opens <span class="mono">kit/</span> and deploys prompts, skills and agents to coding tools.</p><code>kit/</code></div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="sec-head">
+    <h2>The hard cases, refiled</h2>
+    <p>These are the notes the reviewers could not place under the first draft.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Your note</th><th>First draft</th><th>Now</th></tr></thead>
+    <tbody>
+    <tr><td>AnySource architecture research</td><td class="no">project folder or library</td><td><code>notes/</code> · report · projects: anysource</td></tr>
+    <tr><td>AnySource evidence ledger</td><td class="no">sources or project</td><td><code>notes/</code> · note · projects: anysource</td></tr>
+    <tr><td>Daily LinkedIn job hunt</td><td class="no">kit, library, area or project</td><td><code>notes/</code> · runbook · projects: career</td></tr>
+    <tr><td>Web development consultancy</td><td class="no">project or area</td><td><code>projects/</code> · the type value settles it</td></tr>
+    <tr><td>HU NVMe SSD market 2026-11</td><td class="no">topic folder, as lasting knowledge</td><td><code>notes/</code> · report · status: snapshot</td></tr>
+    <tr><td>Architect studio cold emails</td><td class="no">prompt, letters and research in one file</td><td><code>notes/</code> whole · distilled when touched</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin:28px 0 12px">Judgments that remain</h3>
+  <div class="grid two">
+    <div class="card"><h3>Note, report or runbook</h3><p>All three live in <code>notes/</code>. A wrong call changes one word in the header and nothing else.</p></div>
+    <div class="card"><h3>Record or note</h3><p>The record is the thing: one file for Dagu. A note is something you think about it, and links to the record.</p></div>
+    <div class="card"><h3>Source or report</h3><p>Who wrote it. Captured from outside is a source. Produced here, by you or your agent, is a report.</p></div>
+    <div class="card"><h3>Which maps link to a note</h3><p>Additive and overlapping. Adding a note to a second map takes nothing away from the first.</p></div>
+    <div class="card"><h3>Map or note</h3><p>The one call that crosses folders. A file that is mostly links to other notes is a map; one that is mostly its own content is a note. Your five hub notes are maps.</p></div>
+    <div class="card"><h3>A skill, or a note about one</h3><p>A package an agent loads is kit. A note on how you use it stays in <code>notes/</code>.</p></div>
+  </div>
+  <div class="tally">
+    <div><b>102 / 125</b><span>of your notes and tasks get a path from the type they already carry, with no decision</span></div>
+    <div><b>23</b><span>need one decision each: 21 notes split into notes and maps, 6 skill notes are kit or notes</span></div>
+  </div>
+  <p style="margin-top:8px;font-size:.84rem;color:var(--muted)">Counted from the <code>type</code> in each file's header on 24 November 2026. It checks paths only and assumes the existing types are right.</p>
+</section>
+
+<section id="decide">
+  <div class="sec-head">
+    <h2>Four decisions that are yours</h2>
+  </div>
+  <div class="dec">
+    <div><h3>Kit inside the vault, or its own root?</h3><p>Recommended: inside, as <code>kit/</code>, so these objects live and are searched with everything else. Cost: a link to a skill package resolves through plainkeep but not by clicking in Obsidian.</p></div>
+    <div><h3><span class="mono">notes/</span> flat, or bucketed by year?</h3><p>Recommended: flat until it passes a few thousand files, then by year created. You browse through maps either way.</p></div>
+    <div><h3>Projects and areas in one folder?</h3><p>Recommended: yes. Whether something has an end is exactly what people disagree on, so it is a value in the header.</p></div>
+    <div><h3>Meetings in the journal?</h3><p>Recommended: yes. The date is a fact; the project is a property, and the project hub lists its meetings.</p></div>
+  </div>
+</section>
+
+<section id="pages">
+  <div class="sec-head"><h2>Pages</h2><p>Every page keeps its own link. The <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB">Design Map</a> lists every page and document.</p></div>
+  <nav class="pk-nav" aria-label="Related pages">
+    <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB"><small>Map</small><b>Plainkeep · Design Map</b></a>
+    <a href="https://claude.ai/artifact/VNMUxEEP8d643wio5PdokL"><small>Previous page</small><b>Page 01 · Ten shelves</b></a>
+    <a href="https://claude.ai/artifact/9wk8YxxyVdmNzUGp3rXnoP"><small>Next page</small><b>Page 03 · Everything is a record</b></a>
+    <a href="https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i"><small>Current format</small><b>Page 16 · Format 0.6</b></a>
+    <a class="cur" href="#" aria-current="page"><small>This page</small><b>Page 02 · Folders hold facts</b></a>
+  </nav>
+</section>
+
+<footer>
+  <p>Design reference, second draft. Nothing in the vault or the engine has changed. This draft assumes the engine is rewritten to fit and carries no migration plan. Specification: <span class="mono">docs/design/proposals/2026-11-24-vault-layout-v2.md</span>. Map, project and note names shown here are illustrative.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const folders = [
+    {nm:'inbox',fact:'not typed yet',holds:'Raw captures. A file leaves the inbox the moment it gets a type. Tasks never sit here; an untriaged task is a task with status inbox.',key:'arrival time',types:'capture',
+     tree:`inbox/\n  2026-11-24-1412-nvme-price-idea.md\n  2026-11-24-1630-voice-memo.md`},
+    {nm:'journal',fact:'happened on a date',holds:'Day notes, week reviews and meetings. Every verb appends its line to the day, which makes this the shared memory between you and your agents.',key:'the date',types:'day · week · meeting',
+     tree:`journal/\n  2026/\n    2026-W48.md\n    11/\n      2026-11-22.md\n      2026-11-24.md\n      2026-11-24 racehub-kickoff.md   <c>projects: [[eagle-website]]</c>`},
+    {nm:'maps',fact:'is a list of links',holds:'One short note per topic you think in. A map introduces the subject and links to its notes in sentences. Maps overlap freely and stay few enough to read as a table of contents.',key:'slug',types:'map',
+     tree:`maps/\n  agent-infrastructure.md\n  ai-models.md\n  outreach.md\n  plainkeep.md\n  self-hosting.md\n  site-rebuild-pipeline.md`},
+    {nm:'notes',fact:'written here, to know something',holds:'Everything you or your agents wrote as knowledge, in one flat folder: single ideas, dated reports, runbooks, decisions, open questions. You reach them through maps, projects and search, not by scrolling.',key:'slug',types:'note · report · runbook · decision · question',
+     tree:`notes/\n  a-cluster-adds-capacity-not-speed.md        <c>note</c>\n  anysource-architecture-research.md          <c>report</c>\n  daily-linkedin-job-hunt.md                  <c>runbook</c>\n  hungarian-stt-models-2026.md                <c>report · snapshot</c>\n  risk-classes.md                             <c>note</c>\n  use-flat-header-keys.md                     <c>decision</c>`},
+    {nm:'projects',fact:'is a commitment',holds:'One folder per project or ongoing area, holding its hub and its deliverables. Projects and areas share the folder; which one it is, is a value in the header.',key:'slug · a doc needs its project',types:'project · area · doc',
+     tree:`projects/\n  anysource/\n    anysource.md            <c>type: project</c>\n    design-0-1.md           <c>type: doc</c>\n  career/\n    career.md               <c>type: area</c>\n  web-development-consultancy/\n    web-development-consultancy.md`},
+    {nm:'tasks',fact:'is something to do',holds:'Every task, one note each, named by its title. The year folder is the year it was created, which never changes. State, project, due date and priority are properties.',key:'year created',types:'task',
+     tree:`tasks/\n  2026/\n    get-hosting-quote.md                        <c>waiting</c>\n    initialize-docs-repository.md               <c>done</c>\n    qualify-core-against-synthetic-app.md       <c>active</c>\n    rewrite-linkedin-headline.md                <c>active</c>`},
+    {nm:'records',fact:'is a thing in the world',holds:'One file per person, company, tool, book or model, with properties a table view can sort. A client is a company with relationship: client. Notes about a thing link to its record.',key:'kind',types:'person · company · tool · book · model',
+     tree:`records/\n  books/\n  companies/\n    peak-fintech.md         <c>relationship: prospect</c>\n    racehub.md              <c>relationship: client</c>\n  models/\n  people/\n    tamas-gabor.md\n  tools/\n    dagu.md                 <c>docs: · repo: · package:</c>`},
+    {nm:'sources',fact:'someone else wrote it',holds:'Captured material, never edited after capture: saved links, shadow notes for binaries in ~/files, extracted text, transcripts. Notes cite these with sources.',key:'kind',types:'bookmark · file · extract · transcript · clip',
+     tree:`sources/\n  bookmarks/\n    one-meal-a-day-for-two-years.md\n    whisper-large-v3-model-card.md\n  files/\n    racehub-brief-2026-10.md           <c>points into ~/files</c>\n    racehub-brief-2026-10.extract.md\n  transcripts/`},
+    {nm:'kit',fact:'an agent loads or runs it',holds:'Prompts, skills, agent personas, instruction modules, workflows and their resources, in Pronto\'s canonical layout.',key:'artifact type',types:'prompt · skill · agent · instruction · workflow · resource',
+     tree:`kit/\n  agents/research-lead/AGENT.md\n  instructions/coding-style.md\n  prompts/release-review.md\n  resources/\n  skills/web-research/SKILL.md\n  workflows/weekly-review.yaml`},
+    {nm:'system',fact:'describes the vault itself',holds:'The type registry, the tag list, the conventions, note templates and saved views. Readable and editable in the editor, versioned with the notes.',key:'fixed names',types:'none',
+     tree:`system/\n  catalog.jsonl           <c>generated: one line per object</c>\n  conventions.md\n  tags.md\n  types.yaml\n  templates/\n    report.md  task.md  person.md\n  views/\n    board.base              <c>tasks grouped by status</c>\n    review.base             <c>agent drafts awaiting you</c>\n    clients.base`}
+  ];
+  const list = document.getElementById('shelfList'), detail = document.getElementById('shelfDetail');
+  function showFolder(i){
+    const s = folders[i];
+    [...list.children].forEach((b,j)=>b.setAttribute('aria-pressed', j===i));
+    const tree = esc(s.tree).replace(/&lt;c>/g,'<span class="c">').replace(/&lt;\/c>/g,'</span>');
+    detail.innerHTML = `<p>${s.holds}</p>
+      <div class="meta"><div><span>The fact</span><b>${s.fact}</b></div><div><span>Path from</span><b>${s.key}</b></div><div><span>Types</span><b>${s.types}</b></div></div>
+      <div class="tree"><header><span>${s.nm}/</span><em>example</em></header><pre>${tree}</pre></div>`;
+  }
+  folders.forEach((s,i)=>{
+    const b = document.createElement('button'); b.type='button'; b.id='folder-'+s.nm;
+    b.innerHTML = `<span class="no" aria-hidden="true">/</span><span class="nm">${s.nm}</span><span class="key">${s.fact}</span>`;
+    b.addEventListener('click',()=>showFolder(i)); list.appendChild(b);
+  });
+  showFolder(2);
+
+  const things = [
+    ['A passing thought','capture','inbox/2026-11-24-1412-<slug>.md','nothing yet'],
+    ['A task for AnySource','task','tasks/2026/<slug>.md','projects: [[anysource]] · status: active'],
+    ['A task with no project','task','tasks/2026/<slug>.md','status: inbox · projects stays empty'],
+    ['Research on NVMe prices','report','notes/hu-nvme-ssd-market-2026-11.md','status: snapshot · linked from maps/ai-models'],
+    ['Research done for AnySource','report','notes/anysource-architecture-research.md','projects: [[anysource]]'],
+    ['One idea worth keeping','note','notes/<the-idea-as-a-sentence>.md','sources: the report it came from'],
+    ['A client brief PDF','file','sources/files/racehub-brief-2026-10.md','bytes stay in ~/files · projects: [[eagle-website]]'],
+    ['An article link','bookmark','sources/bookmarks/<slug>.md','tags'],
+    ['A person','person','records/people/<name>.md','company: [[…]] · role'],
+    ['A company you may work for','company','records/companies/<name>.md','relationship: prospect'],
+    ['A book you are reading','book','records/books/<title>.md','status: reading · author'],
+    ['A chapter of a book you write','doc','projects/<book>/02-<chapter>.md','status: draft'],
+    ['A meeting','meeting','journal/2026/11/2026-11-24 <slug>.md','projects: [[…]] · people: [[…]]'],
+    ['A decision','decision','notes/<the-decision>.md','projects · superseded_by when replaced'],
+    ['A how-to you follow','runbook','notes/<slug>.md','projects or tags'],
+    ['A topic you keep returning to','map','maps/<topic>.md','links to its notes, in sentences'],
+    ['A reusable prompt','prompt','kit/prompts/<slug>.md','owned by Pronto'],
+    ['An agent persona','agent','kit/agents/<slug>/AGENT.md','owned by Pronto'],
+    ['A workflow','workflow','kit/workflows/<slug>.yaml','params · steps'],
+    ['A tool you use','tool','records/tools/<name>.md','docs: · repo: · package:']
+  ];
+  const chips = document.getElementById('chips'), ans = document.getElementById('answer');
+  function showThing(i){
+    const t = things[i];
+    [...chips.children].forEach((b,j)=>b.setAttribute('aria-pressed', j===i));
+    ans.innerHTML = `<div class="path">${esc(t[2])}</div>
+      <dl><dt>You or the model choose</dt><dd><code>type: ${t[1]}</code></dd><dt>Meaning goes in</dt><dd>${esc(t[3])}</dd><dt>The verb computes</dt><dd>the folder, the filename and the id</dd></dl>`;
+  }
+  things.forEach((t,i)=>{
+    const b = document.createElement('button'); b.type='button'; b.id='thing-'+i; b.textContent=t[0];
+    b.addEventListener('click',()=>showThing(i)); chips.appendChild(b);
+  });
+  showThing(4);
+
+  const cols = ['inbox','active','waiting','done'];
+  const tasks = [
+    {t:'Call accountant about VAT',p:'no project',f:'call-accountant-about-vat',s:0,id:'T-20261124-03'},
+    {t:'Qualify core against synthetic app',p:'anysource',f:'qualify-core-against-synthetic-app',s:1,id:'T-20261124-01'},
+    {t:'Rewrite LinkedIn headline',p:'career',f:'rewrite-linkedin-headline',s:1,id:'T-20261122-02'},
+    {t:'Get hosting quote from client',p:'eagle-website',f:'get-hosting-quote',s:2,id:'T-20261120-01'},
+    {t:'Initialize docs repository',p:'anysource',f:'initialize-docs-repository',s:3,id:'T-20261017-01'}
+  ];
+  const board = document.getElementById('board'), dOld = document.getElementById('diffOld'), dNew = document.getElementById('diffNew');
+  function draw(){
+    board.innerHTML = cols.map((c,ci)=>{
+      const cards = tasks.map((k,i)=>k.s===ci?`<button type="button" class="tk" data-i="${i}" id="tk-${i}">${k.t}<small>${k.p}</small></button>`:'').join('');
+      return `<div class="col"><h4><span>${c}</span><span>${tasks.filter(k=>k.s===ci).length}</span></h4>${cards}</div>`;
+    }).join('');
+  }
+  function explain(k,from,to){
+    dOld.textContent = `git mv tasks/${cols[from]}/${k.id}.md \\\n       tasks/${cols[to]}/${k.id}.md\n\nThe file changes path, and its name is an id.\nNo board can make this move for you.`;
+    dNew.textContent = `tasks/2026/${k.f}.md\n\n- status: ${cols[from]}\n+ status: ${cols[to]}\n\nOne line changes. The file stays where it is.\nThe board, the verb or you can make it.`;
+  }
+  board.addEventListener('click',e=>{
+    const b = e.target.closest('.tk'); if(!b) return;
+    const k = tasks[+b.dataset.i], from = k.s; k.s = (k.s+1)%4; draw(); explain(k,from,k.s);
+    const again = document.getElementById('tk-'+b.dataset.i); if(again) again.focus();
+  });
+  draw(); explain(tasks[1],0,1);
+})();
+</script>

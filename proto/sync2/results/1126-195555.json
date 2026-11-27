@@ -1,0 +1,826 @@
+{
+ "run": "1126-195555",
+ "results": [
+  {
+   "scenario": 1,
+   "name": "Disjoint edits",
+   "ok": true,
+   "checks": [
+    {
+     "check": "replicas differ while offline",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "digests identical (files and state)",
+     "ok": true,
+     "detail": "[{'files': '1b713b08402244767fe894c82b25adce25c5bc5904bfdbf9bc678411332e1d50', 'n_files': 16, 'state': '3a931dcf20fc0be528d736ab11159df76689e30f1aa3d5faae06aad99f46c776', 'n_records': 16, 'alive': 16}, {'files': '1b713b08402244767fe894c82b25adce25c5bc5904bfdbf9bc678411332e1d50', 'n_files': 16, 'stat"
+    },
+    {
+     "check": "4 seed + 10 new + 2 colliding names = 16 files",
+     "ok": true,
+     "detail": "16"
+    },
+    {
+     "check": "name collision resolved the same on both (the later id is suffixed)",
+     "ok": true,
+     "detail": "['a-only-0.md', 'a-only-1.md', 'a-only-2.md', 'a-only-3.md', 'a-only-4.md', 'm-only-0.md', 'm-only-1.md', 'm-only-2.md', 'm-only-3.md', 'm-only-4.md', 'meeting--1d83f08a.md', 'meeting.md', 'rec0.md', 'rec1.md', 'rec2.md', 'rec3.md']"
+    },
+    {
+     "check": "no write lost",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "notes": [
+    "offline: A made 7 changes, M made 7; no exchange yet"
+   ],
+   "secs": 4.3
+  },
+  {
+   "scenario": 2,
+   "name": "Same record, different keys",
+   "ok": true,
+   "checks": [
+    {
+     "check": "converged",
+     "ok": true,
+     "detail": "[{'files': 'ea29c2ed6096a4f4d3bbd60dca44a6b1cc59467f8f26bc4647007c36e1a07bea', 'n_files': 2, 'state': '077e588c9462963bdbb86e00c1f7ba7cee20987b6ee577aed2b1438009684ffa', 'n_records': 2, 'alive': 2}, {'files': 'ea29c2ed6096a4f4d3bbd60dca44a6b1cc59467f8f26bc4647007c36e1a07bea', 'n_files': 2, 'state': "
+    },
+    {
+     "check": "all three edits are in the winner, none in conflict",
+     "ok": true,
+     "detail": "---\ntype: note\nid: pk_rec0\ntitle: rec0\nk1: A-k1\nk2: M-k2\nk3: 12.5\n---\n\n# rec0\nbase body 0\n\n## Log\n2026-11-26 M-log\n"
+    },
+    {
+     "check": "no key has two values (not a conflict)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "no conflict copy",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "notes": [],
+   "secs": 2.5
+  },
+  {
+   "scenario": 3,
+   "name": "Same key, concurrent edits (winner deterministic)",
+   "ok": true,
+   "checks": [
+    {
+     "check": "converged",
+     "ok": true,
+     "detail": "[{'files': '4f8ae3e8090aa89f923f6a37dfa1eb615d43939fb23581748bbed065f867d7b1', 'n_files': 3, 'state': '35cb37d1c0221c5a8b60ceea4ac8e6de38d8f9aa73444cca94ef828d477e9332', 'n_records': 3, 'alive': 3}, {'files': '4f8ae3e8090aa89f923f6a37dfa1eb615d43939fb23581748bbed065f867d7b1', 'n_files': 3, 'state': "
+    },
+    {
+     "check": "rec0: winner is the greatest rendering ('M title'), same on both",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "rec0: loser kept in the register",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "rec1: winner is the greatest rendering ('zzz'), same on both",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "rec1: loser kept in the register",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "rec0.k1 number-vs-string: two values kept",
+     "ok": true,
+     "detail": "['9', {'$n': '10'}]"
+    },
+    {
+     "check": "rec1.k1 bool-vs-string: two values kept",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "rec2.k1 list-vs-list: two values kept",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "removal vs concurrent edit: the edit wins",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "notes": [],
+   "secs": 3.4
+  },
+  {
+   "scenario": "3b",
+   "name": "Same as 3 on the UNCHANGED kernel/sync.py (bug repro)",
+   "ok": true,
+   "checks": [
+    {
+     "check": "EXPECTED FAILURE reproduced: a list-valued header key (tags: [..]) crashes materialize (TypeError: unhashable list)",
+     "ok": true,
+     "detail": "e(slug, rec)\n  File \"/Users/macmini/pk-sync-test/code/sync.py\", line 66, in materialize\n    vals = sorted(set(reg.values()))\nTypeError: unhashable type: 'list'\n"
+    },
+    {
+     "check": "and the replica stays wedged: every later materialize fails the same way (state joined, files cannot be written)",
+     "ok": true,
+     "detail": "y\", line 66, in materialize\n    vals = sorted(set(reg.values()))\nTypeError: unhashable type: 'list'\n"
+    },
+    {
+     "check": "even with NO concurrency: one edit adding a list value is enough (single writer, single value)",
+     "ok": true,
+     "detail": "ync-test/code/sync.py\", line 66, in materialize\n    vals = sorted(set(reg.values()))\nTypeError: unhashable type: 'list'\n"
+    },
+    {
+     "check": "EXPECTED FAILURE reproduced: concurrent bool vs string crashes (TypeError: '<' not supported between str and bool)",
+     "ok": true,
+     "detail": "ini/pk-sync-test/code/sync.py\", line 66, in materialize\n    vals = sorted(set(reg.values()))\nTypeError: '<' not supported between instances of 'str' and 'bool'\n"
+    },
+    {
+     "check": "number vs string happens to work on the original (both are str at runtime): control",
+     "ok": true,
+     "detail": "None"
+    }
+   ],
+   "notes": [],
+   "secs": 6.6
+  },
+  {
+   "scenario": 4,
+   "name": "Concurrent body edits -> conflict copy",
+   "ok": true,
+   "checks": [
+    {
+     "check": "converged",
+     "ok": true,
+     "detail": "[{'files': 'a481dacafc2cb876a95fd0c7ce51cb6f36546bf81c0d148cd834ef4db0c4a9ea', 'n_files': 3, 'state': '51d8de9d5486b1a5eb33621cc08d324f7faf8a1a1ff19ba68a38ad2b37f3542b', 'n_records': 2, 'alive': 2}, {'files': 'a481dacafc2cb876a95fd0c7ce51cb6f36546bf81c0d148cd834ef4db0c4a9ea', 'n_files': 3, 'state': "
+    },
+    {
+     "check": "exactly one conflict copy, same name on both machines",
+     "ok": true,
+     "detail": "['rec0--conflict-51a43122.md']"
+    },
+    {
+     "check": "copy is named after the loser's SHA-256 prefix",
+     "ok": true,
+     "detail": "['rec0--conflict-51a43122.md']"
+    },
+    {
+     "check": "copy content identical on both machines",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "main shows the winner, copy shows the other; both texts present",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "copy carries conflict_of",
+     "ok": true,
+     "detail": "---\ntype: note\nid: pk_rec0--51a43122\ntitle: rec0\nconflict_of: \"[[rec0]]\"\nk1: base\nk2: base\nk3: base\n---\n\nA body: the quick brown fox\n"
+    },
+    {
+     "check": "after resolution: converged, no copies left",
+     "ok": true,
+     "detail": "['rec0.md', 'rec1.md']"
+    },
+    {
+     "check": "the resolved text won on both",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "notes": [
+    "resolve by saving the copy on M, then sync"
+   ],
+   "secs": 4.1
+  },
+  {
+   "scenario": 5,
+   "name": "Edit vs delete",
+   "ok": true,
+   "checks": [
+    {
+     "check": "converged",
+     "ok": true,
+     "detail": "[{'files': 'cd31316700df11a8a86faf2cfc1ec80eec217d331236d5d0ed9b2dea7e9f5111', 'n_files': 2, 'state': '69660d63e88e37d18396d50263c35b2a6537751f46e481e7bfbc2c638ef21978', 'n_records': 4, 'alive': 2}, {'files': 'cd31316700df11a8a86faf2cfc1ec80eec217d331236d5d0ed9b2dea7e9f5111', 'n_files': 2, 'state': "
+    },
+    {
+     "check": "rec0: concurrent edit beats delete (file is back on A, with the edit)",
+     "ok": true,
+     "detail": "['rec0.md', 'rec3.md']"
+    },
+    {
+     "check": "rec1: plain delete holds on both",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "rec2: delete after seeing the edit wins",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "rec3: concurrent late edit beats delete",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "notes": [],
+   "secs": 3.4
+  },
+  {
+   "scenario": 6,
+   "name": "Append-only sections: union",
+   "ok": true,
+   "checks": [
+    {
+     "check": "converged",
+     "ok": true,
+     "detail": "[{'files': '32cd8d638e012eb836af170c8d286cf006857fc631694d2c2672d39deb6892b7', 'n_files': 2, 'state': '157419067ea1498706970f6767a6430535acfd035c01a25c35b722d3932681f0', 'n_records': 2, 'alive': 2}, {'files': '32cd8d638e012eb836af170c8d286cf006857fc631694d2c2672d39deb6892b7', 'n_files': 2, 'state': "
+    },
+    {
+     "check": "union of 6 distinct Log lines, deduplicated, sorted",
+     "ok": true,
+     "detail": "['2026-11-26 A-log-0', '2026-11-26 A-log-1', '2026-11-26 A-log-2', '2026-11-26 M-log-0', '2026-11-26 M-log-1', '2026-11-26 M-log-2']"
+    },
+    {
+     "check": "Evidence union",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "identical text on both",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "body edit and append-only line both present, no conflict",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "notes": [],
+   "secs": 3.3
+  },
+  {
+   "scenario": 7,
+   "name": "Relay A<->M<->C (A and C never talk)",
+   "ok": true,
+   "checks": [
+    {
+     "check": "A, M and C digests identical",
+     "ok": true,
+     "detail": "[{'files': 'b009a27818fc497cf9d4276f463b4a8774087cf4b9b0e9b56552cc3aa633561e', 'n_files': 5, 'state': '147a7bd02176590a1fa07f812d85ca0c4f54cddf2de05dcbfe05ee17eba82f8f', 'n_records': 5, 'alive': 5}, {'files': 'b009a27818fc497cf9d4276f463b4a8774087cf4b9b0e9b56552cc3aa633561e', 'n_files': 5, 'state': "
+    },
+    {
+     "check": "A and C never exchanged a bundle (pairs used: [['A', 'M'], ['C', 'M']])",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "C's edit reached A through M",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "A's edit reached C through M",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "rec3 concurrent values both preserved",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "rec1: M's edit beat A's delete across the relay",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "notes": [],
+   "secs": 4.7
+  },
+  {
+   "scenario": 8,
+   "name": "Truncated / corrupt bundles; import killed midway",
+   "ok": true,
+   "checks": [
+    {
+     "check": "refused: truncated 60% (rc=2), replica unchanged",
+     "ok": true,
+     "detail": "pksync: refused: bundle truncated (no final newline)"
+    },
+    {
+     "check": "refused: truncated: only the trailer cut (rc=2), replica unchanged",
+     "ok": true,
+     "detail": "pksync: refused: bundle truncated (no trailer)"
+    },
+    {
+     "check": "refused: truncated: cut mid-line, no trailing newline (rc=2), replica unchanged",
+     "ok": true,
+     "detail": "pksync: refused: bundle truncated (no final newline)"
+    },
+    {
+     "check": "refused: one byte flipped in a record (rc=2), replica unchanged",
+     "ok": true,
+     "detail": "pksync: refused: bundle corrupt (checksum)"
+    },
+    {
+     "check": "refused: a record line removed (rc=2), replica unchanged",
+     "ok": true,
+     "detail": "pksync: refused: bundle corrupt (record count)"
+    },
+    {
+     "check": "refused: empty (rc=2), replica unchanged",
+     "ok": true,
+     "detail": "pksync: refused: bundle truncated (no final newline)"
+    },
+    {
+     "check": "refused: garbage (rc=2), replica unchanged",
+     "ok": true,
+     "detail": "pksync: refused: bundle is not valid UTF-8"
+    },
+    {
+     "check": "refused: bad utf-8 (rc=2), replica unchanged",
+     "ok": true,
+     "detail": "pksync: refused: bundle is not valid UTF-8"
+    },
+    {
+     "check": "replica still verifies",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "the intact bundle imports and converges",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "import is idempotent: same bundle again changes nothing",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "kill -9 at import-before-persist: state is exactly the old state, no partial join",
+     "ok": true,
+     "detail": "{'files': '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945', 'n_files': 0, 'state': '44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a', 'n_records': 0, 'alive': 0}"
+    },
+    {
+     "check": "kill -9 at import-after-join: state is exactly the old state, no partial join",
+     "ok": true,
+     "detail": "{'files': '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945', 'n_files': 0, 'state': '44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a', 'n_records': 0, 'alive': 0}"
+    },
+    {
+     "check": "replica C verifies after the kills",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "killed mid-materialize: some but not all files written",
+     "ok": true,
+     "detail": "19"
+    },
+    {
+     "check": "after the crash a scan reads the half-written files as NO edits (0 ops)",
+     "ok": true,
+     "detail": "{'ops': 0, 'new': 0, 'edited': 0, 'deleted': 0, 'resolved': 0}"
+    },
+    {
+     "check": "rerun converges to A's digest",
+     "ok": true,
+     "detail": "[{'files': '5c3bc52c107119749c4b703ec00f0d20ddf150bd3a448179fe95de5410f19aec', 'n_files': 36, 'state': '67e87ce8fa5cb9ef5e694928c435ff2afd9f6ba07a4c56682971869c9d9094f8', 'n_records': 36, 'alive': 36}, {'files': '5c3bc52c107119749c4b703ec00f0d20ddf150bd3a448179fe95de5410f19aec', 'n_files': 36, 'stat"
+    }
+   ],
+   "notes": [
+    "kill -9 during materialize: 19 of 36 files on disk"
+   ],
+   "secs": 13.0
+  },
+  {
+   "scenario": 9,
+   "name": "Restore from backup on the mini",
+   "ok": true,
+   "checks": [
+    {
+     "check": "fresh sessions: converged after restore",
+     "ok": true,
+     "detail": "[{'files': '9d8fb2b3992921dd6984294c5551981379d8cbb22531cd9fd9553dfa02f7e982', 'n_files': 6, 'state': '23fea53c70571b94d366f25ef4379dae847a307c2fa839450918e557375f3b4c', 'n_records': 6, 'alive': 6}, {'files': '9d8fb2b3992921dd6984294c5551981379d8cbb22531cd9fd9553dfa02f7e982', 'n_files': 6, 'state': "
+    },
+    {
+     "check": "fresh sessions: nothing lost (T2 edits came back from A; T2/T3 title kept as a conflict)",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "check": "fresh sessions: no DotReused, no refusal",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "persisted session, same record+field: DotReused detected, import refused (rc=2)",
+     "ok": true,
+     "detail": "pksync: refused: DotReused: ('M.7650d582', 1): 'M-T3-title' vs 'M-T2-title'"
+    },
+    {
+     "check": "refusal leaves M's files and state untouched (the unscanned edit is still in its file)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "and it stays refused: a replica with a reused session cannot import until it takes a new session (rc=2)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "after a restart with a fresh session id: converged, T2 and T3 titles both kept",
+     "ok": true,
+     "detail": "[{'files': '780e625d31831c768c10eca9570ff6df417e7656f39d52e2a6406838fe1b9c16', 'n_files': 4, 'state': '4be7da4b0f90331ee4aa5d004392abc2be9c1be8dc1aa78c69f4723a35264bce', 'n_records': 4, 'alive': 4}, {'files': '780e625d31831c768c10eca9570ff6df417e7656f39d52e2a6406838fe1b9c16', 'n_files': 4, 'state': "
+    },
+    {
+     "check": "persisted session, different records: SILENT divergence under delta sync (expected to fail to converge)",
+     "ok": true,
+     "detail": "[{'files': 'b7dfeb746340b2b8d276b5630907bd80bc46b46f88aa9b02144a19265c443a19', 'n_files': 5, 'state': '6c8bcba1089dcb19f7840c394e8027ce57d492e3aac9e478c5a183f9ed74bb45', 'n_records': 5, 'alive': 5}, {'files': 'd60fa1841eab3b83025e69c9f985c3564551bcc868a060c1487864eeca7871bf', 'n_files': 6, 'state': "
+    },
+    {
+     "check": "a full-state exchange (no --since) heals it",
+     "ok": true,
+     "detail": "[{'files': 'd60fa1841eab3b83025e69c9f985c3564551bcc868a060c1487864eeca7871bf', 'n_files': 6, 'state': '90976d76d26fc6b679a9ec9cc5b2a4cc6b2e4141e47062243eb4dbb2bbb5acf0', 'n_records': 6, 'alive': 6}, {'files': 'd60fa1841eab3b83025e69c9f985c3564551bcc868a060c1487864eeca7871bf', 'n_files': 6, 'state': "
+    }
+   ],
+   "notes": [
+    "fresh sessions: M restored from backup; T2 edits exist only on A",
+    "rec0.title register after restore+edit (concurrent T2 and T3): ['M-T2-title', 'M-T3-title']",
+    "stderr: pksync: refused: DotReused: ('M.7650d582', 1): 'M-T3-title' vs 'M-T2-title'",
+    "persisted session, different records, 3 delta syncs: converged=False, A has m-t3-new: False, M has m-t2-new: True"
+   ],
+   "secs": 16.2
+  },
+  {
+   "scenario": 10,
+   "name": "Wall-clock skew of hours must not matter",
+   "ok": true,
+   "checks": [
+    {
+     "check": "both runs converged",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "winner is by value, not by the newer clock (title zzz wins even where A's file/header is 'newer')",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "swapping which machine is 'later' by hours changes nothing: identical record text",
+     "ok": true,
+     "detail": "---\ntype: note\nid: pk_rec0\ntitle: zzz-edited-by-M\nk1: base\nk2: base\nk3: base\nupdated: 2030-06-01T12:00\n---\n\n# rec0\nbase body 0\n"
+    },
+    {
+     "check": "mtime-based change detection: scan still sees edits whose mtime went backwards",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "merge code reads no clock (no time.time/datetime/utcnow outside the test pause hook)",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "notes": [],
+   "secs": 4.2
+  },
+  {
+   "scenario": 11,
+   "name": "Randomised: 40 rounds, 3 replicas, real files, random sync pairs (seed 11)",
+   "ok": true,
+   "checks": [
+    {
+     "check": "40 rounds then full convergence: A, M, C file digests and state digests identical",
+     "ok": true,
+     "detail": "[{'files': '7fbde8692c4b394277bf65ddd488b70bcddbde38956aa6a0ec2a47bb11fdde4c', 'n_files': 43, 'state': '717560585fb9c44415be7d831d27d185dd0a823846ef7bf716c67421dcd91f29', 'n_records': 52, 'alive': 41}, {'files': '7fbde8692c4b394277bf65ddd488b70bcddbde38956aa6a0ec2a47bb11fdde4c', 'n_files': 43, 'stat"
+    },
+    {
+     "check": "oracle: M's registers equal the independent model (alive set, every key's values, bodies, log lines)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "oracle: C's registers equal the independent model (alive set, every key's values, bodies, log lines)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "M's real registers (pksync inspect) equal the oracle",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "C's real registers (pksync inspect) equal the oracle",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "no lost write and no resurrected write: 52 records, 0 mismatches against the oracle",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "check": "conflict copies on disk = bodies in conflict (3)",
+     "ok": true,
+     "detail": "['nc39--conflict-374b4f02.md', 'seed2--conflict-438eb85f.md']"
+    }
+   ],
+   "notes": [
+    "round 10: {'new': 6, 'set': 26, 'unset': 5, 'body': 8, 'append': 8, 'delete': 5, 'syncs': 7, 'pulls': 10}",
+    "round 20: {'new': 13, 'set': 46, 'unset': 8, 'body': 19, 'append': 17, 'delete': 10, 'syncs': 16, 'pulls': 22}",
+    "round 30: {'new': 30, 'set': 59, 'unset': 11, 'body': 29, 'append': 27, 'delete': 23, 'syncs': 24, 'pulls': 34}",
+    "round 40: {'new': 47, 'set': 91, 'unset': 13, 'body': 38, 'append': 35, 'delete': 28, 'syncs': 32, 'pulls': 45}",
+    "totals: edits {'new': 47, 'set': 91, 'unset': 13, 'body': 38, 'append': 35, 'delete': 28, 'syncs': 32, 'pulls': 45}; records 52 (41 alive, 11 deleted); key conflicts 2; body conflicts 3; conflict files 2; bundles 107 (196968 bytes)"
+   ],
+   "secs": 24.8
+  },
+  {
+   "scenario": "11b",
+   "name": "Randomised: 60 rounds, 3 replicas, real files, random sync pairs (seed 12)",
+   "ok": true,
+   "checks": [
+    {
+     "check": "60 rounds then full convergence: A, M, C file digests and state digests identical",
+     "ok": true,
+     "detail": "[{'files': 'd0c43be541790ee884b0ca06465e5d163116098c9fc01481c79f88cce1eea6a3', 'n_files': 60, 'state': '9591dbdbbc7294ab51b313fc15eb0df6f7995c5241afeba8877778c67c2d5a6f', 'n_records': 73, 'alive': 60}, {'files': 'd0c43be541790ee884b0ca06465e5d163116098c9fc01481c79f88cce1eea6a3', 'n_files': 60, 'stat"
+    },
+    {
+     "check": "oracle: M's registers equal the independent model (alive set, every key's values, bodies, log lines)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "oracle: C's registers equal the independent model (alive set, every key's values, bodies, log lines)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "M's real registers (pksync inspect) equal the oracle",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "C's real registers (pksync inspect) equal the oracle",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "no lost write and no resurrected write: 73 records, 0 mismatches against the oracle",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "check": "conflict copies on disk = bodies in conflict (0)",
+     "ok": true,
+     "detail": "[]"
+    }
+   ],
+   "notes": [
+    "round 10: {'new': 9, 'set': 26, 'unset': 4, 'body': 10, 'append': 14, 'delete': 4, 'syncs': 7, 'pulls': 10}",
+    "round 20: {'new': 23, 'set': 41, 'unset': 5, 'body': 18, 'append': 28, 'delete': 4, 'syncs': 15, 'pulls': 23}",
+    "round 30: {'new': 32, 'set': 77, 'unset': 6, 'body': 26, 'append': 38, 'delete': 10, 'syncs': 22, 'pulls': 33}",
+    "round 40: {'new': 39, 'set': 103, 'unset': 7, 'body': 37, 'append': 45, 'delete': 13, 'syncs': 32, 'pulls': 48}",
+    "round 50: {'new': 55, 'set': 129, 'unset': 9, 'body': 47, 'append': 57, 'delete': 20, 'syncs': 40, 'pulls': 62}",
+    "round 60: {'new': 68, 'set': 156, 'unset': 9, 'body': 51, 'append': 69, 'delete': 24, 'syncs': 47, 'pulls': 74}",
+    "totals: edits {'new': 68, 'set': 156, 'unset': 9, 'body': 51, 'append': 69, 'delete': 24, 'syncs': 47, 'pulls': 74}; records 73 (60 alive, 13 deleted); key conflicts 2; body conflicts 0; conflict files 0; bundles 195 (474610 bytes)"
+   ],
+   "secs": 36.3
+  },
+  {
+   "scenario": "11c",
+   "name": "Randomised (hot set, rare syncs): 60 rounds, 3 replicas, real files, random sync pairs (seed 13)",
+   "ok": true,
+   "checks": [
+    {
+     "check": "60 rounds then full convergence: A, M, C file digests and state digests identical",
+     "ok": true,
+     "detail": "[{'files': '22f6c204b8dd9fc4e9fb03c2ff4049471e09ff86b73199d9c77af8c4e779b544', 'n_files': 44, 'state': '512502ecf6cd725fe2c1d5a5352b2fa4a61afc634c805f48ae1c01304a65c104', 'n_records': 40, 'alive': 39}, {'files': '22f6c204b8dd9fc4e9fb03c2ff4049471e09ff86b73199d9c77af8c4e779b544', 'n_files': 44, 'stat"
+    },
+    {
+     "check": "oracle: M's registers equal the independent model (alive set, every key's values, bodies, log lines)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "oracle: C's registers equal the independent model (alive set, every key's values, bodies, log lines)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "M's real registers (pksync inspect) equal the oracle",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "C's real registers (pksync inspect) equal the oracle",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "no lost write and no resurrected write: 40 records, 0 mismatches against the oracle",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "check": "conflict copies on disk = bodies in conflict (4)",
+     "ok": true,
+     "detail": "['na34--conflict-7e563919.md', 'seed1--conflict-855a3418.md', 'seed1--conflict-85c3faaa.md', 'seed4--conflict-1a024538.md', 'seed5--conflict-38296ebc.md']"
+    }
+   ],
+   "notes": [
+    "round 10: {'new': 4, 'set': 17, 'unset': 2, 'body': 16, 'append': 9, 'delete': 2, 'syncs': 3, 'pulls': 3}",
+    "round 20: {'new': 5, 'set': 53, 'unset': 6, 'body': 25, 'append': 19, 'delete': 2, 'syncs': 6, 'pulls': 8}",
+    "round 30: {'new': 11, 'set': 81, 'unset': 11, 'body': 32, 'append': 29, 'delete': 5, 'syncs': 9, 'pulls': 14}",
+    "round 40: {'new': 21, 'set': 113, 'unset': 17, 'body': 44, 'append': 39, 'delete': 9, 'syncs': 14, 'pulls': 22}",
+    "round 50: {'new': 26, 'set': 151, 'unset': 24, 'body': 52, 'append': 51, 'delete': 11, 'syncs': 18, 'pulls': 30}",
+    "round 60: {'new': 34, 'set': 171, 'unset': 29, 'body': 60, 'append': 62, 'delete': 17, 'syncs': 22, 'pulls': 35}",
+    "totals: edits {'new': 34, 'set': 171, 'unset': 29, 'body': 60, 'append': 62, 'delete': 17, 'syncs': 22, 'pulls': 35}; records 40 (39 alive, 1 deleted); key conflicts 6; body conflicts 4; conflict files 5; bundles 244 (675317 bytes)"
+   ],
+   "secs": 28.1
+  },
+  {
+   "scenario": 12,
+   "name": "Cross-platform determinism (ARM py3.12 vs Intel py3.9)",
+   "ok": true,
+   "checks": [
+    {
+     "check": "all 24 vectors pass on the Mac (ARM, 3.12)",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "check": "all 24 vectors pass on the mini (Intel, 3.9)",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "check": "the 24 content hashes and row-JSON digests are identical on both machines",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "NFC / NFD / NFKC titles hash identically on both machines (and NFC != NFD: the codec does not normalise)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "NFC-named and NFD-named file for the same id: converged",
+     "ok": true,
+     "detail": "[{'files': '01a85c09b720db1c59beeff76e9e130de16bf7f2a74044ad94cba5abfc398c3e', 'n_files': 3, 'state': 'd617cceec8edc1ebe68454d6e3d5ee760d29c9eae39a6ed204db2f0cda6b8844', 'n_records': 2, 'alive': 2}, {'files': '01a85c09b720db1c59beeff76e9e130de16bf7f2a74044ad94cba5abfc398c3e', 'n_files': 3, 'state': "
+    },
+    {
+     "check": "same record names on both (compared NFC); slug stored NFC",
+     "ok": true,
+     "detail": "['Caf\u00e9 notes--conflict-06f961b8.md', 'Caf\u00e9 notes.md', 'Zo\u00eb.md']"
+    },
+    {
+     "check": "raw directory entries are NFC on both machines (we write NFC)",
+     "ok": true,
+     "detail": "[['Caf\u00e9 notes--conflict-06f961b8.md', 'Caf\u00e9 notes.md', 'Zo\u00eb.md'], ['Caf\u00e9 notes--conflict-06f961b8.md', 'Caf\u00e9 notes.md', 'Zo\u00eb.md']]"
+    },
+    {
+     "check": "the NFC and NFD titles are two distinct values (a conflict), both kept",
+     "ok": true,
+     "detail": "['Cafe\u0301 notes', 'Caf\u00e9 notes']"
+    }
+   ],
+   "notes": [
+    "local: python 3.12.0 arm64 unicode 15.0.0; mini: python 3.9.6 x86_64 unicode 13.0.0",
+    "Unicode database: NFC over all code points identical=True; NFD identical=True (local 15.0.0, mini 13.0.0)",
+    "code points whose NFD differs: local 13233 vs mini 13233"
+   ],
+   "secs": 6.7
+  },
+  {
+   "scenario": 13,
+   "name": "Sync interrupted by killing ssh mid-stream",
+   "ok": true,
+   "checks": [
+    {
+     "check": "mini's replica unchanged after the killed import (no partial join)",
+     "ok": true,
+     "detail": "{'files': '755f03407bdc9cfc2c679554cc24845ca7a03db6baf5e875c77263748a7dd720', 'n_files': 2, 'state': '6d6cc37bce1dedcc546ac12be82de6320d722035524da3c5c7a3fe6efebf10d8', 'n_records': 2, 'alive': 2}"
+    },
+    {
+     "check": "mini replica verifies",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "local import of the partial stream (229376 bytes) refused rc=2",
+     "ok": true,
+     "detail": "pksync: refused: bundle truncated (no final newline)\n"
+    },
+    {
+     "check": "retry converges (7002 files)",
+     "ok": true,
+     "detail": "[{'files': '7e2f61519830ad28a66a2ac9441b6cc0a1bfb453bf0cc9df91d544a8a1f1f61d', 'n_files': 7002, 'state': '6440db6960f2072583babbdc6ed285ccbc87f6da91bc2e27169ce14eb315e74e', 'n_records': 7002, 'alive': 7002}, {'files': '7e2f61519830ad28a66a2ac9441b6cc0a1bfb453bf0cc9df91d544a8a1f1f61d', 'n_files': 700"
+    },
+    {
+     "check": "mini killed -9 mid-materialize: scan afterwards sees 0 ops (half-written files are not edits)",
+     "ok": true,
+     "detail": "{'ops': 0, 'new': 0, 'edited': 0, 'deleted': 0, 'resolved': 0}"
+    },
+    {
+     "check": "rerun converges",
+     "ok": true,
+     "detail": "[{'files': '260aad7ad33bc2e13e12e272e3dd45548f027ba2a67a653e35d8c77daff5bb5c', 'n_files': 7302, 'state': '26a87c44197a0a3ecde868340ce7193a175fc917f3b56b9fee8458ad519e14f8', 'n_records': 7302, 'alive': 7302}, {'files': '260aad7ad33bc2e13e12e272e3dd45548f027ba2a67a653e35d8c77daff5bb5c', 'n_files': 730"
+    }
+   ],
+   "notes": [
+    "killed ssh after 458752 bytes of the bundle had been sent to the mini",
+    "remote: killed"
+   ],
+   "secs": 50.4
+  }
+ ],
+ "extra": [
+  {
+   "scenario": 11,
+   "counts": {
+    "new": 47,
+    "set": 91,
+    "unset": 13,
+    "body": 38,
+    "append": 35,
+    "delete": 28,
+    "syncs": 32,
+    "pulls": 45,
+    "records": 52,
+    "alive": 41,
+    "key_conflicts": 2,
+    "body_conflicts": 3
+   }
+  },
+  {
+   "scenario": "11b",
+   "counts": {
+    "new": 68,
+    "set": 156,
+    "unset": 9,
+    "body": 51,
+    "append": 69,
+    "delete": 24,
+    "syncs": 47,
+    "pulls": 74,
+    "records": 73,
+    "alive": 60,
+    "key_conflicts": 2,
+    "body_conflicts": 0
+   }
+  },
+  {
+   "scenario": "11c",
+   "counts": {
+    "new": 34,
+    "set": 171,
+    "unset": 29,
+    "body": 60,
+    "append": 62,
+    "delete": 17,
+    "syncs": 22,
+    "pulls": 35,
+    "records": 40,
+    "alive": 39,
+    "key_conflicts": 6,
+    "body_conflicts": 4
+   }
+  },
+  {
+   "scenario": 12,
+   "unicode": {
+    "local": [
+     "3.12.0",
+     "15.0.0",
+     1120,
+     13233
+    ],
+    "mini": [
+     "3.9.6",
+     "13.0.0",
+     1120,
+     13233
+    ],
+    "nfc_same": true,
+    "nfd_same": true
+   }
+  }
+ ]
+}

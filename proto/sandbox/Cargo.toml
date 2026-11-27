@@ -1,0 +1,9 @@
+[workspace]
+resolver = "2"
+members = ["host", "guests"]
+
+[profile.release]
+opt-level = 3
+debug = false
+panic = "abort"
+lto = false

@@ -1,0 +1,273 @@
+{
+  "A-rollback-journal-source": {
+    "header_versions_after_turso_modify": [
+      2,
+      2
+    ],
+    "header_versions_after_turso_open": [
+      2,
+      2
+    ],
+    "rusqlite_verify_all_hashes": {
+      "dirty_rows": 1,
+      "expected": 20500,
+      "generated_col_bad": 0,
+      "hash_or_rev_mismatch": 0,
+      "missing": 0,
+      "rows": 20500
+    },
+    "sidecars_after_sqlite_open": [
+      [
+        "A-rollback-journal-source.db",
+        74629120
+      ],
+      [
+        "A-rollback-journal-source.db-shm",
+        32768
+      ],
+      [
+        "A-rollback-journal-source.db-wal",
+        0
+      ]
+    ],
+    "sidecars_after_turso_close": [
+      [
+        "A-rollback-journal-source.db",
+        74629120
+      ],
+      [
+        "A-rollback-journal-source.db-wal",
+        8272
+      ]
+    ],
+    "sidecars_after_turso_read_only_open": [
+      [
+        "A-rollback-journal-source.db",
+        71086080
+      ],
+      [
+        "A-rollback-journal-source.db-wal",
+        0
+      ]
+    ],
+    "source_header_versions": [
+      1,
+      1
+    ],
+    "source_sidecars": [
+      [
+        "A-rollback-journal-source.db",
+        71086080
+      ]
+    ],
+    "sqlite3_count": "20500",
+    "sqlite3_integrity_check": "ok",
+    "sqlite3_integrity_final": "ok",
+    "sqlite3_journal_mode": "wal",
+    "sqlite3_schema_after": "pkf_meta|table,records|table,records_external|trigger,records_slug|index,sqlite_autoindex_pkf_meta_1|index,sqlite_autoindex_records_1|index",
+    "sqlite_wrote_again_turso_reads": {
+      "dirty_rows": 1,
+      "expected": 20500,
+      "generated_col_bad": 0,
+      "hash_or_rev_mismatch": 0,
+      "missing": 0,
+      "rows": 20500
+    },
+    "turso_modify": {
+      "cas_ok": 1000,
+      "header_versions_while_open": [
+        2,
+        2
+      ],
+      "sidecars_while_open": [
+        [
+          "A-rollback-journal-source.db",
+          74629120
+        ],
+        [
+          "A-rollback-journal-source.db-wal",
+          8272
+        ]
+      ],
+      "stale_cas_changes": 0,
+      "trigger_dirty_after_header_edit": [
+        [
+          "1"
+        ]
+      ]
+    },
+    "turso_reads_untouched": {
+      "dirty_rows": 0,
+      "expected": 20000,
+      "generated_col_bad": 0,
+      "hash_or_rev_mismatch": 0,
+      "missing": 0,
+      "rows": 20000
+    }
+  },
+  "A-wal-source": {
+    "header_versions_after_turso_modify": [
+      2,
+      2
+    ],
+    "header_versions_after_turso_open": [
+      2,
+      2
+    ],
+    "rusqlite_verify_all_hashes": {
+      "dirty_rows": 1,
+      "expected": 20500,
+      "generated_col_bad": 0,
+      "hash_or_rev_mismatch": 0,
+      "missing": 0,
+      "rows": 20500
+    },
+    "sidecars_after_sqlite_open": [
+      [
+        "A-wal-source.db",
+        74629120
+      ],
+      [
+        "A-wal-source.db-shm",
+        32768
+      ],
+      [
+        "A-wal-source.db-wal",
+        0
+      ]
+    ],
+    "sidecars_after_turso_close": [
+      [
+        "A-wal-source.db",
+        74629120
+      ],
+      [
+        "A-wal-source.db-wal",
+        8272
+      ]
+    ],
+    "sidecars_after_turso_read_only_open": [
+      [
+        "A-wal-source.db",
+        71086080
+      ],
+      [
+        "A-wal-source.db-wal",
+        0
+      ]
+    ],
+    "source_header_versions": [
+      2,
+      2
+    ],
+    "source_sidecars": [
+      [
+        "A-wal-source.db",
+        71086080
+      ]
+    ],
+    "sqlite3_count": "20500",
+    "sqlite3_integrity_check": "ok",
+    "sqlite3_integrity_final": "ok",
+    "sqlite3_journal_mode": "wal",
+    "sqlite3_schema_after": "pkf_meta|table,records|table,records_external|trigger,records_slug|index,sqlite_autoindex_pkf_meta_1|index,sqlite_autoindex_records_1|index",
+    "sqlite_wrote_again_turso_reads": {
+      "dirty_rows": 1,
+      "expected": 20500,
+      "generated_col_bad": 0,
+      "hash_or_rev_mismatch": 0,
+      "missing": 0,
+      "rows": 20500
+    },
+    "turso_modify": {
+      "cas_ok": 1000,
+      "header_versions_while_open": [
+        2,
+        2
+      ],
+      "sidecars_while_open": [
+        [
+          "A-wal-source.db",
+          74629120
+        ],
+        [
+          "A-wal-source.db-wal",
+          8272
+        ]
+      ],
+      "stale_cas_changes": 0,
+      "trigger_dirty_after_header_edit": [
+        [
+          "1"
+        ]
+      ]
+    },
+    "turso_reads_untouched": {
+      "dirty_rows": 0,
+      "expected": 20000,
+      "generated_col_bad": 0,
+      "hash_or_rev_mismatch": 0,
+      "missing": 0,
+      "rows": 20000
+    }
+  },
+  "B-turso-written-closed": {
+    "header_versions": [
+      2,
+      2
+    ],
+    "rusqlite_verify_all_hashes": {
+      "dirty_rows": 0,
+      "expected": 20000,
+      "generated_col_bad": 0,
+      "hash_or_rev_mismatch": 0,
+      "missing": 0,
+      "rows": 20000
+    },
+    "sidecars_after_close": [
+      [
+        "B-turso-written.db",
+        71086080
+      ],
+      [
+        "B-turso-written.db-shm",
+        32768
+      ],
+      [
+        "B-turso-written.db-wal",
+        0
+      ]
+    ],
+    "sidecars_final": [
+      [
+        "B-turso-written.db",
+        71086080
+      ]
+    ],
+    "sqlite3_integrity_check": "ok",
+    "sqlite3_journal_mode": "wal",
+    "sqlite3_schema_sql": "pkf_meta|table,records|table,records_external|trigger,records_slug|index,sqlite_autoindex_pkf_meta_1|index,sqlite_autoindex_records_1|index",
+    "sqlite3_trigger_sql": "CREATE TRIGGER records_external AFTER UPDATE OF header, body ON records WHEN NEW.rev = OLD.rev BEGIN UPDATE records SET dirty = 1 WHERE id = NEW.id; END",
+    "sqlite_nocase_unique_rejects_dup": true,
+    "sqlite_trigger_fires_on_turso_made_trigger_dirty": 1
+  },
+  "B-turso-written-live": {
+    "header_versions_while_open": [
+      2,
+      2
+    ],
+    "sidecars_while_open": [
+      [
+        "B-turso-written.db",
+        71086080
+      ],
+      [
+        "B-turso-written.db-wal",
+        143260672
+      ]
+    ],
+    "sqlite3_while_turso_open_count": "20000",
+    "sqlite3_while_turso_open_integrity": "ok"
+  },
+  "note": "B2 (killed writer then sqlite3) is covered by T3 crash tests"
+}

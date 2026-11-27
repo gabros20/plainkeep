@@ -1,0 +1,8 @@
+[workspace]
+[package]
+name = "fts-probe"
+version = "0.1.0"
+edition = "2024"
+[dependencies]
+turso = "=0.8.4"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }

@@ -1,0 +1,6700 @@
+{
+  "crash_summary": {
+    "rusqlite": {
+      "failure_detail": [],
+      "failures": 0,
+      "runs": 45
+    },
+    "turso": {
+      "failure_detail": [],
+      "failures": 0,
+      "runs": 90
+    }
+  },
+  "runs": [
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "after-begin",
+      "delay_ms": 0,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-det-after-begin-0.db",
+          4096
+        ],
+        [
+          "turso-det-after-begin-0.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "after-begin",
+      "delay_ms": 0,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-det-after-begin-1.db",
+          4096
+        ],
+        [
+          "turso-det-after-begin-1.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "after-begin",
+      "delay_ms": 0,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-det-after-begin-2.db",
+          4096
+        ],
+        [
+          "turso-det-after-begin-2.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "after-begin",
+      "delay_ms": 0,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-det-after-begin-3.db",
+          4096
+        ],
+        [
+          "turso-det-after-begin-3.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "after-begin",
+      "delay_ms": 0,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-det-after-begin-4.db",
+          4096
+        ],
+        [
+          "turso-det-after-begin-4.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "mid-updates",
+      "delay_ms": 0,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-det-mid-updates-0.db",
+          4096
+        ],
+        [
+          "turso-det-mid-updates-0.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "mid-updates",
+      "delay_ms": 0,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-det-mid-updates-1.db",
+          4096
+        ],
+        [
+          "turso-det-mid-updates-1.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "mid-updates",
+      "delay_ms": 0,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-det-mid-updates-2.db",
+          4096
+        ],
+        [
+          "turso-det-mid-updates-2.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "mid-updates",
+      "delay_ms": 0,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-det-mid-updates-3.db",
+          4096
+        ],
+        [
+          "turso-det-mid-updates-3.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "mid-updates",
+      "delay_ms": 0,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-det-mid-updates-4.db",
+          4096
+        ],
+        [
+          "turso-det-mid-updates-4.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "before-commit",
+      "delay_ms": 0,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-det-before-commit-0.db",
+          4096
+        ],
+        [
+          "turso-det-before-commit-0.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "before-commit",
+      "delay_ms": 0,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-det-before-commit-1.db",
+          4096
+        ],
+        [
+          "turso-det-before-commit-1.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "before-commit",
+      "delay_ms": 0,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-det-before-commit-2.db",
+          4096
+        ],
+        [
+          "turso-det-before-commit-2.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "before-commit",
+      "delay_ms": 0,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-det-before-commit-3.db",
+          4096
+        ],
+        [
+          "turso-det-before-commit-3.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "before-commit",
+      "delay_ms": 0,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-det-before-commit-4.db",
+          4096
+        ],
+        [
+          "turso-det-before-commit-4.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "after-commit",
+      "delay_ms": 0,
+      "engine": "turso",
+      "gens": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-det-after-commit-0.db",
+          4096
+        ],
+        [
+          "turso-det-after-commit-0.db-wal",
+          2809872
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "after-commit",
+      "delay_ms": 0,
+      "engine": "turso",
+      "gens": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-det-after-commit-1.db",
+          4096
+        ],
+        [
+          "turso-det-after-commit-1.db-wal",
+          2809872
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "after-commit",
+      "delay_ms": 0,
+      "engine": "turso",
+      "gens": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-det-after-commit-2.db",
+          4096
+        ],
+        [
+          "turso-det-after-commit-2.db-wal",
+          2809872
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "after-commit",
+      "delay_ms": 0,
+      "engine": "turso",
+      "gens": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-det-after-commit-3.db",
+          4096
+        ],
+        [
+          "turso-det-after-commit-3.db-wal",
+          2809872
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "after-commit",
+      "delay_ms": 0,
+      "engine": "turso",
+      "gens": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-det-after-commit-4.db",
+          4096
+        ],
+        [
+          "turso-det-after-commit-4.db-wal",
+          2809872
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 0,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 94,
+      "engine": "turso",
+      "gens": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-0.db",
+          4096
+        ],
+        [
+          "turso-rand-0.db-wal",
+          2748072
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 24,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 613,
+      "engine": "turso",
+      "gens": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-1.db",
+          4096
+        ],
+        [
+          "turso-rand-1.db-wal",
+          3250712
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 3,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 472,
+      "engine": "turso",
+      "gens": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-2.db",
+          4096
+        ],
+        [
+          "turso-rand-2.db-wal",
+          2809872
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 18,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 451,
+      "engine": "turso",
+      "gens": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-3.db",
+          4096
+        ],
+        [
+          "turso-rand-3.db-wal",
+          3127112
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 18,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 18,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 18,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 18,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 3,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 610,
+      "engine": "turso",
+      "gens": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-4.db",
+          4096
+        ],
+        [
+          "turso-rand-4.db-wal",
+          2809872
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 7,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 180,
+      "engine": "turso",
+      "gens": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-5.db",
+          4096
+        ],
+        [
+          "turso-rand-5.db-wal",
+          2892272
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 7,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 7,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 7,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 7,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 18,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 3483,
+      "engine": "turso",
+      "gens": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-6.db",
+          4096
+        ],
+        [
+          "turso-rand-6.db-wal",
+          3127112
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 18,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 18,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 18,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 18,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 4,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 124,
+      "engine": "turso",
+      "gens": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-7.db",
+          4096
+        ],
+        [
+          "turso-rand-7.db-wal",
+          2830472
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 368,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-8.db",
+          4096
+        ],
+        [
+          "turso-rand-8.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 11,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 283,
+      "engine": "turso",
+      "gens": [
+        11,
+        11,
+        11,
+        11
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-9.db",
+          4096
+        ],
+        [
+          "turso-rand-9.db-wal",
+          2982912
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 11,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 11,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 11,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 11,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 389,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-10.db",
+          4096
+        ],
+        [
+          "turso-rand-10.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 11,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 287,
+      "engine": "turso",
+      "gens": [
+        11,
+        11,
+        11,
+        11
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-11.db",
+          4096
+        ],
+        [
+          "turso-rand-11.db-wal",
+          2982912
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 11,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 11,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 11,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 11,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 1,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 179,
+      "engine": "turso",
+      "gens": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-12.db",
+          4096
+        ],
+        [
+          "turso-rand-12.db-wal",
+          2768672
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 1,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 1,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 1,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 1,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 80,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 2000,
+      "engine": "turso",
+      "gens": [
+        80,
+        80,
+        80,
+        80
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-13.db",
+          2695168
+        ],
+        [
+          "turso-rand-13.db-wal",
+          267832
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 80,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 80,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 80,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 80,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 1,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 235,
+      "engine": "turso",
+      "gens": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-14.db",
+          4096
+        ],
+        [
+          "turso-rand-14.db-wal",
+          2768672
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 1,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 1,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 1,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 1,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 12,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 298,
+      "engine": "turso",
+      "gens": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-15.db",
+          4096
+        ],
+        [
+          "turso-rand-15.db-wal",
+          3003512
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 12,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 12,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 12,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 12,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 4,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 573,
+      "engine": "turso",
+      "gens": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-16.db",
+          4096
+        ],
+        [
+          "turso-rand-16.db-wal",
+          2830472
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 24,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 597,
+      "engine": "turso",
+      "gens": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-17.db",
+          4096
+        ],
+        [
+          "turso-rand-17.db-wal",
+          3250712
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 0,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 66,
+      "engine": "turso",
+      "gens": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-18.db",
+          4096
+        ],
+        [
+          "turso-rand-18.db-wal",
+          2748072
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 9,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 235,
+      "engine": "turso",
+      "gens": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-19.db",
+          4096
+        ],
+        [
+          "turso-rand-19.db-wal",
+          2933472
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 9,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 9,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 9,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 9,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 16,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 3430,
+      "engine": "turso",
+      "gens": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-20.db",
+          4096
+        ],
+        [
+          "turso-rand-20.db-wal",
+          3085912
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 16,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 16,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 16,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 16,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 23,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 546,
+      "engine": "turso",
+      "gens": [
+        23,
+        23,
+        23,
+        23
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-21.db",
+          4096
+        ],
+        [
+          "turso-rand-21.db-wal",
+          3230112
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 23,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 23,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 23,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 23,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 441,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-22.db",
+          4096
+        ],
+        [
+          "turso-rand-22.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 24,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 577,
+      "engine": "turso",
+      "gens": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-23.db",
+          4096
+        ],
+        [
+          "turso-rand-23.db-wal",
+          3250712
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 0,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 76,
+      "engine": "turso",
+      "gens": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-24.db",
+          4096
+        ],
+        [
+          "turso-rand-24.db-wal",
+          2748072
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 24,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 591,
+      "engine": "turso",
+      "gens": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-25.db",
+          4096
+        ],
+        [
+          "turso-rand-25.db-wal",
+          3250712
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 4,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 607,
+      "engine": "turso",
+      "gens": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-26.db",
+          4096
+        ],
+        [
+          "turso-rand-26.db-wal",
+          2830472
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 71,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 1756,
+      "engine": "turso",
+      "gens": [
+        71,
+        71,
+        71,
+        71
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-27.db",
+          2695168
+        ],
+        [
+          "turso-rand-27.db-wal",
+          82432
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 71,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 71,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 71,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 71,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 0,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 67,
+      "engine": "turso",
+      "gens": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-28.db",
+          4096
+        ],
+        [
+          "turso-rand-28.db-wal",
+          2748072
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 20,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 523,
+      "engine": "turso",
+      "gens": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-29.db",
+          4096
+        ],
+        [
+          "turso-rand-29.db-wal",
+          3168312
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 20,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 20,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 20,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 20,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 374,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-30.db",
+          4096
+        ],
+        [
+          "turso-rand-30.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 24,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 591,
+      "engine": "turso",
+      "gens": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-31.db",
+          4096
+        ],
+        [
+          "turso-rand-31.db-wal",
+          3250712
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 327,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-32.db",
+          4096
+        ],
+        [
+          "turso-rand-32.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 62,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-33.db",
+          4096
+        ],
+        [
+          "turso-rand-33.db-wal",
+          2789272
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 9,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 1994,
+      "engine": "turso",
+      "gens": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-34.db",
+          4096
+        ],
+        [
+          "turso-rand-34.db-wal",
+          2933472
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 9,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 9,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 9,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 9,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 11,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 293,
+      "engine": "turso",
+      "gens": [
+        11,
+        11,
+        11,
+        11
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-35.db",
+          4096
+        ],
+        [
+          "turso-rand-35.db-wal",
+          2982912
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 11,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 11,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 11,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 11,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 352,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-36.db",
+          4096
+        ],
+        [
+          "turso-rand-36.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 20,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 537,
+      "engine": "turso",
+      "gens": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-37.db",
+          4096
+        ],
+        [
+          "turso-rand-37.db-wal",
+          3168312
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 20,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 20,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 20,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 20,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 4,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 604,
+      "engine": "turso",
+      "gens": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-38.db",
+          4096
+        ],
+        [
+          "turso-rand-38.db-wal",
+          2830472
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 9,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 228,
+      "engine": "turso",
+      "gens": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-39.db",
+          4096
+        ],
+        [
+          "turso-rand-39.db-wal",
+          2933472
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 9,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 9,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 9,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 9,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 497,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-40.db",
+          4096
+        ],
+        [
+          "turso-rand-40.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 96,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 2435,
+      "engine": "turso",
+      "gens": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-41.db",
+          2695168
+        ],
+        [
+          "turso-rand-41.db-wal",
+          597432
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 96,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 96,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 96,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 96,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 4,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 576,
+      "engine": "turso",
+      "gens": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-42.db",
+          4096
+        ],
+        [
+          "turso-rand-42.db-wal",
+          2830472
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 13,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 350,
+      "engine": "turso",
+      "gens": [
+        13,
+        13,
+        13,
+        13
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-43.db",
+          4096
+        ],
+        [
+          "turso-rand-43.db-wal",
+          3024112
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 13,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 13,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 13,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 13,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 403,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-44.db",
+          4096
+        ],
+        [
+          "turso-rand-44.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 20,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 494,
+      "engine": "turso",
+      "gens": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-45.db",
+          4096
+        ],
+        [
+          "turso-rand-45.db-wal",
+          3168312
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 20,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 20,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 20,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 20,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 366,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-46.db",
+          4096
+        ],
+        [
+          "turso-rand-46.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 3,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 99,
+      "engine": "turso",
+      "gens": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-47.db",
+          4096
+        ],
+        [
+          "turso-rand-47.db-wal",
+          2809872
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 19,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 2965,
+      "engine": "turso",
+      "gens": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-48.db",
+          4096
+        ],
+        [
+          "turso-rand-48.db-wal",
+          3147712
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 19,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 19,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 19,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 19,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 13,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 580,
+      "engine": "turso",
+      "gens": [
+        13,
+        13,
+        13,
+        13
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-49.db",
+          4096
+        ],
+        [
+          "turso-rand-49.db-wal",
+          3024112
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 13,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 13,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 13,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 13,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 0,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 32,
+      "engine": "turso",
+      "gens": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-50.db",
+          4096
+        ],
+        [
+          "turso-rand-50.db-wal",
+          2748072
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 5,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 192,
+      "engine": "turso",
+      "gens": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-51.db",
+          4096
+        ],
+        [
+          "turso-rand-51.db-wal",
+          2851072
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 5,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 5,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 5,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 5,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 394,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-52.db",
+          4096
+        ],
+        [
+          "turso-rand-52.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 17,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 628,
+      "engine": "turso",
+      "gens": [
+        17,
+        17,
+        17,
+        17
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-53.db",
+          4096
+        ],
+        [
+          "turso-rand-53.db-wal",
+          3106512
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 17,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 17,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 17,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 17,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 3,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 509,
+      "engine": "turso",
+      "gens": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-54.db",
+          4096
+        ],
+        [
+          "turso-rand-54.db-wal",
+          2809872
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 111,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 3715,
+      "engine": "turso",
+      "gens": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-55.db",
+          2695168
+        ],
+        [
+          "turso-rand-55.db-wal",
+          906432
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 111,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 111,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 111,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 111,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 3,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 524,
+      "engine": "turso",
+      "gens": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-56.db",
+          4096
+        ],
+        [
+          "turso-rand-56.db-wal",
+          2809872
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 7,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 258,
+      "engine": "turso",
+      "gens": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-57.db",
+          4096
+        ],
+        [
+          "turso-rand-57.db-wal",
+          2892272
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 7,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 7,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 7,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 7,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 4,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 626,
+      "engine": "turso",
+      "gens": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-58.db",
+          4096
+        ],
+        [
+          "turso-rand-58.db-wal",
+          2830472
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 8,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 334,
+      "engine": "turso",
+      "gens": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-59.db",
+          4096
+        ],
+        [
+          "turso-rand-59.db-wal",
+          2912872
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 8,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 8,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 8,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 8,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 3,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 593,
+      "engine": "turso",
+      "gens": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-60.db",
+          4096
+        ],
+        [
+          "turso-rand-60.db-wal",
+          2809872
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 7,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 249,
+      "engine": "turso",
+      "gens": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-61.db",
+          4096
+        ],
+        [
+          "turso-rand-61.db-wal",
+          2892272
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 7,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 7,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 7,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 7,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 24,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 3911,
+      "engine": "turso",
+      "gens": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-62.db",
+          4096
+        ],
+        [
+          "turso-rand-62.db-wal",
+          3250712
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 24,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 14,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 539,
+      "engine": "turso",
+      "gens": [
+        14,
+        14,
+        14,
+        14
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-63.db",
+          4096
+        ],
+        [
+          "turso-rand-63.db-wal",
+          3044712
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 14,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 14,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 14,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 14,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 0,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 70,
+      "engine": "turso",
+      "gens": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-64.db",
+          4096
+        ],
+        [
+          "turso-rand-64.db-wal",
+          2748072
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 84,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-65.db",
+          4096
+        ],
+        [
+          "turso-rand-65.db-wal",
+          2789272
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 3,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 542,
+      "engine": "turso",
+      "gens": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-66.db",
+          4096
+        ],
+        [
+          "turso-rand-66.db-wal",
+          2809872
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 1,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 57,
+      "engine": "turso",
+      "gens": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-67.db",
+          4096
+        ],
+        [
+          "turso-rand-67.db-wal",
+          2768672
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 1,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 1,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 1,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 1,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 478,
+      "engine": "turso",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-68.db",
+          4096
+        ],
+        [
+          "turso-rand-68.db-wal",
+          2789272
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 88,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 3232,
+      "engine": "turso",
+      "gens": [
+        88,
+        88,
+        88,
+        88
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "turso-rand-69.db",
+          2695168
+        ],
+        [
+          "turso-rand-69.db-wal",
+          432632
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 88,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 88,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 88,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 88,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "after-begin",
+      "delay_ms": 0,
+      "engine": "rusqlite",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-det-after-begin-0.db",
+          2695168
+        ],
+        [
+          "rusqlite-det-after-begin-0.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-det-after-begin-0.db-wal",
+          41232
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "after-begin",
+      "delay_ms": 0,
+      "engine": "rusqlite",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-det-after-begin-1.db",
+          2695168
+        ],
+        [
+          "rusqlite-det-after-begin-1.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-det-after-begin-1.db-wal",
+          41232
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "after-begin",
+      "delay_ms": 0,
+      "engine": "rusqlite",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-det-after-begin-2.db",
+          2695168
+        ],
+        [
+          "rusqlite-det-after-begin-2.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-det-after-begin-2.db-wal",
+          41232
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "after-begin",
+      "delay_ms": 0,
+      "engine": "rusqlite",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-det-after-begin-3.db",
+          2695168
+        ],
+        [
+          "rusqlite-det-after-begin-3.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-det-after-begin-3.db-wal",
+          41232
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "after-begin",
+      "delay_ms": 0,
+      "engine": "rusqlite",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-det-after-begin-4.db",
+          2695168
+        ],
+        [
+          "rusqlite-det-after-begin-4.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-det-after-begin-4.db-wal",
+          41232
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "mid-updates",
+      "delay_ms": 0,
+      "engine": "rusqlite",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-det-mid-updates-0.db",
+          2695168
+        ],
+        [
+          "rusqlite-det-mid-updates-0.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-det-mid-updates-0.db-wal",
+          41232
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "mid-updates",
+      "delay_ms": 0,
+      "engine": "rusqlite",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-det-mid-updates-1.db",
+          2695168
+        ],
+        [
+          "rusqlite-det-mid-updates-1.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-det-mid-updates-1.db-wal",
+          41232
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "mid-updates",
+      "delay_ms": 0,
+      "engine": "rusqlite",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-det-mid-updates-2.db",
+          2695168
+        ],
+        [
+          "rusqlite-det-mid-updates-2.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-det-mid-updates-2.db-wal",
+          41232
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "mid-updates",
+      "delay_ms": 0,
+      "engine": "rusqlite",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-det-mid-updates-3.db",
+          2695168
+        ],
+        [
+          "rusqlite-det-mid-updates-3.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-det-mid-updates-3.db-wal",
+          41232
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "mid-updates",
+      "delay_ms": 0,
+      "engine": "rusqlite",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-det-mid-updates-4.db",
+          2695168
+        ],
+        [
+          "rusqlite-det-mid-updates-4.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-det-mid-updates-4.db-wal",
+          41232
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "before-commit",
+      "delay_ms": 0,
+      "engine": "rusqlite",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-det-before-commit-0.db",
+          2695168
+        ],
+        [
+          "rusqlite-det-before-commit-0.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-det-before-commit-0.db-wal",
+          41232
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "before-commit",
+      "delay_ms": 0,
+      "engine": "rusqlite",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-det-before-commit-1.db",
+          2695168
+        ],
+        [
+          "rusqlite-det-before-commit-1.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-det-before-commit-1.db-wal",
+          41232
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "before-commit",
+      "delay_ms": 0,
+      "engine": "rusqlite",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-det-before-commit-2.db",
+          2695168
+        ],
+        [
+          "rusqlite-det-before-commit-2.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-det-before-commit-2.db-wal",
+          41232
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "before-commit",
+      "delay_ms": 0,
+      "engine": "rusqlite",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-det-before-commit-3.db",
+          2695168
+        ],
+        [
+          "rusqlite-det-before-commit-3.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-det-before-commit-3.db-wal",
+          41232
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "before-commit",
+      "delay_ms": 0,
+      "engine": "rusqlite",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-det-before-commit-4.db",
+          2695168
+        ],
+        [
+          "rusqlite-det-before-commit-4.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-det-before-commit-4.db-wal",
+          41232
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "after-commit",
+      "delay_ms": 0,
+      "engine": "rusqlite",
+      "gens": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-det-after-commit-0.db",
+          2695168
+        ],
+        [
+          "rusqlite-det-after-commit-0.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-det-after-commit-0.db-wal",
+          61832
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "after-commit",
+      "delay_ms": 0,
+      "engine": "rusqlite",
+      "gens": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-det-after-commit-1.db",
+          2695168
+        ],
+        [
+          "rusqlite-det-after-commit-1.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-det-after-commit-1.db-wal",
+          61832
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "after-commit",
+      "delay_ms": 0,
+      "engine": "rusqlite",
+      "gens": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-det-after-commit-2.db",
+          2695168
+        ],
+        [
+          "rusqlite-det-after-commit-2.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-det-after-commit-2.db-wal",
+          61832
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "after-commit",
+      "delay_ms": 0,
+      "engine": "rusqlite",
+      "gens": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-det-after-commit-3.db",
+          2695168
+        ],
+        [
+          "rusqlite-det-after-commit-3.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-det-after-commit-3.db-wal",
+          61832
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "after-commit",
+      "delay_ms": 0,
+      "engine": "rusqlite",
+      "gens": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-det-after-commit-4.db",
+          2695168
+        ],
+        [
+          "rusqlite-det-after-commit-4.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-det-after-commit-4.db-wal",
+          61832
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 0,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 94,
+      "engine": "rusqlite",
+      "gens": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-0.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-0.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-0.db-wal",
+          0
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 691,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 613,
+      "engine": "rusqlite",
+      "gens": [
+        691,
+        691,
+        691,
+        691
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-1.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-1.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-1.db-wal",
+          4128272
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 691,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 691,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 691,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 691,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 4,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 472,
+      "engine": "rusqlite",
+      "gens": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-2.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-2.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-2.db-wal",
+          82432
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 495,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 451,
+      "engine": "rusqlite",
+      "gens": [
+        495,
+        495,
+        495,
+        495
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-3.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-3.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-3.db-wal",
+          4128272
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 495,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 495,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 495,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 495,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 5,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 610,
+      "engine": "rusqlite",
+      "gens": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-4.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-4.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-4.db-wal",
+          103032
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 5,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 5,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 5,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 5,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 165,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 180,
+      "engine": "rusqlite",
+      "gens": [
+        165,
+        165,
+        165,
+        165
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-5.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-5.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-5.db-wal",
+          3407296
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 165,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 165,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 165,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 165,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 33,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 3483,
+      "engine": "rusqlite",
+      "gens": [
+        33,
+        33,
+        33,
+        33
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-6.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-6.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-6.db-wal",
+          688072
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 33,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 33,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 33,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 33,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 128,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 124,
+      "engine": "rusqlite",
+      "gens": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-7.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-7.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-7.db-wal",
+          2645072
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 128,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 128,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 128,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 128,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 3,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 368,
+      "engine": "rusqlite",
+      "gens": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-8.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-8.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-8.db-wal",
+          61832
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 307,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 283,
+      "engine": "rusqlite",
+      "gens": [
+        307,
+        307,
+        307,
+        307
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-9.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-9.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-9.db-wal",
+          4128272
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 307,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 307,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 307,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 307,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 3,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 389,
+      "engine": "rusqlite",
+      "gens": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-10.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-10.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-10.db-wal",
+          61832
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 3,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 319,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 287,
+      "engine": "rusqlite",
+      "gens": [
+        319,
+        319,
+        319,
+        319
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-11.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-11.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-11.db-wal",
+          4128272
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 319,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 319,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 319,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 319,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 1,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 179,
+      "engine": "rusqlite",
+      "gens": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-12.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-12.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-12.db-wal",
+          20632
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 1,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 1,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 1,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 1,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2515,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 2000,
+      "engine": "rusqlite",
+      "gens": [
+        2515,
+        2515,
+        2515,
+        2515
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-13.db",
+          2699264
+        ],
+        [
+          "rusqlite-rand-13.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-13.db-wal",
+          4132392
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2515,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2515,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2515,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2515,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 2,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 235,
+      "engine": "rusqlite",
+      "gens": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-14.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-14.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-14.db-wal",
+          41232
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 2,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 334,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 298,
+      "engine": "rusqlite",
+      "gens": [
+        334,
+        334,
+        334,
+        334
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-15.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-15.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-15.db-wal",
+          4128272
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 334,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 334,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 334,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 334,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 5,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 573,
+      "engine": "rusqlite",
+      "gens": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-16.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-16.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-16.db-wal",
+          103032
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 5,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 5,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 5,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 5,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 701,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 597,
+      "engine": "rusqlite",
+      "gens": [
+        701,
+        701,
+        701,
+        701
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-17.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-17.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-17.db-wal",
+          4128272
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 701,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 701,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 701,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 701,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 0,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 66,
+      "engine": "rusqlite",
+      "gens": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-18.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-18.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-18.db-wal",
+          0
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 260,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 235,
+      "engine": "rusqlite",
+      "gens": [
+        260,
+        260,
+        260,
+        260
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-19.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-19.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-19.db-wal",
+          4128272
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 260,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 260,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 260,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 260,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 33,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 3430,
+      "engine": "rusqlite",
+      "gens": [
+        33,
+        33,
+        33,
+        33
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-20.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-20.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-20.db-wal",
+          688072
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 33,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 33,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 33,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 33,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 638,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 546,
+      "engine": "rusqlite",
+      "gens": [
+        638,
+        638,
+        638,
+        638
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-21.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-21.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-21.db-wal",
+          4128272
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 638,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 638,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 638,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 638,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 4,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 441,
+      "engine": "rusqlite",
+      "gens": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-22.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-22.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-22.db-wal",
+          82432
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 4,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 705,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 577,
+      "engine": "rusqlite",
+      "gens": [
+        705,
+        705,
+        705,
+        705
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-23.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-23.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-23.db-wal",
+          4128272
+        ]
+      ],
+      "slow": false,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 705,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 705,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 705,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 705,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    },
+    {
+      "acked": 0,
+      "all_ok": true,
+      "crash": "none",
+      "delay_ms": 76,
+      "engine": "rusqlite",
+      "gens": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "killed_by_signal": "ExitStatus(unix_wait_status(9))",
+      "sidecars_at_kill": [
+        [
+          "rusqlite-rand-24.db",
+          2695168
+        ],
+        [
+          "rusqlite-rand-24.db-shm",
+          32768
+        ],
+        [
+          "rusqlite-rand-24.db-wal",
+          0
+        ]
+      ],
+      "slow": true,
+      "verdicts": {
+        "sqlite3_after_turso": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "sqlite3_first": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "turso_after_sqlite3": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        },
+        "turso_first": {
+          "gen": 0,
+          "ok": true,
+          "why": ""
+        }
+      },
+      "writer_stderr": ""
+    }
+  ],
+  "turso_cas": {
+    "constraint_in_txn": {
+      "dup_slug_error": "UNIQUE constraint failed: records.slug",
+      "t003_body_after_rollback": [
+        [
+          "gen 0"
+        ]
+      ]
+    },
+    "matching": 1,
+    "missing_row": 0,
+    "nested_begin": "Ok(0) / Err(\"Transaction error: cannot start a transaction within a transaction\")",
+    "rollback_restores": [
+      [
+        "gen 0",
+        "1"
+      ]
+    ],
+    "stale": 0,
+    "stmt": {
+      "execute_return": 1
+    },
+    "update_returning": "Ok([[\"t005\", \"r9\"]])"
+  }
+}

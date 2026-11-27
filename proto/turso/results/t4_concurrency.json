@@ -1,0 +1,509 @@
+[
+  {
+    "hung_and_killed": false,
+    "no_lost_writes": true,
+    "scenario": "ctl-rusqlite-x2-busy5s",
+    "sidecars": [
+      [
+        "ctl-rusqlite-x2-busy5s.db",
+        249856
+      ]
+    ],
+    "sqlite3_ctr": "3000",
+    "sqlite3_integrity": "ok",
+    "sqlite3_read_problem": null,
+    "sqlite3_rows": "3000",
+    "total_acked": 3000,
+    "turso_view_after": {
+      "ctr": "Ok([[\"3000\"]])",
+      "integrity": "Ok([[\"ok\"]])",
+      "rows": "Ok([[\"3000\"]])"
+    },
+    "txns_each_requested": 1500,
+    "wall_s": 0.66,
+    "workers": [
+      "rusqlite immediate busy=5000ms multiproc=false tasks=1",
+      "rusqlite immediate busy=5000ms multiproc=false tasks=1"
+    ],
+    "workers_out": [
+      {
+        "acked": 1500,
+        "end_ms": 588052,
+        "errors": {},
+        "retries": 0,
+        "start_ms": 587930
+      },
+      {
+        "acked": 1500,
+        "end_ms": 588564,
+        "errors": {},
+        "retries": 0,
+        "start_ms": 587932
+      }
+    ]
+  },
+  {
+    "hung_and_killed": false,
+    "no_lost_writes": true,
+    "scenario": "turso-default-x2-nobusy",
+    "sidecars": [
+      [
+        "turso-default-x2-nobusy.db",
+        135168
+      ],
+      [
+        "turso-default-x2-nobusy.db-wal",
+        1812832
+      ]
+    ],
+    "sqlite3_ctr": "1500",
+    "sqlite3_integrity": "ok",
+    "sqlite3_read_problem": null,
+    "sqlite3_rows": "1500",
+    "total_acked": 1500,
+    "turso_view_after": {
+      "ctr": "Ok([[\"1500\"]])",
+      "integrity": "Ok([[\"ok\"]])",
+      "rows": "Ok([[\"1500\"]])"
+    },
+    "txns_each_requested": 1500,
+    "wall_s": 0.26,
+    "workers": [
+      "turso begin busy=0ms multiproc=false tasks=1",
+      "turso begin busy=0ms multiproc=false tasks=1"
+    ],
+    "workers_out": [
+      {
+        "acked": 1500,
+        "end_ms": 588858,
+        "errors": {},
+        "retries": 0,
+        "start_ms": 588621
+      },
+      {
+        "end_ms": 588647,
+        "open_error": "Locking error: Failed locking file '/private/tmp/claude-501/-Users-tamas-Documents-Personal-Projects-plainkeep/a5cf69e8-7f30-4453-b848-5059d8074f7e/scratchpad/turso/t4/turso-default-x2-nobusy.db'. File is locked by another process",
+        "start_ms": 588647
+      }
+    ]
+  },
+  {
+    "hung_and_killed": false,
+    "no_lost_writes": true,
+    "scenario": "turso-default-x2-busy5s",
+    "sidecars": [
+      [
+        "turso-default-x2-busy5s.db",
+        135168
+      ],
+      [
+        "turso-default-x2-busy5s.db-wal",
+        1812832
+      ]
+    ],
+    "sqlite3_ctr": "1500",
+    "sqlite3_integrity": "ok",
+    "sqlite3_read_problem": null,
+    "sqlite3_rows": "1500",
+    "total_acked": 1500,
+    "turso_view_after": {
+      "ctr": "Ok([[\"1500\"]])",
+      "integrity": "Ok([[\"ok\"]])",
+      "rows": "Ok([[\"1500\"]])"
+    },
+    "txns_each_requested": 1500,
+    "wall_s": 0.28,
+    "workers": [
+      "turso begin busy=5000ms multiproc=false tasks=1",
+      "turso begin busy=5000ms multiproc=false tasks=1"
+    ],
+    "workers_out": [
+      {
+        "acked": 1500,
+        "end_ms": 589174,
+        "errors": {},
+        "retries": 0,
+        "start_ms": 588922
+      },
+      {
+        "end_ms": 588947,
+        "open_error": "Locking error: Failed locking file '/private/tmp/claude-501/-Users-tamas-Documents-Personal-Projects-plainkeep/a5cf69e8-7f30-4453-b848-5059d8074f7e/scratchpad/turso/t4/turso-default-x2-busy5s.db'. File is locked by another process",
+        "start_ms": 588946
+      }
+    ]
+  },
+  {
+    "hung_and_killed": false,
+    "no_lost_writes": true,
+    "scenario": "turso-default-x2-immediate-busy5s",
+    "sidecars": [
+      [
+        "turso-default-x2-immediate-busy5s.db",
+        135168
+      ],
+      [
+        "turso-default-x2-immediate-busy5s.db-wal",
+        1812832
+      ]
+    ],
+    "sqlite3_ctr": "1500",
+    "sqlite3_integrity": "ok",
+    "sqlite3_read_problem": null,
+    "sqlite3_rows": "1500",
+    "total_acked": 1500,
+    "turso_view_after": {
+      "ctr": "Ok([[\"1500\"]])",
+      "integrity": "Ok([[\"ok\"]])",
+      "rows": "Ok([[\"1500\"]])"
+    },
+    "txns_each_requested": 1500,
+    "wall_s": 0.14,
+    "workers": [
+      "turso immediate busy=5000ms multiproc=false tasks=1",
+      "turso immediate busy=5000ms multiproc=false tasks=1"
+    ],
+    "workers_out": [
+      {
+        "acked": 1500,
+        "end_ms": 589352,
+        "errors": {},
+        "retries": 0,
+        "start_ms": 589231
+      },
+      {
+        "end_ms": 589256,
+        "open_error": "Locking error: Failed locking file '/private/tmp/claude-501/-Users-tamas-Documents-Personal-Projects-plainkeep/a5cf69e8-7f30-4453-b848-5059d8074f7e/scratchpad/turso/t4/turso-default-x2-immediate-busy5s.db'. File is locked by another process",
+        "start_ms": 589256
+      }
+    ]
+  },
+  {
+    "hung_and_killed": false,
+    "no_lost_writes": true,
+    "scenario": "turso-multiproc-x2-immediate-busy5s",
+    "sidecars": [
+      [
+        "turso-multiproc-x2-immediate-busy5s.db",
+        233472
+      ],
+      [
+        "turso-multiproc-x2-immediate-busy5s.db-tshm",
+        86016
+      ],
+      [
+        "turso-multiproc-x2-immediate-busy5s.db-wal",
+        3637992
+      ]
+    ],
+    "sqlite3_ctr": "3000",
+    "sqlite3_integrity": "ok",
+    "sqlite3_read_problem": null,
+    "sqlite3_rows": "3000",
+    "total_acked": 3000,
+    "turso_view_after": {
+      "open_error": "I/O error: short read on WAL frame at offset 2875792: expected 4096 bytes, got 0"
+    },
+    "txns_each_requested": 1500,
+    "wall_s": 0.38,
+    "workers": [
+      "turso immediate busy=5000ms multiproc=true tasks=1",
+      "turso immediate busy=5000ms multiproc=true tasks=1"
+    ],
+    "workers_out": [
+      {
+        "acked": 1500,
+        "end_ms": 589556,
+        "errors": {},
+        "retries": 0,
+        "start_ms": 589409
+      },
+      {
+        "acked": 1500,
+        "end_ms": 589781,
+        "errors": {},
+        "retries": 0,
+        "start_ms": 589430
+      }
+    ]
+  },
+  {
+    "hung_and_killed": false,
+    "no_lost_writes": true,
+    "scenario": "turso-multiproc-x2-begin",
+    "sidecars": [
+      [
+        "turso-multiproc-x2-begin.db",
+        233472
+      ],
+      [
+        "turso-multiproc-x2-begin.db-tshm",
+        86016
+      ],
+      [
+        "turso-multiproc-x2-begin.db-wal",
+        4120032
+      ]
+    ],
+    "sqlite3_ctr": "3000",
+    "sqlite3_integrity": "ok",
+    "sqlite3_read_problem": null,
+    "sqlite3_rows": "3000",
+    "total_acked": 3000,
+    "turso_view_after": {
+      "open_error": "I/O error: short read on WAL frame at offset 3374312: expected 4096 bytes, got 0"
+    },
+    "txns_each_requested": 1500,
+    "wall_s": 0.4,
+    "workers": [
+      "turso begin busy=0ms multiproc=true tasks=1",
+      "turso begin busy=0ms multiproc=true tasks=1"
+    ],
+    "workers_out": [
+      {
+        "acked": 1500,
+        "end_ms": 590195,
+        "errors": {
+          "locked": 57
+        },
+        "retries": 57,
+        "start_ms": 589824
+      },
+      {
+        "acked": 1500,
+        "end_ms": 590165,
+        "errors": {
+          "locked": 57
+        },
+        "retries": 57,
+        "start_ms": 589849
+      }
+    ]
+  },
+  {
+    "hung_and_killed": false,
+    "no_lost_writes": false,
+    "scenario": "turso-mvcc-concurrent-1proc-4tasks",
+    "sidecars": [
+      [
+        "turso-mvcc-concurrent-1proc-4tasks.db",
+        8192
+      ],
+      [
+        "turso-mvcc-concurrent-1proc-4tasks.db-log",
+        793654
+      ],
+      [
+        "turso-mvcc-concurrent-1proc-4tasks.db-wal",
+        0
+      ]
+    ],
+    "sqlite3_ctr": "Parse error in 2nd command line argument: file is not a database (26)",
+    "sqlite3_integrity": "Parse error in 2nd command line argument: file is not a database (26)",
+    "sqlite3_read_problem": "sqlite3 could not read: integrity=\"Parse error in 2nd command line argument: file is not a database (26)\" ctr=\"Parse error in 2nd command line argument: file is not a database (26)\" rows=\"Parse error in 2nd command line argument: file is not a database (26)\"",
+    "sqlite3_rows": "Parse error in 2nd command line argument: file is not a database (26)",
+    "total_acked": 6000,
+    "turso_view_after": {
+      "ctr": "Ok([[\"6000\"]])",
+      "integrity": "Ok([[\"ok\"]])",
+      "rows": "Ok([[\"6000\"]])"
+    },
+    "txns_each_requested": 1500,
+    "wall_s": 0.42,
+    "workers": [
+      "turso concurrent busy=0ms multiproc=false tasks=4"
+    ],
+    "workers_out": [
+      {
+        "acked": 6000,
+        "end_ms": 590664,
+        "errors": {
+          "conflict": 341
+        },
+        "retries": 341,
+        "start_ms": 590255
+      }
+    ]
+  },
+  {
+    "hung_and_killed": false,
+    "no_lost_writes": false,
+    "scenario": "turso-mvcc-concurrent-x2-procs",
+    "sidecars": [
+      [
+        "turso-mvcc-concurrent-x2-procs.db",
+        8192
+      ],
+      [
+        "turso-mvcc-concurrent-x2-procs.db-log",
+        199474
+      ],
+      [
+        "turso-mvcc-concurrent-x2-procs.db-wal",
+        0
+      ]
+    ],
+    "sqlite3_ctr": "Parse error in 2nd command line argument: file is not a database (26)",
+    "sqlite3_integrity": "Parse error in 2nd command line argument: file is not a database (26)",
+    "sqlite3_read_problem": "sqlite3 could not read: integrity=\"Parse error in 2nd command line argument: file is not a database (26)\" ctr=\"Parse error in 2nd command line argument: file is not a database (26)\" rows=\"Parse error in 2nd command line argument: file is not a database (26)\"",
+    "sqlite3_rows": "Parse error in 2nd command line argument: file is not a database (26)",
+    "total_acked": 1500,
+    "turso_view_after": {
+      "ctr": "Ok([[\"1500\"]])",
+      "integrity": "Ok([[\"ok\"]])",
+      "rows": "Ok([[\"1500\"]])"
+    },
+    "txns_each_requested": 1500,
+    "wall_s": 0.12,
+    "workers": [
+      "turso concurrent busy=0ms multiproc=false tasks=1",
+      "turso concurrent busy=0ms multiproc=false tasks=1"
+    ],
+    "workers_out": [
+      {
+        "acked": 1500,
+        "end_ms": 590804,
+        "errors": {},
+        "retries": 0,
+        "start_ms": 590712
+      },
+      {
+        "end_ms": 590736,
+        "open_error": "Locking error: Failed locking file '/private/tmp/claude-501/-Users-tamas-Documents-Personal-Projects-plainkeep/a5cf69e8-7f30-4453-b848-5059d8074f7e/scratchpad/turso/t4/turso-mvcc-concurrent-x2-procs.db'. File is locked by another process",
+        "start_ms": 590736
+      }
+    ]
+  },
+  {
+    "create_error": "pragma mvcc: journal_mode=mvcc is not supported with experimental multiprocess WAL: MVCC does not support multiprocess access",
+    "scenario": "turso-mvcc-concurrent-x2-procs-multiproc"
+  },
+  {
+    "hung_and_killed": false,
+    "no_lost_writes": true,
+    "scenario": "mixed-turso-then-rusqlite",
+    "sidecars": [
+      [
+        "mixed-turso-then-rusqlite.db",
+        249856
+      ]
+    ],
+    "sqlite3_ctr": "3000",
+    "sqlite3_integrity": "ok",
+    "sqlite3_read_problem": null,
+    "sqlite3_rows": "3000",
+    "total_acked": 3000,
+    "turso_view_after": {
+      "ctr": "Ok([[\"3000\"]])",
+      "integrity": "Ok([[\"ok\"]])",
+      "rows": "Ok([[\"3000\"]])"
+    },
+    "txns_each_requested": 1500,
+    "wall_s": 0.21,
+    "workers": [
+      "turso immediate busy=5000ms multiproc=false tasks=1",
+      "rusqlite immediate busy=5000ms multiproc=false tasks=1"
+    ],
+    "workers_out": [
+      {
+        "acked": 1500,
+        "end_ms": 590974,
+        "errors": {},
+        "retries": 0,
+        "start_ms": 590857
+      },
+      {
+        "acked": 1500,
+        "end_ms": 591058,
+        "errors": {},
+        "retries": 0,
+        "start_ms": 590883
+      }
+    ]
+  },
+  {
+    "hung_and_killed": false,
+    "no_lost_writes": true,
+    "scenario": "mixed-rusqlite-then-turso",
+    "sidecars": [
+      [
+        "mixed-rusqlite-then-turso.db",
+        147456
+      ]
+    ],
+    "sqlite3_ctr": "1500",
+    "sqlite3_integrity": "ok",
+    "sqlite3_read_problem": null,
+    "sqlite3_rows": "1500",
+    "total_acked": 1500,
+    "turso_view_after": {
+      "ctr": "Ok([[\"1500\"]])",
+      "integrity": "Ok([[\"ok\"]])",
+      "rows": "Ok([[\"1500\"]])"
+    },
+    "txns_each_requested": 1500,
+    "wall_s": 0.09,
+    "workers": [
+      "rusqlite immediate busy=5000ms multiproc=false tasks=1",
+      "turso immediate busy=5000ms multiproc=false tasks=1"
+    ],
+    "workers_out": [
+      {
+        "acked": 1500,
+        "end_ms": 591180,
+        "errors": {},
+        "retries": 0,
+        "start_ms": 591096
+      },
+      {
+        "end_ms": 591117,
+        "open_error": "Locking error: Failed locking file '/private/tmp/claude-501/-Users-tamas-Documents-Personal-Projects-plainkeep/a5cf69e8-7f30-4453-b848-5059d8074f7e/scratchpad/turso/t4/mixed-rusqlite-then-turso.db'. File is locked by another process",
+        "start_ms": 591117
+      }
+    ]
+  },
+  {
+    "hung_and_killed": false,
+    "no_lost_writes": false,
+    "scenario": "mixed-turso-multiproc-and-rusqlite",
+    "sidecars": [
+      [
+        "mixed-turso-multiproc-and-rusqlite.db",
+        155648
+      ],
+      [
+        "mixed-turso-multiproc-and-rusqlite.db-tshm",
+        86016
+      ]
+    ],
+    "sqlite3_ctr": "1761",
+    "sqlite3_integrity": "*** in database main ***\nTree 4 page 16: btreeInitPage() returns error code 11\nTree 4 page 10: btreeInitPage() returns error code 11\nTree 4 page 4 cell 1: Child page depth differs\nTree 4 page 4 cell 0: Child page depth differs\nTree 5 page 5 cell 1: 2nd reference to page 14\nTree 5 page 5 cell 0: 2nd reference to page 13\nwrong # of entries in index records_slug\nwrong # of entries in index sqlite_autoindex_records_1\nError in 2nd command line argument: database disk image is malformed",
+    "sqlite3_read_problem": "sqlite3 could not read: integrity=\"*** in database main ***\\nTree 4 page 16: btreeInitPage() returns error code 11\\nTree 4 page 10: btreeInitPage() returns error code 11\\nTree 4 page 4 cell 1: Child page depth differs\\nTree 4 page 4 cell 0: Child page depth differs\\nTree 5 page 5 cell 1: 2nd reference to page 14\\nTree 5 page 5 cell 0: 2nd reference to page 13\\nwrong # of entries in index records_slug\\nwrong # of entries in index sqlite_autoindex_records_1\\nError in 2nd command line argument: database disk image is malformed\" ctr=\"1761\" rows=\"1761\"",
+    "sqlite3_rows": "1761",
+    "total_acked": 1500,
+    "turso_view_after": {
+      "ctr": "Ok([[\"1761\"]])",
+      "integrity": "Err(\"Invalid page type: 0\")",
+      "rows": "Ok([[\"1761\"]])"
+    },
+    "txns_each_requested": 1500,
+    "wall_s": 0.14,
+    "workers": [
+      "turso immediate busy=5000ms multiproc=true tasks=1",
+      "rusqlite immediate busy=5000ms multiproc=false tasks=1"
+    ],
+    "workers_out": [
+      {
+        "exit": 101,
+        "raw_stdout": "",
+        "stderr": "\nthread 'tokio-rt-worker' (4892616) panicked at /Users/tamas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/turso_core-0.8.4/storage/btree.rs:10350:43:\ncalled `Option::unwrap()` on a `None` value\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'main' (4892"
+      },
+      {
+        "acked": 1500,
+        "end_ms": 591334,
+        "errors": {},
+        "retries": 0,
+        "start_ms": 591234
+      }
+    ]
+  }
+]

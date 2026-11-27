@@ -1,0 +1,364 @@
+[
+ {
+  "id": "img_social",
+  "kind": "image",
+  "path": "images/01_social_post.png",
+  "lang": "en",
+  "gt": "Mara Okonkwo @maraok · 3h Local-first software keeps the primary copy of your data on your own device. The cloud becomes a relay and a backup, not the owner. Conflict-free merging makes offline editing safe. Read the full essay below. https://example.org/local-first 128 Replies 2.4K Reposts 9,812 Likes",
+  "metric": "seq"
+ },
+ {
+  "id": "img_hu_para",
+  "kind": "image",
+  "path": "images/02_hu_paragraph.png",
+  "lang": "hu",
+  "gt": "Az árvíztűrő tükörfúrógép egy magyar pangram, amely az ábécé minden ékezetes betűjét tartalmazza. Hétfőn a vízügyi hivatal új jelentést adott ki: a Tisza szintje húsz centiméterrel emelkedett, ám a gátak épségben maradtak. Köszönjük a segítséget, írta a polgármester, különösen az önkéntesek munkáját, akik éjjel-nappal homokzsákokat töltöttek.",
+  "metric": "seq"
+ },
+ {
+  "id": "img_receipt",
+  "kind": "image",
+  "path": "images/03_receipt_small.png",
+  "lang": "en",
+  "gt": "FRESH MARKET\n12 Elm Street, Springfield\n2026-11-18 14:07   Till 3\n----------------------------------\nOat milk 1L               2 x 1.89    3.78\nSourdough loaf                      4.25\nTomatoes 0.74kg  @ 3.20/kg          2.37\nFree-range eggs x12                 3.99\nDark chocolate 85%                  2.49\n----------------------------------\nSUBTOTAL                           16.88\nVAT 7%                              1.18\nTOTAL EUR                         18.06\nCARD **** 4417                    18.06\nThank you for shopping with us!",
+  "metric": "seq"
+ },
+ {
+  "id": "img_phone_en",
+  "kind": "image",
+  "path": "images/04_phone_photo_en.jpg",
+  "lang": "en",
+  "gt": "The committee met on Tuesday to review the budget for the coming year. Three proposals were tabled: a new library wing, repairs to the old bridge, and a small grant for the community garden. After two hours of debate the bridge repairs were approved.",
+  "metric": "seq"
+ },
+ {
+  "id": "img_phone_hu",
+  "kind": "image",
+  "path": "images/05_phone_photo_hu.jpg",
+  "lang": "hu",
+  "gt": "A bizottság kedden ülésezett, hogy átnézze a jövő évi költségvetést. Három javaslat került az asztalra: új könyvtári szárny, a régi híd javítása, valamint kisebb támogatás a közösségi kertnek. Két órás vita után a híd felújítását fogadták el, öt szavazattal.",
+  "metric": "seq"
+ },
+ {
+  "id": "img_two_col",
+  "kind": "image",
+  "path": "images/06_two_column.png",
+  "lang": "en",
+  "gt": "Cities after cars Many cities are rethinking how streets are used. Parking lanes become bus lanes, and plazas replace junctions that were once clogged with traffic. Planners say the change is slow but steady. Residents report quieter evenings and more foot traffic for local shops, though some drivers still complain about longer detours.",
+  "metric": "seq"
+ },
+ {
+  "id": "img_code",
+  "kind": "image",
+  "path": "images/07_code.png",
+  "lang": "en",
+  "gt": "def fetch(url, retries=3):\n    for i in range(retries):\n        r = session.get(url, timeout=10)\n        if r.status_code == 200:\n            return r.json()[\"items\"]\n        time.sleep(2 ** i)\n    raise RuntimeError(f\"gave up on {url}\")",
+  "metric": "seq"
+ },
+ {
+  "id": "img_slide",
+  "kind": "image",
+  "path": "images/08_slide.png",
+  "lang": "en",
+  "gt": "Why local-first? Your data lives on your device Sync is a relay, not an owner Offline is the normal case Merging must be automatic Plainkeep · 2026",
+  "metric": "seq"
+ },
+ {
+  "id": "img_lowcon",
+  "kind": "image",
+  "path": "images/09_low_contrast.png",
+  "lang": "en",
+  "gt": "Terms may change without notice. Contact support between 9:00 and 17:00, Monday to Friday, except holidays.",
+  "metric": "seq"
+ },
+ {
+  "id": "img_hu_receipt",
+  "kind": "image",
+  "path": "images/10_hu_receipt.png",
+  "lang": "hu",
+  "gt": "PÉK ÉS TEJ KFT.\nKossuth Lajos utca 14., Eger\n2026.11.18  07:52   3. pénztár\n--------------------------------\nTej 2,8% 1 l            2 x 389      778 Ft\nKovászos kenyér                      890 Ft\nŐszibarack lekvár                  1 249 Ft\nFüstölt sajt 20 dkg                  1 090 Ft\n--------------------------------\nÖSSZESEN                           4 007 Ft\nBankkártya                         4 007 Ft\nKöszönjük a vásárlást, viszontlátásra!",
+  "metric": "seq"
+ },
+ {
+  "id": "pdf_scan",
+  "kind": "pdf",
+  "path": "pdf/scan_3pages.pdf",
+  "lang": "en+hu",
+  "gt": "The committee met on Tuesday to review the budget for the coming year. Three proposals were tabled: a new library wing, repairs to the old bridge, and a small grant for the community garden. After two hours of debate the bridge repairs were approved.\n\nChapter two begins with a short note on method. We counted every bridge in the district twice, once on foot and once from the river, and the two lists agreed on all but one crossing.\n\nA bizottság kedden ülésezett, hogy átnézze a jövő évi költségvetést. Három javaslat került az asztalra: új könyvtári szárny, a régi híd javítása, valamint kisebb támogatás a közösségi kertnek. Két órás vita után a híd felújítását fogadták el, öt szavazattal.",
+  "metric": "seq",
+  "pages": 3,
+  "page_gt": [
+   "The committee met on Tuesday to review the budget for the coming year. Three proposals were tabled: a new library wing, repairs to the old bridge, and a small grant for the community garden. After two hours of debate the bridge repairs were approved.",
+   "Chapter two begins with a short note on method. We counted every bridge in the district twice, once on foot and once from the river, and the two lists agreed on all but one crossing.",
+   "A bizottság kedden ülésezett, hogy átnézze a jövő évi költségvetést. Három javaslat került az asztalra: új könyvtári szárny, a régi híd javítása, valamint kisebb támogatás a közösségi kertnek. Két órás vita után a híd felújítását fogadták el, öt szavazattal."
+  ],
+  "layer": false
+ },
+ {
+  "id": "pdf_digital",
+  "kind": "pdf",
+  "path": "pdf/digital_2pages.pdf",
+  "lang": "en+hu",
+  "gt": "Quarterly notes Revenue grew 12% over the previous quarter, driven mostly by the new subscription tier. Churn stayed flat at 2.1%.\n\nNegyedéves jegyzet A bevétel tizenkét százalékkal nőtt az előző negyedévhez képest, főleg az új előfizetési csomagnak köszönhetően. Az ügyfélvesztés változatlan.",
+  "metric": "seq",
+  "pages": 2,
+  "page_gt": [
+   "Quarterly notes Revenue grew 12% over the previous quarter, driven mostly by the new subscription tier. Churn stayed flat at 2.1%.",
+   "Negyedéves jegyzet A bevétel tizenkét százalékkal nőtt az előző negyedévhez képest, főleg az új előfizetési csomagnak köszönhetően. Az ügyfélvesztés változatlan."
+  ],
+  "layer": true
+ },
+ {
+  "id": "tts_en_samantha",
+  "kind": "audio",
+  "path": "audio/tts_en_samantha.flac",
+  "lang": "en",
+  "gt": "The quarterly report is due on Friday, and the design review moves to Thursday afternoon.",
+  "metric": "seq",
+  "duration": 5.027625,
+  "source": "tts"
+ },
+ {
+  "id": "tts_en_daniel",
+  "kind": "audio",
+  "path": "audio/tts_en_daniel.flac",
+  "lang": "en",
+  "gt": "Please remind me to pick up twelve oranges, a loaf of rye bread and two liters of milk.",
+  "metric": "seq",
+  "duration": 5.294188,
+  "source": "tts"
+ },
+ {
+  "id": "tts_en_numbers",
+  "kind": "audio",
+  "path": "audio/tts_en_numbers.flac",
+  "lang": "en",
+  "gt": "The invoice total is one thousand two hundred and forty five dollars, due on March third.",
+  "metric": "seq",
+  "duration": 5.112063,
+  "source": "tts"
+ },
+ {
+  "id": "tts_hu_tunde",
+  "kind": "audio",
+  "path": "audio/tts_hu_tunde.flac",
+  "lang": "hu",
+  "gt": "Az árvíztűrő tükörfúrógép egy magyar pangram. Holnap reggel nyolckor találkozunk a Deák téren.",
+  "metric": "seq",
+  "duration": 6.719875,
+  "source": "tts"
+ },
+ {
+  "id": "tts_hu_tunde2",
+  "kind": "audio",
+  "path": "audio/tts_hu_tunde2.flac",
+  "lang": "hu",
+  "gt": "A vízügyi hivatal szerint a Tisza szintje húsz centiméterrel emelkedett, de a gátak épségben maradtak.",
+  "metric": "seq",
+  "duration": 7.079875,
+  "source": "tts"
+ },
+ {
+  "id": "aud_meeting",
+  "kind": "audio",
+  "path": "audio/meeting_3voices_noise.flac",
+  "lang": "en",
+  "gt": "Okay, let's start with the sync engine. It must work without Obsidian. Agreed. Kleppmann's local first paper is the model: the device owns the data. Decision: binary files are never merged, only kept as conflict copies. I can write the media module by next Friday if the format spec is frozen. It will be frozen on Monday. Anna, please send the notes to everyone.",
+  "metric": "seq",
+  "duration": 26.548375,
+  "source": "tts+noise(-20dB)",
+  "segments": [
+   {
+    "speaker": "Anna",
+    "start": 0.0,
+    "end": 4.34,
+    "text": "Okay, let's start with the sync engine. It must work without Obsidian."
+   },
+   {
+    "speaker": "Tamas",
+    "start": 5.04,
+    "end": 9.95,
+    "text": "Agreed. Kleppmann's local first paper is the model: the device owns the data."
+   },
+   {
+    "speaker": "Anna",
+    "start": 10.65,
+    "end": 15.61,
+    "text": "Decision: binary files are never merged, only kept as conflict copies."
+   },
+   {
+    "speaker": "Mia",
+    "start": 16.31,
+    "end": 20.65,
+    "text": "I can write the media module by next Friday if the format spec is frozen."
+   },
+   {
+    "speaker": "Tamas",
+    "start": 21.35,
+    "end": 25.85,
+    "text": "It will be frozen on Monday. Anna, please send the notes to everyone."
+   }
+  ],
+  "speakers": 3
+ },
+ {
+  "id": "funsd_0",
+  "kind": "image",
+  "path": "images/funsd_0.png",
+  "lang": "en",
+  "gt": "TO: DATE: 3 Fax: NOTE: 82092117 614 -466 -5087 Dec 10 '98 17 :46 P. 01 ATT. GEN. ADMIN. OFFICE Attorney General Betty D. Montgomery CONFIDENTIAL FACSIMILE TRANSMISSION COVER SHEET (614) 466- 5087 FAX NO. George Baroody (336) 335- 7392 FAX NUMBER: PHONE NUMBER: (336) 335- 7363 NUMBER OF PAGES INCLUDING COVER SHEET: June Flynn for Eric Brown/ (614) 466- 8980 SENDER /PHONE NUMBER: SPECIAL INSTRUCTIONS: IF YOU DO NOT RECEIVE ANY OF THE PAGES PROPERLY, PLEASE CONTACT SENDER AS SOON AS POSSIBLE THIS MESSAGE IS INTENDED ONLY FOR THE USE OF THE INDIVIDUAL OR ENTITY TO WHOM IT IS ADDRESSED AND MAY CONTAIN INFORMATION THAT IS PRIVILEGED. CONFIDENTIAL, AND EXEMPT FROM DISCLOSURE UNDER APPLICABLE LAW. If the reader of this message is not the intended recipient of the employee or agent responsible for delivering the message to the intended recipient, you are hereby notified that any dissemination, distribution, copying, or conveying of this communication in any manner is strictly prohibited. If you have received this comunication in error, please notify us immediately by telephone and return the original message to us at the address below via the U. S. Postal Service. Thank you for your cooperation. State Office Tower / 30 East Broad Street/ Columbus, Ohio 43215 -3428 www ag state oh us An Equal Opportunity Employer Primed an 12 /10 /98",
+  "metric": "bag",
+  "source": "FUNSD test (real scanned form)"
+ },
+ {
+  "id": "funsd_1",
+  "kind": "image",
+  "path": "images/funsd_1.png",
+  "lang": "en",
+  "gt": "TO: FROM: x SUBJECT: DIVISION: DIVISION: DIVISION: DIVISION: REGION: DIVISION: DIVISION: DIVISION: 225 27 15 31 18 19 20 82200067 09/ 17/ 97 10: 55 603 841 1898 LORILLARD PTLD ☑ 001 K. A. Sparrow T. D. Blachly OLD GOLD MENTHOL LIGHTS & ULTRA LIGHTS 100'S PROGRESS REPORT AUG 4 SEP 15 MAY 12 JUN 23 (ONLY IF PARTIAL REGION CONTINUE WITH DIVISION (S) SCOPE) Portland # REPS: 6 Boise # REPS: 2. 5 Eugene # REPS: 5 Seattle South # REPS: 7 Seattle North # REPS: 4 Helena # REPS: 4 DIRECT ACCOUNTS AND CHAINS HEADQUARTERED WITHIN THE REGION (15 + STORES) STOCKING NO OLD GOLD MENTHOL LIGHTS OR ULTRA LIGHTS 100'S NAME OF ACCOUNT VOLUME NO. OF STORES NAME OF ACCOUNT VOLUME NO. OF STORES Texaco Seattle Texaco Portland Maid -O Clover Dari Mart Zip Trip Maverick Astro Gas 105 / 5 61 / 3 20 / 2 125 / 5 106 / 4 77 / 1 600 / 7 Page 1 of 3 Pages",
+  "metric": "bag",
+  "source": "FUNSD test (real scanned form)"
+ },
+ {
+  "id": "funsd_2",
+  "kind": "image",
+  "path": "images/funsd_2.png",
+  "lang": "en",
+  "gt": "TO: FROM: DATE: MANUFACTURER: BRAND: Oct. Dec. Jan. Nov. X B&W 82250337 COMPETITIVE PRODUCT INTRODUCTION PROGRESS REPORT Sam Zolot Kool Waterfall All Packings TYPE OF PACKINGS: D. J. Landro 2- Dec- 97 REPORTING PERIODS: TEST MARKET GEOGRAPHY: Divisions 621 and 627 wisconsin PRICE POINT: FULLS $ P/ V $ (Indicate Distributor's Cost Per Carton) SALES FORCE INVOLVEMENT: They have crew- worked distribution, and it is reported that they may crew- work it again Sales force has been busy promoting old style backs to clean up inventory. All POS is being converted to \"B\" Kool. DISTRIBUTORS ACCEPTANCE INTRO TERMS INTRO DEALS INVOLVEMENT: All accounts have the new packaging. It was not a problem obtaining new distribution. All accounts appear to have 100% distribution of new packings. CHAINS ACCEPTANCE/ MERCHANDISING: This has not been a problem. New packaging is just following on the old \"packaging\". INDEPENDENTS ACCEPTANCE/ MERCHANDISING: Very well received. The packs are peing consolidated and promoted in select retail locations at 40 off $4 00 off cartons. ADVERTISING EFFECTIVENESS OF P. O. S.: The theme \"B\" Kool has replaced all previous POS. They have effectively replaced all old POS. New door signage, hour signs, poster mats, and clocks have the new design. \"B\" Kool also appears on billboards in llinois. PAGE 1 OF 2",
+  "metric": "bag",
+  "source": "FUNSD test (real scanned form)"
+ },
+ {
+  "id": "funsd_3",
+  "kind": "image",
+  "path": "images/funsd_3.png",
+  "lang": "en",
+  "gt": "17 cc: : From: Area: Region: 5 X Chains: Independents: 82251504 11/05/97 11: 03 813 384 0683 LORILLARD TAMPA GREENSBOR 0002/ 003 Retail Excel Progress Report Submission for: Distribution by/ to: DM to RSM 1st of Month RSM to R W. C. 10th D. O. S. R. W. Caldarella Kent B. Mills July 31 August 29 September 30 October 31 November 28 December 30 Acceptance/ Response: What is the retailers response to Lorillard's Excel Merchandising plan? This program has been successful to date with chains where our \"Flex Payment\". was not place. The chains where were using the \"Flex Payment\" system we have not been las successful. The P. O. S. requirements of the P- 1 Plan with Oil Companies is difficult to obtain. Additional P. V. merchandising is being secured quickly, Additional monies have assisted Region 17 in fighting PM Exclusives and PM/ RJR co-existence situations. Hardware Evaluation/ Effectiveness: Comment on the assembly of displays and application of shields: The displays are easily assembled and durable. Some questions have been raised conceming the inability to be flush with the counter and/ or against the register. As well as the ability to place this or the Back Bar if the settlement goes through Pemanent Advertising Evaluation/ Effectiveness/ Acceptance: (P- 1/ P- 5 & C 5 Plans Only: Not available at this time",
+  "metric": "bag",
+  "source": "FUNSD test (real scanned form)"
+ },
+ {
+  "id": "libri_6930-75918-0000",
+  "kind": "audio",
+  "path": "audio/libri_6930-75918-0000.flac",
+  "lang": "en",
+  "gt": "concord returned to its place amidst the tents",
+  "metric": "seq",
+  "duration": 3.505,
+  "source": "librispeech test-clean (human)"
+ },
+ {
+  "id": "libri_6930-75918-0001",
+  "kind": "audio",
+  "path": "audio/libri_6930-75918-0001.flac",
+  "lang": "en",
+  "gt": "the english forwarded to the french baskets of flowers of which they had made a plentiful provision to greet the arrival of the young princess the french in return invited the english to a supper which was to be given the next day",
+  "metric": "seq",
+  "duration": 14.225,
+  "source": "librispeech test-clean (human)"
+ },
+ {
+  "id": "libri_6930-75918-0002",
+  "kind": "audio",
+  "path": "audio/libri_6930-75918-0002.flac",
+  "lang": "en",
+  "gt": "congratulations were poured in upon the princess everywhere during her journey",
+  "metric": "seq",
+  "duration": 5.025,
+  "source": "librispeech test-clean (human)"
+ },
+ {
+  "id": "libri_6930-75918-0003",
+  "kind": "audio",
+  "path": "audio/libri_6930-75918-0003.flac",
+  "lang": "en",
+  "gt": "from the respect paid her on all sides she seemed like a queen and from the adoration with which she was treated by two or three she appeared an object of worship the queen mother gave the french the most affectionate reception france was her native country and she had suffered too much unhappiness in england for england to have made her forget france",
+  "metric": "seq",
+  "duration": 23.315,
+  "source": "librispeech test-clean (human)"
+ },
+ {
+  "id": "libri_6930-75918-0004",
+  "kind": "audio",
+  "path": "audio/libri_6930-75918-0004.flac",
+  "lang": "en",
+  "gt": "she taught her daughter then by her own affection for it that love for a country where they had both been hospitably received and where a brilliant future opened before them",
+  "metric": "seq",
+  "duration": 11.065,
+  "source": "librispeech test-clean (human)"
+ },
+ {
+  "id": "aud_long10",
+  "kind": "audio",
+  "path": "/private/tmp/claude-501/-Users-tamas-Documents-Personal-Projects-plainkeep/a5cf69e8-7f30-4453-b848-5059d8074f7e/scratchpad/audio/long_librispeech_10min.flac",
+  "lang": "en",
+  "gt": "concord returned to its place amidst the tents the english forwarded to the french baskets of flowers of which they had made a plentiful provision to greet the arrival of the young princess the french in return invited the english to a supper which was to be given the next day congratulations were poured in upon the princess everywhere during her journey from the respect paid her on all sides she seemed like a queen and from the adoration with which she was treated by two or three she appeared an object of worship the queen mother gave the french the most affectionate reception france was her native country and she had suffered too much unhappiness in england for england to have made her forget france she taught her daughter then by her own affection for it that love for a country where they had both been hospitably received and where a brilliant future opened before them the count had thrown himself back on his seat leaning his shoulders against the partition of the tent and remained thus his face buried in his hands with heaving chest and restless limbs this has indeed been a harassing day continued the young man his eyes fixed upon his friend you will be frank with me i always am can you imagine why buckingham has been so violent i suspect it is you who are mistaken raoul i have read his distress in his eyes in his every gesture and action the whole day i can perceive love clearly enough i am convinced of what i say said the count it is annoyance then in those very terms i even added more but continued raoul not interrupted by this movement of his friend heaven be praised the french who are pronounced to be thoughtless and indiscreet reckless even are capable of bringing a calm and sound judgment to bear on matters of such high importance thus it is that the honor of three is saved our country's our master's and our own yes i need repose many things have agitated me to day both in mind and body when you return to morrow i shall no longer be the same man but in this friendly pressure raoul could detect the nervous agitation of a great internal conflict the night was clear starlit and splendid the tempest had passed away and the sweet influences of the evening had restored life peace and security everywhere upon the large square in front of the hotel the shadows of the tents intersected by the golden moonbeams formed as it were a huge mosaic of jet and yellow flagstones bragelonne watched for some time the conduct of the two lovers listened to the loud and uncivil slumbers of manicamp who snored as imperiously as though he was wearing his blue and gold instead of his violet suit goliath makes another discovery they were certainly no nearer the solution of their problem the poor little things cried cynthia think of them having been turned to the wall all these years now what was the sense of it two innocent babies like that but joyce had not been listening all at once she put down her candle on the table and faced her companion the twin brother did something she didn't like and she turned his picture to the wall hers happened to be in the same frame too but she evidently didn't care about that now what have you to say cynthia sprague i thought we were stumped again when i first saw that picture but it's been of some use after all do you suppose the miniature was a copy of the same thing what in the world is that queried joyce they worry me terribly and besides i'd like to see what this lovely furniture looks like without such quantities of dust all over it good scheme cyn we'll come in here this afternoon with old clothes on and have a regular house cleaning it can't hurt anything i'm sure for we won't disturb things at all this thought however did not enter the heads of the enthusiastic pair smuggling the house cleaning paraphernalia into the cellar window unobserved that afternoon proved no easy task for cynthia had added a whisk broom and dust pan to the outfit the lure proved too much for him and he came sporting after it as friskily as a young kitten much to cynthia's delight when she caught sight of him oh let him come along she urged i do love to see him about that old house he makes it sort of cozier now let's dust the furniture and pictures yet little as it was it had already made a vast difference in the aspect of the room surface dust at least had been removed and the fine old furniture gave a hint of its real elegance and polish then she suddenly remarked and my pocket money is getting low again and you haven't any left as usual they say illumination by candle light is the prettiest in the world why it's goliath as usual they both cried peering in isn't he the greatest for getting into odd corners forgetting all their weariness they seized their candles and scurried through the house finding an occasional paper tucked away in some odd corner well i'm convinced that the boarded up house mystery happened not earlier than april sixteenth eighteen sixty one and probably not much later no words were spoken no language was uttered save that of wailing and hissing and that somehow was indistinct as if it existed in fancy and not in reality i heard a noise behind i turned and saw kaffar his black eyes shining while in his hand he held a gleaming knife he lifted it above his head as if to strike but i had the strength of ten men and i hurled him from me onward said a distant voice no sound broke the stillness of the night the story of its evil influence came back to me and in my bewildered condition i wondered whether there was not some truth in what had been said what was that what then a human hand large and shapely appeared distinctly on the surface of the pond nothing more not even the wrist to which it might be attached it did not beckon or indeed move at all it was as still as the hand of death i awoke to consciousness fighting at first it seemed as if i was fighting with a phantom but gradually my opponent became more real to me it was kaffar a sound of voices a flash of light a feeling of freedom and i was awake where said another voice which i recognized as voltaire's kaffar i had scarcely known what i had been saying or doing up to this time but as he spoke i looked at my hand in the light of the moon i saw a knife red with blood and my hand too was also discoloured i do not know i am dazed bewildered but that is kaffar's knife i know he had it this very evening i remember saying have we been together voltaire picked up something from the ground and looked at it i say you do know what this means and you must tell us a terrible thought flashed into my mind i had again been acting under the influence of this man's power perchance too kaffar's death might serve him in good stead my tongue refused to articulate my power of speech left me my position was too terrible my overwrought nerves yielded at last for some time after that i remembered nothing distinctly notwithstanding the high resolution of hawkeye he fully comprehended all the difficulties and danger he was about to incur in his return to the camp his acute and practised intellects were intently engaged in devising means to counteract a watchfulness and suspicion on the part of his enemies that he knew were in no degree inferior to his own in other words while he had implicit faith in the ability of balaam's ass to speak he was somewhat skeptical on the subject of a bear's singing and yet he had been assured of the latter on the testimony of his own exquisite organs there was something in his air and manner that betrayed to the scout the utter confusion of the state of his mind the ingenious hawkeye who recalled the hasty manner in which the other had abandoned his post at the bedside of the sick woman was not without his suspicions concerning the subject of so much solemn deliberation the bear shook his shaggy sides and then a well known voice replied can these things be returned david breathing more freely as the truth began to dawn upon him come come returned hawkeye uncasing his honest countenance the better to assure the wavering confidence of his companion you may see a skin which if it be not as white as one of the gentle ones has no tinge of red to it that the winds of the heaven and the sun have not bestowed now let us to business the young man is in bondage and much i fear his death is decreed i greatly mourn that one so well disposed should die in his ignorance and i have sought a goodly hymn can you lead me to him the task will not be difficult returned david hesitating though i greatly fear your presence would rather increase than mitigate his unhappy fortunes the lodge in which uncas was confined was in the very center of the village and in a situation perhaps more difficult than any other to approach or leave without observation four or five of the latter only lingered about the door of the prison of uncas wary but close observers of the manner of their captive delivered in a strong tone of assent announced the gratification the savage would receive in witnessing such an exhibition of weakness in an enemy so long hated and so much feared they drew back a little from the entrance and motioned to the supposed conjurer to enter but the bear instead of obeying maintained the seat it had taken and growled",
+  "metric": "seq",
+  "duration": 622.670063,
+  "source": "94 librispeech utterances concatenated",
+  "scratch": true
+ },
+ {
+  "id": "fleurs_hu_0",
+  "kind": "audio",
+  "path": "audio/fleurs_hu_0.flac",
+  "lang": "hu",
+  "gt": "Hongkong nevét a Hongkong-szigetről kapta, és ez a hely sok turista számára a figyelem középpontjában áll.",
+  "metric": "seq",
+  "duration": 12.06,
+  "source": "FLEURS hu_hu test (human)",
+  "norm_gt": "hongkong nevét a hongkong szigetről kapta és ez a hely sok turista számára a figyelem középpontjában áll"
+ },
+ {
+  "id": "fleurs_hu_1",
+  "kind": "audio",
+  "path": "audio/fleurs_hu_1.flac",
+  "lang": "hu",
+  "gt": "Néhányan úgy vélték, igaza volt, de sokan hitték az ellenkezőjét; hogy a Naprendszer a Föld körül forog, beleértve a Napot (sőt, a többi csillagot is).",
+  "metric": "seq",
+  "duration": 12.12,
+  "source": "FLEURS hu_hu test (human)",
+  "norm_gt": "néhányan úgy vélték igaza volt de sokan hitték az ellenkezőjét; hogy a naprendszer a föld körül forog beleértve a napot sőt a többi csillagot is"
+ },
+ {
+  "id": "fleurs_hu_2",
+  "kind": "audio",
+  "path": "audio/fleurs_hu_2.flac",
+  "lang": "hu",
+  "gt": "Huszadik századi kutatás kimutatta, hogy a genetikai változatosságnak két variációja van: rejtett és kifejezett.",
+  "metric": "seq",
+  "duration": 10.14,
+  "source": "FLEURS hu_hu test (human)",
+  "norm_gt": "huszadik századi kutatás kimutatta hogy a genetikai változatosságnak két variációja van rejtett és kifejezett"
+ },
+ {
+  "id": "fleurs_hu_3",
+  "kind": "audio",
+  "path": "audio/fleurs_hu_3.flac",
+  "lang": "hu",
+  "gt": "A spektrum másik oldalán valaki egy felismerhetetlen személlyé alakul, aki úgy érzi, hogy minden, a csoport által létrehozott dolgot meg kell változtatnia és a sajátjává kell tennie.",
+  "metric": "seq",
+  "duration": 17.52,
+  "source": "FLEURS hu_hu test (human)",
+  "norm_gt": "a spektrum másik oldalán valaki egy felismerhetetlen személlyé alakul aki úgy érzi hogy minden a csoport által létrehozott dolgot meg kell változtatnia és a sajátjává kell tennie"
+ },
+ {
+  "id": "fleurs_hu_4",
+  "kind": "audio",
+  "path": "audio/fleurs_hu_4.flac",
+  "lang": "hu",
+  "gt": "Az emberek manapság már a számítógép képernyőjére írnak üzenetet és sosem kerülnek egy hegyező közelébe.",
+  "metric": "seq",
+  "duration": 12.0,
+  "source": "FLEURS hu_hu test (human)",
+  "norm_gt": "az emberek manapság már a számítógép képernyőjére írnak üzenetet és sosem kerülnek egy hegyező közelébe"
+ },
+ {
+  "id": "img_phone_hard",
+  "kind": "image",
+  "path": "images/11_phone_photo_hard.jpg",
+  "lang": "en",
+  "gt": "MEETING NOTES  14 Nov 1. Budget approved: EUR 12,450 2. Ship date moved to 03/12 3. Call Dr. Weiss re: contract #8841 Next review - Thursday 10:30",
+  "metric": "seq"
+ }
+]

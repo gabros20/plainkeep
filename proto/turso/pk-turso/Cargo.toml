@@ -1,0 +1,12 @@
+[package]
+name = "pk-turso"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+turso = { version = "=0.8.4", default-features = false, features = ["mimalloc"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+pkf-codec = { path = "../../rust/pkf-codec" }
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+libc = "0.2"

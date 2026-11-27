@@ -1,0 +1,57 @@
+D2 / D11 storage prototype - measured results (one foreground run, 12 tests, all pass, 144 s)
+Files: kernel.py (copy of proto/kernel/kernel.py, changed), codec.py (unchanged copy), test_storage.py, results.json.
+Vault: 303 records (240 bookmarks of the moved type, 60 notes, 3 others). Python 3 stdlib, sqlite3.
+
+PART 1  D2
+1. Finding 2 reproduced on the ORIGINAL proto/kernel relocate (12-record vault, edit injected at "before-table", i.e. after the intent is durable):
+   files->table: contract = table, intent = done, report = [delete-skipped]. Edited file still on disk (outside the declared encoding),
+     row holds the OLD snapshot. index(): duplicate-id + wrong-store. Two authorities; the edit is in the non-authoritative one.
+   table->files: contract = files, intent = done, report = [delete-skipped]. The authoritative file is the stale snapshot, the edited row
+     stays. Two authorities; the authoritative copy lacks the edit. (Not only the files->table direction.)
+2. kernel.py Kernel.transition(type, to): stage -> verify -> publish, storage generation, re-stage (max 3), all-or-nothing publish, recovery.
+   Clean transition, 240 records: files->table 0.14 s, table->files 0.20 s.
+   Late edit after verify: publish rolls back, re-stages, finishes (hooks: moved-1, rolled-back, stage-1, restaged, verified ...).
+   Endless churn (edit at every staging): both directions stop after 3 re-stages, state aborted, source authoritative, gen unchanged, 0 staged rows.
+3. Matrix: 1240 cases = 2 directions x 4 edit kinds (edit, delete, create, slug/path collision) x crash at every checkpoint (11-12 + none) x edit injected at
+   every phase (11 + "while the engine is down"). 0 invariant failures. Per case: crash, recover twice (idempotent), reconcile, then check one authority per
+   record, nothing live twice, nothing in neither, no staged rows / stage / trash / temp files left, contract mirror = authority, every injected edit
+   present (as the record or a conflict sibling), deleted records stay deleted, untouched records byte-identical.
+   Edits actually applied 749, n/a (nothing to edit at that phase) 63, rejected by the unique slug index 96, not reached because the crash came first 332.
+   Outcomes: about half finished (flip), about half rolled back or aborted with the source authoritative.
+   Plus 120 double-crash cases (crash, then a second crash inside recovery), 22 real os._exit kills in subprocesses, and 315 lock-free reader views
+   (a reader at every checkpoint while an edit lands): 0 failures, generation never went backwards, one encoding per type in every view.
+
+PART 2  D11
+1. Finding 11 reproduced on the ORIGINAL kernel: external "UPDATE records SET path=..." -> dirty stays 0, rev unchanged, index() reports nothing.
+   A put that changes only the path is accepted by commit() and written as "nothing to change": row path unchanged (silently ignored).
+2. Implemented: trigger on header, body, slug, path; row path must equal <collection>/<path template>.md computed from the contract (index: path-mismatch;
+   a put with another path is Refused); CAS compares revision AND path AND generation (each refuses independently, at kernel pre-check and in the store).
+   Tested external SQL edits of header, body, slug, path (all dirty=1 with the new trigger; slug and path invisible to the 0.5 trigger), path-only put,
+   repair by explicit move_row, stale plan refused after an external path edit and after a files->table->files round trip (generation).
+
+DESIGN PROBLEMS FOUND (things D2/D11 as written do not do, or get wrong)
+D11-a. The trigger as written ("AFTER UPDATE OF header, body, slug, path ... WHEN NEW.rev = OLD.rev") flags the ENGINE'S OWN path-only write as an external
+   edit (dirty=1 after a correct move_row), because a path change does not change the revision. Measured: literal-d11 dirty=1, proposed seq trigger dirty=0.
+   Fix used: an engine write counter column `seq`; trigger WHEN NEW.seq = OLD.seq; the engine bumps seq on every write. This is a schema addition to 0.5 s8.
+D11-b. The revision formula still ignores path, so "revision unchanged" no longer means "row unchanged". Every consumer must use the triple
+   (rev, path, gen). A store-level "nothing to change" test must compare path too (the original returned early on rev equality; fixed).
+D2-a. "One commit flips the contract's storage" cannot be literal: the contract is a file, the rows are SQLite. Authority (storage, gen) has to live in
+   SQLite (table `authority`) so the flip is one commit; the contract file's `storage` key is a mirror rewritten after, repaired by recovery.
+   Consequence: a user hand-editing `storage:` in the contract must be treated as a relocation request, never as authority. Needs a sentence in 0.5/core.
+D2-b. Moving sources out of a file store is not rollbackable by delete. Publish takes sources by rename into .pk/trash (atomic, then compares revision), which
+   is the compare-and-swap. Between the takes and the flip the files are in trash and the rows are staged: readers need an overlay (read trash for a
+   publishing files->table; read stage for a flipped table->files) plus a before/after seqlock on authority + transition state. Implemented and tested;
+   not in D2's text. True concurrent readers (threads) were not tested; hooks run a reader at every checkpoint only.
+D2-c. Unavoidable window after the last check: an editor saving into a vacated path after the final vacancy check but before the SQLite commit
+   (files->table) arrives as a stray file carrying the id of a live row. Needs a reconcile rule (equal content: drop; different: keep as conflict
+   sibling with a new id). Reconcile fired in 4 of 155 files->table edit cases. Equally, in table->files a user file may take the destination path after
+   the flip and before placement; placement is no-clobber and the moved record keeps its id and takes a "--moved-<hash>" slug (link [[old-slug]] then
+   resolves to the other record). D2 does not say which record yields; this is a decision for the design.
+D2-d. Records created in the old encoding after the flip (create kind) or colliding records remain in the wrong encoding, reported as wrong-store, until
+   something adopts them. 4 (create) + 14 (files->table collision) + 70 (table->files collision) matrix cases ended in that state. No adopt verb is specified.
+D2-e. The transition holds the writer lock from stage to finish; otherwise recovery cannot tell a live transition from a dead one without owner liveness.
+   At 240 records this is 0.1-0.2 s; at 20,000 records writers would be blocked for seconds. Needs an owner/heartbeat protocol if that is not acceptable.
+D2-f. Staged rows reserve their slugs in the unique index, so a SQL tool inserting a colliding slug mid-transition gets a constraint error (96 cases);
+   a collision that exists before staging aborts the transition (source stays authoritative). Staged files in .pk/stage are not seen by scans.
+D2-g. Not tested: power loss (only process kill; fsync ordering for rename/link and directory entries is asserted by code, not by test), true concurrent
+   readers, and an engine commit interleaving between phases (excluded by the lock). The contract mirror write is read-modify-write without a compare.

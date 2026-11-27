@@ -1,0 +1,36 @@
+{
+ "pkmedia_dupes_dropped": [
+  [
+   "alpha",
+   "archive/alpha.md",
+   "notes/alpha.md"
+  ]
+ ],
+ "pkmedia_asset_dupes": [],
+ "resolved_only_obsidian": [
+  "archive/links-archive.md -> notes/alpha.md x1",
+  "archive/links-archive.md -> notes/note-a.md x1",
+  "notes/board.canvas -> notes/alpha.md x1",
+  "notes/links-notes.md -> notes/alpha.md x7",
+  "notes/links-notes.md -> notes/note-a.md x1",
+  "notes/refs.md -> notes/note-a.md x1"
+ ],
+ "resolved_only_pkmedia": [
+  "archive/links-archive.md -> archive/alpha.md x1",
+  "archive/links-archive.md -> notes/zeta.md x1",
+  "notes/board.canvas -> archive/alpha.md x1",
+  "notes/links-notes.md -> archive/alpha.md x7",
+  "notes/links-notes.md -> notes/zeta.md x1"
+ ],
+ "unresolved_only_obsidian": [
+  "archive/links-archive.md -> old-zeta x1",
+  "notes/links-notes.md -> old-zeta x1"
+ ],
+ "unresolved_only_pkmedia": [],
+ "counts": {
+  "obsidian_resolved_edges": 51,
+  "pkmedia_resolved_edges": 50,
+  "obsidian_unresolved": 8,
+  "pkmedia_unresolved": 6
+ }
+}

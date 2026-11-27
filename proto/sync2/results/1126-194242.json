@@ -1,0 +1,89 @@
+{
+ "run": "1126-194242",
+ "results": [
+  {
+   "scenario": 9,
+   "name": "Restore from backup on the mini",
+   "ok": false,
+   "checks": [
+    {
+     "check": "fresh sessions: converged after restore",
+     "ok": true,
+     "detail": "[{'files': '9d8fb2b3992921dd6984294c5551981379d8cbb22531cd9fd9553dfa02f7e982', 'n_files': 6, 'state': 'e0e4a9cdf94479c18f05d08a51f94f208975265d7a501ae935f7fa27ec85159f', 'n_records': 6, 'alive': 6}, {'files': '9d8fb2b3992921dd6984294c5551981379d8cbb22531cd9fd9553dfa02f7e982', 'n_files': 6, 'state': "
+    },
+    {
+     "check": "fresh sessions: nothing lost (T2 edits came back from A; T2/T3 title kept as a conflict)",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "check": "fresh sessions: no DotReused, no refusal",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "persisted session, same record+field: DotReused detected, import refused (rc=2)",
+     "ok": true,
+     "detail": "pksync: refused: DotReused: ('M.58477c93', 1): 'M-T3-title' vs 'M-T2-title'"
+    },
+    {
+     "check": "refusal leaves M intact (still verifies, edit still in its file)",
+     "ok": false,
+     "detail": ""
+    },
+    {
+     "check": "persisted session, different records: SILENT divergence under delta sync (expected to fail to converge)",
+     "ok": true,
+     "detail": "[{'files': 'b7dfeb746340b2b8d276b5630907bd80bc46b46f88aa9b02144a19265c443a19', 'n_files': 5, 'state': 'bf450f9d906342081599b985ea09196f5b2f5a6c776340f2b01958bd519776ee', 'n_records': 5, 'alive': 5}, {'files': 'd60fa1841eab3b83025e69c9f985c3564551bcc868a060c1487864eeca7871bf', 'n_files': 6, 'state': "
+    },
+    {
+     "check": "a full-state exchange (no --since) heals it",
+     "ok": true,
+     "detail": "[{'files': 'd60fa1841eab3b83025e69c9f985c3564551bcc868a060c1487864eeca7871bf', 'n_files': 6, 'state': '6fd01a456581f5d6e79bc9db9c919d1ef3c5085d97f75ea069e014651bd86a01', 'n_records': 6, 'alive': 6}, {'files': 'd60fa1841eab3b83025e69c9f985c3564551bcc868a060c1487864eeca7871bf', 'n_files': 6, 'state': "
+    }
+   ],
+   "notes": [
+    "fresh sessions: M restored from backup; T2 edits exist only on A",
+    "rec0.title register after restore+edit (concurrent T2 and T3): ['M-T2-title', 'M-T3-title']",
+    "stderr: pksync: refused: DotReused: ('M.58477c93', 1): 'M-T3-title' vs 'M-T2-title'",
+    "persisted session, different records, 3 delta syncs: converged=False, A has m-t3-new: False, M has m-t2-new: True"
+   ],
+   "secs": 19.9
+  },
+  {
+   "scenario": 10,
+   "name": "Wall-clock skew of hours must not matter",
+   "ok": true,
+   "checks": [
+    {
+     "check": "both runs converged",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "winner is by value, not by the newer clock (title zzz wins even where A's file/header is 'newer')",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "swapping which machine is 'later' by hours changes nothing: identical record text",
+     "ok": true,
+     "detail": "---\ntype: note\nid: pk_rec0\ntitle: zzz-edited-by-M\nk1: base\nk2: base\nk3: base\nupdated: 2030-06-01T12:00\n---\n\n# rec0\nbase body 0\n"
+    },
+    {
+     "check": "mtime-based change detection: scan still sees edits whose mtime went backwards",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "merge code reads no clock (no time.time/datetime/utcnow outside the test pause hook)",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "notes": [],
+   "secs": 5.5
+  }
+ ],
+ "extra": []
+}

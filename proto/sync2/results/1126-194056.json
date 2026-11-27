@@ -1,0 +1,71 @@
+{
+ "run": "1126-194056",
+ "results": [
+  {
+   "scenario": 1,
+   "name": "Disjoint edits",
+   "ok": true,
+   "checks": [
+    {
+     "check": "replicas differ while offline",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "digests identical (files and state)",
+     "ok": true,
+     "detail": "[{'files': '1b713b08402244767fe894c82b25adce25c5bc5904bfdbf9bc678411332e1d50', 'n_files': 16, 'state': '7a436f3d1a17fa154e10740e8e6d4c67f9c7a27aca4cb4cf2a6a567be26388d2', 'n_records': 16, 'alive': 16}, {'files': '1b713b08402244767fe894c82b25adce25c5bc5904bfdbf9bc678411332e1d50', 'n_files': 16, 'stat"
+    },
+    {
+     "check": "12 + 4 seed + 1 collision = 16 files",
+     "ok": true,
+     "detail": "16"
+    },
+    {
+     "check": "name collision resolved the same on both (the later id is suffixed)",
+     "ok": true,
+     "detail": "['a-only-0.md', 'a-only-1.md', 'a-only-2.md', 'a-only-3.md', 'a-only-4.md', 'm-only-0.md', 'm-only-1.md', 'm-only-2.md', 'm-only-3.md', 'm-only-4.md', 'meeting--1d83f08a.md', 'meeting.md', 'rec0.md', 'rec1.md', 'rec2.md', 'rec3.md']"
+    },
+    {
+     "check": "no write lost",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "notes": [
+    "offline: A made 7 changes, M made 7; no exchange yet"
+   ],
+   "secs": 4.6
+  },
+  {
+   "scenario": 2,
+   "name": "Same record, different keys",
+   "ok": true,
+   "checks": [
+    {
+     "check": "converged",
+     "ok": true,
+     "detail": "[{'files': 'ea29c2ed6096a4f4d3bbd60dca44a6b1cc59467f8f26bc4647007c36e1a07bea', 'n_files': 2, 'state': 'd42ad592bb39dfa55a4137f719d4c90dd6643216369f6f0dc88b9e9cb639492a', 'n_records': 2, 'alive': 2}, {'files': 'ea29c2ed6096a4f4d3bbd60dca44a6b1cc59467f8f26bc4647007c36e1a07bea', 'n_files': 2, 'state': "
+    },
+    {
+     "check": "all three edits are in the winner, none in conflict",
+     "ok": true,
+     "detail": "---\ntype: note\nid: pk_rec0\ntitle: rec0\nk1: A-k1\nk2: M-k2\nk3: 12.5\n---\n\n# rec0\nbase body 0\n\n## Log\n2026-11-26 M-log\n"
+    },
+    {
+     "check": "no key has two values (not a conflict)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "no conflict copy",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "notes": [],
+   "secs": 2.2
+  }
+ ],
+ "extra": []
+}

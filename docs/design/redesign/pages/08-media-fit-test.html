@@ -1,0 +1,400 @@
+<title>Plainkeep · Page 08 · Media fit test</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a filing cabinet read top to bottom. Call numbers (00–90) are the recurring mark;
+   dark "file tree" panels show what a person sees in an editor; everything else is quiet paper. */
+:root{
+  --bg:oklch(97.4% .006 250); --surface:oklch(99.5% .003 250); --sunk:oklch(94.6% .008 250);
+  --ink:oklch(23% .03 262); --muted:oklch(47% .025 262); --line:oklch(87% .012 255);
+  --accent:oklch(47% .19 266); --accent-soft:oklch(93% .04 266); --on-accent:oklch(99% 0 0);
+  --old:oklch(52% .15 45); --old-soft:oklch(94% .035 60);
+  --new:oklch(46% .11 165); --new-soft:oklch(94% .035 165);
+  --panel:oklch(22% .022 262); --panel-2:oklch(27% .024 262); --panel-ink:oklch(90% .012 255);
+  --panel-dim:oklch(64% .02 258); --panel-hl:oklch(80% .12 165); --panel-bad:oklch(76% .13 55);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:750;font-stretch:92%;letter-spacing:-.012em}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--sunk);padding:.08em .36em;border-radius:4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-block:56px 36px}
+.kicker{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.16rem;color:var(--muted);margin-top:18px;max-width:60ch}
+.spine{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px}
+.spine span{font:600 .76rem/1 var(--mono);padding:8px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.spine b{color:var(--accent);font-weight:600}
+nav.toc{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:14px;border-block:1px solid var(--line);font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--accent)}
+
+section{padding-block:60px 12px}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.grid>*{min-width:0}
+
+/* file-tree panel */
+.tree{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.tree header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--panel-2);font:600 .76rem/1.3 var(--mono);letter-spacing:.05em}
+.tree header em{font-style:normal;color:var(--panel-dim);font-weight:400}
+.tree pre{margin:0;padding:16px;overflow-x:auto;font:400 .82rem/1.72 var(--mono);flex:1}
+.tree .c{color:var(--panel-dim)} .tree .hl{color:var(--panel-hl)} .tree .bad{color:var(--panel-bad)}
+.tree .n{color:var(--panel-hl);font-weight:600}
+.tag{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:5px 7px;border-radius:3px}
+.tag.old{background:var(--old-soft);color:var(--old)} .tag.new{background:var(--new-soft);color:var(--new)}
+.tag.acc{background:var(--accent-soft);color:var(--accent)}
+
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.tally div{display:grid;gap:2px}
+.tally b{font:800 2.3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tally span{font-size:.86rem;color:var(--muted);max-width:22ch}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start}
+.card p{font-size:.93rem;color:var(--muted)}
+.card .ev{font:400 .8rem/1.5 var(--mono);color:var(--old)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.no{color:var(--muted)}
+
+/* axes */
+.axes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+.axis{border-top:3px solid var(--accent);background:var(--surface);padding:16px;display:grid;gap:6px;border-radius:0 0 8px 8px}
+.axis q{quotes:none;font:700 1.05rem/1.25 var(--display)}
+.axis .by{font:500 .82rem/1.4 var(--mono);color:var(--accent)}
+.axis p{font-size:.88rem;color:var(--muted)}
+
+/* shelves */
+.shelves{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.shelves{grid-template-columns:1fr}}
+.shelf-list{display:grid;gap:4px}
+.shelf-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:baseline;padding:9px 12px;border-radius:6px;border:1px solid transparent}
+.shelf-list button:hover{background:var(--sunk)}
+.shelf-list button:focus-visible{outline:2px solid var(--accent)}
+.shelf-list button[aria-pressed="true"]{background:var(--surface);border-color:var(--line)}
+.shelf-list .no{font:600 .95rem/1 var(--mono);color:var(--accent)}
+.shelf-list .nm{font:700 1rem/1.2 var(--display)}
+.shelf-list .key{grid-column:2;font-size:.8rem;color:var(--muted)}
+.shelf-detail{display:grid;gap:14px}
+.shelf-detail .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.shelf-detail .meta div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:3px}
+.shelf-detail .meta span{font:600 .68rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.shelf-detail .meta b{font-weight:500;font-size:.9rem}
+
+/* picker */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 .86rem/1 var(--body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.answer{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:10px}
+.answer .path{font:600 clamp(.86rem,2.3vw,1.06rem)/1.4 var(--mono);color:var(--new);overflow-wrap:anywhere}
+.answer dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.9rem}
+.answer dt{font:600 .7rem/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.answer dd{margin:0}
+
+/* code block */
+.code{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow-x:auto}
+.code pre{margin:0;padding:18px;font:400 .82rem/1.7 var(--mono)}
+.code .k{color:var(--panel-hl)} .code .c{color:var(--panel-dim)} .code .b{color:var(--panel-bad)}
+.notes{display:grid;gap:10px;align-content:start}
+.notes li{font-size:.93rem;color:var(--muted)} .notes ul{margin:0;padding-left:18px;display:grid;gap:9px}
+.notes b{color:var(--ink);font-weight:600}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.col{background:var(--sunk);border-radius:8px;padding:10px;display:grid;gap:8px;align-content:start;min-height:150px}
+.col h4{margin:0;font:600 .72rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.tk{all:unset;cursor:pointer;display:grid;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:.86rem;line-height:1.35}
+.tk:hover{border-color:var(--accent)} .tk:focus-visible{outline:2px solid var(--accent)}
+.tk small{font:400 .72rem/1.2 var(--mono);color:var(--muted)}
+.diff{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.diff>div{border-radius:8px;padding:14px;display:grid;gap:8px;min-width:0}
+.diff .was{background:var(--old-soft)} .diff .now{background:var(--new-soft)}
+.diff pre{margin:0;font:400 .8rem/1.6 var(--mono);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:0;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.rung{padding:16px;border-right:1px solid var(--line);display:grid;gap:6px;align-content:start;position:relative}
+.rung:last-child{border-right:0}
+.rung i{font:600 .68rem/1 var(--mono);font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.rung b{font:700 1.05rem/1.2 var(--display)}
+.rung p{font-size:.84rem;color:var(--muted)}
+.rung code{justify-self:start}
+
+/* readers */
+.readers{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.reader{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.reader b{font:700 .98rem/1.2 var(--display)}
+.reader p{font-size:.86rem;color:var(--muted)}
+.reader code{justify-self:start}
+.core{background:var(--accent);color:var(--on-accent);border-radius:8px;padding:16px 18px;display:grid;gap:4px;margin-bottom:10px}
+.core b{font:800 1.15rem/1.2 var(--display)} .core span{font-size:.9rem;opacity:.9}
+
+.phases{display:grid;gap:8px;counter-reset:p}
+.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;counter-increment:p}
+.phase::before{content:counter(p);font:800 1.5rem/1 var(--display);color:var(--accent)}
+.phase p{font-size:.9rem;color:var(--muted)} .phase b{font-weight:600}
+.dec{display:grid;gap:10px}
+.dec>div{display:grid;gap:4px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}
+.dec p{font-size:.9rem;color:var(--muted)}
+footer{padding-block:44px 64px;color:var(--muted);font-size:.86rem}
+footer p{max-width:80ch}
+/* pk-nav: standard Pages section */
+.pk-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.pk-nav a,.pk-nav div{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--ink)}
+.pk-nav a:hover{border-color:var(--accent)}
+.pk-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-nav small{font:600 .68rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pk-nav b{font:700 .98rem/1.25 var(--display)}
+.pk-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+<style>
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.vd{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:6px;align-content:start}
+.vd .n{font:800 2rem/1 var(--display);font-variant-numeric:tabular-nums}
+.vd.ok .n{color:var(--new)} .vd.bad .n{color:var(--old)} .vd.acc .n{color:var(--accent)}
+.vd p{font-size:.9rem;color:var(--muted)}
+.pair{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:760px){.pair{grid-template-columns:1fr}}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.tests .card h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tests .card h3 span{font:600 .74rem/1 var(--mono);color:var(--new)}
+.tests ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.86rem;color:var(--muted)}
+.where{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.where .card b{font:700 1rem/1.2 var(--display)}
+td .tag{white-space:nowrap}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Plainkeep · Page 08 · test · 25 Nov 2026 · record, folded into PKF 0.3</div>
+  <h1 style="margin-top:16px">Every kind of thing is a record and its file.</h1>
+  <p class="lede">Can the format and the engine hold everything a bookmarking app like mymind keeps (images, videos, PDFs, posts, articles, voice memos, meeting recordings, Excalidraw, tldraw, canvases, SQLite) and stay readable in Obsidian? I built a vault with all of it, from real files, and tested it against the current spec and against the additions it turned out to need.</p>
+</header>
+<nav class="toc" aria-label="Sections">
+  <a href="#verdict">Verdict</a><a href="#mymind">mymind, mapped</a><a href="#storage">How each thing is stored</a><a href="#format">Format additions</a><a href="#engine">Engine additions</a><a href="#views">App views</a><a href="#tests">Tests</a><a href="#limits">Not tested</a><a href="#pages">Pages</a>
+</nav>
+
+<section id="verdict">
+  <div class="sec-head"><h2>Verdict</h2><p>The structure holds: Markdown records with flat headers, filed by type, connected by links. A binary thing becomes a record (the card) with its file beside it under the same name. The spec as written is not enough; ten additions fix it.</p></div>
+  <div class="verdict">
+    <div class="vd bad"><span class="n">28</span><b>errors under format 0.2</b><p>23 links to files that 0.2 cannot resolve, and 5 saved items whose notes or highlights broke the whole-body seal.</p></div>
+    <div class="vd ok"><span class="n">0</span><b>errors under the 0.3 proposal</b><p>Two expected warnings: <code>.tldr</code> and <code>.sqlite</code> need an Obsidian plugin to open. Their cards are plain Markdown.</p></div>
+    <div class="vd acc"><span class="n">22</span><b>tests pass</b><p>4 show the 0.2 gaps, 10 check the new rules, 8 exercise what an app needs: backlinks, search, saved views, rename, merge, conflicts.</p></div>
+  </div>
+</section>
+
+<section id="mymind">
+  <div class="sec-head"><h2>mymind, mapped</h2><p>Features from mymind.com today, and where each lives: in the files, in the engine, or in the app.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>mymind feature</th><th>Format</th><th>Engine</th><th>App view</th></tr></thead>
+    <tbody>
+    <tr><td>Save anything with one click</td><td>source record + twin file</td><td>capture module takes the host's bundle (URL, HTML, selection, files)</td><td>extension, share sheet</td></tr>
+    <tr><td>Knows article, product, book, recipe</td><td><code>kind</code>, with kind-scoped properties</td><td>AI assist classifies; extractor reads page metadata</td><td>card layout per kind</td></tr>
+    <tr><td>Reader mode</td><td>snapshot in sealed <code>## Content</code></td><td>readability extractor</td><td>reader</td></tr>
+    <tr><td>AI summaries and tags</td><td>derived <code>## Summary</code>, <code>tags</code></td><td>AI assist, applied and journaled</td><td>card, filter chips</td></tr>
+    <tr><td>Search by colour, brand, date, text in images</td><td>derived <code>colors</code>, <code>brand</code>, <code>captured</code>, <code>## Text in image</code></td><td>search facets; OCR and vision extractors</td><td>search</td></tr>
+    <tr><td>Smart Spaces</td><td>a <code>space</code> map holding an Obsidian Bases block</td><td>evaluates the same filters</td><td>grid of a space</td></tr>
+    <tr><td>Bidirectional links</td><td>wikilinks, typed relations</td><td>graph, plus links read from boards</td><td>backlinks</td></tr>
+    <tr><td>Serendipity</td><td>keep or forget writes <code>status</code></td><td>upkeep's resurface queue</td><td>serendipity</td></tr>
+    <tr><td>Top of Mind</td><td>a map listing what is pinned</td><td>none</td><td>pinned strip</td></tr>
+    <tr><td>Synced and private</td><td>the vault is the data</td><td>sync module, with binary rules</td><td>none</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="storage">
+  <div class="sec-head"><h2>How each thing is stored</h2><p>The record carries properties, your notes and extracted text. The file sits beside it. Obsidian opens every file below natively except the two marked.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Thing</th><th>On disk</th><th>In Obsidian</th><th>Searchable</th></tr></thead>
+    <tbody>
+    <tr><td>Image</td><td class="mono">brutalist-poster.md + .png</td><td><span class="tag new">native</span></td><td>notes, text in the image</td></tr>
+    <tr><td>Online video</td><td class="mono">local-first-talk.md + .jpg thumbnail</td><td><span class="tag new">player embed</span></td><td>transcript from captions</td></tr>
+    <tr><td>Local video</td><td class="mono">kitchen-timelapse.md + .mp4</td><td><span class="tag new">native</span></td><td>notes</td></tr>
+    <tr><td>PDF</td><td class="mono">attention-is-all-you-need.md + .pdf</td><td><span class="tag new">native</span></td><td>extracted text, highlights, notes</td></tr>
+    <tr><td>Post</td><td class="mono">llm-wiki-post.md + -1.png, -2.png</td><td><span class="tag new">native</span></td><td>post text</td></tr>
+    <tr><td>Article</td><td class="mono">local-first-software.md + -1.png</td><td><span class="tag new">native</span></td><td>snapshot, highlights, summary, notes</td></tr>
+    <tr><td>Product</td><td class="mono">ergonomic-chair.md + .jpg</td><td><span class="tag new">native</span></td><td>notes; price and brand as properties</td></tr>
+    <tr><td>Meeting recording</td><td class="mono">design-review-…-recording.md + .m4a</td><td><span class="tag new">native</span></td><td>transcript, one anchored line per moment</td></tr>
+    <tr><td>Meeting</td><td class="mono">meetings/2026/2026-11-20-design-review.md</td><td><span class="tag new">native</span></td><td>everything</td></tr>
+    <tr><td>Voice memo</td><td class="mono">captures/2026/voice-…-0812.md + .m4a</td><td><span class="tag new">native</span></td><td>transcript</td></tr>
+    <tr><td>Excalidraw</td><td class="mono">system-sketch.excalidraw.md</td><td><span class="tag acc">plugin</span></td><td>text elements and their links</td></tr>
+    <tr><td>tldraw</td><td class="mono">board-flow.md + .tldr</td><td><span class="tag old">needs plugin</span></td><td>text shapes</td></tr>
+    <tr><td>Canvas</td><td class="mono">research-map.md + .canvas</td><td><span class="tag new">native</span></td><td>text nodes, group and edge labels</td></tr>
+    <tr><td>SQLite</td><td class="mono">reading-log.md + .sqlite</td><td><span class="tag old">needs plugin</span></td><td>tables and columns</td></tr>
+    <tr><td>Smart Space</td><td class="mono">maps/inspiration.md with a base block</td><td><span class="tag new">card grid</span></td><td>none</td></tr>
+    </tbody>
+  </table></div>
+  <div class="pair" style="margin-top:16px">
+    <div class="code"><pre><span class="c">sources/image/2026/brutalist-poster.md   (beside it: brutalist-poster.png)</span>
+---
+<span class="k">type</span>: source
+<span class="k">id</span>: pk_…
+<span class="k">title</span>: Brutalist concert poster
+<span class="k">kind</span>: image
+<span class="k">origin</span>: "https://example.org/posters/beton"
+<span class="k">captured</span>: 2026-11-18
+<span class="k">file</span>: "[[brutalist-poster.png]]"
+<span class="k">media_type</span>: image/png
+<span class="k">width</span>: 320
+<span class="k">height</span>: 240
+<span class="k">colors</span>: ["#2b2b2b", "#e63b2e"]     <span class="c"># derived</span>
+<span class="k">file_sha256</span>: 4f1c…                  <span class="c"># seals the original</span>
+<span class="k">tags</span>: [typography, poster]
+---
+
+# Brutalist concert poster
+
+![[brutalist-poster.png]]
+
+## Notes
+
+Heavy grid, one red block.
+
+## Text in image                       <span class="c"># derived (OCR)</span>
+
+BETON LIVE 12.03 KULTURHAUS</pre></div>
+    <div class="where">
+      <div class="card"><b>In the vault</b><p>Anything a person or another tool would want: transcripts, text found in images, summaries, colours, page counts, durations. It is readable in Obsidian and searchable with grep.</p></div>
+      <div class="card"><b>In <code>.pk/</code></b><p>Anything only the engine needs, all of it rebuildable: thumbnails, previews of PDFs and videos, waveforms, embeddings.</p></div>
+      <div class="card"><b>Captured or working</b><p>A photo, PDF or recording never changes, so <code>file_sha256</code> seals it. A canvas, drawing or database is meant to change; it carries no seal and sync tracks its versions.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="format">
+  <div class="sec-head"><h2>Format additions, proposed for 0.3</h2><p>Each was added because a test failed without it.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Rule</th><th>Why</th></tr></thead>
+    <tbody>
+    <tr><td class="no">1</td><td><b>Assets.</b> A non-Markdown file is an asset, not a record. A link with a file extension resolves to an asset by name. Asset names are unique.</td><td>0.2 resolves links only to records: 23 broken links</td></tr>
+    <tr><td class="no">2</td><td><b>Twins.</b> An owned asset sits beside its record as <code>&lt;slug&gt;.&lt;ext&gt;</code> or <code>&lt;slug&gt;-&lt;n&gt;.&lt;ext&gt;</code>. Unowned ones go in <code>attachments/</code>.</td><td>a rename moves both</td></tr>
+    <tr><td class="no">3</td><td><b><code>file</code> datatype</b> and the properties <code>file</code>, <code>media_type</code>, <code>bytes</code>.</td><td>grid, checks</td></tr>
+    <tr><td class="no">4</td><td><b>Seal originals only.</b> <code>file_sha256</code> seals a captured original; working files have none.</td><td>a rename rewrote the canvas and broke its hash</td></tr>
+    <tr><td class="no">5</td><td><b>Sealed sections.</b> <code>sealed: [Content, Transcript]</code>; <code>sha256</code> covers only those.</td><td>notes and highlights broke 5 seals</td></tr>
+    <tr><td class="no">6</td><td><b>Derived.</b> <code>derived: [colors, duration, "## Summary"]</code>: a process may rewrite them, and a merge never conflicts on them.</td><td>two devices extracting the same colours</td></tr>
+    <tr><td class="no">7</td><td><b>Kind-scoped properties.</b> <code>"price: number @product"</code>.</td><td>a price on an image is rejected</td></tr>
+    <tr><td class="no">8</td><td><b>Block anchors.</b> <code>[[slug#^id]]</code> targets the line ending in <code>^id</code>, as in Obsidian. Transcript lines carry time anchors.</td><td>evidence cites a moment; a player seeks to it</td></tr>
+    <tr><td class="no">9</td><td><b>Slug suffixes.</b> A type may allow one dotted suffix (<code>.excalidraw</code>).</td><td>0.2 rejects the plugin's file names</td></tr>
+    <tr><td class="no">10</td><td><b>Conflict names that are slugs:</b> <code>&lt;slug&gt;--conflict-&lt;replica&gt;-&lt;yyyymmddthhmm&gt;</code>.</td><td>0.2's own conflict names break its slug rule</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:12px;color:var(--muted)">Also: "tags must not encode type" becomes a recommendation, because plugins write tags such as <code>excalidraw</code>. Links found inside parts (canvas file nodes, wikilinks in text nodes) count as the record's links.</p>
+</section>
+
+<section id="engine">
+  <div class="sec-head"><h2>Engine additions</h2><p>No new layer. The kernel learns about files; modules and providers do the rest.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Where</th><th>Change</th></tr></thead>
+    <tbody>
+    <tr><td>Kernel: index</td><td>Track assets (path, size, time, hash on demand) and which record owns each.</td></tr>
+    <tr><td>Kernel: graph</td><td>Accept links from <b>part readers</b>, a new module capability (<code>reads_files: [".canvas"]</code>). First readers: JSON Canvas, tldraw, SQLite schema, Excalidraw JSON.</td></tr>
+    <tr><td>Kernel: operations</td><td><code>put_file</code> with a base hash, for a canvas view saving its JSON. <code>rename</code> moves twins and rewrites every link and canvas path to them.</td></tr>
+    <tr><td>Extractor provider</td><td><code>extract(bytes, media_type) → text, segments, metadata</code>: OCR, speech to text with timestamps and speakers, PDF, readability, media probe, colours and labels.</td></tr>
+    <tr><td>Capture module (new)</td><td>Turns a bundle from the browser extension or share sheet into a source record with its twins. Extraction runs after, in the background.</td></tr>
+    <tr><td>Media module (new)</td><td>Thumbnails and previews in <code>.pk/</code>; runs extractors and applies their derived output.</td></tr>
+    <tr><td>Search module</td><td>Facets on properties (colour distance, brand, dates); indexes part text; image embeddings.</td></tr>
+    <tr><td>Sync module</td><td>Files move whole, by content hash, in chunks. Never merged: a two-sided change makes a conflict copy. Large files can stay remote until opened. SQLite copies only when closed.</td></tr>
+    <tr><td>Upkeep module</td><td>A resurface queue for old cards.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="views">
+  <div class="sec-head"><h2>App views on one core</h2><p>Your sketch: windows over one core. Each view reads through the core and writes through operations, so the grid, the editor and the canvas stay in step with each other, with Obsidian and with agents.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>View</th><th>Reads</th><th>Writes</th></tr></thead>
+    <tbody>
+    <tr><td>Grid (the mymind wall)</td><td>a space's records; each card's image, thumbnail or first embed; a generated preview for PDFs, local video and audio</td><td>tags, status</td></tr>
+    <tr><td>Reader</td><td>sealed content, highlights</td><td>new highlights, notes</td></tr>
+    <tr><td>Player + transcript</td><td>the audio or video twin; transcript lines with times and anchors</td><td>a cited moment as evidence</td></tr>
+    <tr><td>Canvas</td><td>the <code>.canvas</code> twin</td><td><code>put_file</code>; dropping a card adds a file node</td></tr>
+    <tr><td>Drawing</td><td>the Excalidraw record or <code>.tldr</code> twin</td><td>body or <code>put_file</code></td></tr>
+    <tr><td>Dataset browser</td><td>the <code>.sqlite</code> twin, read-only</td><td>none</td></tr>
+    <tr><td>Editor</td><td>notes, captures</td><td>operations</td></tr>
+    <tr><td>Serendipity</td><td>the resurface queue</td><td>keep or forget</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="tests">
+  <div class="sec-head"><h2>Tests</h2><p><span class="mono">python3 proto/media/test_media_fit.py -v</span>. The vault is built from real files: ffmpeg makes the images, video and audio; macOS <code>say</code> speaks the meeting and the voice memo; the PDF is written by hand; sqlite3 makes the database.</p></div>
+  <div class="tests">
+    <div class="card"><h3>Format 0.2 gaps <span>4 pass</span></h3><ul><li>Links to files are broken</li><li>Notes and highlights break the source seal</li><li>The slug rule rejects Excalidraw and 0.2's own conflict names</li><li>Links inside a canvas are invisible</li></ul></div>
+    <div class="card"><h3>Format 0.3 rules <span>10 pass</span></h3><ul><li>The vault is clean; every file opens in Obsidian or is flagged</li><li>Headers stay flat</li><li>Originals sealed, working files not</li><li>Highlights keep the seal; a content edit breaks it</li><li>Kind-scoped properties, block anchors</li><li>Valid JSON Canvas; Excalidraw keeps the plugin's shape</li></ul></div>
+    <div class="card"><h3>Engine <span>8 pass</span></h3><ul><li>A note's backlinks include a canvas, a drawing, a tldraw board, a meeting, a map</li><li>Search finds text in an image, two transcripts, a voice memo, a canvas label, a tldraw shape, a database schema</li><li>The Smart Space selects the three visual cards</li><li>Rename moves the twin and rewrites the drawing and canvas</li><li>Derived keys merge; a binary conflict leaves a valid vault</li></ul></div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="sec-head"><h2>Not tested</h2><p>What the tests do not show, and how to close each.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Gap</th><th>How to close it</th></tr></thead>
+    <tbody>
+    <tr><td>Extraction quality. OCR text, transcripts and summaries are written as an extractor would write them; no model ran.</td><td>Run one OCR and one speech model through the extractor interface.</td></tr>
+    <tr><td>Rendering in Obsidian. Checked against Obsidian's documented formats and Bases syntax, not opened in the app.</td><td>Open the test vault in Obsidian. Check the cards view <code>image</code> key, that the Excalidraw plugin keeps the added keys, and canvas backlinks.</td></tr>
+    <tr><td>tldraw. The <code>.tldr</code> file has the right outline but was not opened in tldraw.</td><td>Save one from tldraw and read it back.</td></tr>
+    <tr><td>Scale. Twins double the file count: 50k cards is about 100k files.</td><td>The Rust index prototype.</td></tr>
+    <tr><td>Git. Large videos do not belong in it.</td><td>Sync module or git LFS carries them.</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin:22px 0 10px">Decisions this raises</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Question</th><th>Leaning</th></tr></thead>
+    <tbody>
+    <tr><td>Twin files beside the record, or one folder per card</td><td>twins (tested)</td></tr>
+    <tr><td>Saved views in Obsidian's Bases syntax, or a PKF grammar that generates it</td><td>Bases subset: Obsidian renders it as is</td></tr>
+    <tr><td>Whether the format names part formats (JSON Canvas, tldraw, SQLite) or only allows readers</td><td>name JSON Canvas; allow the rest</td></tr>
+    <tr><td>Meeting as its own type, or a kind of journal entry</td><td>own type (tested)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="pages">
+  <div class="sec-head"><h2>Pages</h2><p>Every page keeps its own link. The <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB">Design Map</a> lists every page and document.</p></div>
+  <nav class="pk-nav" aria-label="Related pages">
+    <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB"><small>Map</small><b>Plainkeep · Design Map</b></a>
+    <a href="https://claude.ai/artifact/GtK3qEEePKtMzkYvCitBoo"><small>Previous page</small><b>Page 07 · Modules and sync</b></a>
+    <a href="https://claude.ai/artifact/UkMqE3eQB35EmQmQGSVacD"><small>Next page</small><b>Page 09 · Storage encodings</b></a>
+    <a href="https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i"><small>Current format</small><b>Page 16 · Format 0.6</b></a>
+    <a class="cur" href="#" aria-current="page"><small>This page</small><b>Page 08 · Media fit test</b></a>
+  </nav>
+</section>
+
+<footer>
+  <p>Tested proposal. Document: <span class="mono">docs/design/redesign/pages/08-media-fit-test.md</span>. Code: <span class="mono">proto/media/</span> (fixture builder, 0.3 rules over pk2, 22 tests).</p>
+</footer>
+</div>

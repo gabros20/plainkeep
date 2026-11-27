@@ -1,0 +1,114 @@
+RESULTS - proto/review2/writes (D1 atomic exchange, D13 ctime + availability)
+Machine: macOS (Darwin 27.2), APFS data volume, Python 3.12 stdlib. One foreground run of test_writes.py (46 s).
+VERIFIED = measured here. READ = from documentation/knowledge, not run.
+
+SUMMARY
+ 1 Race r5 cannot detect ........ VERIFIED. Naive check-then-rename loses editor saves.
+                                  Wide window: 1531/2000 (editor temp+rename), 1761/2000 (editor in-place), 1136/2000 (editor fd held).
+                                  Tight window: 352/2000, 14/2000, 0/2000.
+ 2 RENAME_SWAP + hash displaced . VERIFIED. 0 lost in all 6 swap cells x 2000 (both windows); displaced editor bytes kept as conflict siblings.
+   fd-held writer after swap .... VERIFIED. Lost iff editor_delay > grace (grid below). Grace is a heuristic, not a guarantee.
+ 3 Create-if-absent ............. VERIFIED. O_EXCL and link(): 0 clobbers in 400 racing names. Naive exists()+write: 31 double-winners.
+ 4 One writer lock (flock) ...... VERIFIED. 600/600 with lock, 0 overlaps; without lock counter 10/600. Released on kill -9 (0.4 ms).
+ 5 D13 ctime .................... VERIFIED on APFS. size+mtime missed 1000/1000; st_ctime and st_ctime_ns caught 1000/1000.
+   availability() ............... PASS 9/9 unit cases (stub-name, injected SF_DATALESS, EIO, unmounted root, dir stub). Real dataless NOT tested.
+ 6 Cross-platform ............... Linux/Windows READ only; macOS file-system matrix VERIFIED with hdiutil disk images.
+
+SURPRISES
+ - RENAME_SWAP is APFS-only among the file systems tried: HFS+, FAT32, exFAT all return ENOTSUP. HFS+ is a local disk format
+   (old external drives), so "local disk" does not imply an exchange exists. Use a real trial-exchange probe (swap_supported) per volume.
+ - FAT32 and exFAT also have no link(): the link()-from-temp create-if-absent form fails there. Only O_EXCL is left, and O_EXCL exposes an
+   empty/partial file to readers (84,881 stat-polls saw a partial file with O_EXCL on 8 MB files; 0 with link()).
+ - ctime is NOT a usable change signal everywhere. On FAT32 and exFAT a same-size edit with restored mtime left ctime_ns unchanged even
+   after a 2.1 s wait (no real ctime; the OS reports an emulated value). APFS and HFS+ (after >1 s) did change it. So "ctime catches it" holds
+   for APFS-class volumes; on exFAT/FAT the engine must hash.
+ - ctime has false positives: chmod and xattr writes change ctime without changing content (plain reads do not). Costs a re-hash, nothing more.
+ - A temp+rename edit with restored mtime has the same size+mtime, but inode and ctime differ; keep st_ino in the signature.
+ - Tight window (temp written before the check) shrinks naive loss 4x for rename editors and ~100x for in-place editors (an in-place write
+   usually lands BEFORE the check and is detected). The wide window is what an engine that fsyncs after checking has.
+ - Naive also loses in-place writers for a second reason: after rename the old inode is unlinked, so their bytes go to an orphaned inode.
+   With the swap they land in the displaced file, which is kept.
+ - Race outcome counts depend on my editor-delay distribution (U(0, 1.2 x writer duration), ~180 us); the absolute loss rate is a stress
+   figure, not a real-world rate. The zero for swap is structural, not statistical.
+
+RAW OUTPUT OF THE RUN (also contains the grace grid; rows grace G, columns editor delay D after the swap, cell = lost out of 30)
+python 3.12.0  Darwin 27.2.0  quick=False
+swap supported in scratch dir: True
+== items 1+2: check-then-replace race, 2000 iterations per cell ==
+editor delay ~ U(0, 1.2 x writer duration); 'lost' = editor bytes in neither note.md nor any sibling
+-- window=wide (check, then write tmp+fsync, then rename)  writer duration median x1.2 = 172 us
+  editor=rename  writer=naive LOST=1531/2000  writer aborted(base check)=0 committed=2000 conflict-sibling=0+late0
+  editor=rename  writer=swap  LOST=   0/2000  writer aborted(base check)=1 committed=241 conflict-sibling=1758+late0
+  editor=inplace writer=naive LOST=1761/2000  writer aborted(base check)=239 committed=1761 conflict-sibling=0+late0
+  editor=inplace writer=swap  LOST=   0/2000  writer aborted(base check)=253 committed=0 conflict-sibling=1747+late0
+  editor=fdheld  writer=naive LOST=1136/2000  writer aborted(base check)=864 committed=1136 conflict-sibling=0+late0
+  editor=fdheld  writer=swap  LOST=   0/2000  writer aborted(base check)=892 committed=0 conflict-sibling=1108+late0
+-- window=tight (tmp written BEFORE check; check->rename only)  writer duration median x1.2 = 185 us
+  editor=rename  writer=naive LOST= 352/2000  writer aborted(base check)=4 committed=1996 conflict-sibling=0+late0
+  editor=rename  writer=swap  LOST=   0/2000  writer aborted(base check)=2 committed=597 conflict-sibling=1401+late0
+  editor=inplace writer=naive LOST=  14/2000  writer aborted(base check)=1986 committed=14 conflict-sibling=0+late0
+  editor=inplace writer=swap  LOST=   0/2000  writer aborted(base check)=1990 committed=0 conflict-sibling=10+late0
+  editor=fdheld  writer=naive LOST=   0/2000  writer aborted(base check)=2000 committed=0 conflict-sibling=0+late0
+  editor=fdheld  writer=swap  LOST=   0/2000  writer aborted(base check)=2000 committed=0 conflict-sibling=0+late0
+== item 2b: editor holding an fd, writing D after the swap; engine re-checks displaced file after grace G ==
+cell = lost/30 trials ; rows grace G, columns editor delay D after swap
+G\D            1ms     10ms     50ms    250ms   1000ms
+   0ms          1       27       30       30       30
+   5ms          0       17       30       30       30
+  20ms          0        0       30       30       30
+ 100ms          0        0        0       30       30
+ 500ms          0        0        0        0       30
+== item 3: create-if-absent, two concurrent processes, 400 names ==
+  naive: A won 211, B won 220, BOTH believed they created (clobber) = 31, nobody = 0, files with intact single-writer content = 400/400
+  excl : A won 200, B won 200, BOTH believed they created (clobber) = 0, nobody = 0, files with intact single-writer content = 400/400
+  link : A won 205, B won 195, BOTH believed they created (clobber) = 0, nobody = 0, files with intact single-writer content = 400/400
+  reader-visibility of in-progress create (200 files x 8MB, reader stat-polling the current name):
+    excl: observations of an empty/partial file = 84881
+    link: observations of an empty/partial file = 0
+== item 4: one writer lock (flock) across processes ==
+  nolock: expected counter 600, got 10, critical-section overlaps detected = 321
+  lock  : expected counter 600, got 600, critical-section overlaps detected = 0
+  while holder alive: second process blocked = True; after kill -9: acquired = True (0.4 ms)
+== item 5: change detection ==
+  1000 same-size in-place edits with mtime restored via os.utime(ns=):
+    size+mtime_ns check MISSED 1000/1000;  st_ctime (float) caught 1000/1000;  st_ctime_ns caught 1000/1000;  change_sig caught 1000/1000
+  temp+rename edit with mtime restored: size+mtime same=True, ino changed=True, ctime_ns changed=True
+  ctime false positives: read changes ctime=False; chmod changes ctime=True; xattr write changes ctime=True; (mtime unchanged by chmod/xattr: True)
+  availability() unit tests: 9/9 PASS (present, missing, iCloud stub, path-is-stub, injected SF_DATALESS, EIO, unmounted root, root dev changed, dir stub)
+  real st_flags of a normal file = 0x0; SF_DATALESS = 0x40000000
+== item 6 (verified part): capability probe on local disk images ==
+  APFS  : RENAME_SWAP=True; link()=yes; flock=exclusive; same-size+utime edit: mtime restored=True ctime_ns changed=True
+  HFS+  : RENAME_SWAP=no:ENOTSUP; link()=yes; flock=exclusive; same-size+utime edit: mtime restored=True ctime_ns changed=True (1 s granularity)
+  FAT32 : RENAME_SWAP=no:ENOTSUP; link()=no:ENOTSUP; flock=exclusive; same-size+utime edit: mtime restored=True ctime_ns changed=False
+  exFAT : RENAME_SWAP=no:ENOTSUP; link()=no:ENOTSUP; flock=exclusive; same-size+utime edit: mtime restored=True ctime_ns changed=False
+== pass/fail: create True, lock True, d13 True   elapsed 46s ==
+
+GRACE PERIOD READING
+ Lost iff D > G (edge cells are noisy: G=5ms/D=10ms 17/30, G=0/D=10ms 27/30, because 30 threads share the scheduler).
+ No finite grace gives zero loss: an editor that keeps a descriptor open and writes later than G is lost (the displaced inode is unlinked).
+ Grace ~100 ms covered writes up to ~50 ms; 500 ms covered up to ~250 ms. The in-race 5 ms grace covered every fd-held write in the race (0 lost).
+ Non-heuristic mitigation: do not unlink; move the displaced file to a retention area and sweep later, re-hashing at sweep time.
+ Also route open Obsidian buffers through Vault.process (as D1 says) instead of relying on the exchange. A long-held fd is rare in editors
+ that open-write-close on save (READ/assumed, not tested against real editors).
+
+DOCUMENTED, NOT RUN (item 6)
+ Linux: renameat2(olddirfd, old, newdirfd, new, RENAME_EXCHANGE) (Linux 3.15; glibc 2.28 wrapper, syscall otherwise). Works on ext4, xfs,
+   btrfs, tmpfs, f2fs and most local file systems; commonly EINVAL on NFS, FUSE and many network/exotic file systems. RENAME_NOREPLACE is the
+   create-if-absent rename. Python has no wrapper: ctypes on libc renameat2 or the raw syscall.
+ Windows: ReplaceFileW(lpReplacedFileName, lpReplacementFileName, lpBackupFileName, dwReplaceFlags, NULL, NULL). The replaced file is moved
+   to the backup name, so it hands back the displaced bytes, but it is not one atomic exchange; same volume, NTFS/ReFS semantics; not usable on
+   exFAT/FAT in practice; a share-mode-locked destination fails (itself a useful conflict signal). CreateFileW(CREATE_NEW) is create-if-absent.
+   Change time is NTFS ChangeTime (GetFileInformationByHandleEx FileBasicInfo); Python st_ctime on Windows is CREATION time, so D13 must not
+   use os.stat().st_ctime there.
+ No exchange (weaker mode): exFAT, FAT32, HFS+ (all three verified ENOTSUP on macOS), SMB shares, NFS, most FUSE/cloud-mount layers, Android
+   storage access framework (READ for the last four; SMB/NFS not tested). flock over NFS/SMB is unreliable or emulated (READ).
+ SF_DATALESS (0x40000000, <sys/stat.h>, macOS 10.15+): st_flags bit on iCloud / File Provider placeholders; reading content materializes
+   (downloads) it, so check flags BEFORE open/hash. Legacy iCloud stubs are `.<name>.icloud` files. Neither could be created here;
+   availability() is tested with the stub-name case and an injected lstat carrying the flag. Real dataless behaviour is UNVERIFIED.
+
+WHAT SHOULD CHANGE
+ D1: promise "never lost where the exchange exists and no fd-holding writer outlives the retention"; retain displaced bytes and sweep later
+     instead of unlinking after a grace; the capability probe is a trial exchange per volume (APFS yes; HFS+/exFAT/FAT32 no); on no-exchange
+     volumes there is often no link() either, so create-if-absent degrades to O_EXCL with partial-file visibility.
+ D13: use ctime only where the volume probe shows it is real (APFS yes; exFAT/FAT32 no), else hash; store (size, mtime_ns, ctime_ns, ino);
+     on Windows read NTFS ChangeTime via Win32, never st_ctime.

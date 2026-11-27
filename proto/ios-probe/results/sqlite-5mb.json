@@ -1,0 +1,1 @@
+{"targetMB": 5, "load": {"fetch_ms": 152, "instantiate_ms": 26, "wasm_bytes": 655300}, "fts5": "no: no such module: fts5", "rows": 3495, "build_ms": 80, "export_ms": 2, "bytes": 4386816, "writeBinary_ms": 92, "readBinary_ms": 49, "sameBytes": true, "open_ms": 1, "count": 3495, "count_ms": 1, "likeHits": 0, "like_ms": 11, "update_ms": 1}

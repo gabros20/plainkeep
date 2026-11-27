@@ -1,0 +1,192 @@
+### CHANGED archive/links-archive.md
+--- before/archive/links-archive.md
++++ after/archive/links-archive.md
+@@ -16,14 +16,14 @@
+ - archive path: [[archive/alpha]]
+ - alias: [[first-alpha]]
+ - alias of a unique record: [[old-zeta]]
+-- note-a heading: [[note-a#Heading]]
+-- missing heading: [[note-a#Nope]]
++- note-a heading: [[note-a-renamed#Heading]]
++- missing heading: [[note-a-renamed#Nope]]
+ - note-b: [[note-b]]
+-- embed image: ![[photo.png]]
++- embed image: ![[photo-renamed.png]]
+ - link image: [[photo-2.png]]
+ - missing note: [[missing]]
+ - missing image: ![[missing.png]]
+-- md link: [md](note-a.md)
++- md link: [md](note-a-renamed.md)
+ - in code: `[[in-code]]`
+ 
+ ```
+
+### CREATED attachments/photo-renamed.png
+### DELETED attachments/photo.png
+### CHANGED drawings/sketch.excalidraw.md
+--- before/drawings/sketch.excalidraw.md
++++ after/drawings/sketch.excalidraw.md
+@@ -12,14 +12,14 @@
+ 
+ ## Notes
+ 
+-Our own section. It mentions [[note-a]]. ^anchor
++Our own section. It mentions [[note-a-renamed]]. ^anchor
+ 
+ ==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠==
+ 
+ # Excalidraw Data
+ 
+ ## Text Elements
+-see [[note-a]] ^txt00001
++see [[note-a-renamed]] ^txt00001
+ 
+ drawn [[note-b]] ^ItDWLCiO
+ 
+
+### CHANGED notes/board.canvas
+--- before/notes/board.canvas
++++ after/notes/board.canvas
+@@ -1,8 +1,8 @@
+ {
+ 	"nodes":[
+ 		{"id":"n6group0000000006","type":"group","x":-50,"y":-50,"width":700,"height":600,"label":"Group"},
+-		{"id":"n1file0000000001","type":"file","file":"notes/note-a.md","x":0,"y":0,"width":300,"height":200},
+-		{"id":"n2image000000002","type":"file","file":"attachments/photo.png","x":400,"y":0,"width":200,"height":200},
++		{"id":"n1file0000000001","type":"file","file":"notes/note-a-renamed.md","x":0,"y":0,"width":300,"height":200},
++		{"id":"n2image000000002","type":"file","file":"attachments/photo-renamed.png","x":400,"y":0,"width":200,"height":200},
+ 		{
+ 			"id":"n3subpath0000003",
+ 			"type":"file",
+@@ -15,7 +15,7 @@
+ 			"height":200
+ 		},
+ 		{"id":"n5link00000000005","type":"link","url":"https://example.com","x":800,"y":0,"width":300,"height":200},
+-		{"id":"n4text00000000004","type":"text","text":"mentions [[note-a]] and [[alpha]]","x":700,"y":450,"width":300,"height":100}
++		{"id":"n4text00000000004","type":"text","text":"mentions [[note-a-renamed]] and [[alpha]]","x":700,"y":450,"width":300,"height":100}
+ 	],
+ 	"edges":[
+ 		{"id":"e1000000000000001","fromNode":"n1file0000000001","fromSide":"bottom","toNode":"n4text00000000004","toSide":"top"}
+
+### CHANGED notes/links-notes.md
+--- before/notes/links-notes.md
++++ after/notes/links-notes.md
+@@ -16,14 +16,14 @@
+ - archive path: [[archive/alpha]]
+ - alias: [[first-alpha]]
+ - alias of a unique record: [[old-zeta]]
+-- note-a heading: [[note-a#Heading]]
+-- missing heading: [[note-a#Nope]]
++- note-a heading: [[note-a-renamed#Heading]]
++- missing heading: [[note-a-renamed#Nope]]
+ - note-b: [[note-b]]
+-- embed image: ![[photo.png]]
++- embed image: ![[photo-renamed.png]]
+ - link image: [[photo-2.png]]
+ - missing note: [[missing]]
+ - missing image: ![[missing.png]]
+-- md link: [md](note-a.md)
++- md link: [md](note-a-renamed.md)
+ - in code: `[[in-code]]`
+ 
+ ```
+
+### CREATED notes/note-a-renamed.md
+### DELETED notes/note-a.md
+### CHANGED notes/refs.md
+--- before/notes/refs.md
++++ after/notes/refs.md
+@@ -2,14 +2,16 @@
+ type: note
+ id: pk_refs00000001
+ title: Refs
+-source: "[[note-a]]"
+-related: ["[[note-a]]", "[[note-b]]"]
++source: "[[note-a-renamed]]"
++related:
++  - "[[note-a-renamed]]"
++  - "[[note-b]]"
+ ---
+ 
+ # Refs
+ 
+-[[note-a]] and [[note-a#Heading]] and [[note-a|shown]] and [[note-a#^block]]
++[[note-a-renamed]] and [[note-a-renamed#Heading]] and [[note-a-renamed|shown]] and [[note-a-renamed#^block]]
+ 
+-![[photo.png]]
++![[photo-renamed.png]]
+ 
+-[md](note-a.md)
++[md](note-a-renamed.md)
+
+### CHANGED records/rec-canon.md
+--- before/records/rec-canon.md
++++ after/records/rec-canon.md
+@@ -3,20 +3,26 @@
+ id: pk_canon0000001
+ title: Café Ünï
+ at: 2026-11-26T10:00:00Z
+-authors: [Ann, Bob]
++authors:
++  - Ann
++  - Bob
+ code: "007"
+ colon: "a: b"
+ created: 2026-11-26
+ due:
+ flag: true
+-n: 12345678901234567890
++n: 12345678901234567000
+ off: false
+ price: 12.5
+-related: ["[[note-a]]", "[[note-b]]"]
++related:
++  - "[[note-a-renamed]]"
++  - "[[note-b]]"
+ sci: "1e3"
+-source: "[[note-a]]"
+-tags: [a, b]
+-yes: "yes"
++source: "[[note-a-renamed]]"
++tags:
++  - a
++  - b
++yes: yes
+ ---
+ 
+ # Header fixture
+
+### CHANGED records/rec-header.md
+--- before/records/rec-header.md
++++ after/records/rec-header.md
+@@ -4,19 +4,23 @@
+ title: Café Ünï
+ created: 2026-11-26
+ at: 2026-11-26T10:00:00Z
+-price: 12.50
+-n: 12345678901234567890
++price: 12.5
++n: 12345678901234567000
+ code: "007"
+ flag: true
+ off: false
+ due:
+-tags: [a, b]
++tags:
++  - a
++  - b
+ authors:
+   - Ann
+   - Bob
+-source: "[[note-a]]"
+-related: ["[[note-a]]", "[[note-b]]"]
+-yes: "yes"
++source: "[[note-a-renamed]]"
++related:
++  - "[[note-a-renamed]]"
++  - "[[note-b]]"
++yes: yes
+ sci: "1e3"
+ colon: "a: b"
+ ---
+

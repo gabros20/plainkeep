@@ -1,0 +1,485 @@
+<title>Plainkeep · Page 04 · The working loop</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a filing cabinet read top to bottom. Call numbers (00–90) are the recurring mark;
+   dark "file tree" panels show what a person sees in an editor; everything else is quiet paper. */
+:root{
+  --bg:oklch(97.4% .006 250); --surface:oklch(99.5% .003 250); --sunk:oklch(94.6% .008 250);
+  --ink:oklch(23% .03 262); --muted:oklch(47% .025 262); --line:oklch(87% .012 255);
+  --accent:oklch(47% .19 266); --accent-soft:oklch(93% .04 266); --on-accent:oklch(99% 0 0);
+  --old:oklch(52% .15 45); --old-soft:oklch(94% .035 60);
+  --new:oklch(46% .11 165); --new-soft:oklch(94% .035 165);
+  --panel:oklch(22% .022 262); --panel-2:oklch(27% .024 262); --panel-ink:oklch(90% .012 255);
+  --panel-dim:oklch(64% .02 258); --panel-hl:oklch(80% .12 165); --panel-bad:oklch(76% .13 55);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:750;font-stretch:92%;letter-spacing:-.012em}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--sunk);padding:.08em .36em;border-radius:4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-block:56px 36px}
+.kicker{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.16rem;color:var(--muted);margin-top:18px;max-width:60ch}
+.spine{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px}
+.spine span{font:600 .76rem/1 var(--mono);padding:8px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.spine b{color:var(--accent);font-weight:600}
+nav.toc{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:14px;border-block:1px solid var(--line);font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--accent)}
+
+section{padding-block:60px 12px}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.grid>*{min-width:0}
+
+/* file-tree panel */
+.tree{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.tree header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--panel-2);font:600 .76rem/1.3 var(--mono);letter-spacing:.05em}
+.tree header em{font-style:normal;color:var(--panel-dim);font-weight:400}
+.tree pre{margin:0;padding:16px;overflow-x:auto;font:400 .82rem/1.72 var(--mono);flex:1}
+.tree .c{color:var(--panel-dim)} .tree .hl{color:var(--panel-hl)} .tree .bad{color:var(--panel-bad)}
+.tree .n{color:var(--panel-hl);font-weight:600}
+.tag{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:5px 7px;border-radius:3px}
+.tag.old{background:var(--old-soft);color:var(--old)} .tag.new{background:var(--new-soft);color:var(--new)}
+.tag.acc{background:var(--accent-soft);color:var(--accent)}
+
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.tally div{display:grid;gap:2px}
+.tally b{font:800 2.3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tally span{font-size:.86rem;color:var(--muted);max-width:22ch}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start}
+.card p{font-size:.93rem;color:var(--muted)}
+.card .ev{font:400 .8rem/1.5 var(--mono);color:var(--old)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.no{color:var(--muted)}
+
+/* axes */
+.axes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+.axis{border-top:3px solid var(--accent);background:var(--surface);padding:16px;display:grid;gap:6px;border-radius:0 0 8px 8px}
+.axis q{quotes:none;font:700 1.05rem/1.25 var(--display)}
+.axis .by{font:500 .82rem/1.4 var(--mono);color:var(--accent)}
+.axis p{font-size:.88rem;color:var(--muted)}
+
+/* shelves */
+.shelves{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.shelves{grid-template-columns:1fr}}
+.shelf-list{display:grid;gap:4px}
+.shelf-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:baseline;padding:9px 12px;border-radius:6px;border:1px solid transparent}
+.shelf-list button:hover{background:var(--sunk)}
+.shelf-list button:focus-visible{outline:2px solid var(--accent)}
+.shelf-list button[aria-pressed="true"]{background:var(--surface);border-color:var(--line)}
+.shelf-list .no{font:600 .95rem/1 var(--mono);color:var(--accent)}
+.shelf-list .nm{font:700 1rem/1.2 var(--display)}
+.shelf-list .key{grid-column:2;font-size:.8rem;color:var(--muted)}
+.shelf-detail{display:grid;gap:14px}
+.shelf-detail .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.shelf-detail .meta div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:3px}
+.shelf-detail .meta span{font:600 .68rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.shelf-detail .meta b{font-weight:500;font-size:.9rem}
+
+/* picker */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 .86rem/1 var(--body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.answer{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:10px}
+.answer .path{font:600 clamp(.86rem,2.3vw,1.06rem)/1.4 var(--mono);color:var(--new);overflow-wrap:anywhere}
+.answer dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.9rem}
+.answer dt{font:600 .7rem/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.answer dd{margin:0}
+
+/* code block */
+.code{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow-x:auto}
+.code pre{margin:0;padding:18px;font:400 .82rem/1.7 var(--mono)}
+.code .k{color:var(--panel-hl)} .code .c{color:var(--panel-dim)} .code .b{color:var(--panel-bad)}
+.notes{display:grid;gap:10px;align-content:start}
+.notes li{font-size:.93rem;color:var(--muted)} .notes ul{margin:0;padding-left:18px;display:grid;gap:9px}
+.notes b{color:var(--ink);font-weight:600}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.col{background:var(--sunk);border-radius:8px;padding:10px;display:grid;gap:8px;align-content:start;min-height:150px}
+.col h4{margin:0;font:600 .72rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.tk{all:unset;cursor:pointer;display:grid;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:.86rem;line-height:1.35}
+.tk:hover{border-color:var(--accent)} .tk:focus-visible{outline:2px solid var(--accent)}
+.tk small{font:400 .72rem/1.2 var(--mono);color:var(--muted)}
+.diff{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.diff>div{border-radius:8px;padding:14px;display:grid;gap:8px;min-width:0}
+.diff .was{background:var(--old-soft)} .diff .now{background:var(--new-soft)}
+.diff pre{margin:0;font:400 .8rem/1.6 var(--mono);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:0;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.rung{padding:16px;border-right:1px solid var(--line);display:grid;gap:6px;align-content:start;position:relative}
+.rung:last-child{border-right:0}
+.rung i{font:600 .68rem/1 var(--mono);font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.rung b{font:700 1.05rem/1.2 var(--display)}
+.rung p{font-size:.84rem;color:var(--muted)}
+.rung code{justify-self:start}
+
+/* readers */
+.readers{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.reader{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.reader b{font:700 .98rem/1.2 var(--display)}
+.reader p{font-size:.86rem;color:var(--muted)}
+.reader code{justify-self:start}
+.core{background:var(--accent);color:var(--on-accent);border-radius:8px;padding:16px 18px;display:grid;gap:4px;margin-bottom:10px}
+.core b{font:800 1.15rem/1.2 var(--display)} .core span{font-size:.9rem;opacity:.9}
+
+.phases{display:grid;gap:8px;counter-reset:p}
+.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;counter-increment:p}
+.phase::before{content:counter(p);font:800 1.5rem/1 var(--display);color:var(--accent)}
+.phase p{font-size:.9rem;color:var(--muted)} .phase b{font-weight:600}
+.dec{display:grid;gap:10px}
+.dec>div{display:grid;gap:4px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}
+.dec p{font-size:.9rem;color:var(--muted)}
+footer{padding-block:44px 64px;color:var(--muted);font-size:.86rem}
+footer p{max-width:80ch}
+/* pk-nav: standard Pages section */
+.pk-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.pk-nav a,.pk-nav div{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--ink)}
+.pk-nav a:hover{border-color:var(--accent)}
+.pk-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-nav small{font:600 .68rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pk-nav b{font:700 .98rem/1.25 var(--display)}
+.pk-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+<style>
+.loop{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.loop .st{flex:1 1 150px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:4px;align-content:start;min-width:0}
+.loop .st b{font:700 .98rem/1.2 var(--display)}
+.loop .st code{justify-self:start;font-size:.78rem}
+.loop .st p{font-size:.84rem;color:var(--muted)}
+.loop .ar{align-self:center;font:800 1.2rem/1 var(--display);color:var(--accent)}
+@media (max-width:700px){.loop .ar{display:none}}
+.timeline{display:grid;gap:0;border-left:2px solid var(--line);margin-left:8px}
+.ev{position:relative;padding:0 0 18px 22px;display:grid;gap:4px}
+.ev::before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.ev.bad::before{border-color:var(--old)} .ev.good::before{border-color:var(--new)}
+.ev .d{font:600 .74rem/1 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.ev b{font:700 1rem/1.25 var(--display)}
+.ev p{font-size:.9rem;color:var(--muted)}
+.out{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow-x:auto}
+.out pre{margin:0;padding:16px;font:400 .78rem/1.65 var(--mono)}
+.out .c{color:var(--panel-dim)} .out .k{color:var(--panel-hl)} .out .b{color:var(--panel-bad)}
+.vers{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.vers a{display:grid;gap:4px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;color:var(--ink)}
+.vers a:hover{border-color:var(--accent)}
+.vers b{font:700 1rem/1.2 var(--display)} .vers span{font-size:.86rem;color:var(--muted)}
+.vers .cur{border-color:var(--accent);background:var(--accent-soft)}
+td .yes,td .nope{white-space:nowrap}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Plainkeep · Page 04 · proposal · 25 Nov 2026 · current</div>
+  <h1 style="margin-top:16px">The working loop.</h1>
+  <p class="lede">Drafts 1 to 3 designed where things live. This one designs how they stay true: how material comes in, becomes atomic notes, gets updated instead of duplicated, goes stale and gets re-checked. It is built as a prototype and tested on your real vault.</p>
+  <div class="tally">
+    <div><b>26</b><span>behavioural tests, each named after the claim it checks, all passing</span></div>
+    <div><b>290</b><span>records in the pilot vault built read-only from your real notes</span></div>
+    <div><b>14</b><span>design flaws found by testing and by two test agents, all fixed in this draft</span></div>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections">
+  <a href="#read">What I had read</a><a href="#mech">Mechanisms</a><a href="#note">The atomic note</a><a href="#loop">The loop</a><a href="#gates">Gates</a><a href="#time">Over time</a><a href="#review">Review</a><a href="#sched">Scheduling</a><a href="#tests">What testing found</a><a href="#agree">Two models</a><a href="#open">Still open</a><a href="#pages">Pages</a>
+</nav>
+
+<section id="read">
+  <div class="sec-head">
+    <h2>What I had actually read</h2>
+    <p>You asked whether the earlier drafts came from the mechanisms of the systems you shared, or only from how they look. Mostly how they look.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Source</th><th>Before this draft</th><th>Now</th></tr></thead>
+    <tbody>
+    <tr><td>Karpathy's gist</td><td><span class="nope">Not opened</span>; known through two write-ups</td><td><span class="yes">Read in full</span></td></tr>
+    <tr><td>nashsu/llm_wiki</td><td>Layout and purpose file only</td><td><span class="yes">Ingest, graph relevance, query pipeline, review queue</span></td></tr>
+    <tr><td>nvk/llm-wiki</td><td>Architecture and design list</td><td><span class="yes">All commands, refresh, thesis research, query depths</span></td></tr>
+    <tr><td>OpenClaw dreaming</td><td><span class="yes">Read in full</span>, but used as one sentence</td><td>Mechanism adopted in review</td></tr>
+    <tr><td>OKF · OpenKnowledge · Pronto</td><td><span class="yes">Read</span></td><td>Unchanged</td></tr>
+    <tr><td>PARA · Zettelkasten · LYT · evergreen</td><td>From memory</td><td>From memory; their rules are simple enough to state</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="mech">
+  <div class="sec-head">
+    <h2>What the systems actually do, and what pk2 takes</h2>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>System</th><th>Mechanism</th><th>In pk2</th></tr></thead>
+    <tbody>
+    <tr><td>Karpathy</td><td>An ingest touches 10 to 15 pages. Good answers are filed back. Lint finds contradictions, stale claims, orphans, missing concepts. A log with a greppable prefix.</td><td>Look up before writing; journal lines <code>- HH:MM op | [[target]]</code>; lint and review cover the same failures</td></tr>
+    <tr><td>nashsu</td><td>Two-step ingest: analyse, then generate. Unchanged sources skipped by hash. Relevance from links, shared sources, common neighbours. A review queue with a closed action set.</td><td><code>context</code> is the analysis step; source hashes; graph-expanded lookup; closed op set</td></tr>
+    <tr><td>nvk</td><td>Raw sources immutable. <code>refresh --due</code> re-checks articles on a schedule. Thesis research weighs for and against.</td><td>Immutable sources; re-check windows; the <code>confirm</code> op</td></tr>
+    <tr><td>OpenClaw dreaming</td><td>Promotion gated by score, recall count and query diversity. Machine sessions excluded. The model returns decisions, not prose. Prior entries preserved. A diary.</td><td>Themes ranked by frequency and diversity; log lines excluded; plans are typed ops; evidence is append-only; the journal is the diary</td></tr>
+    <tr><td>OKF</td><td><code>type</code> required; sources, verification, a stale-after date</td><td><code>type</code> required; evidence lines are per-claim sources; <code>checked</code> plus <code>volatility</code></td></tr>
+    <tr><td>Zettelkasten · evergreen · LYT</td><td>One idea per note, title as claim, dense links, maps of content</td><td>The note contract, a word limit, maps, the orphan check</td></tr>
+    <tr><td>Warp · Dagu</td><td>A workflow is a small declaration with a schedule</td><td>Workflow records with <code>schedule</code> and <code>steps</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="note">
+  <div class="sec-head">
+    <h2>The atomic note</h2>
+    <p>A real note from the pilot, written by the compile of two of your reports.</p>
+  </div>
+  <div class="grid two">
+    <div class="code"><pre>---
+<span class="k">type</span>: note
+<span class="k">kind</span>: fact
+<span class="k">title</span>: "128 GB unified-memory boxes buy
+        capacity, not speed"
+<span class="b">status</span>: active
+<span class="b">volatility</span>: fast        <span class="c"># re-check every 90 days</span>
+<span class="b">checked</span>: 2026-11-25
+<span class="k">author</span>: agent
+---
+# 128 GB unified-memory boxes buy capacity, not speed
+
+DGX Spark and AMD Strix Halo both offer 128 GB at
+roughly 256-273 GB/s. They load 70-200B models but
+run them slowly; a 24-32 GB GPU is faster for
+anything that fits.
+
+<span class="b">## Evidence</span>
+- 2026-11-25 · [[self-host-open-models-…#3. Hardware
+  that can host]] · Spark $4,699, 273 GB/s
+- 2026-11-25 · [[local-llm-clustering-…#3. NVIDIA:
+  2× Spark]] · two Sparks reach 405B by capacity
+
+## Related
+- This is [[memory-bandwidth-sets-local-token-
+  speed-…]] applied to today's hardware.</pre></div>
+    <div class="notes"><ul>
+      <li><b>The title is the claim.</b> Not "Hardware", but what is true about it.</li>
+      <li><b>The text under the title is current.</b> It is rewritten when understanding changes. A rewrite without a new evidence line is refused.</li>
+      <li><b>Evidence is append-only.</b> Every line is dated and cites a record and a heading that exist. A fact collects re-checks; a trend collects dated observations. The second line above came from a different report, a day of work later.</li>
+      <li><b>Freshness is two properties.</b> <code>checked</code> is the last examination; <code>volatility</code> sets the window: stable, slow 365 days, medium 180, fast 90, live 30. SEO tactics are fast. A model ranking is live. A definition is stable.</li>
+      <li><b>Long material stays a report.</b> Research is kept whole in <code>reports/</code>. Notes cite it.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="loop">
+  <div class="sec-head">
+    <h2>The loop</h2>
+    <p>The model decides what to say. The tool decides where it goes and whether it is allowed.</p>
+  </div>
+  <div class="loop">
+    <div class="st"><b>Capture or ingest</b><code>capture · ingest</code><p>Raw text to the inbox, or a source stored once and hashed.</p></div>
+    <div class="ar" aria-hidden="true">→</div>
+    <div class="st"><b>Look up</b><code>context</code><p>Each section of the record, with the existing notes it overlaps and notes already citing it.</p></div>
+    <div class="ar" aria-hidden="true">→</div>
+    <div class="st"><b>Propose</b><code>plan.json</code><p>The model writes typed operations: create, extend, confirm, supersede, link, map_add, set, file_capture.</p></div>
+    <div class="ar" aria-hidden="true">→</div>
+    <div class="st"><b>Apply</b><code>apply</code><p>All or nothing. Paths computed. Every gate checked. One journal line per operation.</p></div>
+    <div class="ar" aria-hidden="true">→</div>
+    <div class="st"><b>Upkeep</b><code>lint · review · run</code><p>Scheduled checks rank what needs work and queue it for the next agent session.</p></div>
+  </div>
+</section>
+
+<section id="gates">
+  <div class="sec-head">
+    <h2>The gates, and the failure each one came from</h2>
+    <p>These are why an agent cannot simply pile up notes. Each gate has a test.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Gate on create</th><th>Why it exists</th></tr></thead>
+    <tbody>
+    <tr><td>At least one evidence line, citing a record and heading that exist</td><td>A note with no source is an unverifiable claim</td></tr>
+    <tr><td>At most 400 words of current text</td><td>In your vault, 48 of 80 "notes" were over 1,500 words</td></tr>
+    <tr><td>Existing notes whose title shares two or more words must be listed as considered</td><td>The agent must show it looked before writing</td></tr>
+    <tr><td>A title too close to an existing one is refused unless <code>why_new</code> is given</td><td>In testing, a restated title got in once its original was listed as considered</td></tr>
+    <tr><td>Names of types and collections are reserved</td><td><code>[[journal]]</code> pointed at two files in draft 3</td></tr>
+    <tr><td>Every map line and link must name its target inside a sentence</td><td>Links should say why they exist</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin:26px 0 10px">What the gate said during the real compile</h3>
+  <div class="out"><pre><span class="c">$ pk2 apply plan1.json</span>
+<span class="b">refused, nothing written:</span> op 3 (create): looked-up notes not considered:
+['memory-bandwidth-sets-local-token-speed-memory-size-only-sets-what-fits'].
+List them in 'considered' (and extend one instead if it states the same idea)
+
+<span class="c">$ pk2 apply dup.json      # "Memory bandwidth decides local token speed"</span>
+<span class="b">refused, nothing written:</span> op 1 (create): too close to existing note
+'Memory bandwidth sets local token speed, memory size only sets what fits' (0.75);
+extend [[memory-bandwidth-sets-local-token-speed-…]] or give why_new
+
+<span class="c">$ pk2 apply plan2.json    # second report, overlapping the first</span>
+<span class="k">create</span>       clustering-machines-adds-capacity-not-speed
+<span class="k">link</span>         clustering-machines-adds-capacity-not-speed
+<span class="k">extend</span>       128-gb-unified-memory-boxes-buy-capacity-not-speed
+<span class="k">extend</span>       qwen3-8-27b-is-the-intelligence-per-gb-default-for-a-first-local-box</pre></div>
+</section>
+
+<section id="time">
+  <div class="sec-head">
+    <h2>Over time</h2>
+    <p>The pilot's clock was moved forward to check that facts go stale and get handled. The February source is synthetic and labelled so.</p>
+  </div>
+  <div class="timeline">
+    <div class="ev good"><span class="d">25 NOV 2026</span><b>Two reports compiled</b><p>Five notes and a "Local models" map. The second report extended two notes instead of duplicating them.</p></div>
+    <div class="ev bad"><span class="d">27 DEC 2026</span><b>The model-ranking note is due</b><p>It is <code>live</code>, so 30 days. Review lists it. A <code>confirm</code> adds "re-checked; unchanged" with its source and clears it.</p></div>
+    <div class="ev bad"><span class="d">23 FEB 2027</span><b>The hardware fact is due</b><p>It is <code>fast</code>, so 90 days. Lint lists it with every other overdue record.</p></div>
+    <div class="ev good"><span class="d">1 MAR 2027</span><b>A fact stops being true</b><p>A new source names a better model. A new note states the new claim; the old one is superseded and keeps its history. Review then flags the map still pointing at the old note, and lint flags the new note as not yet on a map.</p></div>
+  </div>
+</section>
+
+<section id="review">
+  <div class="sec-head">
+    <h2>Review is the dreaming loop</h2>
+    <p>Real output on your pilot vault. Nothing is promoted automatically: review produces work, and an agent session or you does it through <code>apply</code>.</p>
+  </div>
+  <div class="out"><pre><span class="c">$ pk2 review</span>
+6.0  <span class="k">theme</span>      company research — in 17 records; report [[peak-peak-fintech-company-…]] covers it; distill notes from it
+6.0  <span class="k">theme</span>      mac mini — in 12 records; report [[mac-mini-boot-workspace]] covers it; distill notes from it
+4.5  <span class="k">re-check</span>   hermes-setup-2026-07-06 — 58 days overdue (medium)
+4.0  <span class="k">fix-map</span>    local-models — links superseded [[qwen3-8-27b-…]]; replace with [[qwen4-32b-…]]
+3.0  <span class="k">distill</span>    business-owner-profile-and-positioning — 2691 words, no note cites it, 9 inbound links
+3.0  <span class="k">distill</span>    demo-first-pitching-playbook — 2119 words, no note cites it, 13 inbound links</pre></div>
+  <div class="grid three" style="margin-top:16px">
+    <div class="card"><h3>Themes</h3><p>Phrases recurring across journal days, captures and report headings, with no note covering them. Machine log lines are excluded, boilerplate phrases are dropped, and phrases from the same records merge into one theme.</p></div>
+    <div class="card"><h3>Distill</h3><p>A long report no note cites, ranked by how often it is linked. This is where atomic notes come from, one report at a time.</p></div>
+    <div class="card"><h3>Re-check and fix-map</h3><p>Overdue notes rank above overdue documents. Maps pointing at superseded notes are flagged. At most four items of each kind.</p></div>
+  </div>
+</section>
+
+<section id="sched">
+  <div class="sec-head">
+    <h2>Scheduling</h2>
+    <p>A workflow is a record. The system scheduler calls one command every 15 minutes; everything else is data.</p>
+  </div>
+  <div class="grid two">
+    <div class="code"><pre><span class="c"># workflows/nightly-upkeep.md</span>
+---
+<span class="k">type</span>: workflow
+<span class="k">title</span>: Nightly upkeep
+<span class="b">schedule</span>: "daily 03:00"
+<span class="b">steps</span>: [catalog, lint, review,
+  "agent: triage the inbox and work the
+   top review items, writing only
+   through apply"]
+---</pre></div>
+    <div class="out"><pre><span class="c">$ PK_NOW=2027-03-01T02:59 pk2 run --due</span>
+[nightly-upkeep] catalog: .pk/catalog.jsonl
+[nightly-upkeep] lint: 21 errors, 96 warnings
+[nightly-upkeep] review: 12 items
+[nightly-upkeep] <span class="k">queued for an agent session</span>: triage…
+<span class="c">$ PK_NOW=2027-03-01T23:00 pk2 run --due</span>
+<span class="c">(nothing due)</span>
+<span class="c">$ pk2 queue          # the next agent session starts here</span>
+2027-03-06T03:10  [nightly-upkeep] triage the inbox…</pre></div>
+  </div>
+  <p style="margin-top:12px;color:var(--muted);font-size:.92rem">Read steps run unattended. Any other command is refused. Agent steps go to a queue and never run without a session.</p>
+</section>
+
+<section id="tests">
+  <div class="sec-head">
+    <h2>What testing found</h2>
+    <p>Each of these was wrong in my design until a test or the real data showed it.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Flaw</th><th>Found by</th><th>Fix</th></tr></thead>
+    <tbody>
+    <tr><td>Type <code>journal</code> and map <code>journal</code> share a name</td><td>Unit test</td><td>Type renamed <code>entry</code>; type and collection names reserved</td></tr>
+    <tr><td><code>[[x]]</code> inside code counted as links; escaped table pipes broke links</td><td>Pilot: 18 false broken links</td><td>Code is stripped before link extraction</td></tr>
+    <tr><td>Automated journal lines drowned the themes</td><td>Pilot: "day automated" in 113 records</td><td>Log and automated lines excluded; boilerplate phrases dropped</td></tr>
+    <tr><td>One theme listed as five bigrams</td><td>Pilot</td><td>Phrases from the same records merged</td></tr>
+    <tr><td>A theme already covered by a report was proposed as new</td><td>Pilot</td><td>The item names the report to distill</td></tr>
+    <tr><td>Matching whole bodies demanded unrelated notes be considered</td><td>Real compile</td><td>Matching on title, aliases and description</td></tr>
+    <tr><td>A restated title passed once its original was considered</td><td>Real compile</td><td>Overlap measure added; threshold 0.7</td></tr>
+    <tr><td>Research snapshots flooded the re-check queue</td><td>Clock test</td><td>Only living documents get windows; four per kind</td></tr>
+    <tr><td>Queued agent steps were printed and lost</td><td>Clock test</td><td>Written to <code>.pk/queue.jsonl</code>; <code>pk2 queue</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="agree">
+  <div class="sec-head">
+    <h2>Two other models, same contract</h2>
+    <p>Haiku and Sonnet each got a separate copy of the pilot, the type contracts and one real report ("AI coding and agentic benchmarks 2026"), and were told to distill it. Neither saw the other or my notes. Same report, different models.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Decision</th><th>Haiku</th><th>Sonnet</th><th>Agree?</th></tr></thead>
+    <tbody>
+    <tr><td>Which existing note to extend</td><td>watch-models-by-tasks-per-cost-and-intelligence</td><td>watch-models-by-tasks-per-cost-and-intelligence</td><td><span class="yes">Yes</span></td></tr>
+    <tr><td>Idea: scores only compare within a variant and harness</td><td>"A benchmark score is comparable only within its variant and harness" · concept · stable</td><td>"A benchmark score only means something with its variant and harness named" · concept · slow</td><td><span class="yes">Same idea</span></td></tr>
+    <tr><td>Idea: read a portfolio, not one benchmark</td><td>"No single coding benchmark is enough, so read a portfolio of named benches" · concept</td><td>"Judge coding models with a portfolio of benchmarks, not one" · concept</td><td><span class="yes">Same idea</span></td></tr>
+    <tr><td>Idea: SWE-bench lost credibility</td><td>The specific fact: Verified saturated, Pro retracted · fact · fast</td><td>The general trend: benchmarks lose credibility within months · trend · fast</td><td>Same evidence, fact versus trend</td></tr>
+    <tr><td>Extra idea</td><td>none</td><td>"Arena Elo measures taste, not engineering ability"</td><td>Sonnet went one further</td></tr>
+    <tr><td>Topic map</td><td>new: "Agent evals"</td><td>new: "AI model evaluation"</td><td><span class="nope">Different names</span></td></tr>
+    <tr><td>Lint on their own records</td><td>clean after one fix</td><td>clean</td><td><span class="yes">Yes</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid two" style="margin-top:18px">
+    <div class="card"><h3>What this shows</h3><p>Given the same contract and lookup, two models picked the same existing note to extend and wrote two of the same ideas almost word for word. They differed on granularity (a dated fact versus the trend behind it) and on what to name a new map. Running one after the other, the second would see the first's map in its lookup packet; run in parallel, they cannot.</p></div>
+    <div class="card"><h3>What they found wrong, now fixed</h3><p>A note's map entry could not create a new map, and the refusal message pointed at the wrong field. Notes created earlier in the same plan had to be listed as considered, though the agent cannot know their slugs. Long titles truncated unpredictably. Lint could not be limited to the records just touched. Op numbers in refusals were unclear, the evidence shape was undocumented, and <code>help</code> was missing. Three tests were added for these.</p></div>
+  </div>
+</section>
+
+<section id="open">
+  <div class="sec-head"><h2>Still open</h2></div>
+  <div class="grid two">
+    <div class="card"><h3>The duplicate check is lexical</h3><p>Two titles that say the same thing in different words pass it. Semantic matching needs the embedding index, which stays optional.</p></div>
+    <div class="card"><h3>Themes are topics, not ideas</h3><p>"Company research" and "mac mini" are real and recurring, but broad. They point at work; they do not name the note to write.</p></div>
+    <div class="card"><h3>Ranking by lateness</h3><p>A fast fact six days late sits behind medium notes 58 days late. Lint lists every overdue record; review shows the oldest first.</p></div>
+    <div class="card"><h3>Map names diverge in parallel</h3><p>Two agents filing at the same time can each create a map for the same topic. Map creation has the same lexical check as notes, which "Agent evals" and "AI model evaluation" pass.</p></div>
+    <div class="card"><h3>Scale</h3><p>Tested to 290 records. Every command rebuilds its index in memory. A persistent index comes back when it is needed.</p></div>
+  </div>
+</section>
+
+<section id="pages">
+  <div class="sec-head"><h2>Pages</h2><p>Every page keeps its own link. The <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB">Design Map</a> lists every page and document.</p></div>
+  <nav class="pk-nav" aria-label="Related pages">
+    <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB"><small>Map</small><b>Plainkeep · Design Map</b></a>
+    <a href="https://claude.ai/artifact/9wk8YxxyVdmNzUGp3rXnoP"><small>Previous page</small><b>Page 03 · Everything is a record</b></a>
+    <a href="https://claude.ai/artifact/JpVZcLaHmwEpqx15AnS22o"><small>Next page</small><b>Page 05 · Two primitives</b></a>
+    <a href="https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i"><small>Current format</small><b>Page 16 · Format 0.6</b></a>
+    <a class="cur" href="#" aria-current="page"><small>This page</small><b>Page 04 · The working loop</b></a>
+  </nav>
+</section>
+
+<footer>
+  <p>Design reference with a working prototype in <span class="mono">proto/pk2/</span>. The pilot is a disposable copy; your vault was only read. Specification: <span class="mono">docs/design/redesign/pages/04-working-loop.md</span>.</p>
+</footer>
+</div>

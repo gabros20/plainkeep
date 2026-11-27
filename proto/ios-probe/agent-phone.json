@@ -1,0 +1,9 @@
+{
+  "device": "iphone",
+  "policy": {
+    "allowApps": ["Obsidian"],
+    "confirm": true,
+    "deny": ["Delete", "Erase", "Reset", "Remove", "Sign Out", "Log Out", "Uninstall", "Restore", "Remove Vault", "Delete Vault", "iCloud", "Sync", "Buy", "Subscribe", "Purchase"],
+    "humanConfirm": true
+  }
+}

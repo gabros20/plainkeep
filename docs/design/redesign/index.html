@@ -1,0 +1,418 @@
+<title>Plainkeep · Design Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a filing cabinet read top to bottom. Call numbers (00–90) are the recurring mark;
+   dark "file tree" panels show what a person sees in an editor; everything else is quiet paper. */
+:root{
+  --bg:oklch(97.4% .006 250); --surface:oklch(99.5% .003 250); --sunk:oklch(94.6% .008 250);
+  --ink:oklch(23% .03 262); --muted:oklch(47% .025 262); --line:oklch(87% .012 255);
+  --accent:oklch(47% .19 266); --accent-soft:oklch(93% .04 266); --on-accent:oklch(99% 0 0);
+  --old:oklch(52% .15 45); --old-soft:oklch(94% .035 60);
+  --new:oklch(46% .11 165); --new-soft:oklch(94% .035 165);
+  --panel:oklch(22% .022 262); --panel-2:oklch(27% .024 262); --panel-ink:oklch(90% .012 255);
+  --panel-dim:oklch(64% .02 258); --panel-hl:oklch(80% .12 165); --panel-bad:oklch(76% .13 55);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:750;font-stretch:92%;letter-spacing:-.012em}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--sunk);padding:.08em .36em;border-radius:4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-block:56px 36px}
+.kicker{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.16rem;color:var(--muted);margin-top:18px;max-width:60ch}
+.spine{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px}
+.spine span{font:600 .76rem/1 var(--mono);padding:8px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.spine b{color:var(--accent);font-weight:600}
+nav.toc{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:14px;border-block:1px solid var(--line);font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--accent)}
+
+section{padding-block:60px 12px}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.grid>*{min-width:0}
+
+/* file-tree panel */
+.tree{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.tree header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--panel-2);font:600 .76rem/1.3 var(--mono);letter-spacing:.05em}
+.tree header em{font-style:normal;color:var(--panel-dim);font-weight:400}
+.tree pre{margin:0;padding:16px;overflow-x:auto;font:400 .82rem/1.72 var(--mono);flex:1}
+.tree .c{color:var(--panel-dim)} .tree .hl{color:var(--panel-hl)} .tree .bad{color:var(--panel-bad)}
+.tree .n{color:var(--panel-hl);font-weight:600}
+.tag{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:5px 7px;border-radius:3px}
+.tag.old{background:var(--old-soft);color:var(--old)} .tag.new{background:var(--new-soft);color:var(--new)}
+.tag.acc{background:var(--accent-soft);color:var(--accent)}
+
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.tally div{display:grid;gap:2px}
+.tally b{font:800 2.3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tally span{font-size:.86rem;color:var(--muted);max-width:22ch}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start}
+.card p{font-size:.93rem;color:var(--muted)}
+.card .ev{font:400 .8rem/1.5 var(--mono);color:var(--old)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.no{color:var(--muted)}
+
+/* axes */
+.axes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+.axis{border-top:3px solid var(--accent);background:var(--surface);padding:16px;display:grid;gap:6px;border-radius:0 0 8px 8px}
+.axis q{quotes:none;font:700 1.05rem/1.25 var(--display)}
+.axis .by{font:500 .82rem/1.4 var(--mono);color:var(--accent)}
+.axis p{font-size:.88rem;color:var(--muted)}
+
+/* shelves */
+.shelves{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.shelves{grid-template-columns:1fr}}
+.shelf-list{display:grid;gap:4px}
+.shelf-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:baseline;padding:9px 12px;border-radius:6px;border:1px solid transparent}
+.shelf-list button:hover{background:var(--sunk)}
+.shelf-list button:focus-visible{outline:2px solid var(--accent)}
+.shelf-list button[aria-pressed="true"]{background:var(--surface);border-color:var(--line)}
+.shelf-list .no{font:600 .95rem/1 var(--mono);color:var(--accent)}
+.shelf-list .nm{font:700 1rem/1.2 var(--display)}
+.shelf-list .key{grid-column:2;font-size:.8rem;color:var(--muted)}
+.shelf-detail{display:grid;gap:14px}
+.shelf-detail .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.shelf-detail .meta div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:3px}
+.shelf-detail .meta span{font:600 .68rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.shelf-detail .meta b{font-weight:500;font-size:.9rem}
+
+/* picker */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 .86rem/1 var(--body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.answer{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:10px}
+.answer .path{font:600 clamp(.86rem,2.3vw,1.06rem)/1.4 var(--mono);color:var(--new);overflow-wrap:anywhere}
+.answer dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.9rem}
+.answer dt{font:600 .7rem/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.answer dd{margin:0}
+
+/* code block */
+.code{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow-x:auto}
+.code pre{margin:0;padding:18px;font:400 .82rem/1.7 var(--mono)}
+.code .k{color:var(--panel-hl)} .code .c{color:var(--panel-dim)} .code .b{color:var(--panel-bad)}
+.notes{display:grid;gap:10px;align-content:start}
+.notes li{font-size:.93rem;color:var(--muted)} .notes ul{margin:0;padding-left:18px;display:grid;gap:9px}
+.notes b{color:var(--ink);font-weight:600}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.col{background:var(--sunk);border-radius:8px;padding:10px;display:grid;gap:8px;align-content:start;min-height:150px}
+.col h4{margin:0;font:600 .72rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.tk{all:unset;cursor:pointer;display:grid;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:.86rem;line-height:1.35}
+.tk:hover{border-color:var(--accent)} .tk:focus-visible{outline:2px solid var(--accent)}
+.tk small{font:400 .72rem/1.2 var(--mono);color:var(--muted)}
+.diff{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.diff>div{border-radius:8px;padding:14px;display:grid;gap:8px;min-width:0}
+.diff .was{background:var(--old-soft)} .diff .now{background:var(--new-soft)}
+.diff pre{margin:0;font:400 .8rem/1.6 var(--mono);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:0;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.rung{padding:16px;border-right:1px solid var(--line);display:grid;gap:6px;align-content:start;position:relative}
+.rung:last-child{border-right:0}
+.rung i{font:600 .68rem/1 var(--mono);font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.rung b{font:700 1.05rem/1.2 var(--display)}
+.rung p{font-size:.84rem;color:var(--muted)}
+.rung code{justify-self:start}
+
+/* readers */
+.readers{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.reader{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.reader b{font:700 .98rem/1.2 var(--display)}
+.reader p{font-size:.86rem;color:var(--muted)}
+.reader code{justify-self:start}
+.core{background:var(--accent);color:var(--on-accent);border-radius:8px;padding:16px 18px;display:grid;gap:4px;margin-bottom:10px}
+.core b{font:800 1.15rem/1.2 var(--display)} .core span{font-size:.9rem;opacity:.9}
+
+.phases{display:grid;gap:8px;counter-reset:p}
+.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;counter-increment:p}
+.phase::before{content:counter(p);font:800 1.5rem/1 var(--display);color:var(--accent)}
+.phase p{font-size:.9rem;color:var(--muted)} .phase b{font-weight:600}
+.dec{display:grid;gap:10px}
+.dec>div{display:grid;gap:4px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}
+.dec p{font-size:.9rem;color:var(--muted)}
+footer{padding-block:44px 64px;color:var(--muted);font-size:.86rem}
+footer p{max-width:80ch}
+</style>
+<style>
+.cur-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.pg{display:grid;gap:8px;align-content:start;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+a.pg:hover{border-color:var(--accent)}
+a.pg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pg .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pg h3{font:750 1.12rem/1.2 var(--display);margin:0}
+.pg p{font-size:.9rem;color:var(--muted)}
+.pg .go{font:600 .78rem/1 var(--mono);color:var(--accent)}
+.pg .file{font:400 .76rem/1.4 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.badge{font:600 .68rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:5px 7px;border-radius:3px;white-space:nowrap}
+.b-cur{background:var(--new-soft);color:var(--new)}
+.b-part{background:var(--accent-soft);color:var(--accent)}
+.b-old{background:var(--old-soft);color:var(--old)}
+.b-doc{background:var(--sunk);color:var(--muted)}
+.path{display:grid;gap:0;border-left:2px solid var(--line);margin-left:8px}
+.step{position:relative;padding:0 0 16px 22px;display:grid;gap:3px}
+.step::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.step.x::before{border-color:var(--old)}
+.step a{font:700 1rem/1.25 var(--display);color:var(--ink);text-decoration:none}
+.step a:hover{color:var(--accent)}
+.step .t{font:700 1rem/1.25 var(--display)}
+.step .fl{font-size:.8rem;display:flex;flex-wrap:wrap;gap:4px 10px}
+.step .fl .mono{overflow-wrap:anywhere}
+.step .n{font:600 .72rem/1 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.step p{font-size:.88rem;color:var(--muted)}
+.step .kept{font-size:.84rem}
+.step .kept b{color:var(--new);font-weight:600}
+.step .drop b{color:var(--old);font-weight:600}
+.files{display:grid;gap:6px}
+.files div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.files code{background:transparent;padding:0;font-size:.8rem;overflow-wrap:anywhere}
+.files span{font-size:.82rem;color:var(--muted)}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Plainkeep · Design Map · updated in place · 27 Nov 2026</div>
+  <h1 style="margin-top:16px">Design Map</h1>
+  <p class="lede">Every page and document from the redesign, in one place. Start with the current set; below it, everything in the order it was made, with what each kept or dropped.</p>
+</header>
+
+
+<section style="padding-top:8px">
+  <div class="sec-head">
+    <h2>Latest versions</h2>
+    <p>One file per version, never overwritten. The highest number in each series is the current one. Files are in <code>docs/design/redesign/</code>.</p>
+  </div>
+  <div class="cur-grid">
+    <a class="pg" href="https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i">
+      <div class="row"><h3>PKF 0.6 · Plainkeep Format specification</h3><span class="badge b-cur">latest</span></div>
+      <p>The format. The spec stays Markdown; Page 16 explains it. Older versions PKF 0.5 to 0.1 are kept, each marked superseded.</p>
+      <span class="file">spec/pkf-0.6.md</span>
+      <span class="go">Page 16 →</span>
+    </a>
+    <div class="pg">
+      <div class="row"><h3>Core r6 · plainkeep-core engine design</h3><span class="badge b-cur">latest</span></div>
+      <p>The engine. Older revisions Core r5 to r0 are kept, each marked superseded.</p>
+      <span class="file">engine/core-r6.md</span>
+    </div>
+    <a class="pg" href="https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i">
+      <div class="row"><h3>Page 16 · Format 0.6</h3><span class="badge b-cur">latest</span></div>
+      <p>The newest page. Pages are numbered in the order they were made; a new number is a new page, not a new version of an old one.</p>
+      <span class="file">pages/16-format-0.6.html</span>
+      <span class="go">Open →</span>
+    </a>
+  </div>
+</section>
+
+<section style="padding-top:20px" id="naming">
+  <div class="sec-head">
+    <h2>How docs are named</h2>
+    <p>Three series, one pattern. The README has the full rules.</p>
+  </div>
+  <div class="files">
+    <div><code>spec/pkf-X.Y.md</code><span>PKF X.Y · Plainkeep Format specification. Each format version is a new file.</span></div>
+    <div><code>engine/core-rN.md</code><span>Core rN · plainkeep-core engine design. Each revision is a new file.</span></div>
+    <div><code>pages/NN-slug.html</code><span>Page NN · Title, numbered in the order made. A .md with the same name is that page as text.</span></div>
+    <div><code>artifact title</code><span>Plainkeep · &lt;id&gt; · &lt;title&gt;: the same words as the file&#x27;s title.</span></div>
+    <div><code>status</code><span>current, superseded by X, or record (a review, decision or test; its results were folded into later versions).</span></div>
+    <div><code>header</code><span>Every .md starts with the same frontmatter and one Status line. Every page has a kicker with the same facts and ends with the same Pages links.</span></div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="sec-head">
+    <h2>Current</h2>
+    <p>What the design is today, in reading order. <em>Record</em> means a review, decision or test whose results are folded into the current spec and engine.</p>
+  </div>
+  <div class="cur-grid">
+    <a class="pg" href="https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i">
+      <div class="row"><h3>1 · Page 16 · Format 0.6</h3><span class="badge b-cur">current</span></div>
+      <p>The format explained, with the second review&#x27;s thirteen findings reproduced, fixed and tested; who carries what between devices; every folder; where things go; and the changes from 0.5.</p>
+      <span class="file">spec/pkf-0.6.md · engine/core-r6.md</span>
+      <span class="go">Page 16 →</span>
+    </a>
+    <div class="pg">
+      <div class="row"><h3>2 · Page 17 · Third review (Codex, verbatim)</h3><span class="badge b-part">record</span></div>
+      <p>The third review: a second pass on the 13 fixes (1 fixed, 12 partly fixed) and 10 new findings, 4 critical. Not yet answered.</p>
+      <span class="file">pages/17-codex-review.md</span>
+    </div>
+    <div class="pg">
+      <div class="row"><h3>3 · PKF 0.6 · Plainkeep Format specification</h3><span class="badge b-cur">current</span></div>
+      <p>The specification itself: Core plus profiles, every rule, and §22, the changes from 0.5.</p>
+      <span class="file">spec/pkf-0.6.md</span>
+    </div>
+    <div class="pg">
+      <div class="row"><h3>4 · Core r6 · plainkeep-core engine design</h3><span class="badge b-cur">current</span></div>
+      <p>The engine: kernel, modules, providers, writes, catch-up, sync, grants, the phone and the editor API. §18 lists the changes from r5.</p>
+      <span class="file">engine/core-r6.md</span>
+    </div>
+    <div class="pg">
+      <div class="row"><h3>5 · Page 15 · Response to the second review</h3><span class="badge b-part">record</span></div>
+      <p>The second review&#x27;s thirteen findings, a decision for each, and what each test found and changed. The review itself is beside it.</p>
+      <span class="file">pages/15-review-response.md · pages/15-codex-review.md</span>
+    </div>
+    <a class="pg" href="https://claude.ai/artifact/1wuzApWwNDhX5fMy3LgMCH">
+      <div class="row"><h3>6 · Page 12 · Names and layers</h3><span class="badge b-cur">current</span></div>
+      <p>The big picture: the format, the engine (plainkeep-core, in Rust) and the products, with the boundary rule, the hosts and the packages.</p>
+      <span class="file">pages/12-names-and-layers.html</span>
+      <span class="go">Page 12 →</span>
+    </a>
+    <a class="pg" href="https://claude.ai/artifact/288MvgXdYJR4Y2St5C7YwR">
+      <div class="row"><h3>7 · Page 04 · The working loop</h3><span class="badge b-cur">current</span></div>
+      <p>How the system behaves, built and tested: atomic notes, gates, freshness, review, scheduling, the two-model test.</p>
+      <span class="file">pages/04-working-loop.html</span>
+      <span class="go">Page 04 →</span>
+    </a>
+    <a class="pg" href="https://claude.ai/artifact/Fjr7WHHfHXTbskYbdJTZN7">
+      <div class="row"><h3>8 · Page 11 · Verification run</h3><span class="badge b-part">record</span></div>
+      <p>The seven unverified items, built and tested: SQLite on iOS, the real Obsidian app, Rust speed, two Macs syncing offline, real OCR and speech, the module sandbox.</p>
+      <span class="file">pages/11-verification-run.html</span>
+      <span class="go">Page 11 →</span>
+    </a>
+    <a class="pg" href="https://claude.ai/artifact/7JgvCDCmSnib5sGHkGMdES">
+      <div class="row"><h3>9 · Page 10 · Response to the first review</h3><span class="badge b-part">record</span></div>
+      <p>The first review&#x27;s findings and the fixes: one commit protocol for files and rows, a strict codec, convergent replication, grants, a build plan.</p>
+      <span class="file">pages/10-review-response.html</span>
+      <span class="go">Page 10 →</span>
+    </a>
+    <a class="pg" href="https://claude.ai/artifact/UkMqE3eQB35EmQmQGSVacD">
+      <div class="row"><h3>10 · Page 09 · Storage encodings</h3><span class="badge b-part">record</span></div>
+      <p>Markdown files, SQLite rows, or both per collection, moved either way without loss.</p>
+      <span class="file">pages/09-storage-encodings.html</span>
+      <span class="go">Page 09 →</span>
+    </a>
+    <a class="pg" href="https://claude.ai/artifact/WQEtTTuzh53CMrhWsskQR6">
+      <div class="row"><h3>11 · Page 08 · Media fit test</h3><span class="badge b-part">record</span></div>
+      <p>A mymind-style collection (images, video, PDFs, recordings, drawings, canvases, SQLite) in the format, tested.</p>
+      <span class="file">pages/08-media-fit-test.html</span>
+      <span class="go">Page 08 →</span>
+    </a>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Everything, in the order we made it</h2>
+    <p>All 43 pages, documents and prototype reports, one entry each. Linked titles open the page; the rest are files in <code>docs/design/redesign/</code> or <code>proto/</code>.</p>
+  </div>
+  <div class="path">
+    <div class="step x"><span class="n">1 · PAGE · 24 NOV</span><a href="https://claude.ai/artifact/VNMUxEEP8d643wio5PdokL">Page 01 · Ten shelves</a><p>Ten numbered folders sorted by purpose.</p><p class="fl"><span class="mono">pages/01-ten-shelves.md</span> <span class="mono">pages/01-ten-shelves.html</span></p><p class="kept drop"><b>Superseded by Page 02.</b> Dropped: filing by purpose; 27 of 37 real notes had more than one defensible home.</p></div>
+    <div class="step x"><span class="n">2 · PAGE · 24 NOV</span><a href="https://claude.ai/artifact/A5D7q9yVTGN3xW9kL6EoQy">Page 02 · Folders hold facts</a><p>A folder follows from the type; meaning in properties and links; maps and views.</p><p class="fl"><span class="mono">pages/02-folders-hold-facts.md</span> <span class="mono">pages/02-folders-hold-facts.html</span></p><p class="kept drop"><b>Superseded by Page 03.</b> Kept: path as a lookup, flat headers, status as a property, the board as a view.</p></div>
+    <div class="step x"><span class="n">3 · PAGE · 25 NOV</span><a href="https://claude.ai/artifact/9wk8YxxyVdmNzUGp3rXnoP">Page 03 · Everything is a record</a><p>One folder per type; grouping moved into Home; the lineage of every borrowed idea. A script re-filed a real vault under these rules to check them.</p><p class="fl"><span class="mono">pages/03-everything-is-a-record.md</span> <span class="mono">pages/03-everything-is-a-record.html</span> <span class="mono">pages/03-everything-is-a-record-check.py</span></p><p class="kept drop"><b>Superseded by Page 05.</b> Kept: records, collections, types, kinds.</p></div>
+    <div class="step"><span class="n">4 · PAGE · 25 NOV</span><a href="https://claude.ai/artifact/288MvgXdYJR4Y2St5C7YwR">Page 04 · The working loop</a><p>Built as a prototype, tested on your notes and with two other models.</p><p class="fl"><span class="mono">pages/04-working-loop.md</span> <span class="mono">pages/04-working-loop.html</span> <span class="mono">proto/pk2/</span></p><p class="kept"><b>Current.</b> Reports vs notes, evidence, volatility, review. 14 flaws fixed.</p></div>
+    <div class="step x"><span class="n">5 · SPEC · 25 NOV</span><span class="t">PKF 0.1 · Plainkeep Format specification</span><p>The first written specification.</p><p class="fl"><span class="mono">spec/pkf-0.1.md</span></p><p class="kept drop"><b>Superseded by PKF 0.2.</b></p></div>
+    <div class="step x"><span class="n">6 · ENGINE · 25 NOV</span><span class="t">Core r0 · libplainkeep engine sketch</span><p>The first engine sketch, in Python and TypeScript, under the old name libplainkeep.</p><p class="fl"><span class="mono">engine/core-r0.md</span></p><p class="kept drop"><b>Superseded by Core r1.</b></p></div>
+    <div class="step x"><span class="n">7 · PAGE · 25 NOV</span><a href="https://claude.ai/artifact/JpVZcLaHmwEpqx15AnS22o">Page 05 · Two primitives</a><p>The format separated from the engine and named.</p><p class="fl"><span class="mono">pages/05-two-primitives.md</span> <span class="mono">pages/05-two-primitives.html</span></p><p class="kept drop"><b>Superseded by Page 12.</b> The three layers stand; names, boundary and packaging were updated.</p></div>
+    <div class="step x"><span class="n">8 · ENGINE · 25 NOV</span><span class="t">Core r1 · plainkeep-core engine design</span><p>The engine renamed plainkeep-core and moved to Rust, with Obsidian&#x27;s caching model.</p><p class="fl"><span class="mono">engine/core-r1.md</span></p><p class="kept drop"><b>Superseded by Core r2.</b></p></div>
+    <div class="step x"><span class="n">9 · PAGE · 25 NOV</span><a href="https://claude.ai/artifact/FiCGECKvchYshaYpF266Nx">Page 06 · The engine</a><p>plainkeep-core in Rust: naming family, host boundary, metadata cache, rules, concurrency. Presents Core r1.</p><p class="fl"><span class="mono">pages/06-the-engine.html</span></p><p class="kept drop"><b>Superseded by Core r6.</b> The outline holds; the details moved on.</p></div>
+    <div class="step"><span class="n">10 · MAP · 25 NOV</span><a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB">Plainkeep · Design Map</a><p>This page, and the same map as text.</p><p class="fl"><span class="mono">README.md</span> <span class="mono">index.html</span></p><p class="kept"><b>Hub.</b> Updated in place.</p></div>
+    <div class="step x"><span class="n">11 · SPEC · 25 NOV</span><span class="t">PKF 0.2 · Plainkeep Format specification</span><p>Required ids, canonical form, the database row form, copies and merging.</p><p class="fl"><span class="mono">spec/pkf-0.2.md</span></p><p class="kept drop"><b>Superseded by PKF 0.3.</b></p></div>
+    <div class="step x"><span class="n">12 · ENGINE · 25 NOV</span><span class="t">Core r2 · plainkeep-core engine design</span><p>The engine reorganised as an always-on kernel, opt-in modules and swappable providers.</p><p class="fl"><span class="mono">engine/core-r2.md</span></p><p class="kept drop"><b>Superseded by Core r3.</b></p></div>
+    <div class="step x"><span class="n">13 · PAGE · 25 NOV</span><a href="https://claude.ai/artifact/GtK3qEEePKtMzkYvCitBoo">Page 07 · Modules and sync</a><p>Kernel, opt-in modules with providers, databases both ways, native sync. Presents Core r2.</p><p class="fl"><span class="mono">pages/07-modules-and-sync.html</span></p><p class="kept drop"><b>Superseded by Core r6.</b> The outline holds; the details moved on.</p></div>
+    <div class="step"><span class="n">14 · PAGE · 25 NOV</span><a href="https://claude.ai/artifact/WQEtTTuzh53CMrhWsskQR6">Page 08 · Media fit test</a><p>Every kind of thing a bookmarking app keeps, as a record and its file; 22 tests.</p><p class="fl"><span class="mono">pages/08-media-fit-test.md</span> <span class="mono">pages/08-media-fit-test.html</span> <span class="mono">proto/media/</span></p><p class="kept"><b>Record.</b> Rules 1–10 folded into PKF 0.3.</p></div>
+    <div class="step"><span class="n">15 · PAGE · 26 NOV</span><a href="https://claude.ai/artifact/UkMqE3eQB35EmQmQGSVacD">Page 09 · Storage encodings</a><p>One record model, Markdown files or SQLite rows per collection, moved either way without loss; 9 tests, 20,000-record benchmark.</p><p class="fl"><span class="mono">pages/09-storage-encodings.md</span> <span class="mono">pages/09-storage-encodings.html</span> <span class="mono">proto/storage/</span></p><p class="kept"><b>Record.</b> Rules 11–17 folded into PKF 0.3.</p></div>
+    <div class="step"><span class="n">16 · PAGE · 26 NOV</span><span class="t">Page 10 · First review (Codex, verbatim)</span><p>gpt-6.2-sol at xhigh effort, read-only: 6/10 overall, 4/10 engineering, ten risks, reproduced bugs.</p><p class="fl"><span class="mono">pages/10-codex-review.md</span></p><p class="kept"><b>Record.</b> Answered on the same page number by the response.</p></div>
+    <div class="step"><span class="n">17 · PAGE · 26 NOV</span><a href="https://claude.ai/artifact/7JgvCDCmSnib5sGHkGMdES">Page 10 · Response to the first review</a><p>A decision for every finding, the fixes, and a build plan with exit tests; as text and as a page.</p><p class="fl"><span class="mono">pages/10-review-response.md</span> <span class="mono">pages/10-review-response.html</span></p><p class="kept"><b>Record.</b> Folded into PKF 0.3 and Core r3.</p></div>
+    <div class="step x"><span class="n">18 · SPEC · 26 NOV</span><span class="t">PKF 0.3 · Plainkeep Format specification</span><p>Core plus profiles; rules 1–17 from the fit tests; a strict codec with shared vectors.</p><p class="fl"><span class="mono">spec/pkf-0.3.md</span></p><p class="kept drop"><b>Superseded by PKF 0.4.</b></p></div>
+    <div class="step x"><span class="n">19 · ENGINE · 26 NOV</span><span class="t">Core r3 · plainkeep-core engine design</span><p>One commit protocol for files and rows, convergent replication, grants. Python reference kernel with crash tests, two codecs and a replication simulation; 80 tests pass.</p><p class="fl"><span class="mono">engine/core-r3.md</span> <span class="mono">proto/kernel/</span></p><p class="kept drop"><b>Superseded by Core r4.</b></p></div>
+    <div class="step"><span class="n">20 · REPORT · 26 NOV</span><span class="t">Module sandbox</span><p>Third-party modules in wasmtime: fuel, memory, time and host-call budgets; 15 tests.</p><p class="fl"><span class="mono">proto/sandbox/REPORT.md</span></p><p class="kept"><b>Record.</b> Folded into Core r4 §6.5.</p></div>
+    <div class="step"><span class="n">21 · REPORT · 26 NOV</span><span class="t">Real Obsidian</span><p>Obsidian 1.14.4 driven through its CLI and GUI as an oracle: links, Bases, Canvas, Excalidraw; 13 differences turned into spec rules.</p><p class="fl"><span class="mono">proto/obsidian/REPORT.md</span></p><p class="kept"><b>Record.</b> Folded into PKF 0.4.</p></div>
+    <div class="step"><span class="n">22 · REPORT · 26 NOV</span><span class="t">Two machines, offline</span><p>This Mac and the Mac mini edit offline, then converge over SSH in 13 scenarios; four bugs fixed.</p><p class="fl"><span class="mono">proto/sync2/REPORT.md</span></p><p class="kept"><b>Record.</b> Folded into PKF 0.4 §18.</p></div>
+    <div class="step"><span class="n">23 · REPORT · 26 NOV</span><span class="t">OCR and speech</span><p>Real extraction with Vision, tesseract and whisper against ground truth.</p><p class="fl"><span class="mono">proto/extract/REPORT.md</span></p><p class="kept"><b>Record.</b> Folded into Core r4 §6.8.</p></div>
+    <div class="step"><span class="n">24 · REPORT · 26 NOV</span><span class="t">Rust speed</span><p>Rust codec, kernel and benchmarks; WebAssembly and Python builds; every speed target met.</p><p class="fl"><span class="mono">proto/rust/REPORT.md</span></p><p class="kept"><b>Record.</b> Folded into Core r4 §4.7 and §14.</p></div>
+    <div class="step x"><span class="n">25 · SPEC · 26 NOV</span><span class="t">PKF 0.4 · Plainkeep Format specification</span><p>ASCII character rules, portable numbers, Obsidian&#x27;s link rules, the _sync/ exchange folder; 34 vectors and a generated corpus.</p><p class="fl"><span class="mono">spec/pkf-0.4.md</span></p><p class="kept drop"><b>Superseded by PKF 0.5.</b></p></div>
+    <div class="step x"><span class="n">26 · ENGINE · 26 NOV</span><span class="t">Core r4 · plainkeep-core engine design</span><p>The phone never rewrites vault.sqlite, durability policy, sandbox budgets, extraction and connectors, the build plan.</p><p class="fl"><span class="mono">engine/core-r4.md</span></p><p class="kept drop"><b>Superseded by Core r5.</b></p></div>
+    <div class="step"><span class="n">27 · PAGE · 26 NOV</span><a href="https://claude.ai/artifact/Fjr7WHHfHXTbskYbdJTZN7">Page 11 · Verification run</a><p>The seven unverified items, how each was tested, what changed in PKF 0.4 and Core r4, and what is still open; as text and as a page.</p><p class="fl"><span class="mono">pages/11-verification-run.md</span> <span class="mono">pages/11-verification-run.html</span></p><p class="kept"><b>Record.</b> Folded into PKF 0.4 and Core r4.</p></div>
+    <div class="step"><span class="n">28 · REPORT · 26 NOV</span><span class="t">Obsidian on a real iPhone</span><p>SQLite load times, OPFS, a force-quit mid-write and backgrounding, measured inside Obsidian on the phone over USB.</p><p class="fl"><span class="mono">proto/ios-probe/REPORT.md</span></p><p class="kept"><b>Record.</b> Folded into Page 11 §1.</p></div>
+    <div class="step"><span class="n">29 · REPORT · 26 NOV</span><span class="t">Turso instead of SQLite</span><p>Turso 0.8.4 against SQLite for vault.sqlite: locking, interop, commit speed, full-text search.</p><p class="fl"><span class="mono">proto/turso/results/SUMMARY.md</span></p><p class="kept"><b>Record.</b> SQLite stays; Page 11 §6b.</p></div>
+    <div class="step"><span class="n">30 · CHANGE · 27 NOV</span><span class="t">Files renamed</span><p>Everything moved to docs/design/redesign/ as spec/, engine/ and pages/; the old names are listed.</p><p class="fl"><span class="mono">rename-map.tsv</span></p><p class="kept"><b>Record.</b></p></div>
+    <div class="step x"><span class="n">31 · SPEC · 27 NOV</span><a href="https://claude.ai/artifact/EoPXQWAUJ1C1Ace4qGeSBR">PKF 0.4 · Full text</a><p>The whole PKF 0.4 text rendered as a page, for reference. The spec itself stays Markdown.</p><p class="fl"><span class="mono">spec/pkf-0.4.html</span></p><p class="kept drop"><b>Superseded by PKF 0.5.</b> Kept for reference.</p></div>
+    <div class="step"><span class="n">32 · PAGE · 27 NOV</span><a href="https://claude.ai/artifact/1wuzApWwNDhX5fMy3LgMCH">Page 12 · Names and layers</a><p>Page 05&#x27;s names, boundary and packaging brought up to date: plainkeep-core in Rust, libplainkeep as its C library, PKF 0.4, the hosts.</p><p class="fl"><span class="mono">pages/12-names-and-layers.html</span></p><p class="kept"><b>Current.</b> Replaces Page 05&#x27;s names.</p></div>
+    <div class="step x"><span class="n">33 · PAGE · 27 NOV</span><a href="https://claude.ai/artifact/QDhKkwp4cmQ76H1RbmvxGK">Page 13 · Format 0.4</a><p>The format explained: a vault, a record, one hash for files and rows, types, links, conformance levels, the four profiles and the changes from 0.3.</p><p class="fl"><span class="mono">pages/13-format-0.4.html</span></p><p class="kept drop"><b>Superseded by Page 14.</b></p></div>
+    <div class="step x"><span class="n">34 · SPEC · 27 NOV</span><span class="t">PKF 0.5 · Plainkeep Format specification</span><p>The format&#x27;s own files move into plainkeep/ (shared by every copy) and .plainkeep/ (this device only); Home.md is the only root file; the linking type map becomes hub (hubs/).</p><p class="fl"><span class="mono">spec/pkf-0.5.md</span></p><p class="kept drop"><b>Superseded by PKF 0.6.</b></p></div>
+    <div class="step x"><span class="n">35 · ENGINE · 27 NOV</span><span class="t">Core r5 · plainkeep-core engine design</span><p>Every engine file under plainkeep/ or .plainkeep/; module approvals as records; a device id guards against copied state; the plugin hides plainkeep/ and opens Home.</p><p class="fl"><span class="mono">engine/core-r5.md</span></p><p class="kept drop"><b>Superseded by Core r6.</b></p></div>
+    <div class="step x"><span class="n">36 · PAGE · 27 NOV</span><a href="https://claude.ai/artifact/V3iueLYNQCC8KbnW9SoTjp">Page 14 · Format 0.5</a><p>The format explained, with the vault as Obsidian lists it, the two system folders and the constraints behind them, and the changes from 0.4.</p><p class="fl"><span class="mono">pages/14-format-0.5.html</span></p><p class="kept drop"><b>Superseded by Page 16.</b></p></div>
+    <div class="step"><span class="n">37 · PAGE · 27 NOV</span><span class="t">Page 15 · Second review (Codex, verbatim)</span><p>gpt-6.2-sol at xhigh effort, read-only, on PKF 0.5 and Core r5: 6/10 overall; 13 findings (5 critical) and a ranked top ten.</p><p class="fl"><span class="mono">pages/15-codex-review.md</span></p><p class="kept"><b>Record.</b> Answered on the same page number by the response.</p></div>
+    <div class="step"><span class="n">38 · PAGE · 27 NOV</span><span class="t">Page 15 · Response to the second review</span><p>A decision for each of the 13 findings, each tested in five prototypes after reproducing the finding; every decision held and each was corrected by its test.</p><p class="fl"><span class="mono">pages/15-review-response.md</span> <span class="mono">proto/review2/</span></p><p class="kept"><b>Record.</b> Folded into PKF 0.6 and Core r6.</p></div>
+    <div class="step"><span class="n">39 · SPEC · 27 NOV</span><span class="t">PKF 0.6 · Plainkeep Format specification</span><p>One sync owner per encoding; a deletion ledger and the known-revision rule; deliberate conflicts with coupled units; Unicode and qualified names; pinned citations; module requests; a write fence, migration plans, an unmanaged scope and three exports.</p><p class="fl"><span class="mono">spec/pkf-0.6.md</span></p><p class="kept"><b>Current.</b></p></div>
+    <div class="step"><span class="n">40 · ENGINE · 27 NOV</span><span class="t">Core r6 · plainkeep-core engine design</span><p>Writes as exchanges that return displaced bytes, probed per volume; ctime-based catch-up; relocation as an authority transition; per-device grants; the phone state machine; the editor API.</p><p class="fl"><span class="mono">engine/core-r6.md</span></p><p class="kept"><b>Current.</b></p></div>
+    <div class="step"><span class="n">41 · PAGE · 27 NOV</span><a href="https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i">Page 16 · Format 0.6</a><p>The format explained, with a findings explorer (problem, fix and test result for each of the 13), who carries what between devices, and the changes from 0.5.</p><p class="fl"><span class="mono">pages/16-format-0.6.html</span></p><p class="kept"><b>Current.</b></p></div>
+    <div class="step"><span class="n">42 · PAGE · 27 NOV</span><span class="t">Page 17 · Third review (Codex, verbatim)</span><p>gpt-6.2-sol at xhigh effort on PKF 0.6 and Core r6, second pass: 6/10 overall, unchanged. Of the 13 findings, 1 fixed and 12 partly fixed; it re-ran the review2 suites and found a lost edit through a held file descriptor during relocation, and a table index that rejects allowed qualified names. 10 new findings, 4 critical.</p><p class="fl"><span class="mono">pages/17-codex-review.md</span></p><p class="kept"><b>Record.</b> Not yet answered.</p></div>
+    <div class="step"><span class="n">43 · CHANGE · 27 NOV</span><span class="t">Naming convention</span><p>One pattern for every doc: file name, title, status header and page navigation. Six files renamed; every page retitled in place, none added.</p><p class="fl"><span class="mono">README.md</span></p><p class="kept"><b>Current.</b> See “How docs are named”.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Your other recent pages</h2>
+    <p>Not part of this redesign, newest first, in case they are related work.</p>
+  </div>
+  <div class="files">
+    <div><a href="https://claude.ai/artifact/C6tGrEKEVgNXB4ZdzB1qRE">Pronto Design Details</a><span>24 Nov</span></div>
+    <div><a href="https://claude.ai/artifact/ApKXSLoEvRZHcnnb4erdad">Pronto Calm Workbench</a><span>23 Nov</span></div>
+    <div><a href="https://claude.ai/artifact/MFUFpEddVbGjBi22WzSCaa">Trilith Map</a><span>20 Nov</span></div>
+    <div><a href="https://claude.ai/artifact/8zCqzhfZFR6ZyY5uAwQcF6">Trilith Design</a><span>20 Nov</span></div>
+    <div><a href="https://claude.ai/artifact/83FH2P2VM9LtqJqh9wFKRR">Trilith Recipes</a><span>20 Nov</span></div>
+    <div><a href="https://claude.ai/artifact/PEQbG9n6KfZd3GqteRuQsL">Workflow Landscape Map</a><span>20 Nov</span></div>
+    <div><a href="https://claude.ai/artifact/2tHfdg5BiALfGwsU4tZdkA">Plainstack Map</a><span>16 Nov</span></div>
+    <div><a href="https://claude.ai/artifact/ARmkPJe1cL1A3KjeBLNL6K">cairn Foundation Flows</a><span>13 Nov</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Files</h2>
+    <p>All in <code>docs/design/redesign/</code> in the plainkeep repository, uncommitted.</p>
+  </div>
+  <div class="files">
+    <div><code>README.md</code><span>this map as text, with the naming rules</span></div>
+    <div><code>spec/pkf-0.1.md … pkf-0.6.md</code><span>the format spec by version; 0.6 is current; pkf-0.4.html is 0.4 as a page</span></div>
+    <div><code>engine/core-r0.md … core-r6.md</code><span>the engine design by revision; r6 is current</span></div>
+    <div><code>pages/NN-slug.html, .md</code><span>pages 01–16; a .md with the same name is that page as text</span></div>
+    <div><code>rename-map.tsv</code><span>every old file name and its current name</span></div>
+    <div><code>proto/</code><span>the prototypes and their reports</span></div>
+  </div>
+</section>
+
+<footer>
+  <p>This map is updated in place. Every page keeps its own URL, and its title matches its file: <code>Plainkeep · Page NN · Title</code>. Renamed files are listed in <code>rename-map.tsv</code>.</p>
+</footer>
+</div>

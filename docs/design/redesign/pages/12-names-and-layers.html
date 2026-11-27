@@ -1,0 +1,402 @@
+<title>Plainkeep · Page 12 · Names and layers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a filing cabinet read top to bottom. Call numbers (00–90) are the recurring mark;
+   dark "file tree" panels show what a person sees in an editor; everything else is quiet paper. */
+:root{
+  --bg:oklch(97.4% .006 250); --surface:oklch(99.5% .003 250); --sunk:oklch(94.6% .008 250);
+  --ink:oklch(23% .03 262); --muted:oklch(47% .025 262); --line:oklch(87% .012 255);
+  --accent:oklch(47% .19 266); --accent-soft:oklch(93% .04 266); --on-accent:oklch(99% 0 0);
+  --old:oklch(52% .15 45); --old-soft:oklch(94% .035 60);
+  --new:oklch(46% .11 165); --new-soft:oklch(94% .035 165);
+  --panel:oklch(22% .022 262); --panel-2:oklch(27% .024 262); --panel-ink:oklch(90% .012 255);
+  --panel-dim:oklch(64% .02 258); --panel-hl:oklch(80% .12 165); --panel-bad:oklch(76% .13 55);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:750;font-stretch:92%;letter-spacing:-.012em}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--sunk);padding:.08em .36em;border-radius:4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-block:56px 36px}
+.kicker{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.16rem;color:var(--muted);margin-top:18px;max-width:60ch}
+.spine{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px}
+.spine span{font:600 .76rem/1 var(--mono);padding:8px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.spine b{color:var(--accent);font-weight:600}
+nav.toc{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:14px;border-block:1px solid var(--line);font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--accent)}
+
+section{padding-block:60px 12px}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.grid>*{min-width:0}
+
+/* file-tree panel */
+.tree{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.tree header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--panel-2);font:600 .76rem/1.3 var(--mono);letter-spacing:.05em}
+.tree header em{font-style:normal;color:var(--panel-dim);font-weight:400}
+.tree pre{margin:0;padding:16px;overflow-x:auto;font:400 .82rem/1.72 var(--mono);flex:1}
+.tree .c{color:var(--panel-dim)} .tree .hl{color:var(--panel-hl)} .tree .bad{color:var(--panel-bad)}
+.tree .n{color:var(--panel-hl);font-weight:600}
+.tag{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:5px 7px;border-radius:3px}
+.tag.old{background:var(--old-soft);color:var(--old)} .tag.new{background:var(--new-soft);color:var(--new)}
+.tag.acc{background:var(--accent-soft);color:var(--accent)}
+
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.tally div{display:grid;gap:2px}
+.tally b{font:800 2.3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tally span{font-size:.86rem;color:var(--muted);max-width:22ch}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start}
+.card p{font-size:.93rem;color:var(--muted)}
+.card .ev{font:400 .8rem/1.5 var(--mono);color:var(--old)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.no{color:var(--muted)}
+
+/* axes */
+.axes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+.axis{border-top:3px solid var(--accent);background:var(--surface);padding:16px;display:grid;gap:6px;border-radius:0 0 8px 8px}
+.axis q{quotes:none;font:700 1.05rem/1.25 var(--display)}
+.axis .by{font:500 .82rem/1.4 var(--mono);color:var(--accent)}
+.axis p{font-size:.88rem;color:var(--muted)}
+
+/* shelves */
+.shelves{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.shelves{grid-template-columns:1fr}}
+.shelf-list{display:grid;gap:4px}
+.shelf-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:baseline;padding:9px 12px;border-radius:6px;border:1px solid transparent}
+.shelf-list button:hover{background:var(--sunk)}
+.shelf-list button:focus-visible{outline:2px solid var(--accent)}
+.shelf-list button[aria-pressed="true"]{background:var(--surface);border-color:var(--line)}
+.shelf-list .no{font:600 .95rem/1 var(--mono);color:var(--accent)}
+.shelf-list .nm{font:700 1rem/1.2 var(--display)}
+.shelf-list .key{grid-column:2;font-size:.8rem;color:var(--muted)}
+.shelf-detail{display:grid;gap:14px}
+.shelf-detail .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.shelf-detail .meta div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:3px}
+.shelf-detail .meta span{font:600 .68rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.shelf-detail .meta b{font-weight:500;font-size:.9rem}
+
+/* picker */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 .86rem/1 var(--body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.answer{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:10px}
+.answer .path{font:600 clamp(.86rem,2.3vw,1.06rem)/1.4 var(--mono);color:var(--new);overflow-wrap:anywhere}
+.answer dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.9rem}
+.answer dt{font:600 .7rem/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.answer dd{margin:0}
+
+/* code block */
+.code{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow-x:auto}
+.code pre{margin:0;padding:18px;font:400 .82rem/1.7 var(--mono)}
+.code .k{color:var(--panel-hl)} .code .c{color:var(--panel-dim)} .code .b{color:var(--panel-bad)}
+.notes{display:grid;gap:10px;align-content:start}
+.notes li{font-size:.93rem;color:var(--muted)} .notes ul{margin:0;padding-left:18px;display:grid;gap:9px}
+.notes b{color:var(--ink);font-weight:600}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.col{background:var(--sunk);border-radius:8px;padding:10px;display:grid;gap:8px;align-content:start;min-height:150px}
+.col h4{margin:0;font:600 .72rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.tk{all:unset;cursor:pointer;display:grid;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:.86rem;line-height:1.35}
+.tk:hover{border-color:var(--accent)} .tk:focus-visible{outline:2px solid var(--accent)}
+.tk small{font:400 .72rem/1.2 var(--mono);color:var(--muted)}
+.diff{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.diff>div{border-radius:8px;padding:14px;display:grid;gap:8px;min-width:0}
+.diff .was{background:var(--old-soft)} .diff .now{background:var(--new-soft)}
+.diff pre{margin:0;font:400 .8rem/1.6 var(--mono);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:0;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.rung{padding:16px;border-right:1px solid var(--line);display:grid;gap:6px;align-content:start;position:relative}
+.rung:last-child{border-right:0}
+.rung i{font:600 .68rem/1 var(--mono);font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.rung b{font:700 1.05rem/1.2 var(--display)}
+.rung p{font-size:.84rem;color:var(--muted)}
+.rung code{justify-self:start}
+
+/* readers */
+.readers{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.reader{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.reader b{font:700 .98rem/1.2 var(--display)}
+.reader p{font-size:.86rem;color:var(--muted)}
+.reader code{justify-self:start}
+.core{background:var(--accent);color:var(--on-accent);border-radius:8px;padding:16px 18px;display:grid;gap:4px;margin-bottom:10px}
+.core b{font:800 1.15rem/1.2 var(--display)} .core span{font-size:.9rem;opacity:.9}
+
+.phases{display:grid;gap:8px;counter-reset:p}
+.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;counter-increment:p}
+.phase::before{content:counter(p);font:800 1.5rem/1 var(--display);color:var(--accent)}
+.phase p{font-size:.9rem;color:var(--muted)} .phase b{font-weight:600}
+.dec{display:grid;gap:10px}
+.dec>div{display:grid;gap:4px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}
+.dec p{font-size:.9rem;color:var(--muted)}
+footer{padding-block:44px 64px;color:var(--muted);font-size:.86rem}
+footer p{max-width:80ch}
+/* pk-nav: standard Pages section */
+.pk-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.pk-nav a,.pk-nav div{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--ink)}
+.pk-nav a:hover{border-color:var(--accent)}
+.pk-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-nav small{font:600 .68rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pk-nav b{font:700 .98rem/1.25 var(--display)}
+.pk-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+<style>
+.stack{display:grid;gap:10px}
+.layer{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,220px);gap:16px;align-items:center;border-radius:10px;padding:16px 18px;border:1px solid var(--line);background:var(--surface)}
+@media (max-width:760px){.layer{grid-template-columns:1fr;gap:6px}}
+.layer b{font:800 1.25rem/1.15 var(--display)}
+.layer .what{font-size:.92rem;color:var(--muted)}
+.layer .eg{font:500 .8rem/1.5 var(--mono);color:var(--muted)}
+.layer.f{border-left:4px solid var(--new)} .layer.e{border-left:4px solid var(--accent)} .layer.p{border-left:4px solid var(--old)}
+.chip{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:3px}
+.chip.f{background:var(--new-soft);color:var(--new)} .chip.e{background:var(--accent-soft);color:var(--accent)} .chip.p{background:var(--old-soft);color:var(--old)}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filter button{font:500 .86rem/1 var(--body);padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.filter button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.four div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.four b{font:700 1.05rem/1.2 var(--display)} .four p{font-size:.88rem;color:var(--muted)}
+.vers{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.vers a{display:grid;gap:4px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;color:var(--ink)}
+.vers a:hover{border-color:var(--accent)}
+.vers b{font:700 1rem/1.2 var(--display)} .vers span{font-size:.86rem;color:var(--muted)}
+.vers .cur{border-color:var(--accent);background:var(--accent-soft)}
+.rulebox{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface);padding:18px 20px;font-size:1.08rem;line-height:1.55}
+</style>
+
+<style>
+.was{color:var(--old);font-family:var(--mono);font-size:.84rem}
+.now{color:var(--new);font-weight:600}
+td.k{white-space:normal;font-weight:600}
+.pages-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.pages-nav a{display:grid;gap:4px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;color:var(--ink)}
+.pages-nav a:hover{border-color:var(--accent)}
+.pages-nav b{font:700 1rem/1.2 var(--display)} .pages-nav span{font-size:.86rem;color:var(--muted)}
+.pages-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Plainkeep · Page 12 · explainer · 27 Nov 2026 · current</div>
+  <h1 style="margin-top:16px">Names and layers.</h1>
+  <p class="lede">Page 05 split the design into a format and an engine and named them. Since then the engine became one Rust project called plainkeep-core, the format reached 0.4, and the hosts are settled. This page is page 05's names, boundary and packaging, brought up to date with engine revision 4 and PKF 0.4.</p>
+  <div class="spine" aria-label="The three layers">
+    <span><b>PKF 0.4</b> the format</span><span><b>plainkeep-core</b> the engine</span><span><b>plainkeep</b> and the other products</span>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections">
+  <a href="#names">Names</a><a href="#changed">What changed</a><a href="#boundary">The boundary</a><a href="#engine">The engine</a><a href="#hosts">Hosts</a><a href="#format">The format</a><a href="#package">Packages</a><a href="#pages">Pages</a>
+</nav>
+
+<section id="names">
+  <div class="sec-head">
+    <h2>Names</h2>
+    <p>Three layers, three names. Each layer can be used without the ones above it.</p>
+  </div>
+  <div class="stack">
+    <div class="layer p"><b>plainkeep</b><span class="what">Products: the CLI (<code>plainkeep</code>), the MCP server, the agent skill and the Obsidian plugin. Later, your own app and a server. Commands, screens, installers.</span><span class="eg">like the Ghostty app</span></div>
+    <div class="layer e"><b>plainkeep-core</b><span class="what">The engine, in Rust: a kernel plus first-party modules, embedded by every host. It reads, validates, indexes, searches and changes a vault in Markdown files or SQLite rows, and keeps copies in step. Python and JavaScript reach it through bindings.</span><span class="eg">like libghostty</span></div>
+    <div class="layer f"><b>Plainkeep Format</b><span class="what">The specification, PKF 0.4: a required Core plus optional profiles, with shared test vectors. Usable by hand in any editor.</span><span class="eg">like OKF or JSON Canvas</span></div>
+  </div>
+  <p style="margin-top:14px;color:var(--muted);font-size:.93rem"><b style="color:var(--ink)">libplainkeep</b> still exists, but only as the name of plainkeep-core's compiled C library, the file other languages link against. The format keeps the brand for now and can take a neutral name at 1.0, the way Obsidian's canvas format became JSON Canvas.</p>
+</section>
+
+<section id="changed">
+  <div class="sec-head">
+    <h2>What changed since page 05</h2>
+    <p>Page 05 was written on 25 November, before the engine design, the review and the verification run.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Item</th><th>Page 05 said</th><th>Now</th><th>Where it changed</th></tr></thead>
+    <tbody>
+    <tr><td class="k">Engine name</td><td><span class="was">libplainkeep</span></td><td><span class="now">plainkeep-core</span>; libplainkeep is its C library</td><td>engine r1, §12 in r4</td></tr>
+    <tr><td class="k">Engine language</td><td>Python and TypeScript first; Rust or Zig "once the format settles"</td><td><span class="now">Rust core</span>. Python and JavaScript are bindings, already prototyped: PyO3 at 367 MB/s, WebAssembly at 70 KB</td><td>engine r1; measured in page 11</td></tr>
+    <tr><td class="k">Engine shape</td><td>Nine modules in one library</td><td>A <span class="now">kernel</span> plus opt-in <span class="now">modules</span> plus swappable <span class="now">providers</span></td><td>engine r2</td></tr>
+    <tr><td class="k">Format version</td><td>PKF 0.1</td><td><span class="now">PKF 0.4</span>: Core plus profiles (knowledge, media, work, replication)</td><td>0.3 after the review, 0.4 after verification</td></tr>
+    <tr><td class="k">The boundary</td><td>Needs an algorithm → engine</td><td>Deterministic functions with shared vectors are <span class="now">format</span>; anything with time, state or policy is engine</td><td>PKF 0.3</td></tr>
+    <tr><td class="k">Products</td><td>CLI, MCP server, Obsidian plugin, playbook</td><td>The same four, plus <span class="now">plainkeep-app</span> (Tauri) and <span class="now">plainkeep-server</span> later</td><td>engine r4 §12</td></tr>
+    <tr><td class="k">Second implementation</td><td>A TypeScript reader</td><td>Three codecs (Rust, Python, JavaScript) agree on 34 vectors and 190,000 generated inputs</td><td>page 11</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="boundary">
+  <div class="sec-head">
+    <h2>The boundary</h2>
+  </div>
+  <div class="rulebox">If every implementation must compute it identically, and a person with a text editor can follow it, it is <span class="chip f">format</span>, with test vectors that make "identically" checkable. If it depends on time, state or policy, it is <span class="chip e">engine</span>. If it is a command, a screen or an installer, it is <span class="chip p">product</span>.</div>
+  <div class="grid three" style="margin-top:16px">
+    <div class="card"><span class="chip f" style="justify-self:start">format</span><p>Parsing, the canonical form, hashes, link resolution, validation, seals, how copies' values combine.</p></div>
+    <div class="card"><span class="chip e" style="justify-self:start">engine</span><p>Scheduling, indexing, ranking, gates, the sync protocol on the wire, retries.</p></div>
+    <div class="card"><span class="chip p" style="justify-self:start">product</span><p>The CLI's commands, the plugin's screens, the MCP tools, installers.</p></div>
+  </div>
+</section>
+
+<section id="engine">
+  <div class="sec-head">
+    <h2>The engine: plainkeep-core</h2>
+    <p>One engine that every host embeds. Hosts supply files, events, a clock, a lock and a database handle; everything else is the engine's.</p>
+  </div>
+  <div class="grid two">
+    <div class="tree">
+      <header><span>layers</span><em>engine r4 §2</em></header>
+<pre><span class="n">format</span>     <span class="c">Core + profiles, with test vectors</span>
+   │ implemented by
+<span class="n">kernel</span>     record stores · commit coordinator
+           index · graph · core validation
+           module host · jobs
+   ▲ used by
+<span class="n">modules</span>    knowledge · media · capture · search
+           semantic · ai-assist · schedule
+           sync · bridge · interop
+   │ use
+<span class="n">providers</span>  embedding · language model · remote
+           format · extractor
+
+<span class="hl">host interface</span>  Store · Events · Clock · Lock · Database</pre>
+    </div>
+    <div class="notes"><ul>
+      <li><b>The kernel imports nothing</b> but the host interface. Its write API is generic: changesets of <code>put</code>, <code>delete</code>, <code>rename</code> and <code>put_file</code>.</li>
+      <li><b>Modules use only the kernel's public API</b>, never each other. Knowledge gates, freshness and review live in the <code>knowledge</code> module; workflows in <code>schedule</code>.</li>
+      <li><b>Providers know nothing about vaults.</b> Embeddings, language models, OCR and speech are swappable and optional.</li>
+      <li><b>Third-party modules run sandboxed</b> in wasmtime, with fuel, memory, time and host-call budgets.</li>
+      <li><b>Plans are still JSON.</b> An agent with nothing installed writes one, and any host applies it.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="hosts">
+  <div class="sec-head">
+    <h2>Hosts</h2>
+    <p>Who embeds the engine and what each supplies (engine r4 §11).</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Host</th><th>Supplies</th><th>Notes</th></tr></thead>
+    <tbody>
+    <tr><td>CLI</td><td>Native store, a watcher or reconcile, <code>flock</code>, rusqlite</td><td>Every module available</td></tr>
+    <tr><td>Own app (Tauri)</td><td>The same, in the backend</td><td>One engine; windows are views</td></tr>
+    <tr><td>Obsidian plugin</td><td><code>Vault.process</code>, Obsidian's events, a lease lock. On desktop, the native engine as a child process or the WebAssembly build</td><td>On a phone: read-only in-memory SQLite; writes go out as <code>_sync/</code> segments</td></tr>
+    <tr><td>MCP server</td><td>Through the CLI or a binding</td><td>Search, context with tokens, plan, validate, review</td></tr>
+    <tr><td>Agent, nothing installed</td><td>Nothing</td><td>Writes plan JSON; any host applies it</td></tr>
+    <tr><td>Scheduler</td><td>Nothing</td><td>Calls the CLI's due-workflow command</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="format">
+  <div class="sec-head">
+    <h2>The format at a glance: PKF 0.4</h2>
+    <p>A required Core and four optional profiles. A vault lists the profiles it uses; a reader that lacks one still reads the vault as Core.</p>
+  </div>
+  <div class="grid two">
+    <div class="tree">
+      <header><span>a vault</span><em>PKF 0.4 §3</em></header>
+<pre><span class="n">vault.md</span>       <span class="c">the manifest</span>
+<span class="n">Home.md</span>        <span class="c">the top map</span>
+<span class="n">types/</span>         <span class="c">one contract per type</span>
+<span class="n">&lt;collection&gt;/</span>  <span class="c">records stored as files</span>
+<span class="n">attachments/</span>   <span class="c">assets no record owns</span>
+<span class="hl">vault.sqlite</span>   <span class="c">records stored as table rows, if any</span>
+<span class="n">_open/</span>         <span class="c">temporary editing views of rows</span>
+<span class="n">_sync/</span>         <span class="c">exchange folder between copies</span>
+<span class="bad">.pk/</span>           <span class="c">engine state; never synced as files</span></pre>
+    </div>
+    <div class="code"><pre><span class="c"># vault.md</span>
+---
+type: vault
+id: pk_9f2c41aa07d3e5b1c2d4
+title: My vault
+<span class="k">format</span>: <span class="b">"0.4"</span>
+<span class="k">profiles</span>: [knowledge, media, work, replication]
+owner: human:me
+timezone: Europe/Budapest
+---
+What this vault is for, in a few sentences,
+for any reader or agent.</pre></div>
+  </div>
+  <div class="grid three" style="margin-top:12px">
+    <div class="card"><h3>Core</h3><p>Records in two encodings (Markdown files and table rows), canonical form and hashes, types, identity, Obsidian's link rules, assets.</p></div>
+    <div class="card"><h3>knowledge · media</h3><p>Notes, evidence, reports and freshness; seals, derived text from OCR and speech, captured files.</p></div>
+    <div class="card"><h3>work · replication</h3><p>Tasks, projects, workflows and the journal; copies of a vault and how they converge.</p></div>
+  </div>
+</section>
+
+<section id="package">
+  <div class="sec-head">
+    <h2>Packages</h2>
+    <p>Each name is one thing you can install or link (engine r4 §12).</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Name</th><th>What it is</th><th>Layer</th></tr></thead>
+    <tbody>
+    <tr><td>Plainkeep Format (PKF)</td><td>The specification and its conformance suite</td><td><span class="chip f">format</span></td></tr>
+    <tr><td>plainkeep-core</td><td>The Rust project: kernel plus first-party modules as features</td><td><span class="chip e">engine</span></td></tr>
+    <tr><td>libplainkeep</td><td>The compiled C library</td><td><span class="chip e">engine</span></td></tr>
+    <tr><td>plainkeep-core (PyPI), @plainkeep/core (npm)</td><td>Bindings; npm ships native and WebAssembly builds</td><td><span class="chip e">engine</span></td></tr>
+    <tr><td>plainkeep, plainkeep-mcp, plainkeep-skill, plainkeep-obsidian</td><td>Products. The CLI's package is <code>plainkeep-cli</code>; its command is <code>plainkeep</code></td><td><span class="chip p">product</span></td></tr>
+    <tr><td>plainkeep-app, plainkeep-server</td><td>Later products</td><td><span class="chip p">product</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="notes" style="margin-top:16px"><ul>
+    <li><b>Independent versions.</b> Format Core, each profile, the kernel API and the module API each move on their own.</li>
+    <li><b>The conformance suite is the bridge.</b> Every implementation runs the same vectors, the way CommonMark implementations share one spec test file.</li>
+    <li><b>Use either alone.</b> Someone can adopt the format in Obsidian with no software, or embed plainkeep-core in their own app without our CLI.</li>
+  </ul></div>
+</section>
+
+<section id="pages">
+  <div class="sec-head"><h2>Pages</h2><p>Every page keeps its own link. The <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB">Design Map</a> lists every page and document.</p></div>
+  <nav class="pk-nav" aria-label="Related pages">
+    <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB"><small>Map</small><b>Plainkeep · Design Map</b></a>
+    <a href="https://claude.ai/artifact/Fjr7WHHfHXTbskYbdJTZN7"><small>Previous page</small><b>Page 11 · Verification run</b></a>
+    <a href="https://claude.ai/artifact/QDhKkwp4cmQ76H1RbmvxGK"><small>Next page</small><b>Page 13 · Format 0.4</b></a>
+    <a href="https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i"><small>Current format</small><b>Page 16 · Format 0.6</b></a>
+    <a class="cur" href="#" aria-current="page"><small>This page</small><b>Page 12 · Names and layers</b></a>
+  </nav>
+</section>
+
+<footer>
+  <p>Sources: <span class="mono">engine/core-r4.md</span> §1, §2, §11 and §12; <span class="mono">spec/pkf-0.4.md</span>, the opening section and §3 and §4. Both are in <span class="mono">docs/design/redesign/</span>.</p>
+</footer>
+</div>

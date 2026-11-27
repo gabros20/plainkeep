@@ -1,0 +1,197 @@
+[
+ {
+  "name": "minimal",
+  "input": "---\ntype: note\nid: pk_1\n---\n\n# Hello\n",
+  "canonical": "---\ntype: note\nid: pk_1\n---\n\n# Hello\n",
+  "hash": "67cce2fb4167d8414f2e546a2a310c4d51310409ec236507efb45c7283f96300",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\"}",
+  "idempotent": true,
+  "row_round_trip": true
+ },
+ {
+  "name": "key order is fixed, not the file's",
+  "input": "---\nzeta: 1\ncreated: 2026-11-25\ntitle: T\nid: pk_1\ntype: note\nkind: fact\n---\nBody\n",
+  "canonical": "---\ntype: note\nid: pk_1\ntitle: T\nkind: fact\ncreated: 2026-11-25\nzeta: 1\n---\n\nBody\n",
+  "hash": "73cd220314b15bd1162cc0b0e9fc0ec7c04feee4cc6db4c7f1103696b3668a2f",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"title\":\"T\",\"kind\":\"fact\",\"created\":\"2026-11-25\",\"zeta\":1}",
+  "idempotent": true,
+  "row_round_trip": true
+ },
+ {
+  "name": "large integers stay exact",
+  "input": "---\ntype: note\nid: pk_1\na: 9007199254740992\nb: 9007199254740993\nc: 123456789012345678901234567890\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\na: 9007199254740992\nb: 9007199254740993\nc: 123456789012345678901234567890\n---\n",
+  "hash": "2c5c03ba11f1ded31087c0720db19e34742c49ed60cd804e1a6b746eeaec2d3e",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"a\":9007199254740992,\"b\":9007199254740993,\"c\":123456789012345678901234567890}",
+  "idempotent": true,
+  "row_round_trip": true
+ },
+ {
+  "name": "decimals are normalised as text, never through a float",
+  "input": "---\ntype: note\nid: pk_1\nprice: 1290.50\npi: 3.14159265358979323846264338327950288\nneg: -0.0\nz: 10.000\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\nneg: 0\npi: 3.14159265358979323846264338327950288\nprice: 1290.5\nz: 10\n---\n",
+  "hash": "7ca9a5d860291d753b80cd28b5b88bb97467701d2531fac94a4d44550b9b9af4",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"neg\":0,\"pi\":3.14159265358979323846264338327950288,\"price\":1290.5,\"z\":10}",
+  "idempotent": true,
+  "row_round_trip": true
+ },
+ {
+  "name": "quoted numbers stay text",
+  "input": "---\ntype: note\nid: pk_1\nzip: \"01234\"\nyear: \"1984\"\ncode: 01234\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\ncode: \"01234\"\nyear: \"1984\"\nzip: \"01234\"\n---\n",
+  "hash": "a32c8805ee1b20cc4bcef69e258e924c030d0350de3d95203680fc1b2c694633",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"code\":\"01234\",\"year\":\"1984\",\"zip\":\"01234\"}",
+  "idempotent": true,
+  "row_round_trip": true
+ },
+ {
+  "name": "forms YAML reads as numbers are PKF text and get quoted",
+  "input": "---\ntype: note\nid: pk_1\ne: 1e3\nh: 0x1F\np: +5\nd: .5\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\nd: \".5\"\ne: \"1e3\"\nh: \"0x1F\"\np: \"+5\"\n---\n",
+  "hash": "9a34751a68abb6527c7cac1ff7a50d548e08a8535cd8f853ea58a96223c9a96f",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"d\":\".5\",\"e\":\"1e3\",\"h\":\"0x1F\",\"p\":\"+5\"}",
+  "idempotent": true,
+  "row_round_trip": true
+ },
+ {
+  "name": "booleans and their look-alikes",
+  "input": "---\ntype: note\nid: pk_1\na: true\nb: False\nc: yes\nd: 'no'\ne: on\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\na: true\nb: false\nc: \"yes\"\nd: \"no\"\ne: \"on\"\n---\n",
+  "hash": "b84b3d26a0a30bff9ed33fc23fa044f221c82bfca0b141501ad9cc4818e33585",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"a\":true,\"b\":false,\"c\":\"yes\",\"d\":\"no\",\"e\":\"on\"}",
+  "idempotent": true,
+  "row_round_trip": true
+ },
+ {
+  "name": "null and empty",
+  "input": "---\ntype: note\nid: pk_1\na:\nb: ~\nc: null\nd: []\ne: \"\"\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\na:\nb:\nc:\nd: []\ne: \"\"\n---\n",
+  "hash": "0d5005d0d6c23fee8569b83e5a1dfad4068660373fbe7118feeb8551efe70a95",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"a\":null,\"b\":null,\"c\":null,\"d\":[],\"e\":\"\"}",
+  "idempotent": true,
+  "row_round_trip": true
+ },
+ {
+  "name": "block list becomes a flow list",
+  "input": "---\ntype: note\nid: pk_1\ntags:\n  - b\n  - a\n  - \"[[x]]\"\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\ntags: [b, a, \"[[x]]\"]\n---\n",
+  "hash": "cdc0517e773ce5a584fa01344de2e025158b4f9e2527bf07560d09df802475ce",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"tags\":[\"b\",\"a\",\"[[x]]\"]}",
+  "idempotent": true,
+  "row_round_trip": true
+ },
+ {
+  "name": "links are quoted; a bare wikilink is read as text",
+  "input": "---\ntype: note\nid: pk_1\nup: [[parent]]\nrel: \"[[a|label]]\"\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\nrel: \"[[a|label]]\"\nup: \"[[parent]]\"\n---\n",
+  "hash": "c7fed9c4f1b3dea0e1cb41b0fa5497627173bad3d8eba5181238e0c3371ec0db",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"rel\":\"[[a|label]]\",\"up\":\"[[parent]]\"}",
+  "idempotent": true,
+  "row_round_trip": true
+ },
+ {
+  "name": "dates and datetimes are written bare",
+  "input": "---\ntype: note\nid: pk_1\nd: \"2026-11-25\"\nt: 2026-11-25T08:12\nz: \"2026-11-25T08:12:00Z\"\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\nd: 2026-11-25\nt: 2026-11-25T08:12\nz: 2026-11-25T08:12:00Z\n---\n",
+  "hash": "8db059f8594768229281353064f47a6cd25e2d5240b6d97a818cd5d930638724",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"d\":\"2026-11-25\",\"t\":\"2026-11-25T08:12\",\"z\":\"2026-11-25T08:12:00Z\"}",
+  "idempotent": true,
+  "row_round_trip": true
+ },
+ {
+  "name": "strings needing quotes",
+  "input": "---\ntype: note\nid: pk_1\nu: \"https://x.com/a?b=1#c\"\nc: \"a: b\"\nh: \"#tag\"\ns: \" lead\"\nq: 'it''s'\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\nc: \"a: b\"\nh: \"#tag\"\nq: \"it's\"\ns: \" lead\"\nu: \"https://x.com/a?b=1#c\"\n---\n",
+  "hash": "6cc7b3a00053818b50578eb792d44e12d26779b063cc35dd13a4e0cdebfe0728",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"c\":\"a: b\",\"h\":\"#tag\",\"q\":\"it's\",\"s\":\" lead\",\"u\":\"https://x.com/a?b=1#c\"}",
+  "idempotent": true,
+  "row_round_trip": true
+ },
+ {
+  "name": "unicode is kept exactly (no normalisation)",
+  "input": "---\ntype: note\nid: pk_1\nnfc: été\nnfd: été\nemoji: 🧪\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\nemoji: 🧪\nnfc: été\nnfd: été\n---\n",
+  "hash": "ba8b39663ba29d6bc0ba7f31ed048e37a321127a782011bee50ca3045e4f8243",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"emoji\":\"🧪\",\"nfc\":\"été\",\"nfd\":\"été\"}",
+  "idempotent": true,
+  "row_round_trip": true
+ },
+ {
+  "name": "multiline text is a JSON escape",
+  "input": "---\ntype: note\nid: pk_1\nm: \"line one\\nline two\\ttab\"\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\nm: \"line one\\nline two\\ttab\"\n---\n",
+  "hash": "50df818c4440769e9ab6d074087c2fba9ac23cdfde744a2740914d4fae31601c",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"m\":\"line one\\nline two\\ttab\"}",
+  "idempotent": true,
+  "row_round_trip": true
+ },
+ {
+  "name": "comments in the header are not part of the record",
+  "input": "---\ntype: note\nid: pk_1\n# a comment\na: 1 # trailing\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\na: 1\n---\n",
+  "hash": "1731a29a0a6fb33d89eaa8d29e1134ac2fc3171d179b393b07a78eb4eeeccc16",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\",\"a\":1}",
+  "idempotent": true,
+  "row_round_trip": true
+ },
+ {
+  "name": "body: CRLF, BOM, leading blank lines and trailing newlines are normalised; the rest is verbatim",
+  "input": "﻿---\r\ntype: note\r\nid: pk_1\r\n---\r\n\r\n\r\n# T\r\n\r\ntext  \r\n\ttab\r\n\r\n\r\n",
+  "canonical": "---\ntype: note\nid: pk_1\n---\n\n# T\n\ntext  \n\ttab\n",
+  "hash": "3150c13b3280ea647b729a0e2fde05d46926346028def8b09669760a688267a7",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\"}",
+  "idempotent": true,
+  "row_round_trip": true
+ },
+ {
+  "name": "empty body",
+  "input": "---\ntype: note\nid: pk_1\n---\n",
+  "canonical": "---\ntype: note\nid: pk_1\n---\n",
+  "hash": "9035b7fe1c781e0c9d9ed2436a9537fa422545c6e23ed48debcb05ab8deb74a6",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_1\"}",
+  "idempotent": true,
+  "row_round_trip": true
+ },
+ {
+  "name": "error: no header",
+  "input": "# just text\n",
+  "error": true,
+  "reason": "no header"
+ },
+ {
+  "name": "error: nested map",
+  "input": "---\ntype: note\nid: pk_1\nmeta:\n  a: 1\n---\n",
+  "error": true,
+  "reason": "nested or stray line: '  a: 1'"
+ },
+ {
+  "name": "error: duplicate key",
+  "input": "---\ntype: note\nid: pk_1\na: 1\na: 2\n---\n",
+  "error": true,
+  "reason": "duplicate key: a"
+ },
+ {
+  "name": "error: nested list",
+  "input": "---\ntype: note\nid: pk_1\na: [[1, 2], 3]\n---\n",
+  "error": true,
+  "reason": "nested structure in a list"
+ },
+ {
+  "name": "error: bad key",
+  "input": "---\ntype: note\nid: pk_1\nCreated at: 2026-11-25\n---\n",
+  "error": true,
+  "reason": "bad key line: 'Created at: 2026-11-25'"
+ },
+ {
+  "name": "error: unclosed header",
+  "input": "---\ntype: note\nid: pk_1\na: 1\n",
+  "error": true,
+  "reason": "header not closed"
+ },
+ {
+  "name": "error: bad double-quoted escape",
+  "input": "---\ntype: note\nid: pk_1\na: \"\\x41\"\n---\n",
+  "error": true,
+  "reason": "bad double-quoted string: \"\\x41\""
+ }
+]

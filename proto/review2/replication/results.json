@@ -1,0 +1,316 @@
+{
+ "d3_carrier_concurrent_edit": {
+  "icloud": {
+   "carrier": {
+    "conflict_files": 1,
+    "conflicts": 1,
+    "ledger_conflicts": 0,
+    "merged": 0
+   },
+   "converged": true,
+   "dots_for_files": 0,
+   "file_segments": 0,
+   "files": [
+    "n1--conflict-506d78b8.md",
+    "n1.md"
+   ],
+   "folded": 2,
+   "rounds": 3,
+   "unknown_observations": 8
+  },
+  "obsidian": {
+   "carrier": {
+    "conflict_files": 0,
+    "conflicts": 1,
+    "ledger_conflicts": 0,
+    "merged": 1
+   },
+   "converged": true,
+   "dots_for_files": 0,
+   "file_segments": 0,
+   "files": [
+    "n1.md"
+   ],
+   "folded": 0,
+   "rounds": 3,
+   "unknown_observations": 8
+  },
+  "syncthing": {
+   "carrier": {
+    "conflict_files": 1,
+    "conflicts": 1,
+    "ledger_conflicts": 0,
+    "merged": 0
+   },
+   "converged": true,
+   "dots_for_files": 0,
+   "file_segments": 0,
+   "files": [
+    "n1--conflict-506d78b8.md",
+    "n1.md"
+   ],
+   "folded": 2,
+   "rounds": 3,
+   "unknown_observations": 8
+  }
+ },
+ "d3_three_way_orders": {
+  "histories": 18,
+  "violations": 0
+ },
+ "d4_gap_unseen_delete": {
+  "engine_blind": {
+   "alive_after": true,
+   "ledger_lines": 0
+  },
+  "engine_saw": {
+   "alive_after": false,
+   "ledger_lines": 1
+  }
+ },
+ "d4_stale_restore": {
+  "carrier/icloud": {
+   "ledger_conflicts": 0,
+   "review": "restored-old-bytes",
+   "trash": 1
+  },
+  "carrier/obsidian": {
+   "ledger_conflicts": 0,
+   "review": "restored-old-bytes",
+   "trash": 1
+  },
+  "carrier/syncthing": {
+   "ledger_conflicts": 0,
+   "review": "restored-old-bytes",
+   "trash": 1
+  },
+  "plainkeep/obsidian": {
+   "ledger_conflicts": 0,
+   "review": "restored-old-bytes",
+   "trash": 1
+  }
+ },
+ "no_ledger_resurrection": {
+  "icloud": [
+   "laptop",
+   "phone",
+   "desktop"
+  ],
+  "obsidian": [
+   "laptop",
+   "phone",
+   "desktop"
+  ],
+  "syncthing": [
+   "laptop",
+   "phone",
+   "desktop"
+  ]
+ },
+ "plainkeep_concurrent_edit": {
+  "icloud": {
+   "converged": true,
+   "dots": 3,
+   "files": [
+    "n1--conflict-506d78b8.md",
+    "n1.md"
+   ]
+  },
+  "obsidian": {
+   "converged": true,
+   "dots": 3,
+   "files": [
+    "n1--conflict-506d78b8.md",
+    "n1.md"
+   ]
+  },
+  "syncthing": {
+   "converged": true,
+   "dots": 3,
+   "files": [
+    "n1--conflict-506d78b8.md",
+    "n1.md"
+   ]
+  }
+ },
+ "property": {
+  "failing": 0,
+  "per_config": {
+   "carrier/icloud": {
+    "backup": 765,
+    "blind_deletes": 174,
+    "blind_deletes_resurrected": 7,
+    "carrier_conflict_files": 458,
+    "carrier_conflicts": 740,
+    "carrier_ledger_conflicts": 2,
+    "carrier_merged": 0,
+    "create": 1320,
+    "del": 730,
+    "deleted_ids_alive_with_review": 210,
+    "dev_dot_reused": 0,
+    "dev_dots": 0,
+    "dev_echo": 86,
+    "dev_flagged": 711,
+    "dev_folded": 1070,
+    "dev_nonuser_dots": 0,
+    "dev_trashed": 60,
+    "dev_unknown_obs": 8245,
+    "edit": 2678,
+    "forget": 282,
+    "histories": 600,
+    "ledger_heals": 0,
+    "losedev": 296,
+    "max_settle_rounds": 7,
+    "restore": 192,
+    "restore_overwritten_tokens_exempt": 0,
+    "row": 1523,
+    "rowdel": 623,
+    "sync": 1973,
+    "tick": 1152,
+    "user_deletes": 629,
+    "violations": 0,
+    "visit": 3548
+   },
+   "carrier/obsidian": {
+    "backup": 766,
+    "blind_deletes": 174,
+    "blind_deletes_resurrected": 8,
+    "carrier_conflict_files": 0,
+    "carrier_conflicts": 765,
+    "carrier_ledger_conflicts": 2,
+    "carrier_merged": 487,
+    "create": 1318,
+    "del": 735,
+    "deleted_ids_alive_with_review": 220,
+    "dev_dot_reused": 0,
+    "dev_dots": 0,
+    "dev_echo": 85,
+    "dev_flagged": 731,
+    "dev_folded": 0,
+    "dev_nonuser_dots": 0,
+    "dev_trashed": 57,
+    "dev_unknown_obs": 8422,
+    "edit": 2683,
+    "forget": 280,
+    "histories": 600,
+    "ledger_heals": 0,
+    "losedev": 296,
+    "max_settle_rounds": 7,
+    "restore": 191,
+    "restore_overwritten_tokens_exempt": 0,
+    "row": 1521,
+    "rowdel": 619,
+    "sync": 1972,
+    "tick": 1150,
+    "user_deletes": 631,
+    "violations": 0,
+    "visit": 3547
+   },
+   "carrier/syncthing": {
+    "backup": 765,
+    "blind_deletes": 174,
+    "blind_deletes_resurrected": 7,
+    "carrier_conflict_files": 458,
+    "carrier_conflicts": 722,
+    "carrier_ledger_conflicts": 2,
+    "carrier_merged": 0,
+    "create": 1320,
+    "del": 730,
+    "deleted_ids_alive_with_review": 210,
+    "dev_dot_reused": 0,
+    "dev_dots": 0,
+    "dev_echo": 86,
+    "dev_flagged": 711,
+    "dev_folded": 1068,
+    "dev_nonuser_dots": 0,
+    "dev_trashed": 60,
+    "dev_unknown_obs": 8245,
+    "edit": 2678,
+    "forget": 282,
+    "histories": 600,
+    "ledger_heals": 0,
+    "losedev": 296,
+    "max_settle_rounds": 7,
+    "restore": 192,
+    "restore_overwritten_tokens_exempt": 0,
+    "row": 1523,
+    "rowdel": 623,
+    "sync": 1973,
+    "tick": 1152,
+    "user_deletes": 629,
+    "violations": 0,
+    "visit": 3548
+   },
+   "plainkeep/obsidian": {
+    "backup": 766,
+    "blind_deletes": 173,
+    "blind_deletes_resurrected": 17,
+    "carrier_conflict_files": 0,
+    "carrier_conflicts": 2,
+    "carrier_ledger_conflicts": 2,
+    "carrier_merged": 0,
+    "create": 1320,
+    "del": 731,
+    "deleted_ids_alive_with_review": 220,
+    "dev_dot_reused": 0,
+    "dev_dots": 3117,
+    "dev_echo": 0,
+    "dev_flagged": 717,
+    "dev_folded": 0,
+    "dev_nonuser_dots": 0,
+    "dev_trashed": 71,
+    "dev_unknown_obs": 0,
+    "edit": 2693,
+    "forget": 282,
+    "histories": 600,
+    "ledger_heals": 0,
+    "losedev": 295,
+    "max_settle_rounds": 4,
+    "restore": 190,
+    "restore_overwritten_tokens_exempt": 99,
+    "row": 1521,
+    "rowdel": 620,
+    "sync": 1970,
+    "tick": 1151,
+    "user_deletes": 629,
+    "violations": 0,
+    "visit": 3556
+   }
+  },
+  "total_histories": 2400
+ },
+ "r5_obsidian": {
+  "converged": true,
+  "dots_for_carrier_text": 9,
+  "dots_total": 14,
+  "files": [
+   "n1--506d78b8.md",
+   "n1--6cf1fd80.md",
+   "n1.md"
+  ],
+  "rounds": 7,
+  "user_edits": 2
+ },
+ "r5_random": {
+  "duplicate ids on desktop": 255,
+  "duplicate ids on laptop": 255,
+  "duplicate ids on phone": 255,
+  "edit lost": 114,
+  "histories": 900,
+  "histories_with_any_violation": 497,
+  "md files differ between replicas": 242,
+  "no convergence": 321
+ },
+ "r5_syncthing": {
+  "converged": false,
+  "dots_for_carrier_text": 3,
+  "files": [
+   "n1--506d78b8.md",
+   "n1.md"
+  ],
+  "rounds": 40,
+  "violations": [
+   "md files differ between replicas"
+  ]
+ }
+}

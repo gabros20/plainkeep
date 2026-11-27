@@ -1,0 +1,213 @@
+### CHANGED records/x-canon-add.md
+--- before/records/x-canon-add.md
++++ after/records/x-canon-add.md
+@@ -3,20 +3,27 @@
+ id: pk_canon0000001
+ title: Café Ünï
+ at: 2026-11-26T10:00:00Z
+-authors: [Ann, Bob]
++authors:
++  - Ann
++  - Bob
+ code: "007"
+ colon: "a: b"
+ created: 2026-11-26
+ due:
+ flag: true
+-n: 12345678901234567890
++n: 12345678901234567000
+ off: false
+ price: 12.5
+-related: ["[[note-a]]", "[[note-b]]"]
++related:
++  - "[[note-a]]"
++  - "[[note-b]]"
+ sci: "1e3"
+ source: "[[note-a]]"
+-tags: [a, b]
+-yes: "yes"
++tags:
++  - a
++  - b
++yes: yes
++extra: added
+ ---
+ 
+ # Header fixture
+
+### CHANGED records/x-canon-noop.md
+--- before/records/x-canon-noop.md
++++ after/records/x-canon-noop.md
+@@ -3,20 +3,26 @@
+ id: pk_canon0000001
+ title: Café Ünï
+ at: 2026-11-26T10:00:00Z
+-authors: [Ann, Bob]
++authors:
++  - Ann
++  - Bob
+ code: "007"
+ colon: "a: b"
+ created: 2026-11-26
+ due:
+ flag: true
+-n: 12345678901234567890
++n: 12345678901234567000
+ off: false
+ price: 12.5
+-related: ["[[note-a]]", "[[note-b]]"]
++related:
++  - "[[note-a]]"
++  - "[[note-b]]"
+ sci: "1e3"
+ source: "[[note-a]]"
+-tags: [a, b]
+-yes: "yes"
++tags:
++  - a
++  - b
++yes: yes
+ ---
+ 
+ # Header fixture
+
+### CHANGED records/x-canon-set.md
+--- before/records/x-canon-set.md
++++ after/records/x-canon-set.md
+@@ -3,20 +3,26 @@
+ id: pk_canon0000001
+ title: Café Ünï
+ at: 2026-11-26T10:00:00Z
+-authors: [Ann, Bob]
++authors:
++  - Ann
++  - Bob
+ code: "007"
+ colon: "a: b"
+ created: 2026-11-26
+ due:
+-flag: true
+-n: 12345678901234567890
++flag: false
++n: 12345678901234567000
+ off: false
+ price: 12.5
+-related: ["[[note-a]]", "[[note-b]]"]
++related:
++  - "[[note-a]]"
++  - "[[note-b]]"
+ sci: "1e3"
+ source: "[[note-a]]"
+-tags: [a, b]
+-yes: "yes"
++tags:
++  - a
++  - b
++yes: yes
+ ---
+ 
+ # Header fixture
+
+### CHANGED records/x-header-add.md
+--- before/records/x-header-add.md
++++ after/records/x-header-add.md
+@@ -4,21 +4,26 @@
+ title: Café Ünï
+ created: 2026-11-26
+ at: 2026-11-26T10:00:00Z
+-price: 12.50
+-n: 12345678901234567890
++price: 12.5
++n: 12345678901234567000
+ code: "007"
+ flag: true
+ off: false
+ due:
+-tags: [a, b]
++tags:
++  - a
++  - b
+ authors:
+   - Ann
+   - Bob
+ source: "[[note-a]]"
+-related: ["[[note-a]]", "[[note-b]]"]
+-yes: "yes"
++related:
++  - "[[note-a]]"
++  - "[[note-b]]"
++yes: yes
+ sci: "1e3"
+ colon: "a: b"
++extra: added
+ ---
+ 
+ # Header fixture
+
+### CHANGED records/x-header-noop.md
+--- before/records/x-header-noop.md
++++ after/records/x-header-noop.md
+@@ -4,19 +4,23 @@
+ title: Café Ünï
+ created: 2026-11-26
+ at: 2026-11-26T10:00:00Z
+-price: 12.50
+-n: 12345678901234567890
++price: 12.5
++n: 12345678901234567000
+ code: "007"
+ flag: true
+ off: false
+ due:
+-tags: [a, b]
++tags:
++  - a
++  - b
+ authors:
+   - Ann
+   - Bob
+ source: "[[note-a]]"
+-related: ["[[note-a]]", "[[note-b]]"]
+-yes: "yes"
++related:
++  - "[[note-a]]"
++  - "[[note-b]]"
++yes: yes
+ sci: "1e3"
+ colon: "a: b"
+ ---
+
+### CHANGED records/x-header-set.md
+--- before/records/x-header-set.md
++++ after/records/x-header-set.md
+@@ -4,19 +4,23 @@
+ title: Café Ünï
+ created: 2026-11-26
+ at: 2026-11-26T10:00:00Z
+-price: 12.50
+-n: 12345678901234567890
++price: 12.5
++n: 12345678901234567000
+ code: "007"
+-flag: true
++flag: false
+ off: false
+ due:
+-tags: [a, b]
++tags:
++  - a
++  - b
+ authors:
+   - Ann
+   - Bob
+ source: "[[note-a]]"
+-related: ["[[note-a]]", "[[note-b]]"]
+-yes: "yes"
++related:
++  - "[[note-a]]"
++  - "[[note-b]]"
++yes: yes
+ sci: "1e3"
+ colon: "a: b"
+ ---
+

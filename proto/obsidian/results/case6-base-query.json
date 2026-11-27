@@ -1,0 +1,186 @@
+{
+ "all by price": [
+  {
+   "path": "_open/rec-open.md",
+   "name": "rec-open",
+   "price": "1",
+   "n": "1",
+   "due": "2026-11-26",
+   "tags": "#a"
+  },
+  {
+   "path": "records/rec-04.md",
+   "name": "rec-04",
+   "price": "2.5",
+   "n": "9007199254740992",
+   "due": null,
+   "tags": "#c"
+  },
+  {
+   "path": "records/rec-01.md",
+   "name": "rec-01",
+   "price": "9.99",
+   "n": "12345678901234567000",
+   "due": "2026-11-20",
+   "tags": "#a, #b"
+  },
+  {
+   "path": "records/rec-02.md",
+   "name": "rec-02",
+   "price": "12.5",
+   "n": "12345678901234567000",
+   "due": "2026-11-26",
+   "tags": "#b"
+  },
+  {
+   "path": "records/rec-05.md",
+   "name": "rec-05",
+   "price": "12.5",
+   "n": "5",
+   "due": "2026-11-26T11:00:00",
+   "tags": "#a, #c"
+  },
+  {
+   "path": "records/rec-canon.md",
+   "name": "rec-canon",
+   "price": "12.5",
+   "n": "12345678901234567000",
+   "due": null,
+   "tags": "#a, #b"
+  },
+  {
+   "path": "records/rec-header.md",
+   "name": "rec-header",
+   "price": "12.5",
+   "n": "12345678901234567000",
+   "due": null,
+   "tags": "#a, #b"
+  },
+  {
+   "path": "records/rec-03.md",
+   "name": "rec-03",
+   "price": "100",
+   "n": "9007199254740992",
+   "due": "2026-12-01",
+   "tags": "#a"
+  }
+ ],
+ "tag a": [
+  {
+   "path": "records/rec-01.md",
+   "name": "rec-01",
+   "tags": "#a, #b"
+  },
+  {
+   "path": "records/rec-03.md",
+   "name": "rec-03",
+   "tags": "#a"
+  },
+  {
+   "path": "records/rec-05.md",
+   "name": "rec-05",
+   "tags": "#a, #c"
+  },
+  {
+   "path": "records/rec-canon.md",
+   "name": "rec-canon",
+   "tags": "#a, #b"
+  },
+  {
+   "path": "records/rec-header.md",
+   "name": "rec-header",
+   "tags": "#a, #b"
+  },
+  {
+   "path": "_open/rec-open.md",
+   "name": "rec-open",
+   "tags": "#a"
+  }
+ ],
+ "tags contains b": [
+  {
+   "path": "records/rec-01.md",
+   "name": "rec-01",
+   "tags": "#a, #b"
+  },
+  {
+   "path": "records/rec-02.md",
+   "name": "rec-02",
+   "tags": "#b"
+  },
+  {
+   "path": "records/rec-canon.md",
+   "name": "rec-canon",
+   "tags": "#a, #b"
+  },
+  {
+   "path": "records/rec-header.md",
+   "name": "rec-header",
+   "tags": "#a, #b"
+  }
+ ],
+ "by n desc": [
+  {
+   "path": "records/rec-01.md",
+   "name": "rec-01",
+   "n": "12345678901234567000"
+  },
+  {
+   "path": "records/rec-02.md",
+   "name": "rec-02",
+   "n": "12345678901234567000"
+  },
+  {
+   "path": "records/rec-canon.md",
+   "name": "rec-canon",
+   "n": "12345678901234567000"
+  },
+  {
+   "path": "records/rec-header.md",
+   "name": "rec-header",
+   "n": "12345678901234567000"
+  },
+  {
+   "path": "records/rec-03.md",
+   "name": "rec-03",
+   "n": "9007199254740992"
+  },
+  {
+   "path": "records/rec-04.md",
+   "name": "rec-04",
+   "n": "9007199254740992"
+  },
+  {
+   "path": "records/rec-05.md",
+   "name": "rec-05",
+   "n": "5"
+  },
+  {
+   "path": "_open/rec-open.md",
+   "name": "rec-open",
+   "n": "1"
+  }
+ ],
+ "due since 2026-11-25": [
+  {
+   "path": "_open/rec-open.md",
+   "name": "rec-open",
+   "due": "2026-11-26"
+  },
+  {
+   "path": "records/rec-02.md",
+   "name": "rec-02",
+   "due": "2026-11-26"
+  },
+  {
+   "path": "records/rec-05.md",
+   "name": "rec-05",
+   "due": "2026-11-26T11:00:00"
+  },
+  {
+   "path": "records/rec-03.md",
+   "name": "rec-03",
+   "due": "2026-12-01"
+  }
+ ]
+}

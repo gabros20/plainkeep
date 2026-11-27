@@ -1,0 +1,12 @@
+[package]
+name = "pkf-py"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "pkf_codec_rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+pkf-codec = { path = "../pkf-codec" }
+pyo3 = { version = "0.30", features = ["extension-module"] }

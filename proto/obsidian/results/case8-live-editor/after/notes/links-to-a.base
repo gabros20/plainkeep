@@ -1,0 +1,8 @@
+filters:
+  and:
+    - 'file.hasLink(link("note-a"))'
+views:
+  - type: table
+    name: "links to note-a"
+    order:
+      - file.name

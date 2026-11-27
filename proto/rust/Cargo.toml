@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = ["pkf-codec", "pk-kernel", "pk-bench", "pkf-wasm", "pkf-py"]
+# plain `cargo build`/`cargo test` skip the wasm and python-extension crates (they need extra targets/interpreters)
+default-members = ["pkf-codec", "pk-kernel", "pk-bench"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+debug = false
+
+[profile.bench]
+inherits = "release"

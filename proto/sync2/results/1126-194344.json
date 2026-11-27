@@ -1,0 +1,121 @@
+{
+ "run": "1126-194344",
+ "results": [
+  {
+   "scenario": 12,
+   "name": "Cross-platform determinism (ARM py3.12 vs Intel py3.9)",
+   "ok": true,
+   "checks": [
+    {
+     "check": "all 24 vectors pass on the Mac (ARM, 3.12)",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "check": "all 24 vectors pass on the mini (Intel, 3.9)",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "check": "the 24 content hashes and row-JSON digests are identical on both machines",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "NFC / NFD / NFKC titles hash identically on both machines (and NFC != NFD: the codec does not normalise)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "NFC-named and NFD-named file for the same id: converged",
+     "ok": true,
+     "detail": "[{'files': '01a85c09b720db1c59beeff76e9e130de16bf7f2a74044ad94cba5abfc398c3e', 'n_files': 3, 'state': 'ac468d7d9bb371b8b6e2aad20e0171d3de26fd6feb6052400612a8bce6a98ac4', 'n_records': 2, 'alive': 2}, {'files': '01a85c09b720db1c59beeff76e9e130de16bf7f2a74044ad94cba5abfc398c3e', 'n_files': 3, 'state': "
+    },
+    {
+     "check": "same record names on both (compared NFC); slug stored NFC",
+     "ok": true,
+     "detail": "['Caf\u00e9 notes--conflict-06f961b8.md', 'Caf\u00e9 notes.md', 'Zo\u00eb.md']"
+    },
+    {
+     "check": "raw directory entries are NFC on both machines (we write NFC)",
+     "ok": true,
+     "detail": "[['Caf\u00e9 notes--conflict-06f961b8.md', 'Caf\u00e9 notes.md', 'Zo\u00eb.md'], ['Caf\u00e9 notes--conflict-06f961b8.md', 'Caf\u00e9 notes.md', 'Zo\u00eb.md']]"
+    },
+    {
+     "check": "the NFC and NFD titles are two distinct values (a conflict), both kept",
+     "ok": true,
+     "detail": "['Cafe\u0301 notes', 'Caf\u00e9 notes']"
+    }
+   ],
+   "notes": [
+    "local: python 3.12.0 arm64 unicode 15.0.0; mini: python 3.9.6 x86_64 unicode 13.0.0",
+    "Unicode database: NFC over all code points identical=True; NFD identical=True (local 15.0.0, mini 13.0.0)",
+    "code points whose NFD differs: local 13233 vs mini 13233"
+   ],
+   "secs": 11.9
+  },
+  {
+   "scenario": 13,
+   "name": "Sync interrupted by killing ssh mid-stream",
+   "ok": true,
+   "checks": [
+    {
+     "check": "mini's replica unchanged after the killed import (no partial join)",
+     "ok": true,
+     "detail": "{'files': '755f03407bdc9cfc2c679554cc24845ca7a03db6baf5e875c77263748a7dd720', 'n_files': 2, 'state': 'd28754e5ab042b8537ee015cc497c334b16066e2b3a7079f18fa6ca488f3ab94', 'n_records': 2, 'alive': 2}"
+    },
+    {
+     "check": "mini replica verifies",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "local import of the partial stream (229376 bytes) refused rc=2",
+     "ok": true,
+     "detail": "pksync: refused: bundle truncated (no final newline)\n"
+    },
+    {
+     "check": "retry converges (7002 files)",
+     "ok": true,
+     "detail": "[{'files': '7e2f61519830ad28a66a2ac9441b6cc0a1bfb453bf0cc9df91d544a8a1f1f61d', 'n_files': 7002, 'state': 'f1da70e06b045297f32f950d66bd8b905d3d021f28452a7a0793b0ce98d28545', 'n_records': 7002, 'alive': 7002}, {'files': '7e2f61519830ad28a66a2ac9441b6cc0a1bfb453bf0cc9df91d544a8a1f1f61d', 'n_files': 700"
+    },
+    {
+     "check": "mini killed -9 mid-materialize: scan afterwards sees 0 ops (half-written files are not edits)",
+     "ok": true,
+     "detail": "{'ops': 0, 'new': 0, 'edited': 0, 'deleted': 0, 'resolved': 0}"
+    },
+    {
+     "check": "rerun converges",
+     "ok": true,
+     "detail": "[{'files': '260aad7ad33bc2e13e12e272e3dd45548f027ba2a67a653e35d8c77daff5bb5c', 'n_files': 7302, 'state': 'bc62700736a711f10d946c8cd82db2927040b491c56c0f20a06319ce92030038', 'n_records': 7302, 'alive': 7302}, {'files': '260aad7ad33bc2e13e12e272e3dd45548f027ba2a67a653e35d8c77daff5bb5c', 'n_files': 730"
+    }
+   ],
+   "notes": [
+    "killed ssh after 458752 bytes of the bundle had been sent to the mini",
+    "remote: killed"
+   ],
+   "secs": 67.2
+  }
+ ],
+ "extra": [
+  {
+   "scenario": 12,
+   "unicode": {
+    "local": [
+     "3.12.0",
+     "15.0.0",
+     1120,
+     13233
+    ],
+    "mini": [
+     "3.9.6",
+     "13.0.0",
+     1120,
+     13233
+    ],
+    "nfc_same": true,
+    "nfd_same": true
+   }
+  }
+ ]
+}

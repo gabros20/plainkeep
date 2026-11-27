@@ -1,0 +1,1 @@
+{"targetMB": 30, "load": {"cached": true}, "fts5": "no: no such module: fts5", "rows": 20972, "build_ms": 294, "export_ms": 7, "bytes": 26329088, "writeBinary_ms": 287, "readBinary_ms": 21, "sameBytes": true, "open_ms": 2, "count": 20972, "count_ms": 1, "likeHits": 0, "like_ms": 48, "update_ms": 0}

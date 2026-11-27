@@ -1,0 +1,30 @@
+{
+  "_doc": "What the PKF 0.3 spec and core design (2026-11-25) claim about Obsidian. check.py compares the oracle output in results/ with these.",
+  "case1_header_types": {
+    "spec": "format-0.3 6.1: same YAML read by every reader; dates/datetimes are strings; numbers exact decimals",
+    "expect": {
+      "created": "string", "at": "string", "price": "number 12.5", "n": "number, exact 12345678901234567890",
+      "code": "string 007", "flag": "boolean", "due": "null", "tags": "array", "source": "string [[note-a]]",
+      "related": "array of strings"
+    },
+    "frontmatter_links_in_resolvedLinks": true
+  },
+  "case2_reserialise": {
+    "spec": "format-0.3 7 / core-design 4.5: Obsidian writes via Vault.process, hash independent of formatting",
+    "expect": {"strict_parse_accepts_result": true, "hash_unchanged_when_only_formatting_changed": true, "no_value_changes": true}
+  },
+  "case3_links": {
+    "spec": "format-0.3 10.2: resolution is Obsidian's; 10.3: old links keep resolving through the alias",
+    "expect": {"identical_graph_to_pkmedia": true, "alias_link_resolves": true}
+  },
+  "case4_canvas": {"spec": "format-0.3 11: canvas file nodes and text-node wikilinks are links of the owning record",
+                    "expect": {"canvas_counts_in_backlinks": true, "unknown_keys_kept_on_gui_edit": true, "bytes_stable_on_gui_edit": "unspecified"}},
+  "case5_excalidraw": {"spec": "core-design 9: saving through the Excalidraw plugin keeps PKF keys",
+                        "expect": {"header_keys_kept": true, "own_sections_kept": true, "seal_still_valid": true}},
+  "case6_bases": {"spec": "format-0.3 15 space = base block; core-design 9 compares Bases result sets",
+                   "expect": {"numeric_sort_exact": true, "open_folder_excluded": "design says _open files are not records"}},
+  "case7_rename": {"spec": "format-0.3 10.3/11: rename rewrites every link", "expect": {"all_link_carriers_updated": true, "header_otherwise_untouched": true}},
+  "case8_live_editor": {"spec": "core-design 4.5/9: writes via Vault.process never lose editor text", "expect": {"no_loss": true}},
+  "case9_folders": {"spec": "core-design 9: dot-folders not indexed; _open visible; vault.sqlite harmless",
+                     "expect": {"dot_pk_indexed": false, "_open_indexed": true}}
+}

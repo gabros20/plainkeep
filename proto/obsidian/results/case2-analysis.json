@@ -1,0 +1,126 @@
+{
+ "x-header-noop": {
+  "bytes_changed": true,
+  "before_hash": "ad1ef26f2d5a721611a1a4c70870a2c59df148aea5fff3dc4f8d4051048bded2",
+  "after_hash": "7788f6ce72539f7104551c387b68e339576b13d1e2b674c4cf01c01170cef48a",
+  "strict_parse": "accepted",
+  "hash_equal": false,
+  "value_changes": {
+   "n": [
+    "12345678901234567890",
+    "12345678901234567000"
+   ]
+  },
+  "body_equal": true,
+  "hash_equal_ignoring_n": true,
+  "title_codepoints_preserved": true,
+  "recanonicalised_equals_before": false,
+  "recanonicalised_after_equals_canonical_before": false
+ },
+ "x-header-set": {
+  "bytes_changed": true,
+  "before_hash": "ad1ef26f2d5a721611a1a4c70870a2c59df148aea5fff3dc4f8d4051048bded2",
+  "after_hash": "08bcdfc3db7763c7cd69d00af31d63ce7748a22a9d446dc04f233a1f603d9f37",
+  "strict_parse": "accepted",
+  "hash_equal": false,
+  "value_changes": {
+   "flag": [
+    true,
+    false
+   ],
+   "n": [
+    "12345678901234567890",
+    "12345678901234567000"
+   ]
+  },
+  "body_equal": true,
+  "hash_equal_ignoring_n": false,
+  "title_codepoints_preserved": true,
+  "recanonicalised_equals_before": false,
+  "recanonicalised_after_equals_canonical_before": false
+ },
+ "x-header-add": {
+  "bytes_changed": true,
+  "before_hash": "ad1ef26f2d5a721611a1a4c70870a2c59df148aea5fff3dc4f8d4051048bded2",
+  "after_hash": "ea205b7f90f89f7ebb37a92a02ec58c7c34744f0f077bfb6ea94785bbdc042a0",
+  "strict_parse": "accepted",
+  "hash_equal": false,
+  "value_changes": {
+   "extra": [
+    null,
+    "added"
+   ],
+   "n": [
+    "12345678901234567890",
+    "12345678901234567000"
+   ]
+  },
+  "body_equal": true,
+  "hash_equal_ignoring_n": false,
+  "title_codepoints_preserved": true,
+  "recanonicalised_equals_before": false,
+  "recanonicalised_after_equals_canonical_before": false
+ },
+ "x-canon-noop": {
+  "bytes_changed": true,
+  "before_hash": "72e67e8b42f406c06bc7721ab4486215cfc940c97f29330322248d59e392bbb7",
+  "after_hash": "e859aa963be55320ec9dd6594247fa7fd6babf0f26d776f793774040bf55e6fb",
+  "strict_parse": "accepted",
+  "hash_equal": false,
+  "value_changes": {
+   "n": [
+    "12345678901234567890",
+    "12345678901234567000"
+   ]
+  },
+  "body_equal": true,
+  "hash_equal_ignoring_n": true,
+  "title_codepoints_preserved": true,
+  "recanonicalised_equals_before": false,
+  "recanonicalised_after_equals_canonical_before": false
+ },
+ "x-canon-set": {
+  "bytes_changed": true,
+  "before_hash": "72e67e8b42f406c06bc7721ab4486215cfc940c97f29330322248d59e392bbb7",
+  "after_hash": "d29a103736cf0118f41f3ebd29a3115a6a7b561ca46b43cffa964d0e17ec94ea",
+  "strict_parse": "accepted",
+  "hash_equal": false,
+  "value_changes": {
+   "flag": [
+    true,
+    false
+   ],
+   "n": [
+    "12345678901234567890",
+    "12345678901234567000"
+   ]
+  },
+  "body_equal": true,
+  "hash_equal_ignoring_n": false,
+  "title_codepoints_preserved": true,
+  "recanonicalised_equals_before": false,
+  "recanonicalised_after_equals_canonical_before": false
+ },
+ "x-canon-add": {
+  "bytes_changed": true,
+  "before_hash": "72e67e8b42f406c06bc7721ab4486215cfc940c97f29330322248d59e392bbb7",
+  "after_hash": "af579abbd225b86b70c6c6f145d58e06312875e0e262007fec42abe265752aa5",
+  "strict_parse": "accepted",
+  "hash_equal": false,
+  "value_changes": {
+   "extra": [
+    null,
+    "added"
+   ],
+   "n": [
+    "12345678901234567890",
+    "12345678901234567000"
+   ]
+  },
+  "body_equal": true,
+  "hash_equal_ignoring_n": false,
+  "title_codepoints_preserved": true,
+  "recanonicalised_equals_before": false,
+  "recanonicalised_after_equals_canonical_before": false
+ }
+}

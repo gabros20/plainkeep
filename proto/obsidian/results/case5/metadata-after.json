@@ -1,0 +1,37 @@
+{
+ "resolved": {
+  "notes/note-a.md": 2,
+  "notes/note-b.md": 1
+ },
+ "unresolved": {},
+ "fm": {
+  "type": "drawing",
+  "id": "pk_sketch0000001",
+  "title": "Sketch",
+  "custom-key": "kept?",
+  "excalidraw-plugin": "parsed",
+  "rank": 3,
+  "sealed": [
+   "Notes"
+  ],
+  "sha256": "bfceb60a2397b0476da2361d2e12e44d0a8e7cadda084fd6792e1cce1bb8819c",
+  "tags": [
+   "excalidraw",
+   "sketch"
+  ]
+ },
+ "links": [
+  "[[note-a]]",
+  "[[note-a]]",
+  "[[note-b]]"
+ ],
+ "note_b_backlinks": [
+  "archive/links-archive.md",
+  "notes/links-notes.md",
+  "notes/refs.md",
+  "records/rec-canon.md",
+  "records/rec-header.md",
+  "drawings/sketch.excalidraw.md",
+  "notes/board.canvas"
+ ]
+}

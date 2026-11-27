@@ -1,0 +1,471 @@
+<title>Plainkeep · Page 05 · Two primitives</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a filing cabinet read top to bottom. Call numbers (00–90) are the recurring mark;
+   dark "file tree" panels show what a person sees in an editor; everything else is quiet paper. */
+:root{
+  --bg:oklch(97.4% .006 250); --surface:oklch(99.5% .003 250); --sunk:oklch(94.6% .008 250);
+  --ink:oklch(23% .03 262); --muted:oklch(47% .025 262); --line:oklch(87% .012 255);
+  --accent:oklch(47% .19 266); --accent-soft:oklch(93% .04 266); --on-accent:oklch(99% 0 0);
+  --old:oklch(52% .15 45); --old-soft:oklch(94% .035 60);
+  --new:oklch(46% .11 165); --new-soft:oklch(94% .035 165);
+  --panel:oklch(22% .022 262); --panel-2:oklch(27% .024 262); --panel-ink:oklch(90% .012 255);
+  --panel-dim:oklch(64% .02 258); --panel-hl:oklch(80% .12 165); --panel-bad:oklch(76% .13 55);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:750;font-stretch:92%;letter-spacing:-.012em}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--sunk);padding:.08em .36em;border-radius:4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-block:56px 36px}
+.kicker{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.16rem;color:var(--muted);margin-top:18px;max-width:60ch}
+.spine{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px}
+.spine span{font:600 .76rem/1 var(--mono);padding:8px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.spine b{color:var(--accent);font-weight:600}
+nav.toc{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:14px;border-block:1px solid var(--line);font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--accent)}
+
+section{padding-block:60px 12px}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.grid>*{min-width:0}
+
+/* file-tree panel */
+.tree{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.tree header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--panel-2);font:600 .76rem/1.3 var(--mono);letter-spacing:.05em}
+.tree header em{font-style:normal;color:var(--panel-dim);font-weight:400}
+.tree pre{margin:0;padding:16px;overflow-x:auto;font:400 .82rem/1.72 var(--mono);flex:1}
+.tree .c{color:var(--panel-dim)} .tree .hl{color:var(--panel-hl)} .tree .bad{color:var(--panel-bad)}
+.tree .n{color:var(--panel-hl);font-weight:600}
+.tag{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:5px 7px;border-radius:3px}
+.tag.old{background:var(--old-soft);color:var(--old)} .tag.new{background:var(--new-soft);color:var(--new)}
+.tag.acc{background:var(--accent-soft);color:var(--accent)}
+
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.tally div{display:grid;gap:2px}
+.tally b{font:800 2.3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tally span{font-size:.86rem;color:var(--muted);max-width:22ch}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start}
+.card p{font-size:.93rem;color:var(--muted)}
+.card .ev{font:400 .8rem/1.5 var(--mono);color:var(--old)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.no{color:var(--muted)}
+
+/* axes */
+.axes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+.axis{border-top:3px solid var(--accent);background:var(--surface);padding:16px;display:grid;gap:6px;border-radius:0 0 8px 8px}
+.axis q{quotes:none;font:700 1.05rem/1.25 var(--display)}
+.axis .by{font:500 .82rem/1.4 var(--mono);color:var(--accent)}
+.axis p{font-size:.88rem;color:var(--muted)}
+
+/* shelves */
+.shelves{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.shelves{grid-template-columns:1fr}}
+.shelf-list{display:grid;gap:4px}
+.shelf-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:baseline;padding:9px 12px;border-radius:6px;border:1px solid transparent}
+.shelf-list button:hover{background:var(--sunk)}
+.shelf-list button:focus-visible{outline:2px solid var(--accent)}
+.shelf-list button[aria-pressed="true"]{background:var(--surface);border-color:var(--line)}
+.shelf-list .no{font:600 .95rem/1 var(--mono);color:var(--accent)}
+.shelf-list .nm{font:700 1rem/1.2 var(--display)}
+.shelf-list .key{grid-column:2;font-size:.8rem;color:var(--muted)}
+.shelf-detail{display:grid;gap:14px}
+.shelf-detail .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.shelf-detail .meta div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:3px}
+.shelf-detail .meta span{font:600 .68rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.shelf-detail .meta b{font-weight:500;font-size:.9rem}
+
+/* picker */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 .86rem/1 var(--body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.answer{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:10px}
+.answer .path{font:600 clamp(.86rem,2.3vw,1.06rem)/1.4 var(--mono);color:var(--new);overflow-wrap:anywhere}
+.answer dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.9rem}
+.answer dt{font:600 .7rem/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.answer dd{margin:0}
+
+/* code block */
+.code{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow-x:auto}
+.code pre{margin:0;padding:18px;font:400 .82rem/1.7 var(--mono)}
+.code .k{color:var(--panel-hl)} .code .c{color:var(--panel-dim)} .code .b{color:var(--panel-bad)}
+.notes{display:grid;gap:10px;align-content:start}
+.notes li{font-size:.93rem;color:var(--muted)} .notes ul{margin:0;padding-left:18px;display:grid;gap:9px}
+.notes b{color:var(--ink);font-weight:600}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.col{background:var(--sunk);border-radius:8px;padding:10px;display:grid;gap:8px;align-content:start;min-height:150px}
+.col h4{margin:0;font:600 .72rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.tk{all:unset;cursor:pointer;display:grid;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:.86rem;line-height:1.35}
+.tk:hover{border-color:var(--accent)} .tk:focus-visible{outline:2px solid var(--accent)}
+.tk small{font:400 .72rem/1.2 var(--mono);color:var(--muted)}
+.diff{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.diff>div{border-radius:8px;padding:14px;display:grid;gap:8px;min-width:0}
+.diff .was{background:var(--old-soft)} .diff .now{background:var(--new-soft)}
+.diff pre{margin:0;font:400 .8rem/1.6 var(--mono);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:0;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.rung{padding:16px;border-right:1px solid var(--line);display:grid;gap:6px;align-content:start;position:relative}
+.rung:last-child{border-right:0}
+.rung i{font:600 .68rem/1 var(--mono);font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.rung b{font:700 1.05rem/1.2 var(--display)}
+.rung p{font-size:.84rem;color:var(--muted)}
+.rung code{justify-self:start}
+
+/* readers */
+.readers{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.reader{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.reader b{font:700 .98rem/1.2 var(--display)}
+.reader p{font-size:.86rem;color:var(--muted)}
+.reader code{justify-self:start}
+.core{background:var(--accent);color:var(--on-accent);border-radius:8px;padding:16px 18px;display:grid;gap:4px;margin-bottom:10px}
+.core b{font:800 1.15rem/1.2 var(--display)} .core span{font-size:.9rem;opacity:.9}
+
+.phases{display:grid;gap:8px;counter-reset:p}
+.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;counter-increment:p}
+.phase::before{content:counter(p);font:800 1.5rem/1 var(--display);color:var(--accent)}
+.phase p{font-size:.9rem;color:var(--muted)} .phase b{font-weight:600}
+.dec{display:grid;gap:10px}
+.dec>div{display:grid;gap:4px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}
+.dec p{font-size:.9rem;color:var(--muted)}
+footer{padding-block:44px 64px;color:var(--muted);font-size:.86rem}
+footer p{max-width:80ch}
+/* pk-nav: standard Pages section */
+.pk-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.pk-nav a,.pk-nav div{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--ink)}
+.pk-nav a:hover{border-color:var(--accent)}
+.pk-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-nav small{font:600 .68rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pk-nav b{font:700 .98rem/1.25 var(--display)}
+.pk-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+<style>
+.stack{display:grid;gap:10px}
+.layer{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,220px);gap:16px;align-items:center;border-radius:10px;padding:16px 18px;border:1px solid var(--line);background:var(--surface)}
+@media (max-width:760px){.layer{grid-template-columns:1fr;gap:6px}}
+.layer b{font:800 1.25rem/1.15 var(--display)}
+.layer .what{font-size:.92rem;color:var(--muted)}
+.layer .eg{font:500 .8rem/1.5 var(--mono);color:var(--muted)}
+.layer.f{border-left:4px solid var(--new)} .layer.e{border-left:4px solid var(--accent)} .layer.p{border-left:4px solid var(--old)}
+.chip{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:3px}
+.chip.f{background:var(--new-soft);color:var(--new)} .chip.e{background:var(--accent-soft);color:var(--accent)} .chip.p{background:var(--old-soft);color:var(--old)}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filter button{font:500 .86rem/1 var(--body);padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.filter button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.four div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.four b{font:700 1.05rem/1.2 var(--display)} .four p{font-size:.88rem;color:var(--muted)}
+.vers{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.vers a{display:grid;gap:4px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;color:var(--ink)}
+.vers a:hover{border-color:var(--accent)}
+.vers b{font:700 1rem/1.2 var(--display)} .vers span{font-size:.86rem;color:var(--muted)}
+.vers .cur{border-color:var(--accent);background:var(--accent-soft)}
+.rulebox{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface);padding:18px 20px;font-size:1.08rem;line-height:1.55}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Plainkeep · Page 05 · proposal · 25 Nov 2026 · superseded by Page 12 · Names and layers</div>
+  <h1 style="margin-top:16px">Two primitives.</h1>
+  <p class="lede">What we have been designing is two things that were tangled together: a file format that says how information is organised, and an engine that operates it. This draft separates them, names them, and packages them so either can be used without the other.</p>
+  <div class="spine" aria-label="The three layers">
+    <span><b>PKF</b> the format</span><span><b>libplainkeep</b> the engine</span><span><b>plainkeep</b> and other apps</span>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections">
+  <a href="#word">The word</a><a href="#names">Names</a><a href="#boundary">The boundary</a><a href="#format">The format</a><a href="#gaps">Second round</a><a href="#engine">The engine</a><a href="#package">Packaging</a><a href="#prior">Prior art</a><a href="#next">Next</a><a href="#pages">Pages</a>
+</nav>
+
+<section id="word">
+  <div class="sec-head">
+    <h2>The word you were looking for</h2>
+    <p>OKF, JSON Canvas and CommonMark are each an <strong>open file format specification</strong>: a document that says what valid files look like and what they mean, with no software required. Ours holds four things that usually get named separately.</p>
+  </div>
+  <div class="four">
+    <div><b>Schema</b><p>The shape of a record's header and the datatype of each property.</p><code>due: date</code></div>
+    <div><b>Ontology</b><p>The types, their kinds, and the relations between them.</p><code>projects: links(project)</code></div>
+    <div><b>Topology</b><p>Where records live and how they connect: collections, computed paths, links, maps.</p><code>tasks/2026/&lt;slug&gt;.md</code></div>
+    <div><b>Conventions</b><p>Body sections and lines with a defined meaning.</p><code>- date · [[cite]] · text</code></div>
+  </div>
+  <p style="margin-top:16px;color:var(--muted)">The program that operates files in that format is a <strong>reference implementation</strong>, packaged as an embeddable <strong>core library</strong>: what libghostty is to Ghostty.</p>
+</section>
+
+<section id="names">
+  <div class="sec-head">
+    <h2>Names</h2>
+    <p>Three layers, three names. Each layer can be used without the ones below it.</p>
+  </div>
+  <div class="stack">
+    <div class="layer p"><b>plainkeep</b><span class="what">Products: the CLI, an MCP server, an Obsidian plugin, the agent playbook. Commands, screens, installers.</span><span class="eg">like the Ghostty app</span></div>
+    <div class="layer e"><b>libplainkeep</b><span class="what">The engine: reads, validates, changes and maintains a vault. Embeddable, in Python and TypeScript, driven by one conformance suite.</span><span class="eg">like libghostty</span></div>
+    <div class="layer f"><b>Plainkeep Format</b><span class="what">The specification, PKF: schema, ontology, topology, conventions and conformance levels. Usable by hand in any editor.</span><span class="eg">like OKF or JSON Canvas</span></div>
+  </div>
+  <p style="margin-top:14px;color:var(--muted);font-size:.93rem">The format carries the brand for now. If it is meant for wide adoption it can take a neutral name at 1.0, the way Obsidian's canvas format became JSON Canvas. "Commonplace" is taken by a closely related project.</p>
+</section>
+
+<section id="boundary">
+  <div class="sec-head">
+    <h2>The boundary</h2>
+  </div>
+  <div class="rulebox">If a person with a text editor can follow it, it is <span class="chip f">format</span>. If it needs an algorithm, a threshold, state or a clock, it is <span class="chip e">engine</span>. If it is a command, a screen or an installer, it is <span class="chip p">product</span>.</div>
+  <p style="margin:16px 0 10px;color:var(--muted)">Every concept from drafts 1 to 4, sorted by that rule. Filter by layer.</p>
+  <div class="filter" id="filter" role="group" aria-label="Filter by layer">
+    <button type="button" id="f-all" data-l="all" aria-pressed="true">All</button>
+    <button type="button" id="f-f" data-l="f">Format</button>
+    <button type="button" id="f-e" data-l="e">Engine</button>
+    <button type="button" id="f-p" data-l="p">Product</button>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Concept</th><th>Layer</th><th>Why</th></tr></thead>
+    <tbody id="concepts"></tbody>
+  </table></div>
+</section>
+
+<section id="format">
+  <div class="sec-head">
+    <h2>The format at a glance</h2>
+    <p>PKF 0.1 is a full draft, written with no code in it. These are its load-bearing parts.</p>
+  </div>
+  <div class="grid two">
+    <div class="code"><pre><span class="c"># vault.md: says this folder is a PKF vault</span>
+---
+<span class="k">type</span>: vault
+<span class="b">format</span>: "0.1"
+<span class="k">owner</span>: human:tamas
+<span class="k">timezone</span>: Europe/Budapest
+---
+
+<span class="c"># types/task.md: a contract, two halves</span>
+---
+<span class="k">type</span>: type
+<span class="k">name</span>: task
+<span class="k">collection</span>: tasks
+<span class="b">path</span>: "{created:yyyy}/{slug}"
+<span class="b">statuses</span>: [inbox, active, waiting, done, dropped]
+<span class="k">required</span>: [title, status]
+<span class="b">properties</span>:
+  - "projects: links(project)"
+  - "parent: link(task)"
+  - "due: date"
+  - "repeat: text"     <span class="c"># RFC 5545 RRULE</span>
+---
+A task is one thing to do… <span class="c">(semantic half: prose
+for people and agents, then ## Template)</span></pre></div>
+    <div class="notes"><ul>
+      <li><b>Flat headers.</b> Values are scalars or lists of scalars. No nested maps, so Obsidian's properties panel, Bases and a small parser all agree.</li>
+      <li><b>Two-half contracts.</b> The header is what a program checks; the prose is what the type means and how to write one.</li>
+      <li><b>Typed properties.</b> <code>text</code>, <code>number</code>, <code>boolean</code>, <code>date</code>, <code>url</code>, <code>enum(…)</code>, <code>link(type)</code>, <code>links(type)</code>. That is what maps a type onto a database table.</li>
+      <li><b>Paths from facts.</b> A path may use only values that never change. Two writers who agree on type and properties produce the same path.</li>
+      <li><b>Relations on one side.</b> A task points at its project; a project's tasks are read, never stored.</li>
+      <li><b>Identity.</b> The slug is the link key and unique across the vault; renames keep the old slug in <code>aliases</code>; <code>id</code> never changes.</li>
+      <li><b>Freshness is a definition.</b> Due when <code>checked</code> plus the volatility window has passed.</li>
+      <li><b>Three conformance levels.</b> Core (headers, types named, unique slugs), Typed (contracts satisfied, links resolve), Knowledge (note and source rules).</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="gaps">
+  <div class="sec-head">
+    <h2>Second round: gaps, and what changed</h2>
+    <p>Reading draft 4 as a format, without the code, exposed these. Each change is now in PKF 0.1.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Gap</th><th>Change</th></tr></thead>
+    <tbody>
+    <tr><td>Properties had no datatypes, so nothing could check them generically or map them to columns</td><td>Contracts declare each property as <code>name: datatype</code></td></tr>
+    <tr><td>Relations were ad hoc and stored inconsistently</td><td>A relation is a link-valued property, stored on one side; inverses are derived</td></tr>
+    <tr><td>Nothing said which format version a vault uses</td><td><code>vault.md</code> manifest</td></tr>
+    <tr><td>Renaming a record would break links</td><td>Former slugs go into <code>aliases</code>; <code>id</code> never changes</td></tr>
+    <tr><td>A type's meaning lived only in prose</td><td>Contracts have a checked half and a read half</td></tr>
+    <tr><td><code>author: agent</code> named no agent or person</td><td>Actors: <code>human:</code>, <code>agent:</code>, <code>process:</code>; trust derived from who verified</td></tr>
+    <tr><td>Images and binaries had no home</td><td><code>attachments/</code>; binaries are never records; no machine paths in records</td></tr>
+    <tr><td>Tags had no rule</td><td>Free facets that must not encode type, status, membership or topics</td></tr>
+    <tr><td>Recurring tasks and subtasks were undefined</td><td><code>repeat</code> is an RRULE; <code>parent</code> links a subtask</td></tr>
+    <tr><td>"Valid" meant whatever the linter checked</td><td>Three conformance levels</td></tr>
+    <tr><td>Your vault's records held absolute machine paths</td><td>Locations outside the vault must be URLs</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:12px;color:var(--muted);font-size:.92rem">These stay engine problems, not format problems: lexical duplicate detection, two writers creating two maps for one topic, themes that are topics rather than ideas, and scale.</p>
+</section>
+
+<section id="engine">
+  <div class="sec-head">
+    <h2>The engine: libplainkeep</h2>
+    <p>The prototype already holds most of it in one file. This is how it splits into an embeddable library.</p>
+  </div>
+  <div class="grid two">
+    <div class="tbl"><table style="min-width:0">
+      <thead><tr><th>Module</th><th>Does</th></tr></thead>
+      <tbody>
+      <tr><td>codec</td><td>Parse and write records without loss</td></tr>
+      <tr><td>model</td><td>Vault, Record, Type, Property</td></tr>
+      <tr><td>resolve</td><td>Slugs, paths, links, backlinks, inverses</td></tr>
+      <tr><td>validate</td><td>The three conformance levels</td></tr>
+      <tr><td>query</td><td>Search, same-idea lookup, optional embeddings</td></tr>
+      <tr><td>ops</td><td>The closed operation set; plans; atomic changesets</td></tr>
+      <tr><td>upkeep</td><td>Freshness, review, themes</td></tr>
+      <tr><td>schedule</td><td>Due workflows, run state, agent queue</td></tr>
+      <tr><td>export</td><td>Catalog, OKF bundle, database rows</td></tr>
+      </tbody>
+    </table></div>
+    <div class="notes"><ul>
+      <li><b>Pure core, pluggable storage.</b> The core reads through a store and returns a changeset. The filesystem, Obsidian's vault API, memory and a database are adapters, so a host can review changes before writing them.</li>
+      <li><b>Invariants versus policies.</b> What the format requires is always enforced. Heuristics such as duplicate thresholds, must-consider and review ranking are named policies a host can tune.</li>
+      <li><b>Deterministic, offline.</b> The clock is an argument. Embeddings and language models are optional providers passed in, never called by the library.</li>
+      <li><b>Plans are JSON.</b> An agent can write one with no library installed and hand it to any implementation.</li>
+      <li><b>Many languages, one test suite.</b> Python (stdlib, can be a single file) and TypeScript first. A Rust or Zig core with bindings only once the format settles.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="package">
+  <div class="sec-head">
+    <h2>Packaging</h2>
+    <p>One repository, versioned parts, two licences.</p>
+  </div>
+  <div class="grid two">
+    <div class="tree">
+      <header><span>plainkeep/</span><em>proposed repository</em></header>
+<pre><span class="n">format/</span>              <span class="c">the specification</span>
+  SPEC.md            <span class="c">normative, versioned</span>
+  types/             <span class="c">standard type library</span>
+  schema/            <span class="c">JSON Schema, generated</span>
+  examples/          <span class="c">a small example vault</span>
+  <span class="hl">conformance/</span>       <span class="c">vaults, plans, expected results</span>
+<span class="n">lib/</span>
+  python/            <span class="c">libplainkeep, stdlib only</span>
+  ts/                <span class="c">@plainkeep/core</span>
+<span class="n">apps/</span>
+  cli/               <span class="c">plainkeep</span>
+  mcp/
+  obsidian/
+<span class="n">skills/</span>
+  operate-plainkeep/ <span class="c">the agent playbook</span></pre>
+    </div>
+    <div class="notes"><ul>
+      <li><b>The conformance suite is the bridge.</b> Example vaults with expected findings, and plans with expected changesets or refusals, all as data. Every implementation, in any language, passes the same suite, the way CommonMark implementations share one spec test file.</li>
+      <li><b>Independent versions.</b> The format is 0.1, 0.2…; each library release states which format versions it supports.</li>
+      <li><b>Licences.</b> The specification, types and docs under CC BY 4.0, the code under MIT, as Commonplace does.</li>
+      <li><b>Use either alone.</b> Someone can adopt the format in Obsidian with no software at all, or embed the library in their own app without our CLI.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="prior">
+  <div class="sec-head">
+    <h2>Prior art worth reading</h2>
+  </div>
+  <div class="card">
+    <h3>zby/commonplace</h3>
+    <p>An agent-operated Markdown knowledge framework that converged on much of this independently: types with contracts in <code>types/</code>, <code>sources/</code>, <code>reports/</code>, <code>tasks/</code>, review gates and hash-based freshness. Two ideas are adopted here: each type contract has a checked half and a prose half, and content and code are licensed separately. It packages its engine with its knowledge base; PKF separates them.</p>
+  </div>
+</section>
+
+<section id="next">
+  <div class="sec-head"><h2>Next steps</h2></div>
+  <div class="phases">
+    <div class="phase"><div><h3>Review the format as a document</h3><p>PKF 0.1 is complete enough to argue with. Settle it before more code.</p></div></div>
+    <div class="phase"><div><h3>Turn the tests into conformance cases</h3><p>The prototype's 26 tests become data the suite can run against any implementation.</p></div></div>
+    <div class="phase"><div><h3>Split the prototype</h3><p>Along the module lines above, and give the type contracts typed properties and the vault a manifest. The prototype does not do either yet.</p></div></div>
+    <div class="phase"><div><h3>A second implementation</h3><p>A TypeScript reader and validator against the same suite proves the format is portable.</p></div></div>
+  </div>
+</section>
+
+<section id="pages">
+  <div class="sec-head"><h2>Pages</h2><p>Every page keeps its own link. The <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB">Design Map</a> lists every page and document.</p></div>
+  <nav class="pk-nav" aria-label="Related pages">
+    <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB"><small>Map</small><b>Plainkeep · Design Map</b></a>
+    <a href="https://claude.ai/artifact/288MvgXdYJR4Y2St5C7YwR"><small>Previous page</small><b>Page 04 · The working loop</b></a>
+    <a href="https://claude.ai/artifact/FiCGECKvchYshaYpF266Nx"><small>Next page</small><b>Page 06 · The engine</b></a>
+    <a href="https://claude.ai/artifact/1wuzApWwNDhX5fMy3LgMCH"><small>Replaced by</small><b>Page 12 · Names and layers</b></a>
+    <a href="https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i"><small>Current format</small><b>Page 16 · Format 0.6</b></a>
+    <a class="cur" href="#" aria-current="page"><small>This page</small><b>Page 05 · Two primitives</b></a>
+  </nav>
+</section>
+
+<footer>
+  <p>Documents: <span class="mono">docs/design/redesign/spec/pkf-0.1.md</span> (the format), <span class="mono">../engine/core-r0.md</span> (the engine), <span class="mono">05-two-primitives.md</span> (this overview). The format draft has not been through adversarial review, and the prototype does not yet implement typed properties or the manifest.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  const rows = [
+    ['Records, collections, types, kinds','f','Definitions'],
+    ['Type contracts: checked header and prose meaning','f','The contract mechanism itself'],
+    ['Property datatypes, required properties, statuses','f','Checkable by reading'],
+    ['Path templates','f','A rule a person can apply by hand'],
+    ['Slugs, links, renames, one-sided relations','f','Identity rules'],
+    ['Note anatomy: current text, Evidence, Related','f','A convention with meaning'],
+    ['checked + volatility, and when a record is due','f','A definition, like OKF stale_after'],
+    ['Supersession, maps and their kinds, the tags rule','f','Meaning'],
+    ['Provenance actors and trust tiers','f','Meaning'],
+    ['The workflow record and the journal line','f','Declarations; running them is engine'],
+    ['Conformance levels','f','What valid means'],
+    ['Parsing, writing, validating, resolving','e','Implements the format'],
+    ['Search, same-idea lookup, embeddings','e','Algorithms'],
+    ['Operations, plans, atomic changesets','e','Change mechanics'],
+    ['Duplicate and must-consider gates','e','Thresholds: a named policy'],
+    ['Review ranking and theme mining (dreaming)','e','Heuristics: a named policy'],
+    ['Running workflows, the agent queue','e','State and a clock'],
+    ['Catalog and OKF export','e','Generated output'],
+    ['CLI commands, MCP tools, Obsidian views','p','Interfaces'],
+    ['Installing launchd or cron jobs, backups, sharing','p','Machine and service concerns'],
+    ['The agent playbook','p','How an agent should use the product']
+  ];
+  const names = {f:'Format', e:'Engine', p:'Product'};
+  const body = document.getElementById('concepts');
+  function draw(l){
+    body.innerHTML = rows.filter(r => l === 'all' || r[1] === l)
+      .map(r => `<tr><td>${r[0]}</td><td><span class="chip ${r[1]}">${names[r[1]]}</span></td><td>${r[2]}</td></tr>`).join('');
+  }
+  document.getElementById('filter').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('#filter button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    draw(b.dataset.l);
+  });
+  draw('all');
+})();
+</script>

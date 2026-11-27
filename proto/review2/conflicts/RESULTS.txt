@@ -1,0 +1,50 @@
+RESULTS - D5 and D6 prototypes (proto/review2/conflicts). One final foreground run of each test file; both OK (12 tests, 5 tests).
+
+=== PART 1: D6 conflicts (test_conflicts.py) ===
+B1 id extension: 31 siblings at plen=1 -> 31 unique ids, longest 3 hex; all 31 copies visible, identical on both join orders
+B2 conflict names '<slug>--conflict-<16hex>' are never valid slugs (grammar: single hyphens); 80-char cut leaves no '---'
+B2 SPEC GAP: PKF 0.5 §10.1 says 'letters, digits and hyphens', which ALLOWS '--'. D6's claim that the grammar forbids '--conflict-' is only true if §10.1 adds 'no two consecutive hyphens, none at either end'.
+B3 save of the main supersedes only its own value; sibling survives (2 files before and after), converges
+B3 DESIGN PROBLEM: after the typo-fix save of the displayed main, the person's own edit is NOT the displayed main in 67/200 cases (greatest-hash rule re-picks the other sibling and the edit moves to a conflict copy)
+B4 resolve: unseen sibling -> UnseenSibling (state untouched); stale ids -> StaleSeen; short ambiguous -> AmbiguousSeen; a concurrent edit of a resolved sibling is kept as a new sibling
+B5 coupled units: kind+props, seal+sections, file+media_type+bytes always shown from one writer; conflict reported on the whole unit
+B6 post-merge validation: retype-and-drop-file vs edit-file merges to kind=note + file -> flagged record_conflict (no register had a sibling); explicit record resolve clears it
+B6 NOTE: this conflict has NO sibling ids to name, so D6's 'seen' for it needs a record-view id (prototype: sha256 of the merged view).
+B7 canvas: nodes merge by id, z-order is its own register; concurrent create+edit+bring-to-front -> no conflict; two concurrent reorders -> conflict on 'order' only
+B7 DESIGN NOTE: a client that rewrites the whole order when it only adds a node conflicts with a reorder: conflicts=['order']. Rule needed: adding a node MUST NOT write 'order' (absent nodes are on top).
+C random histories: 2400 (seeded 0..2399), 3 replicas, 2 records + 1 canvas each
+C ops: saves=46214 resolves_ok=406 resolves_refused(unseen/short)=195 record_resolves=126 retypes=3568 deletes=923 pulls=8433 restarts=1778
+C converged histories: 2400/2400 (state and files identical on 3 replicas; 3 join permutations with duplicate delivery identical)
+C final invariants held in 2400/2400: no sibling lost/resurrected (exact set equality per register), no visible record invalid without flag, no unit mixed, #visible copies == #body siblings - 1
+C final-state observations: record-level conflicts flagged=2892, records with body conflicts=4524, canvas with conflicts=458
+A1 REPRODUCED sha256 prefixes: 15451 -> 997eec9e00d613fd..., 43761 -> 997eec9e8e67226d...  (8-hex both 997eec9e; 16-hex differ: True)
+A2 REPRODUCED 3 register values -> 2 visible files (['n', 'n--conflict-997eec9e']); one sibling body is invisible
+A2 D6 model: same 3 bodies -> 3 visible files ['n', 'n--conflict-5ee238402fddf792', 'n--conflict-6291b7314ff0b8cc']
+A3 REPRODUCED ordinary save of the main record silently dropped the sibling (old model: 2 files -> 1, text of the other version gone from the state)
+A3 D6 model: same save leaves 2 files (sibling survives)
+A4 REPRODUCED old model: shown body with the OTHER editor's seal in 96/200 concurrent pairs; kind=task carrying clip's url in 50/50
+
+=== PART 2: D5 phone protocol (test_phone.py) ===
+D5 all replicas live: after 12 cycles of 4 saves, A keeps 0 segments, 1 snapshot generations, mode=ready
+D5 with a dead replica: after 12 cycles of 4 saves, A keeps 48 segments, 1 snapshot generations, mode=compacting
+D5 randomized: 400 histories (200 with random file-sync lag, i.e. out-of-order/late segment arrival), 5616 saves, 232 kills taken, 628 mid-run joins, 439 segment deletions audited; failures: 0
+D5 state trails seen (all transitions asserted legal): fresh>bootstrapping>ready; fresh>bootstrapping>ready>compacting>ready
+D5 kill sweep (durable publish: part+fsync+rename): 164 write points in the script, one kill at each (152 kills taken, 152 fresh-device checks, 152 read-your-writes checks); failures: 0
+D5 write points by kind: ack/ack-tmp write=29, delete old segment (compaction)=6, delete old snapshot gen=1, fsync ack=29, fsync image=2, fsync segment=9, fsync snapshot=3, image write=9, rename ack=29, rename image=2, rename segment (publish)=9, rename snapshot (publish)=3, segment line write (before trailer)=9, segment trailer write=9, snapshot line write (mid-publication)=12, snapshot trailer write=3
+D5 double-kill sample: 600 runs with two kill points (second can land inside recovery); failures: 0
+D5 variant WITHOUT fsync-before-visible (segment written in place): 2/155 kill points end in lost or diverged state; e.g. [(18, 'device B state differs'), (143, 'device B state differs')]
+
+=== DESIGN PROBLEMS AND CHANGES NEEDED ===
+D6
+1. Slug grammar (PKF 0.5 §10.1) does not forbid '--'. D6 relies on it. Add: no two consecutive hyphens, none at either end. Also cut the slug at a hyphen-free boundary (rstrip) when fitting 80 chars.
+2. Saving the main supersedes only its own value, as D6 says, but the 'main' is still picked by greatest hash. In 67/200 trials the person's typo-fix is no longer the displayed main afterwards: it becomes a conflict copy and the other sibling takes the main file. D6 needs a display rule that is not hash-only (for example: the value that descends from the last explicit resolution and most recent dot by (lamport, session), identical on every copy), or a conflict flag on the main file so the move is visible.
+3. A record-level conflict from post-merge validation can have no siblings at all (retype+drop file vs file edit: every register holds ONE value). 'seen sibling ids' has nothing to name. Prototype uses a hash of the merged view as the id; D6 should say so.
+4. Sibling ids are not stable: a colliding arrival lengthens both ids. A client holding the short id gets AmbiguousSeen (safe: refuses) and must reread. Document that ids are only valid for the sibling set they were read from; resolve() matches by prefix against full hashes.
+5. Canvas: a client that adds a node and rewrites the whole 'order' conflicts with any concurrent reorder. Rule needed: adding or deleting a node MUST NOT write 'order'; nodes absent from 'order' sit on top, ids in 'order' with no node are ignored. Two concurrent reorders still conflict (whole-list register); no finer merge was tried.
+6. Conflict copies are made for body siblings only. Sibling units (kind, seal, file) are reported as conflicts on the main record with the greatest shown; a file-unit sibling has no visible copy of its bytes (D6/§18 spec a '<name>--conflict-<hash>.<ext>' copy for files; not modelled).
+7. Validation catches cross-unit rules only if the rules are declared (kind needs/forbids seal and file here). Rules not written down are not enforced; D6 should require each kind contract to state its cross-unit invariants.
+D5
+1. Segment trailer alone does not make a save durable. Without writing to '<name>.part', fsync, then rename, a peer can read an un-fsynced complete segment, the writer loses it in a power cut and reuses the counter: replicas diverge permanently (2 of 155 kill points). The protocol needs: save = part file, fsync, rename; locally durable = after rename. Mutation without fsync: 104/164 kill points lose acknowledged saves.
+2. Waiting for every known replica to acknowledge makes a dead or never-returning replica block compaction forever (12 cycles: 48 segments kept, mode stuck 'compacting', versus 0 when all live). Safety does not actually need the all-replica ack if the newest valid snapshot is always kept (a lagging replica loads the snapshot); the rule is a retention margin. D5 needs a replica-retirement rule (a manifest entry or a time-out after which a silent replica is dropped from 'known' and must rebootstrap).
+3. A replica that creates its sync folder after the compactor checked 'known replicas' is safe only because the snapshot is retained; state this as the reason, not the ack.
+4. Not modelled: real merge records (model is last-writer-wins per id), iOS memory/time limits, Android hang, vault identity in the wire format, directory-entry durability (rename and delete assumed durable), and mid-run kill of the file-sync service itself.

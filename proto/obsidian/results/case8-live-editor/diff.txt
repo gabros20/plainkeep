@@ -1,0 +1,16 @@
+### CREATED notes/trial-external-0-12.md
+### CREATED notes/trial-external-1800-14.md
+### CREATED notes/trial-external-2600-15.md
+### CREATED notes/trial-external-800-13.md
+### CREATED notes/trial-modify_fresh-0-4.md
+### CREATED notes/trial-modify_fresh-1800-6.md
+### CREATED notes/trial-modify_fresh-2600-7.md
+### CREATED notes/trial-modify_fresh-800-5.md
+### CREATED notes/trial-modify_stale-0-8.md
+### CREATED notes/trial-modify_stale-1800-10.md
+### CREATED notes/trial-modify_stale-2600-11.md
+### CREATED notes/trial-modify_stale-800-9.md
+### CREATED notes/trial-process-0-0.md
+### CREATED notes/trial-process-1800-2.md
+### CREATED notes/trial-process-2600-3.md
+### CREATED notes/trial-process-800-1.md

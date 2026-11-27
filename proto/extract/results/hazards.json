@@ -1,0 +1,72 @@
+[
+ {
+  "ok": true,
+  "what": "pkmedia.section() returns the whole fenced OCR block (fence-aware)",
+  "detail": "section has 9 lines, the fenced block has 9"
+ },
+ {
+  "ok": true,
+  "what": "pk2 headings() ignores a `# ...` line inside the fence",
+  "detail": "headings seen: ['edge ocr markdown hazards', 'notes', 'text in image']"
+ },
+ {
+  "ok": true,
+  "what": "[[links]] inside the fence are not links of the record",
+  "detail": "links seen: []"
+ },
+ {
+  "ok": true,
+  "what": "a trailing ` ^t0001` inside the fence is not an anchor",
+  "detail": "anchors seen: []"
+ },
+ {
+  "ok": true,
+  "what": "with fenced blocks made opaque first, the heading and anchor hazards disappear (a ~3-line change in pk2/pkmedia)",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "what": "... and the section then spans the whole fence, so a seal or hash over it covers every line",
+  "detail": "9 lines"
+ },
+ {
+  "ok": true,
+  "what": "img-receipt: extracted_sha256 matches the section as written (untouched, safe to re-extract over)",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "what": "aud-meeting: extracted_sha256 matches the section as written (untouched, safe to re-extract over)",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "what": "pdf-scan: extracted_sha256 matches the section as written (untouched, safe to re-extract over)",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "what": "a human fixing one word flips the check, so a re-extraction must not overwrite the section",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "what": "editing Notes does not flip the check (only the derived section is hashed)",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "what": "a sealed turbo transcript no longer verifies after re-extracting with small (the seal would permanently pin one model)",
+  "detail": "574c07da vs ffef6499"
+ },
+ {
+  "ok": true,
+  "what": "a human-accepted transcript can opt into a record-level seal (header `sealed:` + `sha256`)",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "what": "[[pdf-scan#Page 2]] and [[aud-meeting#^t0010]] resolve; a wrong anchor is reported",
+  "detail": "[('broken-anchor', 'sources/image/2026/probe.md', 'aud-meeting#^t9999')]"
+ }
+]

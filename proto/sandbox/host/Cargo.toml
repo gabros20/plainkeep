@@ -1,0 +1,12 @@
+[package]
+name = "sandbox-host"
+version = "0.0.0"
+edition = "2024"
+
+[dependencies]
+wasmtime = { version = "51", features = ["component-model", "pooling-allocator", "call-hook"] }
+wasmtime-wasi = "51"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+libc = "0.2"
+tokio = { version = "1", features = ["rt", "time", "macros"] }

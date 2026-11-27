@@ -1,0 +1,1 @@
+return {rl: app.metadataCache.resolvedLinks["drawings/sketch.excalidraw.md"], unres: app.metadataCache.unresolvedLinks["drawings/sketch.excalidraw.md"], fm: app.metadataCache.getFileCache(app.vault.getAbstractFileByPath("drawings/sketch.excalidraw.md")).frontmatter}

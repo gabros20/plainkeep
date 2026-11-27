@@ -1,0 +1,24 @@
+{
+	"nodes":[
+		{"id":"n6group0000000006","type":"group","x":-50,"y":-50,"width":700,"height":600,"label":"Group"},
+		{"id":"n1file0000000001","type":"file","file":"notes/note-a.md","x":0,"y":0,"width":300,"height":200},
+		{"id":"n2image000000002","type":"file","file":"attachments/photo.png","x":400,"y":0,"width":200,"height":200},
+		{
+			"id":"n3subpath0000003",
+			"type":"file",
+			"file":"notes/note-b.md",
+			"subpath":"#Heading",
+			"pk":{"kept":"node-level unknown key"},
+			"x":0,
+			"y":300,
+			"width":300,
+			"height":200
+		},
+		{"id":"n5link00000000005","type":"link","url":"https://example.com","x":800,"y":0,"width":300,"height":200},
+		{"id":"n4text00000000004","type":"text","text":"mentions [[note-a]] and [[alpha]]","x":700,"y":450,"width":300,"height":100}
+	],
+	"edges":[
+		{"id":"e1000000000000001","fromNode":"n1file0000000001","fromSide":"bottom","toNode":"n4text00000000004","toSide":"top"}
+	],
+	"pk":{"id":"pk_board0000001","note":"top-level unknown key"}
+}

@@ -1,0 +1,24 @@
+4c4
+< title: Café Ünï
+---
+> title: Edited via Properties UI
+7,8c7,8
+< price: 12.50
+< n: 12345678901234567890
+---
+> price: 12.5
+> n: 12345678901234567000
+13c13,15
+< tags: [a, b]
+---
+> tags:
+>   - a
+>   - b
+18,19c20,23
+< related: ["[[note-a]]", "[[note-b]]"]
+< yes: "yes"
+---
+> related:
+>   - "[[note-a]]"
+>   - "[[note-b]]"
+> yes: yes

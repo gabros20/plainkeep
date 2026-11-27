@@ -1,0 +1,105 @@
+### CHANGED archive/links-archive.md
+--- before/archive/links-archive.md
++++ after/archive/links-archive.md
+@@ -18,7 +18,7 @@
+ - alias of a unique record: [[old-zeta]]
+ - note-a heading: [[note-a-renamed#Heading]]
+ - missing heading: [[note-a-renamed#Nope]]
+-- note-b: [[note-b]]
++- note-b: [[note-b-gui]]
+ - embed image: ![[photo-renamed.png]]
+ - link image: [[photo-2.png]]
+ - missing note: [[missing]]
+
+### CHANGED drawings/sketch.excalidraw.md
+--- before/drawings/sketch.excalidraw.md
++++ after/drawings/sketch.excalidraw.md
+@@ -21,7 +21,7 @@
+ ## Text Elements
+ see [[note-a-renamed]] ^txt00001
+ 
+-drawn [[note-b]] ^ItDWLCiO
++drawn [[note-b-gui]] ^ItDWLCiO
+ 
+ %%
+ ## Drawing
+
+### CHANGED notes/board.canvas
+--- before/notes/board.canvas
++++ after/notes/board.canvas
+@@ -6,7 +6,7 @@
+ 		{
+ 			"id":"n3subpath0000003",
+ 			"type":"file",
+-			"file":"notes/note-b.md",
++			"file":"notes/note-b-gui.md",
+ 			"subpath":"#Heading",
+ 			"pk":{"kept":"node-level unknown key"},
+ 			"x":0,
+
+### CHANGED notes/links-notes.md
+--- before/notes/links-notes.md
++++ after/notes/links-notes.md
+@@ -18,7 +18,7 @@
+ - alias of a unique record: [[old-zeta]]
+ - note-a heading: [[note-a-renamed#Heading]]
+ - missing heading: [[note-a-renamed#Nope]]
+-- note-b: [[note-b]]
++- note-b: [[note-b-gui]]
+ - embed image: ![[photo-renamed.png]]
+ - link image: [[photo-2.png]]
+ - missing note: [[missing]]
+
+### CREATED notes/note-b-gui.md
+### DELETED notes/note-b.md
+### CHANGED notes/refs.md
+--- before/notes/refs.md
++++ after/notes/refs.md
+@@ -5,7 +5,7 @@
+ source: "[[note-a-renamed]]"
+ related:
+   - "[[note-a-renamed]]"
+-  - "[[note-b]]"
++  - "[[note-b-gui]]"
+ ---
+ 
+ # Refs
+
+### CHANGED records/rec-canon.md
+--- before/records/rec-canon.md
++++ after/records/rec-canon.md
+@@ -16,7 +16,7 @@
+ price: 12.5
+ related:
+   - "[[note-a-renamed]]"
+-  - "[[note-b]]"
++  - "[[note-b-gui]]"
+ sci: "1e3"
+ source: "[[note-a-renamed]]"
+ tags:
+@@ -27,4 +27,4 @@
+ 
+ # Header fixture
+ 
+-Body text with [[note-b]].
++Body text with [[note-b-gui]].
+
+### CHANGED records/rec-header.md
+--- before/records/rec-header.md
++++ after/records/rec-header.md
+@@ -19,7 +19,7 @@
+ source: "[[note-a-renamed]]"
+ related:
+   - "[[note-a-renamed]]"
+-  - "[[note-b]]"
++  - "[[note-b-gui]]"
+ yes: yes
+ sci: "1e3"
+ colon: "a: b"
+@@ -27,4 +27,4 @@
+ 
+ # Header fixture
+ 
+-Body text with [[note-b]].
++Body text with [[note-b-gui]].
+

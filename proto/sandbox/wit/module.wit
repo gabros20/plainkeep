@@ -1,0 +1,66 @@
+package plainkeep:module@0.1.0;
+
+/// Shared types. Everything the host returns is typed; a denial is data, never a trap.
+interface types {
+  variant host-error {
+    /// Not in the manifest grant (read/write type, provider, clock, private-to-remote...).
+    denied(string),
+    not-found(string),
+    invalid(string),
+    /// A host-side budget (calls, host time, state quota, payload size) ran out.
+    budget(string),
+    conflict(string),
+    internal(string),
+  }
+  record rec {
+    id: string,
+    rtype: string,
+    rev: u64,
+    /// "normal" | "private"
+    sensitivity: string,
+    body: string,
+  }
+  record record-ref { rtype: string, id: string }
+  record change {
+    rtype: string,
+    id: string,
+    /// revision the change was planned against; none = new record
+    base: option<u64>,
+    body: string,
+  }
+  record write-receipt {
+    committed: u32,
+    /// changes skipped because the idempotency key was already applied
+    deduped: u32,
+    /// changes recorded as proposals only (writes = propose)
+    proposed: u32,
+    rev: u64,
+  }
+  record event { kind: string, rtype: string, id: string }
+}
+
+interface host {
+  use types.{host-error, rec, record-ref, change, write-receipt};
+
+  read: func(rtype: string, id: string) -> result<rec, host-error>;
+  /// Returns ids of records of `rtype` whose body contains `filter` ("" = all).
+  query: func(rtype: string, filter: string) -> result<list<string>, host-error>;
+  /// The host validates against the write grant and commits through its own commit path.
+  /// `idempotency-key` is applied per change as "<key>#<index>"; a replay is deduped.
+  stage-write: func(idempotency-key: string, changes: list<change>) -> result<write-receipt, host-error>;
+  /// `record-ids` declares which records the payload derives from (host enforces
+  /// sensitivity on them, and additionally taints the call if it read a private record).
+  send: func(provider: string, payload: list<u8>, record-ids: list<record-ref>) -> result<_, host-error>;
+  state-get: func(key: string) -> option<list<u8>>;
+  state-put: func(key: string, value: list<u8>) -> result<_, host-error>;
+  log: func(level: u8, msg: string);
+  /// Unix millis. Only when the manifest grants `clock`; otherwise denied.
+  now: func() -> result<u64, host-error>;
+}
+
+world module {
+  use types.{event};
+  import host;
+  export run-job: func(job-id: string, idempotency-key: string, input: string) -> result<string, string>;
+  export on-event: func(ev: event);
+}

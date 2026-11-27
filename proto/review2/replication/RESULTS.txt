@@ -1,0 +1,79 @@
+review2 / replication : D3 (files_sync) and D4 (deletion ledger)
+Files: repl.py (model: replicas, 3 carriers, segments, ledger, engine), test_replication.py, results.json (raw numbers).
+One foreground run: 18 tests OK in 13.7 s. Stdlib only, in-memory vaults (no temp dirs needed).
+
+MODEL
+- Replicas laptop/phone/desktop: vault (path -> text, mtime) + device state (.plainkeep/: dots, revisions known, rows,
+  trash, review, applied segments). lose_dev() wipes the device state; vault and ledger files stay.
+- Records: Markdown files (front matter id) and table rows. Causal core derived from proto/kernel/sync.py
+  (dots, observed-remove registers, DotReused); concurrent bodies show as PKF conflict copies <id>--conflict-<h8>.
+- Carriers move vault files through a cloud with a per-replica base (3-way): obsidian (line 3-way merge of .md,
+  last-modified otherwise), syncthing (loser kept as name.sync-conflict-20261127-101500-XXXXXXX.md),
+  icloud (name 2.md). Delete vs modify: modify wins. 'forget' = carrier loses its state (reinstall).
+- Segments live under plainkeep/sync/<replica>/ with trailer (count, sha256); ledger plainkeep/ledger/<replica>.jsonl.
+  Both are ordinary files, so the carrier carries them (in plainkeep mode a plain copy scoped to plainkeep/ does).
+- Modes: r5 (files carried AND segmented, no echo detection, no ledger), carrier (D3), plainkeep (D3, no carrier).
+
+1. REPRODUCED (r5 rules)
+- Obsidian: laptop and phone edit one note offline. The carrier merges (M). Each engine scans M as a new write:
+  9 dots minted for carrier-produced text (2 user edits), 14 dots total, and the note ends as THREE records
+  (n1, n1--506d78b8, n1--6cf1fd80): derived conflict copies of stale text are re-ingested as records of their own.
+- Syncthing: same history does not converge in 40 rounds (3 dots for carrier text), replicas keep different files.
+- Random control, 900 r5 histories: 497 violate an invariant (321 never converge, 255 duplicate ids, 114 lose an edit,
+  242 replicas differ).
+- Finding 4: with no ledger, a stale restore of a deleted note resurrects it on all 3 replicas, for all 3 carriers.
+
+2. D3 : PASS
+- carrier mode, concurrent edit, all 3 carriers: converges in 3 rounds, 0 dots for file records, 0 file segments,
+  both edits kept, no duplicate id. obsidian: 1 file. syncthing/icloud: main + 1 PKF sibling (n1--conflict-<h8>,
+  id n1--<h8>); the carrier's conflict file is folded (2 folds per history, one per replica, same bytes so the
+  carrier sees no new conflict). 18 delivery orders x 3 carriers with 3 concurrent editors: 0 violations.
+- echo detection: re-delivery of a known revision: unknown_obs unchanged, echo +1, no dot.
+- plainkeep mode: converges, exactly one dot per user write (create + 2 edits = 3), conflict copy as PKF says.
+
+3. D4 : PASS with caveats below
+- A deletes, B restores old backup (overlay, git checkout, old mtime, new mtime), all 3 carriers + plainkeep mode:
+  note never reappears; bytes in B's device trash, review item restored-old-bytes.
+- B edits the restored file before the engine looks: kept on all replicas, review item edited-after-delete.
+- B loses .plainkeep/ (and the carrier forgets B): the note B still holds is deleted again through the ledger.
+- Carrier delivers the ledger files: 0 ledger conflicts in the scenarios (one writer per file).
+- Ledger regression (git checkout rewinds laptop.jsonl; the carrier propagates the old file): healed, both lines
+  back (heal = re-publish lines seen by this device into its OWN file).
+
+4. PROPERTY TEST : 2,400 seeded histories (15-45 steps: create, edit, delete, row edit/delete, tick, sync, visit,
+   backup, restore overlay/git, device-state loss, carrier forget), settle, then check
+   convergence of files/rows/ledger, no duplicate id, no edit lost, no dots for non-user text, no resurrection
+   without a review item, no row edit lost. carrier/obsidian 600, carrier/syncthing 600, carrier/icloud 600,
+   plainkeep 600: 0 violations. Max rounds to settle 7. Exercised per 600: ~190 restores, ~295 device-state losses,
+   ~280 carrier forgets, ~730 deletes, 458 Syncthing/iCloud conflict files (obsidian: 487 line merges), 57-71 files
+   to trash, ~711-731 edited-after-delete flags. dot_reused 0.
+   CAVEAT: ledger_heals was 0 in the random runs (only the unit test exercises it); the property test excludes
+   blind deletes (see B) and tokens overwritten by a restore before the engine scanned (see D) from its invariants.
+
+DESIGN PROBLEMS / CHANGES NEEDED
+A. A restore of known bytes cannot be told from a deliberate revert, and cannot be a "resolve". The model had a
+   write whose hash is a known older revision (not the current main) go to trash + review, never a write.
+   Without that, a git checkout concurrent with a delete resurrects the note, and a restored copy of a sibling's
+   text was read as "resolve" and silently dropped T4 and T9 (real loss found by the property test).
+   Consequence: PKF 18 "edit wins over concurrent delete" needs the carve-out "unless the bytes are an already known
+   revision", saving sibling text into main is NOT a resolve (D6's explicit resolve op is required), and an
+   intentional revert needs an explicit verb. Specify it.
+B. The ledger only records deletes the engine SAW. If a file is delivered and deleted before a scan (or after the
+   device state was lost), no ledger line exists; with a carrier reinstall the note returns silently.
+   Measured: 174 of ~630 deletes per 600 histories were blind; 7-8 resurrected (carrier), 17 (plainkeep). Needs
+   a file watcher in practice; keep id-by-path knowledge in the vault (e.g. the carrier-visible ledger of
+   "known ids") or scan before every carrier operation.
+C. plainkeep mode: a user delete made while device state is lost cannot be honoured (absent file = never
+   projected). The note is re-projected and a missing-after-state-loss review item is raised. Spec it.
+D. Restore followed by an edit before the engine scans supersedes newer live content (the edit is built on old bytes).
+   Only a watcher that scans the restore first avoids it. Tokens in that window are exempted in the test.
+E. Carrier mode cannot protect a LIVE note from being overwritten by older bytes (no ordering information, the
+   carrier's last-modified semantics apply). Only deleted ids are protected, via the ledger. Test exempts these.
+F. One-writer files are not regression-proof: a checkout rewinds a ledger file and the carrier propagates the old
+   copy. Needs the heal (re-publish into own file, from device cache or any peer's cache). Heal needs a device
+   cache; a replica that lost its cache AND is the only holder of lines is not recoverable. Carrier forget also
+   produced 2 ledger-path carrier conflicts per 600 histories (last-modified resolved; ledgers still converged).
+G. The 'revived' mark is device-local; an old hash of a revived id is no longer trashed on that device, each replica
+   raises its own review item for one edited-after-delete (ledger has no 'revived' line).
+H. Not tested: plainkeep/sync segments under git checkout or carrier-side delete, partial/torn deliveries beyond the
+   trailer check, renames, assets, real clocks.

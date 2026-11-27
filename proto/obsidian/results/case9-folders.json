@@ -1,0 +1,43 @@
+{
+ "ok": true,
+ "result": {
+  "dotpk_in_getFiles": [],
+  "dotpk_on_disk": [
+   ".pk/should-not-index.md",
+   ".pk/oracle"
+  ],
+  "oracle_out_exists": true,
+  "open_in_getFiles": [
+   "_open/rec-open.md"
+  ],
+  "open_cache_fm": {
+   "type": "record",
+   "id": "pk_recopen00001",
+   "title": "Checked out",
+   "due": "2026-11-26",
+   "n": 1,
+   "price": 1,
+   "tags": [
+    "a"
+   ]
+  },
+  "sqlite": [
+   "vault.sqlite"
+  ],
+  "sqlite_ext": "sqlite",
+  "should_not_index_in_cache": [],
+  "folders": [
+   "_open",
+   "archive",
+   "attachments",
+   "notes",
+   "records",
+   "types",
+   "Excalidraw",
+   "drawings"
+  ],
+  "total_files": 53,
+  "md": 46,
+  "searchHit": null
+ }
+}

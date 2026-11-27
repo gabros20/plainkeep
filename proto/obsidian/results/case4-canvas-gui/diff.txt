@@ -1,0 +1,152 @@
+### CHANGED notes/board.canvas
+--- before/notes/board.canvas
++++ after/notes/board.canvas
+@@ -1,75 +1,24 @@
+ {
+-	"nodes": [
++	"nodes":[
++		{"id":"n6group0000000006","type":"group","x":-50,"y":-50,"width":700,"height":600,"label":"Group"},
++		{"id":"n1file0000000001","type":"file","file":"notes/note-a.md","x":0,"y":0,"width":300,"height":200},
++		{"id":"n2image000000002","type":"file","file":"attachments/photo.png","x":400,"y":0,"width":200,"height":200},
+ 		{
+-			"id": "n1file0000000001",
+-			"type": "file",
+-			"file": "notes/note-a.md",
+-			"x": 0,
+-			"y": 0,
+-			"width": 300,
+-			"height": 200
++			"id":"n3subpath0000003",
++			"type":"file",
++			"file":"notes/note-b.md",
++			"subpath":"#Heading",
++			"pk":{"kept":"node-level unknown key"},
++			"x":0,
++			"y":300,
++			"width":300,
++			"height":200
+ 		},
+-		{
+-			"id": "n2image000000002",
+-			"type": "file",
+-			"file": "attachments/photo.png",
+-			"x": 400,
+-			"y": 0,
+-			"width": 200,
+-			"height": 200
+-		},
+-		{
+-			"id": "n3subpath0000003",
+-			"type": "file",
+-			"file": "notes/note-b.md",
+-			"subpath": "#Heading",
+-			"x": 0,
+-			"y": 300,
+-			"width": 300,
+-			"height": 200,
+-			"pk": {
+-				"kept": "node-level unknown key"
+-			}
+-		},
+-		{
+-			"id": "n4text00000000004",
+-			"type": "text",
+-			"text": "mentions [[note-a]] and [[alpha]]",
+-			"x": 400,
+-			"y": 300,
+-			"width": 300,
+-			"height": 100
+-		},
+-		{
+-			"id": "n5link00000000005",
+-			"type": "link",
+-			"url": "https://example.com",
+-			"x": 800,
+-			"y": 0,
+-			"width": 300,
+-			"height": 200
+-		},
+-		{
+-			"id": "n6group0000000006",
+-			"type": "group",
+-			"label": "Group",
+-			"x": -50,
+-			"y": -50,
+-			"width": 700,
+-			"height": 600
+-		}
++		{"id":"n5link00000000005","type":"link","url":"https://example.com","x":800,"y":0,"width":300,"height":200},
++		{"id":"n4text00000000004","type":"text","text":"mentions [[note-a]] and [[alpha]]","x":700,"y":450,"width":300,"height":100}
+ 	],
+-	"edges": [
+-		{
+-			"id": "e1000000000000001",
+-			"fromNode": "n1file0000000001",
+-			"toNode": "n4text00000000004",
+-			"fromSide": "bottom",
+-			"toSide": "top"
+-		}
++	"edges":[
++		{"id":"e1000000000000001","fromNode":"n1file0000000001","fromSide":"bottom","toNode":"n4text00000000004","toSide":"top"}
+ 	],
+-	"pk": {
+-		"id": "pk_board0000001",
+-		"note": "top-level unknown key"
+-	}
+-}
++	"pk":{"id":"pk_board0000001","note":"top-level unknown key"}
++}
+### CHANGED records/records.base
+--- before/records/records.base
++++ after/records/records.base
+@@ -3,7 +3,7 @@
+     - note.type == "record"
+ views:
+   - type: table
+-    name: "all by price"
++    name: all by price
+     order:
+       - file.name
+       - price
+@@ -14,7 +14,7 @@
+       - property: price
+         direction: ASC
+   - type: table
+-    name: "tag a"
++    name: tag a
+     filters:
+       and:
+         - file.hasTag("a")
+@@ -22,15 +22,15 @@
+       - file.name
+       - tags
+   - type: table
+-    name: "tags contains b"
++    name: tags contains b
+     filters:
+       and:
+-        - 'tags.contains("b")'
++        - tags.contains("b")
+     order:
+       - file.name
+       - tags
+   - type: table
+-    name: "by n desc"
++    name: by n desc
+     order:
+       - file.name
+       - n
+@@ -38,10 +38,10 @@
+       - property: n
+         direction: DESC
+   - type: table
+-    name: "due since 2026-11-25"
++    name: due since 2026-11-25
+     filters:
+       and:
+-        - 'due >= date("2026-11-25")'
++        - due >= date("2026-11-25")
+     order:
+       - file.name
+       - due
+

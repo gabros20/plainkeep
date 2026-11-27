@@ -1,0 +1,2843 @@
+{
+ "fail_kinds": {
+  "ACKED segment 1 missing": 6,
+  "ACKED segment 10 missing": 5,
+  "ACKED segment 11 missing": 7,
+  "ACKED segment 12 missing": 1,
+  "ACKED segment 2 missing": 3,
+  "ACKED segment 3 missing": 7,
+  "ACKED segment 4 missing": 8,
+  "ACKED segment 5 missing": 4,
+  "ACKED segment 6 missing": 4,
+  "ACKED segment 7 missing": 9,
+  "ACKED segment 8 missing": 6,
+  "ACKED segment 9 missing": 4,
+  "TORN SEGMENT UNDER ITS FINAL NAME 0000000019-0000000021-de26": 7,
+  "TORN SEGMENT UNDER ITS FINAL NAME 0000000028-0000000030-67dd": 9,
+  "log dir missing": 14
+ },
+ "failures": 94,
+ "first_failures": [
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 13,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 1 missing"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 18,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 2 missing"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 23,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 3 missing"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 28,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 4 missing"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 34,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 5 missing"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 39,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 6 missing"
+   ],
+   "state_kind": "prefix"
+  }
+ ],
+ "fs": "exfat",
+ "fsck_failures": 46,
+ "log": {
+  "bytes": 58368,
+  "flushes": 12,
+  "fua": 0,
+  "marks": [
+   "start",
+   "seg-1",
+   "seg-2",
+   "seg-3",
+   "seg-4",
+   "seg-5",
+   "seg-6",
+   "seg-7",
+   "seg-8",
+   "seg-9",
+   "seg-10",
+   "seg-11",
+   "seg-12"
+  ],
+  "workload_secs": 0.06,
+  "writes": 39
+ },
+ "outcomes": {
+  "fail": 80,
+  "ok": 58,
+  "setup-lost": 14
+ },
+ "results": [
+  {
+   "acked": [],
+   "cut": 11,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 16,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 1
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 21,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 2
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 26,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 3
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 32,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 4
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 37,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 5
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 42,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 6
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 48,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 7
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 53,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 8
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 58,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 64,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 10
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 69,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 11
+  },
+  {
+   "acked": [],
+   "cut": 8,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 0,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [],
+   "cut": 9,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /plainkeep/log/m1/0000000001-0000000003-ea12e072.pkj.part: cluster 0x9 is marked as free at 0x206000. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash0.img: corrupted. directories 4, files 0\n/root/rec/power/exfat-segment-nodir/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [],
+   "cut": 10,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 13,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 1 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 14,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /plainkeep/log/m1/0000000004-0000000006-d129b8cf.pkj.part: cluster 0xa is marked as free at 0x2060a0. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash0.img: corrupted. directories 4, files 1\n/root/rec/power/exfat-segment-nodir/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 1
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 15,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 1
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 18,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 2 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 1
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 19,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /plainkeep/log/m1/0000000007-0000000009-6a0efe75.pkj.part: cluster 0xb is marked as free at 0x206140. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash2.img: corrupted. directories 4, files 2\n/root/rec/power/exfat-segment-nodir/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 2
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 20,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 2
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 23,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 3 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 2
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 24,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /plainkeep/log/m1/0000000010-0000000012-4ea470ac.pkj.part: cluster 0xc is marked as free at 0x2061e0. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash0.img: corrupted. directories 4, files 3\n/root/rec/power/exfat-segment-nodir/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 3
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 25,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 3
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 28,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 4 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 3
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 29,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /plainkeep/log/m1/0000000013-0000000015-ec194dc8.pkj.part: cluster 0xd is marked as free at 0x206280. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash2.img: corrupted. directories 4, files 4\n/root/rec/power/exfat-segment-nodir/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 4
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 30,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 4
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 31,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 4
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 34,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 5 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 4
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 35,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /plainkeep/log/m1/0000000016-0000000018-0df2e513.pkj.part: cluster 0xe is marked as free at 0x206320. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash0.img: corrupted. directories 4, files 5\n/root/rec/power/exfat-segment-nodir/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 5
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 36,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 5
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 39,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 6 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 5
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 40,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /plainkeep/log/m1/0000000019-0000000021-de263ec9.pkj.part: cluster 0xf is marked as free at 0x2063c0. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash2.img: corrupted. directories 4, files 6\n/root/rec/power/exfat-segment-nodir/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 6
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 41,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 6
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 44,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 7 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 6
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 45,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000019-0000000021-de263ec9.pkj: torn:EIO2",
+    "ACKED segment 7 torn:EIO2"
+   ],
+   "fsck": "(y/N)? n\nERROR: /plainkeep/log/m1/0000000022-0000000024-878413fc.pkj.part: cluster 0x10 is marked as free at 0x206460. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash2.img: corrupted. directories 4, files 6\n/root/rec/power/exfat-segment-nodir/crash2.img: files corrupted 2, files fixed 0\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 6
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 46,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000019-0000000021-de263ec9.pkj: torn:EIO2",
+    "ACKED segment 7 torn:EIO2"
+   ],
+   "fsck": "/m1: unknown entry type 0xc1 at 0x206420. Delete (y/N)? n\nERROR: /plainkeep/log/m1: unknown entry type 0xc1 at 0x206440. Delete (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash1.img: corrupted. directories 4, files 7\n/root/rec/power/exfat-segment-nodir/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 6
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 47,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 7
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 50,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 8 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 7
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 51,
+   "dropped": 0,
+   "errs": [],
+   "fsck": " : 1.3.2\nERROR: /plainkeep/log/m1/0000000025-0000000027-85cb2c11.pkj.part: cluster 0x11 is marked as free at 0x206500. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash1.img: corrupted. directories 4, files 8\n/root/rec/power/exfat-segment-nodir/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 8
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 52,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 8
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 55,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 9 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 8
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 56,
+   "dropped": 0,
+   "errs": [],
+   "fsck": " : 1.3.2\nERROR: /plainkeep/log/m1/0000000028-0000000030-67dde0cc.pkj.part: cluster 0x12 is marked as free at 0x2065a0. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash1.img: corrupted. directories 4, files 9\n/root/rec/power/exfat-segment-nodir/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 57,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 60,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 10 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 61,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000028-0000000030-67dde0cc.pkj: torn:EIO2",
+    "ACKED segment 10 torn:EIO2"
+   ],
+   "fsck": "(y/N)? n\nERROR: /plainkeep/log/m1/0000000031-0000000033-1ed9699d.pkj.part: cluster 0x13 is marked as free at 0x206640. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash1.img: corrupted. directories 4, files 9\n/root/rec/power/exfat-segment-nodir/crash1.img: files corrupted 2, files fixed 0\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 62,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000028-0000000030-67dde0cc.pkj: torn:EIO2",
+    "ACKED segment 10 torn:EIO2"
+   ],
+   "fsck": "m1: unknown entry type 0xc1 at 0x206600. Delete (y/N)? n\nERROR: /plainkeep/log/m1: unknown entry type 0xc1 at 0x206620. Delete (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash2.img: corrupted. directories 4, files 10\n/root/rec/power/exfat-segment-nodir/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 63,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 10
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 66,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 11 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 10
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 67,
+   "dropped": 0,
+   "errs": [],
+   "fsck": ": 1.3.2\nERROR: /plainkeep/log/m1/0000000034-0000000036-b00124ed.pkj.part: cluster 0x14 is marked as free at 0x2066e0. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash0.img: corrupted. directories 4, files 11\n/root/rec/power/exfat-segment-nodir/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 11
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 68,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 11
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-12",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 70,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 12 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 11
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 36,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 5 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 4
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 57,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 9 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 8
+  },
+  {
+   "acked": [],
+   "cut": 9,
+   "dropped": 1,
+   "errs": [
+    "log dir missing"
+   ],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /plainkeep: cluster 0x6 is marked as free at 0x203080. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash2.img: corrupted. directories 1, files 0\n/root/rec/power/exfat-segment-nodir/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 67,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 11 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 10
+  },
+  {
+   "acked": [],
+   "cut": 8,
+   "dropped": 2,
+   "errs": [
+    "log dir missing"
+   ],
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 66,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 11 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 10
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 36,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 5
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 28,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 4 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 3
+  },
+  {
+   "acked": [],
+   "cut": 10,
+   "dropped": 5,
+   "errs": [
+    "log dir missing"
+   ],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /plainkeep: cluster 0x6 is marked as free at 0x203080. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash2.img: corrupted. directories 1, files 0\n/root/rec/power/exfat-segment-nodir/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 63,
+   "dropped": 3,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000028-0000000030-67dde0cc.pkj: torn:EIO2",
+    "ACKED segment 10 torn:EIO2"
+   ],
+   "fsck": "(y/N)? n\nERROR: /plainkeep/log/m1/0000000031-0000000033-1ed9699d.pkj.part: cluster 0x13 is marked as free at 0x206640. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash0.img: corrupted. directories 4, files 9\n/root/rec/power/exfat-segment-nodir/crash0.img: files corrupted 2, files fixed 0\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 60,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 10 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 61,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 10 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 52,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 8 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 7
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 15,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 1 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 63,
+   "dropped": 3,
+   "errs": [
+    "ACKED segment 10 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 63,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000028-0000000030-67dde0cc.pkj: torn:EIO2",
+    "ACKED segment 10 torn:EIO2"
+   ],
+   "fsck": "m1: unknown entry type 0xc1 at 0x206600. Delete (y/N)? n\nERROR: /plainkeep/log/m1: unknown entry type 0xc1 at 0x206620. Delete (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash0.img: corrupted. directories 4, files 10\n/root/rec/power/exfat-segment-nodir/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 19,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /plainkeep/log/m1/0000000007-0000000009-6a0efe75.pkj.part: cluster 0xb is marked as free at 0x206140. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash1.img: corrupted. directories 4, files 2\n/root/rec/power/exfat-segment-nodir/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 2
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 35,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 5 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 4
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 35,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /plainkeep/log/m1/0000000016-0000000018-0df2e513.pkj.part: cluster 0xe is marked as free at 0x206320. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash0.img: corrupted. directories 4, files 5\n/root/rec/power/exfat-segment-nodir/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 5
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 51,
+   "dropped": 1,
+   "errs": [],
+   "fsck": " : 1.3.2\nERROR: /plainkeep/log/m1/0000000025-0000000027-85cb2c11.pkj.part: cluster 0x11 is marked as free at 0x206500. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash1.img: corrupted. directories 4, files 8\n/root/rec/power/exfat-segment-nodir/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 8
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 40,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 6 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 5
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 50,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 8 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 7
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 31,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 4
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 15,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /plainkeep/log/m1/0000000004-0000000006-d129b8cf.pkj.part: cluster 0xa is marked as free at 0x2060a0. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash2.img: corrupted. directories 4, files 1\n/root/rec/power/exfat-segment-nodir/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 1
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 67,
+   "dropped": 1,
+   "errs": [],
+   "fsck": ": 1.3.2\nERROR: /plainkeep/log/m1/0000000034-0000000036-b00124ed.pkj.part: cluster 0x14 is marked as free at 0x2066e0. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash1.img: corrupted. directories 4, files 11\n/root/rec/power/exfat-segment-nodir/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 11
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 29,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 4 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 3
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 55,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 9 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 8
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 57,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 9 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 8
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 41,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 6 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 5
+  },
+  {
+   "acked": [],
+   "cut": 9,
+   "dropped": 3,
+   "errs": [
+    "log dir missing"
+   ],
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 61,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000028-0000000030-67dde0cc.pkj: torn:EIO2",
+    "ACKED segment 10 torn:EIO2"
+   ],
+   "fsck": "(y/N)? n\nERROR: /plainkeep/log/m1/0000000031-0000000033-1ed9699d.pkj.part: cluster 0x13 is marked as free at 0x206640. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash1.img: corrupted. directories 4, files 9\n/root/rec/power/exfat-segment-nodir/crash1.img: files corrupted 2, files fixed 0\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 15,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 1 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 63,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000028-0000000030-67dde0cc.pkj: torn:EIO2",
+    "ACKED segment 10 torn:EIO2"
+   ],
+   "fsck": "m1: unknown entry type 0xc1 at 0x206600. Delete (y/N)? n\nERROR: /plainkeep/log/m1: unknown entry type 0xc1 at 0x206620. Delete (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash2.img: corrupted. directories 4, files 10\n/root/rec/power/exfat-segment-nodir/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 24,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 3 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 2
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 34,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 5 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 4
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 25,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 3 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 2
+  },
+  {
+   "acked": [],
+   "cut": 8,
+   "dropped": 3,
+   "errs": [
+    "log dir missing"
+   ],
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 30,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /plainkeep/log/m1/0000000013-0000000015-ec194dc8.pkj.part: cluster 0xd is marked as free at 0x206280. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash1.img: corrupted. directories 4, files 4\n/root/rec/power/exfat-segment-nodir/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 4
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 25,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /plainkeep/log/m1/0000000010-0000000012-4ea470ac.pkj.part: cluster 0xc is marked as free at 0x2061e0. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash2.img: corrupted. directories 4, files 3\n/root/rec/power/exfat-segment-nodir/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 3
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 44,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 7 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 6
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 23,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 3 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 2
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 68,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 11 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 10
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 29,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /plainkeep/log/m1/0000000013-0000000015-ec194dc8.pkj.part: cluster 0xd is marked as free at 0x206280. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash1.img: corrupted. directories 4, files 4\n/root/rec/power/exfat-segment-nodir/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 4
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 68,
+   "dropped": 3,
+   "errs": [
+    "ACKED segment 11 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 10
+  },
+  {
+   "acked": [],
+   "cut": 10,
+   "dropped": 2,
+   "errs": [
+    "log dir missing"
+   ],
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 13,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 1 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 31,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 4 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 3
+  },
+  {
+   "acked": [],
+   "cut": 9,
+   "dropped": 4,
+   "errs": [
+    "log dir missing"
+   ],
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 31,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 4
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 25,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 3 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 2
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 68,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 11 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 10
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 62,
+   "dropped": 3,
+   "errs": [
+    "ACKED segment 10 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 47,
+   "dropped": 3,
+   "errs": [
+    "ACKED segment 7 missing"
+   ],
+   "fsck": "/m1: unknown entry type 0xc1 at 0x206420. Delete (y/N)? n\nERROR: /plainkeep/log/m1: unknown entry type 0xc1 at 0x206440. Delete (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash0.img: corrupted. directories 4, files 6\n/root/rec/power/exfat-segment-nodir/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 6
+  },
+  {
+   "acked": [],
+   "cut": 10,
+   "dropped": 3,
+   "errs": [
+    "log dir missing"
+   ],
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 30,
+   "dropped": 3,
+   "errs": [
+    "ACKED segment 4 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 3
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 46,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 7 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 6
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 46,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000019-0000000021-de263ec9.pkj: torn:EIO2",
+    "ACKED segment 7 torn:EIO2"
+   ],
+   "fsck": "/m1: unknown entry type 0xc1 at 0x206420. Delete (y/N)? n\nERROR: /plainkeep/log/m1: unknown entry type 0xc1 at 0x206440. Delete (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash2.img: corrupted. directories 4, files 7\n/root/rec/power/exfat-segment-nodir/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 6
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 63,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000028-0000000030-67dde0cc.pkj: torn:EIO2",
+    "ACKED segment 10 torn:EIO2"
+   ],
+   "fsck": "(y/N)? n\nERROR: /plainkeep/log/m1/0000000031-0000000033-1ed9699d.pkj.part: cluster 0x13 is marked as free at 0x206640. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash1.img: corrupted. directories 4, files 9\n/root/rec/power/exfat-segment-nodir/crash1.img: files corrupted 2, files fixed 0\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 52,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 8 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 7
+  },
+  {
+   "acked": [],
+   "cut": 10,
+   "dropped": 3,
+   "errs": [
+    "log dir missing"
+   ],
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 45,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 7 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 6
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 24,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 3 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 2
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 14,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 1 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 36,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /plainkeep/log/m1/0000000016-0000000018-0df2e513.pkj.part: cluster 0xe is marked as free at 0x206320. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash1.img: corrupted. directories 4, files 5\n/root/rec/power/exfat-segment-nodir/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 5
+  },
+  {
+   "acked": [],
+   "cut": 9,
+   "dropped": 2,
+   "errs": [
+    "log dir missing"
+   ],
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 47,
+   "dropped": 3,
+   "errs": [
+    "ACKED segment 7 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 6
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 25,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 3
+  },
+  {
+   "acked": [],
+   "cut": 10,
+   "dropped": 3,
+   "errs": [
+    "log dir missing"
+   ],
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 25,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 3 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 2
+  },
+  {
+   "acked": [],
+   "cut": 10,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "parts": 0,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [],
+   "cut": 8,
+   "dropped": 3,
+   "errs": [
+    "log dir missing"
+   ],
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 18,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 2 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 1
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 46,
+   "dropped": 3,
+   "errs": [
+    "ACKED segment 7 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 6
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 24,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /plainkeep/log/m1/0000000010-0000000012-4ea470ac.pkj.part: cluster 0xc is marked as free at 0x2061e0. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash0.img: corrupted. directories 4, files 3\n/root/rec/power/exfat-segment-nodir/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 3
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 30,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 4
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 57,
+   "dropped": 2,
+   "errs": [],
+   "fsck": " : 1.3.2\nERROR: /plainkeep/log/m1/0000000028-0000000030-67dde0cc.pkj.part: cluster 0x12 is marked as free at 0x2065a0. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash0.img: corrupted. directories 4, files 9\n/root/rec/power/exfat-segment-nodir/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 19,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 2 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 1
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 56,
+   "dropped": 1,
+   "errs": [],
+   "fsck": " : 1.3.2\nERROR: /plainkeep/log/m1/0000000028-0000000030-67dde0cc.pkj.part: cluster 0x12 is marked as free at 0x2065a0. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash2.img: corrupted. directories 4, files 9\n/root/rec/power/exfat-segment-nodir/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 52,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 8 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 7
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 68,
+   "dropped": 1,
+   "errs": [],
+   "fsck": ": 1.3.2\nERROR: /plainkeep/log/m1/0000000034-0000000036-b00124ed.pkj.part: cluster 0x14 is marked as free at 0x2066e0. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash1.img: corrupted. directories 4, files 11\n/root/rec/power/exfat-segment-nodir/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 11
+  },
+  {
+   "acked": [],
+   "cut": 10,
+   "dropped": 5,
+   "errs": [
+    "log dir missing"
+   ],
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 45,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000019-0000000021-de263ec9.pkj: torn:EIO2",
+    "ACKED segment 7 torn:EIO2"
+   ],
+   "fsck": "(y/N)? n\nERROR: /plainkeep/log/m1/0000000022-0000000024-878413fc.pkj.part: cluster 0x10 is marked as free at 0x206460. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash0.img: corrupted. directories 4, files 6\n/root/rec/power/exfat-segment-nodir/crash0.img: files corrupted 2, files fixed 0\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 6
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 62,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000028-0000000030-67dde0cc.pkj: torn:EIO2",
+    "ACKED segment 10 torn:EIO2"
+   ],
+   "fsck": "(y/N)? n\nERROR: /plainkeep/log/m1/0000000031-0000000033-1ed9699d.pkj.part: cluster 0x13 is marked as free at 0x206640. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash1.img: corrupted. directories 4, files 9\n/root/rec/power/exfat-segment-nodir/crash1.img: files corrupted 2, files fixed 0\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 51,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 8 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 7
+  },
+  {
+   "acked": [],
+   "cut": 8,
+   "dropped": 2,
+   "errs": [
+    "log dir missing"
+   ],
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 46,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000019-0000000021-de263ec9.pkj: torn:EIO2",
+    "ACKED segment 7 torn:EIO2"
+   ],
+   "fsck": "(y/N)? n\nERROR: /plainkeep/log/m1/0000000022-0000000024-878413fc.pkj.part: cluster 0x10 is marked as free at 0x206460. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash1.img: corrupted. directories 4, files 6\n/root/rec/power/exfat-segment-nodir/crash1.img: files corrupted 2, files fixed 0\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 6
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 31,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /plainkeep/log/m1/0000000013-0000000015-ec194dc8.pkj.part: cluster 0xd is marked as free at 0x206280. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash2.img: corrupted. directories 4, files 4\n/root/rec/power/exfat-segment-nodir/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 4
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 47,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000019-0000000021-de263ec9.pkj: torn:EIO2",
+    "ACKED segment 7 torn:EIO2"
+   ],
+   "fsck": "(y/N)? n\nERROR: /plainkeep/log/m1/0000000022-0000000024-878413fc.pkj.part: cluster 0x10 is marked as free at 0x206460. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash1.img: corrupted. directories 4, files 6\n/root/rec/power/exfat-segment-nodir/crash1.img: files corrupted 2, files fixed 0\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 6
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 29,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 4 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 3
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 14,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /plainkeep/log/m1/0000000004-0000000006-d129b8cf.pkj.part: cluster 0xa is marked as free at 0x2060a0. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash2.img: corrupted. directories 4, files 1\n/root/rec/power/exfat-segment-nodir/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 1
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 31,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 4 missing"
+   ],
+   "fsck": "/m1: unknown entry type 0xc1 at 0x206240. Delete (y/N)? n\nERROR: /plainkeep/log/m1: unknown entry type 0xc1 at 0x206260. Delete (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash1.img: corrupted. directories 4, files 3\n/root/rec/power/exfat-segment-nodir/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 3
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 62,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000028-0000000030-67dde0cc.pkj: torn:EIO2",
+    "ACKED segment 10 torn:EIO2"
+   ],
+   "fsck": "(y/N)? n\nERROR: /plainkeep/log/m1/0000000031-0000000033-1ed9699d.pkj.part: cluster 0x13 is marked as free at 0x206640. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash0.img: corrupted. directories 4, files 9\n/root/rec/power/exfat-segment-nodir/crash0.img: files corrupted 2, files fixed 0\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 47,
+   "dropped": 3,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000019-0000000021-de263ec9.pkj: torn:EIO2",
+    "ACKED segment 7 torn:EIO2"
+   ],
+   "fsck": "(y/N)? n\nERROR: /plainkeep/log/m1/0000000022-0000000024-878413fc.pkj.part: cluster 0x10 is marked as free at 0x206460. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash2.img: corrupted. directories 4, files 6\n/root/rec/power/exfat-segment-nodir/crash2.img: files corrupted 2, files fixed 0\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 6
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 36,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /plainkeep/log/m1/0000000016-0000000018-0df2e513.pkj.part: cluster 0xe is marked as free at 0x206320. Truncate (y/N)? n\n/root/rec/power/exfat-segment-nodir/crash1.img: corrupted. directories 4, files 5\n/root/rec/power/exfat-segment-nodir/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 5
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 31,
+   "dropped": 3,
+   "errs": [
+    "ACKED segment 4 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 3
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 15,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 1 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 45,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 7 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 6
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 41,
+   "dropped": 3,
+   "errs": [
+    "ACKED segment 6 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 5
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 68,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 11 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 10
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 46,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 7 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 6
+  }
+ ],
+ "scenario": "segment",
+ "secs": 2,
+ "states": {
+  "flush": 12,
+  "prefix": 40,
+  "subset": 100
+ },
+ "tag": "exfat-segment-nodir",
+ "total": 152,
+ "variant": "nodir"
+}

@@ -1,0 +1,29 @@
+{
+ "round": 109,
+ "mode": "A3",
+ "A": {
+  "finals": 12,
+  "finalsWhole": 12,
+  "finalsTorn": [],
+  "parts": 0,
+  "partsWhole": 0,
+  "partsTorn": [],
+  "maxGen": 85
+ },
+ "B": {
+  "finals": 0,
+  "finalsWhole": 0,
+  "finalsTorn": [],
+  "parts": 0,
+  "partsWhole": 0,
+  "partsTorn": [],
+  "maxGen": 0
+ },
+ "C3mb": {
+  "exists": false
+ },
+ "C8mb": {
+  "exists": false
+ },
+ "lastPhase": null
+}

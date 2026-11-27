@@ -1,0 +1,1729 @@
+{
+ "01 branch switch x5": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 1,
+   "records_or_paths_with_items": 10,
+   "kinds": {
+    "mass-absence(git-change)": 1
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 2,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 2,
+    "hashed": 1705,
+    "scan_deferred_index_lock": 31,
+    "scan_discarded_unstable": 1
+   }
+  },
+  "unguarded": {
+   "items": 61,
+   "records_or_paths_with_items": 39,
+   "kinds": {
+    "missing": 39,
+    "git-change": 13,
+    "mass-absence": 1,
+    "unparseable": 5,
+    "mass-absence(git-change)": 3
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 20,
+    "H1": 20,
+    "H2": 8
+   },
+   "contexts": 2,
+   "stats": {
+    "contexts_bootstrapped": 2,
+    "hashed": 2334,
+    "missing_cleared_by_return": 81,
+    "unparseable_seen": 5,
+    "scan_discarded_unstable": 7,
+    "scan_unguarded_mixed": 7
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 36,
+    "deferred": 31,
+    "discarded": 1
+   },
+   "u": {
+    "ok": 68
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "polls_during_checkout": [
+   7,
+   8,
+   7,
+   8,
+   7
+  ],
+  "delta": {
+   "items_guarded": 1,
+   "items_unguarded": 61,
+   "would_guarded": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   }
+  }
+ },
+ "01b branch rename": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 1,
+   "records_or_paths_with_items": 10,
+   "kinds": {
+    "mass-absence(git-change)": 1
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 3,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 3,
+    "hashed": 2155,
+    "scan_deferred_index_lock": 31,
+    "scan_discarded_unstable": 1
+   }
+  },
+  "unguarded": {
+   "items": 62,
+   "records_or_paths_with_items": 39,
+   "kinds": {
+    "missing": 39,
+    "git-change": 13,
+    "mass-absence": 1,
+    "unparseable": 5,
+    "mass-absence(git-change)": 4
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 20,
+    "H1": 20,
+    "H2": 8
+   },
+   "contexts": 3,
+   "stats": {
+    "contexts_bootstrapped": 3,
+    "hashed": 2784,
+    "missing_cleared_by_return": 89,
+    "unparseable_seen": 5,
+    "scan_discarded_unstable": 7,
+    "scan_unguarded_mixed": 7
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 36,
+    "deferred": 31,
+    "discarded": 1
+   },
+   "u": {
+    "ok": 68
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "context_changed": true,
+  "member_changed": true,
+  "delta": {
+   "items_guarded": 0,
+   "items_unguarded": 1,
+   "would_guarded": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   }
+  }
+ },
+ "02a reset --hard, staged new x3": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 3,
+   "records_or_paths_with_items": 3,
+   "kinds": {
+    "git-change": 3
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 3,
+    "H1": 3,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 1,
+    "hashed": 303,
+    "scan_deferred_index_lock": 4
+   }
+  },
+  "unguarded": {
+   "items": 3,
+   "records_or_paths_with_items": 3,
+   "kinds": {
+    "missing": 3
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 3,
+    "H1": 3,
+    "H2": 3
+   },
+   "contexts": 1,
+   "stats": {
+    "contexts_bootstrapped": 1,
+    "hashed": 303
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 30,
+    "deferred": 8,
+    "discarded": 1
+   },
+   "u": {
+    "ok": 39
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "HEAD_file_same, commit_same": [
+   true,
+   true
+  ],
+  "delta": {
+   "items_guarded": 3,
+   "items_unguarded": 3,
+   "would_guarded": {
+    "H0": 3,
+    "H1": 3,
+    "H2": 0
+   }
+  }
+ },
+ "02b rm x3 then reset --hard": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 6,
+   "records_or_paths_with_items": 6,
+   "kinds": {
+    "git-change": 3,
+    "missing": 3
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 6,
+    "H1": 6,
+    "H2": 3
+   },
+   "contexts": 1,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 1,
+    "hashed": 310,
+    "scan_deferred_index_lock": 8,
+    "missing_cleared_by_return": 3
+   }
+  },
+  "unguarded": {
+   "items": 6,
+   "records_or_paths_with_items": 6,
+   "kinds": {
+    "missing": 6
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 6,
+    "H1": 6,
+    "H2": 6
+   },
+   "contexts": 1,
+   "stats": {
+    "contexts_bootstrapped": 1,
+    "hashed": 310,
+    "missing_cleared_by_return": 3,
+    "scan_discarded_unstable": 1,
+    "scan_unguarded_mixed": 1
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 30,
+    "deferred": 8,
+    "discarded": 1
+   },
+   "u": {
+    "ok": 39
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "delta": {
+   "items_guarded": 3,
+   "items_unguarded": 3,
+   "would_guarded": {
+    "H0": 3,
+    "H1": 3,
+    "H2": 3
+   }
+  }
+ },
+ "02c reset --hard HEAD~1 (4 notes)": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 10,
+   "records_or_paths_with_items": 10,
+   "kinds": {
+    "git-change": 7,
+    "missing": 3
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 10,
+    "H1": 6,
+    "H2": 3
+   },
+   "contexts": 1,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 1,
+    "hashed": 314,
+    "scan_deferred_index_lock": 8,
+    "missing_cleared_by_return": 3,
+    "scan_discarded_unstable": 1
+   }
+  },
+  "unguarded": {
+   "items": 10,
+   "records_or_paths_with_items": 10,
+   "kinds": {
+    "missing": 6,
+    "git-change": 4
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 10,
+    "H1": 6,
+    "H2": 6
+   },
+   "contexts": 1,
+   "stats": {
+    "contexts_bootstrapped": 1,
+    "hashed": 314,
+    "missing_cleared_by_return": 3,
+    "scan_discarded_unstable": 2,
+    "scan_unguarded_mixed": 2
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 30,
+    "deferred": 8,
+    "discarded": 1
+   },
+   "u": {
+    "ok": 39
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "delta": {
+   "items_guarded": 4,
+   "items_unguarded": 4,
+   "would_guarded": {
+    "H0": 4,
+    "H1": 0,
+    "H2": 0
+   }
+  }
+ },
+ "03 checkout -- file x2, restore x1": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 0,
+   "records_or_paths_with_items": 0,
+   "kinds": {},
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 1,
+    "hashed": 306,
+    "scan_deferred_index_lock": 2
+   }
+  },
+  "unguarded": {
+   "items": 2,
+   "records_or_paths_with_items": 2,
+   "kinds": {
+    "unparseable": 2
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "contexts_bootstrapped": 1,
+    "hashed": 307,
+    "scan_discarded_unstable": 2,
+    "scan_unguarded_mixed": 2,
+    "unparseable_seen": 2
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 16,
+    "deferred": 2
+   },
+   "u": {
+    "ok": 18
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "inode_changed_by_checkout": 2,
+  "index_checksum_changed": true,
+  "delta": {
+   "items_guarded": 0,
+   "items_unguarded": 2,
+   "would_guarded": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   }
+  }
+ },
+ "04a stash / pop (tracked only)": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 4,
+   "records_or_paths_with_items": 2,
+   "kinds": {
+    "missing": 2,
+    "git-change": 2
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 4,
+    "H1": 4,
+    "H2": 2
+   },
+   "contexts": 1,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 1,
+    "hashed": 313,
+    "scan_deferred_index_lock": 1,
+    "missing_cleared_by_return": 2,
+    "scan_discarded_unstable": 1
+   }
+  },
+  "unguarded": {
+   "items": 4,
+   "records_or_paths_with_items": 2,
+   "kinds": {
+    "missing": 2,
+    "git-change": 2
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 4,
+    "H1": 4,
+    "H2": 2
+   },
+   "contexts": 1,
+   "stats": {
+    "contexts_bootstrapped": 1,
+    "hashed": 313,
+    "scan_discarded_unstable": 1,
+    "scan_unguarded_mixed": 1,
+    "missing_cleared_by_return": 2
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 33,
+    "deferred": 1,
+    "discarded": 3
+   },
+   "u": {
+    "ok": 37
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "items_after_stash": 2,
+  "delta": {
+   "items_guarded": 4,
+   "items_unguarded": 4,
+   "would_guarded": {
+    "H0": 4,
+    "H1": 4,
+    "H2": 2
+   }
+  }
+ },
+ "04b stash -u / pop (+untracked, +log segment)": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 8,
+   "records_or_paths_with_items": 4,
+   "kinds": {
+    "missing": 2,
+    "git-change": 6
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 8,
+    "H1": 8,
+    "H2": 2
+   },
+   "contexts": 1,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 1,
+    "hashed": 324,
+    "scan_deferred_index_lock": 1,
+    "missing_cleared_by_return": 6,
+    "scan_discarded_unstable": 3,
+    "own_segments_republished": 1
+   }
+  },
+  "unguarded": {
+   "items": 8,
+   "records_or_paths_with_items": 4,
+   "kinds": {
+    "missing": 4,
+    "git-change": 4
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 8,
+    "H1": 8,
+    "H2": 2
+   },
+   "contexts": 1,
+   "stats": {
+    "contexts_bootstrapped": 1,
+    "hashed": 323,
+    "scan_discarded_unstable": 2,
+    "scan_unguarded_mixed": 2,
+    "missing_cleared_by_return": 6
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 33,
+    "deferred": 1,
+    "discarded": 3
+   },
+   "u": {
+    "ok": 37
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "segment_republished_while_stashed": true,
+  "pop_rc": 128,
+  "pop_stderr": "plainkeep/log/mb-fd2db56e25/1-1-66f21964.pkj already exists, no checkout\nerror: could not restore untracked files from stash",
+  "stash_list_after": "stash@{0}: WIP on main: 0af205b init",
+  "delta": {
+   "items_guarded": 4,
+   "items_unguarded": 4,
+   "would_guarded": {
+    "H0": 4,
+    "H1": 4,
+    "H2": 0
+   }
+  }
+ },
+ "05a rebase, conflicts open": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 2,
+   "records_or_paths_with_items": 2,
+   "kinds": {
+    "unparseable": 1,
+    "conflict-markers-in-body": 1
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 2,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 2,
+    "hashed": 602,
+    "scan_discarded_unstable": 2,
+    "unparseable_seen": 1,
+    "body_markers_seen": 1
+   }
+  },
+  "unguarded": {
+   "items": 2,
+   "records_or_paths_with_items": 2,
+   "kinds": {
+    "unparseable": 1,
+    "conflict-markers-in-body": 1
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 2,
+   "stats": {
+    "contexts_bootstrapped": 2,
+    "hashed": 601,
+    "scan_discarded_unstable": 2,
+    "scan_unguarded_mixed": 2,
+    "unparseable_seen": 1,
+    "body_markers_seen": 1
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 17,
+    "discarded": 3,
+    "deferred": 1
+   },
+   "u": {
+    "ok": 21
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "rebase_rc": 1,
+  "conflicted": [
+   "notes/n051.md",
+   "ref/n050.md"
+  ],
+  "context_during": "detached:91fad0f560e",
+  "markers": [
+   "rebase-merge"
+  ],
+  "delta": {
+   "items_guarded": 2,
+   "items_unguarded": 2,
+   "would_guarded": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   }
+  }
+ },
+ "05b rebase resolved + continue": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 2,
+   "records_or_paths_with_items": 2,
+   "kinds": {
+    "unparseable": 1,
+    "conflict-markers-in-body": 1
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 2,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 2,
+    "hashed": 606,
+    "scan_discarded_unstable": 3,
+    "unparseable_seen": 1,
+    "body_markers_seen": 1,
+    "scan_deferred_index_lock": 1
+   }
+  },
+  "unguarded": {
+   "items": 2,
+   "records_or_paths_with_items": 2,
+   "kinds": {
+    "unparseable": 1,
+    "conflict-markers-in-body": 1
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 3,
+   "stats": {
+    "contexts_bootstrapped": 3,
+    "hashed": 905,
+    "scan_discarded_unstable": 4,
+    "scan_unguarded_mixed": 4,
+    "unparseable_seen": 1,
+    "body_markers_seen": 1
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 17,
+    "discarded": 3,
+    "deferred": 1
+   },
+   "u": {
+    "ok": 21
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "delta": {
+   "items_guarded": 0,
+   "items_unguarded": 0,
+   "would_guarded": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   }
+  }
+ },
+ "06a merge, conflicts open (incl modify/delete)": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 2,
+   "records_or_paths_with_items": 2,
+   "kinds": {
+    "conflict-markers-in-body": 1,
+    "unparseable": 1
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 1,
+    "hashed": 302,
+    "scan_deferred_index_lock": 2,
+    "body_markers_seen": 1,
+    "unparseable_seen": 1
+   }
+  },
+  "unguarded": {
+   "items": 2,
+   "records_or_paths_with_items": 2,
+   "kinds": {
+    "conflict-markers-in-body": 1,
+    "unparseable": 1
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "contexts_bootstrapped": 1,
+    "hashed": 302,
+    "scan_discarded_unstable": 3,
+    "scan_unguarded_mixed": 3,
+    "body_markers_seen": 1,
+    "unparseable_seen": 1
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 30,
+    "deferred": 5,
+    "discarded": 1
+   },
+   "u": {
+    "ok": 36
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "merge_rc": 1,
+  "status": "UU notes/n060.md\nUU proj/n061.md\nUD ref/n062.md",
+  "delta": {
+   "items_guarded": 2,
+   "items_unguarded": 2,
+   "would_guarded": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   }
+  }
+ },
+ "06b merge --abort": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 2,
+   "records_or_paths_with_items": 2,
+   "kinds": {
+    "conflict-markers-in-body": 1,
+    "unparseable": 1
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 1,
+    "hashed": 305,
+    "scan_deferred_index_lock": 3,
+    "body_markers_seen": 1,
+    "unparseable_seen": 1
+   }
+  },
+  "unguarded": {
+   "items": 2,
+   "records_or_paths_with_items": 2,
+   "kinds": {
+    "conflict-markers-in-body": 1,
+    "unparseable": 1
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "contexts_bootstrapped": 1,
+    "hashed": 305,
+    "scan_discarded_unstable": 5,
+    "scan_unguarded_mixed": 5,
+    "body_markers_seen": 1,
+    "unparseable_seen": 1
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 30,
+    "deferred": 5,
+    "discarded": 1
+   },
+   "u": {
+    "ok": 36
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "delta": {
+   "items_guarded": 0,
+   "items_unguarded": 0,
+   "would_guarded": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   }
+  }
+ },
+ "06c merge resolved (delete chosen)": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 3,
+   "records_or_paths_with_items": 3,
+   "kinds": {
+    "conflict-markers-in-body": 1,
+    "unparseable": 1,
+    "git-change": 1
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 1,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 1,
+    "hashed": 309,
+    "scan_deferred_index_lock": 5,
+    "body_markers_seen": 1,
+    "unparseable_seen": 2,
+    "scan_discarded_unstable": 1
+   }
+  },
+  "unguarded": {
+   "items": 3,
+   "records_or_paths_with_items": 3,
+   "kinds": {
+    "conflict-markers-in-body": 1,
+    "unparseable": 1,
+    "git-change": 1
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 1,
+    "H1": 1,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "contexts_bootstrapped": 1,
+    "hashed": 309,
+    "scan_discarded_unstable": 7,
+    "scan_unguarded_mixed": 7,
+    "body_markers_seen": 1,
+    "unparseable_seen": 2
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 30,
+    "deferred": 5,
+    "discarded": 1
+   },
+   "u": {
+    "ok": 36
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "delta": {
+   "items_guarded": 1,
+   "items_unguarded": 1,
+   "would_guarded": {
+    "H0": 1,
+    "H1": 0,
+    "H2": 0
+   }
+  }
+ },
+ "07 linked worktree": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 0,
+   "records_or_paths_with_items": 0,
+   "kinds": {},
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 2,
+   "stats": {}
+  },
+  "unguarded": {
+   "items": 0,
+   "records_or_paths_with_items": 0,
+   "kinds": {},
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 2,
+   "stats": {
+    "copied_state_set_aside": 1,
+    "contexts_bootstrapped": 1,
+    "hashed": 300
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 5
+   },
+   "u": {
+    "ok": 5
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "dotgit_is_file": true,
+  "naive_context": "no-git:no-HEAD",
+  "naive_hint": [
+   "err",
+   "no-HEAD"
+  ],
+  "ctx_home": {
+   "vault": {
+    "same_portable_id": false,
+    "main": "branch:main",
+    "wt": "branch:wtb",
+    "both_detached_same_key": false
+   },
+   "gitdir": {
+    "same_portable_id": false,
+    "main": "branch:main",
+    "wt": "branch:wtb",
+    "both_detached_same_key": false
+   },
+   "common": {
+    "same_portable_id": true,
+    "main": "branch:main",
+    "wt": "branch:wtb",
+    "both_detached_same_key": true
+   }
+  },
+  "after_worktree_move": {
+   "copied_state_set_aside": 1,
+   "contexts_bootstrapped": 1,
+   "hashed": 300
+  },
+  "delta": {
+   "items_guarded": 0,
+   "items_unguarded": 0,
+   "would_guarded": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   }
+  }
+ },
+ "08a git clean -fd / -fdx (ctx id in .plainkeep)": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 0,
+   "records_or_paths_with_items": 0,
+   "kinds": {},
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 2,
+    "hashed": 606
+   }
+  },
+  "unguarded": {
+   "items": 3,
+   "records_or_paths_with_items": 3,
+   "kinds": {
+    "missing": 3
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 3,
+    "H1": 3,
+    "H2": 3
+   },
+   "contexts": 2,
+   "stats": {
+    "contexts_bootstrapped": 2,
+    "hashed": 606,
+    "context_ids_created": 1,
+    "scan_discarded_unstable": 1,
+    "scan_unguarded_mixed": 1
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 19
+   },
+   "u": {
+    "ok": 19
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "vault: clean -fd items": 3,
+  "vault: items before clean -fdx": 3,
+  "vault: clean -fdx rc": 0,
+  "vault: clean -fdx stderr": "",
+  "vault: items right after clean -fdx": 0,
+  "vault: clean -fdx removed .plainkeep": false,
+  "vault: portable id survived -fdx": false,
+  "vault: contexts_bootstrapped": 2,
+  "delta": {
+   "items_guarded": 0,
+   "items_unguarded": 3,
+   "would_guarded": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   }
+  }
+ },
+ "08b git clean -fd / -fdx (ctx id in gitdir)": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 0,
+   "records_or_paths_with_items": 0,
+   "kinds": {},
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 2,
+    "hashed": 606
+   }
+  },
+  "unguarded": {
+   "items": 6,
+   "records_or_paths_with_items": 6,
+   "kinds": {
+    "missing": 6
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 6,
+    "H1": 6,
+    "H2": 6
+   },
+   "contexts": 1,
+   "stats": {
+    "contexts_bootstrapped": 1,
+    "hashed": 306
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 19
+   },
+   "u": {
+    "ok": 19
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "vault: clean -fd items": 3,
+  "vault: items before clean -fdx": 3,
+  "vault: clean -fdx rc": 0,
+  "vault: clean -fdx stderr": "",
+  "vault: items right after clean -fdx": 0,
+  "vault: clean -fdx removed .plainkeep": false,
+  "vault: portable id survived -fdx": false,
+  "vault: contexts_bootstrapped": 2,
+  "gitdir: clean -fd items": 3,
+  "gitdir: items before clean -fdx": 3,
+  "gitdir: clean -fdx rc": 1,
+  "gitdir: clean -fdx stderr": "warning: failed to remove .plainkeep/: Directory not empty",
+  "gitdir: items right after clean -fdx": 0,
+  "gitdir: clean -fdx removed .plainkeep": false,
+  "gitdir: portable id survived -fdx": true,
+  "gitdir: contexts_bootstrapped": 2,
+  "delta": {
+   "items_guarded": 0,
+   "items_unguarded": 6,
+   "would_guarded": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   }
+  }
+ },
+ "09a sparse-checkout set notes": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 2,
+   "records_or_paths_with_items": 200,
+   "kinds": {
+    "folder-gone": 2
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 1,
+    "hashed": 300,
+    "scan_deferred_index_lock": 4
+   }
+  },
+  "unguarded": {
+   "items": 4,
+   "records_or_paths_with_items": 200,
+   "kinds": {
+    "mass-absence": 2,
+    "folder-gone": 2
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "contexts_bootstrapped": 1,
+    "hashed": 300,
+    "scan_discarded_unstable": 1,
+    "scan_unguarded_mixed": 1
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 24,
+    "deferred": 8
+   },
+   "u": {
+    "ok": 32
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "notes_present": 100,
+  "skip_worktree_entries": 200,
+  "delta": {
+   "items_guarded": 2,
+   "items_unguarded": 4,
+   "would_guarded": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   }
+  }
+ },
+ "09b sparse-checkout disable": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 2,
+   "records_or_paths_with_items": 200,
+   "kinds": {
+    "folder-gone": 2
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 1,
+    "hashed": 500,
+    "scan_deferred_index_lock": 7,
+    "missing_cleared_by_return": 200
+   }
+  },
+  "unguarded": {
+   "items": 4,
+   "records_or_paths_with_items": 200,
+   "kinds": {
+    "mass-absence": 2,
+    "folder-gone": 2
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "contexts_bootstrapped": 1,
+    "hashed": 500,
+    "scan_discarded_unstable": 3,
+    "scan_unguarded_mixed": 3,
+    "missing_cleared_by_return": 200
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 24,
+    "deferred": 8
+   },
+   "u": {
+    "ok": 32
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "delta": {
+   "items_guarded": 0,
+   "items_unguarded": 0,
+   "would_guarded": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   }
+  }
+ },
+ "09c sparse non-cone, 5 files": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 7,
+   "records_or_paths_with_items": 205,
+   "kinds": {
+    "folder-gone": 2,
+    "git-change": 5
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 5,
+    "H1": 5,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 1,
+    "hashed": 500,
+    "scan_deferred_index_lock": 8,
+    "missing_cleared_by_return": 200
+   }
+  },
+  "unguarded": {
+   "items": 9,
+   "records_or_paths_with_items": 205,
+   "kinds": {
+    "mass-absence": 2,
+    "folder-gone": 2,
+    "git-change": 5
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 5,
+    "H1": 5,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "contexts_bootstrapped": 1,
+    "hashed": 500,
+    "scan_discarded_unstable": 4,
+    "scan_unguarded_mixed": 4,
+    "missing_cleared_by_return": 200
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 24,
+    "deferred": 8
+   },
+   "u": {
+    "ok": 32
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "delta": {
+   "items_guarded": 5,
+   "items_unguarded": 5,
+   "would_guarded": {
+    "H0": 5,
+    "H1": 5,
+    "H2": 0
+   }
+  }
+ },
+ "10a B pulls 4 git-rm, 3 edits, 2 git-mv": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 4,
+   "records_or_paths_with_items": 4,
+   "kinds": {
+    "git-change": 4
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 4,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 1,
+    "hashed": 305,
+    "moves_by_id": 2
+   }
+  },
+  "unguarded": {
+   "items": 6,
+   "records_or_paths_with_items": 6,
+   "kinds": {
+    "unparseable": 1,
+    "git-change": 5
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 4,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "contexts_bootstrapped": 1,
+    "hashed": 306,
+    "scan_discarded_unstable": 1,
+    "scan_unguarded_mixed": 1,
+    "unparseable_seen": 1,
+    "moves_by_id": 2,
+    "missing_cleared_by_return": 1
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 53,
+    "deferred": 2
+   },
+   "u": {
+    "ok": 55
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "B_portable_id_differs": true,
+  "delta": {
+   "items_guarded": 4,
+   "items_unguarded": 6,
+   "would_guarded": {
+    "H0": 4,
+    "H1": 0,
+    "H2": 0
+   }
+  }
+ },
+ "10b B pulls an engine delete (intent in log)": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 4,
+   "records_or_paths_with_items": 4,
+   "kinds": {
+    "git-change": 4
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 4,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 1,
+    "hashed": 305,
+    "moves_by_id": 2,
+    "scan_deferred_index_lock": 1,
+    "absence_explained_by_tombstone": 1
+   }
+  },
+  "unguarded": {
+   "items": 6,
+   "records_or_paths_with_items": 6,
+   "kinds": {
+    "unparseable": 1,
+    "git-change": 5
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 4,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "contexts_bootstrapped": 1,
+    "hashed": 306,
+    "scan_discarded_unstable": 2,
+    "scan_unguarded_mixed": 2,
+    "unparseable_seen": 1,
+    "moves_by_id": 2,
+    "missing_cleared_by_return": 1,
+    "absence_explained_by_tombstone": 1
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 53,
+    "deferred": 2
+   },
+   "u": {
+    "ok": 55
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "new_items_on_B": 0,
+  "delta": {
+   "items_guarded": 0,
+   "items_unguarded": 0,
+   "would_guarded": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   }
+  }
+ },
+ "10c B pull conflicts (header)": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 5,
+   "records_or_paths_with_items": 5,
+   "kinds": {
+    "git-change": 4,
+    "unparseable": 1
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 4,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 1,
+    "hashed": 307,
+    "moves_by_id": 2,
+    "scan_deferred_index_lock": 2,
+    "absence_explained_by_tombstone": 1,
+    "unparseable_seen": 1
+   }
+  },
+  "unguarded": {
+   "items": 7,
+   "records_or_paths_with_items": 7,
+   "kinds": {
+    "unparseable": 2,
+    "git-change": 5
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 0,
+   "would_delete_managed": {
+    "H0": 4,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "contexts_bootstrapped": 1,
+    "hashed": 308,
+    "scan_discarded_unstable": 4,
+    "scan_unguarded_mixed": 4,
+    "unparseable_seen": 2,
+    "moves_by_id": 2,
+    "missing_cleared_by_return": 1,
+    "absence_explained_by_tombstone": 1
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 53,
+    "deferred": 2
+   },
+   "u": {
+    "ok": 55
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "pull_rc": 1,
+  "delta": {
+   "items_guarded": 1,
+   "items_unguarded": 1,
+   "would_guarded": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   }
+  }
+ },
+ "10d A reset --hard HEAD~3 (own segment rolled back)": {
+  "bytes_rewritten_by_scans": 0,
+  "mtimes_touched_by_scans": 0,
+  "guarded": {
+   "items": 5,
+   "records_or_paths_with_items": 5,
+   "kinds": {
+    "git-change": 4,
+    "deleted-record-came-back": 1
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 1,
+   "would_delete_managed": {
+    "H0": 4,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "context_ids_created": 1,
+    "contexts_bootstrapped": 1,
+    "hashed": 312,
+    "moves_by_inode": 2,
+    "absence_explained_by_tombstone": 1,
+    "scan_discarded_unstable": 2,
+    "suspect_bytes_held": 6,
+    "own_segments_republished": 1
+   }
+  },
+  "unguarded": {
+   "items": 5,
+   "records_or_paths_with_items": 5,
+   "kinds": {
+    "git-change": 4,
+    "deleted-record-came-back": 1
+   },
+   "observed_delete_ops": 0,
+   "absences_without_item": 0,
+   "index_vs_rebuild_mismatch": 1,
+   "would_delete_managed": {
+    "H0": 4,
+    "H1": 0,
+    "H2": 0
+   },
+   "contexts": 1,
+   "stats": {
+    "contexts_bootstrapped": 1,
+    "hashed": 309,
+    "moves_by_inode": 2,
+    "absence_explained_by_tombstone": 1,
+    "scan_discarded_unstable": 2,
+    "scan_unguarded_mixed": 2,
+    "suspect_bytes_held": 7
+   }
+  },
+  "scan_outcomes": {
+   "g": {
+    "ok": 25,
+    "discarded": 2
+   },
+   "u": {
+    "ok": 27
+   }
+  },
+  "ids_reassigned_on_disk": 0,
+  "A_status_after": "?? plainkeep/log/",
+  "delta": {
+   "items_guarded": 1,
+   "items_unguarded": 1,
+   "would_guarded": {
+    "H0": 0,
+    "H1": 0,
+    "H2": 0
+   }
+  }
+ }
+}

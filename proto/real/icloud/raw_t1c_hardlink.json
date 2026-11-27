@@ -1,0 +1,53 @@
+{
+  "before": {
+    "b": {
+      "ino": 515538580,
+      "dev": 16777232,
+      "size": 11,
+      "blocks": 8,
+      "mtime_ns": 1795806098533480882,
+      "ctime_ns": 1795806116269823566,
+      "flags": "0x40",
+      "dataless": false,
+      "nlink": 2
+    },
+    "d": {
+      "ino": 515538580,
+      "dev": 16777232,
+      "size": 11,
+      "blocks": 8,
+      "mtime_ns": 1795806098533480882,
+      "ctime_ns": 1795806116269823566,
+      "flags": "0x40",
+      "dataless": false,
+      "nlink": 2
+    }
+  },
+  "evict_d": [
+    false,
+    "The plug-in returned an error."
+  ],
+  "after_evict_d": {
+    "b": false,
+    "d": false,
+    "nlink": 2
+  },
+  "evict_b": [
+    false,
+    "The plug-in returned an error."
+  ],
+  "after_evict_b": {
+    "b": false,
+    "d": false,
+    "nlink": 2,
+    "ino_same": true
+  },
+  "read": {
+    "b": "A-original\n",
+    "d": "A-original\n"
+  },
+  "after_read": {
+    "ino_same": true,
+    "nlink": 2
+  }
+}

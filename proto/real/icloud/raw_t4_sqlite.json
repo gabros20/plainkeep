@@ -1,0 +1,947 @@
+{
+  "wal_txns": 98,
+  "wal_evict_open": {
+    "": [
+      false,
+      "The file couldn\u2019t be locked."
+    ],
+    "-wal": [
+      false,
+      "The file couldn\u2019t be saved."
+    ],
+    "-shm": [
+      false,
+      "The file couldn\u2019t be saved."
+    ]
+  },
+  "wal_rowcount_after_evict_attempt": 98,
+  "wal_integrity_live": "ok",
+  "wal_log": {
+    "wal.db": [
+      [
+        0.18,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 4096
+        }
+      ],
+      [
+        4.81,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": true,
+          "uploading": false,
+          "excluded": false,
+          "size": 4096
+        }
+      ]
+    ],
+    "wal.db-wal": [
+      [
+        0.19,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 12392
+        }
+      ],
+      [
+        0.5,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 20632
+        }
+      ],
+      [
+        0.82,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 28872
+        }
+      ],
+      [
+        1.12,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 32992
+        }
+      ],
+      [
+        1.43,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 41232
+        }
+      ],
+      [
+        1.72,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 57712
+        }
+      ],
+      [
+        2.0,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 61832
+        }
+      ],
+      [
+        2.3,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 70072
+        }
+      ],
+      [
+        2.59,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 74192
+        }
+      ],
+      [
+        2.88,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 82432
+        }
+      ],
+      [
+        3.18,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 86552
+        }
+      ],
+      [
+        3.46,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 103032
+        }
+      ],
+      [
+        3.92,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 107152
+        }
+      ],
+      [
+        4.23,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 111272
+        }
+      ],
+      [
+        4.53,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 119512
+        }
+      ],
+      [
+        4.82,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 123632
+        }
+      ],
+      [
+        5.11,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 127752
+        }
+      ],
+      [
+        5.43,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 144232
+        }
+      ],
+      [
+        5.73,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 148352
+        }
+      ],
+      [
+        6.04,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 156592
+        }
+      ],
+      [
+        6.36,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 164832
+        }
+      ],
+      [
+        6.65,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 168952
+        }
+      ],
+      [
+        6.93,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 181312
+        }
+      ],
+      [
+        7.23,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 189552
+        }
+      ],
+      [
+        7.51,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 193672
+        }
+      ],
+      [
+        7.8,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 201912
+        }
+      ],
+      [
+        8.08,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 206032
+        }
+      ],
+      [
+        8.36,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 210152
+        }
+      ],
+      [
+        8.64,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 226632
+        }
+      ],
+      [
+        8.94,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 230752
+        }
+      ],
+      [
+        9.26,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 238992
+        }
+      ],
+      [
+        9.57,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 243112
+        }
+      ],
+      [
+        9.85,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 251352
+        }
+      ],
+      [
+        10.16,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 263712
+        }
+      ],
+      [
+        10.46,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 271952
+        }
+      ],
+      [
+        10.76,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 276072
+        }
+      ],
+      [
+        11.05,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 284312
+        }
+      ],
+      [
+        11.33,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 288432
+        }
+      ],
+      [
+        11.64,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 304912
+        }
+      ],
+      [
+        11.94,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 309032
+        }
+      ],
+      [
+        12.23,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 313152
+        }
+      ],
+      [
+        12.52,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 321392
+        }
+      ],
+      [
+        12.8,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 325512
+        }
+      ],
+      [
+        13.09,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 333752
+        }
+      ],
+      [
+        13.38,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 346112
+        }
+      ],
+      [
+        13.67,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 350232
+        }
+      ],
+      [
+        13.95,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 358472
+        }
+      ],
+      [
+        14.24,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 362592
+        }
+      ],
+      [
+        14.53,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 370832
+        }
+      ],
+      [
+        14.82,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 374952
+        }
+      ],
+      [
+        15.1,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 391432
+        }
+      ],
+      [
+        15.39,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 395552
+        }
+      ],
+      [
+        15.67,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 399672
+        }
+      ],
+      [
+        15.95,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 407912
+        }
+      ],
+      [
+        16.24,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 412032
+        }
+      ],
+      [
+        16.52,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 428512
+        }
+      ],
+      [
+        16.81,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 432632
+        }
+      ],
+      [
+        17.1,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 436752
+        }
+      ],
+      [
+        17.38,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 444992
+        }
+      ],
+      [
+        17.68,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 449112
+        }
+      ],
+      [
+        17.96,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 457352
+        }
+      ],
+      [
+        18.24,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 469712
+        }
+      ],
+      [
+        18.53,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 473832
+        }
+      ],
+      [
+        18.81,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 482072
+        }
+      ],
+      [
+        19.1,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 486192
+        }
+      ],
+      [
+        19.38,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 494432
+        }
+      ],
+      [
+        19.66,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 498552
+        }
+      ],
+      [
+        19.94,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 510912
+        }
+      ],
+      [
+        20.22,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 515032
+        }
+      ]
+    ],
+    "wal.db-shm": [
+      [
+        0.21,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 32768
+        }
+      ],
+      [
+        4.84,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": true,
+          "uploading": false,
+          "excluded": false,
+          "size": 32768
+        }
+      ]
+    ]
+  },
+  "wal_files_after_close": [
+    "wal.db"
+  ],
+  "rb_main_modified_before_commit": true,
+  "rb_journal_exists_mid": true,
+  "rb_mid_state": {
+    "main": {
+      "ubiq": true,
+      "uploaded": true,
+      "uploading": false,
+      "upload_err": null,
+      "dl_status": "NSURLUbiquitousItemDownloadingStatusCurrent",
+      "downloading": false,
+      "conflicts": false,
+      "excluded": false,
+      "file_res_id": "b'\\xcf\\x00\\xbc\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+      "file_id": 515637455
+    },
+    "journal": {
+      "ubiq": true,
+      "uploaded": true,
+      "uploading": false,
+      "upload_err": null,
+      "dl_status": "NSURLUbiquitousItemDownloadingStatusCurrent",
+      "downloading": false,
+      "conflicts": false,
+      "excluded": false,
+      "file_res_id": "b'#\\x01\\xbc\\x1e\\x00\\x00\\x00\\x00gEd\\x00\\x",
+      "file_id": 515637539
+    }
+  },
+  "rb_log": {
+    "rb.db": [
+      [
+        0.01,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": true,
+          "uploading": false,
+          "excluded": false,
+          "size": 192512
+        }
+      ]
+    ],
+    "rb.db-journal": [
+      [
+        0.02,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": false,
+          "excluded": false,
+          "size": 192024
+        }
+      ],
+      [
+        0.29,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": false,
+          "uploading": true,
+          "excluded": false,
+          "size": 192024
+        }
+      ],
+      [
+        7.44,
+        {
+          "exists": true,
+          "ubiq": true,
+          "uploaded": true,
+          "uploading": false,
+          "excluded": false,
+          "size": 192024
+        }
+      ],
+      [
+        20.04,
+        {
+          "exists": false,
+          "ubiq": null,
+          "uploaded": null,
+          "uploading": null,
+          "excluded": null,
+          "size": null
+        }
+      ]
+    ]
+  },
+  "server_readback": {
+    "rb.db": {
+      "evict": [
+        true,
+        null
+      ],
+      "bytes": 192512
+    },
+    "wal.db": {
+      "evict": [
+        true,
+        null
+      ],
+      "bytes": 61440
+    }
+  },
+  "wal_reopen": {
+    "rows": 98,
+    "integrity": "ok"
+  },
+  "brctl": {
+    "rc": 0,
+    "total_lines": 4,
+    "test_lines": []
+  }
+}

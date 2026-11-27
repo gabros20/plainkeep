@@ -1,0 +1,12 @@
+== held-descriptor grid: retention 0.5 s, sweep every 20 ms, editor keeps fd 300 ms after writing; cell = lost/6 ==
+   op             gate             0ms     10ms     50ms    250ms    600ms   1000ms   2000ms   candidates
+   replace-exch   as-written        0        0        0        0        6        6        6   24
+   replace-exch   amended           0        0        0        0        0        0        0   42
+   replace-noexch as-written        0        0        0        0        6        6        6   24
+   replace-noexch amended           0        0        0        0        0        0        0   42
+   remove         as-written        0        0        0        0        6        6        6   24
+   remove         amended           0        0        0        0        0        0        0   42
+   relocation     as-written        0        0        0        0        6        6        6   24
+   relocation     amended           0        0        0        0        0        0        0   42
+== open-descriptor check: proc_listpidspath 96.7 ms per custody file; one open_inodes() pass 10.2 ms per sweep for any number of files (2006 open vnodes; 749 processes, 240 not inspectable by this user) ==
+== test_heldfd: PASS  (132 s) ==

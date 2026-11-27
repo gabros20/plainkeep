@@ -1,0 +1,1821 @@
+{
+ "summary": {
+  "PKF-ambiguous/Obsidian-picks-a-candidate": 17,
+  "agree": 38,
+  "PKF-missing/Obsidian-resolves": 4,
+  "PKF-resolves/Obsidian-unresolved": 8,
+  "agree-missing": 3
+ },
+ "rows": [
+  {
+   "source": "links/t1/a/s.md",
+   "kind": "wikilink",
+   "text": "dup1",
+   "codepoints": null,
+   "obsidian_link": "dup1",
+   "obsidian_dest": "links/t1/a/dup1.md",
+   "pkf": {
+    "status": "ambiguous",
+    "target": null,
+    "candidates": [
+     "links/t1/a/dup1.md",
+     "links/t1/b/dup1.md"
+    ],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-ambiguous/Obsidian-picks-a-candidate"
+  },
+  {
+   "source": "links/t1/a/s.md",
+   "kind": "wikilink",
+   "text": "./dup1",
+   "codepoints": null,
+   "obsidian_link": "./dup1",
+   "obsidian_dest": "links/t1/a/dup1.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/t1/a/dup1.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/t1/a/s.md",
+   "kind": "link",
+   "text": "dup1.md",
+   "codepoints": null,
+   "obsidian_link": "dup1.md",
+   "obsidian_dest": "links/t1/a/dup1.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/t1/a/dup1.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/t1/b/s.md",
+   "kind": "wikilink",
+   "text": "dup1",
+   "codepoints": null,
+   "obsidian_link": "dup1",
+   "obsidian_dest": "links/t1/b/dup1.md",
+   "pkf": {
+    "status": "ambiguous",
+    "target": null,
+    "candidates": [
+     "links/t1/a/dup1.md",
+     "links/t1/b/dup1.md"
+    ],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-ambiguous/Obsidian-picks-a-candidate"
+  },
+  {
+   "source": "links/t1/b/s.md",
+   "kind": "wikilink",
+   "text": "../a/dup1",
+   "codepoints": null,
+   "obsidian_link": "../a/dup1",
+   "obsidian_dest": "links/t1/a/dup1.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/t1/a/dup1.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/t1/b/s.md",
+   "kind": "link",
+   "text": "../a/dup1.md",
+   "codepoints": null,
+   "obsidian_link": "../a/dup1.md",
+   "obsidian_dest": "links/t1/a/dup1.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/t1/a/dup1.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/t1/c/s.md",
+   "kind": "wikilink",
+   "text": "dup1",
+   "codepoints": null,
+   "obsidian_link": "dup1",
+   "obsidian_dest": "links/t1/a/dup1.md",
+   "pkf": {
+    "status": "ambiguous",
+    "target": null,
+    "candidates": [
+     "links/t1/a/dup1.md",
+     "links/t1/b/dup1.md"
+    ],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-ambiguous/Obsidian-picks-a-candidate"
+  },
+  {
+   "source": "links/t1/c/s.md",
+   "kind": "wikilink",
+   "text": "/links/t1/a/dup1",
+   "codepoints": null,
+   "obsidian_link": "/links/t1/a/dup1",
+   "obsidian_dest": "links/t1/a/dup1.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/t1/a/dup1.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/t1/c/s.md",
+   "kind": "wikilink",
+   "text": "b/dup1",
+   "codepoints": null,
+   "obsidian_link": "b/dup1",
+   "obsidian_dest": "links/t1/b/dup1.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/t1/b/dup1.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/t1/c/s.md",
+   "kind": "wikilink",
+   "text": "../../t4/dup4",
+   "codepoints": null,
+   "obsidian_link": "../../t4/dup4",
+   "obsidian_dest": "links/t4/dup4.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/t4/dup4.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/t1/c/s.md",
+   "kind": "link",
+   "text": "dup1.md",
+   "codepoints": null,
+   "obsidian_link": "dup1.md",
+   "obsidian_dest": "links/t1/a/dup1.md",
+   "pkf": {
+    "status": "missing",
+    "target": null,
+    "candidates": [],
+    "reason": "no-such-path",
+    "warnings": []
+   },
+   "verdict": "PKF-missing/Obsidian-resolves"
+  },
+  {
+   "source": "links/t1/c/s.md",
+   "kind": "link",
+   "text": "/links/t1/a/dup1.md",
+   "codepoints": null,
+   "obsidian_link": "/links/t1/a/dup1.md",
+   "obsidian_dest": "links/t1/a/dup1.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/t1/a/dup1.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/t1/c/s.md",
+   "kind": "link",
+   "text": "../b/dup1.md",
+   "codepoints": null,
+   "obsidian_link": "../b/dup1.md",
+   "obsidian_dest": "links/t1/b/dup1.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/t1/b/dup1.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/t1/s.md",
+   "kind": "wikilink",
+   "text": "dup1",
+   "codepoints": null,
+   "obsidian_link": "dup1",
+   "obsidian_dest": "links/t1/a/dup1.md",
+   "pkf": {
+    "status": "ambiguous",
+    "target": null,
+    "candidates": [
+     "links/t1/a/dup1.md",
+     "links/t1/b/dup1.md"
+    ],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-ambiguous/Obsidian-picks-a-candidate"
+  },
+  {
+   "source": "links/t1/s.md",
+   "kind": "wikilink",
+   "text": "./a/dup1",
+   "codepoints": null,
+   "obsidian_link": "./a/dup1",
+   "obsidian_dest": "links/t1/a/dup1.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/t1/a/dup1.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/t1/s.md",
+   "kind": "wikilink",
+   "text": "../t1/b/dup1",
+   "codepoints": null,
+   "obsidian_link": "../t1/b/dup1",
+   "obsidian_dest": "links/t1/b/dup1.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/t1/b/dup1.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "s-root-t1.md",
+   "kind": "wikilink",
+   "text": "dup1",
+   "codepoints": null,
+   "obsidian_link": "dup1",
+   "obsidian_dest": "links/t1/a/dup1.md",
+   "pkf": {
+    "status": "ambiguous",
+    "target": null,
+    "candidates": [
+     "links/t1/a/dup1.md",
+     "links/t1/b/dup1.md"
+    ],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-ambiguous/Obsidian-picks-a-candidate"
+  },
+  {
+   "source": "s-root-t1.md",
+   "kind": "wikilink",
+   "text": "../dup1",
+   "codepoints": null,
+   "obsidian_link": "../dup1",
+   "obsidian_dest": "links/t1/a/dup1.md",
+   "pkf": {
+    "status": "missing",
+    "target": null,
+    "candidates": [],
+    "reason": "outside-vault",
+    "warnings": []
+   },
+   "verdict": "PKF-missing/Obsidian-resolves"
+  },
+  {
+   "source": "s-root-t1.md",
+   "kind": "wikilink",
+   "text": "dup1.md",
+   "codepoints": null,
+   "obsidian_link": "dup1.md",
+   "obsidian_dest": "links/t1/a/dup1.md",
+   "pkf": {
+    "status": "ambiguous",
+    "target": null,
+    "candidates": [
+     "links/t1/a/dup1.md",
+     "links/t1/b/dup1.md"
+    ],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-ambiguous/Obsidian-picks-a-candidate"
+  },
+  {
+   "source": "links/t2/s.md",
+   "kind": "wikilink",
+   "text": "dup2",
+   "codepoints": null,
+   "obsidian_link": "dup2",
+   "obsidian_dest": "links/t2/z/dup2.md",
+   "pkf": {
+    "status": "ambiguous",
+    "target": null,
+    "candidates": [
+     "links/t2/deep/er/dup2.md",
+     "links/t2/z/dup2.md"
+    ],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-ambiguous/Obsidian-picks-a-candidate"
+  },
+  {
+   "source": "links/t2/deep/s.md",
+   "kind": "wikilink",
+   "text": "dup2",
+   "codepoints": null,
+   "obsidian_link": "dup2",
+   "obsidian_dest": "links/t2/deep/er/dup2.md",
+   "pkf": {
+    "status": "ambiguous",
+    "target": null,
+    "candidates": [
+     "links/t2/deep/er/dup2.md",
+     "links/t2/z/dup2.md"
+    ],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-ambiguous/Obsidian-picks-a-candidate"
+  },
+  {
+   "source": "links/t3/s.md",
+   "kind": "wikilink",
+   "text": "dup3",
+   "codepoints": null,
+   "obsidian_link": "dup3",
+   "obsidian_dest": "links/t3/aa/dup3.md",
+   "pkf": {
+    "status": "ambiguous",
+    "target": null,
+    "candidates": [
+     "links/t3/aa/dup3.md",
+     "links/t3/zz/dup3.md"
+    ],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-ambiguous/Obsidian-picks-a-candidate"
+  },
+  {
+   "source": "links/t3b/s.md",
+   "kind": "wikilink",
+   "text": "dup3b",
+   "codepoints": null,
+   "obsidian_link": "dup3b",
+   "obsidian_dest": "links/t3b/aa/dup3b.md",
+   "pkf": {
+    "status": "ambiguous",
+    "target": null,
+    "candidates": [
+     "links/t3b/aa/dup3b.md",
+     "links/t3b/zz/dup3b.md"
+    ],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-ambiguous/Obsidian-picks-a-candidate"
+  },
+  {
+   "source": "links/t4/s.md",
+   "kind": "wikilink",
+   "text": "dup4",
+   "codepoints": null,
+   "obsidian_link": "dup4",
+   "obsidian_dest": "dup4.md",
+   "pkf": {
+    "status": "ambiguous",
+    "target": null,
+    "candidates": [
+     "dup4.md",
+     "links/t4/dup4.md"
+    ],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-ambiguous/Obsidian-picks-a-candidate"
+  },
+  {
+   "source": "links/t4/s.md",
+   "kind": "wikilink",
+   "text": "/dup4",
+   "codepoints": null,
+   "obsidian_link": "/dup4",
+   "obsidian_dest": "dup4.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "dup4.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/t4/x/s.md",
+   "kind": "wikilink",
+   "text": "dup4",
+   "codepoints": null,
+   "obsidian_link": "dup4",
+   "obsidian_dest": "dup4.md",
+   "pkf": {
+    "status": "ambiguous",
+    "target": null,
+    "candidates": [
+     "dup4.md",
+     "links/t4/dup4.md"
+    ],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-ambiguous/Obsidian-picks-a-candidate"
+  },
+  {
+   "source": "links/t4/x/s.md",
+   "kind": "wikilink",
+   "text": "../dup4",
+   "codepoints": null,
+   "obsidian_link": "../dup4",
+   "obsidian_dest": "links/t4/dup4.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/t4/dup4.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "Straße",
+   "codepoints": [
+    "0x53",
+    "0x74",
+    "0x72",
+    "0x61",
+    "0xdf",
+    "0x65"
+   ],
+   "obsidian_link": "Straße",
+   "obsidian_dest": "links/case/Straße.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/Straße.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "straße",
+   "codepoints": [
+    "0x73",
+    "0x74",
+    "0x72",
+    "0x61",
+    "0xdf",
+    "0x65"
+   ],
+   "obsidian_link": "straße",
+   "obsidian_dest": "links/case/Straße.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/Straße.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "STRASSE",
+   "codepoints": null,
+   "obsidian_link": "STRASSE",
+   "obsidian_dest": null,
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/Straße.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-resolves/Obsidian-unresolved"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "strasse",
+   "codepoints": null,
+   "obsidian_link": "strasse",
+   "obsidian_dest": null,
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/Straße.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-resolves/Obsidian-unresolved"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "İstanbul",
+   "codepoints": [
+    "0x130",
+    "0x73",
+    "0x74",
+    "0x61",
+    "0x6e",
+    "0x62",
+    "0x75",
+    "0x6c"
+   ],
+   "obsidian_link": "İstanbul",
+   "obsidian_dest": "links/case/İstanbul.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/İstanbul.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "istanbul",
+   "codepoints": null,
+   "obsidian_link": "istanbul",
+   "obsidian_dest": null,
+   "pkf": {
+    "status": "missing",
+    "target": null,
+    "candidates": [],
+    "reason": "no-such-name",
+    "warnings": []
+   },
+   "verdict": "agree-missing"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "i̇stanbul",
+   "codepoints": [
+    "0x69",
+    "0x307",
+    "0x73",
+    "0x74",
+    "0x61",
+    "0x6e",
+    "0x62",
+    "0x75",
+    "0x6c"
+   ],
+   "obsidian_link": "i̇stanbul",
+   "obsidian_dest": "links/case/İstanbul.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/İstanbul.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "İSTANBUL",
+   "codepoints": [
+    "0x130",
+    "0x53",
+    "0x54",
+    "0x41",
+    "0x4e",
+    "0x42",
+    "0x55",
+    "0x4c"
+   ],
+   "obsidian_link": "İSTANBUL",
+   "obsidian_dest": "links/case/İstanbul.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/İstanbul.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "ırmak",
+   "codepoints": [
+    "0x131",
+    "0x72",
+    "0x6d",
+    "0x61",
+    "0x6b"
+   ],
+   "obsidian_link": "ırmak",
+   "obsidian_dest": "links/case/ırmak.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/ırmak.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "Irmak",
+   "codepoints": null,
+   "obsidian_link": "Irmak",
+   "obsidian_dest": null,
+   "pkf": {
+    "status": "missing",
+    "target": null,
+    "candidates": [],
+    "reason": "no-such-name",
+    "warnings": []
+   },
+   "verdict": "agree-missing"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "IRMAK",
+   "codepoints": null,
+   "obsidian_link": "IRMAK",
+   "obsidian_dest": null,
+   "pkf": {
+    "status": "missing",
+    "target": null,
+    "candidates": [],
+    "reason": "no-such-name",
+    "warnings": []
+   },
+   "verdict": "agree-missing"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "ΟΔΟΣ",
+   "codepoints": [
+    "0x39f",
+    "0x394",
+    "0x39f",
+    "0x3a3"
+   ],
+   "obsidian_link": "ΟΔΟΣ",
+   "obsidian_dest": "links/case/ΟΔΟΣ.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/ΟΔΟΣ.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "οδος",
+   "codepoints": [
+    "0x3bf",
+    "0x3b4",
+    "0x3bf",
+    "0x3c2"
+   ],
+   "obsidian_link": "οδος",
+   "obsidian_dest": null,
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/ΟΔΟΣ.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-resolves/Obsidian-unresolved"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "οδοσ",
+   "codepoints": [
+    "0x3bf",
+    "0x3b4",
+    "0x3bf",
+    "0x3c3"
+   ],
+   "obsidian_link": "οδοσ",
+   "obsidian_dest": "links/case/ΟΔΟΣ.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/ΟΔΟΣ.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "Οδος",
+   "codepoints": [
+    "0x39f",
+    "0x3b4",
+    "0x3bf",
+    "0x3c2"
+   ],
+   "obsidian_link": "Οδος",
+   "obsidian_dest": null,
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/ΟΔΟΣ.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-resolves/Obsidian-unresolved"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "ﬁlename",
+   "codepoints": [
+    "0xfb01",
+    "0x6c",
+    "0x65",
+    "0x6e",
+    "0x61",
+    "0x6d",
+    "0x65"
+   ],
+   "obsidian_link": "ﬁlename",
+   "obsidian_dest": "links/case/ﬁlename.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/ﬁlename.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "filename",
+   "codepoints": null,
+   "obsidian_link": "filename",
+   "obsidian_dest": null,
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/ﬁlename.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-resolves/Obsidian-unresolved"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "FILENAME",
+   "codepoints": null,
+   "obsidian_link": "FILENAME",
+   "obsidian_dest": null,
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/ﬁlename.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-resolves/Obsidian-unresolved"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "ẞig",
+   "codepoints": [
+    "0x1e9e",
+    "0x69",
+    "0x67"
+   ],
+   "obsidian_link": "ẞig",
+   "obsidian_dest": "links/case/ẞig.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/ẞig.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "ßig",
+   "codepoints": [
+    "0xdf",
+    "0x69",
+    "0x67"
+   ],
+   "obsidian_link": "ßig",
+   "obsidian_dest": "links/case/ẞig.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/ẞig.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "ssig",
+   "codepoints": null,
+   "obsidian_link": "ssig",
+   "obsidian_dest": null,
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/ẞig.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-resolves/Obsidian-unresolved"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "Kelvin",
+   "codepoints": [
+    "0x212a",
+    "0x65",
+    "0x6c",
+    "0x76",
+    "0x69",
+    "0x6e"
+   ],
+   "obsidian_link": "Kelvin",
+   "obsidian_dest": "links/case/Kelvin.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/Kelvin.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "kelvin",
+   "codepoints": null,
+   "obsidian_link": "kelvin",
+   "obsidian_dest": "links/case/Kelvin.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/Kelvin.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "café",
+   "codepoints": [
+    "0x63",
+    "0x61",
+    "0x66",
+    "0xe9"
+   ],
+   "obsidian_link": "café",
+   "obsidian_dest": "links/case/café.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/café.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "café",
+   "codepoints": [
+    "0x63",
+    "0x61",
+    "0x66",
+    "0x65",
+    "0x301"
+   ],
+   "obsidian_link": "café",
+   "obsidian_dest": "links/case/café.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/café.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "ärger",
+   "codepoints": [
+    "0xe4",
+    "0x72",
+    "0x67",
+    "0x65",
+    "0x72"
+   ],
+   "obsidian_link": "ärger",
+   "obsidian_dest": "links/case/Ärger.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/Ärger.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "wikilink",
+   "text": "Ärger",
+   "codepoints": [
+    "0x41",
+    "0x308",
+    "0x72",
+    "0x67",
+    "0x65",
+    "0x72"
+   ],
+   "obsidian_link": "Ärger",
+   "obsidian_dest": "links/case/Ärger.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/Ärger.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "link",
+   "text": "case/Stra%C3%9Fe.md",
+   "codepoints": null,
+   "obsidian_link": "case/Straße.md",
+   "obsidian_dest": "links/case/Straße.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/Straße.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "link",
+   "text": "case/strasse.md",
+   "codepoints": null,
+   "obsidian_link": "case/strasse.md",
+   "obsidian_dest": null,
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/Straße.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": [
+     "spelling-differs"
+    ]
+   },
+   "verdict": "PKF-resolves/Obsidian-unresolved"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "link",
+   "text": "case/caf%C3%A9.md",
+   "codepoints": null,
+   "obsidian_link": "case/café.md",
+   "obsidian_dest": "links/case/café.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/café.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/case-src.md",
+   "kind": "link",
+   "text": "case/kelvin.md",
+   "codepoints": null,
+   "obsidian_link": "case/kelvin.md",
+   "obsidian_dest": "links/case/Kelvin.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/case/Kelvin.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": [
+     "spelling-differs"
+    ]
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/sfx/s.md",
+   "kind": "wikilink",
+   "text": "sub/n6",
+   "codepoints": null,
+   "obsidian_link": "sub/n6",
+   "obsidian_dest": "links/sfx/p/sub/n6.md",
+   "pkf": {
+    "status": "ambiguous",
+    "target": null,
+    "candidates": [
+     "links/sfx/p/sub/n6.md",
+     "links/sfx/q/sub/n6.md"
+    ],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-ambiguous/Obsidian-picks-a-candidate"
+  },
+  {
+   "source": "links/sfx/s.md",
+   "kind": "wikilink",
+   "text": "p/sub/n6",
+   "codepoints": null,
+   "obsidian_link": "p/sub/n6",
+   "obsidian_dest": "links/sfx/p/sub/n6.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/sfx/p/sub/n6.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/sfx/s.md",
+   "kind": "wikilink",
+   "text": "api/index7",
+   "codepoints": null,
+   "obsidian_link": "api/index7",
+   "obsidian_dest": "api/index7.md",
+   "pkf": {
+    "status": "ambiguous",
+    "target": null,
+    "candidates": [
+     "api/index7.md",
+     "links/sfx/docs/api/index7.md"
+    ],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-ambiguous/Obsidian-picks-a-candidate"
+  },
+  {
+   "source": "links/sfx/s.md",
+   "kind": "wikilink",
+   "text": "index7",
+   "codepoints": null,
+   "obsidian_link": "index7",
+   "obsidian_dest": "links/sfx/docs/api/index7.md",
+   "pkf": {
+    "status": "ambiguous",
+    "target": null,
+    "candidates": [
+     "api/index7.md",
+     "links/sfx/docs/api/index7.md"
+    ],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-ambiguous/Obsidian-picks-a-candidate"
+  },
+  {
+   "source": "links/sfx/s.md",
+   "kind": "wikilink",
+   "text": "one/n9",
+   "codepoints": null,
+   "obsidian_link": "one/n9",
+   "obsidian_dest": "links/sfx/only/one/n9.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/sfx/only/one/n9.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/sfx/s.md",
+   "kind": "wikilink",
+   "text": "ne/n9",
+   "codepoints": null,
+   "obsidian_link": "ne/n9",
+   "obsidian_dest": "links/sfx/only/one/n9.md",
+   "pkf": {
+    "status": "missing",
+    "target": null,
+    "candidates": [],
+    "reason": "no-such-path",
+    "warnings": []
+   },
+   "verdict": "PKF-missing/Obsidian-resolves"
+  },
+  {
+   "source": "links/sfx/s.md",
+   "kind": "wikilink",
+   "text": "sub/n6.md",
+   "codepoints": null,
+   "obsidian_link": "sub/n6.md",
+   "obsidian_dest": "links/sfx/p/sub/n6.md",
+   "pkf": {
+    "status": "ambiguous",
+    "target": null,
+    "candidates": [
+     "links/sfx/p/sub/n6.md",
+     "links/sfx/q/sub/n6.md"
+    ],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-ambiguous/Obsidian-picks-a-candidate"
+  },
+  {
+   "source": "links/sfx/s.md",
+   "kind": "wikilink",
+   "text": "SUB/N6",
+   "codepoints": null,
+   "obsidian_link": "SUB/N6",
+   "obsidian_dest": "links/sfx/p/sub/n6.md",
+   "pkf": {
+    "status": "ambiguous",
+    "target": null,
+    "candidates": [
+     "links/sfx/p/sub/n6.md",
+     "links/sfx/q/sub/n6.md"
+    ],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "PKF-ambiguous/Obsidian-picks-a-candidate"
+  },
+  {
+   "source": "links/scoped/s.md",
+   "kind": "wikilink",
+   "text": "readme8",
+   "codepoints": null,
+   "obsidian_link": "readme8",
+   "obsidian_dest": "links/scoped/readme8.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/scoped/readme8.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/s8.md",
+   "kind": "wikilink",
+   "text": "readme8",
+   "codepoints": null,
+   "obsidian_link": "readme8",
+   "obsidian_dest": "links/other/readme8.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/other/readme8.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": [
+     "shadows-folder-scoped"
+    ]
+   },
+   "verdict": "agree"
+  },
+  {
+   "source": "links/s8.md",
+   "kind": "wikilink",
+   "text": "guide8",
+   "codepoints": null,
+   "obsidian_link": "guide8",
+   "obsidian_dest": "links/scoped2/guide8.md",
+   "pkf": {
+    "status": "missing",
+    "target": null,
+    "candidates": [
+     "links/scoped2/guide8.md"
+    ],
+    "reason": "needs-path",
+    "warnings": []
+   },
+   "verdict": "PKF-missing/Obsidian-resolves"
+  },
+  {
+   "source": "links/s8.md",
+   "kind": "wikilink",
+   "text": "scoped2/guide8",
+   "codepoints": null,
+   "obsidian_link": "scoped2/guide8",
+   "obsidian_dest": "links/scoped2/guide8.md",
+   "pkf": {
+    "status": "resolved",
+    "target": "links/scoped2/guide8.md",
+    "candidates": [],
+    "reason": null,
+    "warnings": []
+   },
+   "verdict": "agree"
+  }
+ ],
+ "obsidian_raw": {
+  "links/t1/a/s.md": {
+   "real": "links/t1/a/s.md",
+   "links": [
+    {
+     "link": "dup1",
+     "original": "[[dup1]]",
+     "dest": "links/t1/a/dup1.md"
+    },
+    {
+     "link": "./dup1",
+     "original": "[[./dup1]]",
+     "dest": "links/t1/a/dup1.md"
+    },
+    {
+     "link": "dup1.md",
+     "original": "[m](dup1.md)",
+     "dest": "links/t1/a/dup1.md"
+    }
+   ],
+   "resolved": {
+    "links/t1/a/dup1.md": 3
+   },
+   "unresolved": {}
+  },
+  "links/t1/b/s.md": {
+   "real": "links/t1/b/s.md",
+   "links": [
+    {
+     "link": "dup1",
+     "original": "[[dup1]]",
+     "dest": "links/t1/b/dup1.md"
+    },
+    {
+     "link": "../a/dup1",
+     "original": "[[../a/dup1]]",
+     "dest": "links/t1/a/dup1.md"
+    },
+    {
+     "link": "../a/dup1.md",
+     "original": "[m](../a/dup1.md)",
+     "dest": "links/t1/a/dup1.md"
+    }
+   ],
+   "resolved": {
+    "links/t1/b/dup1.md": 1,
+    "links/t1/a/dup1.md": 2
+   },
+   "unresolved": {}
+  },
+  "links/t1/c/s.md": {
+   "real": "links/t1/c/s.md",
+   "links": [
+    {
+     "link": "dup1",
+     "original": "[[dup1]]",
+     "dest": "links/t1/a/dup1.md"
+    },
+    {
+     "link": "/links/t1/a/dup1",
+     "original": "[[/links/t1/a/dup1]]",
+     "dest": "links/t1/a/dup1.md"
+    },
+    {
+     "link": "b/dup1",
+     "original": "[[b/dup1]]",
+     "dest": "links/t1/b/dup1.md"
+    },
+    {
+     "link": "../../t4/dup4",
+     "original": "[[../../t4/dup4]]",
+     "dest": "links/t4/dup4.md"
+    },
+    {
+     "link": "dup1.md",
+     "original": "[m](dup1.md)",
+     "dest": "links/t1/a/dup1.md"
+    },
+    {
+     "link": "/links/t1/a/dup1.md",
+     "original": "[m](/links/t1/a/dup1.md)",
+     "dest": "links/t1/a/dup1.md"
+    },
+    {
+     "link": "../b/dup1.md",
+     "original": "[m](../b/dup1.md)",
+     "dest": "links/t1/b/dup1.md"
+    }
+   ],
+   "resolved": {
+    "links/t1/a/dup1.md": 4,
+    "links/t1/b/dup1.md": 2,
+    "links/t4/dup4.md": 1
+   },
+   "unresolved": {}
+  },
+  "links/t1/s.md": {
+   "real": "links/t1/s.md",
+   "links": [
+    {
+     "link": "dup1",
+     "original": "[[dup1]]",
+     "dest": "links/t1/a/dup1.md"
+    },
+    {
+     "link": "./a/dup1",
+     "original": "[[./a/dup1]]",
+     "dest": "links/t1/a/dup1.md"
+    },
+    {
+     "link": "../t1/b/dup1",
+     "original": "[[../t1/b/dup1]]",
+     "dest": "links/t1/b/dup1.md"
+    }
+   ],
+   "resolved": {
+    "links/t1/a/dup1.md": 2,
+    "links/t1/b/dup1.md": 1
+   },
+   "unresolved": {}
+  },
+  "s-root-t1.md": {
+   "real": "s-root-t1.md",
+   "links": [
+    {
+     "link": "dup1",
+     "original": "[[dup1]]",
+     "dest": "links/t1/a/dup1.md"
+    },
+    {
+     "link": "../dup1",
+     "original": "[[../dup1]]",
+     "dest": "links/t1/a/dup1.md"
+    },
+    {
+     "link": "dup1.md",
+     "original": "[[dup1.md]]",
+     "dest": "links/t1/a/dup1.md"
+    }
+   ],
+   "resolved": {
+    "links/t1/a/dup1.md": 3
+   },
+   "unresolved": {}
+  },
+  "links/t2/s.md": {
+   "real": "links/t2/s.md",
+   "links": [
+    {
+     "link": "dup2",
+     "original": "[[dup2]]",
+     "dest": "links/t2/z/dup2.md"
+    }
+   ],
+   "resolved": {
+    "links/t2/z/dup2.md": 1
+   },
+   "unresolved": {}
+  },
+  "links/t2/deep/s.md": {
+   "real": "links/t2/deep/s.md",
+   "links": [
+    {
+     "link": "dup2",
+     "original": "[[dup2]]",
+     "dest": "links/t2/deep/er/dup2.md"
+    }
+   ],
+   "resolved": {
+    "links/t2/deep/er/dup2.md": 1
+   },
+   "unresolved": {}
+  },
+  "links/t3/s.md": {
+   "real": "links/t3/s.md",
+   "links": [
+    {
+     "link": "dup3",
+     "original": "[[dup3]]",
+     "dest": "links/t3/aa/dup3.md"
+    }
+   ],
+   "resolved": {
+    "links/t3/aa/dup3.md": 1
+   },
+   "unresolved": {}
+  },
+  "links/t3b/s.md": {
+   "real": "links/t3b/s.md",
+   "links": [
+    {
+     "link": "dup3b",
+     "original": "[[dup3b]]",
+     "dest": "links/t3b/aa/dup3b.md"
+    }
+   ],
+   "resolved": {
+    "links/t3b/aa/dup3b.md": 1
+   },
+   "unresolved": {}
+  },
+  "links/t4/s.md": {
+   "real": "links/t4/s.md",
+   "links": [
+    {
+     "link": "dup4",
+     "original": "[[dup4]]",
+     "dest": "dup4.md"
+    },
+    {
+     "link": "/dup4",
+     "original": "[[/dup4]]",
+     "dest": "dup4.md"
+    }
+   ],
+   "resolved": {
+    "dup4.md": 2
+   },
+   "unresolved": {}
+  },
+  "links/t4/x/s.md": {
+   "real": "links/t4/x/s.md",
+   "links": [
+    {
+     "link": "dup4",
+     "original": "[[dup4]]",
+     "dest": "dup4.md"
+    },
+    {
+     "link": "../dup4",
+     "original": "[[../dup4]]",
+     "dest": "links/t4/dup4.md"
+    }
+   ],
+   "resolved": {
+    "dup4.md": 1,
+    "links/t4/dup4.md": 1
+   },
+   "unresolved": {}
+  },
+  "links/case-src.md": {
+   "real": "links/case-src.md",
+   "links": [
+    {
+     "link": "Straße",
+     "original": "[[Straße]]",
+     "dest": "links/case/Straße.md"
+    },
+    {
+     "link": "straße",
+     "original": "[[straße]]",
+     "dest": "links/case/Straße.md"
+    },
+    {
+     "link": "STRASSE",
+     "original": "[[STRASSE]]",
+     "dest": null
+    },
+    {
+     "link": "strasse",
+     "original": "[[strasse]]",
+     "dest": null
+    },
+    {
+     "link": "İstanbul",
+     "original": "[[İstanbul]]",
+     "dest": "links/case/İstanbul.md"
+    },
+    {
+     "link": "istanbul",
+     "original": "[[istanbul]]",
+     "dest": null
+    },
+    {
+     "link": "i̇stanbul",
+     "original": "[[i̇stanbul]]",
+     "dest": "links/case/İstanbul.md"
+    },
+    {
+     "link": "İSTANBUL",
+     "original": "[[İSTANBUL]]",
+     "dest": "links/case/İstanbul.md"
+    },
+    {
+     "link": "ırmak",
+     "original": "[[ırmak]]",
+     "dest": "links/case/ırmak.md"
+    },
+    {
+     "link": "Irmak",
+     "original": "[[Irmak]]",
+     "dest": null
+    },
+    {
+     "link": "IRMAK",
+     "original": "[[IRMAK]]",
+     "dest": null
+    },
+    {
+     "link": "ΟΔΟΣ",
+     "original": "[[ΟΔΟΣ]]",
+     "dest": "links/case/ΟΔΟΣ.md"
+    },
+    {
+     "link": "οδος",
+     "original": "[[οδος]]",
+     "dest": null
+    },
+    {
+     "link": "οδοσ",
+     "original": "[[οδοσ]]",
+     "dest": "links/case/ΟΔΟΣ.md"
+    },
+    {
+     "link": "Οδος",
+     "original": "[[Οδος]]",
+     "dest": null
+    },
+    {
+     "link": "ﬁlename",
+     "original": "[[ﬁlename]]",
+     "dest": "links/case/ﬁlename.md"
+    },
+    {
+     "link": "filename",
+     "original": "[[filename]]",
+     "dest": null
+    },
+    {
+     "link": "FILENAME",
+     "original": "[[FILENAME]]",
+     "dest": null
+    },
+    {
+     "link": "ẞig",
+     "original": "[[ẞig]]",
+     "dest": "links/case/ẞig.md"
+    },
+    {
+     "link": "ßig",
+     "original": "[[ßig]]",
+     "dest": "links/case/ẞig.md"
+    },
+    {
+     "link": "ssig",
+     "original": "[[ssig]]",
+     "dest": null
+    },
+    {
+     "link": "Kelvin",
+     "original": "[[Kelvin]]",
+     "dest": "links/case/Kelvin.md"
+    },
+    {
+     "link": "kelvin",
+     "original": "[[kelvin]]",
+     "dest": "links/case/Kelvin.md"
+    },
+    {
+     "link": "café",
+     "original": "[[café]]",
+     "dest": "links/case/café.md"
+    },
+    {
+     "link": "café",
+     "original": "[[café]]",
+     "dest": "links/case/café.md"
+    },
+    {
+     "link": "ärger",
+     "original": "[[ärger]]",
+     "dest": "links/case/Ärger.md"
+    },
+    {
+     "link": "Ärger",
+     "original": "[[Ärger]]",
+     "dest": "links/case/Ärger.md"
+    },
+    {
+     "link": "case/Straße.md",
+     "original": "[m](case/Stra%C3%9Fe.md)",
+     "dest": "links/case/Straße.md"
+    },
+    {
+     "link": "case/strasse.md",
+     "original": "[m](case/strasse.md)",
+     "dest": null
+    },
+    {
+     "link": "case/café.md",
+     "original": "[m](case/caf%C3%A9.md)",
+     "dest": "links/case/café.md"
+    },
+    {
+     "link": "case/kelvin.md",
+     "original": "[m](case/kelvin.md)",
+     "dest": "links/case/Kelvin.md"
+    }
+   ],
+   "resolved": {
+    "links/case/Straße.md": 3,
+    "links/case/İstanbul.md": 3,
+    "links/case/ırmak.md": 1,
+    "links/case/ΟΔΟΣ.md": 2,
+    "links/case/ﬁlename.md": 1,
+    "links/case/ẞig.md": 2,
+    "links/case/Kelvin.md": 3,
+    "links/case/café.md": 3,
+    "links/case/Ärger.md": 2
+   },
+   "unresolved": {
+    "STRASSE": 1,
+    "strasse": 1,
+    "istanbul": 1,
+    "Irmak": 1,
+    "IRMAK": 1,
+    "οδος": 1,
+    "Οδος": 1,
+    "filename": 1,
+    "FILENAME": 1,
+    "ssig": 1,
+    "case/strasse": 1
+   }
+  },
+  "links/sfx/s.md": {
+   "real": "links/sfx/s.md",
+   "links": [
+    {
+     "link": "sub/n6",
+     "original": "[[sub/n6]]",
+     "dest": "links/sfx/p/sub/n6.md"
+    },
+    {
+     "link": "p/sub/n6",
+     "original": "[[p/sub/n6]]",
+     "dest": "links/sfx/p/sub/n6.md"
+    },
+    {
+     "link": "api/index7",
+     "original": "[[api/index7]]",
+     "dest": "api/index7.md"
+    },
+    {
+     "link": "index7",
+     "original": "[[index7]]",
+     "dest": "links/sfx/docs/api/index7.md"
+    },
+    {
+     "link": "one/n9",
+     "original": "[[one/n9]]",
+     "dest": "links/sfx/only/one/n9.md"
+    },
+    {
+     "link": "ne/n9",
+     "original": "[[ne/n9]]",
+     "dest": "links/sfx/only/one/n9.md"
+    },
+    {
+     "link": "sub/n6.md",
+     "original": "[[sub/n6.md]]",
+     "dest": "links/sfx/p/sub/n6.md"
+    },
+    {
+     "link": "SUB/N6",
+     "original": "[[SUB/N6]]",
+     "dest": "links/sfx/p/sub/n6.md"
+    }
+   ],
+   "resolved": {
+    "links/sfx/p/sub/n6.md": 4,
+    "api/index7.md": 1,
+    "links/sfx/docs/api/index7.md": 1,
+    "links/sfx/only/one/n9.md": 2
+   },
+   "unresolved": {}
+  },
+  "links/scoped/s.md": {
+   "real": "links/scoped/s.md",
+   "links": [
+    {
+     "link": "readme8",
+     "original": "[[readme8]]",
+     "dest": "links/scoped/readme8.md"
+    }
+   ],
+   "resolved": {
+    "links/scoped/readme8.md": 1
+   },
+   "unresolved": {}
+  },
+  "links/s8.md": {
+   "real": "links/s8.md",
+   "links": [
+    {
+     "link": "readme8",
+     "original": "[[readme8]]",
+     "dest": "links/other/readme8.md"
+    },
+    {
+     "link": "guide8",
+     "original": "[[guide8]]",
+     "dest": "links/scoped2/guide8.md"
+    },
+    {
+     "link": "scoped2/guide8",
+     "original": "[[scoped2/guide8]]",
+     "dest": "links/scoped2/guide8.md"
+    }
+   ],
+   "resolved": {
+    "links/other/readme8.md": 1,
+    "links/scoped2/guide8.md": 2
+   },
+   "unresolved": {}
+  }
+ }
+}

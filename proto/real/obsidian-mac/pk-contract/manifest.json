@@ -1,0 +1,9 @@
+{
+  "id": "pk-contract",
+  "name": "PK Contract",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Test-only plugin: implements the Core r8 §9 Obsidian safety contract and records what Obsidian does.",
+  "author": "plainkeep prototype",
+  "isDesktopOnly": true
+}

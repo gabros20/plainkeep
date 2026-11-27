@@ -1,0 +1,24 @@
+{
+ "fs": "exfat",
+ "caps": {
+  "exchange": false,
+  "excl": true,
+  "link": false
+ },
+ "mixed/noexchange": {
+  "points": 35,
+  "failures": 0,
+  "first": []
+ },
+ "files/noexchange": {
+  "points": 72,
+  "failures": 0,
+  "first": []
+ },
+ "inbox/exchange": {
+  "points": 11,
+  "failures": 0,
+  "first": []
+ },
+ "secs": 54
+}

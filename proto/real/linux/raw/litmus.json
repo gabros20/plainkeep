@@ -1,0 +1,1759 @@
+{
+ "btrfs/exchange-both-dirs": {
+  "after_ack": {
+   "v/x=new c/x.new=old": 2
+  },
+  "before_ack": {
+   "v/x=new c/x.new=old": 1,
+   "v/x=old c/x.new=new": 4
+  },
+  "desc": "c/x.new (fsynced) RENAME_EXCHANGE v/x, fsync(v), fsync(c)",
+  "flushes": 1,
+  "fs": "btrfs",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 2,
+  "test": "exchange-both-dirs",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 1,
+  "writes": 6
+ },
+ "btrfs/exchange-journal": {
+  "after_ack": {
+   "v/x=old c/x.new=new": 1
+  },
+  "before_ack": {
+   "v/x=old c/x.new=new": 5
+  },
+  "desc": "c/x.new (fsynced) RENAME_EXCHANGE v/x, then only the journal fsync",
+  "flushes": 1,
+  "fs": "btrfs",
+  "fua": 1,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "exchange-journal",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 6
+ },
+ "btrfs/link-dir": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=absent": 8
+  },
+  "desc": "write t, fsync(t), link(t, f), unlink(t), fsync(dir)",
+  "flushes": 2,
+  "fs": "btrfs",
+  "fua": 2,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "link-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 9
+ },
+ "btrfs/new-fsync-file": {
+  "after_ack": {
+   "f=absent": 1
+  },
+  "before_ack": {
+   "f=absent": 5
+  },
+  "desc": "write f.part, fsync(f.part), rename f.part -> f (new name). No directory fsync",
+  "flushes": 1,
+  "fs": "btrfs",
+  "fua": 1,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "new-fsync-file",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 6
+ },
+ "btrfs/new-fsync-file-dir": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=absent": 8
+  },
+  "desc": "as above, then fsync(dir)",
+  "flushes": 2,
+  "fs": "btrfs",
+  "fua": 2,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "new-fsync-file-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 9
+ },
+ "btrfs/new-fsync-file-syncfs": {
+  "after_ack": {
+   "f=new": 2
+  },
+  "before_ack": {
+   "f=absent": 13
+  },
+  "desc": "write f.part, fsync(f.part), rename -> f, syncfs()",
+  "flushes": 2,
+  "fs": "btrfs",
+  "fua": 2,
+  "guaranteed": true,
+  "states_after_ack": 2,
+  "test": "new-fsync-file-syncfs",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 1,
+  "writes": 14
+ },
+ "btrfs/new-nofsync-dir": {
+  "after_ack": {
+   "f=EMPTY": 1
+  },
+  "before_ack": {
+   "f=absent": 4
+  },
+  "desc": "write f.part (NO fsync), rename -> f, fsync(dir)",
+  "flushes": 1,
+  "fs": "btrfs",
+  "fua": 1,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "new-nofsync-dir",
+  "torn_after_ack": true,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 5
+ },
+ "btrfs/new-rename-fsyncfile": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=absent": 8
+  },
+  "desc": "write f.part, fsync, rename -> f, then fsync(f) again (the file, by its new name)",
+  "flushes": 2,
+  "fs": "btrfs",
+  "fua": 2,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "new-rename-fsyncfile",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 9
+ },
+ "btrfs/noreplace-dir": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=absent": 8
+  },
+  "desc": "write t, fsync(t), renameat2(t, f, RENAME_NOREPLACE), fsync(dir)",
+  "flushes": 2,
+  "fs": "btrfs",
+  "fua": 2,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "noreplace-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 9
+ },
+ "btrfs/over-fsync-file": {
+  "after_ack": {
+   "f=old": 1
+  },
+  "before_ack": {
+   "f=old": 5
+  },
+  "desc": "f exists (old). write t, fsync(t), rename t over f. No directory fsync",
+  "flushes": 1,
+  "fs": "btrfs",
+  "fua": 1,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "over-fsync-file",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 6
+ },
+ "btrfs/over-fsync-file-dir": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=old": 8
+  },
+  "desc": "as above, then fsync(dir)",
+  "flushes": 2,
+  "fs": "btrfs",
+  "fua": 2,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "over-fsync-file-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 9
+ },
+ "btrfs/over-nofsync-dir": {
+  "after_ack": {
+   "f=EMPTY": 1
+  },
+  "before_ack": {
+   "f=old": 5
+  },
+  "desc": "f exists (old). write t (NO fsync), rename over f, fsync(dir)",
+  "flushes": 1,
+  "fs": "btrfs",
+  "fua": 1,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "over-nofsync-dir",
+  "torn_after_ack": true,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 6
+ },
+ "btrfs/xdir-both-dirs": {
+  "after_ack": {
+   "v/x=absent c/x=old": 2
+  },
+  "before_ack": {
+   "v/x=absent c/x=old": 1,
+   "v/x=old c/x=absent": 4,
+   "v/x=old c/x=old": 5
+  },
+  "desc": "rename v/x -> c/x, fsync(c), fsync(v)",
+  "flushes": 2,
+  "fs": "btrfs",
+  "fua": 2,
+  "guaranteed": true,
+  "states_after_ack": 2,
+  "test": "xdir-both-dirs",
+  "torn_after_ack": false,
+  "torn_before_ack": 5,
+  "unflushed_at_ack": 1,
+  "writes": 11
+ },
+ "btrfs/xdir-dst-dir": {
+  "after_ack": {
+   "v/x=old c/x=old": 1
+  },
+  "before_ack": {
+   "v/x=old c/x=absent": 4
+  },
+  "desc": "rename v/x -> c/x, fsync(c) only (the destination directory)",
+  "flushes": 1,
+  "fs": "btrfs",
+  "fua": 1,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "xdir-dst-dir",
+  "torn_after_ack": true,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 5
+ },
+ "btrfs/xdir-fsync-all": {
+  "after_ack": {
+   "v/x=absent c/x=old": 2
+  },
+  "before_ack": {
+   "v/x=absent c/x=old": 1,
+   "v/x=old c/x=absent": 4
+  },
+  "desc": "rename v/x -> c/x, fsync(c/x) (the moved file), fsync(c), fsync(v)",
+  "flushes": 1,
+  "fs": "btrfs",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 2,
+  "test": "xdir-fsync-all",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 1,
+  "writes": 6
+ },
+ "btrfs/xdir-fsync-file": {
+  "after_ack": {
+   "v/x=absent c/x=old": 2
+  },
+  "before_ack": {
+   "v/x=absent c/x=old": 1,
+   "v/x=old c/x=absent": 4
+  },
+  "desc": "rename v/x -> c/x, fsync(c/x) only (the moved file)",
+  "flushes": 1,
+  "fs": "btrfs",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 2,
+  "test": "xdir-fsync-file",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 1,
+  "writes": 6
+ },
+ "btrfs/xdir-journal": {
+  "after_ack": {
+   "v/x=old c/x=absent": 1
+  },
+  "before_ack": {
+   "v/x=old c/x=absent": 5
+  },
+  "desc": "rename v/x -> c/x (into custody), then only an fsync of an unrelated file (the journal)",
+  "flushes": 1,
+  "fs": "btrfs",
+  "fua": 1,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "xdir-journal",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 6
+ },
+ "btrfs/xdir-src-first": {
+  "after_ack": {
+   "v/x=absent c/x=old": 2
+  },
+  "before_ack": {
+   "v/x=absent c/x=old": 1,
+   "v/x=old c/x=absent": 4
+  },
+  "desc": "rename v/x -> c/x, fsync(v) then fsync(c) (source directory first)",
+  "flushes": 1,
+  "fs": "btrfs",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 2,
+  "test": "xdir-src-first",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 1,
+  "writes": 6
+ },
+ "btrfs/xdir-syncfs": {
+  "after_ack": {
+   "v/x=absent c/x=old": 2
+  },
+  "before_ack": {
+   "v/x=old c/x=absent": 5
+  },
+  "desc": "rename v/x -> c/x, syncfs()",
+  "flushes": 1,
+  "fs": "btrfs",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 2,
+  "test": "xdir-syncfs",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 1,
+  "writes": 6
+ },
+ "exfat/exchange-both-dirs": {
+  "error": "Traceback (most recent call last):\n  File \"/root/pk/litmus.py\", line 206, in <module>\n    op(t, m)\n    ~~^^^^^^\n  File \"/root/pk/litmus.py\", line 137, in op\n    renameat2(os.path.join(c, \"x.new\"), os.path.join(v, \"x\"), RENAME_EXCHANGE)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/pk/litmus.py\", line 28, in renameat2\n    raise OSError(e, os.strerror(e))\nOSError: [Errno 22] Invalid argument\n"
+ },
+ "exfat/exchange-journal": {
+  "error": "Traceback (most recent call last):\n  File \"/root/pk/litmus.py\", line 206, in <module>\n    op(t, m)\n    ~~^^^^^^\n  File \"/root/pk/litmus.py\", line 137, in op\n    renameat2(os.path.join(c, \"x.new\"), os.path.join(v, \"x\"), RENAME_EXCHANGE)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/pk/litmus.py\", line 28, in renameat2\n    raise OSError(e, os.strerror(e))\nOSError: [Errno 22] Invalid argument\n"
+ },
+ "exfat/link-dir": {
+  "error": "Traceback (most recent call last):\n  File \"/root/pk/litmus.py\", line 206, in <module>\n    op(t, m)\n    ~~^^^^^^\n  File \"/root/pk/litmus.py\", line 149, in op\n    os.link(os.path.join(v, \"t\"), os.path.join(v, \"f\"))\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 1] Operation not permitted: '/root/rec/litmus/exfat-link-dir/mnt/v/t' -> '/root/rec/litmus/exfat-link-dir/mnt/v/f'\n"
+ },
+ "exfat/new-fsync-file": {
+  "after_ack": {
+   "f=absent": 1
+  },
+  "before_ack": {
+   "f=absent": 3
+  },
+  "desc": "write f.part, fsync(f.part), rename f.part -> f (new name). No directory fsync",
+  "flushes": 1,
+  "fs": "exfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "new-fsync-file",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 3
+ },
+ "exfat/new-fsync-file-dir": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=absent": 4,
+   "f=new": 1
+  },
+  "desc": "as above, then fsync(dir)",
+  "flushes": 2,
+  "fs": "exfat",
+  "fua": 0,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "new-fsync-file-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 5
+ },
+ "exfat/new-fsync-file-syncfs": {
+  "after_ack": {
+   "f=absent": 2,
+   "f=new": 2
+  },
+  "before_ack": {
+   "f=absent": 4
+  },
+  "desc": "write f.part, fsync(f.part), rename -> f, syncfs()",
+  "flushes": 1,
+  "fs": "exfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 4,
+  "test": "new-fsync-file-syncfs",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 2,
+  "writes": 5
+ },
+ "exfat/new-nofsync-dir": {
+  "after_ack": {
+   "f=EMPTY": 1
+  },
+  "before_ack": {
+   "f=EMPTY": 2,
+   "f=absent": 1
+  },
+  "desc": "write f.part (NO fsync), rename -> f, fsync(dir)",
+  "flushes": 1,
+  "fs": "exfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "new-nofsync-dir",
+  "torn_after_ack": true,
+  "torn_before_ack": 2,
+  "unflushed_at_ack": 0,
+  "writes": 3
+ },
+ "exfat/new-rename-fsyncfile": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=absent": 3,
+   "f=new": 1
+  },
+  "desc": "write f.part, fsync, rename -> f, then fsync(f) again (the file, by its new name)",
+  "flushes": 2,
+  "fs": "exfat",
+  "fua": 0,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "new-rename-fsyncfile",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 4
+ },
+ "exfat/noreplace-dir": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=absent": 4,
+   "f=new": 1
+  },
+  "desc": "write t, fsync(t), renameat2(t, f, RENAME_NOREPLACE), fsync(dir)",
+  "flushes": 2,
+  "fs": "exfat",
+  "fua": 0,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "noreplace-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 5
+ },
+ "exfat/over-fsync-file": {
+  "after_ack": {
+   "f=old": 1
+  },
+  "before_ack": {
+   "f=old": 3
+  },
+  "desc": "f exists (old). write t, fsync(t), rename t over f. No directory fsync",
+  "flushes": 1,
+  "fs": "exfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "over-fsync-file",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 3
+ },
+ "exfat/over-fsync-file-dir": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=new": 2,
+   "f=old": 4
+  },
+  "desc": "as above, then fsync(dir)",
+  "flushes": 2,
+  "fs": "exfat",
+  "fua": 0,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "over-fsync-file-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 6
+ },
+ "exfat/over-nofsync-dir": {
+  "after_ack": {
+   "f=EMPTY": 1
+  },
+  "before_ack": {
+   "f=EMPTY": 2,
+   "f=old": 1
+  },
+  "desc": "f exists (old). write t (NO fsync), rename over f, fsync(dir)",
+  "flushes": 1,
+  "fs": "exfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "over-nofsync-dir",
+  "torn_after_ack": true,
+  "torn_before_ack": 2,
+  "unflushed_at_ack": 0,
+  "writes": 3
+ },
+ "exfat/xdir-both-dirs": {
+  "after_ack": {
+   "v/x=absent c/x=old": 1
+  },
+  "before_ack": {
+   "v/x=absent c/x=absent": 1,
+   "v/x=absent c/x=old": 2,
+   "v/x=old c/x=absent": 1
+  },
+  "desc": "rename v/x -> c/x, fsync(c), fsync(v)",
+  "flushes": 2,
+  "fs": "exfat",
+  "fua": 0,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "xdir-both-dirs",
+  "torn_after_ack": false,
+  "torn_before_ack": 1,
+  "unflushed_at_ack": 0,
+  "writes": 4
+ },
+ "exfat/xdir-dst-dir": {
+  "after_ack": {
+   "v/x=absent c/x=old": 1
+  },
+  "before_ack": {
+   "v/x=absent c/x=absent": 1,
+   "v/x=absent c/x=old": 2
+  },
+  "desc": "rename v/x -> c/x, fsync(c) only (the destination directory)",
+  "flushes": 1,
+  "fs": "exfat",
+  "fua": 0,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "xdir-dst-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 1,
+  "unflushed_at_ack": 0,
+  "writes": 3
+ },
+ "exfat/xdir-fsync-all": {
+  "after_ack": {
+   "v/x=absent c/x=old": 1
+  },
+  "before_ack": {
+   "v/x=absent c/x=old": 3,
+   "v/x=old c/x=old": 1
+  },
+  "desc": "rename v/x -> c/x, fsync(c/x) (the moved file), fsync(c), fsync(v)",
+  "flushes": 3,
+  "fs": "exfat",
+  "fua": 0,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "xdir-fsync-all",
+  "torn_after_ack": false,
+  "torn_before_ack": 1,
+  "unflushed_at_ack": 0,
+  "writes": 4
+ },
+ "exfat/xdir-fsync-file": {
+  "after_ack": {
+   "v/x=absent c/x=old": 1
+  },
+  "before_ack": {
+   "v/x=absent c/x=old": 1,
+   "v/x=old c/x=old": 1
+  },
+  "desc": "rename v/x -> c/x, fsync(c/x) only (the moved file)",
+  "flushes": 1,
+  "fs": "exfat",
+  "fua": 0,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "xdir-fsync-file",
+  "torn_after_ack": false,
+  "torn_before_ack": 1,
+  "unflushed_at_ack": 0,
+  "writes": 2
+ },
+ "exfat/xdir-journal": {
+  "after_ack": {
+   "v/x=absent c/x=old": 1
+  },
+  "before_ack": {
+   "v/x=absent c/x=absent": 1,
+   "v/x=absent c/x=old": 1,
+   "v/x=old c/x=absent": 2
+  },
+  "desc": "rename v/x -> c/x (into custody), then only an fsync of an unrelated file (the journal)",
+  "flushes": 1,
+  "fs": "exfat",
+  "fua": 0,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "xdir-journal",
+  "torn_after_ack": false,
+  "torn_before_ack": 1,
+  "unflushed_at_ack": 0,
+  "writes": 4
+ },
+ "exfat/xdir-src-first": {
+  "after_ack": {
+   "v/x=absent c/x=old": 1
+  },
+  "before_ack": {
+   "v/x=absent c/x=absent": 1,
+   "v/x=absent c/x=old": 2,
+   "v/x=old c/x=absent": 1
+  },
+  "desc": "rename v/x -> c/x, fsync(v) then fsync(c) (source directory first)",
+  "flushes": 2,
+  "fs": "exfat",
+  "fua": 0,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "xdir-src-first",
+  "torn_after_ack": false,
+  "torn_before_ack": 1,
+  "unflushed_at_ack": 0,
+  "writes": 4
+ },
+ "exfat/xdir-syncfs": {
+  "after_ack": {
+   "v/x=absent c/x=absent": 4,
+   "v/x=absent c/x=old": 4,
+   "v/x=old c/x=absent": 4,
+   "v/x=old c/x=old": 4
+  },
+  "before_ack": {
+   "v/x=absent c/x=absent": 1,
+   "v/x=old c/x=absent": 1
+  },
+  "desc": "rename v/x -> c/x, syncfs()",
+  "flushes": 0,
+  "fs": "exfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 16,
+  "test": "xdir-syncfs",
+  "torn_after_ack": true,
+  "torn_before_ack": 1,
+  "unflushed_at_ack": 4,
+  "writes": 3
+ },
+ "ext4/exchange-both-dirs": {
+  "after_ack": {
+   "v/x=new c/x.new=old": 1
+  },
+  "before_ack": {
+   "v/x=old c/x.new=new": 1
+  },
+  "desc": "c/x.new (fsynced) RENAME_EXCHANGE v/x, fsync(v), fsync(c)",
+  "flushes": 1,
+  "fs": "ext4",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "exchange-both-dirs",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 2
+ },
+ "ext4/exchange-journal": {
+  "after_ack": {
+   "v/x=new c/x.new=old": 1
+  },
+  "before_ack": {
+   "v/x=old c/x.new=new": 2
+  },
+  "desc": "c/x.new (fsynced) RENAME_EXCHANGE v/x, then only the journal fsync",
+  "flushes": 1,
+  "fs": "ext4",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "exchange-journal",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 3
+ },
+ "ext4/link-dir": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=absent": 4
+  },
+  "desc": "write t, fsync(t), link(t, f), unlink(t), fsync(dir)",
+  "flushes": 2,
+  "fs": "ext4",
+  "fua": 2,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "link-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 5
+ },
+ "ext4/new-fsync-file": {
+  "after_ack": {
+   "f=absent": 1
+  },
+  "before_ack": {
+   "f=absent": 2
+  },
+  "desc": "write f.part, fsync(f.part), rename f.part -> f (new name). No directory fsync",
+  "flushes": 1,
+  "fs": "ext4",
+  "fua": 1,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "new-fsync-file",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 3
+ },
+ "ext4/new-fsync-file-dir": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=absent": 4
+  },
+  "desc": "as above, then fsync(dir)",
+  "flushes": 2,
+  "fs": "ext4",
+  "fua": 2,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "new-fsync-file-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 5
+ },
+ "ext4/new-fsync-file-syncfs": {
+  "after_ack": {
+   "f=new": 4
+  },
+  "before_ack": {
+   "f=absent": 7,
+   "f=new": 2
+  },
+  "desc": "write f.part, fsync(f.part), rename -> f, syncfs()",
+  "flushes": 3,
+  "fs": "ext4",
+  "fua": 2,
+  "guaranteed": true,
+  "states_after_ack": 4,
+  "test": "new-fsync-file-syncfs",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 2,
+  "writes": 10
+ },
+ "ext4/new-nofsync-dir": {
+  "after_ack": {
+   "f=EMPTY": 1
+  },
+  "before_ack": {
+   "f=absent": 1
+  },
+  "desc": "write f.part (NO fsync), rename -> f, fsync(dir)",
+  "flushes": 1,
+  "fs": "ext4",
+  "fua": 1,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "new-nofsync-dir",
+  "torn_after_ack": true,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 2
+ },
+ "ext4/new-rename-fsyncfile": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=absent": 4
+  },
+  "desc": "write f.part, fsync, rename -> f, then fsync(f) again (the file, by its new name)",
+  "flushes": 2,
+  "fs": "ext4",
+  "fua": 2,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "new-rename-fsyncfile",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 5
+ },
+ "ext4/noreplace-dir": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=absent": 4
+  },
+  "desc": "write t, fsync(t), renameat2(t, f, RENAME_NOREPLACE), fsync(dir)",
+  "flushes": 2,
+  "fs": "ext4",
+  "fua": 2,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "noreplace-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 5
+ },
+ "ext4/over-fsync-file": {
+  "after_ack": {
+   "f=old": 1
+  },
+  "before_ack": {
+   "f=old": 3
+  },
+  "desc": "f exists (old). write t, fsync(t), rename t over f. No directory fsync",
+  "flushes": 1,
+  "fs": "ext4",
+  "fua": 1,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "over-fsync-file",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 4
+ },
+ "ext4/over-fsync-file-dir": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=old": 5
+  },
+  "desc": "as above, then fsync(dir)",
+  "flushes": 2,
+  "fs": "ext4",
+  "fua": 2,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "over-fsync-file-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 6
+ },
+ "ext4/over-nofsync-dir": {
+  "after_ack": {
+   "f=ZEROS": 1
+  },
+  "before_ack": {
+   "f=old": 3
+  },
+  "desc": "f exists (old). write t (NO fsync), rename over f, fsync(dir)",
+  "flushes": 1,
+  "fs": "ext4",
+  "fua": 1,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "over-nofsync-dir",
+  "torn_after_ack": true,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 4
+ },
+ "ext4/xdir-both-dirs": {
+  "after_ack": {
+   "v/x=absent c/x=old": 1
+  },
+  "before_ack": {
+   "v/x=old c/x=absent": 1
+  },
+  "desc": "rename v/x -> c/x, fsync(c), fsync(v)",
+  "flushes": 1,
+  "fs": "ext4",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "xdir-both-dirs",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 2
+ },
+ "ext4/xdir-dst-dir": {
+  "after_ack": {
+   "v/x=absent c/x=old": 1
+  },
+  "before_ack": {
+   "v/x=old c/x=absent": 1
+  },
+  "desc": "rename v/x -> c/x, fsync(c) only (the destination directory)",
+  "flushes": 1,
+  "fs": "ext4",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "xdir-dst-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 2
+ },
+ "ext4/xdir-fsync-all": {
+  "after_ack": {
+   "v/x=absent c/x=old": 1
+  },
+  "before_ack": {
+   "v/x=old c/x=absent": 1
+  },
+  "desc": "rename v/x -> c/x, fsync(c/x) (the moved file), fsync(c), fsync(v)",
+  "flushes": 1,
+  "fs": "ext4",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "xdir-fsync-all",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 2
+ },
+ "ext4/xdir-fsync-file": {
+  "after_ack": {
+   "v/x=absent c/x=old": 1
+  },
+  "before_ack": {
+   "v/x=old c/x=absent": 1
+  },
+  "desc": "rename v/x -> c/x, fsync(c/x) only (the moved file)",
+  "flushes": 1,
+  "fs": "ext4",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "xdir-fsync-file",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 2
+ },
+ "ext4/xdir-journal": {
+  "after_ack": {
+   "v/x=absent c/x=old": 1
+  },
+  "before_ack": {
+   "v/x=old c/x=absent": 2
+  },
+  "desc": "rename v/x -> c/x (into custody), then only an fsync of an unrelated file (the journal)",
+  "flushes": 1,
+  "fs": "ext4",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "xdir-journal",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 3
+ },
+ "ext4/xdir-src-first": {
+  "after_ack": {
+   "v/x=absent c/x=old": 1
+  },
+  "before_ack": {
+   "v/x=old c/x=absent": 1
+  },
+  "desc": "rename v/x -> c/x, fsync(v) then fsync(c) (source directory first)",
+  "flushes": 1,
+  "fs": "ext4",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "xdir-src-first",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 2
+ },
+ "ext4/xdir-syncfs": {
+  "after_ack": {
+   "v/x=absent c/x=old": 4
+  },
+  "before_ack": {
+   "v/x=absent c/x=old": 2,
+   "v/x=old c/x=absent": 1
+  },
+  "desc": "rename v/x -> c/x, syncfs()",
+  "flushes": 1,
+  "fs": "ext4",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 4,
+  "test": "xdir-syncfs",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 2,
+  "writes": 4
+ },
+ "vfat/exchange-both-dirs": {
+  "after_ack": {
+   "v/x=old c/x.new=new": 1
+  },
+  "before_ack": {
+   "v/x=old c/x.new=new": 2
+  },
+  "desc": "c/x.new (fsynced) RENAME_EXCHANGE v/x, fsync(v), fsync(c)",
+  "flushes": 2,
+  "fs": "vfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "exchange-both-dirs",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 2
+ },
+ "vfat/exchange-journal": {
+  "after_ack": {
+   "v/x=old c/x.new=new": 1
+  },
+  "before_ack": {
+   "v/x=old c/x.new=new": 5
+  },
+  "desc": "c/x.new (fsynced) RENAME_EXCHANGE v/x, then only the journal fsync",
+  "flushes": 1,
+  "fs": "vfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "exchange-journal",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 5
+ },
+ "vfat/link-dir": {
+  "error": "Traceback (most recent call last):\n  File \"/root/pk/litmus.py\", line 206, in <module>\n    op(t, m)\n    ~~^^^^^^\n  File \"/root/pk/litmus.py\", line 149, in op\n    os.link(os.path.join(v, \"t\"), os.path.join(v, \"f\"))\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 1] Operation not permitted: '/root/rec/litmus/vfat-link-dir/mnt/v/t' -> '/root/rec/litmus/vfat-link-dir/mnt/v/f'\n"
+ },
+ "vfat/new-fsync-file": {
+  "after_ack": {
+   "f=absent": 1
+  },
+  "before_ack": {
+   "f=absent": 4
+  },
+  "desc": "write f.part, fsync(f.part), rename f.part -> f (new name). No directory fsync",
+  "flushes": 1,
+  "fs": "vfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "new-fsync-file",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 4
+ },
+ "vfat/new-fsync-file-dir": {
+  "after_ack": {
+   "f=absent": 1
+  },
+  "before_ack": {
+   "f=absent": 5
+  },
+  "desc": "as above, then fsync(dir)",
+  "flushes": 2,
+  "fs": "vfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "new-fsync-file-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 5
+ },
+ "vfat/new-fsync-file-syncfs": {
+  "after_ack": {
+   "f=absent": 2,
+   "f=new": 2
+  },
+  "before_ack": {
+   "f=absent": 4,
+   "f=new": 1
+  },
+  "desc": "write f.part, fsync(f.part), rename -> f, syncfs()",
+  "flushes": 1,
+  "fs": "vfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 4,
+  "test": "new-fsync-file-syncfs",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 2,
+  "writes": 6
+ },
+ "vfat/new-nofsync-dir": {
+  "after_ack": {
+   "f=absent": 1
+  },
+  "before_ack": {
+   "f=absent": 3
+  },
+  "desc": "write f.part (NO fsync), rename -> f, fsync(dir)",
+  "flushes": 1,
+  "fs": "vfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "new-nofsync-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 3
+ },
+ "vfat/new-rename-fsyncfile": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=absent": 4,
+   "f=new": 1
+  },
+  "desc": "write f.part, fsync, rename -> f, then fsync(f) again (the file, by its new name)",
+  "flushes": 2,
+  "fs": "vfat",
+  "fua": 0,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "new-rename-fsyncfile",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 5
+ },
+ "vfat/noreplace-dir": {
+  "after_ack": {
+   "f=absent": 1
+  },
+  "before_ack": {
+   "f=absent": 5
+  },
+  "desc": "write t, fsync(t), renameat2(t, f, RENAME_NOREPLACE), fsync(dir)",
+  "flushes": 2,
+  "fs": "vfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "noreplace-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 5
+ },
+ "vfat/over-fsync-file": {
+  "after_ack": {
+   "f=old": 1
+  },
+  "before_ack": {
+   "f=old": 4
+  },
+  "desc": "f exists (old). write t, fsync(t), rename t over f. No directory fsync",
+  "flushes": 1,
+  "fs": "vfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "over-fsync-file",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 4
+ },
+ "vfat/over-fsync-file-dir": {
+  "after_ack": {
+   "f=EIO5": 1
+  },
+  "before_ack": {
+   "f=EIO5": 2,
+   "f=old": 5
+  },
+  "desc": "as above, then fsync(dir)",
+  "flushes": 2,
+  "fs": "vfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "over-fsync-file-dir",
+  "torn_after_ack": true,
+  "torn_before_ack": 2,
+  "unflushed_at_ack": 0,
+  "writes": 7
+ },
+ "vfat/over-nofsync-dir": {
+  "after_ack": {
+   "f=EIO5": 1
+  },
+  "before_ack": {
+   "f=EIO5": 2,
+   "f=old": 1
+  },
+  "desc": "f exists (old). write t (NO fsync), rename over f, fsync(dir)",
+  "flushes": 1,
+  "fs": "vfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "over-nofsync-dir",
+  "torn_after_ack": true,
+  "torn_before_ack": 2,
+  "unflushed_at_ack": 0,
+  "writes": 3
+ },
+ "vfat/xdir-both-dirs": {
+  "after_ack": {
+   "v/x=old c/x=absent": 1
+  },
+  "before_ack": {
+   "v/x=old c/x=absent": 2
+  },
+  "desc": "rename v/x -> c/x, fsync(c), fsync(v)",
+  "flushes": 2,
+  "fs": "vfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "xdir-both-dirs",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 2
+ },
+ "vfat/xdir-dst-dir": {
+  "after_ack": {
+   "v/x=old c/x=absent": 1
+  },
+  "before_ack": {
+   "v/x=old c/x=absent": 1
+  },
+  "desc": "rename v/x -> c/x, fsync(c) only (the destination directory)",
+  "flushes": 1,
+  "fs": "vfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "xdir-dst-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 1
+ },
+ "vfat/xdir-fsync-all": {
+  "after_ack": {
+   "v/x=old c/x=old": 1
+  },
+  "before_ack": {
+   "v/x=old c/x=old": 3
+  },
+  "desc": "rename v/x -> c/x, fsync(c/x) (the moved file), fsync(c), fsync(v)",
+  "flushes": 3,
+  "fs": "vfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "xdir-fsync-all",
+  "torn_after_ack": true,
+  "torn_before_ack": 3,
+  "unflushed_at_ack": 0,
+  "writes": 3
+ },
+ "vfat/xdir-fsync-file": {
+  "after_ack": {
+   "v/x=old c/x=old": 1
+  },
+  "before_ack": {
+   "v/x=old c/x=old": 1
+  },
+  "desc": "rename v/x -> c/x, fsync(c/x) only (the moved file)",
+  "flushes": 1,
+  "fs": "vfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "xdir-fsync-file",
+  "torn_after_ack": true,
+  "torn_before_ack": 1,
+  "unflushed_at_ack": 0,
+  "writes": 1
+ },
+ "vfat/xdir-journal": {
+  "after_ack": {
+   "v/x=old c/x=absent": 1
+  },
+  "before_ack": {
+   "v/x=old c/x=absent": 5
+  },
+  "desc": "rename v/x -> c/x (into custody), then only an fsync of an unrelated file (the journal)",
+  "flushes": 1,
+  "fs": "vfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "xdir-journal",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 5
+ },
+ "vfat/xdir-src-first": {
+  "after_ack": {
+   "v/x=old c/x=absent": 1
+  },
+  "before_ack": {
+   "v/x=old c/x=absent": 2
+  },
+  "desc": "rename v/x -> c/x, fsync(v) then fsync(c) (source directory first)",
+  "flushes": 2,
+  "fs": "vfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "xdir-src-first",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 2
+ },
+ "vfat/xdir-syncfs": {
+  "after_ack": {
+   "v/x=absent c/x=absent": 4,
+   "v/x=absent c/x=old": 9,
+   "v/x=old c/x=EIO5": 2,
+   "v/x=old c/x=absent": 1
+  },
+  "before_ack": {},
+  "desc": "rename v/x -> c/x, syncfs()",
+  "flushes": 0,
+  "fs": "vfat",
+  "fua": 0,
+  "guaranteed": false,
+  "states_after_ack": 16,
+  "test": "xdir-syncfs",
+  "torn_after_ack": true,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 4,
+  "writes": 1
+ },
+ "xfs/exchange-both-dirs": {
+  "after_ack": {
+   "v/x=new c/x.new=old": 1
+  },
+  "before_ack": {},
+  "desc": "c/x.new (fsynced) RENAME_EXCHANGE v/x, fsync(v), fsync(c)",
+  "flushes": 1,
+  "fs": "xfs",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "exchange-both-dirs",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 1
+ },
+ "xfs/exchange-journal": {
+  "after_ack": {
+   "v/x=new c/x.new=old": 1
+  },
+  "before_ack": {
+   "v/x=old c/x.new=new": 1
+  },
+  "desc": "c/x.new (fsynced) RENAME_EXCHANGE v/x, then only the journal fsync",
+  "flushes": 1,
+  "fs": "xfs",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "exchange-journal",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 2
+ },
+ "xfs/link-dir": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=absent": 2
+  },
+  "desc": "write t, fsync(t), link(t, f), unlink(t), fsync(dir)",
+  "flushes": 2,
+  "fs": "xfs",
+  "fua": 2,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "link-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 3
+ },
+ "xfs/new-fsync-file": {
+  "after_ack": {
+   "f=absent": 1
+  },
+  "before_ack": {
+   "f=absent": 1
+  },
+  "desc": "write f.part, fsync(f.part), rename f.part -> f (new name). No directory fsync",
+  "flushes": 1,
+  "fs": "xfs",
+  "fua": 1,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "new-fsync-file",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 2
+ },
+ "xfs/new-fsync-file-dir": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=absent": 2
+  },
+  "desc": "as above, then fsync(dir)",
+  "flushes": 2,
+  "fs": "xfs",
+  "fua": 2,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "new-fsync-file-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 3
+ },
+ "xfs/new-fsync-file-syncfs": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=absent": 2
+  },
+  "desc": "write f.part, fsync(f.part), rename -> f, syncfs()",
+  "flushes": 2,
+  "fs": "xfs",
+  "fua": 2,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "new-fsync-file-syncfs",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 3
+ },
+ "xfs/new-nofsync-dir": {
+  "after_ack": {
+   "f=EMPTY": 1
+  },
+  "before_ack": {},
+  "desc": "write f.part (NO fsync), rename -> f, fsync(dir)",
+  "flushes": 1,
+  "fs": "xfs",
+  "fua": 1,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "new-nofsync-dir",
+  "torn_after_ack": true,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 1
+ },
+ "xfs/new-rename-fsyncfile": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=absent": 2
+  },
+  "desc": "write f.part, fsync, rename -> f, then fsync(f) again (the file, by its new name)",
+  "flushes": 2,
+  "fs": "xfs",
+  "fua": 2,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "new-rename-fsyncfile",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 3
+ },
+ "xfs/noreplace-dir": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=absent": 2
+  },
+  "desc": "write t, fsync(t), renameat2(t, f, RENAME_NOREPLACE), fsync(dir)",
+  "flushes": 2,
+  "fs": "xfs",
+  "fua": 2,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "noreplace-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 3
+ },
+ "xfs/over-fsync-file": {
+  "after_ack": {
+   "f=old": 1
+  },
+  "before_ack": {
+   "f=old": 1
+  },
+  "desc": "f exists (old). write t, fsync(t), rename t over f. No directory fsync",
+  "flushes": 1,
+  "fs": "xfs",
+  "fua": 1,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "over-fsync-file",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 2
+ },
+ "xfs/over-fsync-file-dir": {
+  "after_ack": {
+   "f=new": 1
+  },
+  "before_ack": {
+   "f=old": 2
+  },
+  "desc": "as above, then fsync(dir)",
+  "flushes": 2,
+  "fs": "xfs",
+  "fua": 2,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "over-fsync-file-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 3
+ },
+ "xfs/over-nofsync-dir": {
+  "after_ack": {
+   "f=EMPTY": 1
+  },
+  "before_ack": {},
+  "desc": "f exists (old). write t (NO fsync), rename over f, fsync(dir)",
+  "flushes": 1,
+  "fs": "xfs",
+  "fua": 1,
+  "guaranteed": false,
+  "states_after_ack": 1,
+  "test": "over-nofsync-dir",
+  "torn_after_ack": true,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 1
+ },
+ "xfs/xdir-both-dirs": {
+  "after_ack": {
+   "v/x=absent c/x=old": 1
+  },
+  "before_ack": {},
+  "desc": "rename v/x -> c/x, fsync(c), fsync(v)",
+  "flushes": 1,
+  "fs": "xfs",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "xdir-both-dirs",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 1
+ },
+ "xfs/xdir-dst-dir": {
+  "after_ack": {
+   "v/x=absent c/x=old": 1
+  },
+  "before_ack": {},
+  "desc": "rename v/x -> c/x, fsync(c) only (the destination directory)",
+  "flushes": 1,
+  "fs": "xfs",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "xdir-dst-dir",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 1
+ },
+ "xfs/xdir-fsync-all": {
+  "after_ack": {
+   "v/x=absent c/x=old": 1
+  },
+  "before_ack": {},
+  "desc": "rename v/x -> c/x, fsync(c/x) (the moved file), fsync(c), fsync(v)",
+  "flushes": 1,
+  "fs": "xfs",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "xdir-fsync-all",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 1
+ },
+ "xfs/xdir-fsync-file": {
+  "after_ack": {
+   "v/x=absent c/x=old": 1
+  },
+  "before_ack": {},
+  "desc": "rename v/x -> c/x, fsync(c/x) only (the moved file)",
+  "flushes": 1,
+  "fs": "xfs",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "xdir-fsync-file",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 1
+ },
+ "xfs/xdir-journal": {
+  "after_ack": {
+   "v/x=absent c/x=old": 1
+  },
+  "before_ack": {
+   "v/x=old c/x=absent": 1
+  },
+  "desc": "rename v/x -> c/x (into custody), then only an fsync of an unrelated file (the journal)",
+  "flushes": 1,
+  "fs": "xfs",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "xdir-journal",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 2
+ },
+ "xfs/xdir-src-first": {
+  "after_ack": {
+   "v/x=absent c/x=old": 1
+  },
+  "before_ack": {},
+  "desc": "rename v/x -> c/x, fsync(v) then fsync(c) (source directory first)",
+  "flushes": 1,
+  "fs": "xfs",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "xdir-src-first",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 1
+ },
+ "xfs/xdir-syncfs": {
+  "after_ack": {
+   "v/x=absent c/x=old": 1
+  },
+  "before_ack": {},
+  "desc": "rename v/x -> c/x, syncfs()",
+  "flushes": 1,
+  "fs": "xfs",
+  "fua": 1,
+  "guaranteed": true,
+  "states_after_ack": 1,
+  "test": "xdir-syncfs",
+  "torn_after_ack": false,
+  "torn_before_ack": 0,
+  "unflushed_at_ack": 0,
+  "writes": 1
+ }
+}

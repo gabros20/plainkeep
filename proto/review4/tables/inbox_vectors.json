@@ -1,0 +1,307 @@
+[
+ {
+  "name": "create ok",
+  "op": "create",
+  "request": {
+   "slug": "v1",
+   "header": {
+    "type": "note",
+    "title": "V"
+   }
+  },
+  "state": "applied",
+  "error": null
+ },
+ {
+  "name": "create unknown type",
+  "op": "create",
+  "request": {
+   "slug": "v2",
+   "header": {
+    "type": "nope"
+   }
+  },
+  "state": "rejected",
+  "error": "unknown-type"
+ },
+ {
+  "name": "create files-type",
+  "op": "create",
+  "request": {
+   "slug": "v3",
+   "header": {
+    "type": "page"
+   }
+  },
+  "state": "rejected",
+  "error": "not-a-table-type"
+ },
+ {
+  "name": "create bad slug",
+  "op": "create",
+  "request": {
+   "slug": "con",
+   "header": {
+    "type": "note"
+   }
+  },
+  "state": "rejected",
+  "error": "bad-slug"
+ },
+ {
+  "name": "create name taken (case)",
+  "op": "create",
+  "request": {
+   "slug": "V1",
+   "header": {
+    "type": "note"
+   }
+  },
+  "state": "rejected",
+  "error": "name-taken"
+ },
+ {
+  "name": "create unknown request key",
+  "op": "create",
+  "request": {
+   "slug": "v4",
+   "header": {
+    "type": "note"
+   },
+   "bodyy": "x"
+  },
+  "state": "rejected",
+  "error": "invalid-request"
+ },
+ {
+  "name": "create nested value",
+  "op": "create",
+  "request": {
+   "slug": "v5",
+   "header": {
+    "type": "note",
+    "x": {
+     "a": 1
+    }
+   }
+  },
+  "state": "rejected",
+  "error": "invalid-value"
+ },
+ {
+  "name": "create numeric id",
+  "op": "create",
+  "request": {
+   "slug": "v6",
+   "header": {
+    "type": "note",
+    "id": 5
+   }
+  },
+  "state": "rejected",
+  "error": "bad-id"
+ },
+ {
+  "name": "create ext ids without claim",
+  "op": "create",
+  "request": {
+   "slug": "m0",
+   "header": {
+    "type": "message",
+    "external_ids": [
+     "gmail:a"
+    ]
+   }
+  },
+  "state": "rejected",
+  "error": "claim-required"
+ },
+ {
+  "name": "create claim not listed",
+  "op": "create",
+  "request": {
+   "slug": "m0",
+   "header": {
+    "type": "message",
+    "external_ids": [
+     "gmail:a"
+    ]
+   },
+   "claim": "gmail:b"
+  },
+  "state": "rejected",
+  "error": "claim-not-in-external-ids"
+ },
+ {
+  "name": "create bad system",
+  "op": "create",
+  "request": {
+   "slug": "m0",
+   "header": {
+    "type": "message",
+    "external_ids": [
+     "GMAİL:a"
+    ]
+   },
+   "claim": "GMAİL:a"
+  },
+  "state": "rejected",
+  "error": "bad-external-id"
+ },
+ {
+  "name": "create with claim",
+  "op": "create",
+  "request": {
+   "slug": "m1",
+   "header": {
+    "type": "message",
+    "external_ids": [
+     "gmail:a",
+     "email:<a@x>"
+    ]
+   },
+   "claim": "gmail:a"
+  },
+  "state": "applied",
+  "error": null
+ },
+ {
+  "name": "create same object again",
+  "op": "create",
+  "request": {
+   "slug": "m2",
+   "header": {
+    "type": "message",
+    "external_ids": [
+     "gmail:a"
+    ]
+   },
+   "claim": "gmail:a"
+  },
+  "state": "rejected",
+  "error": "id-exists"
+ },
+ {
+  "name": "create alias already claimed",
+  "op": "create",
+  "request": {
+   "slug": "m3",
+   "header": {
+    "type": "message",
+    "external_ids": [
+     "email:<a@x>",
+     "gmail:c"
+    ]
+   },
+   "claim": "gmail:c"
+  },
+  "state": "rejected",
+  "error": "external-id-claimed"
+ },
+ {
+  "name": "create no such package",
+  "op": "create",
+  "request": {
+   "slug": "c1",
+   "header": {
+    "type": "chapter"
+   },
+   "package": "pk_nope"
+  },
+  "state": "rejected",
+  "error": "no-such-package"
+ },
+ {
+  "name": "put without token",
+  "op": "put",
+  "request": {
+   "header": {
+    "type": "note"
+   }
+  },
+  "state": "rejected",
+  "error": "token-required"
+ },
+ {
+  "name": "put malformed token",
+  "op": "put",
+  "request": {
+   "header": {
+    "type": "note"
+   }
+  },
+  "state": "rejected",
+  "error": "bad-token"
+ },
+ {
+  "name": "put token of an unknown id",
+  "op": "put",
+  "request": {
+   "header": {
+    "type": "note"
+   }
+  },
+  "state": "rejected",
+  "error": "stale-token"
+ },
+ {
+  "name": "put ok",
+  "op": "put",
+  "request": {
+   "header": {
+    "type": "note",
+    "title": "V'"
+   },
+   "body": "b"
+  },
+  "state": "applied",
+  "error": null
+ },
+ {
+  "name": "put stale",
+  "op": "put",
+  "request": {
+   "header": {
+    "type": "note",
+    "title": "V''"
+   }
+  },
+  "state": "rejected",
+  "error": "stale-token"
+ },
+ {
+  "name": "move empty",
+  "op": "move",
+  "request": {},
+  "state": "rejected",
+  "error": "invalid-request"
+ },
+ {
+  "name": "move onto taken name",
+  "op": "move",
+  "request": {
+   "slug": "m1"
+  },
+  "state": "rejected",
+  "error": "name-taken"
+ },
+ {
+  "name": "delete ok",
+  "op": "delete",
+  "request": {},
+  "state": "applied",
+  "error": null
+ },
+ {
+  "name": "create after delete, same name",
+  "op": "create",
+  "request": {
+   "slug": "v1",
+   "header": {
+    "type": "note"
+   }
+  },
+  "state": "rejected",
+  "error": "name-reserved-by-alias"
+ }
+]

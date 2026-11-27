@@ -1,0 +1,64 @@
+20:09:38 armed round 1
+20:12:13 status {"round": 1, "running": true, "gen": 438, "phase": "B", "started": 1795806578336, "until": 1795807778336}
+20:12:24 status {"round": 1, "running": true, "gen": 464, "phase": "C8", "started": 1795806578336, "until": 1795807778336}
+20:12:35 status {"round": 1, "running": true, "gen": 491, "phase": "C8", "started": 1795806578336, "until": 1795807778336}
+20:12:46 status {"round": 1, "running": true, "gen": 518, "phase": "C3", "started": 1795806578336, "until": 1795807778336}
+20:12:56 status {"round": 1, "running": true, "gen": 545, "phase": "B", "started": 1795806578336, "until": 1795807778336}
+20:13:07 status {"round": 1, "running": true, "gen": 572, "phase": "B", "started": 1795806578336, "until": 1795807778336}
+20:13:19 status {"round": 1, "running": true, "gen": 595, "phase": "A", "started": 1795806578336, "until": 1795807778336}
+20:13:28 status {"round": 1, "running": true, "gen": 613, "phase": "C8", "started": 1795806578336, "until": 1795807778336}
+20:13:39 status {"round": 1, "running": true, "gen": 638, "phase": "A", "started": 1795806578336, "until": 1795807778336}
+20:13:50 status {"round": 1, "running": true, "gen": 661, "phase": "C8", "started": 1795806578336, "until": 1795807778336}
+20:14:00 status {"round": 1, "running": true, "gen": 677, "phase": "C8", "started": 1795806578336, "until": 1795807778336}
+20:14:11 status {"round": 1, "running": true, "gen": 696, "phase": "B", "started": 1795806578336, "until": 1795807778336}
+20:14:22 status {"round": 1, "running": true, "gen": 716, "phase": "B", "started": 1795806578336, "until": 1795807778336}
+20:14:32 status {"round": 1, "running": true, "gen": 732, "phase": "C3", "started": 1795806578336, "until": 1795807778336}
+20:14:43 status {"round": 1, "running": true, "gen": 751, "phase": "prune", "started": 1795806578336, "until": 1795807778336}
+20:14:53 status {"round": 1, "running": true, "gen": 767, "phase": "C8", "started": 1795806578336, "until": 1795807778336}
+20:15:04 status {"round": 1, "running": true, "gen": 786, "phase": "B", "started": 1795806578336, "until": 1795807778336}
+20:15:15 status {"round": 1, "running": true, "gen": 803, "phase": "B", "started": 1795806578336, "until": 1795807778336}
+20:15:25 status {"round": 1, "running": true, "gen": 822, "phase": "C3", "started": 1795806578336, "until": 1795807778336}
+20:15:36 status {"round": 1, "running": true, "gen": 842, "phase": "B", "started": 1795806578336, "until": 1795807778336}
+20:15:47 status {"round": 1, "running": true, "gen": 862, "phase": "A", "started": 1795806578336, "until": 1795807778336}
+20:15:58 status {"round": 1, "running": true, "gen": 880, "phase": "C8", "started": 1795806578336, "until": 1795807778336}
+20:16:09 status {"round": 1, "running": true, "gen": 898, "phase": "B", "started": 1795806578336, "until": 1795807778336}
+20:16:19 status {"round": 1, "running": true, "gen": 914, "phase": "C8", "started": 1795806578336, "until": 1795807778336}
+20:16:29 status {"round": 1, "running": true, "gen": 930, "phase": "C8", "started": 1795806578336, "until": 1795807778336}
+20:16:39 status {"round": 1, "running": true, "gen": 947, "phase": "C3", "started": 1795806578336, "until": 1795807778336}
+20:16:50 status {"round": 1, "running": true, "gen": 966, "phase": "A", "started": 1795806578336, "until": 1795807778336}
+20:17:01 status {"round": 1, "running": true, "gen": 984, "phase": "C8", "started": 1795806578336, "until": 1795807778336}
+20:17:11 status {"round": 1, "running": true, "gen": 1001, "phase": "C8", "started": 1795806578336, "until": 1795807778336}
+20:17:22 status {"round": 1, "running": true, "gen": 1018, "phase": "B", "started": 1795806578336, "until": 1795807778336}
+20:17:32 status {"round": 1, "running": true, "gen": 1035, "phase": "prune", "started": 1795806578336, "until": 1795807778336}
+20:17:42 status {"round": 1, "running": true, "gen": 1052, "phase": "C8", "started": 1795806578336, "until": 1795807778336}
+20:17:53 status {"round": 1, "running": true, "gen": 1071, "phase": "A", "started": 1795806578336, "until": 1795807778336}
+20:18:03 status {"round": 1, "running": true, "gen": 1088, "phase": "B", "started": 1795806578336, "until": 1795807778336}
+20:18:14 status {"round": 1, "running": true, "gen": 1106, "phase": "C8", "started": 1795806578336, "until": 1795807778336}
+20:18:25 status {"round": 1, "running": true, "gen": 1124, "phase": "C8", "started": 1795806578336, "until": 1795807778336}
+20:18:36 status {"round": 1, "running": true, "gen": 1143, "phase": "B", "started": 1795806578336, "until": 1795807778336}
+20:18:47 status {"round": 1, "running": true, "gen": 1162, "phase": "B", "started": 1795806578336, "until": 1795807778336}
+20:18:58 status {"round": 1, "running": true, "gen": 1179, "phase": "C8", "started": 1795806578336, "until": 1795807778336}
+20:19:09 status {"round": 1, "running": true, "gen": 1197, "phase": "A", "started": 1795806578336, "until": 1795807778336}
+20:19:20 status {"round": 1, "running": true, "gen": 1215, "phase": "B", "started": 1795806578336, "until": 1795807778336}
+20:19:31 status {"round": 1, "running": true, "gen": 1223, "phase": "C3", "started": 1795806578336, "until": 1795807778336}
+20:29:29 status {"round": 1, "running": true, "gen": 1243, "phase": "A", "started": 1795806578336, "until": 1795807778336}
+20:29:39 burst not running! {'round': 1, 'running': False, 'gen': 1268, 'phase': 'prune', 'started': 1795806578336, 'until': 1795807778336}
+20:29:39 status {"round": 1, "running": false, "gen": 1268, "phase": "prune", "started": 1795806578336, "until": 1795807778336}
+20:29:49 burst not running! {'round': 1, 'running': False, 'gen': 1268, 'phase': 'prune', 'started': 1795806578336, 'until': 1795807778336}
+20:30:00 obsidian back; reloading real.js
+20:30:02 checked round 1 {"round": 1, "A": {"finals": 12, "finalsWhole": 12, "finalsTorn": [], "parts": 0, "partsWhole": 0, "partsTorn": [], "maxGen": 1268}, "B": {"finals": 12, "finalsWhole": 12, "finalsTorn": [], "parts": 0, "partsWhole": 0, "partsTorn": [], "maxGen": 1268}, "C3mb": {"ok": true, "gen": 1268, "bytes": 3145728}, "C8mb": {"ok": true, "gen": 1268, "bytes": 8388608}, "lastPhase": null, "lastStatusBeforeKill": {"round": 1, "running": false, "gen": 1268, "phase": "prune", "started": 1795806578336, "until": 1795807778336}}
+20:30:02 armed round 2
+20:30:11 status {"round": 2, "running": true, "gen": 22, "phase": "B", "started": 1795807802514, "until": 1795809002514}
+20:30:20 obsidian not reachable: SystemExit {'round': 2, 'running': True, 'gen': 22, 'phase': 'B', 'started': 1795807802514, 'until': 1795809002514}
+20:30:29 obsidian back; reloading real.js
+20:30:30 checked round 2 {"round": 2, "A": {"finals": 13, "finalsWhole": 13, "finalsTorn": [], "parts": 0, "partsWhole": 0, "partsTorn": [], "maxGen": 48}, "B": {"finals": 13, "finalsWhole": 13, "finalsTorn": [], "parts": 0, "partsWhole": 0, "partsTorn": [], "maxGen": 48}, "C3mb": {"ok": true, "gen": 48, "bytes": 3145728}, "C8mb": {"ok": false, "why": "no trailer", "bytes": 7340032, "genAtHead": 48, "sizeAtHead": 8388523}, "lastPhase": null, "lastStatusBeforeKill": null}
+20:30:31 armed round 3
+20:30:35 status {"round": 3, "running": true, "gen": 12, "phase": "B", "started": 1795807831023, "until": 1795809031023}
+20:30:39 obsidian not reachable: SystemExit {'round': 3, 'running': True, 'gen': 12, 'phase': 'B', 'started': 1795807831023, 'until': 1795809031023}
+20:30:43 obsidian back; reloading real.js
+20:30:44 checked round 3 {"round": 3, "A": {"finals": 13, "finalsWhole": 13, "finalsTorn": [], "parts": 0, "partsWhole": 0, "partsTorn": [], "maxGen": 18}, "B": {"finals": 13, "finalsWhole": 13, "finalsTorn": [], "parts": 0, "partsWhole": 0, "partsTorn": [], "maxGen": 18}, "C3mb": {"ok": true, "gen": 17, "bytes": 3145728}, "C8mb": {"ok": true, "gen": 17, "bytes": 8388608}, "lastPhase": null, "lastStatusBeforeKill": null}
+20:30:45 armed round 4
+20:30:49 obsidian not reachable: SystemExit None
+20:30:57 obsidian back; reloading real.js
+20:30:58 checked round 4 {"round": 4, "A": {"finals": 10, "finalsWhole": 10, "finalsTorn": [], "parts": 0, "partsWhole": 0, "partsTorn": [], "maxGen": 10}, "B": {"finals": 10, "finalsWhole": 10, "finalsTorn": [], "parts": 0, "partsWhole": 0, "partsTorn": [], "maxGen": 10}, "C3mb": {"ok": true, "gen": 10, "bytes": 3145728}, "C8mb": {"ok": true, "gen": 9, "bytes": 8388608}, "lastPhase": null, "lastStatusBeforeKill": null}
+20:30:59 done after 4 checks

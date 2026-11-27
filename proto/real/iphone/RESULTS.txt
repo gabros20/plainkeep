@@ -1,0 +1,200 @@
+plainkeep phone design, tested in the real Obsidian app on a real iPhone (2026-11-27)
+=====================================================================================
+
+Device: iPhone 13 mini (iPhone14,4), iOS 26.6.2 (23G90); the web view reports "iPhone OS 18_7".
+Obsidian 1.15.1 (from the user agent; there is no global `require("obsidian")` on mobile).
+Vault "Test", "On My iPhone" (Documents/Test, not iCloud); it was empty before and is empty after.
+Transport: Safari Web Inspector protocol over USB (pymobiledevice3 11.65, the venv in proto/ios-probe).
+The phone used no network. The SQLite WebAssembly build was sent over USB as base64.
+
+Files
+-----
+phone_eval.py      a copy of proto/ios-probe/phone_eval.py, plus --out (save the JSON) and --inject (send a file over USB)
+real.js            window.pkReal. Every step calls guard() (vault "Test"/"pk-ios-probe", not iCloud, no files
+                   outside pk-real/), and every write path goes through P_(), which refuses anything outside
+                   pk-real/ and .pk-real/
+build_wasqlite.py  rewrites the local wa-sqlite FTS5 build into one classic script, so no module import is needed
+kill_watch.py      user force-quit rounds: reloads, checks and re-arms the next round by itself
+sigkill_rounds.py  20 user-approved SIGKILLs over USB (`dvt kill`, then `dvt launch md.obsidian`), with the vault
+                   checked before each kill
+run_apply.sh       checkpoint apply with sampling of the WebContent process's physFootprint (dvt sysmon)
+results/           raw JSON (file names are given per check below)
+
+What needed the user: 4 force-quits; backgrounding Obsidian once for about 47 s; typing in 3 notes (done twice:
+the first time, "hello" went into the inline title and renamed the notes, so that run is invalid and kept as
+edit-attempt1-invalid.json); approval for the 20 SIGKILLs.
+
+1. Environment                                                   results/env.json, adapter-*.json
+-----------------------------------------------------------------------------------------------
+- There is no flush or fsync anywhere. Searched: the adapter, adapter.fs, the Capacitor plugins and app.js.
+  - Obsidian's native file plugin offers only readFile, writeFile, appendFile, deleteFile, mkdir, readdir, stat,
+    rename, copy, setTimes, rmdir, trash, open, watch, watchAndStatAll and verifyIcloud.
+  - `adapter.open` opens a file in another app.
+- How adapter.writeBinary writes, from the app.js source:
+  - below 5 MB (KZ = 5*1024*1024): a single writeFile call, as base64;
+  - 5 MB or more: writeFile("") to truncate the file, then appendFile in 1 MB chunks (tve = 1024*1024).
+  - That second path is why big writes tear at whole-MB boundaries (see 2).
+- `adapter.rename` refuses an existing destination ("Destination file already exists!"); this is checked in the
+  JS, then fs.rename runs.
+- `adapter.process(path, fn)` exists: a read, transform and write inside the adapter's queue.
+- OPFS: `navigator.storage.persisted()` returns false. Quota 10.3 GB, usage 35 MB. `persist()` was not called.
+- performance.memory and measureUserAgentSpecificMemory are both unavailable (WebKit).
+  - So memory was measured as the physFootprint of the WebContent process.
+  - That process (pid 37311) was identified by allocating 300 MB in JS: its footprint rose by 291 MB.
+- CompressionStream, DecompressionStream and TextDecoderStream are available. SharedArrayBuffer is not, and
+  crossOriginIsolated is false.
+
+2. Segment writes (.part, then rename)                           results/seg-bench.json, kill-round-*.json, sigkill-round-*.json
+------------------------------------------------------------------------------------------------------------------------
+Median cost per write:
+
+| Size   | .part + rename | Direct write |
+|--------|----------------|--------------|
+| 4 KB   | 4 ms           | 2 ms         |
+| 64 KB  | 4 ms           | 2 ms         |
+| 1 MB   | 14 ms          | 13 ms        |
+| 4 MB   | 53 ms          | 48 ms        |
+| 8 MB   | 89 ms          | 91 ms        |
+
+- The rename itself takes 1-2 ms.
+- The dot folder (.pk-real/) is about as fast as the visible folder.
+- In the visible folder, every segment fired Obsidian vault events: a create for the .part file and a rename for the
+  final name. Over 30 segments that was 69 creates, 30 renames and 25 modifies, and 67 TFiles appeared. The dot
+  folder fired none.
+
+Force-quits by the user:
+- Round 1 is void: the 20-minute burst had already ended before the kill.
+- Rounds 2-4: all 72 segment files under final names were whole, both .part+rename and direct.
+- The in-place 8 MB rewrite tore once: 7,340,032 of 8,388,608 bytes.
+
+SIGKILL rounds (20 kills, 4 per mode). Each burst performed one kind of write, so a kill at a random moment
+1.5-4 s in usually landed mid-write:
+
+| Mode                                   | Result |
+|----------------------------------------|--------|
+| A8: 8 MB segment, .part + rename       | 4 of 4 left a torn .part (2, 3, 3 and 7 MB). All 48 final names were whole |
+| A3: 3 MB segment, .part + rename       | 0 torn. 2 of 4 left a whole .part, because the kill landed between the write and the rename. All 48 final names were whole |
+| B8: 8 MB new file written directly     | 4 of 4 left a torn file under its final name (1, 4, 4 and 7 MB). The trailer check caught every one |
+| C8: 8 MB rewritten in place            | 4 of 4 torn (2, 4, 7 and 7 MB) |
+| C3: 3 MB rewritten in place, one call  | 0 of 4 torn |
+
+The C3 result is no proof of atomicity: most of each iteration's time is spent in JS, building base64 and
+crossing the bridge.
+
+Verdict: PASS for Core r8's .part + rename.
+- Over 23 kills, 8 of them landing mid-.part, a final name was never torn.
+- What can remain is a torn .part, or a whole .part that was never renamed.
+- A direct write leaves torn files under their final names, which only the trailer check can detect.
+
+3. Checkpoint apply                                              results/ckpt-build.json, apply-*.json, mem-*.jsonl
+---------------------------------------------------------------------------------------------------------------
+The checkpoint:
+- 30,000 rows, about 1 KB each.
+- 7 gzip chunks of at most 4 MB decoded: 4.19 MB decoded and 0.50 MB gzipped each, 4,480-4,487 rows per chunk.
+- The manifest holds each chunk's sha256 and its coverage uids. It is 781 KB, because every uid is listed.
+- It was built on the phone in 537 ms.
+
+Applying it into an in-memory SQLite (wa-sqlite 3.50.4 with FTS5, loaded locally):
+- Each chunk takes 62-85 ms, and all 30,000 rows take 570-610 ms. The two modes are identical in time.
+- Coverage: 0 uids missing, 30,000 rows.
+- With FTS5: the WebAssembly heap grows from 16 to 75 MB on the first pass, and to 103 MB after reapplying. An
+  FTS5 MATCH query takes 1-2 ms; a LIKE scan takes 40 ms.
+- Without FTS5: the heap is 35 MB and the apply takes 367 ms.
+
+Memory:
+
+| Mode                                        | JS bytes held per chunk |
+|---------------------------------------------|-------------------------|
+| Row by row (streamed DecompressionStream)    | 4.7 MB                  |
+| Whole chunk                                  | 17.3 MB, plus the parsed objects |
+
+- WebContent footprint peaks over 12 passes: row 386 and 317 MB; whole 275 and 335 MB, against a baseline of
+  156-258 MB.
+- GC noise (±60 MB) and the 500 ms sampling floor hide the 4.7 vs 17 MB difference. There is no measurable
+  difference at 4 MB chunks.
+- The cost that dominates is the SQLite image itself: about 2.5-3.5 KB of heap per row with FTS5.
+
+The SQLite build with FTS5: possible locally, without importing any remote module. The livestore copy of
+wa-sqlite on this Mac (dist/fts5, 736 KB of WebAssembly) was rewritten into a classic script and evaluated in
+Obsidian; FTS5 works on the device. sql.js was not used, because it is not on the Mac and fetching it would have
+needed the network.
+
+Verdict:
+- PASS: the ≤4 MB, row-by-row checkpoint applies 30k rows in 0.6 s.
+- Row by row bounds JS memory by design, but at 4 MB it buys little measurable.
+- The phone's real budget is the in-memory image: about 100 MB per 30k rows with FTS.
+
+4. visibilitychange                                              results/vis.json
+---------------------------------------------------------------------------
+- Order of events: blur, then visibilitychange:hidden. Background lasted 47.3 s. On return: visibilitychange:visible,
+  resume, then focus. Neither pagehide nor freeze fired.
+- The handler ran while the page was hidden:
+  - an 80 KB pending segment (.part, then rename) was done 30 ms after hidden;
+  - an 8 MB segment was done 199 ms after hidden;
+  - both completed while still hidden, and both verified whole after return.
+- Verdict: PASS. The handler runs, and roughly 8 MB of writing fits well inside the grace window. Its length was not
+  measured; iOS documents about 5 s.
+
+5. An open note with unsaved typing, then a plugin change        results/edit.json
+------------------------------------------------------------------------------
+The watcher fired within 40 ms of the first keystroke, while the buffer held unsaved text and the disk did not.
+The user kept typing "hello" afterwards. The plugin's change was applied 3-15 ms after detection.
+
+| Method                                        | Typed text | Plugin line | Notes |
+|-----------------------------------------------|------------|-------------|-------|
+| A: Vault.process                              | survives   | survives    | The change went to disk first; the editor merged it into the buffer within 200 ms; the auto-save at about 3 s wrote both |
+| B: vault.modify after a read (forbidden pattern) | survives | survives    | Here too the editor merged the external change into the unsaved buffer |
+| C: editor.transaction                         | survives   | survives    | The change landed in the buffer at once; the disk got it with the next save at about 3 s |
+
+- Verdict: no loss in 3 of 3, one trial each.
+- On iOS, Obsidian 1.15.1 merges disk changes into a dirty editor.
+- Not tested: a save landing between modify's read and its write, which is the race that rules modify out.
+
+6. Plugin unload                                                 results/unload.json, unload-plugin.json
+-----------------------------------------------------------------------------------------------------
+- Obsidian's Component (the Plugin base class), found through a prototype chain, took a registerInterval,
+  registerEvent(vault create), registerDomEvent, and register(worker.terminate).
+- After unload(), nothing fired: interval +0, vault +0, DOM +0, worker +0. The vault create listeners went back from
+  7 to 6. The unregistered control interval kept ticking (+12), so the method detects leaks.
+- `window.Plugin` on mobile is WebKit's DOM interface, not Obsidian's. Obsidian's Plugin class was not reachable
+  without installing a plugin, so addCommand cleanup was not tested.
+- Verdict: PASS for Component teardown.
+
+7. Cleanup                                                       results/cleanup.json, cleanup-verify.json
+-------------------------------------------------------------------------------------------------------
+- pk-real/ and .pk-real/ are removed.
+- The vault now holds only .obsidian/ and has no TFiles.
+- OPFS is empty, no IndexedDB was used, and the window globals are deleted.
+
+Rule text to change
+-------------------
+Core r8 §4.2, the "Why mobile never rewrites" bullets. Replace the first bullet with:
+  "- Obsidian's adapter writes in place. writeBinary of 5 MB or more truncates the file and then appends 1 MB
+    chunks. A kill mid-write left a torn file in 4 of 4 SIGKILLs for in-place rewrites and in 4 of 4 for new
+    files written directly under their final name (proto/real/iphone)."
+Replace the paragraph after the bullets with:
+  "A segment is written as `<name>.part`, then renamed onto its free final name. In 23 kills (20 SIGKILL,
+   3 force-quit; 8 landed mid-.part), no final name was ever torn; what remained was a torn .part or a whole .part that was never
+   renamed. Recovery deletes a .part whose trailer fails. A .part whose trailer verifies is renamed if the final
+   name is free, and deleted otherwise. A reader never opens a `.part` file. The mobile file APIs have no flush
+   (Obsidian 1.15.1: none in the adapter or its native plugin), so a phone promises a save is *written*, not
+   *durable* (PKF §16.7). A kill does not lose written data, but power loss was not tested."
+Add:
+  "Segments in a visible folder fire two vault events each (create .part, rename); the plugin filters events for
+   its own segments. Device-only state (.plainkeep/) fires none."
+
+Core r8 §9, "The phone suspends" row. Replace it with:
+  "`visibilitychange: hidden` (it fires after blur; pagehide and freeze do not fire on iOS) starts the checkpoint
+   at once. Measured: an 8 MB segment was done 199 ms after hidden. The save status shown is the awaited one;
+   unsaved drafts are shown explicitly."
+
+Core r8 §9, "On a phone". Add:
+  "The in-memory SQLite costs about 2.5-3.5 KB per row with FTS5 (about 100 MB for 30,000 rows; 35 MB without
+   FTS). The plugin checks the row count against a budget before building the image, and falls back to search
+   without FTS5 above it."
+
+PKF §16.7, first bullet. Keep it as is: ≤4 MB decoded chunks with row-by-row apply measured at 0.6 s for 30k rows.
+Optionally add "a chunk is written as `.part`, then renamed".
+
+No change needed: the §9 open-note row (no loss observed for Vault.process). Keep the vault.modify ban; the race it
+guards against was not exercised.

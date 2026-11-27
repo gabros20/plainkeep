@@ -1,0 +1,364 @@
+{
+  "obs": {
+    ".plainkeep": {
+      "first_uploaded_s": 6.3,
+      "last": {
+        "ubiq": true,
+        "uploaded": true,
+        "uploading": false,
+        "upload_err": null,
+        "dl_status": "NSURLUbiquitousItemDownloadingStatusCurrent",
+        "downloading": false,
+        "conflicts": false,
+        "excluded": false,
+        "file_res_id": "b'\\x8f\\xe5\\xba\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515564943
+      },
+      "folder": {
+        "ubiq": true,
+        "uploaded": true,
+        "uploading": false,
+        "upload_err": null,
+        "dl_status": "NSURLUbiquitousItemDownloadingStatusCurrent",
+        "downloading": false,
+        "conflicts": false,
+        "excluded": false,
+        "file_res_id": "b'\\x8e\\xe5\\xba\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515564942
+      },
+      "evict": [
+        true,
+        null
+      ],
+      "dataless_after_evict": true,
+      "xattrs_folder": [
+        "com.apple.provenance"
+      ],
+      "setup": {
+        "how": "none",
+        "pre": null
+      }
+    },
+    ".plainkeep.nosync": {
+      "first_uploaded_s": null,
+      "last": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x91\\xe5\\xba\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515564945
+      },
+      "folder": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x90\\xe5\\xba\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515564944
+      },
+      "evict": [
+        false,
+        "The file couldn\u2019t be saved."
+      ],
+      "dataless_after_evict": false,
+      "xattrs_folder": [
+        "com.apple.fileprovider.dir#N",
+        "com.apple.provenance"
+      ],
+      "setup": {
+        "how": "none",
+        "pre": null
+      }
+    },
+    "pk-xattr-ignore": {
+      "first_uploaded_s": null,
+      "last": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x93\\xe5\\xba\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515564947
+      },
+      "folder": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x92\\xe5\\xba\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515564946
+      },
+      "evict": [
+        false,
+        "The file \u201cf.txt\u201d doesn\u2019t exist."
+      ],
+      "dataless_after_evict": false,
+      "xattrs_folder": [
+        "com.apple.fileprovider.ignore#P",
+        "com.apple.provenance"
+      ],
+      "setup": {
+        "how": "xattr-fp-ignore",
+        "pre": [
+          0,
+          ""
+        ]
+      }
+    },
+    "pk-nsurl-excluded": {
+      "first_uploaded_s": null,
+      "last": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x95\\xe5\\xba\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515564949
+      },
+      "folder": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x94\\xe5\\xba\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515564948
+      },
+      "evict": [
+        false,
+        "The file \u201cf.txt\u201d doesn\u2019t exist."
+      ],
+      "dataless_after_evict": false,
+      "xattrs_folder": [
+        "com.apple.fileprovider.ignore#P",
+        "com.apple.provenance"
+      ],
+      "setup": {
+        "how": "nsurl-excluded",
+        "pre": [
+          true,
+          null
+        ]
+      }
+    },
+    "plain-control": {
+      "first_uploaded_s": 6.4,
+      "last": {
+        "ubiq": true,
+        "uploaded": true,
+        "uploading": false,
+        "upload_err": null,
+        "dl_status": "NSURLUbiquitousItemDownloadingStatusCurrent",
+        "downloading": false,
+        "conflicts": false,
+        "excluded": false,
+        "file_res_id": "b'\\x97\\xe5\\xba\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515564951
+      },
+      "folder": {
+        "ubiq": true,
+        "uploaded": true,
+        "uploading": false,
+        "upload_err": null,
+        "dl_status": "NSURLUbiquitousItemDownloadingStatusCurrent",
+        "downloading": false,
+        "conflicts": false,
+        "excluded": false,
+        "file_res_id": "b'\\x96\\xe5\\xba\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515564950
+      },
+      "evict": [
+        true,
+        null
+      ],
+      "dataless_after_evict": true,
+      "xattrs_folder": [
+        "com.apple.provenance"
+      ],
+      "setup": {
+        "how": "none",
+        "pre": null
+      }
+    },
+    "solo.nosync": {
+      "first_uploaded_s": null,
+      "last": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x98\\xe5\\xba\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515564952
+      },
+      "folder": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x98\\xe5\\xba\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515564952
+      },
+      "evict": [
+        false,
+        "The file couldn\u2019t be saved."
+      ],
+      "dataless_after_evict": false,
+      "xattrs_folder": [
+        "com.apple.provenance"
+      ],
+      "setup": {
+        "how": "suffix",
+        "pre": null
+      }
+    }
+  },
+  "late": {
+    "xattr-fp-ignore": {
+      "uploaded_s": 4.1,
+      "set": [
+        0,
+        ""
+      ],
+      "after": {
+        "folder": {
+          "ubiq": false,
+          "uploaded": null,
+          "uploading": null,
+          "upload_err": null,
+          "dl_status": null,
+          "downloading": null,
+          "conflicts": null,
+          "excluded": true,
+          "file_res_id": "b'\\xf9<\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x00\\x",
+          "file_id": 515587321
+        },
+        "file": {
+          "ubiq": false,
+          "uploaded": null,
+          "uploading": null,
+          "upload_err": null,
+          "dl_status": null,
+          "downloading": null,
+          "conflicts": null,
+          "excluded": true,
+          "file_res_id": "b'\\xfa<\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x00\\x",
+          "file_id": 515587322
+        },
+        "evict": [
+          false,
+          "The file \u201cf.txt\u201d doesn\u2019t exist."
+        ],
+        "file_exists_locally": true
+      }
+    },
+    "nsurl-excluded": {
+      "uploaded_s": 4.1,
+      "set": [
+        true,
+        null
+      ],
+      "after": {
+        "folder": {
+          "ubiq": false,
+          "uploaded": null,
+          "uploading": null,
+          "upload_err": null,
+          "dl_status": null,
+          "downloading": null,
+          "conflicts": null,
+          "excluded": true,
+          "file_res_id": "b'\\xb2\\x8a\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+          "file_id": 515607218
+        },
+        "file": {
+          "ubiq": false,
+          "uploaded": null,
+          "uploading": null,
+          "upload_err": null,
+          "dl_status": null,
+          "downloading": null,
+          "conflicts": null,
+          "excluded": true,
+          "file_res_id": "b'\\xb3\\x8a\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+          "file_id": 515607219
+        },
+        "evict": [
+          false,
+          "The file \u201cf.txt\u201d doesn\u2019t exist."
+        ],
+        "file_exists_locally": true
+      }
+    },
+    "rename-to-nosync": {
+      "uploaded_s": 4.1,
+      "after": {
+        "folder": {
+          "ubiq": false,
+          "uploaded": null,
+          "uploading": null,
+          "upload_err": null,
+          "dl_status": null,
+          "downloading": null,
+          "conflicts": null,
+          "excluded": true,
+          "file_res_id": "b'\\xc6\\x8d\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+          "file_id": 515608006
+        },
+        "file": {
+          "ubiq": false,
+          "uploaded": null,
+          "uploading": null,
+          "upload_err": null,
+          "dl_status": null,
+          "downloading": null,
+          "conflicts": null,
+          "excluded": true,
+          "file_res_id": "b'\\xc7\\x8d\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+          "file_id": 515608007
+        },
+        "evict": [
+          false,
+          "The file couldn\u2019t be saved."
+        ],
+        "file_exists_locally": true
+      }
+    }
+  },
+  "brctl": {
+    "rc": 0,
+    "total_lines": 4,
+    "test_lines": []
+  }
+}

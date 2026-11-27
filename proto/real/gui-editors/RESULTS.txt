@@ -1,0 +1,200 @@
+proto/real/gui-editors · PKF 0.8 / Core r8 against REAL GUI editors (Typora, Cursor) and REAL Safari
+Run 2026-11-27 on macOS 27.2 (APFS), Typora 1.10.9, Cursor 3.24.18 (a VS Code fork; Visual Studio Code itself is
+NOT installed, so VS Code was not tested), Safari 27.2, SQLite WASM 3.54.1 (official sqlite.org build,
+sqlite-wasm-3540100.zip, SHA3-256 87e24f6a...0050 matches sqlite.org), Python 3.12 (-B), Node 24.
+All files lived in throwaway folders /tmp/pk-real-gui-*. Nothing was committed. The only network access was
+the sqlite.org download; everything else ran on 127.0.0.1.
+
+FILES
+  gui_common.py   the measurement: inode before/after, catch-up signature delta (Core r8 4.7), two user xattrs
+                  (a custom one + real Finder tags as a bplist), line-ending census (CRLF / lone CR / LF), final
+                  EOL, trailing-whitespace lines, smart punctuation, PKF header parse + content hash
+                  (review4/files header_a), link occurrences (links_a), byte diff. Fixture = one rich PKF
+                  record (flow list + comment, quoted title, 12.50, block list, wikilinks with #heading, #^blk,
+                  |alias, embed, path links, smart and straight quotes, --, em dash, two-space hard break,
+                  trailing tab/spaces, * + 1) lists, ^blk1 anchor, setext heading, table, HTML comment,
+                  escapes, footnote, task list) in four variants: LF, CRLF, lone CR, no final EOL.
+  probe.py        setup / snapshot / compare / 1 ms folder watcher (names that appear during a save, inodes)
+  gui_race.py     Typora save racing custody8.Store.replace (review4/mutation), plus a CONTROL engine that
+                  rewrites the file in place without custody. Typora is driven with NO keystrokes: a task
+                  checkbox is toggled through accessibility and the save is File > Save through the menu.
+  cursor_race.py  the same for Cursor, driven through the Chrome DevTools Protocol of MY OWN Cursor instance
+  cdp.mjs         (isolated --user-data-dir under /tmp, extensions disabled, loopback debugging port).
+  web/            serve.py (127.0.0.1, /coi/ with COOP+COEP, /plain/ without, POST /log, GET /next),
+                  index.html (OPFS, persist(), File System Access feature checks), sqlite-worker.js (official
+                  sqlite3.js unmodified: opfs and opfs-sahpool VFS, timings, FTS5), safari_go.py
+  raw_typora_saves.txt, raw_cursor_saves.txt     every save: diff, inode, xattrs, census, hash; watcher log
+  raw_typora_race.{txt,json}  30 trials, engine lands 0-0.9 s after the save request (just before the write)
+  raw_typora_race_lead.{txt,json}  12 trials, engine lands 0.4-4.5 s before the save
+  raw_cursor_race.{txt,json}  24 trials, engine 0-0.2 s; raw_cursor_race_lead.{txt,json} 6 trials, 2-4.5 s early
+  raw_safari.jsonl            every Safari page run as posted back to the local server
+  roots.txt                   the /tmp folders this run created (all removed at the end, see CLEANUP)
+
+How the GUIs were driven, and why. The user was working on the machine during the run (other apps kept
+coming to the front). One early foreground keystroke (the letter "D") was sent while a Cursor instance I had
+NOT launched (pid 70641, "Cursor Agents") had become frontmost; Typora did not receive it, and it may have
+reached that instance (reported to the lead). After that NO global input was sent: Typora was edited
+through accessibility actions and its own menus, Cursor through CDP into my isolated renderer, Safari through
+accessibility on my own windows (set the address field + confirm, the window's own close button). cua-driver
+refused to pass --remote-debugging-port, so my Cursor was started by running the Cursor binary directly with
+a fresh /tmp profile. That profile still showed the user's Cursor account name, because Cursor keeps sign-in
+for the whole machine. No AI feature was used.
+
+=====================================================================================================
+1. TYPORA 1.10.9                    verdict: bytes PRESERVED; xattrs PRESERVED; NEW INODE on every save;
+                                    engine changes silently OVERWRITTEN; transient *~.md and *.sb-* files
+=====================================================================================================
+How it saves (watcher, 1 ms polling, 431 events)
+  every save ............ write "<name>.md.sb-<hex>-<rand>" (Cocoa atomic write) in the same folder, then
+                          rename/swap it onto the path: NEW INODE every time (10/10 saves).
+  explicit save (Cmd+S / File > Save) additionally parks the OLD inode as "<name>~.md" for 13-22 ms, then
+                          deletes it (20 events). Autosave does not create the ~ file.
+  Cmd+S, no edit ......... still rewrites (identical bytes, new inode, mtime+ctime change)
+  xattrs ................. custom xattr + Finder tags survived 10/10 saves (vim: 0/29)
+  opening a file ......... adds com.apple.lastuseddate#PS: ctime changes, bytes and mtime unchanged
+  autosave ............... ON as shipped (no preference key set). It writes when the app loses focus
+                          (each deactivation after an edit). No write during 40 s with Typora focused.
+What a save changes (raw_typora_saves.txt)
+  LF / CRLF / no-final-EOL: ONLY the edited paragraph changed. CRLF stayed CRLF, no final EOL stayed
+                          absent, trailing spaces, tab and hard break, smart and straight quotes, "--", "...",
+                          flow list + comment, 12.50, quoted title, * + 1) markers, setext, table, escapes,
+                          wikilinks, ^blk1: all byte-identical. Header equal, links equal; content hash
+                          changed only because of the edit. Typed straight quotes stayed straight (this
+                          Mac has WebAutomaticQuoteSubstitutionEnabled=0).
+  lone CR ................ WHOLE FILE rewritten: every CR became LF, and the final terminator was DROPPED.
+                          Before: PKF header_a says no-header (its header grammar splits on LF only).
+                          After: it parses, and the content hash is computed for the first time.
+  wikilinks .............. shown as literal text, never rewritten. Block anchors are kept as text.
+External changes
+  clean buffer ........... reloaded silently (in place or replaced)
+  dirty buffer ........... after ~1 s, Typora's own modal: "File content is changed by external
+                          applications. Reload content from disk? You could undo this operation later via
+                          Edit > Undo." [Cancel] [OK]. Cancel keeps the buffer, and the NEXT save
+                          overwrites the external bytes with NO further warning (observed directly).
+  NSDocument conflict sheet ("could not be saved. The file has been changed by another application":
+                          Save Anyway / Revert / Save As...) appeared once, on a keyboard Cmd+S after
+                          several in-place external writes. "Revert" moved the typed text into macOS Versions
+                          (the document revision store): it was then in NO file in the folder.
+Race with custody (engine = custody8 exchange / rename-into-custody, plus an in-place CONTROL)
+  30 trials, engine 0-0.65 s before Typora's write: Typora's bytes LOST 0/30, in custody 0/30, modal 0/30.
+     Engine applied 24 (exchange 9, rename-into-custody 8, in-place 7); Typora then overwrote ALL 24 WITHOUT
+     a prompt: the engine's value survives only in its plan journal. Refused (base changed) 6. Typora never
+     saw the engine's change: its watcher and NSDocument check need about 1 s.
+  12 trials, engine 0.4-4.2 s before the save: modal 10/12 (Typora's reload prompt). Answered "keep"
+     (Cancel) 6 -> Typora's text on disk, engine value overwritten. Answered "reload" (OK) 4 -> the file
+     ended as the PRE-EDIT BASE in 4 of the 4 recorded cases (neither the engine's value nor Typora's).
+     A manual repro gave the engine's value 2/2, so this is timing-dependent. No modal 2 (engine <0.6 s
+     before the save) -> Typora's text, engine overwritten.
+  Custody never captured editor bytes: Typora's write is one rename, so there is no in-flight window for
+     an exchange to catch.
+
+=====================================================================================================
+2. CURSOR 3.24.18 (VS Code fork, shipped defaults)   verdict: bytes PRESERVED; xattrs PRESERVED; IN PLACE;
+                                    conflict DETECTED on every save; empty file visible mid-save
+=====================================================================================================
+  every save ............. IN PLACE (same inode, 4/4 + every race save). No temp or backup file. The file is
+                          truncated and then written: the race watcher saw size 0 for 0.7 ms (2 times).
+  xattrs ................. both kept (4/4)
+  LF / CRLF / no final EOL: only the edited line changed. EOL kept, trailing whitespace kept, no final
+                          newline added (files.trimTrailingWhitespace and insertFinalNewline are off by default).
+  lone CR ................ the WHOLE FILE became CRLF (status bar showed CRLF), and the header now parses
+  autosave ............... off (a dirty buffer stayed dirty for minutes)
+  external change, clean . reloaded, in place and rename-replace alike (read after a cursor move)
+  external change, dirty . no prompt until save. On save: "Failed to save 'c_race.md': The content of the
+                          file is newer. Please compare your version with the file contents or overwrite the
+                          content of the file with your changes." [Compare] [Overwrite]
+  hidden window .......... the renderer is throttled. The conflict is only an ARIA alert in the DOM until the
+                          window is shown, and the buffer just stays dirty.
+Race with custody (CDP: insertText, then Cmd+S; Cursor's write lands ~0.11 s after the key)
+  24 trials, engine 0-0.2 s: Cursor's bytes LOST 0/24, in custody 0/24. Engine applied 7 (2 exchange, 4
+     rename-into-custody, 1 in-place; the earliest landed 6 ms before the write). All 7 were DETECTED (the
+     "newer" error), including in-place. Overwrite 3 -> Cursor's text, engine value overwritten. Revert File
+     4 -> engine value kept, typed text discarded by that choice. Refused 17 (the engine came after the
+     write). The summary's "modal_shown 21" overcounts: old ARIA alerts stay in the DOM. The 7 real conflicts
+     are the 7 applied trials.
+  6 trials, engine 2-4.5 s early: 6/6 detected; Overwrite 3 -> editor; Revert 3 -> engine.
+
+=====================================================================================================
+3. SAFARI 27.2 AS A WEB HOST (Core r8 sec. 11)      verdict: OPFS + SQLite WASM WORK; persist() = false;
+                                                    NO File System Access
+=====================================================================================================
+  showDirectoryPicker / showOpenFilePicker / showSaveFilePicker ..... absent. <input webkitdirectory>
+                          exists (read-only import). FileSystemObserver absent, storageBuckets absent.
+  OPFS ................... getDirectory works; FileSystemFileHandle.createWritable on the main thread: yes;
+                          createSyncAccessHandle: workers only (yes in the worker)
+  navigator.storage ...... persisted() false; persist() resolved FALSE, every time (localhost, desktop,
+                          6 runs); quota estimate 82 GB
+  what remained .......... the OPFS file, the opfs DB and the sahpool DB all survived reload, navigation,
+                          and closing my window then opening a new one (rows 21 -> 42 -> 63)
+  SQLite 3.54.1 official build (in a worker; the worker URL must carry ?sqlite3.dir=jswasm, or the .wasm is
+  fetched from the wrong folder and init hangs. That was my first bug, not Safari's):
+    FTS5 compiled in (ENABLE_FTS5), MATCH works, on every VFS. THREADSAFE=0. VFS list: opfs, opfs-wl, memdb,
+    kvvfs, unix*.
+    "opfs" VFS ........... needs cross-origin isolation (COOP same-origin + COEP require-corp): with it,
+                          1000 inserts in 1 txn 8.4 ms, small commit 6.97 ms. Without it, not installed.
+    "opfs-sahpool" ....... works with or without isolation: 1000 inserts 2.6 ms, small commit 0.34 ms
+    memory ............... 1000 inserts 6.2 ms
+  NOT TESTED: quitting Safari (the user's windows were open); a Private window (a tab I did not open,
+  file:///.../Library/Caches/pronto-stage7..., appeared inside my private window, so I stopped and reported
+  it); WebKit's 7-day eviction of script-writable storage; iOS Safari.
+
+=====================================================================================================
+4. RULE TEXT TO CHANGE
+=====================================================================================================
+PKF 0.8 sec. 14, "Safe to edit anywhere": add after item 4:
+  5. Saves are not atomic for readers. A file can be empty for a moment (in-place savers truncate and then
+     write: Cursor, 0.7 ms) or absent for a moment (rename savers: Typora, vim's backupcopy=no), and an
+     editor's scratch files can sit beside a record: `<name>.md.sb-*` (Cocoa atomic write), `<name>~.md`
+     (Typora's explicit save holds the OLD bytes under this name for ~20 ms), `.<name>.md.swp` (vim). An
+     implementation MUST NOT index scratch names as records, and MUST NOT act on an empty or missing file
+     until a re-read after a settle interval agrees.
+  6. Only a record's bytes are part of it. Extended attributes (Finder tags, custom xattrs) are kept by
+     Typora and Cursor and dropped by vim and git checkout, so nothing may depend on them.
+  And in Appendix A H, the header grammar: CR, LF and CRLF all end a line, as amendment A1 already says for
+  the body. Today a lone-CR file is `no-header`, and both editors normalise it on the first save (Typora to
+  LF without the final terminator, Cursor to CRLF), which suddenly makes it a record.
+
+PKF 0.8 sec. 20.1, replace the Typora row and add one (the section's "none of them was run" sentence
+becomes "Typora and Cursor were run against a vault, proto/real/gui-editors"):
+  | Typora 1.10.9 (run) | Keeps every byte outside the edited block (EOLs, final-EOL absence, trailing
+    whitespace, quotes, header formatting, link style) and keeps xattrs; rewrites lone-CR files to LF. Saves
+    by rename (new inode, a transient `name~.md`). Autosaves when it loses focus. Wikilinks are plain text.
+    Overwrites an external change made less than ~1 s before its save without asking; after that it asks
+    to reload |
+  | Cursor 3.24 / VS Code family (Cursor run; VS Code not installed) | Keeps bytes and xattrs and saves in
+    place (truncate + write); converts lone-CR files to CRLF. Refuses a save over any external change since
+    its last read ("content of the file is newer"); Overwrite or Revert is the user's choice |
+
+Core r8 sec. 4.5, add rows and one rule:
+  | Typora (rename saves, ~1 s blind spot) | Index update from bytes; the applied-change check below | An
+    engine change made just before a Typora save is overwritten: a review item, never silent |
+  | VS Code family (in-place saves, mtime check) | Index update; an empty read is re-read | A conflict the
+    user resolves in the editor; the engine sees the result as an ordinary edit |
+  Rule, "applied but unconfirmed": after the engine applies a change to a file-encoded record, it keeps that
+  change's base and payload until an observation shows the payload or a descendant of it. If the next bytes
+  at the path do not contain the payload's change (a 3-way diff against the kept base), the engine records
+  `overwritten-after-apply` with both values, shows it for review, and does not re-apply. Measured: 24/24
+  Typora overwrites, and 3 Cursor "Overwrite" answers. Typora's "reload" answer once put the pre-edit base
+  back (4 runs).
+  Custody note: in 72 GUI races custody never captured editor bytes. The vim hazard (a writer's descriptor on
+  the displaced inode) needs an in-place writer that is mid-write; Cursor's window is under 1 ms.
+
+Core r8 sec. 4.7: opening a file in Typora adds com.apple.lastuseddate#PS, so ctime changes while the bytes
+  do not. The signature then triggers a re-hash that finds no change; expect this on every open.
+
+Core r8 sec. 11, Web app row, replace the "Supplies" cell:
+  SQLite WebAssembly (official build >= 3.54.1, FTS5 included) on OPFS: the `opfs-sahpool` VFS needs no
+  cross-origin isolation, but one tab owns the database (0.34 ms per small commit in Safari 27.2); the `opfs`
+  VFS needs COOP same-origin + COEP require-corp (7 ms per commit). The host asks `navigator.storage.persist()`
+  and shows the answer: Safari 27.2 answered false, so there OPFS is best-effort storage and never the only
+  copy. Direct folder writes need `showDirectoryPicker`: Chromium-based browsers only, absent in Safari 27.2.
+  Safari can import a folder read-only through `<input webkitdirectory>` and export.
+
+=====================================================================================================
+CLEANUP
+=====================================================================================================
+Quit: Typora (I launched it; it was not running before), my isolated Cursor instance (pid 31895, through its
+menu), my Safari test windows (through each window's own close button), my watchers and the local server.
+NOT touched: Cursor pid 70641 (not mine), and the user's Safari windows.
+LEFT OPEN: my Safari Private window 12903, because it now holds a tab another party opened (reported to the
+lead). The /tmp folders are listed in roots.txt and were removed with `rm` (aliased to trash).

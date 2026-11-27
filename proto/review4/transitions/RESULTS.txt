@@ -1,0 +1,223 @@
+review4 / transitions : R17 (one transition lineage per vault) and R18 (backups as pinned consistent reads)
+Python 3.12 stdlib + sqlite3, ctypes clonefile(2) / renamex_np, macOS APFS (/tmp on the Data volume).
+Run each:  python3 -B test_reproductions.py | test_r17.py | test_r17_random.py | test_r18.py
+  PK_N scales test_r17_random (default 1000), PK_CONV the conversion trials (15), PK_B the backup trials (20),
+  PK_FILES the clone benchmark (10000). Final run: 4 + 6 + 4 + 4 tests, all OK (0.2 s, 6 s, 31 s, 52 s).
+
+FILES
+  copy07/              COPIED proto/review3/transitions, unmodified (diff -r: identical). The 0.7 code.
+  repro_07.py          drives copy07 for reproductions 1a-1d.
+  lineage.py           R17 control plane, multi-member, in memory: proposals, fence, admission, activation,
+                       decisions, takeover, abort, membership (join, retirement ceremony), crashes at named phases,
+                       and a small data plane (records of tokens; values re-encoded per transition).
+  convert.py           R17 carrier conversion on a real file system (quiesce, export, verify, cutover, late edits).
+  backup18.py          R18 on a real file system: engine (files, SQLite WAL rows with content hashes, hash-chained
+                       log segments + checkpoint compaction, custody, device/member/credentials files), pin,
+                       clone/copy capture verified by hash, retry, restore as a new member, generation check.
+  test_*.py            as above. Temporary files: /tmp/pk-review4-transitions-*.
+
+MODEL LIMITS
+  lineage.py is a model: members exchange logs by atomic pairwise sync (causal: the receiver gets everything the
+  sender holds). A value's identity is encoding-independent (record id + tokens); a transition re-encodes values
+  (token prefix k·), so reading an op needs the mapping of the transition it was written under. No real files or
+  SQLite in the lineage model; the file-system parts are convert.py and backup18.py, single machine.
+
+====================================================================================================
+1. REPRODUCTIONS ON COPIED 0.7 (test_reproductions.py; epochs in copy07 count 0 -> 1, i.e. "3 -> 4")
+ 1a laptop and desktop disconnected; desktop edits t1, both plan a relocation of `task`: laptop activates
+    T-laptop, desktop activates T-desktop, both at epoch 1. After the merge 2 transitions claim epoch 1, so a late
+    operation carrying epoch 1 has 2 candidate transitions. Both were then retired; every id t1-t5 was staged by
+    both; t1 ended with 2 values (the desktop's edit no longer supersedes its base).
+ 1b coordinator (laptop) lost after every member acked, in three variants: it decided nothing / decided retire /
+    decided abort, each on its own disk only. The survivors' state digest is IDENTICAL in all three
+    (1810424dee8d02a3): nobody can tell what was decided, no survivor may decide (coordinator only), the
+    transition stays neither retired nor aborted, and the 5 old-projection files stay on disk forever.
+ 1c rename map->hub; a foreign file hubs/m1.md (id m1, content never a value of m1) on the desktop before the
+    staged object arrives: inventory_ready = true, the desktop activates and acks, serves the foreign content;
+    its hash is in neither the inventory nor the log. After settling it is still a live value of m1 (a sibling).
+ 1d pin, then t005.md edited in place (same inode, same size, mtime_ns restored; only ctime changes):
+    copy_pinned accepts it, the manifest verifies, the restore is inconsistent (1 record: file != row/log).
+
+====================================================================================================
+2. R17 - WHAT WAS BUILT (lineage.py), the decided rules
+ L1 lineage   transition id = hash of the proposal; it names `pred` (the predecessor transition id) and the
+              source frontier (per-member log sequence). Operations carry the transition id, never an epoch.
+ L2 fence     a member promises at most one live proposal per predecessor, only once the predecessor has
+              COMPLETED (retire decided, or abort completed) and nothing is in flight. The promise is read back
+              from the member's own log (not local state), so a crash cannot make it promise twice.
+              ADMISSION = every member of the frozen cohort promised (a retired member's promise inside its
+              frontier counts). OFFLINE RIVALS: an admitted proposal wins; otherwise the LOWEST transition id wins
+              and every other coordinator withdraws (members then promise the survivor). A proposal whose cohort
+              lost a member that never promised it is VOID (withdrawn) and re-planned. Nobody activates anything
+              unadmitted. An abort request on a not-yet-admitted proposal withdraws it.
+ L3 cohort    frozen at planning = the membership the planner knew. Acks required from cohort - retired.
+              Joiners copy their sponsor's state and catch up; they are not waited on.
+ L4 takeover  coordinator = proposer while it is not retired, else the lowest-named non-retired cohort member
+              (fallback: lowest member). RETIREMENT CEREMONY: every other non-retired member online and synced;
+              the retiree's accepted FRONTIER = its last operation any survivor holds; later operations are
+              rejected everywhere (kept as evidence). A decision is valid only from the coordinator of that moment;
+              the successor decides only from published state (retire if every required member acked, abort on
+              request).
+ L5 activation admitted + serving pred + holds every op up to the frontier + the recomputed target state hashes
+              to the proposal's target digest. A file in the new projection that is not the computed object is
+              FOREIGN: moved aside as a review item, never counted.
+ L6 decision  one per transition; abort -> activated members flip back, ack; coordinator writes abort-done.
+ Membership   2 members retiring each other while apart = FORK: both fenced, nothing proposes or writes, a person
+              chooses. A join counts only if the sponsor's join operation is inside the sponsor's frontier.
+
+3. R17 - RERUNS OF 1a-1c (test_r17.py)
+ 1a same setup (a+c vs b offline, two proposals from G): before reconnect neither is admitted, all 3 members
+    still serve G (explicit wait, no activation). After reconnect: exactly 1 admitted (the lower id, T7078...),
+    the other withdrawn, all 3 serve it; offline edits made under G (3 puts) carry tid G and are read with G's
+    mapping: 0 ambiguous, 0 lost. Ablation no-fence + epoch-only ops: both admitted, members split across them,
+    stuck (double_admit, stuck, not_at_head).
+ 1b coordinator lost after all acks; survivors retire it by ceremony; successor b decides:
+      coordinator decided nothing  -> b decides retire; after a returns: b, c = retire; 0 violations
+      decided retire (unpublished) -> b decides retire; a's op rejected (1 kept as evidence); 0 violations
+      decided abort  (unpublished) -> b decides retire; a's abort void (evidence), a fenced; 0 violations
+      decided abort, published to b -> inside the frontier: survivors follow a's abort (b,c back on G)
+    Ablations: no frontier -> the returning coordinator's abort becomes valid: conflicting decisions (abort
+    variant); no successor (0.7) -> stuck in all 4 variants; any survivor may decide (4 members, c offline with
+    an abort request) -> b retire, d retire, c abort: conflicting. R17 on the same script: only b decides.
+ 1c foreign file with id r1 planted in c's new projection before activation: 1 review item, c activates with
+    the computed object, 0 foreign activations. Ablation 0.7 same-id rule: 1 foreign activation.
+ Two-member mutual retirement: fork seen on both, both fenced, a proposal after the fork is refused.
+
+4. R17 - RANDOM HISTORIES (test_r17_random.py; 3 initial members, joins up to 5, 90 steps, settle)
+ Main, 1,000 histories: 0 violations (double admission, conflicting decisions, lineage disagreement, stuck
+    transition, member not at head, activation of an unadmitted transition, foreign activation, lost token,
+    divergence, ambiguous op). Exercised: 7,090 proposals, 990 predecessors with rival proposals, 635 admitted,
+    294 retired, 341 aborted, 6,455 withdrawn (3,130 voided), 2,360 activations, 281 coordinators lost
+    mid-transition, 51 takeover decisions, 685 losses / 682 retirements (530 mid-transition), 1,439 joins
+    (1,024 mid-transition), 1,637 abort requests, 2,282 foreign files planted (141 refused at activation),
+    867 crashes. 441 tokens were written by devices lost before syncing them (beyond their frontier: lost with
+    the device, not by the protocol; counted separately).
+ Abort-heavy, 333 histories: 0 violations (138 aborted, 25 retired).
+ Crash at every phase, 40 histories x 12 phases (targeted crash, also while settling): 0 violations; crashes
+    hit every phase (propose 51, promise 57, withdraw 49, admit 5, decide 11, abort-done 4, revert 10,
+    abort-ack 10, activate 17, ack 17, remove-old 9, quarantine 1).
+ Ablations, same 300 seeds (histories with a violation):
+    R17                                                      0
+    no fence (promise every proposal)                       53  (double admission -> stuck)
+    0.7 rules (no fence, epoch ops, same-id activation,
+      no successor, no frontier)                           154  (50 double admission, 44 ambiguous ops,
+                                                                 31 lost tokens, 2 diverged, 54 foreign activations)
+    activation accepts a same-id file                       27
+    no successor (only the proposer decides)                22  (stuck)
+    any survivor decides after retirement                    2  (conflicting decisions)
+    no retirement frontier                                   0  (shown only by the scripted 1b abort case)
+    excuse retired members at admission (no void rule)       0  (see A3)
+
+5. R17 - CARRIER CONVERSION (test_r17.py, real files; 60 files; a writer doing in-place same-size edits with
+   restored mtime, appends and replace-by-rename, continuing after the cutover; a held descriptor written after
+   the cutover; 15 trials per cell; writer pause 0.5 / 2 / 20 ms, nominal ~2000 / ~500 / ~50 writes/s)
+                       converted  failed loudly  tokens checked  lost  late edits imported  re-imported
+   verify-first ~2000/s     0          15             1,136        0           0                0
+   verify-first  ~500/s    14           1               229        0          87                0
+   verify-first   ~50/s    15           0                40        0          22                0
+   cutover-first ~2000/s   15           0               616        0         263                0
+   cutover-first ~500/s    15           0               188        0         100                0
+   cutover-first  ~50/s    15           0                41        0          23                0
+ A failed conversion leaves the source untouched (every token still in tasks/). Scripted: a write between verify
+ and cutover is imported as late:held-or-race, a carrier file after the cutover as late:carrier, beside the 60
+ exported rows; a second import adds nothing.
+
+====================================================================================================
+6. R18 - RERUN OF 1d (test_r18.py)
+ Same edit (inode, size, mtime_ns unchanged) between pin and capture:
+   R18 clone+hash and copy+hash: attempt 1 drifts ("captured bytes differ from the pin"), the engine catches up
+   (imports the edit as a logged operation), attempt 2 succeeds: restore consistent and CONTAINS the edit.
+   0.7 signature mode on the same script: 1 attempt, manifest verifies, restore inconsistent (1 file != row).
+ Pins: after the pin every pinned file is replaced by the engine, custody released (keep 0) and the log
+   compacted (keep 0). Honoured: both held (1 each), the pinned bytes come from custody, restore consistent.
+   Not honoured: all 3 attempts drift -> BackupFailed (loud), never silent.
+
+7. R18 - ADVERSARIAL WRITERS (40 records; engine writer ~1,000 ops/s with custody release + compaction every 20
+   ops; external writer: in-place same-size edit with restored mtime, rename, append; 20 backups per cell, each
+   restored and checked: rows = file hashes = last log entry, chain verifies, device op count, integrity_check)
+   external   config                              consistent  loud failure  SILENT  mean attempts  lock ms med/max
+   ~5/s       R18 clone+hash                          20           0          0         1.00          1.2 / 3.4
+   ~5/s       R18 copy+hash                           20           0          0         1.05          1.2 / 9.5
+   ~5/s       R18 clone+hash, no capture reuse        20           0          0         1.00          1.3 / 6.7
+   ~5/s       0.7 copy+signature                      20           0          0         1.05          1.4 / 1.8
+   ~50/s      R18 clone+hash                          20           0          0         1.35          1.2 / 6.4
+   ~50/s      R18 copy+hash                           20           0          0         1.10          1.3 / 6.9
+   ~50/s      R18 clone+hash, no capture reuse        20           0          0         1.15          1.2 / 5.7
+   ~50/s      0.7 copy+signature                      16           0          4         1.10          1.3 / 4.1
+   ~500/s     R18 clone+hash                          12           8          0         3.42          1.1 / 2.0
+   ~500/s     R18 copy+hash                           15           5          0         3.80          1.1 / 1.8
+   ~500/s     R18 clone+hash, no capture reuse         2          18          0         2.50          1.3 / 1.3
+   ~500/s     0.7 copy+signature                       0           5         15         2.80          1.5 / 3.4
+ By kind at ~50/s (20 each): 0.7 signature silent: in-place 6, append 2, rename 0. R18 clone+hash: 0 / 0 / 0.
+ Totals: R18 hash modes 240 backups -> 209 consistent, 31 loud failures, 0 silent. 0.7 signature 120 backups ->
+ 88 consistent, 5 loud, 27 SILENT. Every R18 restore had a fresh member id; credentials restored: 0.
+ Manifest: user_data (files, log segments, checkpoint) / local_state (vault.sqlite, device.json) /
+ machine_credentials (excluded, named) / not_included (member.json, custody).
+
+8. R18 - CLONEFILE vs COPY (test_r18.py Bench; median of 3)
+   10,000 notes of 2.2 KB:  clonefile 1.03 s   read+write 1.00 s   shutil.copyfile 1.44 s   hash all 0.87 s
+   50 attachments of 4 MB:  clonefile 0.005 s  read+write 0.134 s
+   whole R18 backup of a quiet 10,000-record vault: clone 3.6 s, copy 2.8 s; pin lock 3.2-3.5 ms; restore consistent.
+
+====================================================================================================
+AMENDMENTS (where the staged decision failed, was incomplete, or needed a rule)
+ A1 Takeover needs an AGREED frontier, so retirement is a ceremony. "Takeover if the coordinator is retired" is
+    safe only if every survivor rejects the same suffix of the lost coordinator's operations; otherwise its
+    unpublished decision can arrive later and contradict the successor (scripted 1b, no-frontier ablation).
+    Rule: retiring members needs every OTHER non-retired member reachable and synchronised; the retiree's
+    frontier is its last operation any survivor holds; operations beyond it are rejected everywhere and kept as
+    evidence; the retired device rejoins as a new member. With two members retirement is unilateral, and two
+    devices retiring each other is a FORK that halts both until a person chooses (tested).
+ A2 Successor = lowest-named non-retired cohort member, deterministically; "any survivor may decide" gave
+    conflicting decisions (2/300 random, scripted case). The successor decides from published state only.
+ A3 Admission has no excuses: a pending proposal whose cohort lost a member that never promised it is VOID and is
+    re-planned (acks after admission do excuse retired members). The relaxation (excuse at admission) showed 0
+    violations in 300 histories, because the ceremony synchronises everyone; it is a candidate, not proven. The
+    void rule's cost here: 3,130 of 7,090 proposals voided (a proposal-heavy generator).
+ A4 The fence needs a tie rule for offline rivals, which the staged text left open. Decided: an admitted
+    proposal wins; otherwise the lowest transition id; the others' coordinators withdraw; members re-promise.
+    A proposal is refused locally while its predecessor has anything in flight (one at a time per vault).
+ A5 The promise must be read from the member's own log, not from local state (a crash between "log the promise"
+    and "remember it" can otherwise produce a second promise for the same predecessor).
+ A6 A join must be fenced too: a joiner counts only if its sponsor's join operation is inside the sponsor's
+    accepted frontier; otherwise the joiner is not a member and its operations are not applied (found by random
+    seed 356: a joiner of a lost sponsor wrote three edits nobody could place).
+ A7 "Activation by verifiable target state" needs the frontier's operations in hand: a member activates only
+    when it holds every operation up to the frontier and recomputes the target digest. This works where values
+    live in the log (managed mode). In carrier mode the bytes are not in the log, so target state is not
+    recomputable: consistent with R13/R19, carrier mode gets conversion only.
+ A8 Conversion order changes: "complete verified export, then exclusive cutover" fails loudly under a steady
+    writer (15/15 at ~2000/s, 1/15 at ~500/s) because export and verify can never agree. CORRECTED RULE: the
+    exclusive cutover comes FIRST (one atomic rename of the folder into the conversion area), then export and
+    verify from the cutover folder (only a held descriptor can still change it: re-export); rollback renames it
+    back if the carrier has not recreated the folder, else stops and keeps it. Converted 45/45, 0 tokens lost.
+    Cost: the collection is invisible in editors during the export, and more late edits come back as siblings
+    (263 vs 0 at ~2000/s).
+ A9 R18 must verify captures against the engine's pinned INDEX hash (the row), not against the file's state at
+    pin time. Signature verification was silently inconsistent for appends too (2/20), not only for same-size
+    edits (6/20): an append between catch-up and pin gives a signature that matches the file and a row that
+    does not. The pin must follow an engine catch-up (the watcher's dirty queue drained), or the first attempt
+    always drifts.
+ A10 Per-file clonefile is not a point-in-time snapshot of the set and is not faster for notes (1.03 s vs 1.00 s
+    for 10,000 x 2.2 KB); it is 27x faster for large attachments and its capture is immutable (hashing it cannot
+    tear). Under a fast external writer it gains nothing over copy (12 vs 15 of 20 consistent at ~500/s).
+    What does help: captures are CONTENT-ADDRESSED across attempts, so a retry reuses every capture whose hash
+    the new pin names and recaptures only what drifted (12/20 consistent vs 2/20 without). Rule: bounded retry,
+    then a loud failure; a vault with a constant external writer needs that writer paused (or a volume snapshot,
+    untested) to back up.
+
+UNTESTED
+ Real carriers and real multiple devices (the lineage model is in memory; conversion and backup are one machine).
+ The lineage model and the file-system transition engine (copy07/pkt.py) are not joined: no test runs R17
+ admission/takeover over real file relocation, SQLite schema transitions or the R3 late-edit importer.
+ Power loss (crashes are exceptions / process-level). Non-APFS volumes (the copy+hash path ran on APFS only);
+ clonefile across volumes (EXDEV fallback); Linux/Windows no-replace and snapshot APIs; APFS volume snapshots
+ (fs_snapshot_create needs an entitlement). Ceremonies with an unreachable survivor other than by refusal.
+ Retirement of the successor during its own takeover beyond random coverage (51 takeovers). Backups of large
+ SQLite databases (the online-backup step runs under the writer lock: 3.5 ms at 10,000 rows; it grows with size)
+ and of other members' log folders. Restore across format versions. Encryption of the backup or of local state.
+ Phone hosts. Per-type concurrent transitions (one lineage per vault serialises unrelated transitions; cost not
+ measured on a real workload).
+
+CLEANUP
+ All /tmp/pk-review4-transitions-* directories (31) removed with `rm` (trash) after the final run; none remain.

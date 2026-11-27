@@ -1,0 +1,71 @@
+PKF-ambiguous/Obsidian-picks-a-candidate   links/t1/a/s.md        wikilink 'dup1'                       obs=links/t1/a/dup1.md pkf=ambiguous:['links/t1/a/dup1.md', 'links/t1/b/dup1.md']
+agree                                      links/t1/a/s.md        wikilink './dup1'                     obs=links/t1/a/dup1.md pkf=resolved:links/t1/a/dup1.md
+agree                                      links/t1/a/s.md        link     'dup1.md'                    obs=links/t1/a/dup1.md pkf=resolved:links/t1/a/dup1.md
+PKF-ambiguous/Obsidian-picks-a-candidate   links/t1/b/s.md        wikilink 'dup1'                       obs=links/t1/b/dup1.md pkf=ambiguous:['links/t1/a/dup1.md', 'links/t1/b/dup1.md']
+agree                                      links/t1/b/s.md        wikilink '../a/dup1'                  obs=links/t1/a/dup1.md pkf=resolved:links/t1/a/dup1.md
+agree                                      links/t1/b/s.md        link     '../a/dup1.md'               obs=links/t1/a/dup1.md pkf=resolved:links/t1/a/dup1.md
+PKF-ambiguous/Obsidian-picks-a-candidate   links/t1/c/s.md        wikilink 'dup1'                       obs=links/t1/a/dup1.md pkf=ambiguous:['links/t1/a/dup1.md', 'links/t1/b/dup1.md']
+agree                                      links/t1/c/s.md        wikilink '/links/t1/a/dup1'           obs=links/t1/a/dup1.md pkf=resolved:links/t1/a/dup1.md
+agree                                      links/t1/c/s.md        wikilink 'b/dup1'                     obs=links/t1/b/dup1.md pkf=resolved:links/t1/b/dup1.md
+agree                                      links/t1/c/s.md        wikilink '../../t4/dup4'              obs=links/t4/dup4.md pkf=resolved:links/t4/dup4.md
+PKF-missing/Obsidian-resolves              links/t1/c/s.md        link     'dup1.md'                    obs=links/t1/a/dup1.md pkf=missing:no-such-path
+agree                                      links/t1/c/s.md        link     '/links/t1/a/dup1.md'        obs=links/t1/a/dup1.md pkf=resolved:links/t1/a/dup1.md
+agree                                      links/t1/c/s.md        link     '../b/dup1.md'               obs=links/t1/b/dup1.md pkf=resolved:links/t1/b/dup1.md
+PKF-ambiguous/Obsidian-picks-a-candidate   links/t1/s.md          wikilink 'dup1'                       obs=links/t1/a/dup1.md pkf=ambiguous:['links/t1/a/dup1.md', 'links/t1/b/dup1.md']
+agree                                      links/t1/s.md          wikilink './a/dup1'                   obs=links/t1/a/dup1.md pkf=resolved:links/t1/a/dup1.md
+agree                                      links/t1/s.md          wikilink '../t1/b/dup1'               obs=links/t1/b/dup1.md pkf=resolved:links/t1/b/dup1.md
+PKF-ambiguous/Obsidian-picks-a-candidate   s-root-t1.md           wikilink 'dup1'                       obs=links/t1/a/dup1.md pkf=ambiguous:['links/t1/a/dup1.md', 'links/t1/b/dup1.md']
+PKF-missing/Obsidian-resolves              s-root-t1.md           wikilink '../dup1'                    obs=links/t1/a/dup1.md pkf=missing:outside-vault
+PKF-ambiguous/Obsidian-picks-a-candidate   s-root-t1.md           wikilink 'dup1.md'                    obs=links/t1/a/dup1.md pkf=ambiguous:['links/t1/a/dup1.md', 'links/t1/b/dup1.md']
+PKF-ambiguous/Obsidian-picks-a-candidate   links/t2/s.md          wikilink 'dup2'                       obs=links/t2/z/dup2.md pkf=ambiguous:['links/t2/deep/er/dup2.md', 'links/t2/z/dup2.md']
+PKF-ambiguous/Obsidian-picks-a-candidate   links/t2/deep/s.md     wikilink 'dup2'                       obs=links/t2/deep/er/dup2.md pkf=ambiguous:['links/t2/deep/er/dup2.md', 'links/t2/z/dup2.md']
+PKF-ambiguous/Obsidian-picks-a-candidate   links/t3/s.md          wikilink 'dup3'                       obs=links/t3/aa/dup3.md pkf=ambiguous:['links/t3/aa/dup3.md', 'links/t3/zz/dup3.md']
+PKF-ambiguous/Obsidian-picks-a-candidate   links/t3b/s.md         wikilink 'dup3b'                      obs=links/t3b/aa/dup3b.md pkf=ambiguous:['links/t3b/aa/dup3b.md', 'links/t3b/zz/dup3b.md']
+PKF-ambiguous/Obsidian-picks-a-candidate   links/t4/s.md          wikilink 'dup4'                       obs=dup4.md pkf=ambiguous:['dup4.md', 'links/t4/dup4.md']
+agree                                      links/t4/s.md          wikilink '/dup4'                      obs=dup4.md pkf=resolved:dup4.md
+PKF-ambiguous/Obsidian-picks-a-candidate   links/t4/x/s.md        wikilink 'dup4'                       obs=dup4.md pkf=ambiguous:['dup4.md', 'links/t4/dup4.md']
+agree                                      links/t4/x/s.md        wikilink '../dup4'                    obs=links/t4/dup4.md pkf=resolved:links/t4/dup4.md
+agree                                      links/case-src.md      wikilink 'Straße'                     obs=links/case/Straße.md pkf=resolved:links/case/Straße.md
+agree                                      links/case-src.md      wikilink 'straße'                     obs=links/case/Straße.md pkf=resolved:links/case/Straße.md
+PKF-resolves/Obsidian-unresolved           links/case-src.md      wikilink 'STRASSE'                    obs=None pkf=resolved:links/case/Straße.md
+PKF-resolves/Obsidian-unresolved           links/case-src.md      wikilink 'strasse'                    obs=None pkf=resolved:links/case/Straße.md
+agree                                      links/case-src.md      wikilink 'İstanbul'                   obs=links/case/İstanbul.md pkf=resolved:links/case/İstanbul.md
+agree-missing                              links/case-src.md      wikilink 'istanbul'                   obs=None pkf=missing:no-such-name
+agree                                      links/case-src.md      wikilink 'i̇stanbul'                  obs=links/case/İstanbul.md pkf=resolved:links/case/İstanbul.md
+agree                                      links/case-src.md      wikilink 'İSTANBUL'                   obs=links/case/İstanbul.md pkf=resolved:links/case/İstanbul.md
+agree                                      links/case-src.md      wikilink 'ırmak'                      obs=links/case/ırmak.md pkf=resolved:links/case/ırmak.md
+agree-missing                              links/case-src.md      wikilink 'Irmak'                      obs=None pkf=missing:no-such-name
+agree-missing                              links/case-src.md      wikilink 'IRMAK'                      obs=None pkf=missing:no-such-name
+agree                                      links/case-src.md      wikilink 'ΟΔΟΣ'                       obs=links/case/ΟΔΟΣ.md pkf=resolved:links/case/ΟΔΟΣ.md
+PKF-resolves/Obsidian-unresolved           links/case-src.md      wikilink 'οδος'                       obs=None pkf=resolved:links/case/ΟΔΟΣ.md
+agree                                      links/case-src.md      wikilink 'οδοσ'                       obs=links/case/ΟΔΟΣ.md pkf=resolved:links/case/ΟΔΟΣ.md
+PKF-resolves/Obsidian-unresolved           links/case-src.md      wikilink 'Οδος'                       obs=None pkf=resolved:links/case/ΟΔΟΣ.md
+agree                                      links/case-src.md      wikilink 'ﬁlename'                    obs=links/case/ﬁlename.md pkf=resolved:links/case/ﬁlename.md
+PKF-resolves/Obsidian-unresolved           links/case-src.md      wikilink 'filename'                   obs=None pkf=resolved:links/case/ﬁlename.md
+PKF-resolves/Obsidian-unresolved           links/case-src.md      wikilink 'FILENAME'                   obs=None pkf=resolved:links/case/ﬁlename.md
+agree                                      links/case-src.md      wikilink 'ẞig'                        obs=links/case/ẞig.md pkf=resolved:links/case/ẞig.md
+agree                                      links/case-src.md      wikilink 'ßig'                        obs=links/case/ẞig.md pkf=resolved:links/case/ẞig.md
+PKF-resolves/Obsidian-unresolved           links/case-src.md      wikilink 'ssig'                       obs=None pkf=resolved:links/case/ẞig.md
+agree                                      links/case-src.md      wikilink 'Kelvin'                     obs=links/case/Kelvin.md pkf=resolved:links/case/Kelvin.md
+agree                                      links/case-src.md      wikilink 'kelvin'                     obs=links/case/Kelvin.md pkf=resolved:links/case/Kelvin.md
+agree                                      links/case-src.md      wikilink 'café'                       obs=links/case/café.md pkf=resolved:links/case/café.md
+agree                                      links/case-src.md      wikilink 'café'                      obs=links/case/café.md pkf=resolved:links/case/café.md
+agree                                      links/case-src.md      wikilink 'ärger'                      obs=links/case/Ärger.md pkf=resolved:links/case/Ärger.md
+agree                                      links/case-src.md      wikilink 'Ärger'                     obs=links/case/Ärger.md pkf=resolved:links/case/Ärger.md
+agree                                      links/case-src.md      link     'case/Stra%C3%9Fe.md'        obs=links/case/Straße.md pkf=resolved:links/case/Straße.md
+PKF-resolves/Obsidian-unresolved           links/case-src.md      link     'case/strasse.md'            obs=None pkf=resolved:links/case/Straße.md
+agree                                      links/case-src.md      link     'case/caf%C3%A9.md'          obs=links/case/café.md pkf=resolved:links/case/café.md
+agree                                      links/case-src.md      link     'case/kelvin.md'             obs=links/case/Kelvin.md pkf=resolved:links/case/Kelvin.md
+PKF-ambiguous/Obsidian-picks-a-candidate   links/sfx/s.md         wikilink 'sub/n6'                     obs=links/sfx/p/sub/n6.md pkf=ambiguous:['links/sfx/p/sub/n6.md', 'links/sfx/q/sub/n6.md']
+agree                                      links/sfx/s.md         wikilink 'p/sub/n6'                   obs=links/sfx/p/sub/n6.md pkf=resolved:links/sfx/p/sub/n6.md
+PKF-ambiguous/Obsidian-picks-a-candidate   links/sfx/s.md         wikilink 'api/index7'                 obs=api/index7.md pkf=ambiguous:['api/index7.md', 'links/sfx/docs/api/index7.md']
+PKF-ambiguous/Obsidian-picks-a-candidate   links/sfx/s.md         wikilink 'index7'                     obs=links/sfx/docs/api/index7.md pkf=ambiguous:['api/index7.md', 'links/sfx/docs/api/index7.md']
+agree                                      links/sfx/s.md         wikilink 'one/n9'                     obs=links/sfx/only/one/n9.md pkf=resolved:links/sfx/only/one/n9.md
+PKF-missing/Obsidian-resolves              links/sfx/s.md         wikilink 'ne/n9'                      obs=links/sfx/only/one/n9.md pkf=missing:no-such-path
+PKF-ambiguous/Obsidian-picks-a-candidate   links/sfx/s.md         wikilink 'sub/n6.md'                  obs=links/sfx/p/sub/n6.md pkf=ambiguous:['links/sfx/p/sub/n6.md', 'links/sfx/q/sub/n6.md']
+PKF-ambiguous/Obsidian-picks-a-candidate   links/sfx/s.md         wikilink 'SUB/N6'                     obs=links/sfx/p/sub/n6.md pkf=ambiguous:['links/sfx/p/sub/n6.md', 'links/sfx/q/sub/n6.md']
+agree                                      links/scoped/s.md      wikilink 'readme8'                    obs=links/scoped/readme8.md pkf=resolved:links/scoped/readme8.md
+agree                                      links/s8.md            wikilink 'readme8'                    obs=links/other/readme8.md pkf=resolved:links/other/readme8.md
+PKF-missing/Obsidian-resolves              links/s8.md            wikilink 'guide8'                     obs=links/scoped2/guide8.md pkf=missing:['links/scoped2/guide8.md']
+agree                                      links/s8.md            wikilink 'scoped2/guide8'             obs=links/scoped2/guide8.md pkf=resolved:links/scoped2/guide8.md
+{'PKF-ambiguous/Obsidian-picks-a-candidate': 17, 'agree': 38, 'PKF-missing/Obsidian-resolves': 4, 'PKF-resolves/Obsidian-unresolved': 8, 'agree-missing': 3}

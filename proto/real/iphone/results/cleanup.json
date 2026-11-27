@@ -1,0 +1,16 @@
+{
+ "removed": [
+  "pk-real",
+  ".pk-real"
+ ],
+ "left": {
+  "pkReal": false,
+  "dotPkReal": false,
+  "tfiles": [
+   "/"
+  ],
+  "root": [
+   ".obsidian"
+  ]
+ }
+}

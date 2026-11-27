@@ -1,0 +1,117 @@
+ext4   new-fsync-file       w=  3 F=1 FUA=1 unflushed=0 states=  1 guaranteed=False after={'f=absent': 1} before={'f=absent': 2}
+ext4   new-fsync-file-dir   w=  5 F=2 FUA=2 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=absent': 4}
+ext4   new-nofsync-dir      w=  2 F=1 FUA=1 unflushed=0 states=  1 guaranteed=False after={'f=EMPTY': 1} before={'f=absent': 1}
+ext4   over-fsync-file      w=  4 F=1 FUA=1 unflushed=0 states=  1 guaranteed=False after={'f=old': 1} before={'f=old': 3}
+ext4   over-fsync-file-dir  w=  6 F=2 FUA=2 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=old': 5}
+ext4   over-nofsync-dir     w=  4 F=1 FUA=1 unflushed=0 states=  1 guaranteed=False after={'f=ZEROS': 1} before={'f=old': 3}
+ext4   xdir-journal         w=  3 F=1 FUA=1 unflushed=0 states=  1 guaranteed=True  after={'v/x=absent c/x=old': 1} before={'v/x=old c/x=absent': 2}
+ext4   xdir-both-dirs       w=  2 F=1 FUA=1 unflushed=0 states=  1 guaranteed=True  after={'v/x=absent c/x=old': 1} before={'v/x=old c/x=absent': 1}
+ext4   xdir-dst-dir         w=  2 F=1 FUA=1 unflushed=0 states=  1 guaranteed=True  after={'v/x=absent c/x=old': 1} before={'v/x=old c/x=absent': 1}
+ext4   exchange-journal     w=  3 F=1 FUA=1 unflushed=0 states=  1 guaranteed=True  after={'v/x=new c/x.new=old': 1} before={'v/x=old c/x.new=new': 2}
+ext4   exchange-both-dirs   w=  2 F=1 FUA=1 unflushed=0 states=  1 guaranteed=True  after={'v/x=new c/x.new=old': 1} before={'v/x=old c/x.new=new': 1}
+ext4   noreplace-dir        w=  5 F=2 FUA=2 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=absent': 4}
+ext4   link-dir             w=  5 F=2 FUA=2 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=absent': 4}
+ext4   new-fsync-file-syncfs w= 10 F=3 FUA=2 unflushed=2 states=  4 guaranteed=True  after={'f=new': 4} before={'f=absent': 7, 'f=new': 2}
+ext4   xdir-syncfs          w=  4 F=1 FUA=1 unflushed=2 states=  4 guaranteed=True  after={'v/x=absent c/x=old': 4} before={'v/x=old c/x=absent': 1, 'v/x=absent c/x=old': 2}
+ext4   new-rename-fsyncfile w=  5 F=2 FUA=2 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=absent': 4}
+ext4   xdir-fsync-all       w=  2 F=1 FUA=1 unflushed=0 states=  1 guaranteed=True  after={'v/x=absent c/x=old': 1} before={'v/x=old c/x=absent': 1}
+ext4   xdir-src-first       w=  2 F=1 FUA=1 unflushed=0 states=  1 guaranteed=True  after={'v/x=absent c/x=old': 1} before={'v/x=old c/x=absent': 1}
+ext4   xdir-fsync-file      w=  2 F=1 FUA=1 unflushed=0 states=  1 guaranteed=True  after={'v/x=absent c/x=old': 1} before={'v/x=old c/x=absent': 1}
+xfs    new-fsync-file       w=  2 F=1 FUA=1 unflushed=0 states=  1 guaranteed=False after={'f=absent': 1} before={'f=absent': 1}
+xfs    new-fsync-file-dir   w=  3 F=2 FUA=2 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=absent': 2}
+xfs    new-nofsync-dir      w=  1 F=1 FUA=1 unflushed=0 states=  1 guaranteed=False after={'f=EMPTY': 1} before={}
+xfs    over-fsync-file      w=  2 F=1 FUA=1 unflushed=0 states=  1 guaranteed=False after={'f=old': 1} before={'f=old': 1}
+xfs    over-fsync-file-dir  w=  3 F=2 FUA=2 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=old': 2}
+xfs    over-nofsync-dir     w=  1 F=1 FUA=1 unflushed=0 states=  1 guaranteed=False after={'f=EMPTY': 1} before={}
+xfs    xdir-journal         w=  2 F=1 FUA=1 unflushed=0 states=  1 guaranteed=True  after={'v/x=absent c/x=old': 1} before={'v/x=old c/x=absent': 1}
+xfs    xdir-both-dirs       w=  1 F=1 FUA=1 unflushed=0 states=  1 guaranteed=True  after={'v/x=absent c/x=old': 1} before={}
+xfs    xdir-dst-dir         w=  1 F=1 FUA=1 unflushed=0 states=  1 guaranteed=True  after={'v/x=absent c/x=old': 1} before={}
+xfs    exchange-journal     w=  2 F=1 FUA=1 unflushed=0 states=  1 guaranteed=True  after={'v/x=new c/x.new=old': 1} before={'v/x=old c/x.new=new': 1}
+xfs    exchange-both-dirs   w=  1 F=1 FUA=1 unflushed=0 states=  1 guaranteed=True  after={'v/x=new c/x.new=old': 1} before={}
+xfs    noreplace-dir        w=  3 F=2 FUA=2 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=absent': 2}
+xfs    link-dir             w=  3 F=2 FUA=2 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=absent': 2}
+xfs    new-fsync-file-syncfs w=  3 F=2 FUA=2 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=absent': 2}
+xfs    xdir-syncfs          w=  1 F=1 FUA=1 unflushed=0 states=  1 guaranteed=True  after={'v/x=absent c/x=old': 1} before={}
+xfs    new-rename-fsyncfile w=  3 F=2 FUA=2 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=absent': 2}
+xfs    xdir-fsync-all       w=  1 F=1 FUA=1 unflushed=0 states=  1 guaranteed=True  after={'v/x=absent c/x=old': 1} before={}
+xfs    xdir-src-first       w=  1 F=1 FUA=1 unflushed=0 states=  1 guaranteed=True  after={'v/x=absent c/x=old': 1} before={}
+xfs    xdir-fsync-file      w=  1 F=1 FUA=1 unflushed=0 states=  1 guaranteed=True  after={'v/x=absent c/x=old': 1} before={}
+btrfs  new-fsync-file       w=  6 F=1 FUA=1 unflushed=0 states=  1 guaranteed=False after={'f=absent': 1} before={'f=absent': 5}
+btrfs  new-fsync-file-dir   w=  9 F=2 FUA=2 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=absent': 8}
+btrfs  new-nofsync-dir      w=  5 F=1 FUA=1 unflushed=0 states=  1 guaranteed=False after={'f=EMPTY': 1} before={'f=absent': 4}
+btrfs  over-fsync-file      w=  6 F=1 FUA=1 unflushed=0 states=  1 guaranteed=False after={'f=old': 1} before={'f=old': 5}
+btrfs  over-fsync-file-dir  w=  9 F=2 FUA=2 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=old': 8}
+btrfs  over-nofsync-dir     w=  6 F=1 FUA=1 unflushed=0 states=  1 guaranteed=False after={'f=EMPTY': 1} before={'f=old': 5}
+btrfs  xdir-journal         w=  6 F=1 FUA=1 unflushed=0 states=  1 guaranteed=False after={'v/x=old c/x=absent': 1} before={'v/x=old c/x=absent': 5}
+btrfs  xdir-both-dirs       w= 11 F=2 FUA=2 unflushed=1 states=  2 guaranteed=True  after={'v/x=absent c/x=old': 2} before={'v/x=old c/x=absent': 4, 'v/x=old c/x=old': 5, 'v/x=absent c/x=old': 1}
+btrfs  xdir-dst-dir         w=  5 F=1 FUA=1 unflushed=0 states=  1 guaranteed=False after={'v/x=old c/x=old': 1} before={'v/x=old c/x=absent': 4}
+btrfs  exchange-journal     w=  6 F=1 FUA=1 unflushed=0 states=  1 guaranteed=False after={'v/x=old c/x.new=new': 1} before={'v/x=old c/x.new=new': 5}
+btrfs  exchange-both-dirs   w=  6 F=1 FUA=1 unflushed=1 states=  2 guaranteed=True  after={'v/x=new c/x.new=old': 2} before={'v/x=old c/x.new=new': 4, 'v/x=new c/x.new=old': 1}
+btrfs  noreplace-dir        w=  9 F=2 FUA=2 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=absent': 8}
+btrfs  link-dir             w=  9 F=2 FUA=2 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=absent': 8}
+btrfs  new-fsync-file-syncfs w= 14 F=2 FUA=2 unflushed=1 states=  2 guaranteed=True  after={'f=new': 2} before={'f=absent': 13}
+btrfs  xdir-syncfs          w=  6 F=1 FUA=1 unflushed=1 states=  2 guaranteed=True  after={'v/x=absent c/x=old': 2} before={'v/x=old c/x=absent': 5}
+btrfs  new-rename-fsyncfile w=  9 F=2 FUA=2 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=absent': 8}
+btrfs  xdir-fsync-all       w=  6 F=1 FUA=1 unflushed=1 states=  2 guaranteed=True  after={'v/x=absent c/x=old': 2} before={'v/x=old c/x=absent': 4, 'v/x=absent c/x=old': 1}
+btrfs  xdir-src-first       w=  6 F=1 FUA=1 unflushed=1 states=  2 guaranteed=True  after={'v/x=absent c/x=old': 2} before={'v/x=old c/x=absent': 4, 'v/x=absent c/x=old': 1}
+btrfs  xdir-fsync-file      w=  6 F=1 FUA=1 unflushed=1 states=  2 guaranteed=True  after={'v/x=absent c/x=old': 2} before={'v/x=old c/x=absent': 4, 'v/x=absent c/x=old': 1}
+vfat   new-fsync-file       w=  4 F=1 FUA=0 unflushed=0 states=  1 guaranteed=False after={'f=absent': 1} before={'f=absent': 4}
+vfat   new-fsync-file-dir   w=  5 F=2 FUA=0 unflushed=0 states=  1 guaranteed=False after={'f=absent': 1} before={'f=absent': 5}
+vfat   new-nofsync-dir      w=  3 F=1 FUA=0 unflushed=0 states=  1 guaranteed=False after={'f=absent': 1} before={'f=absent': 3}
+vfat   over-fsync-file      w=  4 F=1 FUA=0 unflushed=0 states=  1 guaranteed=False after={'f=old': 1} before={'f=old': 4}
+vfat   over-fsync-file-dir  w=  7 F=2 FUA=0 unflushed=0 states=  1 guaranteed=False after={'f=EIO5': 1} before={'f=old': 5, 'f=EIO5': 2}
+vfat   over-nofsync-dir     w=  3 F=1 FUA=0 unflushed=0 states=  1 guaranteed=False after={'f=EIO5': 1} before={'f=old': 1, 'f=EIO5': 2}
+vfat   xdir-journal         w=  5 F=1 FUA=0 unflushed=0 states=  1 guaranteed=False after={'v/x=old c/x=absent': 1} before={'v/x=old c/x=absent': 5}
+vfat   xdir-both-dirs       w=  2 F=2 FUA=0 unflushed=0 states=  1 guaranteed=False after={'v/x=old c/x=absent': 1} before={'v/x=old c/x=absent': 2}
+vfat   xdir-dst-dir         w=  1 F=1 FUA=0 unflushed=0 states=  1 guaranteed=False after={'v/x=old c/x=absent': 1} before={'v/x=old c/x=absent': 1}
+vfat   exchange-journal     w=  5 F=1 FUA=0 unflushed=0 states=  1 guaranteed=False after={'v/x=old c/x.new=new': 1} before={'v/x=old c/x.new=new': 5}
+vfat   exchange-both-dirs   w=  2 F=2 FUA=0 unflushed=0 states=  1 guaranteed=False after={'v/x=old c/x.new=new': 1} before={'v/x=old c/x.new=new': 2}
+vfat   noreplace-dir        w=  5 F=2 FUA=0 unflushed=0 states=  1 guaranteed=False after={'f=absent': 1} before={'f=absent': 5}
+vfat link-dir WORKLOAD FAILED ^^^^^
+  File "/root/pk/litmus.py", line 149, in op
+    os.link(os.path.join(v, "t"), os.path.join(v, "f"))
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted: '/root/rec/litmus/vfat-link-dir/mnt/v/t' -> '/root/rec/litmus/vfat-link-dir/mnt/v/f'
+
+vfat   new-fsync-file-syncfs w=  6 F=1 FUA=0 unflushed=2 states=  4 guaranteed=False after={'f=new': 2, 'f=absent': 2} before={'f=absent': 4, 'f=new': 1}
+vfat   xdir-syncfs          w=  1 F=0 FUA=0 unflushed=4 states= 16 guaranteed=False after={'v/x=absent c/x=old': 9, 'v/x=absent c/x=absent': 4, 'v/x=old c/x=EIO5': 2, 'v/x=old c/x=absent': 1} before={}
+vfat   new-rename-fsyncfile w=  5 F=2 FUA=0 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=absent': 4, 'f=new': 1}
+vfat   xdir-fsync-all       w=  3 F=3 FUA=0 unflushed=0 states=  1 guaranteed=False after={'v/x=old c/x=old': 1} before={'v/x=old c/x=old': 3}
+vfat   xdir-src-first       w=  2 F=2 FUA=0 unflushed=0 states=  1 guaranteed=False after={'v/x=old c/x=absent': 1} before={'v/x=old c/x=absent': 2}
+vfat   xdir-fsync-file      w=  1 F=1 FUA=0 unflushed=0 states=  1 guaranteed=False after={'v/x=old c/x=old': 1} before={'v/x=old c/x=old': 1}
+exfat  new-fsync-file       w=  3 F=1 FUA=0 unflushed=0 states=  1 guaranteed=False after={'f=absent': 1} before={'f=absent': 3}
+exfat  new-fsync-file-dir   w=  5 F=2 FUA=0 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=absent': 4, 'f=new': 1}
+exfat  new-nofsync-dir      w=  3 F=1 FUA=0 unflushed=0 states=  1 guaranteed=False after={'f=EMPTY': 1} before={'f=absent': 1, 'f=EMPTY': 2}
+exfat  over-fsync-file      w=  3 F=1 FUA=0 unflushed=0 states=  1 guaranteed=False after={'f=old': 1} before={'f=old': 3}
+exfat  over-fsync-file-dir  w=  6 F=2 FUA=0 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=old': 4, 'f=new': 2}
+exfat  over-nofsync-dir     w=  3 F=1 FUA=0 unflushed=0 states=  1 guaranteed=False after={'f=EMPTY': 1} before={'f=old': 1, 'f=EMPTY': 2}
+exfat  xdir-journal         w=  4 F=1 FUA=0 unflushed=0 states=  1 guaranteed=True  after={'v/x=absent c/x=old': 1} before={'v/x=old c/x=absent': 2, 'v/x=absent c/x=absent': 1, 'v/x=absent c/x=old': 1}
+exfat  xdir-both-dirs       w=  4 F=2 FUA=0 unflushed=0 states=  1 guaranteed=True  after={'v/x=absent c/x=old': 1} before={'v/x=old c/x=absent': 1, 'v/x=absent c/x=absent': 1, 'v/x=absent c/x=old': 2}
+exfat  xdir-dst-dir         w=  3 F=1 FUA=0 unflushed=0 states=  1 guaranteed=True  after={'v/x=absent c/x=old': 1} before={'v/x=absent c/x=old': 2, 'v/x=absent c/x=absent': 1}
+exfat exchange-journal WORKLOAD FAILED  line 137, in op
+    renameat2(os.path.join(c, "x.new"), os.path.join(v, "x"), RENAME_EXCHANGE)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/pk/litmus.py", line 28, in renameat2
+    raise OSError(e, os.strerror(e))
+OSError: [Errno 22] Invalid argument
+
+exfat exchange-both-dirs WORKLOAD FAILED  line 137, in op
+    renameat2(os.path.join(c, "x.new"), os.path.join(v, "x"), RENAME_EXCHANGE)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/pk/litmus.py", line 28, in renameat2
+    raise OSError(e, os.strerror(e))
+OSError: [Errno 22] Invalid argument
+
+exfat  noreplace-dir        w=  5 F=2 FUA=0 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=absent': 4, 'f=new': 1}
+exfat link-dir WORKLOAD FAILED ^^^
+  File "/root/pk/litmus.py", line 149, in op
+    os.link(os.path.join(v, "t"), os.path.join(v, "f"))
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted: '/root/rec/litmus/exfat-link-dir/mnt/v/t' -> '/root/rec/litmus/exfat-link-dir/mnt/v/f'
+
+exfat  new-fsync-file-syncfs w=  5 F=1 FUA=0 unflushed=2 states=  4 guaranteed=False after={'f=new': 2, 'f=absent': 2} before={'f=absent': 4}
+exfat  xdir-syncfs          w=  3 F=0 FUA=0 unflushed=4 states= 16 guaranteed=False after={'v/x=absent c/x=old': 4, 'v/x=old c/x=old': 4, 'v/x=absent c/x=absent': 4, 'v/x=old c/x=absent': 4} before={'v/x=old c/x=absent': 1, 'v/x=absent c/x=absent': 1}
+exfat  new-rename-fsyncfile w=  4 F=2 FUA=0 unflushed=0 states=  1 guaranteed=True  after={'f=new': 1} before={'f=absent': 3, 'f=new': 1}
+exfat  xdir-fsync-all       w=  4 F=3 FUA=0 unflushed=0 states=  1 guaranteed=True  after={'v/x=absent c/x=old': 1} before={'v/x=old c/x=old': 1, 'v/x=absent c/x=old': 3}
+exfat  xdir-src-first       w=  4 F=2 FUA=0 unflushed=0 states=  1 guaranteed=True  after={'v/x=absent c/x=old': 1} before={'v/x=old c/x=absent': 1, 'v/x=absent c/x=absent': 1, 'v/x=absent c/x=old': 2}
+exfat  xdir-fsync-file      w=  2 F=1 FUA=0 unflushed=0 states=  1 guaranteed=True  after={'v/x=absent c/x=old': 1} before={'v/x=old c/x=old': 1, 'v/x=absent c/x=old': 1}

@@ -1,0 +1,40 @@
+{
+ "round": 1,
+ "A": {
+  "finals": 12,
+  "finalsWhole": 12,
+  "finalsTorn": [],
+  "parts": 0,
+  "partsWhole": 0,
+  "partsTorn": [],
+  "maxGen": 1268
+ },
+ "B": {
+  "finals": 12,
+  "finalsWhole": 12,
+  "finalsTorn": [],
+  "parts": 0,
+  "partsWhole": 0,
+  "partsTorn": [],
+  "maxGen": 1268
+ },
+ "C3mb": {
+  "ok": true,
+  "gen": 1268,
+  "bytes": 3145728
+ },
+ "C8mb": {
+  "ok": true,
+  "gen": 1268,
+  "bytes": 8388608
+ },
+ "lastPhase": null,
+ "lastStatusBeforeKill": {
+  "round": 1,
+  "running": false,
+  "gen": 1268,
+  "phase": "prune",
+  "started": 1795806578336,
+  "until": 1795807778336
+ }
+}

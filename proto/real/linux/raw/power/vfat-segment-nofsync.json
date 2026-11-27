@@ -1,0 +1,115 @@
+{
+ "fail_kinds": {
+  "ACKED segment 10 missing": 1
+ },
+ "failures": 1,
+ "first_failures": [
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-12",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 19,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 10 missing",
+    "ACKED segment 12 missing",
+    "ACKED segment 1 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 2 missing",
+    "ACKED segment 11 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 9 missing"
+   ],
+   "state_kind": "prefix"
+  }
+ ],
+ "fs": "vfat",
+ "fsck_failures": 1,
+ "log": {
+  "bytes": 0,
+  "flushes": 0,
+  "fua": 0,
+  "marks": [
+   "start",
+   "seg-1",
+   "seg-2",
+   "seg-3",
+   "seg-4",
+   "seg-5",
+   "seg-6",
+   "seg-7",
+   "seg-8",
+   "seg-9",
+   "seg-10",
+   "seg-11",
+   "seg-12"
+  ],
+  "workload_secs": 0.27,
+  "writes": 0
+ },
+ "outcomes": {
+  "fail": 1
+ },
+ "results": [
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-12",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 19,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 10 missing",
+    "ACKED segment 12 missing",
+    "ACKED segment 1 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 2 missing",
+    "ACKED segment 11 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 9 missing"
+   ],
+   "fsck": "fferences: (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nofsync/crash0.img: 3 files, 4/129022 clusters\n",
+   "kind": "fail",
+   "parts": 0,
+   "state_kind": "prefix",
+   "valid": 0
+  }
+ ],
+ "scenario": "segment",
+ "secs": 0,
+ "states": {
+  "prefix": 1
+ },
+ "tag": "vfat-segment-nofsync",
+ "total": 1,
+ "variant": "nofsync"
+}

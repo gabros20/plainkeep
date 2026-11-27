@@ -1,0 +1,507 @@
+{
+ "H1": {
+  "ext4": {
+   "fd-only": {
+    "mode": "fd-only",
+    "lost": 5,
+    "trials": 5,
+    "kept": 0,
+    "detail": [
+     {
+      "released": 1,
+      "kept": [],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.2,
+      "guarantee": "incomplete: 16 of 17 processes not inspectable"
+     },
+     {
+      "released": 1,
+      "kept": [],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.1,
+      "guarantee": "incomplete: 16 of 17 processes not inspectable"
+     }
+    ]
+   },
+   "maps-devino": {
+    "mode": "maps-devino",
+    "lost": 0,
+    "trials": 5,
+    "kept": 5,
+    "detail": [
+     {
+      "released": 0,
+      "kept": [
+       "held: 23908:map(w)"
+      ],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.4,
+      "guarantee": "incomplete: 16 of 17 processes not inspectable"
+     },
+     {
+      "released": 0,
+      "kept": [
+       "changed: candidate"
+      ],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.2,
+      "guarantee": "incomplete: 16 of 17 processes not inspectable"
+     }
+    ]
+   },
+   "maps-ino": {
+    "mode": "maps-ino",
+    "lost": 0,
+    "trials": 5,
+    "kept": 5,
+    "detail": [
+     {
+      "released": 0,
+      "kept": [
+       "held: 23920:map(w)"
+      ],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.2,
+      "guarantee": "incomplete: 16 of 17 processes not inspectable"
+     },
+     {
+      "released": 0,
+      "kept": [
+       "changed: candidate"
+      ],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.2,
+      "guarantee": "incomplete: 15 of 16 processes not inspectable"
+     }
+    ]
+   }
+  },
+  "xfs": {
+   "fd-only": {
+    "mode": "fd-only",
+    "lost": 5,
+    "trials": 5,
+    "kept": 0,
+    "detail": [
+     {
+      "released": 1,
+      "kept": [],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.1,
+      "guarantee": "incomplete: 16 of 17 processes not inspectable"
+     },
+     {
+      "released": 1,
+      "kept": [],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.1,
+      "guarantee": "incomplete: 16 of 17 processes not inspectable"
+     }
+    ]
+   },
+   "maps-devino": {
+    "mode": "maps-devino",
+    "lost": 0,
+    "trials": 5,
+    "kept": 5,
+    "detail": [
+     {
+      "released": 0,
+      "kept": [
+       "held: 23951:map(w)"
+      ],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.2,
+      "guarantee": "incomplete: 16 of 17 processes not inspectable"
+     },
+     {
+      "released": 0,
+      "kept": [
+       "changed: candidate"
+      ],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.2,
+      "guarantee": "incomplete: 16 of 17 processes not inspectable"
+     }
+    ]
+   },
+   "maps-ino": {
+    "mode": "maps-ino",
+    "lost": 0,
+    "trials": 5,
+    "kept": 5,
+    "detail": [
+     {
+      "released": 0,
+      "kept": [
+       "held: 23963:map(w)"
+      ],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.2,
+      "guarantee": "incomplete: 15 of 16 processes not inspectable"
+     },
+     {
+      "released": 0,
+      "kept": [
+       "changed: candidate"
+      ],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.2,
+      "guarantee": "incomplete: 15 of 16 processes not inspectable"
+     }
+    ]
+   }
+  },
+  "btrfs": {
+   "fd-only": {
+    "mode": "fd-only",
+    "lost": 5,
+    "trials": 5,
+    "kept": 0,
+    "detail": [
+     {
+      "released": 1,
+      "kept": [],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.1,
+      "guarantee": "incomplete: 17 of 18 processes not inspectable"
+     },
+     {
+      "released": 1,
+      "kept": [],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.1,
+      "guarantee": "incomplete: 17 of 18 processes not inspectable"
+     }
+    ]
+   },
+   "maps-devino": {
+    "mode": "maps-devino",
+    "lost": 5,
+    "trials": 5,
+    "kept": 0,
+    "detail": [
+     {
+      "released": 1,
+      "kept": [],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.2,
+      "guarantee": "incomplete: 17 of 18 processes not inspectable"
+     },
+     {
+      "released": 1,
+      "kept": [],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.4,
+      "guarantee": "incomplete: 17 of 18 processes not inspectable"
+     }
+    ]
+   },
+   "maps-ino": {
+    "mode": "maps-ino",
+    "lost": 0,
+    "trials": 5,
+    "kept": 5,
+    "detail": [
+     {
+      "released": 0,
+      "kept": [
+       "held: 24010:map(w)"
+      ],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.3,
+      "guarantee": "incomplete: 15 of 16 processes not inspectable"
+     },
+     {
+      "released": 0,
+      "kept": [
+       "changed: candidate"
+      ],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.2,
+      "guarantee": "incomplete: 15 of 16 processes not inspectable"
+     }
+    ]
+   }
+  },
+  "tmpfs": {
+   "fd-only": {
+    "mode": "fd-only",
+    "lost": 5,
+    "trials": 5,
+    "kept": 0,
+    "detail": [
+     {
+      "released": 1,
+      "kept": [],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.1,
+      "guarantee": "incomplete: 16 of 17 processes not inspectable"
+     },
+     {
+      "released": 1,
+      "kept": [],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.1,
+      "guarantee": "incomplete: 16 of 17 processes not inspectable"
+     }
+    ]
+   },
+   "maps-devino": {
+    "mode": "maps-devino",
+    "lost": 0,
+    "trials": 5,
+    "kept": 5,
+    "detail": [
+     {
+      "released": 0,
+      "kept": [
+       "held: 24038:map(w)"
+      ],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.2,
+      "guarantee": "incomplete: 16 of 17 processes not inspectable"
+     },
+     {
+      "released": 0,
+      "kept": [
+       "changed: candidate"
+      ],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.2,
+      "guarantee": "incomplete: 16 of 17 processes not inspectable"
+     }
+    ]
+   },
+   "maps-ino": {
+    "mode": "maps-ino",
+    "lost": 0,
+    "trials": 5,
+    "kept": 5,
+    "detail": [
+     {
+      "released": 0,
+      "kept": [
+       "held: 24050:map(w)"
+      ],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.2,
+      "guarantee": "incomplete: 16 of 17 processes not inspectable"
+     },
+     {
+      "released": 0,
+      "kept": [
+       "changed: candidate"
+      ],
+      "wrote": "WROTE 0",
+      "scan_ms": 0.2,
+      "guarantee": "incomplete: 16 of 17 processes not inspectable"
+     }
+    ]
+   }
+  }
+ },
+ "H2": {
+  "0+0": {
+   "user": {
+    "fd+maps": {
+     "median_ms": 0.0,
+     "pids": 16,
+     "denied": 16,
+     "complete": false,
+     "found": []
+    },
+    "fd-only": {
+     "median_ms": 0.0,
+     "pids": 16,
+     "denied": 16,
+     "complete": false,
+     "found": []
+    }
+   },
+   "root": {
+    "fd+maps": {
+     "median_ms": 0.9,
+     "pids": 16,
+     "denied": 0,
+     "complete": true,
+     "found": [
+      [
+       [
+        24063,
+        "fd",
+        true
+       ],
+       [
+        24063,
+        "map",
+        true
+       ]
+      ]
+     ]
+    },
+    "fd-only": {
+     "median_ms": 0.3,
+     "pids": 16,
+     "denied": 0,
+     "complete": false,
+     "found": [
+      [
+       [
+        24063,
+        "fd",
+        true
+       ]
+      ]
+     ]
+    }
+   },
+   "nondumpable_pid": 24063
+  },
+  "300+300": {
+   "user": {
+    "fd+maps": {
+     "median_ms": 7.9,
+     "pids": 616,
+     "denied": 316,
+     "complete": false,
+     "found": []
+    },
+    "fd-only": {
+     "median_ms": 1.9,
+     "pids": 616,
+     "denied": 316,
+     "complete": false,
+     "found": []
+    }
+   },
+   "root": {
+    "fd+maps": {
+     "median_ms": 19.5,
+     "pids": 616,
+     "denied": 0,
+     "complete": true,
+     "found": [
+      [
+       [
+        24668,
+        "fd",
+        true
+       ],
+       [
+        24668,
+        "map",
+        true
+       ]
+      ]
+     ]
+    },
+    "fd-only": {
+     "median_ms": 4.4,
+     "pids": 616,
+     "denied": 0,
+     "complete": false,
+     "found": [
+      [
+       [
+        24668,
+        "fd",
+        true
+       ]
+      ]
+     ]
+    }
+   },
+   "nondumpable_pid": 24668
+  },
+  "600+600": {
+   "user": {
+    "fd+maps": {
+     "median_ms": 26.8,
+     "pids": 1216,
+     "denied": 616,
+     "complete": false,
+     "found": []
+    },
+    "fd-only": {
+     "median_ms": 4.5,
+     "pids": 1216,
+     "denied": 616,
+     "complete": false,
+     "found": []
+    }
+   },
+   "root": {
+    "fd+maps": {
+     "median_ms": 35.9,
+     "pids": 1216,
+     "denied": 0,
+     "complete": true,
+     "found": [
+      [
+       [
+        25873,
+        "fd",
+        true
+       ],
+       [
+        25873,
+        "map",
+        true
+       ]
+      ]
+     ]
+    },
+    "fd-only": {
+     "median_ms": 10.2,
+     "pids": 1216,
+     "denied": 0,
+     "complete": false,
+     "found": [
+      [
+       [
+        25873,
+        "fd",
+        true
+       ]
+      ]
+     ]
+    }
+   },
+   "nondumpable_pid": 25873
+  }
+ },
+ "H3": {
+  "pid-namespace": {
+   "pids": 0,
+   "denied": 0,
+   "complete": true,
+   "found": []
+  },
+  "same-namespace-root": {
+   "pids": 1216,
+   "denied": 0,
+   "complete": true,
+   "found": [
+    [
+     [
+      25873,
+      "fd",
+      true
+     ],
+     [
+      25873,
+      "map",
+      true
+     ]
+    ]
+   ]
+  },
+  "hidepid": {
+   "pids": 600,
+   "denied": 0,
+   "complete": true,
+   "found": []
+  }
+ }
+}

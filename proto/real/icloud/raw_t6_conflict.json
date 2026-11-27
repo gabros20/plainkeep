@@ -1,0 +1,97 @@
+{
+  "writes": 348,
+  "events": [
+    [
+      0.0,
+      {
+        "new": [],
+        "flags": {
+          "note.md": false,
+          "pic.png": false
+        },
+        "versions": {
+          "pic.png": [],
+          "note.md": []
+        }
+      }
+    ],
+    [
+      189.2,
+      {
+        "new": [],
+        "flags": {
+          "note.md": false,
+          "pic.png": true
+        },
+        "versions": {
+          "pic.png": [
+            {
+              "name": "pic.png",
+              "device": "macbook (2)",
+              "mtime": "2026-11-27 19:20:49 +0000",
+              "url": "/System/Volumes/Data/.DocumentRevisions-V100/PerUID/501/8b6a/com.apple.ubiquity/E20A8AAF-BB70-45D2-B956-DB388F6D92C6_f5dff_a6lp.png"
+            }
+          ],
+          "note.md": []
+        }
+      }
+    ]
+  ],
+  "final": {
+    "note.md": {
+      "st": {
+        "ino": 515660814,
+        "dev": 16777232,
+        "size": 13,
+        "blocks": 8,
+        "mtime_ns": 1795807269425949402,
+        "ctime_ns": 1795807277322137121,
+        "flags": "0x40",
+        "dataless": false,
+        "nlink": 1
+      },
+      "ubiq": {
+        "ubiq": true,
+        "uploaded": true,
+        "uploading": false,
+        "upload_err": null,
+        "dl_status": "NSURLUbiquitousItemDownloadingStatusCurrent",
+        "downloading": false,
+        "conflicts": false,
+        "excluded": false,
+        "file_res_id": "b'\\x0e\\\\\\xbc\\x1e\\x00\\x00\\x00\\x00gEd\\x00\\",
+        "file_id": 515660814
+      },
+      "head": "23206e6f74650a0a763334380a",
+      "xattrs": null
+    },
+    "pic.png": {
+      "st": {
+        "ino": 515660813,
+        "dev": 16777232,
+        "size": 449,
+        "blocks": 8,
+        "mtime_ns": 1795807269425587773,
+        "ctime_ns": 1795807277317834492,
+        "flags": "0x40",
+        "dataless": false,
+        "nlink": 1
+      },
+      "ubiq": {
+        "ubiq": true,
+        "uploaded": true,
+        "uploading": false,
+        "upload_err": null,
+        "dl_status": "NSURLUbiquitousItemDownloadingStatusCurrent",
+        "downloading": false,
+        "conflicts": true,
+        "excluded": false,
+        "file_res_id": "b'\\r\\\\\\xbc\\x1e\\x00\\x00\\x00\\x00gEd\\x00\\x0",
+        "file_id": 515660813
+      },
+      "head": "89504e470d0a1a0a0000000d49484452000000a0000000a0080200000004adf07a00000188494441",
+      "xattrs": null
+    }
+  },
+  "stopped_at": 189.19808650002233
+}

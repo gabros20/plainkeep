@@ -1,0 +1,18 @@
+== status: 10 items, 5235 B, budget 3000 B, over_budget=True, oldest 2.11 s, auto_release=False ==
+   sweep: released 0 (retention by default)
+   cleanup auto: refused='automatic release needs complete holder evidence: incomplete: 229 of 715 processes not inspectable'
+   cleanup explicit without approval: refused='explicit cleanup needs a human approval'
+   cleanup explicit approved to budget: released ['rm/f0', 'rm/f1', 'rm/f2', 'rm/f4']; bytes 5235 -> 3152; guarantee: incomplete: 229 of 715 processes not inspectable
+      kept rm/f5    younger than policy
+      kept rm/f3    candidate
+      kept rm/f8    younger than policy
+      kept rm/f9    younger than policy
+      kept rm/f6    younger than policy
+      kept rm/f7    younger than policy
+   report written: .plainkeep/engine/custody-reports/1795801414722108-5599.json (4 released, 6 kept, policy {'auto_release': False, 'budget_bytes': 3000, 'keep_seconds': 2.0})
+   simulated host with complete holder evidence, auto_release on: sweep released 5 (ran)
+== custody pinned by an agent run: revert needs its base bytes ==
+   cleanup (run unreleased): released 0; kept ['pinned']
+   cleanup (human released agent-1): released 1
+   revert after release: plan done with 0 steps; items ['the base bytes are no longer retained']
+== test_retention: PASS  (5 s) ==

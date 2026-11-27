@@ -1,0 +1,31 @@
+{
+ "round": 116,
+ "mode": "A8",
+ "A": {
+  "finals": 12,
+  "finalsWhole": 12,
+  "finalsTorn": [],
+  "parts": 1,
+  "partsWhole": 0,
+  "partsTorn": [
+   "000028.pkj.part no trailer 2097152"
+  ],
+  "maxGen": 27
+ },
+ "B": {
+  "finals": 0,
+  "finalsWhole": 0,
+  "finalsTorn": [],
+  "parts": 0,
+  "partsWhole": 0,
+  "partsTorn": [],
+  "maxGen": 0
+ },
+ "C3mb": {
+  "exists": false
+ },
+ "C8mb": {
+  "exists": false
+ },
+ "lastPhase": null
+}

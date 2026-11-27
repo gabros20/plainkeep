@@ -1,0 +1,4 @@
+== plan kill matrix: SIGKILL at every checkpoint, recovery run twice ==
+   APFS exchange               : 37 checkpoints killed, recovered twice each; failures=0
+   APFS noexchange             : 49 checkpoints killed, recovered twice each; failures=0
+== test_plan_kill: PASS  (20 s) ==

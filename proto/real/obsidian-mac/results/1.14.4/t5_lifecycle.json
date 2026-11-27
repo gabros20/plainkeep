@@ -1,0 +1,249 @@
+[
+ {
+  "step": "enabled-initial",
+  "loaded": true,
+  "enabled": true,
+  "handlers": {
+   "vault": 4,
+   "metadataCache": 2,
+   "workspace": 0
+  },
+  "interval_ticks_1200ms": 6,
+  "worker_msgs_1200ms": 6,
+  "style_elements": 1,
+  "body_class": true,
+  "commands": 4,
+  "proposals": 7,
+  "drafts": 34,
+  "log_bytes": 154551,
+  "plugin_dir": true
+ },
+ {
+  "step": "disabled-0",
+  "loaded": false,
+  "enabled": true,
+  "handlers": {
+   "vault": 0,
+   "metadataCache": 0,
+   "workspace": 0
+  },
+  "interval_ticks_1200ms": 0,
+  "worker_msgs_1200ms": 0,
+  "style_elements": 0,
+  "body_class": false,
+  "commands": 0,
+  "proposals": 7,
+  "drafts": 34,
+  "log_bytes": 154589,
+  "plugin_dir": true
+ },
+ {
+  "step": "enabled-0",
+  "loaded": true,
+  "enabled": true,
+  "handlers": {
+   "vault": 4,
+   "metadataCache": 2,
+   "workspace": 0
+  },
+  "interval_ticks_1200ms": 6,
+  "worker_msgs_1200ms": 6,
+  "style_elements": 1,
+  "body_class": true,
+  "commands": 4,
+  "proposals": 7,
+  "drafts": 34,
+  "log_bytes": 154694,
+  "plugin_dir": true
+ },
+ {
+  "step": "disabled-1",
+  "loaded": false,
+  "enabled": true,
+  "handlers": {
+   "vault": 0,
+   "metadataCache": 0,
+   "workspace": 0
+  },
+  "interval_ticks_1200ms": 0,
+  "worker_msgs_1200ms": 0,
+  "style_elements": 0,
+  "body_class": false,
+  "commands": 0,
+  "proposals": 7,
+  "drafts": 34,
+  "log_bytes": 154732,
+  "plugin_dir": true
+ },
+ {
+  "step": "enabled-1",
+  "loaded": true,
+  "enabled": true,
+  "handlers": {
+   "vault": 4,
+   "metadataCache": 2,
+   "workspace": 0
+  },
+  "interval_ticks_1200ms": 6,
+  "worker_msgs_1200ms": 6,
+  "style_elements": 1,
+  "body_class": true,
+  "commands": 4,
+  "proposals": 7,
+  "drafts": 34,
+  "log_bytes": 154837,
+  "plugin_dir": true
+ },
+ {
+  "step": "disabled-2",
+  "loaded": false,
+  "enabled": true,
+  "handlers": {
+   "vault": 0,
+   "metadataCache": 0,
+   "workspace": 0
+  },
+  "interval_ticks_1200ms": 0,
+  "worker_msgs_1200ms": 0,
+  "style_elements": 0,
+  "body_class": false,
+  "commands": 0,
+  "proposals": 7,
+  "drafts": 34,
+  "log_bytes": 154875,
+  "plugin_dir": true
+ },
+ {
+  "step": "enabled-2",
+  "loaded": true,
+  "enabled": true,
+  "handlers": {
+   "vault": 4,
+   "metadataCache": 2,
+   "workspace": 0
+  },
+  "interval_ticks_1200ms": 6,
+  "worker_msgs_1200ms": 6,
+  "style_elements": 1,
+  "body_class": true,
+  "commands": 4,
+  "proposals": 7,
+  "drafts": 34,
+  "log_bytes": 154980,
+  "plugin_dir": true
+ },
+ {
+  "step": "disabled-3",
+  "loaded": false,
+  "enabled": true,
+  "handlers": {
+   "vault": 0,
+   "metadataCache": 0,
+   "workspace": 0
+  },
+  "interval_ticks_1200ms": 0,
+  "worker_msgs_1200ms": 0,
+  "style_elements": 0,
+  "body_class": false,
+  "commands": 0,
+  "proposals": 7,
+  "drafts": 34,
+  "log_bytes": 155018,
+  "plugin_dir": true
+ },
+ {
+  "step": "enabled-3",
+  "loaded": true,
+  "enabled": true,
+  "handlers": {
+   "vault": 4,
+   "metadataCache": 2,
+   "workspace": 0
+  },
+  "interval_ticks_1200ms": 6,
+  "worker_msgs_1200ms": 6,
+  "style_elements": 1,
+  "body_class": true,
+  "commands": 4,
+  "proposals": 7,
+  "drafts": 34,
+  "log_bytes": 155123,
+  "plugin_dir": true
+ },
+ {
+  "step": "disabled-4",
+  "loaded": false,
+  "enabled": true,
+  "handlers": {
+   "vault": 0,
+   "metadataCache": 0,
+   "workspace": 0
+  },
+  "interval_ticks_1200ms": 0,
+  "worker_msgs_1200ms": 0,
+  "style_elements": 0,
+  "body_class": false,
+  "commands": 0,
+  "proposals": 7,
+  "drafts": 34,
+  "log_bytes": 155161,
+  "plugin_dir": true
+ },
+ {
+  "step": "enabled-4",
+  "loaded": true,
+  "enabled": true,
+  "handlers": {
+   "vault": 4,
+   "metadataCache": 2,
+   "workspace": 0
+  },
+  "interval_ticks_1200ms": 6,
+  "worker_msgs_1200ms": 6,
+  "style_elements": 1,
+  "body_class": true,
+  "commands": 4,
+  "proposals": 7,
+  "drafts": 34,
+  "log_bytes": 155266,
+  "plugin_dir": true
+ },
+ {
+  "step": "enabled-after-touch",
+  "loaded": true,
+  "enabled": true,
+  "handlers": {
+   "vault": 4,
+   "metadataCache": 2,
+   "workspace": 0
+  },
+  "interval_ticks_1200ms": 6,
+  "worker_msgs_1200ms": 6,
+  "style_elements": 1,
+  "body_class": true,
+  "commands": 4,
+  "proposals": 7,
+  "drafts": 34,
+  "log_bytes": 155372,
+  "plugin_dir": true
+ },
+ {
+  "step": "uninstalled",
+  "loaded": false,
+  "enabled": false,
+  "handlers": {
+   "vault": 0,
+   "metadataCache": 0,
+   "workspace": 0
+  },
+  "interval_ticks_1200ms": 0,
+  "worker_msgs_1200ms": 0,
+  "style_elements": 0,
+  "body_class": false,
+  "commands": 0,
+  "proposals": 7,
+  "drafts": 34,
+  "log_bytes": 155410,
+  "plugin_dir": false
+ }
+]

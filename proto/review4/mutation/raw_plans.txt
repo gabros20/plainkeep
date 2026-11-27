@@ -1,0 +1,36 @@
+== R16 refusals: nothing is written ==
+   row -> file -> row: refused  (cross-store ordering the host cannot enforce: file step f sits between row steps (rows commit in one transaction))
+   cycle             : refused  (dependency cycle)
+   stale row token   : refused  (stale token: row pk_tx1)
+   unnameable link   : refused  (cannot name ['pk_nowhere'])
+   rows unchanged: True; files unchanged: True; no payloads left: True; receipts 0
+   file -> row -> file (the mixed plan): done
+== R16 inbox: rows only; the receipt commits with the rows ==
+   request 1: applied  
+   request 2: refused  mixed-store plans are not offered through the inbox
+   request 3: refused  stale token: row pk_tx2
+== durable payloads: a payload that fails its hash is never written ==
+   plan partial; rw-notes_n2.md ('contested', 'payload-corrupt'); n2 on disk links ['alpha', 'n3']; problems ['unrewritten-link']
+== agent runs: receipts, derived status, revert with intervening edits ==
+   run agent-7f3: plans done, done; status done; steps applied 11/11 (from receipts)
+     receipt mv               move       base={"path": "notes/alpha.md", "sha": "83efc1a9a4be21db257a1871a69765ba946 result={"path": "notes/beta.md"}
+     receipt rw-notes_n0.md   replace    base={"sha": "b4245e74efa4477fda59fab43989c025efee97c856ed9c921546aa90a9f5d result={"sha": "54d8cf2a387467379c0adb690647bb5743e6805af
+     receipt row              row_update base={"rev": 1, "fields": {"title": "Original", "status": "open"}} result={"rev": 2, "fields": {"title": "Agent title", "sta
+   revert plan done (9 steps); review items 3:
+     - pk_tx1: field(s) ['status'] changed since the run; kept
+     - notes/c.md: created by the run, edited since; kept
+     - notes/y.md: edited since the run; 1 conflicting region(s); kept as is
+     ok  pk_alpha back at alpha.md
+     ok  n0,n1,n3,n4 byte-identical to before the run
+     ok  n2 = before + the user's line
+     ok  every n* link reaches pk_alpha
+     ok  x = user's edit, agent paragraph gone
+     ok  y kept as the user left it (conflict -> item)
+     ok  c kept (edited since -> item)
+     ok  z restored byte-identical
+     ok  row: title reverted, user's status kept
+   run status now: reverted with 3 review item(s)
+   revert again: same plan True (retry), tree unchanged True
+== run status derived from receipts across a crash ==
+   killed at rows-committed (rc -9): status unfinished, applied 5/6; after recovery: done, 6/6
+== test_plans: PASS  (0 s) ==

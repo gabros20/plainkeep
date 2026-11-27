@@ -1,0 +1,48 @@
+process_flushed 0 0 user@disk True op@disk True A==B True A==disk True applied
+process_flushed 500 0 user@disk True op@disk True A==B True A==disk True applied
+process_flushed 1500 0 user@disk True op@disk True A==B True A==disk True applied
+process_flushed 2500 0 user@disk True op@disk True A==B True A==disk True applied
+process_conflict_flushed 0 0 user@disk True op@disk False A==B True A==disk True refused
+process_conflict_flushed 500 0 user@disk True op@disk False A==B True A==disk True refused
+process_conflict_flushed 1500 0 user@disk True op@disk False A==B True A==disk True refused
+process_conflict_flushed 2500 0 user@disk True op@disk False A==B True A==disk True refused
+process_flushed 0 1 user@disk True op@disk True A==B True A==disk True applied
+process_flushed 500 1 user@disk True op@disk True A==B True A==disk True applied
+process_flushed 1500 1 user@disk True op@disk True A==B True A==disk True applied
+process_flushed 2500 1 user@disk True op@disk True A==B True A==disk True applied
+process_conflict_flushed 0 1 user@disk True op@disk False A==B True A==disk True refused
+process_conflict_flushed 500 1 user@disk True op@disk False A==B True A==disk True refused
+process_conflict_flushed 1500 1 user@disk True op@disk False A==B True A==disk True refused
+process_conflict_flushed 2500 1 user@disk True op@disk False A==B True A==disk True refused
+process_flushed 0 2 user@disk True op@disk True A==B True A==disk True applied
+process_flushed 500 2 user@disk True op@disk True A==B True A==disk True applied
+process_flushed 1500 2 user@disk True op@disk True A==B True A==disk True applied
+process_flushed 2500 2 user@disk True op@disk True A==B True A==disk True applied
+process_conflict_flushed 0 2 user@disk True op@disk False A==B True A==disk True refused
+process_conflict_flushed 500 2 user@disk True op@disk False A==B True A==disk True refused
+process_conflict_flushed 1500 2 user@disk True op@disk False A==B True A==disk True refused
+process_conflict_flushed 2500 2 user@disk True op@disk False A==B True A==disk True refused
+process_flushed 0 3 user@disk True op@disk True A==B True A==disk True applied
+process_flushed 500 3 user@disk True op@disk True A==B True A==disk True applied
+process_flushed 1500 3 user@disk True op@disk True A==B True A==disk True applied
+process_flushed 2500 3 user@disk True op@disk True A==B True A==disk True applied
+process_conflict_flushed 0 3 user@disk True op@disk False A==B True A==disk True refused
+process_conflict_flushed 500 3 user@disk True op@disk False A==B True A==disk True refused
+process_conflict_flushed 1500 3 user@disk True op@disk False A==B True A==disk True refused
+process_conflict_flushed 2500 3 user@disk True op@disk False A==B True A==disk True refused
+process_flushed 0 4 user@disk True op@disk True A==B True A==disk True applied
+process_flushed 500 4 user@disk True op@disk True A==B True A==disk True applied
+process_flushed 1500 4 user@disk True op@disk True A==B True A==disk True applied
+process_flushed 2500 4 user@disk True op@disk True A==B True A==disk True applied
+process_conflict_flushed 0 4 user@disk True op@disk False A==B True A==disk True refused
+process_conflict_flushed 500 4 user@disk True op@disk False A==B True A==disk True refused
+process_conflict_flushed 1500 4 user@disk True op@disk False A==B True A==disk True refused
+process_conflict_flushed 2500 4 user@disk True op@disk False A==B True A==disk True refused
+process_flushed@0 {'n': 5, 'both_survive': 5, 'user_lost': 0, 'op_lost': 0, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 0}
+process_flushed@500 {'n': 5, 'both_survive': 5, 'user_lost': 0, 'op_lost': 0, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 0}
+process_flushed@1500 {'n': 5, 'both_survive': 5, 'user_lost': 0, 'op_lost': 0, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 0}
+process_flushed@2500 {'n': 5, 'both_survive': 5, 'user_lost': 0, 'op_lost': 0, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 0}
+process_conflict_flushed@0 {'n': 5, 'both_survive': 0, 'user_lost': 0, 'op_lost': 5, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 5}
+process_conflict_flushed@500 {'n': 5, 'both_survive': 0, 'user_lost': 0, 'op_lost': 5, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 5}
+process_conflict_flushed@1500 {'n': 5, 'both_survive': 0, 'user_lost': 0, 'op_lost': 5, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 5}
+process_conflict_flushed@2500 {'n': 5, 'both_survive': 0, 'user_lost': 0, 'op_lost': 5, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 5}

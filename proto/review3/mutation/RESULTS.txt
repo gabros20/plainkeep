@@ -1,0 +1,183 @@
+RESULTS - proto/review3/mutation (Page 17 R2: one custody protocol for every file mutation; plans as graphs; R11 scan)
+Machine: macOS (Darwin 27.2), APFS data volume, Python 3.12. Disk images by hdiutil under /tmp. Date 2026-11-27.
+VERIFIED = measured here. READ = from documentation, not run. Raw output of the final runs: raw_*.txt.
+
+FILES
+  v06/            untouched copies of proto/review2/storage/{kernel,codec}.py and proto/review2/writes/pkwrites.py
+  custody.py      the R2 library: Store (replace/remove/move/create, custody, sweep, recover) and Engine (plans)
+  kernel_r2.py    copy of v06/kernel.py whose relocation "trash" is custody (diff described in its docstring)
+  test_repro.py   1a-1c on the 0.6 code, then the same cases on R2                 (15 s)
+  test_heldfd.py  held-descriptor writers at 7 delays x 4 operations x 2 release gates (130 s)
+  test_plan_kill.py  SIGKILL at every checkpoint of a plan, recovery twice (APFS, with and without exchange)
+  test_fs.py      APFS, HFS+, FAT32, exFAT images: capabilities, races, missing-path counts, late writes, kill matrix (220 s)
+  test_scan.py    R11: 100,000 files
+  All run as `python3 -B test_*.py`; PK_QUICK=1 shortens the race loops. All five end PASS in the final run.
+
+======================================================================== 1. REPRODUCTIONS (0.6 code, copied)
+1a Held descriptor across files->table relocation (review2 storage kernel, 40 bookmarks). Descriptor opened on
+   post-001.md before transition(); the edit is written through it at each hook.
+     written at verified, moved-1 (source not yet taken) ... edit reaches the table (revision check re-stages). Not lost.
+     written at moved-all, pre-flip, in-tx, flipped, mirrored, done, +0 ms, +100 ms after return:
+       transition returned "done" 8/8; the edit is in the inode (pread through the fd shows it) and in no row and no
+       file. LOST 8/10 cases. _finish's rmtree of .pk/trash/<tx> unlinks the inode the descriptor writes into.
+   REPRODUCED, exactly as the reviewer described.
+1b Rename alpha -> beta + 5 link rewrites through kernel.commit (core r6 4.4); a second writer creates a different
+   notes/beta.md (id pk_other) after the intent is logged.
+     commit returns normally; the moved record becomes beta--conflict-46bdfb4a.md WITH A NEW ID; alpha.md is deleted;
+     all 5 rewritten links [[beta]] resolve to pk_other (5/5 wrong record, 0 reported); pk_alpha no longer exists.
+   REPRODUCED (worse than the review said: the record's id is also lost).
+1c (i) Remove by unlink, editor write injected between the base check and the unlink:
+       fd-held in-place and temp+rename editors: cas(delete) returns True, editor bytes lost, 2/2.
+   (ii) Racing editor, 1,500 races per cell, editor delay U(0, 1.2 x remover duration):
+       fd-held editor LOST 233/1500; temp+rename editor LOST 391/1500.
+   (iii) O_EXCL create of 100 x 4 MB files, a reader polling the name: 18,331 reads of an empty file
+       (review2 saw 84,881 empty/partial reads with 8 MB files written in pieces). REPRODUCED.
+
+======================================================================== 2. WHAT WAS BUILT (custody.py)
+  replace   exchange where the volume has it: new bytes written AT the custody name, then RENAME_SWAP, so the custody
+            name then holds the displaced file; sidecar state "new" + new_sha lets recovery tell which it is.
+            Without exchange: take the old file into custody (rename), then place the new one no-replace.
+  remove    take into custody. The take is the compare: taken bytes != base -> put back no-replace, refused.
+  move      no-replace rename (RENAME_EXCL, else link+unlink). No custody needed: the inode moves.
+            FAT/exFAT (no RENAME_EXCL, no link): O_EXCL copy, then the SOURCE goes into custody (never unlinked).
+  create    temp + RENAME_EXCL, else link(), else O_EXCL write in place + ownership check (see A3).
+  custody   <vault>/.plainkeep/engine/custody/<op>/<key> + <key>.pkc.json (orig, expected sha, record, base rev,
+            signature (size, mtime_ns, ctime_ns), since). Sidecar written BEFORE the rename (intent).
+  sweep     signature changed -> re-hash; bytes != expected -> candidate (never auto-released).
+            Release only if unchanged for the retention AND bytes == expected (re-hashed at release)
+            AND (amendment A1) no process has it open. kernel_r2 imports candidates as `candidates` rows
+            (record id, base revision, header, body).
+  plans     steps {id, kind, deps}; journal .plainkeep/engine/plans/<id>.json rewritten atomically per step;
+            rewrite/create templates hold {{link:ID}} and are rendered at apply time (name the id has NOW;
+            path-qualified if the bare name is not unique); render result journaled before the write;
+            contested step -> dependents suspended; post-validation resolves every link the plan touched
+            (applied steps: rendered links; suspended/contested steps: the original links) to the intended id.
+  recover   settles custody items in flight, then re-runs unfinished plans; every step first decides
+            "at target / at base / neither" so it is idempotent.
+
+======================================================================== 3. TESTS ON R2
+1a rerun (kernel_r2, same 10 checkpoints): LOST 0/10. Edits written at moved-all .. +100 ms are in custody and are
+   imported as candidate rows against pk_b001's base revision; transition still returns "done".
+1b rerun (plan graph), 4 interleavings:
+   foreign notes/beta.md after validation      plan partial: move contested, 5 rewrites suspended; links stay [[alpha]]
+                                               -> pk_alpha; foreign beta intact; 0 links to a wrong record.
+   foreign other/beta.md after move, pre-render plan done; rewrites rendered as [[notes/beta]]; 0 problems.
+   foreign other/beta.md after render, pre-write plan done, 3 problems REPORTED by post-validation (beta ambiguous);
+                                               0 unreported.
+   editor edits n2 after the move              rewrite of n2 rebased (A5): editor line kept, link -> pk_alpha; 0 problems.
+1c rerun: (i) both editors: remove refused ("changed"), editor bytes back at the path. (ii) 1,500 races per cell:
+   LOST 0/1500 (fd-held) and 0/1500 (temp+rename). (iii) temp + RENAME_EXCL: 0 empty, 0 partial reads.
+Held-descriptor grid (separate editor process; retention 0.5 s scaled down from minutes; sweep every 20 ms; 6 trials):
+   cell = lost/6        0ms 10ms 50ms 250ms 600ms 1000ms 2000ms (editor write D after the engine returned)
+   replace-exch  as-written   0  0  0  0  6  6  6     amended 0 0 0 0 0 0 0
+   replace-noexch as-written  0  0  0  0  6  6  6     amended 0 0 0 0 0 0 0
+   remove        as-written   0  0  0  0  6  6  6     amended 0 0 0 0 0 0 0
+   relocation    as-written   0  0  0  0  6  6  6     amended 0 0 0 0 0 0 0
+   As written, R2 loses every write landing after release (D > retention). See A1.
+   Open-descriptor check cost: proc_listpidspath 97-118 ms PER FILE (it walks all processes); one libproc pass
+   (proc_listallpids + PROC_PIDLISTFDS + PROC_PIDFDVNODEINFO) 10-11 ms warm, 47 ms first call, per sweep for any number
+   of files. 240 of ~750 processes (root, other users) cannot be inspected by this user.
+Kill matrix (plan: move, 5 rewrites, an edit, a removal, a create linking to the moved record; SIGKILL at every
+   checkpoint, recover twice; checks: done with 0 problems, links -> pk_alpha, each id in one file, every original
+   file's bytes still present in vault or custody, no temporaries, second recovery changes nothing):
+     APFS (main volume) exchange 37/37 points pass; exchange disabled 49/49; APFS image 37/37; HFS+ image 49/49;
+     FAT32 image 67/67; exFAT image 67/67 (FAT points include kills inside the O_EXCL copy).
+   The matrix is sensitive: two injected bugs (recovery drops a displaced file; no "already at target" check) each
+   failed 6 points.
+Per file system (test_fs.py, final run):
+                      exchange RENAME_EXCL(free) link  create race 2x300  native create vs editor saving same name (500)
+   APFS                 yes       yes         yes   0 double, 0 damaged  editor bytes destroyed 0
+   HFS+                 no        yes         yes   0 / 0                editor bytes destroyed 0
+   FAT32                no        no(ENOTSUP) no    0 / 0                see A3
+   exFAT                no        no(ENOTSUP) no    0 / 0                see A3
+   (RENAME_EXCL onto an EXISTING name returns EEXIST on FAT/exFAT too: a VFS pre-check. A probe that tests only
+    that case reports support that is not there.)
+   Reader sees the path MISSING while 2,000 replaces run (share of reader polls):
+     APFS exchange 0 of 1,369,690 | APFS exchange disabled 615,799 of 1,637,612 (38%) | HFS+ 498,242 of 1,158,148 (43%)
+     FAT32 9,150,647 of 32,947,726 (28%) + 2,567,294 empty reads | exFAT 5,411,170 of 16,758,857 (32%) + 1,306,325 empty
+     (a duty-cycle measure under a tight loop; one replace costs 1.4 ms APFS/HFS+, 35 ms FAT32, 12 ms exFAT)
+   Late same-size write into custody with mtime restored: signature unchanged APFS 0/10, HFS+ 10/10, FAT32 10/10,
+     exFAT 10/10; imported as candidate 10/10 on all four (by the release re-hash). See A2.
+   Descriptor held across a move, written after it: APFS, HFS+ follow the inode to the new path 10/10;
+     FAT32, exFAT imported from custody 10/10; lost 0.
+
+======================================================================== 4. R11 MEASUREMENT (test_scan.py)
+100,000 Markdown files (~170 bytes) in 200 folders, APFS, Python 3.12. Page cache warm in every run (`purge` needs root),
+so there is NO cold number. Python figures are UPPER BOUNDS for the engine's own scanner (no interpreter; getattrlistbulk).
+   full signature scan (scandir + lstat)       first 290 ms, median 259 ms
+   warm rescan + diff                          265 ms, 0 changes
+   content scan (read + sha256 every file)     2,085 ms
+   dirty-queue catch-up, 1,000 changed files   19 ms (lstat + read + sha256 + id)
+   the same catch-up by full rescan + diff     272 ms
+   peak RSS 158 MB (Python dicts; not representative of the engine)
+Reading: the queue is ~14x cheaper than a rescan at 1,000 changes, and a full signature inventory after a gap costs a
+quarter of a second warm. Hashing everything (2.1 s) is what a volume without a trustworthy signature costs (A2).
+
+======================================================================== 5. AMENDMENTS (where R2 as written did not hold)
+A1 Release gate. "Unchanged for the retention AND bytes equal" loses any write through a held descriptor that lands
+   after release (grid: 24/24 lost at D >= 600 ms, retention 500 ms). No retention period closes this.
+   Rule: a custody file is released only when (a) unchanged for the retention, (b) its bytes equal the expected ones
+   (re-hashed at release), and (c) the host reports no process holding it open: on macOS one libproc pass per sweep
+   (not proc_listpidspath per file: ~100 ms each); Linux /proc/*/fd (READ); Windows: opening with no sharing fails
+   while held (READ). Where (c) cannot be answered (processes of other users/root, a sandboxed engine, a host without
+   the API) the promise stays "never lost unless a writer holding a file open outlives the retention".
+A2 The signature is a hint, the hash is the gate. A same-size write with mtime restored is invisible to
+   (size, mtime_ns, ctime_ns) on HFS+ (1 s granularity), FAT32 and exFAT (no real ctime): 30/30. The release re-hash
+   caught all 40 on four file systems. Rule: bytes are always re-hashed at release; the signature only schedules work.
+A3 "Nothing is lost on any file system" and "creating never exposes a partial file" cannot both hold on FAT32/exFAT:
+   no exchange, no RENAME_EXCL onto a free name (ENOTSUP), no link(). Measured, engine create vs an editor saving
+   the same new name, 500 races:
+                         editor bytes destroyed   empty-file reads
+     placeholder+rename     FAT32 90  exFAT 41     127,087 / 39,308
+     check-then-rename      FAT32 17  exFAT 20     0
+     O_EXCL write in place  FAT32  0  exFAT  0     145,408 / 28,311
+   Rule: where the probe finds neither a no-replace rename onto a free name nor link(), create and place use
+   O_EXCL + write in place + an ownership check (the path's inode is ours) after writing; never a rename onto a
+   name. Nothing is destroyed; readers can see an empty or partial file; the volume is reported as such.
+   A move there is a copy plus custody of the source, never unlink of the source (my first fallback did unlink it:
+   that destroys a file the engine did not create and orphans held descriptors). Recovery finishes an interrupted
+   copy when the bytes at the path are a proper prefix of what the step writes; residual risk: a foreign file that
+   is exactly such a prefix (e.g. empty) would be completed. The probe must test RENAME_EXCL onto a FREE name.
+A4 Visibility without exchange is not "an instant": in a tight replace loop the path was missing in 38% (APFS,
+   exchange off), 43% (HFS+), 28-32% (FAT/exFAT) of reader polls, plus empty-file reads on FAT/exFAT. Per replace
+   the gap is the take-to-place interval (well under a millisecond on APFS/HFS+, milliseconds on FAT). Readers that
+   treat "missing" as "deleted" (watchers, sync clients) must be told a mutation is in flight (R1's settle rule).
+A5 "A contested step suspends its dependents" only covers a prerequisite contested BEFORE it applies. When a
+   dependent rewrite is contested after its prerequisite (the move) applied, suspension is too late and the old
+   link breaks (a mutant showed post-validation catching exactly this: [[alpha]] -> missing). Rule: link rewrites are
+   semantic ("links that reach id X name X"), so a rewrite whose file changed is REBASED: re-derived from the file's
+   current bytes (links resolving to X, or using a name the plan saw for X that now resolves to nothing), new base
+   and target journaled before the write. Only an unrebasable rewrite is contested; post-validation then reports it.
+A6 Post-validation is a report, not a guarantee: a same-named record appearing between render and write made 3
+   rendered links ambiguous; they were reported (plan done with problems -> review item), never silent. Render at
+   apply time with the shortest UNAMBIGUOUS form (path-qualified when the bare name is shared) avoided it whenever
+   the other record already existed. A plan with problems must not be reported as plain "done".
+A7 Move needs no custody: a no-replace rename keeps the inode and held descriptors follow it (verified on all four
+   file systems). "Every replace, remove and move first takes the old file into custody" should read: replace and
+   remove take custody; move is a no-replace rename, contested if the destination exists or the source left its base
+   (and, without no-replace rename or link, copy + custody of the source, A3).
+A8 The take is the compare step. Without exchange, the base check before the take is only an early exit; the CAS is
+   "rename into custody, then hash": different bytes are put back no-replace and the change is refused (1c: 1,500/1,500
+   refused or put back, 0 lost).
+A9 macOS writes AppleDouble "._<name>" companions on FAT/exFAT next to notes, custody files and journals; they move and
+   vanish with their file. The engine must ignore "._*" everywhere: the prototype misread "._0.pkc.json" as a custody
+   sidecar and "._p1.json" as a plan journal (both crashed recovery until fixed). Inventories (R1, R11) need the same rule.
+
+======================================================================== 6. STILL UNTESTED
+- Linux renameat2(RENAME_EXCHANGE/NOREPLACE), Windows ReplaceFileW / NTFS, SMB/NFS shares, iCloud/File Provider volumes:
+  READ only. The open-descriptor check on Linux/Windows: READ only.
+- Power loss: kills are SIGKILL at checkpoints between system calls, not inside one and not a power cut; fsync/barrier
+  ordering is not verified.
+- Real editors (Obsidian, VS Code, vim) and mmap writers: editors are simulated by a process holding a descriptor.
+  Writers of another user or root, and a sandboxed engine, cannot be inspected (A1 limit).
+- Two engines at once: the writer lock is review2's and was not retested with custody or plans.
+- Custody growth and retention policy over days; custody on a nearly full volume; candidate resolution flow.
+- Rebase (A5) against adversarial edits (an editor that adds a link to a DIFFERENT record named like the old name).
+- The relocation's own crash recovery with custody (kernel_r2 _recover_publishing was adapted, not kill-tested here;
+  review2's 1,240-case matrix was not rerun on kernel_r2). The lock-free read_view still reads .pk/trash.
+- R11: cold-cache scans, a real FSEvents-driven queue, the Rust scanner, memory of the real index; scans on HFS+/FAT.
+- Exchange-path failures specific to Windows (ReplaceFileW leaving three paths in different states).
+
+CLEANUP
+All disk images detached (4/4 in each run; `hdiutil info` shows none). Every /tmp/pk-review3-mutation-* path was removed
+(`rm` here is aliased to `trash`, so they went to the Trash). Nothing was left behind; no __pycache__ in this folder.

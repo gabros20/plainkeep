@@ -1,0 +1,155 @@
+review4 / sync : R13 (carrier mode: absence never deletes) and R19 (wire contract, forks, checkpoint custody,
+carrier owns bytes), plus content-addressed assets. Python 3 stdlib, all in memory (no temp files needed).
+Run: python3 -B test_repro.py (4 s) · test_wire.py (1 s) · test_targeted.py (<1 s) · test_histories.py (3 min).
+All OK.
+
+FILES
+- v07/causal.py, histories.py, phone4.py   verbatim copies of proto/review3/causal/ (never edited)
+- repro07.py     part 1 on the copied 0.7 code; R7Replica implements Core r7 §7's arrival->put rule (the 0.7
+                 prototype never implemented it), everything else is the copied Replica
+- wire.py        PKJ1 segment format: canonical bytes, limits, counter ranges, head and fork rules; checkpoints
+- store.py       compacted causal state (live, seen, removal context), merge, digest, fork detection
+- model.py       replica engine, both modes; Syncthing-like carrier with an optional deletion adapter; object store
+- histories.py   random 3-replica histories (A, B desktops, C a phone), ground truth, invariants
+- scenarios.py   1a-1d rerun on the new model + scenario helpers
+
+1. REPRODUCTIONS on copied 0.7 code                       RERUN on R13/R19
+a  2-note folder, ONE file excluded from B's carrier       0 delete ops, 0 tombstones on A/B/C; file kept on A and C;
+   scope, local copy removed: tombstones A 1, B 1, C 1     B gets one 'missing' review item; after re-inclusion the
+   (all three), no folder-gone review.                     file is back everywhere and the item clears. Same with
+                                                           the deletion adapter (an exclusion emits no event).
+b  copied .plainkeep/ (C runs as A1): same dot A1:6 on     lock key (machine id + worktree path) set aside: no fork.
+   both, both chains valid, stores diverge (A,B: fa/fa2;   Same lock key forced: fork detected, A1 fenced, both
+   C: fc/fc2), 21 chain refusals, reuse never detected.    devices rejoin as new members, fa/fc/fa2/fc2 alive on all
+   rollback of A before B's ack: one dot A1:5 for two      three, 1 digest. VM restore (marker restored too): fork
+   writes; B holds 'lost', A and C 'after'; the 0.7        fenced, 'lost', 'after' and a later write alive
+   digest says the stores AGREE (1 distinct digest).       everywhere. State-only rollback: the machine marker
+                                                           detects it before any reuse (different dots).
+                                                           Ablation fork detected, NOT fenced: later write of the
+                                                           forked id refused by 10 chain checks, 2 digests.
+c  phone snapshot acknowledged (save state reported        phone + laptop, laptop accepts custody before pruning:
+   'written+received+covered') then torn by power loss     0/250 lost (300 segments pruned). phone + phone: no
+   after the phone pruned; laptop restarts: 250/250        durable custodian, nothing pruned, 0/250 lost. 0.7's
+   rows lost in 50/50 runs.                                'received' gate on the new model: 250/250 lost again.
+d  Core r7 §7 (arrival diffed and logged as put), random   carrier owns bytes: 0 body ops logged for arrivals,
+   delivery order: 60/200 trials a user value superseded   0 ops superseding a body, 0/400 values lost; 600 carrier
+   by an arrival put whose writer never saw it.            conflict files imported as siblings.
+
+2. TARGETED (test_targeted.py, test_wire.py)
+- R13, no adapter: a Finder delete -> 0 delete ops, 1 'missing' item per device; ONE confirmation -> 1 delete op,
+  all items close. Adapter: Finder delete -> 1 op, Finder move -> 0 (rename halves paired), 25 deletes at once ->
+  1 review item and 0 ops until confirmed. Placeholders + whole-folder exclusion -> 0 ops, 'folder-gone' item.
+- Carrier conflict: siblings imported on A, B, C; a cleaner removing every conflict file leaves them in custody
+  (3 'conflict-copy-removed' items), both values recoverable, 0 puts, resolve names 2 values, no conflict_from.
+- Put base: a stale vim save after an observed edit V1: strict rule keeps V1 (sibling); the 'last observed bytes'
+  heuristic and Core r7 lose V1. A stale integrated (plugin) save names its exact base and supersedes only that.
+- conflict_from names the member whose dot authored the value (B1d -> device B), omitted when ambiguous.
+- Context: branch rename keeps the context id (same member, 0 foreign-context refusals); git reset on the same
+  branch with HEAD unchanged: 0 deletes, files re-projected, one 'git-change' item.
+- Delayed observed delete with first-seen context: record alive after a later restore; with the current context
+  (0.7 behaviour) the late observation deletes the restored record.
+- Assets: unfetched = placeholder on B, C; a torn object is rejected by size+digest; after the author re-uploads,
+  hydrated and verified. A shown asset never had wrong bytes (also over 1500 random histories).
+- Checkpoint data holds live values, removal context, tombstones (delete), membership (join, retire, fence),
+  revocations; only durable members list custody receipts (phone: none).
+- Wire: 11 malformed segments refused with distinct codes (noncanonical, dup_key, float, trailer, range,
+  version, dot_order, schema for a bare-dot ctx ref); NFC gives one byte string; oversize op/segment refused.
+- Store: 300 random op sets x 4 orders with duplicates + a checkpoint merge -> 0 disagreements. Digest sees a
+  tombstone-only difference and a same-dot/other-op difference; the 0.7 digest does not see the latter.
+
+3. RANDOM HISTORIES : 3,000, 0 violations (1,500 managed + 1,500 carrier, 30-70 steps, then settle <= 9 rounds;
+   half the carrier histories with a deletion adapter). Invariants: convergence (causal-state digest incl.
+   tombstones, vault files); no write lost unless superseded by an op that saw it; no replicated delete without
+   explicit intent; no resurrection without restore (and no index showing bytes a live tombstone lists); forks
+   always fenced and no device writing under a fenced id; no pruning unless a durable active peer really holds a
+   covering checkpoint, and every published op in the final state; revocations survive; assets verified;
+   conflict_from only from an authoring dot.
+   Exercised (managed / carrier): COMPACTION checkpoints 17,128 / 16,362, custody acceptances 14,258 / 14,042,
+   segments pruned 35,967 / 29,799 (review3: 0 / 16), checkpoints removed 9,826 / 9,487, gaps filled from
+   checkpoints 13,558 / 12,427, ops dropped from state 3,005 / 1,892, prunes checked by the oracle 33,271 / 27,332.
+   FORKS members forked 83 / 74 (+106 / 71 invisible: one branch never left its device), fences 152 / 115,
+   rejoins after fence 57 / 39, rollbacks 365 / 353, VM restores 273 / 277, rollbacks caught by the marker 161 /
+   119, copied states 503 / 468 (all set aside by the lock key). FAULTS rewinds 1,059 / 1,095, duplicates 888 /
+   955, torn deliveries 1,817 / 1,518, phone kills 969 / 1,087, power losses 1,016 / 1,107, device losses 465 /
+   560, branch switches 936, git resets 540, branch renames 514, single-file exclusions 990, folder exclusions
+   483, placeholder evictions 1,615, conflict cleaners 585. CARRIER conflict files 711, imported as siblings
+   2,151, adapter events 2,091 (+664 rename halves paired, 105 judged moves), 'came back' bytes held 486.
+   DELETES engine 1,385 / 1,429, plugin 960 / 1,009, adapter - / 871, person-confirmed 1,166 / 4,479, observed
+   (managed only) 558. ASSETS hydrated 2,885, torn/corrupt fetches rejected 448, objects lost 145, repaired 447.
+   Reported apart, not hidden: written-not-received losses (ops that existed only on a device whose unflushed
+   files / rolled-back or replaced state destroyed them before any peer received them; the phone promises
+   'written') 117 / 91 values; double faults (state lost, then a rewind removed the only file before any peer
+   applied it) 70 / 33 ops, 13 / 9 values, 4 / 3 revocations; 8 values overwritten in a file before any engine saw
+   them; 2 carrier conflict files removed by a cleaner before any engine imported them; 107 / 162 prunes on a
+   stale custody receipt of a device that then lost its disk (shared checkpoint still verified, the second copy);
+   201 asset blobs held only by a lost state; 55 orphan asset twins after a lost create.
+   Ablations (300 each, same seeds): fence off 1 + 1 diverge; lock-key check off 2/300 managed (deletes without
+   intent); 0.7 'received' prune gate 1/300 carrier pruned without durable custody (and 1c: 250/250 lost);
+   put base 'last observed bytes' 4/300 and Core r7 9/300 lost writes; peer repair off 1/300 diverge; first-seen
+   context, machine marker: 0/300 at random (shown by the targeted cases and by the seeds that found them).
+
+4. WHAT USERS MUST CONFIRM BY HAND IN CARRIER MODE (cost of R13), per random history (~50 steps, ~4 Finder deletes)
+   no adapter: absence items to answer mean 2.35, median 2, max 8 (raised on devices 3.59, transient ones clear
+     themselves); person actions mean 3.97 (median 3, max 23), incl. 'deleted record came back' and dismissals
+     of exclusion items; 0.90 absence items per record deleted in Finder; 204/750 histories need no action.
+   with an authoritative deletion adapter: items 2.43 (Finder deletes become ops, but mass deletes, exclusions and
+     returns still ask), person actions 2.90 (median 2, max 18); 871 deletes logged with no action.
+   One confirmation per record suffices, but a person who confirms on two devices before the first op arrives
+   logs the delete twice (harmless: 4,479 confirmations for ~1,970 records). Managed mode, strict put base: 3,432
+   of 2,540+ non-integrated edits were logged without a base and show as conflict copies until resolved; the
+   Obsidian plugin (integrated) never does this.
+
+AMENDMENTS (where the staged decision failed or needed changing; corrected rule)
+A1 R19 identity: causal contexts must name an op by uid = dot + hash of its canonical bytes, not by dot. With
+   dot references a fork makes a reference ambiguous and replicas holding different ops under one dot never
+   converge (1b: the 0.7 digest even reports agreement). With uids both branches are kept and converge; the fence
+   is still required for chains, acks and receipts (ablation: unfenced forked id's later writes refused).
+A2 R19 fork detection beyond dot collisions: a member that finds valid segments under its own id that it never
+   wrote, or a peer acknowledging more of it than it has, fences itself and rejoins. Add a machine-local marker
+   (member, counter) kept outside .plainkeep/ so a restored state is caught before it reuses a counter; VM
+   restores (marker restored too) fall back on the fork rule.
+A3 R19 custody: a member releases custody of a checkpoint only when it durably holds a newer one that covers it,
+   and accepts newer checkpoints that supersede what it holds. Releasing because 'someone else' holds a superset
+   let a peer prune on a stale receipt that nobody backed (found before the fix). A phone never counts as a
+   custodian; a vault with only phones never prunes. Custody is only as durable as the custodian's disk: a
+   receipt from a device that then loses its disk cannot be detected; the shared checkpoint is the second copy.
+A4 R19 the all-members acknowledgement gate for pruning goes: a verified checkpoint in custody of one durable
+   active peer is enough, because laggards fill gaps from the retained checkpoint. Retained checkpoints are
+   removed only when another custody-accepted checkpoint covers them. This is what made compaction run.
+A5 R13 adapter: (i) pair rename halves at event time against the local inventory, and treat an event as a move
+   if the id survives in the carrier's global index (found: a Finder move then an exclusion, and a late-processed
+   rename half, each produced a tombstone without intent); (ii) skip an event whose bytes a delete op already
+   lists; (iii) a batch above the mass limit is one review item.
+A6 Delayed observation: an observed delete (managed mode) carries the causal context of when the absence was
+   first seen, not of when it settles; otherwise it deletes a restore or edit it never saw (found by random
+   history; targeted: alive vs deleted).
+A7 R19 put base, taken literally ('strict'): Finder, vim, git and other non-integrated writers never carry a
+   body base; their value is a sibling. 'Last observed bytes unless the engine wrote since' still loses a write
+   when a stale editor buffer saves (4/300). The cost is conflict copies for non-integrated edits (section 4).
+A8 Revert, like a save, supersedes only the value it was made from; the 0.7 prototype's revert superseded every
+   live sibling (a lost write in the random run).
+A9 After any rejoin (fence, rollback, retirement) the projection is re-baselined; a restored state's stale path
+   map otherwise turned absences into observed deletes (found by random history).
+A10 Context: lock key = machine id + worktree path (path alone collides across machines with the same home
+   path); the portable context id lives in a file that travels with the checkout and must never be carried by a
+   file carrier (it would leak a branch's identity to other devices).
+A11 Index: a path whose bytes a live tombstone lists leaves the index even if the index pointed there before.
+Held as staged: absence in carrier mode only raises review items; arrivals update the index, never the log;
+   carrier conflict files are imported as siblings held in custody (cleaners and exclusions leave them intact);
+   conflict_from only from an authoring dot (carrier conflict files never get one); both fork branches kept as
+   evidence, member fenced, device rejoins under a new id; checkpoints with exact hashes, custody before pruning,
+   content = live values + removal context + tombstones + membership + revocations; digest over causal state
+   incl. tombstones (and the digest exchange triggers a checkpoint on mismatch: 31 / 44 times); content-addressed
+   assets, unavailable until hydrated, verified by size and digest.
+
+UNTESTED / LIMITS
+- No real carrier (Syncthing, iCloud, Obsidian Sync, Dropbox), no real deletion adapter API (global index,
+  deletion records, inventory watermark), no real phone file system, no real git (trees are dicts; linked
+  worktrees' .git file not modelled). The adapter's global-index query assumes the carrier exposes one.
+- Canonical JSON is Python's; a second implementation (Rust) must reproduce the bytes; limits are scaled.
+- Person answers are simulated (confirms only real deletions); the UI of review items is not tested.
+- Transitions/epochs, text merging, 100k scale, asset GC and pinning policy, object-store auth, custody with
+  partitions among 3+ durable members, clock-based retirement: not covered.
+- Stale custody receipts after a custodian's disk loss are undetectable by design (reported, 107 / 162 cases).
+- Carrier-side losses outside any engine's view remain (a conflict file cleaned before any engine scanned it;
+  bytes overwritten in place before a scan). Local retention of observed versions would narrow the first.

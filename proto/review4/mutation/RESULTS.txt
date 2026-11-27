@@ -1,0 +1,230 @@
+RESULTS - proto/review4/mutation (Page 19r: R14 custody as retention, R15 commits that report what happened,
+R16 one plan state machine across stores, agent runs)
+Machine: macOS (Darwin 27.2), APFS data volume, Python 3.12. Disk images by hdiutil under /tmp. Date 2026-11-27.
+VERIFIED = measured here. READ = from documentation, not run. Raw output of the final runs: raw_*.txt.
+
+FILES
+  v07/            untouched copies of proto/review3/mutation/{custody.py, kernel_r2.py, v06/} (the 0.7 code)
+  custody8.py     R14 store: retention by default, RetentionPolicy, holders() (descriptors AND mapped regions),
+                  cleanup command + report, weak-volume create without in-place finishing, R15 verified move
+  plan8.py        R15 + R16 + runs: Index with registered names, plans across vault.sqlite + files, payloads,
+                  receipts, outbox -> log segments, re-read post-validation, inbox, run status, revert_run
+  kernel_r8.py    v07/kernel_r2.py importing custody8 (two changed lines), for the relocation column of the grid
+  v07_mixed.py    Core r7 §4.4 mixed order (rows first, then files) on the unchanged v07 Engine (for 1e only)
+  fixtures.py, common.py, worker8.py, fat_worker.py, editor_proc.py (copy), mmap_proc.py (ctypes mmap writer)
+  test_repro.py       1a-1e + R15 rendering, v07 then r8 (FAT32/exFAT images)          (40 s)
+  test_mixed_kill.py  kill matrices: mixed, files, inbox; APFS x2, HFS+, FAT32, exFAT; 3 mutants  (260 s)
+  test_plans.py       R16 refusals, inbox receipts, payload integrity, runs, revert, run status after a crash (1 s)
+  test_retention.py   R14 policy, budget, cleanup report, auto-release gate, custody pinned by runs  (5 s)
+  test_heldfd.py      the review3 held-descriptor grid on r8, plus a mapping-only writer     (210 s)
+  All run as `python3 -B test_*.py`; PK_QUICK=1 shortens. All five end PASS in the final run.
+
+======================================================================== 1. REPRODUCTIONS (0.7 code, copied)
+1a Writable shared mapping (ctypes mmap MAP_SHARED|PROT_WRITE; descriptor closed), file removed through v07 custody,
+   retention 0.5 s, sweep every 50 ms with the amended descriptor gate:
+     sweep released=5 busy=0 over 5 trials; the later write through the mapping + msync returned 0; LOST 5/5.
+   (Python's mmap module keeps a dup()ed descriptor and would hide the case; the writer uses ctypes.) REPRODUCED.
+1b FAT32 and exFAT images. A plan with one create, SIGKILL after the O_EXCL open (0 bytes on disk), then:
+     no foreign file          recovery "done" (finished-copy)                          both volumes
+     an editor re-creates c.md empty and holds it, writes its text after recovery:
+                              recovery "done"; final file = MIXED (neither the editor's nor the engine's bytes)
+     another tool leaves a 14-byte stub "---\nid: pk_c\n" (a prefix):
+                              recovery "done"; the foreign file is TAKEN OVER (extended to the engine's bytes)
+   REPRODUCED on FAT32 and exFAT (6/6 cases "done").
+1c At the move-checked hook the user's rename alpha.md -> alpha-old.md lands and a new alpha.md (pk_other) appears:
+     v07 plan "done", 0 problems; notes/beta.md holds pk_other (WRONG RECORD MOVED); links rewritten to [[alpha-old]].
+   REPRODUCED.
+1d After the rewrites, n0 is changed back to [[alpha]] and alpha.md is filled with pk_other:
+     v07 plan "done", 0 problems; n0 on disk [[alpha]] -> pk_other (the validator resolved the planned [[beta]]).
+   REPRODUCED.
+1e Mixed plan in Core r7 §4.4 order on v07 (rows in one txn, then file steps); a foreign file takes the move's
+   destination after the rows commit:
+     rows committed; file plan partial (mv contested, rw-index suspended, sum APPLIED); row pk_tx1 rev 2
+     note=archive/report-2026.md, which holds pk_foreign; the summary note claiming "filed" was written anyway.
+   REPRODUCED (the 0.7 prototype has no mixed plans; v07_mixed.py adds only the §4.4 order).
+R15 render: "beta" registered in projects/ for pk_proj; rename alpha -> beta; projects/beta.md appears afterwards:
+     v07 renders [[beta]]; 5/5 links stop reaching pk_alpha. REPRODUCED.
+
+======================================================================== 2. WHAT WAS BUILT
+R14 custody8.Store
+  sweep        watches custody (signature, re-hash on change), imports late writes as candidates, never releases
+               unless policy.auto_release AND holders() is complete (every process inspected for descriptors and
+               mappings). As a normal macOS user it is never complete (229-232 of ~715-737 processes not inspectable).
+  status()     items, bytes, budget, over_budget, oldest age, candidates, the policy (keep_seconds, budget_bytes,
+               auto_release) -- the visible policy.
+  cleanup()    separate command: mode auto (refused without complete evidence) | explicit (needs approved=True);
+               ONE holder pass (PROC_PIDLISTFDS + PROC_PIDFDVNODEINFO and PROC_PIDREGIONPATHINFO2), then per item
+               re-hash, then unlink; to_budget releases oldest eligible first; writes a JSON report
+               (released, kept + reason, guarantee level, policy, bytes before/after).
+  create on a weak volume (no RENAME_EXCL onto a free name, no link): O_EXCL, ONE write() of the whole payload,
+               fsync, ownership check; the file ids seen are recorded as evidence only. Recovery never extends a
+               file in place: bytes == payload -> applied (nothing written); anything else -> contested
+               "unproven-file-at-path" with details; the payload stays in engine state.
+R15 move       capture (rename into custody) -> read header id + hash -> place no-replace; a different record or
+               changed bytes go back no-replace and the step is contested (wrong-record / changed). Weak volumes:
+               capture, verify, O_EXCL copy; recovery puts the source back when the copy is unproven.
+    validate   re-reads every touched file: planned occurrences must be present and reach their ids; occurrences
+               that are not the payload's own and use a name the plan touched must reach that record; a moved record
+               must be at its destination and nowhere else; row -> file references must hold the referenced id;
+               unrewritten links of suspended steps are checked as before. Any problem -> "partial", persisted in
+               plans.sqlite with recovery details (what was found, payload path, offered action).
+    render     shortest form unambiguous now AND under every claim in .plainkeep/names.json; else the path form.
+R16 plan8      submit: structure + layering + tokens + predicted index -> payloads written aside, fsynced, hashed ->
+               journal row "accepted" (= acknowledgement). run: phase B file steps -> ONE row txn (row effects,
+               receipts, outbox, inbox receipt) -> phase A file steps -> re-read validation -> done|partial ->
+               payloads dropped (kept for agent runs). publish: outbox -> segment tmp -> rename -> rows published.
+               Recovery: custody in flight, orphan payloads, unfinished plans (rows decided by receipts in
+               vault.sqlite), segments. Idempotency key: a retried request returns the first plan.
+    refusals   a file step both upstream and downstream of rows; a mixed plan from the inbox; cycles; stale tokens;
+               links the predicted result cannot name. Nothing is written.
+Runs           plans carry a run id; pk_receipts(run, step, base, result) per applied step; run_status() derived
+               from journal + receipts; revert_run() = compensating plan against current state (3-way line merge for
+               text, per-field rows, moves only if the record is still where the run put it), idempotent by key.
+
+======================================================================== 3. TESTS ON r8
+1a rerun (5 trials): sweep released 0; auto cleanup refused ("229 of 714 processes not inspectable"); explicit approved
+   cleanup while mapped: released 0, kept "held: <pid>:map(w)" (holder pass 140 ms); the mapping write -> candidate,
+   found in custody; LOST 0/5; after the writer exits the item stays (candidate).
+   Control: explicit cleanup with DESCRIPTOR-ONLY evidence (the v07 gate): released 5, LOST 5/5.
+1b rerun, FAT32 and exFAT: recovery -> partial, step contested "unproven-file-at-path" in all 6 cases; the editor's file
+   ends with exactly the editor's bytes; the stub is untouched; the planned bytes remain in payloads/. Without a foreign
+   file the empty file is also contested (not finished): the price of A10.
+   File ids: FAT32 a written file re-created after a delete got the SAME id 20/20 (exFAT 0/20); on both an O_EXCL empty
+   file's id (~2^64-k) changes at its first write and is reassigned at remount (FAT32 ...477 -> ...614).
+1c rerun: injected before the capture: plan partial, move contested "wrong-record", pk_other put back at alpha.md, 5
+   rewrites suspended, 5 problems reported (the links [[alpha]] now reach the user's new note), nothing moved.
+   Injected after the capture (a new alpha.md appears in the window): right record moved, done, 0 problems.
+1d rerun: plan partial (re-read from the journal by a new engine: partial); problems: occurrence-missing [[beta]] in n0,
+   occurrence-changed [[alpha]] -> pk_other (want pk_alpha); 2 recovery entries persisted.
+1e rerun: plan partial; mv contested (destination-exists, source put back); r1, sum, rw-index suspended; r2 and rm applied;
+   pk_tx1 rev 1 note=notes/report.md -> pk_report (no row points at the foreign file); outbox [rm, r2]; run status
+   partial; 4 recovery entries.
+R15 render rerun: r8 renders [[notes/beta]]; 0/5 links retargeted when projects/beta.md appears. With nothing registered
+   r8 renders [[beta]] (bare stays the normal form).
+
+Kill matrices (SIGKILL at every checkpoint; recover twice; then the caller retries with the same idempotency key):
+                         points  not journaled  done  partial-unproven  failures
+   mixed APFS exchange     33         2          31          0             0
+   mixed APFS no exchange  35         2          33          0             0
+   mixed HFS+ image        35         2          33          0             0
+   mixed FAT32 image       41         2          36          3             0
+   mixed exFAT image       41         2          36          3             0
+   files APFS exchange     60         7          53          0             0
+   files APFS no exchange  72         7          65          0             0
+   files HFS+ image        72         7          65          0             0
+   files FAT32 image       88         7          73          8             0
+   files exFAT image       88         7          73          8             0
+   inbox APFS              11         -          11          0             0
+   Checks at every point: a row never references a file that does not hold its record; receipts == applied steps;
+   outbox == receipts, all published, each (plan, step) in exactly one segment; every original file's bytes exist
+   (vault or custody); one file per id; no engine temporaries; the second recovery changes nothing; the retry returns
+   the same plan and changes nothing; at not-journaled points nothing changed and the retry applies the plan once;
+   run status after recovery = done; inbox: exactly one receipt, row rev +1 once, nothing pending.
+   partial-unproven = a kill between the O_EXCL open and the write (FAT/exFAT): the step is contested, dependents
+   suspended, the original stays in custody, the row stays unchanged (A10).
+   Mixed-plan publication points, in order (APFS exchange): payload-rw-index | payload-sum | journaled |
+   step-mv-started | move-intent | move-taken | move-verified | move-placed | step-mv-receipt | step-mv-done |
+   step-rw-index-started | replace-tmp | replace-swapped | step-rw-index-receipt | step-rw-index-done | step-rm-started |
+   custody-intent | custody-taken | step-rm-receipt | step-rm-done | rows-begin | rows-before-commit | rows-committed |
+   rows-journaled | step-sum-started | create-tmp | step-sum-receipt | step-sum-done | validated | plan-finished |
+   segment-tmp | segment-written | outbox-marked
+   Sensitivity (mixed, APFS exchange): payload written after the journal -> 3 points fail; outbox outside the row txn
+   -> 1 fails; no "already at target" check for moves -> 4 fail. A fourth mutant (no segment recovery) was NOT
+   detected: see A17.
+
+test_plans:
+   refused, nothing written: row->file->row, cycle, stale row token, unnameable link (rows rev 1, no payloads, 0 receipts);
+   file->row->file accepted and done.
+   inbox: rows-only request applied (receipt in the row txn); request with a file step refused ("mixed-store plans are not
+   offered through the inbox"); stale token refused; 0 pending.
+   payload corrupted after the journal: that step contested "payload-corrupt", never written; plan partial, the
+   unrewritten link reported.
+   run of 2 plans (rename + 5 rewrites; 2 edits, create, remove, row update): done, 11/11 steps from receipts.
+   Human edits afterwards in n2 (line added), x (other line), y (the agent's paragraph), c (appended), row status.
+   revert_run: 9-step compensating plan, done, 3 review items (row status kept; c kept; y 1 conflicting region kept);
+   9/9 expectations: pk_alpha back, n0/n1/n3/n4 byte-identical to before the run, n2 = before + the user's line, all
+   links reach pk_alpha, x = user's edit without the agent paragraph, y and c as the user left them, z restored
+   byte-identical, row title reverted and user's status kept. Status "reverted with 3 review item(s)". A second revert
+   returns the same plan; tree unchanged.
+   killed at rows-committed: status "unfinished", 5/6 applied (from receipts); after recovery "done", 6/6.
+test_retention (keep 2 s, budget 3,000 B, 10 items 5,235 B): sweep released 0; auto refused; explicit without approval
+   refused; explicit approved to budget released the 4 oldest eligible (5,235 -> 3,152 B; f3, written same-size with
+   mtime restored, kept as candidate; 5 young kept); report file written. Simulated host with complete evidence and
+   auto_release: the sweep released 5. Custody of an unreverted run is pinned (released 0); after the human releases
+   the run, cleanup releases it and revert reports "the base bytes are no longer retained".
+Held-descriptor grid (separate writer; keep 0.5 s; 6 trials; lost/6 at D = 0 10 50 250 600 1000 2000 ms):
+   replace-exch, replace-noexch, remove, relocation: v07-amended 0 everywhere; r8-sweep 0; r8-cleanup 0.
+   mmap-remove: v07-amended 0 0 0 0 6 6 6; r8-sweep 0; r8-cleanup 0.
+   Holder evidence cost: one pass descriptors + mappings 130 ms (median), descriptors only 12 ms, proc_listpidspath
+   103 ms PER FILE; 723 processes, 232 not inspectable -> complete=False.
+
+======================================================================== 4. AMENDMENTS (continuing review3's A1-A9)
+A10 R14 "contested unless the exact file instance (inode / file id) is proven" has no proof to offer on FAT32/exFAT.
+    Measured: an empty file's id is synthetic (~2^64-k), changes at the first write and is reassigned at every mount;
+    on FAT32 a written file's id is its start cluster and a file re-created after a delete got the same id 20/20.
+    Rule: on a volume without no-replace rename onto a free name and without link(), the payload is written with one
+    write() after O_EXCL; recovery NEVER extends a file in place; a file equal to the payload is applied (no write);
+    anything else is contested with what was found, the payload stays durable, and the repair (replace with the
+    planned bytes, through custody) is an explicit action. File ids are recorded as evidence, never as proof. Cost:
+    a kill in the open-to-write window leaves an empty file at the path (3 of 41 mixed points, 8 of 88 file points);
+    for a replace the original is in custody, so the note looks empty until repaired. A same-mount proof (empty-file
+    ids are unique within one mount) could narrow this; not built.
+A11 R14 holder evidence must include mapped regions: descriptor enumeration misses a writable mapping (1a). One pass
+    over descriptors and regions costs ~130 ms (vs 12 ms descriptors only; 103 ms per file with proc_listpidspath).
+    Even then ~230 of ~720 processes cannot be inspected by a normal user, so on macOS "automatic release where the
+    host establishes its guarantees" never happens: retention by default means release only through the human-run
+    cleanup, whose report states the guarantee as incomplete. Order inside cleanup: holder pass, re-hash, unlink;
+    any holder is a reason to keep. Explicit cleanup with descriptor-only evidence lost 5/5 mapping writes.
+A12 R14 x runs: custody is also the base store of "revert run". Cleanup pins custody referenced by receipts of runs not
+    yet reverted unless the human releases the run, and a run's payloads are kept as its result values (needed for the
+    3-way merge when a file was edited since). Without them revert degrades to a review item (tested).
+A13 R15 verified move: the capture is a rename into custody, so the record is absent at BOTH paths between capture and
+    place (two renames; same class as A4, not measured). On a weak volume the capture precedes the O_EXCL copy, and
+    recovery puts the source back when the copy at the destination is unproven (A10).
+A14 R15 re-read post-validation needs the names the plan touched (old and new stem and path of every moved record):
+    checking planned occurrences alone finds the missing [[beta]] but not that [[alpha]] now reaches pk_other. Rule:
+    parse the actual occurrences, subtract the payload's own (as a multiset), check planned ones and new occurrences of
+    touched names. Only touched files are re-read; a file the plan never touched is not checked.
+A15 R16 "dependencies the host cannot enforce", made precise: a plan's rows commit in ONE SQLite transaction; a file step
+    may be upstream of rows or downstream of them, never both (that needs a second row transaction, i.e. a row visible
+    while a later file step can still be contested) -> refused. Rows whose file dependency was contested are
+    suspended; rows with no contested dependency still commit (1e: r2), and the plan is partial. A stale inbox token
+    is refused at submit with a receipt, not "partial".
+A16 R16 "payloads durable before acknowledgement" moves rendering BEFORE the acknowledgement: links are rendered against
+    the PREDICTED index (the plan's own moves applied in memory), not at apply time as in r7. A change after the
+    acknowledgement is handled by a rebase (new payload written aside, hashed, journaled before the write) or reported
+    by post-validation. A payload that fails its hash is contested, never written.
+A17 R16 log publication: naming a segment by its outbox sequence range makes republication idempotent -- a crash between
+    the segment rename and marking the rows published rewrites the same name with the same bytes, which is why the
+    "no segment recovery" mutant went undetected. Keep both: the name rule and recovery that marks rows found in
+    segments. Receipts in vault.sqlite decide whether the row transaction committed; no atomicity between
+    plans.sqlite and vault.sqlite is assumed or needed.
+A18 Runs: status is derived (unfinished / done / partial / refused / reverted [with n review items]); revert is a plan
+    with its own run id and receipts, idempotent by key revert:<run>; text by 3-way line merge (a change of the human
+    that overlaps the run's change is a conflict -> kept + item; insertion points touching a changed range do not
+    conflict); rows per field; a move only if the record is still at its destination and the source path is free; a
+    create only if unchanged. row_create revert is not modelled.
+
+======================================================================== 5. STILL UNTESTED
+- Power loss: kills are SIGKILL between system calls. "One write() cannot be split" holds for SIGKILL, not for a power
+  cut; fsync/F_FULLFSYNC ordering of payload, journal, row txn and segment is not verified.
+- Linux (/proc/*/fd and /proc/*/maps) and Windows (sharing modes, mapped sections) holder evidence: READ only. A host
+  with complete evidence is only simulated (test_retention).
+- TOCTOU inside cleanup: a process that opens the custody path between the holder pass and the unlink (the path is
+  engine-private) was not exercised.
+- Real editors and mmap users (Obsidian, VS Code, vim, databases); writers are simulated processes.
+- The absent-at-both-paths window of a verified move (A13), and watchers' reaction to it.
+- Two engines at once: the flock writer lease is not tested with plans, rows and publication together.
+- plans.sqlite and vault.sqlite on different volumes; vault.sqlite under a carrier (R21 location rule).
+- Name-registry and index-cursor publication points (R16 lists them); names.json is read, never written by a plan.
+- Revert: of a revert (redo), across two runs touching the same file, of row_create, of a move the human re-moved
+  (the item path exists in code, untested); the 3-way merge against adversarial or Markdown-structural edits.
+- Custody growth over days, budget pressure on a nearly full volume, custody on a different volume from the vault.
+- Segment format is not R19's wire contract; replication of the outbox is not exercised.
+- What an external SQL reader sees mid-plan is defined (phase B files visible before rows; rows atomic) but not tested
+  with a concurrent reader.
+
+CLEANUP
+All disk images detached (FAT32, exFAT in test_repro; HFS+, FAT32, exFAT in test_mixed_kill; `hdiutil info` shows none
+of ours). /tmp/pk-review4-mutation-* scratch folders removed by the tests; the remaining probe/smoke/log paths were
+removed with `rm` (aliased to trash). No __pycache__ in this folder.

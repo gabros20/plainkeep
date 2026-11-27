@@ -1,0 +1,205 @@
+{
+ "canvas": [
+  {
+   "step": "open-only",
+   "bytes_equal": false,
+   "value_equal": true,
+   "value_equal_except_intended": true,
+   "node_order_before": [
+    "b2",
+    "a1",
+    "g0"
+   ],
+   "node_order_after": [
+    "b2",
+    "a1",
+    "g0"
+   ],
+   "unknown_top_key_kept": true,
+   "unknown_node_key_kept": true,
+   "trailing_newline": false,
+   "indent_before": "  \"n",
+   "indent_after": "\t\"no",
+   "before": "{\n  \"nodes\": [\n    {\n      \"id\": \"b2\",\n      \"type\": \"text\",\n      \"text\": \"second\",\n      \"x\": 400,\n      \"y\": 0,\n      \"width\": 200,\n      \"height\": 60,\n      \"pk_node\": \"kept?\"\n    },\n    {\n      \"id\": \"a1\",\n      \"type\": \"file\",\n      \"file\": \"notes/alpha.md\",\n      \"x\": 0,\n      \"y\": 0,\n      \"width\": 300,\n      \"height\": 200\n    },\n    {\n      \"id\": \"g0\",\n      \"type\": \"group\",\n      \"label\": \"G\",\n      \"x\": -50,\n      \"y\": -50,\n      \"width\": 800,\n      \"height\": 400\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"e1\",\n      \"fromNode\": \"a1\",\n      \"fromSide\": \"right\",\n      \"toNode\": \"b2\",\n      \"toSide\": \"left\"\n    }\n  ],\n  \"pk\": {\n    \"top\": \"unknown top-level key\"\n  }\n}",
+   "after": "{\n\t\"nodes\":[\n\t\t{\"id\":\"b2\",\"type\":\"text\",\"text\":\"second\",\"x\":400,\"y\":0,\"width\":200,\"height\":60,\"pk_node\":\"kept?\"},\n\t\t{\"id\":\"a1\",\"type\":\"file\",\"file\":\"notes/alpha.md\",\"x\":0,\"y\":0,\"width\":300,\"height\":200},\n\t\t{\"id\":\"g0\",\"type\":\"group\",\"label\":\"G\",\"x\":-50,\"y\":-50,\"width\":800,\"height\":400}\n\t],\n\t\"edges\":[\n\t\t{\"id\":\"e1\",\"fromNode\":\"a1\",\"fromSide\":\"right\",\"toNode\":\"b2\",\"toSide\":\"left\"}\n\t],\n\t\"pk\":{\"top\":\"unknown top-level key\"}\n}"
+  },
+  {
+   "step": "move",
+   "bytes_equal": false,
+   "value_equal": false,
+   "value_equal_except_intended": true,
+   "node_order_before": [
+    "b2",
+    "a1",
+    "g0"
+   ],
+   "node_order_after": [
+    "g0",
+    "b2",
+    "a1"
+   ],
+   "unknown_top_key_kept": true,
+   "unknown_node_key_kept": true,
+   "trailing_newline": false,
+   "indent_before": "\t\"no",
+   "indent_after": "\t\"no",
+   "before": "{\n\t\"nodes\":[\n\t\t{\"id\":\"b2\",\"type\":\"text\",\"text\":\"second\",\"x\":400,\"y\":0,\"width\":200,\"height\":60,\"pk_node\":\"kept?\"},\n\t\t{\"id\":\"a1\",\"type\":\"file\",\"file\":\"notes/alpha.md\",\"x\":0,\"y\":0,\"width\":300,\"height\":200},\n\t\t{\"id\":\"g0\",\"type\":\"group\",\"label\":\"G\",\"x\":-50,\"y\":-50,\"width\":800,\"height\":400}\n\t],\n\t\"edges\":[\n\t\t{\"id\":\"e1\",\"fromNode\":\"a1\",\"fromSide\":\"right\",\"toNode\":\"b2\",\"toSide\":\"left\"}\n\t],\n\t\"pk\":{\"top\":\"unknown top-level key\"}\n}",
+   "after": "{\n\t\"nodes\":[\n\t\t{\"id\":\"g0\",\"type\":\"group\",\"x\":-50,\"y\":-50,\"width\":800,\"height\":400,\"label\":\"G\"},\n\t\t{\"id\":\"b2\",\"type\":\"text\",\"text\":\"second\",\"pk_node\":\"kept?\",\"x\":400,\"y\":0,\"width\":200,\"height\":60},\n\t\t{\"id\":\"a1\",\"type\":\"file\",\"file\":\"notes/alpha.md\",\"x\":40,\"y\":20,\"width\":300,\"height\":200}\n\t],\n\t\"edges\":[\n\t\t{\"id\":\"e1\",\"fromNode\":\"a1\",\"fromSide\":\"right\",\"toNode\":\"b2\",\"toSide\":\"left\"}\n\t],\n\t\"pk\":{\"top\":\"unknown top-level key\"}\n}"
+  },
+  {
+   "step": "edit-text",
+   "bytes_equal": false,
+   "value_equal": false,
+   "value_equal_except_intended": true,
+   "node_order_before": [
+    "g0",
+    "b2",
+    "a1"
+   ],
+   "node_order_after": [
+    "g0",
+    "b2",
+    "a1"
+   ],
+   "unknown_top_key_kept": true,
+   "unknown_node_key_kept": true,
+   "trailing_newline": false,
+   "indent_before": "\t\"no",
+   "indent_after": "\t\"no",
+   "before": "{\n\t\"nodes\":[\n\t\t{\"id\":\"g0\",\"type\":\"group\",\"x\":-50,\"y\":-50,\"width\":800,\"height\":400,\"label\":\"G\"},\n\t\t{\"id\":\"b2\",\"type\":\"text\",\"text\":\"second\",\"pk_node\":\"kept?\",\"x\":400,\"y\":0,\"width\":200,\"height\":60},\n\t\t{\"id\":\"a1\",\"type\":\"file\",\"file\":\"notes/alpha.md\",\"x\":40,\"y\":20,\"width\":300,\"height\":200}\n\t],\n\t\"edges\":[\n\t\t{\"id\":\"e1\",\"fromNode\":\"a1\",\"fromSide\":\"right\",\"toNode\":\"b2\",\"toSide\":\"left\"}\n\t],\n\t\"pk\":{\"top\":\"unknown top-level key\"}\n}",
+   "after": "{\n\t\"nodes\":[\n\t\t{\"id\":\"g0\",\"type\":\"group\",\"x\":-50,\"y\":-50,\"width\":800,\"height\":400,\"label\":\"G\"},\n\t\t{\"id\":\"b2\",\"type\":\"text\",\"text\":\"second, edited\",\"pk_node\":\"kept?\",\"x\":400,\"y\":0,\"width\":200,\"height\":60},\n\t\t{\"id\":\"a1\",\"type\":\"file\",\"file\":\"notes/alpha.md\",\"x\":40,\"y\":20,\"width\":300,\"height\":200}\n\t],\n\t\"edges\":[\n\t\t{\"id\":\"e1\",\"fromNode\":\"a1\",\"fromSide\":\"right\",\"toNode\":\"b2\",\"toSide\":\"left\"}\n\t],\n\t\"pk\":{\"top\":\"unknown top-level key\"}\n}",
+   "text_node_after": [
+    {
+     "id": "b2",
+     "type": "text",
+     "text": "second, edited",
+     "pk_node": "kept?",
+     "x": 400,
+     "y": 0,
+     "width": 200,
+     "height": 60
+    }
+   ]
+  }
+ ],
+ "excalidraw": [
+  {
+   "i": 1,
+   "how": "obsidian-inline-title",
+   "path": "rename/t01/draw-01.excalidraw.md",
+   "new_name": "target-01-renamed",
+   "old_name": "target-01",
+   "view_type": "empty",
+   "text_elements_section": "see [[target-01-renamed]] ^ip3g7bQF",
+   "scene_text": [
+    {
+     "text": "see target-01-renamed",
+     "rawText": "see [[target-01-renamed]]",
+     "originalText": "see target-01-renamed",
+     "link": null
+    }
+   ],
+   "err": null,
+   "compressed": true,
+   "text_elements_has_new": true,
+   "scene_has_new": true,
+   "scene_has_old_only": false
+  },
+  {
+   "i": 2,
+   "how": "obsidian-inline-title",
+   "path": "rename/t02/draw-02.excalidraw.md",
+   "new_name": "target-02-renamed",
+   "old_name": "target-02",
+   "view_type": "empty",
+   "text_elements_section": "see [[target-02-renamed]] ^brVO6lhw",
+   "scene_text": [
+    {
+     "text": "see target-02-renamed",
+     "rawText": "see [[target-02-renamed]]",
+     "originalText": "see target-02-renamed",
+     "link": null
+    }
+   ],
+   "err": null,
+   "compressed": true,
+   "text_elements_has_new": true,
+   "scene_has_new": true,
+   "scene_has_old_only": false
+  },
+  {
+   "i": 3,
+   "how": "obsidian-fileManager.renameFile",
+   "path": "rename/t03/draw-03.excalidraw.md",
+   "new_name": "target-03-renamed",
+   "old_name": "target-03",
+   "view_type": "empty",
+   "text_elements_section": "see [[target-03-renamed]] ^GG26Dmzn",
+   "scene_text": [
+    {
+     "text": "see target-03-renamed",
+     "rawText": "see [[target-03-renamed]]",
+     "originalText": "see target-03-renamed",
+     "link": null
+    }
+   ],
+   "err": null,
+   "compressed": true,
+   "text_elements_has_new": true,
+   "scene_has_new": true,
+   "scene_has_old_only": false
+  },
+  {
+   "i": 7,
+   "how": "plainkeep-pkRename-via-vault",
+   "path": "rename/t07/draw-07.excalidraw.md",
+   "new_name": "target-07-renamed",
+   "old_name": "target-07",
+   "view_type": "empty",
+   "text_elements_section": "see [[target-07-renamed]] ^VuTfRtgX",
+   "scene_text": [
+    {
+     "text": "see target-07-renamed",
+     "rawText": "see [[target-07-renamed]]",
+     "originalText": "see target-07-renamed",
+     "link": null
+    }
+   ],
+   "err": null,
+   "compressed": true,
+   "text_elements_has_new": true,
+   "scene_has_new": true,
+   "scene_has_old_only": false
+  },
+  {
+   "i": 11,
+   "how": "plainkeep-pkRename-via-fileManager",
+   "path": "rename/t11/draw-11.excalidraw.md",
+   "new_name": "target-11-renamed",
+   "old_name": "target-11",
+   "view_type": "empty",
+   "text_elements_section": "see [[target-11-renamed]] ^bSSJ4zO9",
+   "scene_text": [
+    {
+     "text": "see target-11-renamed",
+     "rawText": "see [[target-11-renamed]]",
+     "originalText": "see target-11-renamed",
+     "link": null
+    }
+   ],
+   "err": null,
+   "compressed": true,
+   "text_elements_has_new": true,
+   "scene_has_new": true,
+   "scene_has_old_only": false
+  }
+ ],
+ "proposals": [
+  ".plainkeep/proposals/1795809024093-rename-target-01-renamed.json",
+  ".plainkeep/proposals/1795809028243-rename-target-02-renamed.json",
+  ".plainkeep/proposals/1795809031842-rename-target-03-renamed.json",
+  ".plainkeep/proposals/1795809035431-rename-target-04-renamed.json",
+  ".plainkeep/proposals/1795809039025-rename-target-05-renamed.json",
+  ".plainkeep/proposals/1795809042615-rename-target-06-renamed.json"
+ ]
+}

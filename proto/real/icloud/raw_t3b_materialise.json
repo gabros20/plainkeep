@@ -1,0 +1,141 @@
+[
+  {
+    "round": 0,
+    "file": "small.md",
+    "evict_ok": true,
+    "read_off": "EDEADLK",
+    "materialise_ms": 1028.9,
+    "nbytes": 160,
+    "evict_changes": [
+      "ctime"
+    ],
+    "materialise_changes": [
+      "ctime"
+    ]
+  },
+  {
+    "round": 0,
+    "file": "big.bin",
+    "evict_ok": true,
+    "read_off": "EDEADLK",
+    "materialise_ms": 993.6,
+    "nbytes": 1048576,
+    "evict_changes": [],
+    "materialise_changes": [
+      "mtime",
+      "ctime"
+    ]
+  },
+  {
+    "round": 1,
+    "file": "small.md",
+    "evict_ok": true,
+    "read_off": "EDEADLK",
+    "materialise_ms": 943.3,
+    "nbytes": 160,
+    "evict_changes": [
+      "ctime"
+    ],
+    "materialise_changes": [
+      "ctime"
+    ]
+  },
+  {
+    "round": 1,
+    "file": "big.bin",
+    "evict_ok": true,
+    "read_off": "EDEADLK",
+    "materialise_ms": 973.7,
+    "nbytes": 1048576,
+    "evict_changes": [
+      "ctime"
+    ],
+    "materialise_changes": [
+      "ctime"
+    ]
+  },
+  {
+    "round": 2,
+    "file": "small.md",
+    "evict_ok": true,
+    "read_off": "EDEADLK",
+    "materialise_ms": 928.7,
+    "nbytes": 160,
+    "evict_changes": [
+      "ctime"
+    ],
+    "materialise_changes": [
+      "ctime"
+    ]
+  },
+  {
+    "round": 2,
+    "file": "big.bin",
+    "evict_ok": true,
+    "read_off": "EDEADLK",
+    "materialise_ms": 969.1,
+    "nbytes": 1048576,
+    "evict_changes": [
+      "ctime"
+    ],
+    "materialise_changes": [
+      "ctime"
+    ]
+  },
+  {
+    "round": 3,
+    "file": "small.md",
+    "evict_ok": true,
+    "read_off": "EDEADLK",
+    "materialise_ms": 962.7,
+    "nbytes": 160,
+    "evict_changes": [
+      "ctime"
+    ],
+    "materialise_changes": [
+      "ctime"
+    ]
+  },
+  {
+    "round": 3,
+    "file": "big.bin",
+    "evict_ok": true,
+    "read_off": "EDEADLK",
+    "materialise_ms": 979.0,
+    "nbytes": 1048576,
+    "evict_changes": [
+      "ctime"
+    ],
+    "materialise_changes": [
+      "ctime"
+    ]
+  },
+  {
+    "round": 4,
+    "file": "small.md",
+    "evict_ok": true,
+    "read_off": "EDEADLK",
+    "materialise_ms": 629.4,
+    "nbytes": 160,
+    "evict_changes": [
+      "ctime"
+    ],
+    "materialise_changes": [
+      "ctime"
+    ]
+  },
+  {
+    "round": 4,
+    "file": "big.bin",
+    "evict_ok": true,
+    "read_off": "EDEADLK",
+    "materialise_ms": 983.7,
+    "nbytes": 1048576,
+    "evict_changes": [
+      "ctime"
+    ],
+    "materialise_changes": [
+      "ctime"
+    ]
+  }
+]

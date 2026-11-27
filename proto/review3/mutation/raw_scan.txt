@@ -1,0 +1,10 @@
+== R11: 100,000 Markdown files (~170 bytes each) in 200 folders, APFS, Python 3.12.0 ==
+   build: 6.5 s
+   full signature scan (scandir + lstat): first 290 ms, median of 3 259 ms, 100,000 files
+   warm rescan + diff: median 265 ms, changes found 0
+   content scan (read + sha256 every file): median 2085 ms
+   dirty-queue catch-up of 1,000 changed files (lstat + read + sha256 + id): median 19 ms
+   the same kind of catch-up by full rescan + diff (500 changed): median 272 ms
+   peak RSS of this process: 158 MB (inventory + hashes of 100,000 files in Python dicts)
+   cleanup 4.9 s
+== test_scan done (19 s) ==

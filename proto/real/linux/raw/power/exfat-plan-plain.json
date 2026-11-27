@@ -1,0 +1,3769 @@
+{
+ "fail_kinds": {
+  "pk_report in ['notes/report.md', 'archive/report-2026.md']": 1,
+  "plan not in the journal but files changed": 9,
+  "recover crashed": 59
+ },
+ "failures": 69,
+ "first_failures": [
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 148,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: ecute(\"UPDATE plans SET state=?, steps=?, details=? WHERE id=?\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   (plan[\"state\"], json.dumps(plan[\"steps\"]), json.dumps(plan.get(\"details\")), plan[\"id\"]))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 149,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: ecute(\"UPDATE plans SET state=?, steps=?, details=? WHERE id=?\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   (plan[\"state\"], json.dumps(plan[\"steps\"]), json.dumps(plan.get(\"details\")), plan[\"id\"]))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 151,
+   "dropped": 0,
+   "errs": [
+    "pk_report in ['notes/report.md', 'archive/report-2026.md']",
+    "state partial {'mv': ['contested', 'destination-exists'], 'rw-index': ['suspended', None], 'r1': ['suspended', None], 'r2': ['applied', None], 'sum': ['suspended', None], 'rm': ['applied', None]} []"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 157,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: ecute(\"UPDATE plans SET state=?, steps=?, details=? WHERE id=?\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   (plan[\"state\"], json.dumps(plan[\"steps\"]), json.dumps(plan.get(\"details\")), plan[\"id\"]))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 162,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 225, in __init__\n    self.j.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 168,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 225, in __init__\n    self.j.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "state_kind": "prefix"
+  }
+ ],
+ "fs": "exfat",
+ "fsck_failures": 44,
+ "log": {
+  "bytes": 293888,
+  "flushes": 38,
+  "fua": 0,
+  "marks": [
+   "start",
+   "ack",
+   "rows-committed",
+   "plan-finished",
+   "outbox-marked",
+   "returned"
+  ],
+  "workload_secs": 0.39,
+  "writes": 149
+ },
+ "outcomes": {
+  "done": 192,
+  "fail": 10,
+  "not-journaled": 26,
+  "recover-crash": 59
+ },
+ "results": [
+  {
+   "acked": [],
+   "cut": 114,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 118,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 120,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 124,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 126,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 130,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 135,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 139,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 145,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 153,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 155,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 159,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 165,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 171,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 175,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 179,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 184,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 193,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 199,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 204,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 208,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 213,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 221,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 227,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 233,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 240,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 245,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 249,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 257,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 263,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 268,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack",
+    "plan-finished",
+    "rows-committed"
+   ],
+   "cut": 273,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack",
+    "plan-finished",
+    "rows-committed"
+   ],
+   "cut": 276,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack",
+    "plan-finished",
+    "rows-committed"
+   ],
+   "cut": 282,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 285,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 291,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 294,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 298,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 107,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 108,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 109,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 110,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 111,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 112,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 113,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 115,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 116,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 117,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 119,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 121,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 122,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 123,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 125,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 127,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 128,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 129,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 132,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 133,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 134,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 136,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 137,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 138,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 140,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 141,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 142,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 143,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 144,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 146,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 147,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /v/notes/index.md: cluster 0x64 is marked as free at 0x205000. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash0.img: corrupted. directories 13, files 12\n/root/rec/power/exfat-plan-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 148,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: ecute(\"UPDATE plans SET state=?, steps=?, details=? WHERE id=?\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   (plan[\"state\"], json.dumps(plan[\"steps\"]), json.dumps(plan.get(\"details\")), plan[\"id\"]))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 149,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: ecute(\"UPDATE plans SET state=?, steps=?, details=? WHERE id=?\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   (plan[\"state\"], json.dumps(plan[\"steps\"]), json.dumps(plan.get(\"details\")), plan[\"id\"]))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 150,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 151,
+   "dropped": 0,
+   "errs": [
+    "pk_report in ['notes/report.md', 'archive/report-2026.md']",
+    "state partial {'mv': ['contested', 'destination-exists'], 'rw-index': ['suspended', None], 'r1': ['suspended', None], 'r2': ['applied', None], 'sum': ['suspended', None], 'rm': ['applied', None]} []"
+   ],
+   "files": 3,
+   "fsck": "1.3.2\nERROR: /v/archive/report-2026.md: cluster is already allocated for the other file. truncated to 0 bytes at 0x261000. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash1.img: corrupted. directories 13, files 10\n/root/rec/power/exfat-plan-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "state": "partial",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 152,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 154,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 156,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 157,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: ecute(\"UPDATE plans SET state=?, steps=?, details=? WHERE id=?\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   (plan[\"state\"], json.dumps(plan[\"steps\"]), json.dumps(plan.get(\"details\")), plan[\"id\"]))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "te (y/N)? n\nERROR: /v/.plainkeep/engine/custody/pd6fd55fec7/rw-index.pkc.json: cluster 0x68 is marked as free at 0x25f160. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash2.img: corrupted. directories 13, files 11\n/root/rec/power/exfat-plan-plain/crash2.img: files corrupted 2, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 158,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 160,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 161,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 162,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 225, in __init__\n    self.j.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "gs version : 1.3.2\nERROR: /v/.plainkeep/engine/plans.sqlite-wal: broken cluster chain. truncate to 4096 bytes at 0x20a1e0. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash0.img: corrupted. directories 13, files 11\n/root/rec/power/exfat-plan-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 163,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 164,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 166,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 167,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 168,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 225, in __init__\n    self.j.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "n : 1.3.2\nERROR: /v/.plainkeep/engine/plans.sqlite-wal: less clusters are allocated. truncates to 28672 bytes at 0x20a1e0. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash2.img: corrupted. directories 13, files 11\n/root/rec/power/exfat-plan-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 169,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: ecute(\"UPDATE plans SET state=?, steps=?, details=? WHERE id=?\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   (plan[\"state\"], json.dumps(plan[\"steps\"]), json.dumps(plan.get(\"details\")), plan[\"id\"]))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 170,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 172,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 173,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /v/notes/index.md: cluster 0x6b is marked as free at 0x205000. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash0.img: corrupted. directories 13, files 12\n/root/rec/power/exfat-plan-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 174,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 176,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 177,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 178,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 180,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 181,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "fsck": "ine/custody/pd6fd55fec7/rw-index-ra603: cluster is already allocated for the other file. truncated to 0 bytes at 0x25f260. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash0.img: corrupted. directories 13, files 14\n/root/rec/power/exfat-plan-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 182,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "fsck": "ine/custody/pd6fd55fec7/rw-index-r1557: cluster is already allocated for the other file. truncated to 0 bytes at 0x25f260. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash1.img: corrupted. directories 13, files 14\n/root/rec/power/exfat-plan-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 183,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 185,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 186,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: ver\n    m = self.load_meta(op, key)\n  File \"/root/pk/lx/custody8.py\", line 398, in load_meta\n    return json.load(f)\n           ~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 298, in load\n    return loads(fp.read(),\n                 ~~~~~~~^^\n  File \"<frozen codecs>\", line 325, in decode\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0x93 in position 188: invalid start byte\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 187,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: ver\n    m = self.load_meta(op, key)\n  File \"/root/pk/lx/custody8.py\", line 398, in load_meta\n    return json.load(f)\n           ~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 298, in load\n    return loads(fp.read(),\n                 ~~~~~~~^^\n  File \"<frozen codecs>\", line 325, in decode\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0x93 in position 188: invalid start byte\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 188,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 221, in __init__\n    self.db.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "xfatprogs version : 1.3.2\nERROR: /v/.plainkeep/vault.sqlite-wal: broken cluster chain. truncate to 4096 bytes at 0x209120. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash0.img: corrupted. directories 13, files 14\n/root/rec/power/exfat-plan-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 189,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 221, in __init__\n    self.db.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "xfatprogs version : 1.3.2\nERROR: /v/.plainkeep/vault.sqlite-wal: broken cluster chain. truncate to 4096 bytes at 0x209120. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash1.img: corrupted. directories 13, files 12\n/root/rec/power/exfat-plan-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 190,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 191,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 192,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 194,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 195,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 196,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 225, in __init__\n    self.j.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "n : 1.3.2\nERROR: /v/.plainkeep/engine/plans.sqlite-wal: less clusters are allocated. truncates to 32768 bytes at 0x20a1e0. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash1.img: corrupted. directories 13, files 13\n/root/rec/power/exfat-plan-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 197,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: ecute(\"UPDATE plans SET state=?, steps=?, details=? WHERE id=?\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   (plan[\"state\"], json.dumps(plan[\"steps\"]), json.dumps(plan.get(\"details\")), plan[\"id\"]))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 198,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 200,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 201,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 225, in __init__\n    self.j.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "n : 1.3.2\nERROR: /v/.plainkeep/engine/plans.sqlite-wal: less clusters are allocated. truncates to 36864 bytes at 0x20a1e0. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash2.img: corrupted. directories 13, files 13\n/root/rec/power/exfat-plan-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 202,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: ecute(\"UPDATE plans SET state=?, steps=?, details=? WHERE id=?\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   (plan[\"state\"], json.dumps(plan[\"steps\"]), json.dumps(plan.get(\"details\")), plan[\"id\"]))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 203,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 205,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 206,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 207,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 209,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 210,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /v/.plainkeep/engine/custody/pd6fd55fec7/rm: cluster 0xa is marked as free at 0x25f1e0. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash0.img: corrupted. directories 13, files 12\n/root/rec/power/exfat-plan-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 211,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /v/.plainkeep/engine/custody/pd6fd55fec7/rm: cluster 0xa is marked as free at 0x25f1e0. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash1.img: corrupted. directories 13, files 12\n/root/rec/power/exfat-plan-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 212,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 214,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 215,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: ~~~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 345, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 216,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: ~~~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 345, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 217,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 221, in __init__\n    self.db.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/vault.sqlite-wal: less clusters are allocated. truncates to 45056 bytes at 0x209120. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash1.img: corrupted. directories 13, files 15\n/root/rec/power/exfat-plan-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 218,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 221, in __init__\n    self.db.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/vault.sqlite-wal: less clusters are allocated. truncates to 45056 bytes at 0x209120. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash0.img: corrupted. directories 13, files 14\n/root/rec/power/exfat-plan-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 219,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 220,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 222,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 223,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 224,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 225, in __init__\n    self.j.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "n : 1.3.2\nERROR: /v/.plainkeep/engine/plans.sqlite-wal: less clusters are allocated. truncates to 40960 bytes at 0x20a1e0. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash1.img: corrupted. directories 13, files 14\n/root/rec/power/exfat-plan-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 225,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: ecute(\"UPDATE plans SET state=?, steps=?, details=? WHERE id=?\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   (plan[\"state\"], json.dumps(plan[\"steps\"]), json.dumps(plan.get(\"details\")), plan[\"id\"]))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 226,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 228,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 229,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 230,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 221, in __init__\n    self.db.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/vault.sqlite-wal: less clusters are allocated. truncates to 65536 bytes at 0x209120. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash2.img: corrupted. directories 13, files 14\n/root/rec/power/exfat-plan-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 231,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 232,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 235,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 236,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 237,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 225, in __init__\n    self.j.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "n : 1.3.2\nERROR: /v/.plainkeep/engine/plans.sqlite-wal: less clusters are allocated. truncates to 45056 bytes at 0x20a1e0. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash2.img: corrupted. directories 13, files 14\n/root/rec/power/exfat-plan-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 238,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: ecute(\"UPDATE plans SET state=?, steps=?, details=? WHERE id=?\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   (plan[\"state\"], json.dumps(plan[\"steps\"]), json.dumps(plan.get(\"details\")), plan[\"id\"]))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 239,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 241,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 242,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 225, in __init__\n    self.j.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "n : 1.3.2\nERROR: /v/.plainkeep/engine/plans.sqlite-wal: less clusters are allocated. truncates to 49152 bytes at 0x20a1e0. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash0.img: corrupted. directories 13, files 14\n/root/rec/power/exfat-plan-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 243,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: ecute(\"UPDATE plans SET state=?, steps=?, details=? WHERE id=?\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   (plan[\"state\"], json.dumps(plan[\"steps\"]), json.dumps(plan.get(\"details\")), plan[\"id\"]))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 244,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 246,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 247,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 248,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 250,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 251,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 252,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 221, in __init__\n    self.db.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/vault.sqlite-wal: less clusters are allocated. truncates to 90112 bytes at 0x209120. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash1.img: corrupted. directories 13, files 15\n/root/rec/power/exfat-plan-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 253,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 221, in __init__\n    self.db.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/vault.sqlite-wal: less clusters are allocated. truncates to 90112 bytes at 0x209120. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash2.img: corrupted. directories 13, files 14\n/root/rec/power/exfat-plan-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 254,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 255,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 256,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 258,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 259,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 260,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 225, in __init__\n    self.j.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "n : 1.3.2\nERROR: /v/.plainkeep/engine/plans.sqlite-wal: less clusters are allocated. truncates to 53248 bytes at 0x20a1e0. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash0.img: corrupted. directories 13, files 15\n/root/rec/power/exfat-plan-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 261,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: ecute(\"UPDATE plans SET state=?, steps=?, details=? WHERE id=?\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   (plan[\"state\"], json.dumps(plan[\"steps\"]), json.dumps(plan.get(\"details\")), plan[\"id\"]))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 262,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 264,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 265,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 225, in __init__\n    self.j.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "n : 1.3.2\nERROR: /v/.plainkeep/engine/plans.sqlite-wal: less clusters are allocated. truncates to 57344 bytes at 0x20a1e0. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash2.img: corrupted. directories 13, files 15\n/root/rec/power/exfat-plan-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 266,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 267,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "plan-finished",
+    "rows-committed"
+   ],
+   "cut": 270,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "plan-finished",
+    "rows-committed"
+   ],
+   "cut": 271,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "plan-finished",
+    "rows-committed"
+   ],
+   "cut": 272,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "plan-finished",
+    "rows-committed"
+   ],
+   "cut": 274,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "plan-finished",
+    "rows-committed"
+   ],
+   "cut": 275,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "plan-finished",
+    "rows-committed"
+   ],
+   "cut": 277,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "plan-finished",
+    "rows-committed"
+   ],
+   "cut": 278,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "plan-finished",
+    "rows-committed"
+   ],
+   "cut": 279,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 221, in __init__\n    self.db.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "version : 1.3.2\nERROR: /v/.plainkeep/vault.sqlite-wal: less clusters are allocated. truncates to 110592 bytes at 0x209120. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash2.img: corrupted. directories 13, files 16\n/root/rec/power/exfat-plan-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "plan-finished",
+    "rows-committed"
+   ],
+   "cut": 280,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "plan-finished",
+    "rows-committed"
+   ],
+   "cut": 281,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 286,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 287,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 288,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 289,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 290,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 292,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 293,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 295,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 296,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 297,
+   "dropped": 0,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 110,
+   "dropped": 8,
+   "errs": [
+    "plan not in the journal but files changed",
+    "None in ['notes/report.md', 'notes/old.md']",
+    "row pk_tx1 references notes/report.md, which holds None",
+    "state refused {'mv': ['pending', None], 'rw-index': ['pending', None], 'r1': ['pending', None], 'r2': ['pending', None], 'sum': ['pending', None], 'rm': ['pending', None]} None",
+    "original bytes of notes/old.md lost",
+    "original bytes of notes/report.md lost",
+    "HALF FILE notes/report.md (f5a5fd42)",
+    "HALF FILE notes/old.md (11e431c2)"
+   ],
+   "files": 3,
+   "kind": "fail",
+   "state": "refused",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "plan-finished",
+    "rows-committed"
+   ],
+   "cut": 280,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: \n    eng.recover()\n    ~~~~~~~~~~~^^\n  File \"/root/pk/lx/plan8.py\", line 863, in recover\n    self.publish()\n    ~~~~~~~~~~~~^^\n  File \"/root/pk/lx/plan8.py\", line 806, in publish\n    self._recover_segments()\n    ~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/root/pk/lx/plan8.py\", line 845, in _recover_segments\n    self.db.execute(\"COMMIT\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 192,
+   "dropped": 6,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 221, in __init__\n    self.db.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "xfatprogs version : 1.3.2\nERROR: /v/.plainkeep/vault.sqlite-wal: broken cluster chain. truncate to 4096 bytes at 0x209120. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash1.img: corrupted. directories 13, files 12\n/root/rec/power/exfat-plan-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 150,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 256,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: x/plan8.py\", line 460, in _run\n    self._file_step(plan, s, by)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/root/pk/lx/plan8.py\", line 510, in _file_step\n    self._receipt(plan, s, s.get(\"res\") or {})\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/pk/lx/plan8.py\", line 657, in _receipt\n    self.db.execute(\"COMMIT\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "plan-finished",
+    "rows-committed"
+   ],
+   "cut": 272,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 229,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 188,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 221, in __init__\n    self.db.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "xfatprogs version : 1.3.2\nERROR: /v/.plainkeep/vault.sqlite-wal: broken cluster chain. truncate to 4096 bytes at 0x209120. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash1.img: corrupted. directories 13, files 14\n/root/rec/power/exfat-plan-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 112,
+   "dropped": 5,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 133,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 202,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: ecute(\"UPDATE plans SET state=?, steps=?, details=? WHERE id=?\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   (plan[\"state\"], json.dumps(plan[\"steps\"]), json.dumps(plan.get(\"details\")), plan[\"id\"]))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 190,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 129,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 149,
+   "dropped": 3,
+   "errs": [],
+   "files": 3,
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /v/notes/index.md: cluster 0x64 is marked as free at 0x205000. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash0.img: corrupted. directories 13, files 12\n/root/rec/power/exfat-plan-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 252,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 266,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: ecute(\"UPDATE plans SET state=?, steps=?, details=? WHERE id=?\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   (plan[\"state\"], json.dumps(plan[\"steps\"]), json.dumps(plan.get(\"details\")), plan[\"id\"]))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 178,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 170,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 225, in __init__\n    self.j.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "n : 1.3.2\nERROR: /v/.plainkeep/engine/plans.sqlite-wal: less clusters are allocated. truncates to 28672 bytes at 0x20a1e0. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash2.img: corrupted. directories 13, files 11\n/root/rec/power/exfat-plan-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 202,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 236,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 141,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 158,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: ecute(\"UPDATE plans SET state=?, steps=?, details=? WHERE id=?\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   (plan[\"state\"], json.dumps(plan[\"steps\"]), json.dumps(plan.get(\"details\")), plan[\"id\"]))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "te (y/N)? n\nERROR: /v/.plainkeep/engine/custody/pd6fd55fec7/rw-index.pkc.json: cluster 0x68 is marked as free at 0x25f160. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash0.img: corrupted. directories 13, files 11\n/root/rec/power/exfat-plan-plain/crash0.img: files corrupted 2, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 259,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 266,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: ecute(\"UPDATE plans SET state=?, steps=?, details=? WHERE id=?\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   (plan[\"state\"], json.dumps(plan[\"steps\"]), json.dumps(plan.get(\"details\")), plan[\"id\"]))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 244,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: ecute(\"UPDATE plans SET state=?, steps=?, details=? WHERE id=?\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   (plan[\"state\"], json.dumps(plan[\"steps\"]), json.dumps(plan.get(\"details\")), plan[\"id\"]))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 255,
+   "dropped": 5,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 167,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 108,
+   "dropped": 6,
+   "errs": [
+    "plan not in the journal but files changed",
+    "original bytes of notes/old.md lost"
+   ],
+   "files": 3,
+   "kind": "fail",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 169,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: ecute(\"UPDATE plans SET state=?, steps=?, details=? WHERE id=?\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   (plan[\"state\"], json.dumps(plan[\"steps\"]), json.dumps(plan.get(\"details\")), plan[\"id\"]))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 247,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 166,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 183,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 173,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 123,
+   "dropped": 3,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 222,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 206,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 197,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: ecute(\"UPDATE plans SET state=?, steps=?, details=? WHERE id=?\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   (plan[\"state\"], json.dumps(plan[\"steps\"]), json.dumps(plan.get(\"details\")), plan[\"id\"]))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 108,
+   "dropped": 4,
+   "errs": [
+    "plan not in the journal but files changed",
+    "row pk_tx1 references notes/report.md, which holds None",
+    "state refused {'mv': ['pending', None], 'rw-index': ['pending', None], 'r1': ['pending', None], 'r2': ['pending', None], 'sum': ['pending', None], 'rm': ['pending', None]} None",
+    "original bytes of notes/report.md lost",
+    "HALF FILE notes/report.md (f5a5fd42)"
+   ],
+   "files": 3,
+   "kind": "fail",
+   "state": "refused",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 217,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 221, in __init__\n    self.db.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/vault.sqlite-wal: less clusters are allocated. truncates to 45056 bytes at 0x209120. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash2.img: corrupted. directories 13, files 15\n/root/rec/power/exfat-plan-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 198,
+   "dropped": 3,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 181,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 186,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 235,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 253,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 189,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 221, in __init__\n    self.db.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "xfatprogs version : 1.3.2\nERROR: /v/.plainkeep/vault.sqlite-wal: broken cluster chain. truncate to 4096 bytes at 0x209120. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash1.img: corrupted. directories 13, files 12\n/root/rec/power/exfat-plan-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 190,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: ver\n    m = self.load_meta(op, key)\n  File \"/root/pk/lx/custody8.py\", line 398, in load_meta\n    return json.load(f)\n           ~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 298, in load\n    return loads(fp.read(),\n                 ~~~~~~~^^\n  File \"<frozen codecs>\", line 325, in decode\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0x93 in position 188: invalid start byte\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 230,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 221, in __init__\n    self.db.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/vault.sqlite-wal: less clusters are allocated. truncates to 65536 bytes at 0x209120. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash2.img: corrupted. directories 13, files 14\n/root/rec/power/exfat-plan-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 196,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 144,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/pk/lx/custody8.py\", line 391, in _meta\n    os.makedirs(os.path.dirname(self.held(op, key)), exist_ok=True)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen os>\", line 236, in makedirs\nOSError: [Errno 5] Input/output error: '/root/rec/power/exfat-plan-plain/rmnt2/v/.plainkeep/engine/custody/pd6fd55fec7'\n"
+   ],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /v/.plainkeep/engine/custody/pd6fd55fec7: cluster 0x61 is marked as free at 0x20b000. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash2.img: corrupted. directories 11, files 8\n/root/rec/power/exfat-plan-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 296,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 151,
+   "dropped": 6,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 143,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 133,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 246,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 125,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 236,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 178,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 232,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: x/plan8.py\", line 460, in _run\n    self._file_step(plan, s, by)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/root/pk/lx/plan8.py\", line 510, in _file_step\n    self._receipt(plan, s, s.get(\"res\") or {})\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/pk/lx/plan8.py\", line 657, in _receipt\n    self.db.execute(\"COMMIT\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "plan-finished",
+    "rows-committed"
+   ],
+   "cut": 280,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 113,
+   "dropped": 10,
+   "errs": [
+    "plan not in the journal but files changed",
+    "None in ['notes/report.md', 'notes/index.md', 'notes/old.md']",
+    "row pk_tx1 references notes/report.md, which holds None",
+    "state refused {'mv': ['pending', None], 'rw-index': ['pending', None], 'r1': ['pending', None], 'r2': ['pending', None], 'sum': ['pending', None], 'rm': ['pending', None]} None",
+    "original bytes of notes/old.md lost",
+    "original bytes of notes/index.md lost",
+    "original bytes of notes/report.md lost",
+    "HALF FILE notes/report.md (e3b0c442)",
+    "HALF FILE notes/index.md (e3b0c442)",
+    "HALF FILE notes/old.md (e3b0c442)"
+   ],
+   "files": 3,
+   "kind": "fail",
+   "state": "refused",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 238,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 225, in __init__\n    self.j.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "n : 1.3.2\nERROR: /v/.plainkeep/engine/plans.sqlite-wal: less clusters are allocated. truncates to 45056 bytes at 0x20a1e0. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash1.img: corrupted. directories 13, files 14\n/root/rec/power/exfat-plan-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 186,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 286,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 176,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 255,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 185,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 218,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 221, in __init__\n    self.db.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/vault.sqlite-wal: less clusters are allocated. truncates to 45056 bytes at 0x209120. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash1.img: corrupted. directories 13, files 15\n/root/rec/power/exfat-plan-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 108,
+   "dropped": 6,
+   "errs": [
+    "plan not in the journal but files changed",
+    "None in ['notes/report.md', 'notes/index.md', 'notes/old.md']",
+    "row pk_tx1 references notes/report.md, which holds None",
+    "state refused {'mv': ['pending', None], 'rw-index': ['pending', None], 'r1': ['pending', None], 'r2': ['pending', None], 'sum': ['pending', None], 'rm': ['pending', None]} None",
+    "original bytes of notes/old.md lost",
+    "original bytes of notes/index.md lost",
+    "original bytes of notes/report.md lost",
+    "HALF FILE notes/report.md (e3b0c442)",
+    "HALF FILE notes/index.md (e3b0c442)",
+    "HALF FILE notes/old.md (e3b0c442)"
+   ],
+   "files": 3,
+   "kind": "fail",
+   "state": "refused",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 289,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 162,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 225, in __init__\n    self.j.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "gs version : 1.3.2\nERROR: /v/.plainkeep/engine/plans.sqlite-wal: broken cluster chain. truncate to 4096 bytes at 0x20a1e0. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash1.img: corrupted. directories 13, files 11\n/root/rec/power/exfat-plan-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 292,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 143,
+   "dropped": 3,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 236,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 293,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 223,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 192,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: ver\n    m = self.load_meta(op, key)\n  File \"/root/pk/lx/custody8.py\", line 398, in load_meta\n    return json.load(f)\n           ~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 298, in load\n    return loads(fp.read(),\n                 ~~~~~~~^^\n  File \"<frozen codecs>\", line 325, in decode\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0x93 in position 188: invalid start byte\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 163,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 295,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "plan-finished",
+    "rows-committed"
+   ],
+   "cut": 278,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 197,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 225, in __init__\n    self.j.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "n : 1.3.2\nERROR: /v/.plainkeep/engine/plans.sqlite-wal: less clusters are allocated. truncates to 32768 bytes at 0x20a1e0. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash0.img: corrupted. directories 13, files 13\n/root/rec/power/exfat-plan-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "plan-finished",
+    "rows-committed"
+   ],
+   "cut": 272,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 136,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 258,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "outbox-marked",
+    "plan-finished",
+    "returned",
+    "rows-committed"
+   ],
+   "cut": 287,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 132,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 231,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 221, in __init__\n    self.db.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/vault.sqlite-wal: less clusters are allocated. truncates to 65536 bytes at 0x209120. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash2.img: corrupted. directories 13, files 14\n/root/rec/power/exfat-plan-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 180,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 119,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "not-journaled",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 211,
+   "dropped": 2,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 262,
+   "dropped": 4,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 266,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 225, in __init__\n    self.j.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "n : 1.3.2\nERROR: /v/.plainkeep/engine/plans.sqlite-wal: less clusters are allocated. truncates to 57344 bytes at 0x20a1e0. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash1.img: corrupted. directories 13, files 15\n/root/rec/power/exfat-plan-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 152,
+   "dropped": 5,
+   "errs": [
+    "recover crashed:    r = self._exec(plan, s)\n  File \"/root/pk/lx/plan8.py\", line 586, in _exec\n    sd, dd = read_or_none(src), read_or_none(dst)\n                                ~~~~~~~~~~~~^^^^^\n  File \"/root/pk/lx/custody8.py\", line 257, in read_or_none\n    with open(path, \"rb\") as f:\n         ~~~~^^^^^^^^^^^^\nOSError: [Errno 5] Input/output error: '/root/rec/power/exfat-plan-plain/rmnt0/v/archive/report-2026.md'\n"
+   ],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /v/archive: cluster 0x63 is marked as free at 0x2040c0. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash0.img: corrupted. directories 12, files 8\n/root/rec/power/exfat-plan-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 113,
+   "dropped": 9,
+   "errs": [
+    "plan not in the journal but files changed",
+    "None in ['notes/report.md', 'notes/index.md', 'notes/old.md']",
+    "row pk_tx1 references notes/report.md, which holds None",
+    "state refused {'mv': ['pending', None], 'rw-index': ['pending', None], 'r1': ['pending', None], 'r2': ['pending', None], 'sum': ['pending', None], 'rm': ['pending', None]} None",
+    "original bytes of notes/old.md lost",
+    "original bytes of notes/index.md lost",
+    "original bytes of notes/report.md lost",
+    "HALF FILE notes/report.md (e3b0c442)",
+    "HALF FILE notes/index.md (e3b0c442)",
+    "HALF FILE notes/old.md (e3b0c442)"
+   ],
+   "files": 3,
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /v/.plainkeep/engine/payloads/pd6fd55fec7: cluster 0x58 is marked as free at 0x20f000. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash2.img: corrupted. directories 10, files 6\n/root/rec/power/exfat-plan-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "state": "refused",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 218,
+   "dropped": 4,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 109,
+   "dropped": 7,
+   "errs": [
+    "plan not in the journal but files changed",
+    "None in ['notes/report.md', 'notes/index.md', 'notes/old.md']",
+    "row pk_tx1 references notes/report.md, which holds None",
+    "state refused {'mv': ['pending', None], 'rw-index': ['pending', None], 'r1': ['pending', None], 'r2': ['pending', None], 'sum': ['pending', None], 'rm': ['pending', None]} None",
+    "original bytes of notes/old.md lost",
+    "original bytes of notes/index.md lost",
+    "original bytes of notes/report.md lost",
+    "HALF FILE notes/report.md (e3b0c442)",
+    "HALF FILE notes/index.md (e3b0c442)",
+    "HALF FILE notes/old.md (e3b0c442)"
+   ],
+   "files": 3,
+   "kind": "fail",
+   "state": "refused",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 111,
+   "dropped": 7,
+   "errs": [
+    "plan not in the journal but files changed",
+    "original bytes of notes/old.md lost"
+   ],
+   "files": 3,
+   "kind": "fail",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 190,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 221, in __init__\n    self.db.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "xfatprogs version : 1.3.2\nERROR: /v/.plainkeep/vault.sqlite-wal: broken cluster chain. truncate to 4096 bytes at 0x209120. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash1.img: corrupted. directories 13, files 12\n/root/rec/power/exfat-plan-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 110,
+   "dropped": 4,
+   "errs": [
+    "plan not in the journal but files changed",
+    "original bytes of notes/old.md lost"
+   ],
+   "files": 3,
+   "kind": "fail",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack"
+   ],
+   "cut": 138,
+   "dropped": 1,
+   "errs": [],
+   "files": 3,
+   "kind": "done",
+   "state": "done",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack",
+    "rows-committed"
+   ],
+   "cut": 265,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: Traceback (most recent call last):\n  File \"/root/pk/lx/worker8.py\", line 19, in <module>\n    eng = plan8.Engine(root, hook=hook, no_exchange=noex)\n  File \"/root/pk/lx/plan8.py\", line 225, in __init__\n    self.j.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: disk I/O error\n"
+   ],
+   "fsck": "n : 1.3.2\nERROR: /v/.plainkeep/engine/plans.sqlite-wal: less clusters are allocated. truncates to 57344 bytes at 0x20a1e0. Truncate (y/N)? n\n/root/rec/power/exfat-plan-plain/crash2.img: corrupted. directories 13, files 15\n/root/rec/power/exfat-plan-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  }
+ ],
+ "scenario": "plan",
+ "secs": 21,
+ "states": {
+  "flush": 38,
+  "prefix": 149,
+  "subset": 100
+ },
+ "tag": "exfat-plan-plain",
+ "total": 287,
+ "variant": "plain"
+}

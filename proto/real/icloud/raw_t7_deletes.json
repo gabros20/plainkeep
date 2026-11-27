@@ -1,0 +1,179 @@
+{
+  "unlink": {
+    "ino": 515663795,
+    "events": [
+      {
+        "t": 2.017,
+        "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127/t7/local/a1.md",
+        "ino": 515663795,
+        "flags": [
+          "ItemRemoved",
+          "ItemIsFile",
+          "OwnEvent"
+        ]
+      }
+    ],
+    "local_exists_after": false
+  },
+  "move-out": {
+    "ino": 515663938,
+    "events": [
+      {
+        "t": 10.024,
+        "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127/t7/local/a2.md",
+        "ino": 515663938,
+        "flags": [
+          "ItemRenamed",
+          "ItemIsFile",
+          "OwnEvent"
+        ]
+      }
+    ],
+    "local_exists_after": false
+  },
+  "rename-in": {
+    "ino": 515664180,
+    "events": [
+      {
+        "t": 18.026,
+        "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127/t7/local/a3.md",
+        "ino": 515664180,
+        "flags": [
+          "ItemRenamed",
+          "ItemIsFile",
+          "OwnEvent"
+        ]
+      },
+      {
+        "t": 18.026,
+        "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127/t7/local/b3.md",
+        "ino": 515664180,
+        "flags": [
+          "ItemRenamed",
+          "ItemIsFile",
+          "OwnEvent"
+        ]
+      },
+      {
+        "t": 18.4,
+        "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127/t7/local/b3.md",
+        "ino": 515664180,
+        "flags": [
+          "ItemXattrMod",
+          "ItemIsFile"
+        ]
+      },
+      {
+        "t": 22.826,
+        "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127/t7/local/b3.md",
+        "ino": 515664180,
+        "flags": [
+          "ItemXattrMod",
+          "ItemIsFile"
+        ]
+      }
+    ],
+    "local_exists_after": false
+  },
+  "evict": {
+    "ino": 515664269,
+    "events": [
+      {
+        "t": 26.043,
+        "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127/t7/local/a4.md",
+        "ino": 515664269,
+        "flags": [
+          "ItemModified",
+          "ItemXattrMod",
+          "ItemIsFile"
+        ]
+      }
+    ],
+    "local_exists_after": true
+  },
+  "exclude-late": {
+    "ino": 515664465,
+    "events": [
+      {
+        "t": 34.314,
+        "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127/t7/local/ex",
+        "ino": 515664464,
+        "flags": [
+          "ItemXattrMod",
+          "ItemIsDir"
+        ]
+      },
+      {
+        "t": 34.437,
+        "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127/t7/local/ex",
+        "ino": 515664464,
+        "flags": [
+          "ItemXattrMod",
+          "ItemIsDir"
+        ]
+      },
+      {
+        "t": 34.486,
+        "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127/t7/local/ex/a5.md",
+        "ino": 515664465,
+        "flags": [
+          "ItemXattrMod",
+          "ItemIsFile"
+        ]
+      },
+      {
+        "t": 39.218,
+        "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127/t7/local",
+        "ino": 515663793,
+        "flags": [
+          "ItemInodeMetaMod",
+          "ItemIsDir"
+        ]
+      }
+    ],
+    "local_exists_after": true
+  },
+  "log_start": "2026-11-27 20:20:02",
+  "provider_jobs": [
+    {
+      "time": "20:20:18.373",
+      "job": "J1",
+      "op": "update-item",
+      "item": "propagated:<docID(35679",
+      "name": "b3.md",
+      "why": "itemChangedRemotely"
+    },
+    {
+      "time": "20:20:18.444",
+      "job": "J3",
+      "op": "update-item",
+      "item": "propagated:<f5f57",
+      "name": "b3.md",
+      "why": "itemChangedRemotely"
+    },
+    {
+      "time": "20:20:23.702",
+      "job": "J3",
+      "op": "update-item",
+      "item": "propagated:<f5f57",
+      "name": "b3.md",
+      "why": "itemChangedRemotely"
+    },
+    {
+      "time": "20:20:34.712",
+      "job": "J3",
+      "op": "delete-item",
+      "item": "docID(35683",
+      "name": null,
+      "why": "itemChangedRemotely"
+    },
+    {
+      "time": "20:20:34.842",
+      "job": "J1",
+      "op": "delete-item",
+      "item": "fileID(515664464",
+      "name": null,
+      "why": "itemIgnored"
+    }
+  ]
+}

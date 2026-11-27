@@ -1,0 +1,1893 @@
+{
+ "fail_kinds": {
+  "ACKED backup missing": 17,
+  "checker exception OSError": 4,
+  "vault missing": 10
+ },
+ "failures": 31,
+ "first_failures": [
+  {
+   "acked": [
+    "returned"
+   ],
+   "cut": 485,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "cut": 488,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "cut": 481,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "cut": 482,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "cut": 483,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "cut": 484,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "state_kind": "prefix"
+  }
+ ],
+ "fs": "vfat",
+ "fsck_failures": 144,
+ "log": {
+  "bytes": 47104,
+  "flushes": 9,
+  "fua": 0,
+  "marks": [
+   "start",
+   "returned"
+  ],
+  "workload_secs": 0.27,
+  "writes": 35
+ },
+ "outcomes": {
+  "crash": 4,
+  "fail": 17,
+  "ok": 113,
+  "setup-lost": 10
+ },
+ "results": [
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 448,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 450,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 452,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 457,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128736 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 463,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 471,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 479,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128702 vs. really 128739)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 283/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 485,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128575 vs. really 128739)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 283/129022 clusters\n",
+   "kind": "fail",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 488,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128575 vs. really 128739)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 283/129022 clusters\n",
+   "kind": "fail",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 444,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "fferences: (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 258/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 445,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "fferences: (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 258/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 446,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 447,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 449,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 451,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 453,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 454,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 455,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128736 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 456,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128736 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 458,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128736 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 459,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128736 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 460,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128736 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 461,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 462,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 464,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 465,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 466,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 467,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128713 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 468,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128713 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 469,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128713 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 470,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 472,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 473,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 474,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 475,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128702 vs. really 128740)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 282/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 476,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128702 vs. really 128740)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 282/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 477,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128702 vs. really 128740)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 282/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 478,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128702 vs. really 128739)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 283/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 481,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128703 vs. really 128739)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 283/129022 clusters\n",
+   "kind": "fail",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 482,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128575 vs. really 128739)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 283/129022 clusters\n",
+   "kind": "fail",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 483,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128575 vs. really 128739)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 283/129022 clusters\n",
+   "kind": "fail",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 484,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128575 vs. really 128739)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 283/129022 clusters\n",
+   "kind": "fail",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 486,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128575 vs. really 128739)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 283/129022 clusters\n",
+   "kind": "fail",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 487,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128575 vs. really 128739)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 283/129022 clusters\n",
+   "kind": "fail",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 475,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128702 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 460,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128736 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 455,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128736 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 445,
+   "dropped": 40,
+   "errs": [
+    "vault missing"
+   ],
+   "fsck": "4 bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128764 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 469,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128713 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 465,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 470,
+   "dropped": 5,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 446,
+   "dropped": 42,
+   "errs": [
+    "vault missing"
+   ],
+   "fsck": "4 bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128764 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 461,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 446,
+   "dropped": 33,
+   "errs": [
+    "vault missing"
+   ],
+   "fsck": "2 bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 476,
+   "dropped": 5,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 447,
+   "dropped": 48,
+   "errs": [
+    "vault missing"
+   ],
+   "fsck": "2 bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 461,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 470,
+   "dropped": 4,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 446,
+   "dropped": 39,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128764 vs. really 128848)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 65 files, 174/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 4,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 481,
+   "dropped": 1,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128702 vs. really 128739)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 283/129022 clusters\n",
+   "kind": "fail",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 444,
+   "dropped": 41,
+   "errs": [
+    "checker exception OSError: [Errno 5] Input/output error: '/root/rec/power/vfat-backup-plain/rmnt1/vault/tasks'",
+    " {\"custody\": lambda: check_custody(variant, mnt, acked),\n    ...<2 lines>...\n         \"segment\": lambda: check_segment(variant, mnt, acked),\n         \"backup\": lambda: check_backup(variant, mnt, acked)}[scenario]()\n  File \"/root/pk/power.py\", line 524, in <lambda>\n    \"backup\": lambda: check_backup(variant, mnt, acked)}[scenario]()\n                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/pk/power.py\", line 494, in check_backup\n    for n in os.listdir(tasks):\n             ~~~~~~~~~~^^^^^^^\nOSError: [Errno 5] Input/output error: '/root/rec/power/vfat-backup-plain/rmnt1/vault/tasks'\n"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (129021 vs. really 128910)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 11 files, 112/129022 clusters\n",
+   "kind": "crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 462,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 447,
+   "dropped": 52,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128764 vs. really 128811)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 38 files, 211/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 6,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 470,
+   "dropped": 6,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 445,
+   "dropped": 31,
+   "errs": [
+    "vault missing"
+   ],
+   "fsck": "4 bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128764 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 487,
+   "dropped": 2,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128575 vs. really 128739)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 283/129022 clusters\n",
+   "kind": "fail",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 477,
+   "dropped": 6,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 464,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 449,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 456,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 445,
+   "dropped": 40,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128764 vs. really 128867)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 46 files, 155/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 467,
+   "dropped": 4,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 460,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128736 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 455,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 456,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128736 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 469,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 474,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 477,
+   "dropped": 4,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128702 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 445,
+   "dropped": 41,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128764 vs. really 128843)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 70 files, 179/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 4,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 466,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 461,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128736 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 455,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 473,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 447,
+   "dropped": 41,
+   "errs": [
+    "vault missing"
+   ],
+   "fsck": "2 bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 447,
+   "dropped": 44,
+   "errs": [
+    "checker exception OSError: [Errno 5] Input/output error: '/root/rec/power/vfat-backup-plain/rmnt1/vault/tasks'",
+    " {\"custody\": lambda: check_custody(variant, mnt, acked),\n    ...<2 lines>...\n         \"segment\": lambda: check_segment(variant, mnt, acked),\n         \"backup\": lambda: check_backup(variant, mnt, acked)}[scenario]()\n  File \"/root/pk/power.py\", line 524, in <lambda>\n    \"backup\": lambda: check_backup(variant, mnt, acked)}[scenario]()\n                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/pk/power.py\", line 494, in check_backup\n    for n in os.listdir(tasks):\n             ~~~~~~~~~~^^^^^^^\nOSError: [Errno 5] Input/output error: '/root/rec/power/vfat-backup-plain/rmnt1/vault/tasks'\n"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (129021 vs. really 128837)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 20 files, 185/129022 clusters\n",
+   "kind": "crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 476,
+   "dropped": 4,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 470,
+   "dropped": 4,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128713 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 462,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128736 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 473,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 465,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 470,
+   "dropped": 5,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128713 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 472,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 459,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128736 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 477,
+   "dropped": 4,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 468,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128713 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 468,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128713 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 447,
+   "dropped": 43,
+   "errs": [
+    "vault missing"
+   ],
+   "fsck": "4 bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128764 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 482,
+   "dropped": 1,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128703 vs. really 128739)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 283/129022 clusters\n",
+   "kind": "fail",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 466,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 461,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 446,
+   "dropped": 45,
+   "errs": [
+    "vault missing"
+   ],
+   "fsck": "2 bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 486,
+   "dropped": 1,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128575 vs. really 128739)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 283/129022 clusters\n",
+   "kind": "fail",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 477,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 444,
+   "dropped": 49,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128764 vs. really 128849)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 64 files, 173/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 20,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 466,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 456,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128736 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 465,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 473,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 460,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128736 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 461,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128764)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 258/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 454,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 477,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128702 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 447,
+   "dropped": 46,
+   "errs": [
+    "vault missing"
+   ],
+   "fsck": "2 bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 459,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128736 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 475,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128702 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 475,
+   "dropped": 4,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 475,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 469,
+   "dropped": 5,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 462,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128764)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 258/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 483,
+   "dropped": 2,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128702 vs. really 128739)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 283/129022 clusters\n",
+   "kind": "fail",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 487,
+   "dropped": 1,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128575 vs. really 128739)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 283/129022 clusters\n",
+   "kind": "fail",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 484,
+   "dropped": 2,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128574 vs. really 128739)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 283/129022 clusters\n",
+   "kind": "fail",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 478,
+   "dropped": 5,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 461,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128736 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 477,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 475,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 454,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 128765)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 257/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 447,
+   "dropped": 39,
+   "errs": [
+    "checker exception OSError: [Errno 5] Input/output error: '/root/rec/power/vfat-backup-plain/rmnt2/vault/tasks'",
+    " {\"custody\": lambda: check_custody(variant, mnt, acked),\n    ...<2 lines>...\n         \"segment\": lambda: check_segment(variant, mnt, acked),\n         \"backup\": lambda: check_backup(variant, mnt, acked)}[scenario]()\n  File \"/root/pk/power.py\", line 524, in <lambda>\n    \"backup\": lambda: check_backup(variant, mnt, acked)}[scenario]()\n                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/pk/power.py\", line 494, in check_backup\n    for n in os.listdir(tasks):\n             ~~~~~~~~~~^^^^^^^\nOSError: [Errno 5] Input/output error: '/root/rec/power/vfat-backup-plain/rmnt2/vault/tasks'\n"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128764 vs. really 128899)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 22 files, 123/129022 clusters\n",
+   "kind": "crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 483,
+   "dropped": 3,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128702 vs. really 128739)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 283/129022 clusters\n",
+   "kind": "fail",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 444,
+   "dropped": 38,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128764 vs. really 128872)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 41 files, 150/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 4,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 445,
+   "dropped": 52,
+   "errs": [
+    "vault missing"
+   ],
+   "fsck": "4 bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128764 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 468,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128713 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 446,
+   "dropped": 45,
+   "errs": [
+    "checker exception OSError: [Errno 5] Input/output error: '/root/rec/power/vfat-backup-plain/rmnt0/vault/tasks'",
+    " {\"custody\": lambda: check_custody(variant, mnt, acked),\n    ...<2 lines>...\n         \"segment\": lambda: check_segment(variant, mnt, acked),\n         \"backup\": lambda: check_backup(variant, mnt, acked)}[scenario]()\n  File \"/root/pk/power.py\", line 524, in <lambda>\n    \"backup\": lambda: check_backup(variant, mnt, acked)}[scenario]()\n                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/pk/power.py\", line 494, in check_backup\n    for n in os.listdir(tasks):\n             ~~~~~~~~~~^^^^^^^\nOSError: [Errno 5] Input/output error: '/root/rec/power/vfat-backup-plain/rmnt0/vault/tasks'\n"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128764 vs. really 128846)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 11 files, 176/129022 clusters\n",
+   "kind": "crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 484,
+   "dropped": 2,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128575 vs. really 128739)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 283/129022 clusters\n",
+   "kind": "fail",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 468,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 447,
+   "dropped": 41,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128764 vs. really 128859)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 54 files, 163/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 9,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 477,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128702 vs. really 128740)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 282/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 476,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128702 vs. really 128740)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 282/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 477,
+   "dropped": 4,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 475,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 477,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128714 vs. really 128748)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 274/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 468,
+   "dropped": 4,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128725 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash0.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 446,
+   "dropped": 46,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128760 vs. really 128874)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash2.img: 39 files, 148/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 10,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 470,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "ytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128726 vs. really 128756)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-backup-plain/crash1.img: 84 files, 266/129022 clusters\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  }
+ ],
+ "scenario": "backup",
+ "secs": 3,
+ "states": {
+  "flush": 9,
+  "prefix": 35,
+  "subset": 100
+ },
+ "tag": "vfat-backup-plain",
+ "total": 144,
+ "variant": "plain"
+}

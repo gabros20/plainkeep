@@ -1,0 +1,709 @@
+{
+  "doc_ids": {
+    "c.png": 35714,
+    "d.md": 35715
+  },
+  "inodes": {
+    "c.png": 515693340,
+    "d.md": 515693341
+  },
+  "start": "2026-11-27 21:01:04",
+  "writes": 1444,
+  "stopped_writing_s": 840.0296791250003,
+  "states": [
+    [
+      0.0,
+      {
+        "listing": [
+          ".d-created",
+          "c.png",
+          "d.md"
+        ],
+        "c_conf": false,
+        "c_size_foreign": false,
+        "d_exists": true
+      },
+      {
+        "c.png": {
+          "exists": true,
+          "ino": 515693340,
+          "size": 449,
+          "dataless": false,
+          "uploaded": true,
+          "uploading": false,
+          "conflicts": false,
+          "dl": "NSURLUbiquitousItemDownloadingStatusCurrent"
+        },
+        "d.md": {
+          "exists": true,
+          "ino": 515693341,
+          "size": 26,
+          "dataless": false,
+          "uploaded": true,
+          "uploading": false,
+          "conflicts": false,
+          "dl": "NSURLUbiquitousItemDownloadingStatusCurrent"
+        }
+      },
+      []
+    ]
+  ],
+  "fs_events": [
+    {
+      "t": 0.224,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b/.d-created",
+      "ino": 515693726,
+      "id": 246954247,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsFile"
+      ],
+      "wall": "21:01:04"
+    },
+    {
+      "t": 0.285,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b/.d-created",
+      "ino": 515693726,
+      "id": 246954250,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsFile",
+        "ItemCloned"
+      ],
+      "wall": "21:01:04"
+    },
+    {
+      "t": 0.862,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b/.d-created",
+      "ino": 515693726,
+      "id": 246954472,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsFile",
+        "ItemCloned"
+      ],
+      "wall": "21:01:04"
+    },
+    {
+      "t": 3.93,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b/.d-created",
+      "ino": 515693726,
+      "id": 246955536,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemXattrMod",
+        "ItemIsFile",
+        "ItemCloned"
+      ],
+      "wall": "21:01:08"
+    },
+    {
+      "t": 3.93,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 246955539,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:01:08"
+    },
+    {
+      "t": 11.187,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b/c.png",
+      "ino": 515693340,
+      "id": 246957255,
+      "flags": [
+        "ItemXattrMod",
+        "ItemIsFile",
+        "ItemCloned"
+      ],
+      "wall": "21:01:15"
+    },
+    {
+      "t": 11.537,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b/c.png",
+      "ino": 515693340,
+      "id": 246957786,
+      "flags": [
+        "ItemXattrMod",
+        "ItemIsFile",
+        "ItemCloned"
+      ],
+      "wall": "21:01:15"
+    },
+    {
+      "t": 12.052,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b/c.png",
+      "ino": 515693340,
+      "id": 246957894,
+      "flags": [
+        "ItemXattrMod",
+        "ItemIsFile",
+        "ItemCloned"
+      ],
+      "wall": "21:01:16"
+    },
+    {
+      "t": 12.653,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b/c.png",
+      "ino": 515693340,
+      "id": 246957975,
+      "flags": [
+        "ItemXattrMod",
+        "ItemIsFile",
+        "ItemCloned"
+      ],
+      "wall": "21:01:16"
+    },
+    {
+      "t": 13.218,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b/c.png",
+      "ino": 515693340,
+      "id": 246958009,
+      "flags": [
+        "ItemXattrMod",
+        "ItemIsFile",
+        "ItemCloned"
+      ],
+      "wall": "21:01:17"
+    },
+    {
+      "t": 13.766,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b/c.png",
+      "ino": 515693340,
+      "id": 246958113,
+      "flags": [
+        "ItemXattrMod",
+        "ItemIsFile",
+        "ItemCloned"
+      ],
+      "wall": "21:01:18"
+    },
+    {
+      "t": 14.312,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b/c.png",
+      "ino": 515693340,
+      "id": 246958505,
+      "flags": [
+        "ItemXattrMod",
+        "ItemIsFile",
+        "ItemCloned"
+      ],
+      "wall": "21:01:18"
+    },
+    {
+      "t": 14.858,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b/c.png",
+      "ino": 515693340,
+      "id": 246958953,
+      "flags": [
+        "ItemXattrMod",
+        "ItemIsFile",
+        "ItemCloned"
+      ],
+      "wall": "21:01:19"
+    },
+    {
+      "t": 15.441,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b/c.png",
+      "ino": 515693340,
+      "id": 246959417,
+      "flags": [
+        "ItemXattrMod",
+        "ItemIsFile",
+        "ItemCloned"
+      ],
+      "wall": "21:01:19"
+    },
+    {
+      "t": 16.008,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b/c.png",
+      "ino": 515693340,
+      "id": 246959500,
+      "flags": [
+        "ItemXattrMod",
+        "ItemIsFile",
+        "ItemCloned"
+      ],
+      "wall": "21:01:20"
+    },
+    {
+      "t": 16.608,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b/c.png",
+      "ino": 515693340,
+      "id": 246959540,
+      "flags": [
+        "ItemXattrMod",
+        "ItemIsFile",
+        "ItemCloned"
+      ],
+      "wall": "21:01:20"
+    },
+    {
+      "t": 17.196,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b/c.png",
+      "ino": 515693340,
+      "id": 246959623,
+      "flags": [
+        "ItemXattrMod",
+        "ItemIsFile",
+        "ItemCloned"
+      ],
+      "wall": "21:01:21"
+    },
+    {
+      "t": 40.069,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 246965577,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:01:44"
+    },
+    {
+      "t": 45.674,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 246967031,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:01:49"
+    },
+    {
+      "t": 76.117,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 246987684,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:02:20"
+    },
+    {
+      "t": 87.269,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 246991222,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:02:31"
+    },
+    {
+      "t": 102.981,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247020177,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:02:47"
+    },
+    {
+      "t": 108.273,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247027348,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:02:52"
+    },
+    {
+      "t": 117.346,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b/c.png",
+      "ino": 515693340,
+      "id": 247075093,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsFile",
+        "OwnEvent"
+      ],
+      "wall": "21:03:01"
+    },
+    {
+      "t": 118.464,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b/c.png",
+      "ino": 515693340,
+      "id": 247168422,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsFile",
+        "OwnEvent"
+      ],
+      "wall": "21:03:02"
+    },
+    {
+      "t": 124.941,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247320392,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:03:09"
+    },
+    {
+      "t": 130.201,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247321071,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:03:14"
+    },
+    {
+      "t": 163.014,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247328236,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:03:47"
+    },
+    {
+      "t": 173.502,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247330762,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:03:57"
+    },
+    {
+      "t": 219.338,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247340636,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:04:43"
+    },
+    {
+      "t": 225.952,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247341410,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:04:50"
+    },
+    {
+      "t": 247.706,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247344053,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:05:12"
+    },
+    {
+      "t": 252.383,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247344570,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:05:16"
+    },
+    {
+      "t": 288.973,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247358027,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:05:53"
+    },
+    {
+      "t": 294.045,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247358758,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:05:58"
+    },
+    {
+      "t": 304.397,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247362505,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:06:08"
+    },
+    {
+      "t": 309.849,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247363959,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:06:14"
+    },
+    {
+      "t": 415.642,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247388118,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:07:59"
+    },
+    {
+      "t": 420.696,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247389018,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:08:04"
+    },
+    {
+      "t": 518.229,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247405368,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:09:42"
+    },
+    {
+      "t": 523.731,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247406802,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:09:48"
+    },
+    {
+      "t": 535.079,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247408253,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:09:59"
+    },
+    {
+      "t": 540.541,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247408917,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:10:04"
+    },
+    {
+      "t": 561.143,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247411606,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:10:25"
+    },
+    {
+      "t": 572.1,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247412796,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:10:36"
+    },
+    {
+      "t": 601.33,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247417658,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:11:05"
+    },
+    {
+      "t": 606.754,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247418600,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:11:11"
+    },
+    {
+      "t": 612.295,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247420311,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:11:16"
+    },
+    {
+      "t": 617.763,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247421461,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:11:22"
+    },
+    {
+      "t": 627.202,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247423311,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:11:31"
+    },
+    {
+      "t": 632.989,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247424717,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:11:37"
+    },
+    {
+      "t": 709.0,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247439572,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:12:53"
+    },
+    {
+      "t": 714.564,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247440164,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:12:58"
+    },
+    {
+      "t": 822.284,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247464619,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:14:46"
+    },
+    {
+      "t": 827.884,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b",
+      "ino": 515693339,
+      "id": 247465872,
+      "flags": [
+        "ItemInodeMetaMod",
+        "ItemIsDir"
+      ],
+      "wall": "21:14:52"
+    },
+    {
+      "t": 843.67,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b/c.png",
+      "ino": 515693340,
+      "id": 247468671,
+      "flags": [
+        "ItemXattrMod",
+        "ItemIsFile"
+      ],
+      "wall": "21:15:07"
+    }
+  ],
+  "final_versions": [],
+  "final_listing": [
+    ".d-created",
+    "c.png",
+    "d.md"
+  ],
+  "final_c": {
+    "size": 449,
+    "ubiq": {
+      "ubiq": true,
+      "uploaded": true,
+      "uploading": false,
+      "upload_err": null,
+      "dl_status": "NSURLUbiquitousItemDownloadingStatusCurrent",
+      "downloading": false,
+      "conflicts": false,
+      "excluded": false,
+      "file_res_id": "b'\\x1c\\xdb\\xbc\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+      "file_id": 515693340
+    }
+  },
+  "end": "2026-11-27 21:16:34"
+}

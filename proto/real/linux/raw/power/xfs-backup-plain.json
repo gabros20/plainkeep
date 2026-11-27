@@ -1,0 +1,686 @@
+{
+ "fail_kinds": {
+  "ACKED backup missing": 7,
+  "HALF BACKUP under its final name": 1
+ },
+ "failures": 8,
+ "first_failures": [
+  {
+   "acked": [
+    "returned"
+   ],
+   "cut": 207,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "cut": 209,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "cut": 211,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "cut": 212,
+   "dropped": 0,
+   "errs": [
+    "HALF BACKUP under its final name: JSONDecodeError Expecting value: line 1 column 1 (char 0)"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "cut": 208,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "cut": 210,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "state_kind": "prefix"
+  }
+ ],
+ "fs": "xfs",
+ "fsck_failures": 0,
+ "log": {
+  "bytes": 187392,
+  "flushes": 9,
+  "fua": 6,
+  "marks": [
+   "start",
+   "returned"
+  ],
+  "workload_secs": 0.1,
+  "writes": 18
+ },
+ "outcomes": {
+  "fail": 8,
+  "ok": 42
+ },
+ "results": [
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 183,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 186,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 187,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 189,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 191,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 192,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 195,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 196,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 198,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 199,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 201,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 202,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 207,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 209,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 211,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": true,
+   "cut": 212,
+   "dropped": 0,
+   "errs": [
+    "HALF BACKUP under its final name: JSONDecodeError Expecting value: line 1 column 1 (char 0)"
+   ],
+   "kind": "fail",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 185,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 188,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 190,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 193,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 194,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 197,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 200,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 203,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 204,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 205,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 208,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 210,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 190,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 208,
+   "dropped": 1,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 205,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 204,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 197,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 205,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 203,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 185,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 194,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 188,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 204,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 200,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 204,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 194,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 210,
+   "dropped": 1,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 205,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 193,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 194,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 205,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 205,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 205,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 205,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  }
+ ],
+ "scenario": "backup",
+ "secs": 2,
+ "states": {
+  "flush": 16,
+  "prefix": 12,
+  "subset": 22
+ },
+ "tag": "xfs-backup-plain",
+ "total": 50,
+ "variant": "plain"
+}

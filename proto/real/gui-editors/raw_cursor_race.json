@@ -1,0 +1,1481 @@
+[
+{
+"k": 1,
+"mode": "exchange",
+"delay": 0.185,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.061
+],
+"engine": "refused",
+"engine_why": "base",
+"engine_candidate": null,
+"engine_t": [
+0.188,
+0.189
+],
+"path_changes": [
+[
+0.0001,
+[
+515759026,
+20773
+]
+],
+[
+0.0916,
+[
+515759026,
+20785
+]
+]
+],
+"modal": null,
+"final": "editor",
+"dirty_after": false,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 1,
+"busy": 0
+},
+"v_lost": false,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 2,
+"mode": "rename-into-custody",
+"delay": 0.19,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.052
+],
+"engine": "refused",
+"engine_why": "base",
+"engine_candidate": null,
+"engine_t": [
+0.19,
+0.191
+],
+"path_changes": [
+[
+0.0001,
+[
+515759026,
+20773
+]
+],
+[
+0.065,
+[
+515759026,
+20785
+]
+]
+],
+"modal": null,
+"final": "editor",
+"dirty_after": false,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 1,
+"busy": 0
+},
+"v_lost": false,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 3,
+"mode": "inplace",
+"delay": 0.178,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.052
+],
+"engine": "refused",
+"engine_why": "base",
+"engine_candidate": null,
+"engine_t": [
+0.181,
+0.181
+],
+"path_changes": [
+[
+0.0001,
+[
+515759026,
+20773
+]
+],
+[
+0.0635,
+[
+515759026,
+20785
+]
+]
+],
+"modal": null,
+"final": "editor",
+"dirty_after": false,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 1,
+"busy": 0
+},
+"v_lost": false,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 4,
+"mode": "exchange",
+"delay": 0.017,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.051
+],
+"engine": "applied",
+"engine_why": null,
+"engine_candidate": false,
+"engine_t": [
+0.017,
+0.018
+],
+"path_changes": [
+[
+0.0001,
+[
+515759026,
+20773
+]
+],
+[
+0.0187,
+[
+515758683,
+20789
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes.",
+"Overwrite Compare Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "File > Revert File",
+"clicked": "{\n  \"delivery\": {\n    \"mode\": \"foreground\"\n  },\n  \"effect\": \"unverifiable\",\n  \"route\": \"accessibility\"\n}\n"
+},
+"final": "engine",
+"dirty_after": false,
+"v_at": [],
+"e_at": [
+"path"
+],
+"v_in_buffer": false,
+"e_in_buffer": true,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 1,
+"busy": 0
+},
+"v_lost": true,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 5,
+"mode": "rename-into-custody",
+"delay": 0.118,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.054
+],
+"engine": "refused",
+"engine_why": "base",
+"engine_candidate": null,
+"engine_t": [
+0.123,
+0.123
+],
+"path_changes": [
+[
+0.0007,
+[
+515758683,
+20773
+]
+],
+[
+0.0675,
+[
+515758683,
+20785
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "Overwrite",
+"clicked": false
+},
+"final": "editor",
+"dirty_after": false,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 1,
+"busy": 0
+},
+"v_lost": false,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 6,
+"mode": "inplace",
+"delay": 0.085,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.052
+],
+"engine": "refused",
+"engine_why": "base",
+"engine_candidate": null,
+"engine_t": [
+0.089,
+0.089
+],
+"path_changes": [
+[
+0.0001,
+[
+515758683,
+20773
+]
+],
+[
+0.0602,
+[
+515758683,
+20785
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "File > Revert File",
+"clicked": "{\n  \"delivery\": {\n    \"mode\": \"foreground\"\n  },\n  \"effect\": \"unverifiable\",\n  \"route\": \"accessibility\"\n}\n"
+},
+"final": "editor",
+"dirty_after": false,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 1,
+"busy": 0
+},
+"v_lost": false,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 7,
+"mode": "exchange",
+"delay": 0.106,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.052
+],
+"engine": "refused",
+"engine_why": "base",
+"engine_candidate": null,
+"engine_t": [
+0.108,
+0.108
+],
+"path_changes": [
+[
+0.0001,
+[
+515758683,
+20773
+]
+],
+[
+0.0665,
+[
+515758683,
+20785
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "Overwrite",
+"clicked": false
+},
+"final": "editor",
+"dirty_after": false,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 1,
+"busy": 0
+},
+"v_lost": false,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 8,
+"mode": "rename-into-custody",
+"delay": 0.026,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.053
+],
+"engine": "applied",
+"engine_why": null,
+"engine_candidate": false,
+"engine_t": [
+0.028,
+0.029
+],
+"path_changes": [
+[
+0.0001,
+[
+515758683,
+20773
+]
+],
+[
+0.0292,
+null
+],
+[
+0.0299,
+[
+515777844,
+20789
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes.",
+"Overwrite Compare Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "File > Revert File",
+"clicked": "{\n  \"delivery\": {\n    \"mode\": \"foreground\"\n  },\n  \"effect\": \"unverifiable\",\n  \"route\": \"accessibility\"\n}\n"
+},
+"final": "engine",
+"dirty_after": false,
+"v_at": [],
+"e_at": [
+"path"
+],
+"v_in_buffer": false,
+"e_in_buffer": true,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 2,
+"busy": 0
+},
+"v_lost": true,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 9,
+"mode": "inplace",
+"delay": 0.038,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.053
+],
+"engine": "applied",
+"engine_why": "in-place",
+"engine_candidate": null,
+"engine_t": [
+0.043,
+0.043
+],
+"path_changes": [
+[
+0.0001,
+[
+515777844,
+20773
+]
+],
+[
+0.0432,
+[
+515777844,
+0
+]
+],
+[
+0.0439,
+[
+515777844,
+20789
+]
+],
+[
+1.7039,
+[
+515777844,
+20785
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes.",
+"Overwrite Compare Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "Overwrite",
+"clicked": true
+},
+"final": "editor",
+"dirty_after": false,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 2,
+"busy": 0
+},
+"v_lost": false,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": true
+},
+{
+"k": 10,
+"mode": "exchange",
+"delay": 0.089,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.051
+],
+"engine": "refused",
+"engine_why": "base",
+"engine_candidate": null,
+"engine_t": [
+0.094,
+0.095
+],
+"path_changes": [
+[
+0.0002,
+[
+515777844,
+20773
+]
+],
+[
+0.0582,
+[
+515777844,
+20785
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "File > Revert File",
+"clicked": "{\n  \"delivery\": {\n    \"mode\": \"foreground\"\n  },\n  \"effect\": \"unverifiable\",\n  \"route\": \"accessibility\"\n}\n"
+},
+"final": "editor",
+"dirty_after": false,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 2,
+"busy": 0
+},
+"v_lost": false,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 11,
+"mode": "rename-into-custody",
+"delay": 0.044,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.051
+],
+"engine": "applied",
+"engine_why": null,
+"engine_candidate": false,
+"engine_t": [
+0.049,
+0.05
+],
+"path_changes": [
+[
+0.0001,
+[
+515777844,
+20773
+]
+],
+[
+0.0499,
+null
+],
+[
+0.0505,
+[
+515777977,
+20789
+]
+],
+[
+1.6965,
+[
+515777977,
+20785
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes.",
+"Overwrite Compare Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "Overwrite",
+"clicked": true
+},
+"final": "editor",
+"dirty_after": false,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 3,
+"busy": 0
+},
+"v_lost": false,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": true
+},
+{
+"k": 12,
+"mode": "inplace",
+"delay": 0.091,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.054
+],
+"engine": "refused",
+"engine_why": "base",
+"engine_candidate": null,
+"engine_t": [
+0.094,
+0.095
+],
+"path_changes": [
+[
+0.0001,
+[
+515777977,
+20773
+]
+],
+[
+0.0604,
+[
+515777977,
+20785
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "File > Revert File",
+"clicked": "{\n  \"delivery\": {\n    \"mode\": \"foreground\"\n  },\n  \"effect\": \"unverifiable\",\n  \"route\": \"accessibility\"\n}\n"
+},
+"final": "editor",
+"dirty_after": false,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 3,
+"busy": 0
+},
+"v_lost": false,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 13,
+"mode": "exchange",
+"delay": 0.005,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.053
+],
+"engine": "applied",
+"engine_why": null,
+"engine_candidate": false,
+"engine_t": [
+0.006,
+0.007
+],
+"path_changes": [
+[
+0.0001,
+[
+515777977,
+20773
+]
+],
+[
+0.0071,
+[
+515778077,
+20789
+]
+],
+[
+1.7027,
+[
+515778077,
+0
+]
+],
+[
+1.7034,
+[
+515778077,
+20785
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes.",
+"Overwrite Compare Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "Overwrite",
+"clicked": true
+},
+"final": "editor",
+"dirty_after": false,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 4,
+"busy": 0
+},
+"v_lost": false,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": true
+},
+{
+"k": 14,
+"mode": "rename-into-custody",
+"delay": 0.017,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.053
+],
+"engine": "applied",
+"engine_why": null,
+"engine_candidate": false,
+"engine_t": [
+0.018,
+0.019
+],
+"path_changes": [
+[
+0.0002,
+[
+515778077,
+20773
+]
+],
+[
+0.019,
+[
+515778100,
+20789
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes.",
+"Overwrite Compare Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "File > Revert File",
+"clicked": "{\n  \"delivery\": {\n    \"mode\": \"foreground\"\n  },\n  \"effect\": \"unverifiable\",\n  \"route\": \"accessibility\"\n}\n"
+},
+"final": "engine",
+"dirty_after": false,
+"v_at": [],
+"e_at": [
+"path"
+],
+"v_in_buffer": false,
+"e_in_buffer": true,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 5,
+"busy": 0
+},
+"v_lost": true,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 15,
+"mode": "inplace",
+"delay": 0.142,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.053
+],
+"engine": "refused",
+"engine_why": "base",
+"engine_candidate": null,
+"engine_t": [
+0.144,
+0.144
+],
+"path_changes": [
+[
+0.0001,
+[
+515778100,
+20773
+]
+],
+[
+0.0601,
+[
+515778100,
+20785
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "Overwrite",
+"clicked": false
+},
+"final": "editor",
+"dirty_after": false,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 5,
+"busy": 0
+},
+"v_lost": false,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 16,
+"mode": "exchange",
+"delay": 0.084,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.062
+],
+"engine": "refused",
+"engine_why": "base",
+"engine_candidate": null,
+"engine_t": [
+0.086,
+0.086
+],
+"path_changes": [
+[
+0.0007,
+[
+515778100,
+20773
+]
+],
+[
+0.0695,
+[
+515778100,
+20785
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "File > Revert File",
+"clicked": "{\n  \"delivery\": {\n    \"mode\": \"foreground\"\n  },\n  \"effect\": \"unverifiable\",\n  \"route\": \"accessibility\"\n}\n"
+},
+"final": "editor",
+"dirty_after": false,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 5,
+"busy": 0
+},
+"v_lost": false,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 17,
+"mode": "rename-into-custody",
+"delay": 0.103,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.052
+],
+"engine": "refused",
+"engine_why": "base",
+"engine_candidate": null,
+"engine_t": [
+0.107,
+0.107
+],
+"path_changes": [
+[
+0.0001,
+[
+515778100,
+20773
+]
+],
+[
+0.0596,
+[
+515778100,
+20785
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "Overwrite",
+"clicked": false
+},
+"final": "editor",
+"dirty_after": false,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 5,
+"busy": 0
+},
+"v_lost": false,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 18,
+"mode": "inplace",
+"delay": 0.147,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.051
+],
+"engine": "refused",
+"engine_why": "base",
+"engine_candidate": null,
+"engine_t": [
+0.152,
+0.152
+],
+"path_changes": [
+[
+0.0001,
+[
+515778100,
+20773
+]
+],
+[
+0.0579,
+[
+515778100,
+20785
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "File > Revert File",
+"clicked": "{\n  \"delivery\": {\n    \"mode\": \"foreground\"\n  },\n  \"effect\": \"unverifiable\",\n  \"route\": \"accessibility\"\n}\n"
+},
+"final": "editor",
+"dirty_after": false,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 5,
+"busy": 0
+},
+"v_lost": false,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 19,
+"mode": "exchange",
+"delay": 0.072,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.052
+],
+"engine": "refused",
+"engine_why": "base",
+"engine_candidate": null,
+"engine_t": [
+0.074,
+0.074
+],
+"path_changes": [
+[
+0.0001,
+[
+515778100,
+20773
+]
+],
+[
+0.0595,
+[
+515778100,
+20785
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "Overwrite",
+"clicked": false
+},
+"final": "editor",
+"dirty_after": false,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 5,
+"busy": 0
+},
+"v_lost": false,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 20,
+"mode": "rename-into-custody",
+"delay": 0.012,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.055
+],
+"engine": "applied",
+"engine_why": null,
+"engine_candidate": false,
+"engine_t": [
+0.014,
+0.015
+],
+"path_changes": [
+[
+0.0001,
+[
+515778100,
+20773
+]
+],
+[
+0.0153,
+[
+515778319,
+20789
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes.",
+"Overwrite Compare Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "File > Revert File",
+"clicked": "{\n  \"delivery\": {\n    \"mode\": \"foreground\"\n  },\n  \"effect\": \"unverifiable\",\n  \"route\": \"accessibility\"\n}\n"
+},
+"final": "engine",
+"dirty_after": false,
+"v_at": [],
+"e_at": [
+"path"
+],
+"v_in_buffer": false,
+"e_in_buffer": true,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 6,
+"busy": 0
+},
+"v_lost": true,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 21,
+"mode": "inplace",
+"delay": 0.157,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.052
+],
+"engine": "refused",
+"engine_why": "base",
+"engine_candidate": null,
+"engine_t": [
+0.16,
+0.16
+],
+"path_changes": [
+[
+0.0008,
+[
+515778319,
+20773
+]
+],
+[
+0.0594,
+[
+515778319,
+20785
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "Overwrite",
+"clicked": false
+},
+"final": "editor",
+"dirty_after": false,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 6,
+"busy": 0
+},
+"v_lost": false,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 22,
+"mode": "exchange",
+"delay": 0.118,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.061
+],
+"engine": "refused",
+"engine_why": "base",
+"engine_candidate": null,
+"engine_t": [
+0.122,
+0.123
+],
+"path_changes": [
+[
+0.0001,
+[
+515778319,
+20773
+]
+],
+[
+0.0703,
+[
+515778319,
+0
+]
+],
+[
+0.0713,
+[
+515778319,
+20785
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "File > Revert File",
+"clicked": "{\n  \"delivery\": {\n    \"mode\": \"foreground\"\n  },\n  \"effect\": \"unverifiable\",\n  \"route\": \"accessibility\"\n}\n"
+},
+"final": "editor",
+"dirty_after": false,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 6,
+"busy": 0
+},
+"v_lost": false,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 23,
+"mode": "rename-into-custody",
+"delay": 0.132,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.054
+],
+"engine": "refused",
+"engine_why": "base",
+"engine_candidate": null,
+"engine_t": [
+0.132,
+0.133
+],
+"path_changes": [
+[
+0.0008,
+[
+515778319,
+20773
+]
+],
+[
+0.0613,
+[
+515778319,
+20785
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "Overwrite",
+"clicked": false
+},
+"final": "editor",
+"dirty_after": false,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 6,
+"busy": 0
+},
+"v_lost": false,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 24,
+"mode": "inplace",
+"delay": 0.124,
+"lead": 0.0,
+"typed": true,
+"save_sent": [
+0.0,
+0.053
+],
+"engine": "refused",
+"engine_why": "base",
+"engine_candidate": null,
+"engine_t": [
+0.129,
+0.129
+],
+"path_changes": [
+[
+0.0001,
+[
+515778319,
+20773
+]
+],
+[
+0.0599,
+[
+515778319,
+20785
+]
+]
+],
+"modal": {
+"text": [
+"Error: Failed to save 'c_race.md': The content of the file is newer. Please compare your version with the file contents or overwrite the content of the file with your changes."
+],
+"answered": "File > Revert File",
+"clicked": "{\n  \"delivery\": {\n    \"mode\": \"foreground\"\n  },\n  \"effect\": \"unverifiable\",\n  \"route\": \"accessibility\"\n}\n"
+},
+"final": "editor",
+"dirty_after": false,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 6,
+"busy": 0
+},
+"v_lost": false,
+"v_hidden": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+}
+]

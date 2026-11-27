@@ -1,0 +1,592 @@
+[
+ {
+  "case": "properties-text",
+  "path": "writers/props-1.md",
+  "notes": "",
+  "act": {
+   "key": "status",
+   "value": "closed"
+  },
+  "classes": [
+   "property-edited:status:['s', 'open']->['s', 'closed']"
+  ],
+  "pk_events": [
+   {
+    "t": 1795809077656,
+    "kind": "modify",
+    "path": "writers/props-1.md",
+    "writer": "external",
+    "classes": [
+     "property-edited:status"
+    ]
+   }
+  ],
+  "before": "---\ntype: note\nid: pk_wprops10000000000\ntitle: props-1\nstatus: open\n# a header comment\ntags: [alpha, beta]\nprice: 12.50\ncount: 3\nflag: \"yes\"\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed: [Content]\nsha256: SEAL\n---\n\n# props-1\n\n## Facts\n\nFirst fact.   \nSecond fact. ^f1\n\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## notes\n\nTrailing text  \n",
+  "after": "---\ntype: note\nid: pk_wprops10000000000\ntitle: props-1\nstatus: closed\ntags:\n  - alpha\n  - beta\nprice: 12.5\ncount: 3\nflag: yes\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed:\n  - Content\nsha256: SEAL\n---\n\n# props-1\n\n## Facts\n\nFirst fact.   \nSecond fact. ^f1\n\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## notes\n\nTrailing text  \n"
+ },
+ {
+  "case": "properties-number",
+  "path": "writers/props-2.md",
+  "notes": "",
+  "act": {
+   "key": "price",
+   "value": "13.75"
+  },
+  "classes": [
+   "property-edited:price:['n', '12.5']->['n', '13.75']"
+  ],
+  "pk_events": [
+   {
+    "t": 1795809082018,
+    "kind": "modify",
+    "path": "writers/props-2.md",
+    "writer": "external",
+    "classes": [
+     "property-edited:price"
+    ]
+   }
+  ],
+  "before": "---\ntype: note\nid: pk_wprops20000000000\ntitle: props-2\nstatus: open\n# a header comment\ntags: [alpha, beta]\nprice: 12.50\ncount: 3\nflag: \"yes\"\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed: [Content]\nsha256: SEAL\n---\n\n# props-2\n\n## Facts\n\nFirst fact.   \nSecond fact. ^f1\n\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## notes\n\nTrailing text  \n",
+  "after": "---\ntype: note\nid: pk_wprops20000000000\ntitle: props-2\nstatus: open\ntags:\n  - alpha\n  - beta\nprice: 13.75\ncount: 3\nflag: yes\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed:\n  - Content\nsha256: SEAL\n---\n\n# props-2\n\n## Facts\n\nFirst fact.   \nSecond fact. ^f1\n\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## notes\n\nTrailing text  \n"
+ },
+ {
+  "case": "properties-list",
+  "path": "writers/props-3.md",
+  "notes": "",
+  "act": {
+   "key": "tags",
+   "added": "gamma"
+  },
+  "classes": [
+   "property-edited:tags:['list', [['s', 'alpha'], ['s', 'beta']]]->['list', [['s', 'alpha'], ['s', 'beta'], ['s', 'gamma']]]"
+  ],
+  "pk_events": [
+   {
+    "t": 1795809086393,
+    "kind": "modify",
+    "path": "writers/props-3.md",
+    "writer": "external",
+    "classes": [
+     "property-edited:tags"
+    ]
+   }
+  ],
+  "before": "---\ntype: note\nid: pk_wprops30000000000\ntitle: props-3\nstatus: open\n# a header comment\ntags: [alpha, beta]\nprice: 12.50\ncount: 3\nflag: \"yes\"\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed: [Content]\nsha256: SEAL\n---\n\n# props-3\n\n## Facts\n\nFirst fact.   \nSecond fact. ^f1\n\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## notes\n\nTrailing text  \n",
+  "after": "---\ntype: note\nid: pk_wprops30000000000\ntitle: props-3\nstatus: open\ntags:\n  - alpha\n  - beta\n  - gamma\nprice: 12.5\ncount: 3\nflag: yes\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed:\n  - Content\nsha256: SEAL\n---\n\n# props-3\n\n## Facts\n\nFirst fact.   \nSecond fact. ^f1\n\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## notes\n\nTrailing text  \n"
+ },
+ {
+  "case": "processFrontMatter",
+  "path": "writers/processfm-1.md",
+  "notes": "",
+  "act": 1,
+  "classes": [
+   "property-edited:status:['s', 'open']->['s', 'closed']"
+  ],
+  "pk_events": [
+   {
+    "t": 1795809089916,
+    "kind": "modify",
+    "path": "writers/processfm-1.md",
+    "writer": "external",
+    "classes": [
+     "property-edited:status"
+    ]
+   }
+  ],
+  "before": "---\ntype: note\nid: pk_wprocessfm1000000\ntitle: processfm-1\nstatus: open\n# a header comment\ntags: [alpha, beta]\nprice: 12.50\ncount: 3\nflag: \"yes\"\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed: [Content]\nsha256: SEAL\n---\n\n# processfm-1\n\n## Facts\n\nFirst fact.   \nSecond fact. ^f1\n\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## notes\n\nTrailing text  \n",
+  "after": "---\ntype: note\nid: pk_wprocessfm1000000\ntitle: processfm-1\nstatus: closed\ntags:\n  - alpha\n  - beta\nprice: 12.5\ncount: 3\nflag: yes\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed:\n  - Content\nsha256: SEAL\n---\n\n# processfm-1\n\n## Facts\n\nFirst fact.   \nSecond fact. ^f1\n\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## notes\n\nTrailing text  \n"
+ },
+ {
+  "case": "bases-cell-text",
+  "path": "writers/bases-1.md",
+  "notes": "",
+  "act": {
+   "prop": "status",
+   "typed": "closed",
+   "cell_before": {
+    "tag": "DIV",
+    "value": "open"
+   }
+  },
+  "classes": [
+   "property-edited:status:['s', 'open']->['s', 'closed']"
+  ],
+  "pk_events": [
+   {
+    "t": 1795809096014,
+    "kind": "modify",
+    "path": "writers/bases-1.md",
+    "writer": "external",
+    "classes": [
+     "property-edited:status"
+    ]
+   }
+  ],
+  "before": "---\ntype: note\nid: pk_wbases10000000000\ntitle: bases-1\nstatus: open\n# a header comment\ntags: [alpha, beta]\nprice: 12.50\ncount: 3\nflag: \"yes\"\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed: [Content]\nsha256: SEAL\n---\n\n# bases-1\n\n## Facts\n\nFirst fact.   \nSecond fact. ^f1\n\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## notes\n\nTrailing text  \n",
+  "after": "---\ntype: note\nid: pk_wbases10000000000\ntitle: bases-1\nstatus: closed\ntags:\n  - alpha\n  - beta\nprice: 12.5\ncount: 3\nflag: yes\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed:\n  - Content\nsha256: SEAL\n---\n\n# bases-1\n\n## Facts\n\nFirst fact.   \nSecond fact. ^f1\n\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## notes\n\nTrailing text  \n"
+ },
+ {
+  "case": "bases-cell-number",
+  "path": "writers/bases-2.md",
+  "notes": "",
+  "act": {
+   "prop": "count",
+   "typed": "4",
+   "cell_before": {
+    "tag": "INPUT",
+    "value": "3"
+   }
+  },
+  "classes": [
+   "property-edited:count:['n', '3']->['n', '4']"
+  ],
+  "pk_events": [
+   {
+    "t": 1795809102557,
+    "kind": "modify",
+    "path": "writers/bases-2.md",
+    "writer": "external",
+    "classes": [
+     "property-edited:count"
+    ]
+   }
+  ],
+  "before": "---\ntype: note\nid: pk_wbases20000000000\ntitle: bases-2\nstatus: open\n# a header comment\ntags: [alpha, beta]\nprice: 12.50\ncount: 3\nflag: \"yes\"\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed: [Content]\nsha256: SEAL\n---\n\n# bases-2\n\n## Facts\n\nFirst fact.   \nSecond fact. ^f1\n\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## notes\n\nTrailing text  \n",
+  "after": "---\ntype: note\nid: pk_wbases20000000000\ntitle: bases-2\nstatus: open\ntags:\n  - alpha\n  - beta\nprice: 12.5\ncount: 4\nflag: yes\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed:\n  - Content\nsha256: SEAL\n---\n\n# bases-2\n\n## Facts\n\nFirst fact.   \nSecond fact. ^f1\n\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## notes\n\nTrailing text  \n"
+ },
+ {
+  "case": "linter-typical",
+  "path": "writers/linter-1.md",
+  "notes": "",
+  "act": {
+   "profile": "typical",
+   "rules": [
+    "format-yaml-array",
+    "yaml-key-sort",
+    "trailing-spaces",
+    "consecutive-blank-lines",
+    "heading-blank-lines",
+    "line-break-at-document-end",
+    "capitalize-headings",
+    "add-blank-line-after-yaml"
+   ],
+   "editor_len": 407
+  },
+  "classes": [
+   "body-edited"
+  ],
+  "pk_events": [
+   {
+    "t": 1795809107450,
+    "kind": "modify",
+    "path": "writers/linter-1.md",
+    "writer": "external",
+    "classes": [
+     "body-edited"
+    ]
+   },
+   {
+    "t": 1795809109429,
+    "kind": "modify",
+    "path": "writers/linter-1.md",
+    "writer": "external",
+    "classes": [
+     "anchor-moved:f1"
+    ]
+   },
+   {
+    "t": 1795809109429,
+    "kind": "diagnostic",
+    "path": "writers/linter-1.md",
+    "classes": [
+     "anchor-moved:f1"
+    ],
+    "kept": "incoming bytes"
+   }
+  ],
+  "before": "---\ntype: note\nid: pk_wlinter1000000000\ntitle: linter-1\nstatus: open\n# a header comment\ntags: [alpha, beta]\nprice: 12.50\ncount: 3\nflag: \"yes\"\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed: [Content]\nsha256: SEAL\n---\n\n# linter-1\n\n## Facts\n\nFirst fact.   \nSecond fact. ^f1\n\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## notes\n\nTrailing text  \n",
+  "after": "---\ntype: note\nid: pk_wlinter1000000000\ntitle: linter-1\nstatus: open\n# a header comment\ntags: [alpha, beta]\nprice: 12.50\ncount: 3\nflag: \"yes\"\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed: [Content]\nsha256: SEAL\n---\n\n# Linter-1\n\n## Facts\n\nFirst fact.\nSecond fact. ^f1\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## Notes\n\nTrailing text\n x\n"
+ },
+ {
+  "case": "linter-yaml-escape-timestamp",
+  "path": "writers/linter-2.md",
+  "notes": "",
+  "act": {
+   "profile": "yaml-escape-timestamp",
+   "rules": [
+    "yaml-timestamp",
+    "escape-yaml-special-characters",
+    "force-yaml-escape",
+    "format-tags-in-yaml",
+    "dedupe-yaml-array-values",
+    "sort-yaml-array-values"
+   ],
+   "editor_len": 519
+  },
+  "classes": [
+   "unparseable:bad-key-line"
+  ],
+  "pk_events": [
+   {
+    "t": 1795809113336,
+    "kind": "modify",
+    "path": "writers/linter-2.md",
+    "writer": "external",
+    "classes": [
+     "body-edited"
+    ]
+   },
+   {
+    "t": 1795809115304,
+    "kind": "modify",
+    "path": "writers/linter-2.md",
+    "writer": "external",
+    "classes": [
+     "unparseable:bad key line: date created: Friday, November 27th 2026, 8:35:25 pm"
+    ]
+   },
+   {
+    "t": 1795809115304,
+    "kind": "diagnostic",
+    "path": "writers/linter-2.md",
+    "classes": [
+     "unparseable:bad key line: date created: Friday, November 27th 2026, 8:35:25 pm"
+    ],
+    "kept": "incoming bytes"
+   }
+  ],
+  "before": "---\ntype: note\nid: pk_wlinter2000000000\ntitle: linter-2\nstatus: open\n# a header comment\ntags: [alpha, beta]\nprice: 12.50\ncount: 3\nflag: \"yes\"\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed: [Content]\nsha256: SEAL\n---\n\n# linter-2\n\n## Facts\n\nFirst fact.   \nSecond fact. ^f1\n\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## notes\n\nTrailing text  \n",
+  "after": "---\ntype: note\nid: pk_wlinter2000000000\ntitle: linter-2\nstatus: open\n# a header comment\ntags: [alpha, beta]\nprice: 12.50\ncount: 3\nflag: \"yes\"\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed: [Content]\nsha256: SEAL\ndate created: Friday, November 27th 2026, 8:35:25 pm\ndate modified: Friday, November 27th 2026, 8:51:53 pm\n---\n\n# linter-2\n\n## Facts\n\nFirst fact.   \nSecond fact. ^f1\n\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## notes\n\nTrailing text  \n x"
+ },
+ {
+  "case": "linter-every-rule",
+  "path": "writers/linter-3.md",
+  "notes": "",
+  "act": {
+   "profile": "every-rule",
+   "rules": "*",
+   "editor_len": 568
+  },
+  "classes": [
+   "unparseable:bad-key-line"
+  ],
+  "pk_events": [
+   {
+    "t": 1795809119763,
+    "kind": "modify",
+    "path": "writers/linter-3.md",
+    "writer": "external",
+    "classes": [
+     "body-edited"
+    ]
+   },
+   {
+    "t": 1795809121717,
+    "kind": "modify",
+    "path": "writers/linter-3.md",
+    "writer": "external",
+    "classes": [
+     "unparseable:bad key line: date created: Friday, November 27th 2026, 8:35:25 pm"
+    ]
+   },
+   {
+    "t": 1795809121717,
+    "kind": "diagnostic",
+    "path": "writers/linter-3.md",
+    "classes": [
+     "unparseable:bad key line: date created: Friday, November 27th 2026, 8:35:25 pm"
+    ],
+    "kept": "incoming bytes"
+   }
+  ],
+  "before": "---\ntype: note\nid: pk_wlinter3000000000\ntitle: linter-3\nstatus: open\n# a header comment\ntags: [alpha, beta]\nprice: 12.50\ncount: 3\nflag: \"yes\"\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed: [Content]\nsha256: SEAL\n---\n\n# linter-3\n\n## Facts\n\nFirst fact.   \nSecond fact. ^f1\n\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## notes\n\nTrailing text  \n",
+  "after": "---\naliases: [Linter-3]\ntype: note\nid: pk_wlinter3000000000\ntitle: Linter-3\nstatus: open\n# a header comment\ntags: [alpha, beta]\nprice: 12.50\ncount: 3\nflag: \"yes\"\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed: [Content]\nsha256: SEAL\nlinter-yaml-title-alias: Linter-3\ndate created: Friday, November 27th 2026, 8:35:25 pm\ndate modified: Friday, November 27th 2026, 8:51:59 pm\n---\n\n# Linter-3\n\n## Facts\n\nFirst fact.\nSecond fact. ^f1\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## Notes\n\nTrailing text\n x\n"
+ },
+ {
+  "case": "templater-insert-snippet",
+  "path": "writers/tpl-insert-1.md",
+  "notes": "",
+  "act": 1,
+  "classes": [
+   "body-edited"
+  ],
+  "pk_events": [
+   {
+    "t": 1795809125702,
+    "kind": "modify",
+    "path": "writers/tpl-insert-1.md",
+    "writer": "external",
+    "classes": [
+     "body-edited"
+    ]
+   }
+  ],
+  "before": "---\ntype: note\nid: pk_wtplinsert1000000\ntitle: tpl-insert-1\nstatus: open\n# a header comment\ntags: [alpha, beta]\nprice: 12.50\ncount: 3\nflag: \"yes\"\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed: [Content]\nsha256: SEAL\n---\n\n# tpl-insert-1\n\n## Facts\n\nFirst fact.   \nSecond fact. ^f1\n\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## notes\n\nTrailing text  \n",
+  "after": "---\ntype: note\nid: pk_wtplinsert1000000\ntitle: tpl-insert-1\nstatus: open\n# a header comment\ntags: [alpha, beta]\nprice: 12.50\ncount: 3\nflag: \"yes\"\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed: [Content]\nsha256: SEAL\n---\n\n# tpl-insert-1\n\n## Facts\n\nFirst fact.   \nSecond fact. ^f1\n\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## notes\n\nTrailing text  \nInserted on 2026-11-27 ^ins1\n"
+ },
+ {
+  "case": "templater-insert-header-template",
+  "path": "writers/tpl-insert-1.md",
+  "notes": "",
+  "act": 1,
+  "classes": [
+   "id-changed",
+   "id-duplicated",
+   "property-edited:status:['s', 'open']->['s', 'templated']",
+   "body-edited"
+  ],
+  "pk_events": [
+   {
+    "t": 1795809130860,
+    "kind": "modify",
+    "path": "writers/tpl-insert-1.md",
+    "writer": "external",
+    "classes": [
+     "id-changed",
+     "id-duplicated",
+     "property-edited:status",
+     "body-edited"
+    ]
+   },
+   {
+    "t": 1795809130860,
+    "kind": "diagnostic",
+    "path": "writers/tpl-insert-1.md",
+    "classes": [
+     "id-changed",
+     "id-duplicated",
+     "property-edited:status",
+     "body-edited"
+    ],
+    "kept": "incoming bytes"
+   }
+  ],
+  "before": "---\ntype: note\nid: pk_wtplinsert1000000\ntitle: tpl-insert-1\nstatus: open\n# a header comment\ntags: [alpha, beta]\nprice: 12.50\ncount: 3\nflag: \"yes\"\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed: [Content]\nsha256: SEAL\n---\n\n# tpl-insert-1\n\n## Facts\n\nFirst fact.   \nSecond fact. ^f1\n\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## notes\n\nTrailing text  \nInserted on 2026-11-27 ^ins1\n",
+  "after": "---\ntype: note\nid: pk_template000000000002\ntitle: tpl-insert-1\nstatus: templated\ntags:\n  - alpha\n  - beta\nprice: 12.5\ncount: 3\nflag: yes\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nsealed:\n  - Content\nsha256: SEAL\n---\n\n# tpl-insert-1\n\n## Facts\n\nFirst fact.   \nSecond fact. ^f1\n\n\n## Content\n\nCaptured text, line one.\n\nCaptured text, line two.\n\n## notes\n\nTrailing text  \nInserted on 2026-11-27 ^ins1\nBody from a template with a header.\n"
+ },
+ {
+  "case": "templater-new-notes",
+  "made": [
+   "writers/from-tpl-1.md",
+   "writers/from-tpl-2.md",
+   "writers/from-tpl-3.md"
+  ],
+  "ids": {
+   "writers/from-tpl-1.md": [
+    "s",
+    "pk_ce51f6fa9766596890cd"
+   ],
+   "writers/from-tpl-2.md": [
+    "s",
+    "pk_25926473810010406699"
+   ],
+   "writers/from-tpl-3.md": [
+    "s",
+    "pk_66f10a2258ef0b877091"
+   ]
+  },
+  "texts": {
+   "writers/from-tpl-1.md": "---\ntype: note\nid: pk_ce51f6fa9766596890cd\ntitle: from-tpl-1\ncreated: 2026-11-27\n---\n\n# from-tpl-1\n\nFrom the template.\n",
+   "writers/from-tpl-2.md": "---\ntype: note\nid: pk_25926473810010406699\ntitle: from-tpl-2\ncreated: 2026-11-27\n---\n\n# from-tpl-2\n\nFrom the template.\n",
+   "writers/from-tpl-3.md": "---\ntype: note\nid: pk_66f10a2258ef0b877091\ntitle: from-tpl-3\ncreated: 2026-11-27\n---\n\n# from-tpl-3\n\nFrom the template.\n"
+  },
+  "template_id": "pk_template000000000001",
+  "enrolled": [
+   {
+    "t": 1795809135292,
+    "kind": "enrolled",
+    "path": "writers/from-tpl-1.md",
+    "old": "pk_template000000000001",
+    "fresh": "pk_ce51f6fa9766596890cd",
+    "holders": [
+     "templates/tpl-note.md"
+    ],
+    "outcome": "applied"
+   },
+   {
+    "t": 1795809136800,
+    "kind": "enrolled",
+    "path": "writers/from-tpl-2.md",
+    "old": "pk_template000000000001",
+    "fresh": "pk_25926473810010406699",
+    "holders": [
+     "templates/tpl-note.md"
+    ],
+    "outcome": "applied"
+   },
+   {
+    "t": 1795809138324,
+    "kind": "enrolled",
+    "path": "writers/from-tpl-3.md",
+    "old": "pk_template000000000001",
+    "fresh": "pk_66f10a2258ef0b877091",
+    "holders": [
+     "templates/tpl-note.md"
+    ],
+    "outcome": "applied"
+   }
+  ],
+  "pk_events": [
+   {
+    "t": 1795809135278,
+    "kind": "create",
+    "path": "writers/from-tpl-1.md"
+   },
+   {
+    "t": 1795809135280,
+    "kind": "create-text",
+    "path": "writers/from-tpl-1.md",
+    "writer": "external",
+    "classes": [
+     "new"
+    ]
+   },
+   {
+    "t": 1795809135287,
+    "kind": "modify",
+    "path": "writers/from-tpl-1.md",
+    "writer": "external",
+    "classes": [
+     "prev-unparseable"
+    ]
+   },
+   {
+    "t": 1795809135292,
+    "kind": "applied",
+    "path": "writers/from-tpl-1.md",
+    "label": "enroll-fresh-id",
+    "ms": 3.899999976158142,
+    "flushed": 0
+   },
+   {
+    "t": 1795809135292,
+    "kind": "enrolled",
+    "path": "writers/from-tpl-1.md",
+    "old": "pk_template000000000001",
+    "fresh": "pk_ce51f6fa9766596890cd",
+    "holders": [
+     "templates/tpl-note.md"
+    ],
+    "outcome": "applied"
+   },
+   {
+    "t": 1795809135293,
+    "kind": "modify",
+    "path": "writers/from-tpl-1.md",
+    "writer": "pk",
+    "classes": [
+     "id-changed"
+    ]
+   },
+   {
+    "t": 1795809136791,
+    "kind": "create",
+    "path": "writers/from-tpl-2.md"
+   },
+   {
+    "t": 1795809136793,
+    "kind": "create-text",
+    "path": "writers/from-tpl-2.md",
+    "writer": "external",
+    "classes": [
+     "new"
+    ]
+   },
+   {
+    "t": 1795809136797,
+    "kind": "modify",
+    "path": "writers/from-tpl-2.md",
+    "writer": "external",
+    "classes": [
+     "prev-unparseable"
+    ]
+   },
+   {
+    "t": 1795809136800,
+    "kind": "applied",
+    "path": "writers/from-tpl-2.md",
+    "label": "enroll-fresh-id",
+    "ms": 2.5,
+    "flushed": 0
+   },
+   {
+    "t": 1795809136800,
+    "kind": "enrolled",
+    "path": "writers/from-tpl-2.md",
+    "old": "pk_template000000000001",
+    "fresh": "pk_25926473810010406699",
+    "holders": [
+     "templates/tpl-note.md"
+    ],
+    "outcome": "applied"
+   },
+   {
+    "t": 1795809136801,
+    "kind": "modify",
+    "path": "writers/from-tpl-2.md",
+    "writer": "pk",
+    "classes": [
+     "id-changed"
+    ]
+   },
+   {
+    "t": 1795809138303,
+    "kind": "create",
+    "path": "writers/from-tpl-3.md"
+   },
+   {
+    "t": 1795809138310,
+    "kind": "create-text",
+    "path": "writers/from-tpl-3.md",
+    "writer": "external",
+    "classes": [
+     "new"
+    ]
+   },
+   {
+    "t": 1795809138317,
+    "kind": "modify",
+    "path": "writers/from-tpl-3.md",
+    "writer": "external",
+    "classes": [
+     "prev-unparseable"
+    ]
+   },
+   {
+    "t": 1795809138324,
+    "kind": "applied",
+    "path": "writers/from-tpl-3.md",
+    "label": "enroll-fresh-id",
+    "ms": 5.100000023841858,
+    "flushed": 0
+   },
+   {
+    "t": 1795809138324,
+    "kind": "enrolled",
+    "path": "writers/from-tpl-3.md",
+    "old": "pk_template000000000001",
+    "fresh": "pk_66f10a2258ef0b877091",
+    "holders": [
+     "templates/tpl-note.md"
+    ],
+    "outcome": "applied"
+   },
+   {
+    "t": 1795809138325,
+    "kind": "modify",
+    "path": "writers/from-tpl-3.md",
+    "writer": "pk",
+    "classes": [
+     "id-changed"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "dataview-read-only",
+  "rendered_blocks": 14,
+  "api_pages": 15,
+  "files_with_new_mtime": [],
+  "modify_events": []
+ }
+]

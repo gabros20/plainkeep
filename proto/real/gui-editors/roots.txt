@@ -1,0 +1,9 @@
+/tmp/pk-real-gui-typora
+/tmp/pk-real-gui-typora-state
+/tmp/pk-real-gui-cursor
+/tmp/pk-real-gui-cursor-state
+/tmp/pk-real-gui-cursor-profile
+/tmp/pk-real-gui-cursor-ext
+/tmp/pk-real-gui-web
+/tmp/pk-real-gui-shots
+all removed with rm (trash alias), rc=0; ls /tmp/pk-real-gui-* -> no matches

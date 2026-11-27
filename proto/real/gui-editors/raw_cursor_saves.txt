@@ -1,0 +1,72 @@
+# Cursor 3.24.18 (VS Code fork) saves, isolated profile (/tmp user-data-dir, extensions disabled, shipped defaults). 0=fixtures; 1=c_lf typed+Cmd+S; 2=c_crlf, c_cr, c_noeol typed+Cmd+S
+## cmp 0 1
+beta.md          bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 0,0,10->0,0,10 final True->True trailws 0->0 curly 0->0 hdr_eq=True links_eq=True pkf True->True hash 385fcd86ffa77dd2->385fcd86ffa77dd2
+c_cr.md          bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 0,42,0->0,42,0 final True->True trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf False->False hash ERR:no-header->ERR:no-header
+c_crlf.md        bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 42,0,0->42,0,0 final True->True trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash 5a0f2ad307f75ce4->5a0f2ad307f75ce4
+c_lf.md          bytes_equal=False in_place=True  sigΔ=size,mtime_ns,ctime_ns   xattr_lost=[] eol(crlf,cr,lf) 0,0,42->0,0,42 final True->False trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash 5a0f2ad307f75ce4->664baca9e3afe043
+    @@ -42,0 +43 @@
+    +' cursor-edit "q" -- x'
+c_noeol.md       bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 0,0,41->0,0,41 final False->False trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash 5a0f2ad307f75ce4->5a0f2ad307f75ce4
+## cmp 1 2
+beta.md          bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 0,0,10->0,0,10 final True->True trailws 0->0 curly 0->0 hdr_eq=True links_eq=True pkf True->True hash 385fcd86ffa77dd2->385fcd86ffa77dd2
+c_cr.md          bytes_equal=False in_place=True  sigΔ=size,mtime_ns,ctime_ns   xattr_lost=[] eol(crlf,cr,lf) 0,42,0->42,0,0 final True->False trailws 3->3 curly 4->4 hdr_eq=False links_eq=False pkf False->True hash ERR:no-header->8b5ff9bdb2f14b9f
+    @@ -1,42 +1,43 @@
+    -'---\r'
+    -'type: note\r'
+    -'id: pk_gui_alpha\r'
+    -'title: "Alpha: a test"\r'
+    -'tags: [x, y] # topics\r'
+    -'up: "[[beta]]"\r'
+    -'n: 12.50\r'
+    -'aliases:\r'
+    -'  - Alpha One\r'
+    -'---\r'
+    -'# Alpha\r'
+    -'\r'
+    -'See [[beta]], [[beta#Details|the details]], [[beta#^blk1]] and [[beta|Beta alias]].\r'
+    -'A path link: [one](beta.md) and [two](<sub dir/gamma.md>) and ![[pic.png]].\r'
+    -'It\'s "straight" and “curly” and ‘single’ -- dash — em ... dots\r'
+    -'Hard break here  \r'
+    -'trailing tab\t\r'
+    -'trailing spaces   \r'
+    -'\r'
+    -'* star item\r'
+    -'+ plus item\r'
+    -'1) paren list\r'
+    -'\r'
+    -'A paragraph with a block anchor. ^blk1\r'
+    -'\r'
+    -'Setext heading\r'
+    -'==============\r'
+    -'\r'
+    -'| a | b |\r'
+    -'|---|:-:|\r'
+    -'| 1 | 2 |\r'
+    -'\r'
+    -'<!-- an html comment -->\r'
+    -'_under_ and *star* emphasis, __strong__, `code`, a\\_escaped\\_word\r'
+    -'Footnote ref[^1].\r'
+    -'\r'
+    -'[^1]: The footnote.\r'
+    -'\r'
+    -'- [ ] task open\r'
+c_crlf.md        bytes_equal=False in_place=True  sigΔ=size,mtime_ns,ctime_ns   xattr_lost=[] eol(crlf,cr,lf) 42,0,0->42,0,0 final True->False trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash 5a0f2ad307f75ce4->8b5ff9bdb2f14b9f
+    @@ -42,0 +43 @@
+    +' X'
+c_lf.md          bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 0,0,42->0,0,42 final False->False trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash 664baca9e3afe043->664baca9e3afe043
+c_noeol.md       bytes_equal=False in_place=True  sigΔ=size,mtime_ns,ctime_ns   xattr_lost=[] eol(crlf,cr,lf) 0,0,41->0,0,41 final False->False trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash 5a0f2ad307f75ce4->70bbd8a034704be4
+    @@ -42 +42 @@
+    -'last line'
+    +'last line X'
+## watcher log
+{"t": 0.0001, "file": "beta.md", "ino": 515736228}
+{"t": 0.0002, "file": "c_cr.md", "ino": 515736226}
+{"t": 0.0002, "file": "c_crlf.md", "ino": 515736225}
+{"t": 0.0002, "file": "c_lf.md", "ino": 515736224}
+{"t": 0.0002, "file": "c_noeol.md", "ino": 515736227}
+{"t": 531.1222, "appeared": "c_lf.md.tmp"}
+{"t": 531.1267, "vanished": "c_lf.md.tmp"}
+{"t": 549.9133, "appeared": "x.tmp"}
+{"t": 549.9149, "vanished": "x.tmp"}
+{"t": 603.5578, "appeared": "x.tmp"}
+{"t": 603.5609, "vanished": "x.tmp"}

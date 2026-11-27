@@ -1,0 +1,33 @@
+{
+ "round": 103,
+ "mode": "C8",
+ "A": {
+  "finals": 0,
+  "finalsWhole": 0,
+  "finalsTorn": [],
+  "parts": 0,
+  "partsWhole": 0,
+  "partsTorn": [],
+  "maxGen": 0
+ },
+ "B": {
+  "finals": 0,
+  "finalsWhole": 0,
+  "finalsTorn": [],
+  "parts": 0,
+  "partsWhole": 0,
+  "partsTorn": [],
+  "maxGen": 0
+ },
+ "C3mb": {
+  "exists": false
+ },
+ "C8mb": {
+  "ok": false,
+  "why": "no trailer",
+  "bytes": 2097152,
+  "genAtHead": 52,
+  "sizeAtHead": 8388523
+ },
+ "lastPhase": null
+}

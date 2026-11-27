@@ -1,0 +1,67 @@
+[
+ {
+  "vault": "pk_vault",
+  "claim": "gmail:message-1",
+  "id": "pk_mvujujjson5x5kpcnvrv"
+ },
+ {
+  "vault": "pk_vault",
+  "claim": "GMAIL:message-1",
+  "id": "pk_mvujujjson5x5kpcnvrv"
+ },
+ {
+  "vault": "pk_vault",
+  "claim": "Gmail:Message-1",
+  "id": "pk_s66bil4v4utvyacvlxw3"
+ },
+ {
+  "vault": "pk_other",
+  "claim": "gmail:message-1",
+  "id": "pk_laujf2e4ejrngbc2ovnc"
+ },
+ {
+  "vault": "pk_vault",
+  "claim": "x:1795",
+  "id": "pk_mtgg74zirjpzhktzwxd5"
+ },
+ {
+  "vault": "pk_vault",
+  "claim": "imap:<a@b>",
+  "id": "pk_qzpfupwlzwa3qonk6ijx"
+ },
+ {
+  "vault": "pk_vault",
+  "claim": "gmail:é",
+  "id": "pk_andxsqsxompzbo4fniqy"
+ },
+ {
+  "vault": "pk_vault",
+  "claim": "gmail:é",
+  "id": "pk_uu5e245epud4wus5ccuf"
+ },
+ {
+  "vault": "pk_vault",
+  "claim": "gmail:a:b",
+  "id": "pk_z3porqho2la3c3b54opy"
+ },
+ {
+  "vault": "pk_vault",
+  "claim": "GMAİL:x",
+  "id": "error:bad-external-id"
+ },
+ {
+  "vault": "pk_vault",
+  "claim": "gmail:",
+  "id": "error:bad-external-id"
+ },
+ {
+  "vault": "pk_vault",
+  "claim": "-sys:x",
+  "id": "error:bad-external-id"
+ },
+ {
+  "vault": "pk_9f2c41aa07d3e5b1c2d4",
+  "claim": "gmail:18c2f0a1",
+  "id": "pk_laipvrs263cziq3pi7yw"
+ }
+]

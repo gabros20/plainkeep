@@ -1,0 +1,13 @@
+properties-text ["property-edited:status:['s', 'open']->['s', 'closed']"] [('modify', ['property-edited:status'])]
+properties-number ["property-edited:price:['n', '12.5']->['n', '13.75']"] [('modify', ['property-edited:price'])]
+properties-list ["property-edited:tags:['list', [['s', 'alpha'], ['s', 'beta']]]->['list', [['s', 'alpha'], ['s', 'beta'], ['s', 'gamma']]]"] [('modify', ['property-edited:tags'])]
+processFrontMatter ["property-edited:status:['s', 'open']->['s', 'closed']"] [('modify', ['property-edited:status'])]
+bases-cell-text ["property-edited:status:['s', 'open']->['s', 'closed']"] [('modify', ['property-edited:status'])]
+bases-cell-number ["property-edited:count:['n', '3']->['n', '4']"] [('modify', ['property-edited:count'])]
+linter-typical ['body-edited'] [('modify', ['body-edited']), ('modify', ['anchor-moved:f1']), ('diagnostic', ['anchor-moved:f1'])]
+linter-yaml-escape-timestamp ['unparseable:bad-key-line'] [('modify', ['body-edited']), ('modify', ['unparseable:bad key line: date created: Friday, November 27th 2026, 8:35:25 pm']), ('diagnostic', ['unparseable:bad key line: date created: Friday, November 27th 2026, 8:35:25 pm'])]
+linter-every-rule ['unparseable:bad-key-line'] [('modify', ['body-edited']), ('modify', ['unparseable:bad key line: date created: Friday, November 27th 2026, 8:35:25 pm']), ('diagnostic', ['unparseable:bad key line: date created: Friday, November 27th 2026, 8:35:25 pm'])]
+templater-insert-snippet ['body-edited'] [('modify', ['body-edited'])]
+templater-insert-header-template ['id-changed', 'id-duplicated', "property-edited:status:['s', 'open']->['s', 'templated']", 'body-edited'] [('modify', ['id-changed', 'id-duplicated', 'property-edited:status', 'body-edited']), ('diagnostic', ['id-changed', 'id-duplicated', 'property-edited:status', 'body-edited'])]
+templater-new {'writers/from-tpl-1.md': ['s', 'pk_ce51f6fa9766596890cd'], 'writers/from-tpl-2.md': ['s', 'pk_25926473810010406699'], 'writers/from-tpl-3.md': ['s', 'pk_66f10a2258ef0b877091']}
+dataview 14 [] 0

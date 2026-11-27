@@ -1,0 +1,31 @@
+{
+ "round": 107,
+ "mode": "B8",
+ "A": {
+  "finals": 0,
+  "finalsWhole": 0,
+  "finalsTorn": [],
+  "parts": 0,
+  "partsWhole": 0,
+  "partsTorn": [],
+  "maxGen": 0
+ },
+ "B": {
+  "finals": 13,
+  "finalsWhole": 12,
+  "finalsTorn": [
+   "000034.pkj no trailer 1048576"
+  ],
+  "parts": 0,
+  "partsWhole": 0,
+  "partsTorn": [],
+  "maxGen": 33
+ },
+ "C3mb": {
+  "exists": false
+ },
+ "C8mb": {
+  "exists": false
+ },
+ "lastPhase": null
+}

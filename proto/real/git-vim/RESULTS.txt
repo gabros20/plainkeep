@@ -1,0 +1,211 @@
+proto/real/git-vim · PKF 0.8 / Core r8 against REAL git as a carrier and REAL vim saves
+Run 2026-11-27 on macOS (APFS), git 2.56.1, Apple /usr/bin/vim 9.1 (patches 1-1752; has('xattr') = 0),
+Python 3.12.0. All work in throwaway repos /tmp/pk-real-git-*; no commit to this repo, no network.
+
+FILES
+  observer.py          carrier-mode observer over a real directory. Header parser = review4/files header_a
+                       (header_b cross-checks every parse); absence rules = review4/sync model.py scan_carrier
+                       (missing / folder-gone / mass-absence, review items only); catch-up signature = Core r8
+                       4.7 (size, mtime_ns, ctime_ns, inode; hash on any difference; move by inode, then id).
+                       New: context = (portable id, branch | detached commit); `.git` as dir OR file; a git
+                       hint H0 = .git/HEAD bytes, H1 = + resolved commit, H2 = + index checksum, refs/stash,
+                       operation markers, index.lock; a stability guard (defer while index.lock exists, discard
+                       a scan whose context or H2 differs between start and end); intent segments in
+                       plainkeep/log/<member>/ with republication from a device cache; the managed-mode delete
+                       rule replayed per hint ONLY to count the hazard ("would-delete").
+  git_scenarios.py     part 1 -> raw_git.txt, raw_git.json   (python3 -B git_scenarios.py, 10 s)
+  conflict_markers.py  part 2 -> raw_conflict.txt            (python3 -B conflict_markers.py, <1 s)
+  vim_saves.py         part 3a -> raw_vim.txt, raw_vim.json  (python3 -B vim_saves.py, 5 s)
+  vim_race.py          part 3b -> raw_race.txt, raw_race.json (python3 -B vim_race.py 80, 73 s)
+Each worktree in part 1 is watched by a GUARDED observer (the proposed rules) and an UNGUARDED one (scans
+whatever it sees), each with its own device-state namespace, both polled in a tight loop while every git
+command runs, so both see trees mid-operation. 300 notes of ~4 KB in notes/ proj/ ref/; mass limit 6.
+
+=====================================================================================================
+1. GIT AS CARRIER                                       verdict: PASS with the guard, 2 rule gaps found
+=====================================================================================================
+Invariants over 23 recorded steps (guarded observer):
+  replicated deletes without intent .......... 0      (carrier mode never makes one; 0 unguarded too)
+  ids reassigned / minted .................... 0      (on disk and in the index)
+  vault bytes written by scans ............... 0      (0 files changed, 0 mtimes touched)
+  index != rebuild of the checkout ........... 0      (1 in 10d by design: a tombstoned note that came back
+                                                        is held as suspect, not indexed)
+  absences without a review item ............. 0      EXCEPT git clean -fdx, see (G1): 6 absences, 0 items
+  scans: 288 applied, 58 deferred (index.lock present), 11 discarded (context/H2 changed during the scan)
+UNGUARDED, same runs: 113 review items instead of 37, 5 half-written files read mid-checkout (parsed as
+  unclosed/truncated headers), and in the branch-switch scenario alone the managed-mode rule would have
+  deleted 20 / 20 / 8 records under H0 / H1 / H2. The guard is required, and H2 alone is not enough.
+
+Review items per step (guarded) and managed-mode would-delete per hint (H0 H1 H2):
+  01  branch switch x5 (150 edits, 10 git rm, 5 adds)      1  (0 0 0)  the 1 is the 10 `git rm`s on feature,
+                                                                       before the commit: one mass item
+  01b git branch -m                                         0  (0 0 0)  but a NEW context and a NEW member (G3)
+  02a reset --hard, 3 staged new notes, HEAD+commit same    3  (3 3 0)  THE REVIEWER'S CASE: H0 and H1 miss it,
+                                                                       only the index checksum shows it
+  02b 3 notes rm'd by the person, then reset --hard         3  (3 3 3)  the rm is a real absence; reset clears
+  02c reset --hard HEAD~1 (commit added 4)                  4  (4 0 0)  HEAD bytes unchanged
+  03  checkout -- file x2, git restore x1                   0  (0 0 0)  new inode on every restored file
+  04a stash / pop (3 edits, 2 rm by person)                 4  (4 4 2)  2 records itemised TWICE (G5)
+  04b stash -u / pop with an untracked log segment          4  (4 4 0)  `git stash pop` FAILED (G4)
+  05a rebase stopped on conflicts                           2  (0 0 0)  1 unparseable header, 1 body with markers
+  05b rebase --continue                                     0
+  06a merge conflicts (UU, UU, UD modify/delete)            2  (0 0 0)  as 05a; UD leaves the edited file: 0 items
+  06b merge --abort                                         0
+  06c merge resolved, person chose the delete (git rm)      1  (1 0 0)
+  07  linked worktree (+ worktree move)                     0           see (G2)
+  08a git clean -fd, then -fdx (ctx id in .plainkeep/)      3 then 0    (G1)
+  08b same, ctx id in <git-dir>                             3 then 0    (G1)
+  09a sparse-checkout set notes (200 notes leave)           2  (0 0 0)  folder-gone x2 (proj/, ref/)
+  09b sparse-checkout disable                               0           200 returns, items close
+  09c sparse non-cone, 5 single files excluded              5  (5 5 0)  skip-worktree is visible in the index
+  10a device B pulls 4 git rm, 3 edits, 2 git mv            4  (4 0 0)  renames matched by id (new inodes)
+  10b B pulls an ENGINE delete (intent segment in the log)  0           absence explained by the tombstone
+  10c B pull conflicts in a header                          1
+  10d A reset --hard HEAD~3 (own segment rolled back)       1           own segment republished, identical
+                                                                       bytes, untracked; 0 fork signals;
+                                                                       the tombstoned note came back: suspect
+Second device: B's clone gets its own portable id (the ignored/gitdir file is not cloned): no shared state.
+Moves: local `git mv` keeps the inode (2/2 matched by inode); renames arriving by pull are new inodes (2/2
+matched by id). `git checkout -- f` always writes a new inode (2/2) and drops the file's xattrs.
+
+Gaps found:
+ G1 git clean -x / -X deletes ignored files, so `.plainkeep/` (ignored, as PKF 3.2 asks) is deleted with
+    the device state in it: 3 open review items vanished, the 3 untracked notes removed by the same
+    command never got one, the portable id (when kept in .plainkeep/) was lost and the context rebuilt.
+    git clean takes no index.lock and changes no hint: its removals look exactly like a person's rm.
+ G2 Linked worktree: `.git` is a FILE ("gitdir: ..."): reading <worktree>/.git/HEAD literally fails
+    (no-HEAD), so "context from .git/HEAD" cannot be taken literally. A portable id stored in the COMMON
+    git dir is shared by both worktrees; with both detached at one commit their context keys were equal.
+    Stored per worktree (<git-dir>, or the worktree's .plainkeep/) the keys differ. `git worktree move`
+    changes the lock key: state set aside, context rebuilt as a new member (no data lost).
+ G3 Keying by branch NAME makes `git branch -m` a context switch (new member, rebuild), and a rebase,
+    whose HEAD is detached per pick, a new context per pick. Measured: `git config branch.<b>.<key>`
+    follows `git branch -m`, is not copied by `checkout -b`, IS copied by `git branch -c`, and is removed
+    by `git branch -D`; it is never pushed or cloned.
+ G4 Republishing a vanished own segment while it sat in a stash made `git stash pop` refuse
+    ("already exists, no checkout"; the stash was kept). Identical bytes do not help: git refuses anyway.
+ G5 A record that leaves, returns and leaves again (stash round trip) got a second item: "one per record"
+    needs to say per absence episode.
+
+=====================================================================================================
+2. CONFLICT MARKERS IN THE HEADER PARSER                verdict: PASS (deterministic, bytes left alone)
+=====================================================================================================
+28 conflicted files made by real `git merge-file` (merge, diff3, zdiff3, union) from 7 base/ours/theirs
+triples, parsed by A and B: 28/28 agree. Results:
+  marker inside a header ........ bad-key-line at the `<<<<<<<` line (17), e.g. title conflict @3,
+                                  id-line conflict @2, block-list item @5, CRLF header @3
+  diff3 of a conflict on line 1 . no-header (1)
+  union merge of a header ....... duplicate-key (4)
+  body-only conflict ............ PARSES OK: markers are legal CommonMark (4 incl. union); a reader that
+                                  only parses would index the conflict as a normal edit
+  union, conflict across `---` .. PARSES OK with NO markers: theirs' `tags: [a, c]` and `---` land in the
+                                  BODY; union of a block list silently gives [a, b, c]
+Observer over all 29 files: 0 bytes changed, 0 mtimes touched, 0 ids minted, 0 A/B disagreements;
+items: 17 bad-key-line, 4 duplicate-key, 1 no-header, 3 conflict-markers-in-body (merge/diff3/zdiff3
+body cases; detection needs all three marker lines after stripping a trailing CR: the first version
+missed CRLF files), 1 duplicate-id. A setext `=======` underline was not flagged.
+An id-line conflict makes the record unidentifiable from its bytes: the observer keeps the id the path
+held before; a reader with no prior state (a fresh clone in conflict) cannot.
+
+=====================================================================================================
+3. VIM REAL SAVES                                       verdict: PASS for bytes; xattrs NOT preserved
+=====================================================================================================
+3a. 29 saves (raw_vim.txt): backupcopy yes/no/auto x writebackup on/off x swapfile on/off, plus hard
+link, symlink, `backup` on, fixeol/nofixeol on a file without final EOL, ff=dos, a CRLF file.
+  in place (same inode) ........ 29/29, under EVERY backupcopy value. Apple's vim is patched (it imports
+                                 copyfile): a hard link saw the new bytes under bkc=no and auto too, a
+                                 symlink stayed a symlink. (Upstream vim renames under bkc=no; not on
+                                 this Mac; Linux/Homebrew vim not tested.)
+  xattrs ....................... both user xattrs (custom + Finder tags) dropped on 29/29 saves; only the
+                                 kernel's com.apple.provenance survives. A plain `>` redirect and
+                                 Python open('w') keep them; git checkout drops them (new inode).
+  catch-up signature ........... size, mtime_ns, ctime_ns change; inode never; with nofixeol and no edit,
+                                 size unchanged (mtime+ctime only)
+  folder during the edit ....... `.note.md.swp` when swapfile is on; nothing left after (no `~`, no 4913)
+  fixeol ....................... adds the final LF (bytes change, content hash unchanged)
+  ff=dos / CRLF ................ LF file becomes CRLF, CRLF file stays CRLF (hash unchanged / as edited)
+  observer ..................... same id at the same path every time; 0 items, except 1 duplicate-id for
+                                 each hard-link and symlink case (6): two .md paths, one id
+3b. Race with custody (raw_race.txt): 960 trials = 3 bkc x {exchange, rename-into-custody} x {w! + "y",
+w! + no answer, w + "y"}, 4 MB note, engine replace at a random 0-45 ms against vim's write.
+  vim's bytes LOST ................................. 0 / 799 saves
+  vim declined (its own "changed since reading" check, no answer) 161; with "y" it overwrote
+  vim's bytes only in a custody file (exchange: vim's descriptor pointed at the displaced inode) 23,
+    all 23 reported as candidates by Store.sweep() (0 unflagged)
+  engine "applied" but its payload then overwritten in place by vim ... 454 / 675: the engine's value then
+    survives only in the plan journal
+  engine refused (base changed) 234, contested (no-replace place found vim's file) 32
+  BUG in review4/mutation/custody8.py:458-459 (rename-into-custody path, "changed-at-take"): put_back()
+    already _drop()s the .pkc.new, then replace() unlinks it again -> FileNotFoundError, 19/960 trials.
+    vim's bytes were at the path in all 19; the plan gets an exception instead of a refusal.
+    Fix: `try: os.unlink(...) except FileNotFoundError: pass`, or drop only meta in put_back.
+
+=====================================================================================================
+4. VS CODE / NEOVIM
+=====================================================================================================
+`code` here is /Applications/Cursor.app's CLI (Cursor 3.24.18, a VS Code fork); Visual Studio Code is
+not installed. Neither has a headless "apply an edit and save" path (--wait and the extension test runner
+both open an Electron window). NOT TESTED: left for the GUI agent. Neovim is not installed: not tested.
+
+=====================================================================================================
+5. RULE TEXT TO CHANGE
+=====================================================================================================
+PKF 0.8 §3.2, replace the "Where device state lives" git item and the "State is keyed by context" bullet:
+  - "git is not enough on its own: `git clean -x` and `-X` delete ignored files. In a git checkout device
+    state lives in the per-worktree git directory, `<git-dir>/plainkeep/` (`git rev-parse --git-dir`;
+    in a linked worktree `.git` is a file naming it), or outside the vault; never in the worktree."
+  - "**State is keyed by context.** A context is a worktree and, in a git repository, its branch. The
+    **portable context id** is stored where no carrier carries it and no cleaner removes it: for a branch,
+    in the repository's config as `branch.<name>.plainkeepContext` (git moves it with `git branch -m`,
+    does not copy it on `checkout -b`, and never pushes or clones it; an id found under two branch names,
+    as `git branch -c` makes, is kept by the older branch and re-minted for the other); for a detached
+    HEAD, in `<git-dir>/plainkeep-context`, except during a rebase, whose context is the branch named in
+    `rebase-merge/head-name` (or `rebase-apply/head-name`); the common git directory, shared by every
+    worktree, is never used. Outside git it is `.plainkeep/context-id`. The **local lock key** is the
+    machine id plus the worktree path. Switching branch switches context; a branch rename does not; the
+    engine never reads one context's state as another's, and a branch switch is never a batch of
+    deletions."
+PKF 0.8 §16.4, add after the first bullet:
+  - "One item per record **per absence episode**: a record that returns and leaves again with the same
+    last bytes reopens its item; it does not add one."
+  - "A file that no longer parses (a git conflict marker, a half-written file) at a path that last held
+    record X still holds X: X is neither missing nor deleted, and the item is `unreadable`."
+  - "A body holding a complete git conflict block (lines beginning `<<<<<<< `, `=======`, `>>>>>>> `,
+    after removing a trailing CR) parses, and raises a `conflict-markers` item; a lone `=======` is a
+    setext underline."
+PKF 0.8 §16.3, add: "A git `merge=union` attribute on record files is unsupported: it turns a header
+  conflict into a valid record with the other side's header lines in the body, with no markers."
+PKF 0.8 §14 (Safe to edit anywhere), add: "Extended attributes are not part of a record and nothing may
+  depend on them: Apple's vim dropped user xattrs on 29 of 29 saves and git writes a new inode."
+Core r8 §4.7, add to "Staying correct":
+  - "An inventory counts only if it is **stable**: no `index.lock` in the worktree's git directory when it
+    starts, and the same context and git hint at its start and its end. The hint is HEAD, the commit it
+    resolves to, the index checksum (its last 20 bytes), `refs/stash` and the markers MERGE_HEAD,
+    CHERRY_PICK_HEAD, REVERT_HEAD, rebase-merge/, rebase-apply/, sequencer/; HEAD alone misses
+    `reset --hard` on the same commit (3 of 3 staged notes) and `stash -u` (4 of 4). An unstable inventory
+    is discarded and repeated. `git clean` takes no lock and changes no hint: its removals are ordinary
+    absences." (Measured: unguarded scans read 5 half-written files and made 3x the review items.)
+  - "A path whose inode changed is the same path rewritten, not a move (git checkout always writes a new
+    inode; vim never does). Matching a move by inode finds local renames only (`git mv`); renames that
+    arrive through a carrier are matched by id."
+Core r8 §4.5, change two rows:
+  - "Finder, vim, git, another editor | Index update from the file's bytes, from stable inventories only
+    | ...; a vim save that lands after a plan wrote the file overwrites the plan's payload in place
+    (454 of 675 in the race): post-validation (§4.4 step 9) that finds bytes other than the payload
+    imports the payload as a candidate value and reports the plan `partial`, never `done`."
+  - "`git checkout` of another branch, `reset`, `stash`, `rebase`, `merge`, `sparse-checkout` | The
+    context id, then the git hint | Absences are review items labelled `git-change`; nothing is deleted;
+    scans wait while index.lock exists."
+Core r8 §7, add to the sync module:
+  - "Republication of a vanished own segment waits while git may restore it: a stash entry, or an
+    operation in progress. Republishing during `git stash -u` made `git stash pop` refuse."
+  - "Context: the portable context id lives where PKF §3.2 says; in a linked worktree the git directory
+    is found through the `.git` file."
+  - Open question, not a rule: a git carrier adapter that treats D entries of `git diff --name-status`
+    between the old and new commit of the SAME branch (a pull, a merge) as authoritative per-file
+    deletions, pairing R entries as moves, under the mass limit. It would turn 10a's 4 items into 0
+    while a branch switch stays a context switch.
+For the mutation area: the custody8.py:459 double unlink above.
+
+CLEANUP: all 61 /tmp/pk-real-git-* trees (4 runs of part 1, debug repos, vim and race folders) removed
+with the shell's `rm` (aliased to trash), no flags; 0 refused. roots.txt lists the last run's roots.

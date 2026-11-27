@@ -1,0 +1,277 @@
+{
+ "_about": "id: proto/review4/tables/id_vectors.json, imported unchanged (external_id(vault, claim)); ingest: record_id(vault, external_ids, claim, explicit_id) incl. refusals. There is no default claim: external_ids without a named claim is claim-required.",
+ "id": [
+  {
+   "vault": "pk_vault",
+   "claim": "gmail:message-1",
+   "id": "pk_mvujujjson5x5kpcnvrv"
+  },
+  {
+   "vault": "pk_vault",
+   "claim": "GMAIL:message-1",
+   "id": "pk_mvujujjson5x5kpcnvrv"
+  },
+  {
+   "vault": "pk_vault",
+   "claim": "Gmail:Message-1",
+   "id": "pk_s66bil4v4utvyacvlxw3"
+  },
+  {
+   "vault": "pk_other",
+   "claim": "gmail:message-1",
+   "id": "pk_laujf2e4ejrngbc2ovnc"
+  },
+  {
+   "vault": "pk_vault",
+   "claim": "x:1795",
+   "id": "pk_mtgg74zirjpzhktzwxd5"
+  },
+  {
+   "vault": "pk_vault",
+   "claim": "imap:<a@b>",
+   "id": "pk_qzpfupwlzwa3qonk6ijx"
+  },
+  {
+   "vault": "pk_vault",
+   "claim": "gmail:é",
+   "id": "pk_andxsqsxompzbo4fniqy"
+  },
+  {
+   "vault": "pk_vault",
+   "claim": "gmail:é",
+   "id": "pk_uu5e245epud4wus5ccuf"
+  },
+  {
+   "vault": "pk_vault",
+   "claim": "gmail:a:b",
+   "id": "pk_z3porqho2la3c3b54opy"
+  },
+  {
+   "vault": "pk_vault",
+   "claim": "GMAİL:x",
+   "id": "error:bad-external-id"
+  },
+  {
+   "vault": "pk_vault",
+   "claim": "gmail:",
+   "id": "error:bad-external-id"
+  },
+  {
+   "vault": "pk_vault",
+   "claim": "-sys:x",
+   "id": "error:bad-external-id"
+  },
+  {
+   "vault": "pk_9f2c41aa07d3e5b1c2d4",
+   "claim": "gmail:18c2f0a1",
+   "id": "pk_laipvrs263cziq3pi7yw"
+  }
+ ],
+ "ingest": [
+  {
+   "name": "named claim",
+   "vault": "pk_vault",
+   "external_ids": [
+    "gmail:message-1",
+    "email:<m1@example.org>"
+   ],
+   "claim": "gmail:message-1",
+   "explicit_id": null,
+   "expect": "pk_mvujujjson5x5kpcnvrv"
+  },
+  {
+   "name": "named claim, other pair, other device",
+   "vault": "pk_vault",
+   "external_ids": [
+    "email:<m1@example.org>"
+   ],
+   "claim": "email:<m1@example.org>",
+   "explicit_id": null,
+   "expect": "pk_bnz3mbrx5r5dmeenmjhm"
+  },
+  {
+   "name": "claim case-folded in the system only",
+   "vault": "pk_vault",
+   "external_ids": [
+    "gmail:message-1",
+    "email:<m1@example.org>"
+   ],
+   "claim": "GMAIL:message-1",
+   "explicit_id": null,
+   "expect": "pk_mvujujjson5x5kpcnvrv"
+  },
+  {
+   "name": "external_ids without a claim",
+   "vault": "pk_vault",
+   "external_ids": [
+    "gmail:message-1",
+    "email:<m1@example.org>"
+   ],
+   "claim": null,
+   "explicit_id": null,
+   "expect": "error:claim-required"
+  },
+  {
+   "name": "one pair, still no default",
+   "vault": "pk_vault",
+   "external_ids": [
+    "gmail:message-1"
+   ],
+   "claim": null,
+   "explicit_id": null,
+   "expect": "error:claim-required"
+  },
+  {
+   "name": "claim not among external_ids",
+   "vault": "pk_vault",
+   "external_ids": [
+    "gmail:a"
+   ],
+   "claim": "gmail:b",
+   "explicit_id": null,
+   "expect": "error:claim-not-in-external-ids"
+  },
+  {
+   "name": "explicit id wins",
+   "vault": "pk_vault",
+   "external_ids": [
+    "gmail:message-1",
+    "email:<m1@example.org>"
+   ],
+   "claim": null,
+   "explicit_id": "pk_given",
+   "expect": "pk_given"
+  },
+  {
+   "name": "no external ids: a fresh id",
+   "vault": "pk_vault",
+   "external_ids": [],
+   "claim": null,
+   "explicit_id": null,
+   "expect": "minted"
+  },
+  {
+   "name": "bad system in the claim",
+   "vault": "pk_vault",
+   "external_ids": [
+    "GMAİL:a"
+   ],
+   "claim": "GMAİL:a",
+   "explicit_id": null,
+   "expect": "error:bad-external-id"
+  },
+  {
+   "name": "system starting with '-'",
+   "vault": "pk_vault",
+   "external_ids": [
+    "-sys:x"
+   ],
+   "claim": "-sys:x",
+   "explicit_id": null,
+   "expect": "error:bad-external-id"
+  },
+  {
+   "name": "system over 64 characters",
+   "vault": "pk_vault",
+   "external_ids": [
+    "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss:x"
+   ],
+   "claim": "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss:x",
+   "explicit_id": null,
+   "expect": "error:bad-external-id"
+  },
+  {
+   "name": "system of 64 characters",
+   "vault": "pk_vault",
+   "external_ids": [
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss:x"
+   ],
+   "claim": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss:x",
+   "explicit_id": null,
+   "expect": "pk_jxztytyf5j73yapp5f6h"
+  },
+  {
+   "name": "empty id",
+   "vault": "pk_vault",
+   "external_ids": [
+    "gmail:"
+   ],
+   "claim": "gmail:",
+   "explicit_id": null,
+   "expect": "error:bad-external-id"
+  },
+  {
+   "name": "id of 1,024 bytes",
+   "vault": "pk_vault",
+   "external_ids": [
+    "gmail:éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+   ],
+   "claim": "gmail:éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+   "explicit_id": null,
+   "expect": "pk_435ndruwjisdhz76lcmx"
+  },
+  {
+   "name": "id over 1,024 bytes",
+   "vault": "pk_vault",
+   "external_ids": [
+    "gmail:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   ],
+   "claim": "gmail:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "explicit_id": null,
+   "expect": "error:bad-external-id"
+  },
+  {
+   "name": "NUL in the id",
+   "vault": "pk_vault",
+   "external_ids": [
+    "gmail:a\u0000b"
+   ],
+   "claim": "gmail:a\u0000b",
+   "explicit_id": null,
+   "expect": "error:bad-external-id"
+  },
+  {
+   "name": "NUL in the vault id",
+   "vault": "pk_v\u0000x",
+   "external_ids": [
+    "gmail:message-1",
+    "email:<m1@example.org>"
+   ],
+   "claim": "gmail:message-1",
+   "explicit_id": null,
+   "expect": "error:bad-vault-id"
+  },
+  {
+   "name": "empty vault id",
+   "vault": "",
+   "external_ids": [
+    "gmail:message-1",
+    "email:<m1@example.org>"
+   ],
+   "claim": "gmail:message-1",
+   "explicit_id": null,
+   "expect": "error:bad-vault-id"
+  },
+  {
+   "name": "bad pair in the list, no claim",
+   "vault": "pk_vault",
+   "external_ids": [
+    "gmail:a",
+    ":x"
+   ],
+   "claim": null,
+   "explicit_id": null,
+   "expect": "error:bad-external-id"
+  },
+  {
+   "name": "NFD id is a different id",
+   "vault": "pk_vault",
+   "external_ids": [
+    "gmail:é"
+   ],
+   "claim": "gmail:é",
+   "explicit_id": null,
+   "expect": "pk_uu5e245epud4wus5ccuf"
+  }
+ ]
+}

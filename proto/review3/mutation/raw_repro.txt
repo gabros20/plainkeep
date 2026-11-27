@@ -1,0 +1,43 @@
+== 1a: descriptor opened before a files->table relocation, written at each checkpoint ==
+   (relocation of 40 bookmarks; edit written through the held fd to pk_b001 at the named hook)
+   v06 kernel (review2 copy)  verified     transition=done    in_inode=True  row=1 candidate=0 file=-  LOST=False
+   v06 kernel (review2 copy)  moved-1      transition=done    in_inode=True  row=1 candidate=0 file=-  LOST=False
+   v06 kernel (review2 copy)  moved-all    transition=done    in_inode=True  row=0 candidate=0 file=-  LOST=True
+   v06 kernel (review2 copy)  pre-flip     transition=done    in_inode=True  row=0 candidate=0 file=-  LOST=True
+   v06 kernel (review2 copy)  in-tx        transition=done    in_inode=True  row=0 candidate=0 file=-  LOST=True
+   v06 kernel (review2 copy)  flipped      transition=done    in_inode=True  row=0 candidate=0 file=-  LOST=True
+   v06 kernel (review2 copy)  mirrored     transition=done    in_inode=True  row=0 candidate=0 file=-  LOST=True
+   v06 kernel (review2 copy)  done         transition=done    in_inode=True  row=0 candidate=0 file=-  LOST=True
+   v06 kernel (review2 copy)  after+0ms    transition=done    in_inode=True  row=0 candidate=0 file=-  LOST=True
+   v06 kernel (review2 copy)  after+100ms  transition=done    in_inode=True  row=0 candidate=0 file=-  LOST=True
+   v06 kernel (review2 copy): lost 8/10
+   R2 custody kernel          verified     transition=done    in_inode=True  row=1 candidate=0 file=-  LOST=False
+   R2 custody kernel          moved-1      transition=done    in_inode=True  row=1 candidate=0 file=-  LOST=False
+   R2 custody kernel          moved-all    transition=done    in_inode=True  row=0 candidate=1 file=.plainkeep/engine/custody/reloc-1/bookmarks/post/post-001.md  LOST=False
+   R2 custody kernel          pre-flip     transition=done    in_inode=True  row=0 candidate=1 file=.plainkeep/engine/custody/reloc-1/bookmarks/post/post-001.md  LOST=False
+   R2 custody kernel          in-tx        transition=done    in_inode=True  row=0 candidate=1 file=.plainkeep/engine/custody/reloc-1/bookmarks/post/post-001.md  LOST=False
+   R2 custody kernel          flipped      transition=done    in_inode=True  row=0 candidate=1 file=.plainkeep/engine/custody/reloc-1/bookmarks/post/post-001.md  LOST=False
+   R2 custody kernel          mirrored     transition=done    in_inode=True  row=0 candidate=1 file=.plainkeep/engine/custody/reloc-1/bookmarks/post/post-001.md  LOST=False
+   R2 custody kernel          done         transition=done    in_inode=True  row=0 candidate=1 file=.plainkeep/engine/custody/reloc-1/bookmarks/post/post-001.md  LOST=False
+   R2 custody kernel          after+0ms    transition=done    in_inode=True  row=0 candidate=1 file=.plainkeep/engine/custody/reloc-1/bookmarks/post/post-001.md  LOST=False
+   R2 custody kernel          after+100ms  transition=done    in_inode=True  row=0 candidate=1 file=.plainkeep/engine/custody/reloc-1/bookmarks/post/post-001.md  LOST=False
+   R2 custody kernel: lost 0/10
+== 1b: rename alpha -> beta plus 5 link rewrites; another writer creates a different beta.md after validation ==
+   v06: commit returned; report=[('conflict', 'notes/beta.md', 'kept the other version; ours is notes/beta--conflict-46bdfb4a.md')]
+   v06: links that should reach pk_alpha: reach it=0, reach another record=5 (resolve('beta') = pk_other); pk_alpha still exists: False
+   R2 [foreign beta.md after validation]: plan=partial steps={'contested': 1, 'suspended': 5} problems=0 [] links-to-wrong-record-unreported=0 other beta intact=True
+   R2 [foreign other/beta.md after the move, before render]: plan=done steps={'applied': 6} problems=0 [] links-to-wrong-record-unreported=0 other beta intact=True
+   R2 [foreign other/beta.md after render, before write]: plan=done steps={'applied': 6} problems=3 [('beta', 'ambiguous'), ('beta', 'ambiguous')] links-to-wrong-record-unreported=0 other beta intact=True
+   R2 [editor edits n2 after the move (rewrite rebased)]: plan=done steps={'applied': 6} problems=0 [] links-to-wrong-record-unreported=0 editor line kept=True rebased=['rw-notes_n2.md']
+== 1c(i): remove vs an editor that writes between the base check and the removal (deterministic injection) ==
+   fd-held in-place : v06 FileStore.cas(delete) -> True, editor bytes lost=True | R2 remove -> refused (changed), editor bytes at notes/n0.md
+   temp+rename      : v06 FileStore.cas(delete) -> True, editor bytes lost=True | R2 remove -> refused (changed), editor bytes at notes/n0.md
+== 1c(ii): remove vs a racing editor, 1500 races per cell, editor delay ~ U(0, 1.2 x remover duration) ==
+   editor=fdheld remover=v06: LOST= 233/1500  editor bytes at path=1267 in custody=0  remove refused/put back=1267
+   editor=fdheld remover=R2 : LOST=   0/1500  editor bytes at path=1500 in custody=0  remove refused/put back=1500
+   editor=rename remover=v06: LOST= 391/1500  editor bytes at path=1109 in custody=0  remove refused/put back=144
+   editor=rename remover=R2 : LOST=   0/1500  editor bytes at path=1500 in custody=0  remove refused/put back=1324
+== 1c(iii): create, reader polling the name: partial files seen (100 files x 4 MB) ==
+   v06 O_EXCL          : reads of an empty file=18331 of a partial file=0 complete=85624
+   R2 temp+RENAME_EXCL : reads of an empty file=0 of a partial file=0 complete=1564
+== test_repro: PASS  (15 s) ==

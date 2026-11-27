@@ -1,0 +1,19 @@
+== held-descriptor grid on r8: keep 0.5 s, sweep every 20 ms, writer keeps its handle 300 ms after writing; cell = lost/6 ==
+   op             gate              0ms     10ms     50ms    250ms    600ms   1000ms   2000ms   released
+   replace-exch   v07-amended         0        0        0        0        0        0        0   0
+   replace-exch   r8-sweep            0        0        0        0        0        0        0   0
+   replace-exch   r8-cleanup          0        0        0        0        0        0        0   0
+   replace-noexch v07-amended         0        0        0        0        0        0        0   0
+   replace-noexch r8-sweep            0        0        0        0        0        0        0   0
+   replace-noexch r8-cleanup          0        0        0        0        0        0        0   0
+   remove         v07-amended         0        0        0        0        0        0        0   0
+   remove         r8-sweep            0        0        0        0        0        0        0   0
+   remove         r8-cleanup          0        0        0        0        0        0        0   0
+   relocation     v07-amended         0        0        0        0        0        0        0   294
+   relocation     r8-sweep            0        0        0        0        0        0        0   0
+   relocation     r8-cleanup          0        0        0        0        0        0        0   294
+   mmap-remove    v07-amended         0        0        0        0        6        6        6   18
+   mmap-remove    r8-sweep            0        0        0        0        0        0        0   0
+   mmap-remove    r8-cleanup          0        0        0        0        0        0        0   0
+== holder evidence: one pass, descriptors + mappings 130 ms (median of 10); descriptors only 12 ms; proc_listpidspath 103 ms PER FILE; 723 processes, 232 not inspectable -> complete=False ==
+== test_heldfd: PASS  (210 s) ==

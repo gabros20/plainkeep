@@ -1,0 +1,251 @@
+RESULTS - proto/real/linux: plainkeep file mutation and crash safety on real Linux file systems
+Machine: OrbStack 2.2.5 machine "pk-real-linux" (Ubuntu 26.04.1, arm64, kernel 7.2.12-orbstack, Python 3.14.4,
+SQLite 3.46.1), on this Mac. Loop devices and an NBD device per file system. Date 2026-11-27.
+VERIFIED = measured here. READ = from documentation, not run. Raw output: raw/ (tables.txt is summarize.py's output).
+The repo was only read from inside the VM (sync_in.sh copies sources to /root/pk); results were pulled to the Mac.
+
+======================================================================== 0. DEVICE-MAPPER: NOT AVAILABLE, AND THE SUBSTITUTE
+dm-log-writes and dm-flakey are NOT in this kernel: /proc/config.gz has neither CONFIG_DM_LOG_WRITES nor CONFIG_DM_FLAKEY,
+/lib/modules has no dm-log-writes.ko / dm-flakey.ko / dm-snapshot.ko (`modprobe dm-log-writes` -> "not found"), and
+`dmsetup targets` lists linear, striped, error only (modules present: dm-mod, dm-crypt, dm-verity, dm-integrity, dm-bufio).
+The kernel has nbd.ko, so nbdlog.py is a user-space dm-log-writes: an NBD server exporting the image with
+NBD_FLAG_SEND_FLUSH|SEND_FUA (the block layer then treats it as a disk with a volatile write cache) that logs every
+WRITE (offset, bytes, FUA flag), every FLUSH and user marks sent on a UNIX socket. Requests are served one at a time, so log
+order = completion order. No host software was installed; no QEMU/Lima was needed.
+Crash model (crashlib.py), cuts after the workload's "start" mark (setup was sync(1)ed before it):
+  flush   the image right after every FLUSH and every FUA write
+  prefix  every write kept up to a cut (in-order loss: what a dm-log-writes replay does); <= 400 cuts (btrfs 250)
+  subset  a random cut, then a random subset of the writes since the last FLUSH dropped (the cache reordering a
+          power cut allows); 100 per run (btrfs 60)
+  Each state: rebuilt from base.img (reflink), mounted (journal / log recovery), engine recovery run twice
+  (digest compared), invariants checked, unmounted, fsck -n (e2fsck -fn, xfs_repair -n, btrfs check --readonly).
+Limits: whole requests only (no torn sectors inside one write); a write completed before a FLUSH is assumed durable even
+if it was in flight with it (more lenient than hardware); 64-300 MB images; one device (no stacked RAID / dm-crypt);
+default mount options only (ext4 data=ordered, no nobarrier, btrfs commit=30); NFS, SMB, ZFS, F2FS not run.
+
+======================================================================== 1. CAPABILITIES (Core r8 §4.2 table, Linux column)  VERIFIED
+caps.py, loop devices (tmpfs: a tmpfs mount); kernel 7.2.12.
+probe                                 ext4          xfs           btrfs         tmpfs         FAT32(vfat)   exFAT
+renameat2 RENAME_EXCHANGE             yes           yes           yes           yes           yes           no (EINVAL)
+renameat2 RENAME_NOREPLACE, free name yes           yes           yes           yes           yes           yes
+  onto a taken name -> EEXIST         yes           yes           yes           yes           yes           yes
+link()                                yes           yes           yes           yes           no (EPERM)    no (EPERM)
+O_EXCL                                yes           yes           yes           yes           yes           yes
+O_TMPFILE + linkat                    yes           yes           yes           yes           no (ENOTSUP)  no (ENOTSUP)
+FICLONE (copy-on-write clone)         no            yes           yes           no            no            no
+ctime changes on each of 400 rapid
+  writes, stat between writes         400/400       400/400       400/400       400/400       0/400         0/400
+ctime smallest step                   875 ns        916 ns        958 ns        1000 ns       2 s           10 ms
+ino stable: write, rename, dir move   yes           yes           yes           yes           yes           yes
+ino stable across a remount           yes           yes           yes           n/a           NO            NO
+re-created file gets the same ino     20/20         1/20          0/20          0/20          0/20          0/20
+  same ino AND i_generation           0/20          0/20          0/20          -             -             -
+  same ino AND statx btime            0/20          0/20          0/20          0/20          0/20          0/20
+statx btime                           yes           yes           yes           yes           yes           yes
+/proc/*/maps dev:ino == stat() dev:ino yes          yes           NO (0:66 vs 0:67) yes       yes           yes
+rename durable: fsync(file)+fsync(dir) yes          yes           yes           (RAM)         NO            yes (*)
+cross-dir rename durable, both dirs   yes           yes           yes           (RAM)         NO            yes (*)
+rename durable via an unrelated fsync yes           yes           NO            (RAM)         NO            yes (*)
+(*) exFAT reaches the durable state, but cuts INSIDE the operation leave the record at neither path or at both (sec. 4).
+Differences from the macOS column: Linux FAT32 and exFAT HAVE no-replace rename (and Linux FAT32 has exchange), so the
+r8 "weak volume" path (no no-replace AND no link) is never taken on Linux; ext4 reuses inode numbers immediately, so
+(dev, ino) does not identify a file instance (ino + i_generation, or ino + btime, did in 20/20); ctime is fine-grained
+(multigrain timestamps) on ext4/xfs/btrfs/tmpfs and useless on FAT/exFAT, as on macOS.
+
+======================================================================== 2. HOLDER EVIDENCE  VERIFIED
+holders_test.py; custody8.holders() ported to /proc: stat() of every /proc/<pid>/fd/* (fdinfo flags for "writable") and
+every file line of /proc/<pid>/maps (perms rw-s = writable shared). Engine and writer run as user pkuser.
+H1 the reviewer's case: mmap MAP_SHARED|PROT_WRITE, descriptor closed (ctypes, port/mmap_linux.py), file removed into
+custody, explicit approved cleanup, then a write through the mapping + msync(MS_SYNC) (returned 0 every time). Lost of 5:
+   fs      descriptors only   fd + maps, match (dev, ino)   fd + maps, match ino only
+   ext4    5                  0                              0
+   xfs     5                  0                              0
+   btrfs   5                  5                              0
+   tmpfs   5                  0                              0
+   /proc/*/maps catches the case on every fs, but on btrfs only when matched by inode number: maps shows the file
+   system's anonymous device (0:66), stat() the subvolume's (0:67). A false match only keeps a file longer.
+H2 census and cost (median of 7 scans; N same-user + N root sleepers, plus one same-user NON-DUMPABLE process that holds
+   the target by descriptor and writable mapping, as ssh-agent / gpg-agent / some sandboxes run):
+   processes   as pkuser: not inspectable   fd+maps   fd only   holder found    as root: not inspectable  fd+maps  found
+   16          16 (all system, root)        0.0 ms    0.0 ms    no              0                          0.9 ms   yes
+   616         316                          7.9 ms    1.9 ms    no              0                          19.5 ms  yes
+   1,216       616                          26.8 ms   4.5 ms    no              0                          35.9 ms  yes
+   Heavier: 314 python processes, 25,773 map lines, as root: fd+maps 15.5 ms, fd only 1.8 ms (~0.6 us per map line).
+   Not inspectable by a normal user: every other uid's process, AND same-uid non-dumpable processes (counted as denied).
+H3 holders "complete" evidence cannot see (all reported complete=True, denied=0, holder NOT found):
+   engine in a child PID namespace (unshare --pid; as a Flatpak or container would run it): 0 processes visible;
+   /proc mounted hidepid=invisible: 600 own processes visible, the non-dumpable holder silently absent.
+   Verdict: on Linux, as on macOS, "complete" is not a proof. Root in the initial namespace is complete (found it).
+
+======================================================================== 3. PORT AND SIGKILL KILL MATRICES  VERIFIED
+port/custody8.py is generated from review4/mutation/custody8.py by make_port.py (exact edits, port/custody8.diff, 217
+lines): renameat2 for renamex_np (EXCHANGE=2, NOREPLACE=1), /proc holders() (PK_HOLDER_MATCH=devino|ino), statx btime
+for st_birthtime, and an optional PK_DIRSYNC=1 that fsyncs the affected directories (source first) after every rename,
+exchange, link or capture. plan8.py, fixtures.py, worker8.py, test_mixed_kill.py run UNCHANGED (port/common.py replaces
+the macOS disk-image helpers). run_kill.py = test_mixed_kill.matrix on each mounted fs.
+   fs      mixed/exch  mixed/noexch  files/exch  files/noexch  inbox   points   failures
+   ext4    33          35            60          72            11      211      0
+   xfs     33          35            60          72            11      211      0
+   btrfs   33          35            60          72            11      211      0
+   tmpfs   33          35            60          72            11      211      0
+   vfat    33          35            60          72            11      211      0
+   exfat   -           35            -           72            11      118      0   (no exchange)
+   1,173 kill points, each recovered twice and retried: 0 failures. Mutants on ext4: payload-after-journal 3 points,
+   outbox-outside-txn 1, move-no-target-check 4 -- all detected (same counts as on APFS). No partial-unproven outcomes:
+   no Linux volume is "weak" (sec. 1).
+
+======================================================================== 4. POWER LOSS  VERIFIED
+run_power.py / power.py. 65 recordings (13 scenario variants x 5 fs), 13,175 crash states replayed.
+Invariants at every state: nothing acknowledged lost (the marks are the acknowledgements below); no file under the vault
+(or a final-named segment / backup) that is not a whole known version; every original's bytes still exist; one file per
+record id; rows reference files holding their record; receipts == applied steps == outbox, all published; second
+recovery changes nothing; a retry returns the same plan; SQLite integrity_check ok; fsck clean.
+Acknowledgements: (a) a journal commit after each custody op (ack-replace/remove/create); (b) the plan's journal row
+("ack" = accepted), and apply() returning done; (c) after each segment's rename (seg-k); (d) backup() returning.
+Variants: plain = the prototypes as written; dirsync = PK_DIRSYNC=1; segment full = fsync file, rename, fsync dir;
+nodir = no directory fsync; nofsync = none; backup durable = fsync every captured file and dir, rename, fsync parent.
+
+   scenario/variant       ext4 states/fail   xfs states/fail   btrfs states/fail    notes
+   (a) custody/plain      156 / 0            57 / 0            118 / 28             btrfs: ACKED remove lost x28
+   (a) custody/dirsync    131 / 0            68 / 0            159 / 0
+   (a) custody/noexch     108 / 0            57 / 0            109 / 30             btrfs: ACKED remove lost x30
+   (a) noexch/dirsync     139 / 0            74 / 0            158 / 0
+   (b) plan/plain         239 / 0            159 / 0           243 / 85             btrfs: plan done, old.md back
+   (b) plan/dirsync       269 / 0            172 / 0           301 / 0
+   (b2) files/plain       375 / 0            264 / 0           389 / 60             btrfs: plan done, y.md back
+   (b2) files/dirsync     461 / 0            314 / 0           438 / 0
+   (c) segment/full       155 / 0            74 / 0            172 / 0
+   (c) segment/nodir      111 / 79           50 / 34           124 / 93             ACKED segments missing
+   (c) segment/nofsync    1 / 1              2 / 1             2 / 1                nothing reached the disk at all
+   (d) backup/plain       123 / 4            50 / 8            99 / 15              ACKED backup missing; xfs 1 and
+                                                                                    btrfs 1 HALF BACKUP under final name
+   (d) backup/durable     359 / 0            149 / 0           353 / 0
+   Recommended variants (dirsync / full / durable): ext4 1,514 states, xfs 851, btrfs 1,581 -> 0 failures, 0 fsck errors.
+   fsck: 0 failures on ext4, xfs, btrfs in every variant.
+Why ext4 and XFS pass "plain": their journals are ordered, so the journal's fsync (SQLite WAL, synchronous=FULL) also
+commits every earlier rename. btrfs fsync logs only the fsynced inode (log tree), so a rename into custody stays
+uncommitted until the 30 s transaction: the acknowledged step comes back after the cut.
+Extras (FAT, same harness; fsck.vfat/fsck.exfat -n report the dirty flag after any cut, so their fsck counts mean little):
+   vfat   2,360 of 3,177 states fail in EVERY variant, including dirsync/full/durable: acknowledged exchange lost,
+          files reading EIO (damaged cluster chains), SQLite "disk I/O error", empty custody metadata that crashes
+          Store.recover() (json.load), a torn segment under its final name in 183 of 203 "full" states that crashes
+          plan8.segments() (rsplit), synced setup lost (sync(2)/syncfs send NO cache flush on FAT: 0 FLUSH measured).
+   exfat  607 of 3,216 fail, dirsync included: SQLite disk I/O errors, half files, "original bytes of old.md / y.md lost"
+          (the record at neither path inside a cross-directory rename), rows referencing a file without their record.
+   backup/durable on exfat: 0 of 343 failed; vfat 10 of 337 (setup lost / EIO).
+Verdict: the r8 protocol (custody + plan state machine + outbox) is power-safe on ext4 and XFS as written, and on btrfs
+only with directory fsyncs; log segments need the directory fsync on all three; backups need flushes before their final
+rename on all three. FAT32 and exFAT cannot hold engine state durably under power loss.
+
+======================================================================== 5. FSYNC SEMANTICS  VERIFIED
+litmus.py / run_litmus.py: each operation on a fresh fs, then every crash state at the acknowledgement (all subsets of the
+unflushed writes, exhaustive up to 2^6). YES = durable in every state; ! = a torn/empty/zero/EIO file, or the record at
+both or neither path, after the ack; ~ = such a state inside the operation.
+   operation                                            ext4   xfs    btrfs  vfat   exfat
+   new name: fsync(f.part), rename                      no     no     no     no     no
+     + fsync(dir)                                       YES    YES    YES    no     YES
+     + syncfs() instead                                 YES    YES    YES    no     no
+     no fsync of the data, rename, fsync(dir)           no!    no!    no!    no     no!~   ext4: EMPTY; others EMPTY
+   over an existing name: fsync(t), rename              no     no     no     no     no     (old version)
+     + fsync(dir)                                       YES    YES    YES    no!~   YES    vfat: EIO
+     no fsync of the data, rename, fsync(dir)           no!    no!    no!    no!~   no!~   ext4: ZEROS (size kept, no
+                                                                                           extents), xfs/btrfs: EMPTY
+   rename, then fsync(f) by its new name                YES    YES    YES    YES    YES
+   RENAME_NOREPLACE, fsync(dir)                         YES    YES    YES    no     YES
+   link + unlink, fsync(dir)                            YES    YES    YES    n/a    n/a    (no link)
+   cross-dir v/x -> c/x, then only the journal's fsync  YES    YES    no     no     YES~
+     fsync(c) only (destination dir)                    YES    YES    no!    no     YES~   btrfs: AT BOTH NAMES
+     fsync(c), fsync(v)  (destination first)            YES    YES    YES~   no     YES~   btrfs: both names inside
+     fsync(v), fsync(c)  (source first)                 YES    YES    YES    no     YES~
+     fsync(c/x) only (the moved file)                   YES    YES    YES    no!~   YES~   vfat: at both names
+     syncfs()                                           YES    YES    YES    no!    no!~
+   RENAME_EXCHANGE, then only the journal's fsync       YES    YES    no     no     n/a
+     + fsync both dirs                                  YES    YES    YES    no     n/a
+   Flushes: a file fsync = 1 FLUSH + 1 FUA (journal commit) on ext4/xfs/btrfs; a directory fsync adds one more
+   (btrfs cross-dir 2/2); FAT: FLUSH without FUA, and syncfs()/sync() 0 FLUSH.
+Compared with macOS: Core r8 §4.4 assumes fsync() does not reach the medium and F_FULLFSYNC does. On Linux fsync() is the
+full flush (FLUSH + FUA measured), so the per-plan "full flush" maps to fsync(), not to a special call. What Linux adds is
+that a file fsync does NOT make a rename durable unless the file system orders its journal (ext4, XFS): on btrfs the
+directories must be fsynced, source first; and a renamed file must have been fsynced before the rename on every fs.
+NOT VERIFIED: whether APFS needs the directory fsync too (the macOS prototype has none in custody8); same rule applies.
+
+======================================================================== 6. RULE TEXT FOR CORE r8
+§4.2, under "Capabilities per volume", replace the sentence "Measured with disk images on macOS; Linux (...) are from
+documentation and are probed the same way." with:
+  "Measured with disk images on macOS and with loop devices on Linux 7.2 (`proto/real/linux/`): ext4, XFS and btrfs have
+  every capability; Linux FAT32 and exFAT have no-replace rename (FAT32 also exchange) but no hard links, and their
+  inode numbers change at every mount. On ext4 a re-created file gets the same inode number (20 of 20), so a file
+  instance is (device, inode, generation) or (device, inode, birth time), never (device, inode). Windows (`ReplaceFileW`,
+  `MoveFileEx`, sharing modes) is from documentation."
+§4.2 table: add the Linux values above, and two rows:
+  | Rename durable after a file fsync | APFS: untested | ext4, XFS: yes (ordered journal); btrfs: only after fsync of
+    both directories, source first; FAT32: never; exFAT: yes, but a cut inside a cross-directory rename can leave the
+    file at neither path | Every rename is followed by directory fsyncs |
+  | Holder evidence | ... | Linux: /proc/<pid>/fd and /proc/<pid>/maps; mappings matched by inode number on any device
+    (btrfs maps report another device); other users', non-dumpable, other PID namespaces' and hidepid-hidden processes
+    are not seen, the last two without any sign | Release is never automatic |
+§4.2 "Weak volumes": replace the first sentence with:
+  "Weak volumes. On macOS FAT32 and exFAT have no no-replace rename onto a free name and no hard links (...as now...).
+  On Linux they have no-replace rename and take the ordinary path, but no FAT volume survives a power cut: measured,
+  sync(2) and syncfs send no cache flush, cuts leave files that read EIO, SQLite reporting disk I/O errors, and on exFAT
+  a record at neither path. The engine never keeps `.plainkeep/engine/` or `vault.sqlite` on FAT32 or exFAT; a vault
+  there promises *written*, not *durable* (PKF §16.7), like a phone."
+§4.4 "Retention by default", append: "On Linux a mapping is found in /proc/<pid>/maps only by its inode number (btrfs
+reports a different device there than stat() does); a process in another PID namespace or under hidepid is invisible
+and not counted as uninspectable, so no host establishes complete evidence."
+§4.4 "Durability", replace the paragraph with:
+  "Durability. A step is durable when its bytes and its name are: every payload and custody file is fsynced before it
+  is renamed (a rename of an unflushed file left an empty or zero-filled file after a cut on ext4, XFS and btrfs, even
+  with the directory fsynced), and every rename, exchange, link or unlink is followed by an fsync of the directories it
+  touched, the source directory first, before the journal records the step. ext4 and XFS would make an earlier rename
+  durable through any later fsync; btrfs does not: without directory fsyncs, acknowledged removes and plans came back
+  after a cut in 28 of 118, 85 of 243 and 60 of 389 crash states, and with them in 0 of 1,056; fsyncing the destination
+  directory first left a file at both names. One full flush per plan, on the journal, then covers the rows; a bulk plan
+  writes every file aside, flushes each, renames, then fsyncs each touched directory once. On macOS fsync() does not
+  flush the drive's cache and F_FULLFSYNC does, at about 3 ms; on Linux fsync() is the full flush (a FLUSH and a FUA
+  write, measured).
+  Recovery treats unreadable engine files (custody metadata, payloads, segments) as evidence, never as fatal: it keeps
+  the file, reports it, and removes only the engine's own temporaries (`*.pkc.json.w`, `*.part`)."
+§4.4 "Tested", append: "Power loss (`proto/real/linux/`): every flush point, every write and random reorderings of the
+  unflushed writes, replayed through a block-level write log on ext4, XFS and btrfs: 3,946 crash states of custody
+  steps, mixed plans, segments and backups with the rules above, none failed and fsck clean; 1,173 SIGKILL points on
+  six Linux file systems, none failed."
+§8 (backups), add: "A finished backup is published like a segment: every captured file and directory fsynced, the
+  attempt directory renamed to its final name, the parent fsynced. As prototyped (no flush) a returned backup was
+  missing after a cut in 4 of 123 (ext4), 8 of 50 (XFS) and 15 of 99 (btrfs) states, once present under its final name
+  without verifying; with the flushes, 0 of 861. A restore verifies the manifest before trusting a backup."
+Appendix C, "Writing" row, replace with:
+  "As `<name>.part`: written, fsynced, renamed, and the directory fsynced before the segment counts as published (its
+  outbox rows marked). A host that cannot fsync a directory, or whose volume is FAT32 or exFAT, writes the segment
+  but does not call it durable. A reader ignores `.part` files and a segment whose trailer or name hash fails, and
+  never stops on one; recovery deletes such a file and republishes from the outbox, which names it the same."
+  Measured: without the directory fsync, acknowledged segments were missing in 79 of 111 (ext4), 34 of 50 (XFS) and
+  93 of 124 (btrfs) states; with it, 0 of 401. On FAT32 a torn segment stood under its final name in 183 of 203 states
+  and crashed plan8.segments().
+PKF §16.7 "A save has four states": add after *durable*: "(on Linux: the file and its directory fsynced; never on a
+FAT32 or exFAT volume)".
+
+======================================================================== 7. FILES
+nbdlog.py        NBD server that logs WRITE/FLUSH/FUA/marks (the dm-log-writes substitute)
+crashlib.py      record, crash-state generation (flush / prefix / subset), rebuild, mount, fsck
+caps.py          part 1 probes                         run_litmus.py + litmus.py   part 5
+holders_test.py  part 2                                run_kill.py                 part 3 (unchanged review4 matrix)
+power.py         part 4 workloads + checkers           run_power.py, run_power_all.sh   part 4 driver
+make_port.py     generates port/custody8.py + port/custody8.diff from review4    port/common.py, mmap_linux.py, nodump.py
+summarize.py     raw/*.json -> raw/tables.txt          sync_in.sh  copies sources into the VM;  smoke.py  recorder smoke test
+raw/             caps.json, litmus.{json,txt}, holders.json, kill-<fs>.{json,txt}, power/<fs>-<scenario>-<variant>.json
+                 (every state's result), power-<fs>.log, tables.txt
+Run (in the VM, as root): sh sync_in.sh; python3 -B caps.py; python3 -B run_litmus.py; python3 -B holders_test.py;
+python3 -B run_kill.py <fs> [--mutants]; sh run_power_all.sh <fs>. Mac: python3 -B make_port.py; python3 -B summarize.py.
+
+======================================================================== 8. STILL UNTESTED
+- Torn sectors inside one write; real disks and SSDs (the device here is a user-space NBD server on a btrfs image file).
+- APFS and HFS+ under power loss (no block-level logger on macOS); whether APFS needs the directory fsync.
+- ext4 data=journal / data=writeback, nobarrier, btrfs with commit= changes, XFS with reflink-based capture under load.
+- NFS, SMB, ZFS, F2FS; FAT on real USB media; Windows.
+- Holders with real editors and databases; a holder opening the custody path between the scan and the unlink.
+- Concurrent engines and external writers during a power cut (the workloads are single-writer).
+
+CLEANUP
+See the final message: the OrbStack machine pk-real-linux was deleted with `orb delete`; no /tmp/pk-real-linux-* paths
+existed on the Mac; nothing was refused.

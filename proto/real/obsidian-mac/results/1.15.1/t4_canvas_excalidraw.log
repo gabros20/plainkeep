@@ -1,0 +1,8 @@
+open-only {'step': 'open-only', 'bytes_equal': False, 'value_equal': True, 'value_equal_except_intended': True, 'node_order_before': ['b2', 'a1', 'g0'], 'node_order_after': ['b2', 'a1', 'g0'], 'unknown_top_key_kept': True, 'unknown_node_key_kept': True, 'trailing_newline': False, 'indent_before': '  "n', 'indent_after': '\t"no'}
+move {'step': 'move', 'bytes_equal': False, 'value_equal': False, 'value_equal_except_intended': True, 'node_order_before': ['b2', 'a1', 'g0'], 'node_order_after': ['g0', 'b2', 'a1'], 'unknown_top_key_kept': True, 'unknown_node_key_kept': True, 'trailing_newline': False, 'indent_before': '\t"no', 'indent_after': '\t"no'}
+edit-text {'step': 'edit-text', 'bytes_equal': False, 'value_equal': False, 'value_equal_except_intended': True, 'node_order_before': ['g0', 'b2', 'a1'], 'node_order_after': ['g0', 'b2', 'a1'], 'unknown_top_key_kept': True, 'unknown_node_key_kept': True, 'trailing_newline': False, 'indent_before': '\t"no', 'indent_after': '\t"no', 'text_node_after': [{'id': 'b2', 'type': 'text', 'text': 'second, edited', 'pk_node': 'kept?', 'x': 400, 'y': 0, 'width': 200, 'height': 60}]}
+excalidraw 1 obsidian-inline-title textElements->new True scene->new True None
+excalidraw 2 obsidian-inline-title textElements->new True scene->new True None
+excalidraw 3 obsidian-fileManager.renameFile textElements->new True scene->new True None
+excalidraw 7 plainkeep-pkRename-via-vault textElements->new True scene->new True None
+excalidraw 11 plainkeep-pkRename-via-fileManager textElements->new True scene->new True None

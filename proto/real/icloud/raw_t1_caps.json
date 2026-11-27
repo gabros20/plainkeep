@@ -1,0 +1,152 @@
+{
+  "initial_upload_s": [
+    4.1,
+    0.0
+  ],
+  "xattrs_after_upload": [
+    "com.apple.provenance"
+  ],
+  "ctime_drift_after_upload_ns": 0,
+  "renamex_swap": {
+    "ok": true,
+    "result": {
+      "a_now": "B-original\n",
+      "b_now": "A-original\n",
+      "ino_a_before": 515538580,
+      "ino_a_after": 515538581,
+      "ino_b_before": 515538581,
+      "ino_b_after": 515538580,
+      "file_id_a_before": 515538580,
+      "file_id_a_after": 515538581,
+      "ctime_a_changed": true
+    }
+  },
+  "upload_after_exchange_s": [
+    0.0,
+    0.0
+  ],
+  "brctl_after_exchange": {
+    "rc": 0,
+    "total_lines": 4,
+    "test_lines": []
+  },
+  "evict_a": [
+    false,
+    "The file couldn\u2019t be saved."
+  ],
+  "evict_b": [
+    true,
+    null
+  ],
+  "after_evict_a": {
+    "st": {
+      "ino": 515538581,
+      "dev": 16777232,
+      "size": 11,
+      "blocks": 8,
+      "mtime_ns": 1795806098533626491,
+      "ctime_ns": 1795806112618048462,
+      "flags": "0x40",
+      "dataless": false,
+      "nlink": 1
+    },
+    "ubiq": {
+      "ubiq": true,
+      "uploaded": true,
+      "uploading": false,
+      "upload_err": null,
+      "dl_status": "NSURLUbiquitousItemDownloadingStatusCurrent",
+      "downloading": false,
+      "conflicts": false,
+      "excluded": false,
+      "file_res_id": "b'\\x95~\\xba\\x1e\\x00\\x00\\x00\\x00gEd\\x00\\x",
+      "file_id": 515538581
+    }
+  },
+  "readback_after_exchange": {
+    "a": "B-original\n",
+    "b": "A-original\n"
+  },
+  "exchange_upload_correct": true,
+  "renamex_excl_free": {
+    "ok": true,
+    "result": true
+  },
+  "renamex_excl_taken": {
+    "ok": false,
+    "errno": "EEXIST",
+    "msg": "File exists"
+  },
+  "renamex_excl_taken_kept_both": true,
+  "link": {
+    "ok": true,
+    "result": 2
+  },
+  "link_upload": {
+    "b": {
+      "ubiq": true,
+      "uploaded": true,
+      "uploading": false,
+      "upload_err": null,
+      "dl_status": "NSURLUbiquitousItemDownloadingStatusCurrent",
+      "downloading": false,
+      "conflicts": false,
+      "excluded": false,
+      "file_res_id": "b'\\x94~\\xba\\x1e\\x00\\x00\\x00\\x00gEd\\x00\\x",
+      "file_id": 515538580
+    },
+    "d": {
+      "ubiq": true,
+      "uploaded": true,
+      "uploading": false,
+      "upload_err": null,
+      "dl_status": "NSURLUbiquitousItemDownloadingStatusCurrent",
+      "downloading": false,
+      "conflicts": false,
+      "excluded": false,
+      "file_res_id": "b'\\x94~\\xba\\x1e\\x00\\x00\\x00\\x00gEd\\x00\\x",
+      "file_id": 515538580
+    }
+  },
+  "link_same_ino": true,
+  "clonefile": {
+    "ok": true,
+    "result": "B-original\n"
+  },
+  "clone_upload_s": 3.1,
+  "o_excl": {
+    "ok": true,
+    "result": "second O_EXCL -> EEXIST"
+  },
+  "ctime_on_same_size_write": {
+    "size_same": true,
+    "mtime_same": true,
+    "ctime_changed": true
+  },
+  "file_id_stability": {
+    "created": [
+      515538950,
+      "b'\\x06\\x80\\xba\\x1e\\x00\\x00\\x00\\x00gEd\\x0"
+    ],
+    "uploaded": [
+      515538950,
+      "b'\\x06\\x80\\xba\\x1e\\x00\\x00\\x00\\x00gEd\\x0"
+    ],
+    "evicted": [
+      515538950,
+      "b'\\x06\\x80\\xba\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+      true
+    ],
+    "materialised": [
+      515538950,
+      "b'\\x06\\x80\\xba\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+      false
+    ],
+    "ino_stable": true
+  },
+  "final_brctl": {
+    "rc": 0,
+    "total_lines": 4,
+    "test_lines": []
+  }
+}

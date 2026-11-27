@@ -1,0 +1,3008 @@
+{
+ "fail_kinds": {
+  "ACKED replace lost": 96,
+  "HALF FILE notes/x.md (f8b7a80e)": 5,
+  "engine state missing": 8,
+  "journal disk I/O error": 3
+ },
+ "failures": 112,
+ "first_failures": [
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 64,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 69,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 75,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 81,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 87,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 89,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "state_kind": "flush"
+  }
+ ],
+ "fs": "vfat",
+ "fsck_failures": 157,
+ "log": {
+  "bytes": 66560,
+  "flushes": 11,
+  "fua": 0,
+  "marks": [
+   "start",
+   "ack-replace",
+   "ack-remove",
+   "ack-create"
+  ],
+  "workload_secs": 0.35,
+  "writes": 46
+ },
+ "outcomes": {
+  "fail": 104,
+  "ok": 45,
+  "setup-lost": 8
+ },
+ "results": [
+  {
+   "acked": [],
+   "cut": 42,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128958 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 47,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 52,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 58,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 64,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 69,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128955 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 75,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 81,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 87,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 89,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 97,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 38,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ferences: (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 39,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ferences: (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 40,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128958 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 41,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128958 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 43,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128958 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 44,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128958 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 45,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 46,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 48,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 49,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 50,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 51,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 53,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 54,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 55,
+   "dropped": 0,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": "es).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128883 vs. really 128897)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 12 files, 125/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 56,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 57,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 60,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 61,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 62,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 63,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 65,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 66,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 67,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128955 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 68,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128955 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 70,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128955 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 71,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128955 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 72,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "journal disk I/O error"
+   ],
+   "fsck": "es).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128866 vs. really 128881)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 12 files, 141/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 73,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 74,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 77,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 78,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 79,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 80,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 82,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 83,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 84,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "journal disk I/O error"
+   ],
+   "fsck": "es).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128865)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 12 files, 157/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 85,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 86,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 90,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 91,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 92,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "es).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128827 vs. really 128849)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 12 files, 173/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 93,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "es).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128811 vs. really 128849)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 12 files, 173/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 94,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "es).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128811 vs. really 128849)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 12 files, 173/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 95,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "es).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128811 vs. really 128849)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 12 files, 173/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 96,
+   "dropped": 0,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 93,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "es).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128811 vs. really 128849)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 12 files, 173/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 48,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 40,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "ferences: (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 39,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "ferences: (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 86,
+   "dropped": 2,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "journal disk I/O error"
+   ],
+   "fsck": "es).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128865)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 12 files, 157/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 68,
+   "dropped": 3,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 84,
+   "dropped": 2,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "journal disk I/O error"
+   ],
+   "fsck": "es).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128865)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 12 files, 157/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 71,
+   "dropped": 2,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128955 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 85,
+   "dropped": 2,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 43,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128958 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 45,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128958 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 39,
+   "dropped": 4,
+   "errs": [
+    "engine state missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128897 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 63,
+   "dropped": 2,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 41,
+   "dropped": 6,
+   "errs": [
+    "HALF FILE notes/x.md (f8b7a80e)",
+    "HALF FILE notes/y.md (a6e67850)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128906 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 80,
+   "dropped": 2,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 45,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 74,
+   "dropped": 3,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "journal disk I/O error"
+   ],
+   "fsck": "es).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128866 vs. really 128881)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 12 files, 141/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 96,
+   "dropped": 5,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 54,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 79,
+   "dropped": 2,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 53,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 95,
+   "dropped": 3,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "es).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128827 vs. really 128849)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 12 files, 173/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 39,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128906 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 61,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 62,
+   "dropped": 2,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 51,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 38,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ferences: (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 78,
+   "dropped": 2,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 46,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128958 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 62,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 79,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 61,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 50,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 68,
+   "dropped": 3,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128955 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 63,
+   "dropped": 3,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 39,
+   "dropped": 5,
+   "errs": [
+    "engine state missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128897 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 92,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 79,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 74,
+   "dropped": 4,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "journal disk I/O error"
+   ],
+   "fsck": "es).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128866 vs. really 128881)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 12 files, 141/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 38,
+   "dropped": 4,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128906 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 85,
+   "dropped": 4,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 60,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 40,
+   "dropped": 5,
+   "errs": [
+    "engine state missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128885 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 55,
+   "dropped": 2,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": "es).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128883 vs. really 128897)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 12 files, 125/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 39,
+   "dropped": 3,
+   "errs": [
+    "HALF FILE notes/x.md (f8b7a80e)",
+    "HALF FILE notes/y.md (a6e67850)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "fsck": "ferences: (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 90,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 93,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "es).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128811 vs. really 128849)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 12 files, 173/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 67,
+   "dropped": 2,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128955 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 83,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 40,
+   "dropped": 4,
+   "errs": [
+    "engine state missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128897 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 66,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 72,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "journal disk I/O error"
+   ],
+   "fsck": "es).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128866 vs. really 128881)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 12 files, 141/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 84,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 74,
+   "dropped": 3,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 95,
+   "dropped": 3,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "es).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128811 vs. really 128849)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 12 files, 173/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 71,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128955 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 51,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 80,
+   "dropped": 2,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 55,
+   "dropped": 1,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": "es).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128883 vs. really 128897)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 12 files, 125/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 73,
+   "dropped": 2,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 51,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 49,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 77,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 74,
+   "dropped": 3,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 50,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 96,
+   "dropped": 4,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128932 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 62,
+   "dropped": 2,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 38,
+   "dropped": 3,
+   "errs": [
+    "engine state missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128897 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 67,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128955 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 40,
+   "dropped": 3,
+   "errs": [
+    "engine state missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128885 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 78,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 86,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 44,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128958 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 38,
+   "dropped": 2,
+   "errs": [
+    "engine state missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128897 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 96,
+   "dropped": 2,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "es).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128897 vs. really 128849)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 12 files, 173/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 72,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128955 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 50,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 41,
+   "dropped": 4,
+   "errs": [
+    "HALF FILE notes/x.md (f8b7a80e)",
+    "HALF FILE notes/y.md (a6e67850)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "fsck": "ferences: (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 68,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128955 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 79,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 68,
+   "dropped": 3,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 51,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 40,
+   "dropped": 4,
+   "errs": [
+    "HALF FILE notes/x.md (f8b7a80e)",
+    "HALF FILE notes/y.md (a6e67850)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128894 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 41,
+   "dropped": 3,
+   "errs": [
+    "HALF FILE notes/x.md (f8b7a80e)",
+    "HALF FILE notes/y.md (a6e67850)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128894 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 38,
+   "dropped": 4,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128906 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 91,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 83,
+   "dropped": 2,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 93,
+   "dropped": 2,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "es).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128811 vs. really 128849)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 12 files, 173/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 67,
+   "dropped": 2,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 50,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 78,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 86,
+   "dropped": 3,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128948 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 41,
+   "dropped": 7,
+   "errs": [
+    "engine state missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128897 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 66,
+   "dropped": 2,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 57,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 56,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 93,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y",
+    "ACKED create lost: c.md is None"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128932 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 80,
+   "dropped": 2,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X",
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 62,
+   "dropped": 1,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 74,
+   "dropped": 2,
+   "errs": [
+    "ACKED replace lost: x.md is OLD_X"
+   ],
+   "fsck": "tes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128955 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  }
+ ],
+ "scenario": "custody",
+ "secs": 8,
+ "states": {
+  "flush": 11,
+  "prefix": 46,
+  "subset": 100
+ },
+ "tag": "vfat-custody-noexch",
+ "total": 157,
+ "variant": "noexch"
+}

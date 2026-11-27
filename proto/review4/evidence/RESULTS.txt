@@ -1,0 +1,189 @@
+review4/evidence RESULTS  (R22 projections + whole-document canvases, R23 policy boundary + jobs)   2026-11-27
+Python 3.12 stdlib (zoneinfo with the macOS tz database). 3 suites, 31 tests, all pass:
+  python3 -B test_repro07.py   7   1a-1g reproduced on copied 0.7 code, each rerun on R22/R23
+  python3 -B test_r22.py      10   vp2 grammar + fuzz, 17 researcher cases, ev2, seal, redaction/purge, 2,500 canvas
+                                   histories, Excalidraw
+  python3 -B test_r23.py      14   input paths + exits + 3,000 random programs, revocation memory (250 random restore
+                                   sequences x 2), pinned publish, jobs (30-case crash grid, takeover, timeout,
+                                   cancel), Budapest DST, run logs
+Copied 0.7 code (proto/review3/evidence, unmodified except import names): owntext.py, codec.py, cite.py,
+verify07.py (=verify.py), egress07.py (=egress.py), provenance07.py (=provenance.py), publish07.py (=publish.py),
+scenarios07.py (=scenarios.py).
+New: projections.py (own text / vp2 / seal1 / ev2), redact.py, canvas.py, policy.py, revocations.py,
+publish_snap.py, jobs.py, schedule.py, runlog.py.
+
+=====================================================================================================
+1. REPRODUCTIONS on 0.7 code, and the reruns
+=====================================================================================================
+1a nested claim under ## Evidence, "The bridge holds" -> "The bridge failed"
+     0.7 vp1   bb22c02d76a2e4b0 -> bb22c02d76a2e4b0 (same); status stays human-reviewed
+     vp2       e4bc4911c2657998 -> 635af7c0bfb1bf31; status -> reviewed-earlier-version.
+     vp2 keeps ("### Claim", "The bridge holds") under Evidence. A legacy vp1 attestation on this record
+     -> reviewed-earlier-version (see A3).
+1b evidence line edited in place to cite pk_oth (another record with identical section text)
+     0.7 ev1 2b7de0c8bfc3ad0f -> 2b7de0c8bfc3ad0f, vp1 same, status human-reviewed with no qualifier
+     ev2 abce1f8f1737c41e -> b683e058f43d3115 (row target id pk_src -> pk_oth; line digest changes too);
+     status human-reviewed + evidence-changed-since-review.
+1c "## Content / Intro / ### Page 1 / Alpha / ### Page 2 / Beta / ## Notes"
+     §11 own text "Intro line."; §18 seal text = Intro + both pages. Editing Page 2: own selector
+     65708da2514d2f1c unchanged, §18 seal changes. Appending an Obsidian block anchor " ^b1": §18 seal
+     changes, own text does not. R22 seal1: Page 2 edit breaks it; the anchor, CRLF + trailing spaces and an
+     appended "# Excalidraw Data" level-1 heading do not.
+1d Canvas, 0.7 per-node merge: delete node b || add label to edge e1 (a->b) -> ['dangling edge e1'].
+     Concurrent reorders -> 2 order values; z-order shown b,a,c,d (neither writer's order); the node d added
+     concurrently is absent from the order register. Whole-document: 2 siblings, both valid; a person picks
+     one -> 1 value on both replicas.
+1e r7 §6.2 vs §6.5 on one manifest (reads journal (private), embedding remote_ok): §6.2 "allowed: fresh
+     instance for send calls", §6.5 "refused". Two leak paths with §6.2 fresh instances:
+     A (copied provenance07, unmodified): job progress passed to a fresh send instance as an argument
+       (arguments are not labelled) -> sent "Divorce hearing on Monday; passport X123".
+     B (r7 §6.5 `query` host call, which review3's model lacked, added as r7 describes it; nothing labels
+       its results) -> sent "Divorce hearing on Monday; passport X1234567."
+     R23: remote instance gets jobs (done 1, refused 1: the private one), query results [] for "hearing",
+     a local instance calling a remote provider -> denied; sent = ["Public note about bridges."].
+1f restore of B's log AND grants.sqlite to a pre-revocation backup (before restore, after, after a sync with A):
+     0.7  revoked on A:             refused, RAN, refused        (window until the next sync)
+     0.7  revoked on B (only copy): refused, RAN, RAN            (lost for good)
+     R23  revoked on A:             refused, refused, refused
+     R23  revoked on B (only copy): refused, refused, refused
+     R23  memory restored as well:  refused, RAN, refused        (residual, stated in revocations.py)
+     Random: 250 sequences of revoke/approve/sync/backup/restore/call (77 restores, 499 calls): 0.7 ran 7 calls
+     after a revocation B had seen with no later approval; R23 0.
+1g provider call succeeds, worker dies before the checkpoint, restart:
+     0.7 (key dedupes kernel writes only): provider effects 2, kernel writes 1.
+     R23 without provider dedupe: outcome unknown, effects 1. With dedupe: done, effects 1.
+
+=====================================================================================================
+2. TESTS
+=====================================================================================================
+vp2 (review projection): 16 hand cases all as intended. Unchanged by: the first evidence line (creates the
+  section), 3 lines, lines reordered with blank lines between, a review line, a log line, a redaction + a
+  correction, header updated/checked. Changed by: nested ### Claim, prose under Evidence, a fenced block under
+  Reviews, an indented continuation, a near-miss line (no ^id), an evidence line with trailing spaces,
+  "### Evidence" at level 3, a log line under Evidence, the current text.
+  Fuzz, 1,500 documents: 1-5 grammar appends each kept vp2 in 1,500/1,500; one non-grammar line inserted at a
+  random place under an append-only heading changed vp2 in 1,500/1,500.
+Researcher scenario, 17 cases (fixture copied from review3): every drift code and flag as in review3 (ok 10 incl. baseline,
+  moved 2, text-changed 4, target-deleted 1); the reviewed report's vp2 unchanged in all 17; status
+  human-reviewed in all 17, with evidence-changed-since-review exactly in the 5 drift cases (reflow, words moved,
+  OCR, target deleted + slug reused, block words edited). Renames and re-anchors (moved) do not flag.
+ev2: a redaction, a correction and an in-place edit of "what it shows" each -> evidence-changed; anchor kept and
+  text changed twice -> 3 distinct ev2; two blocks with the cited words, cited anchor gone -> moved + selector-
+  ambiguous, ev2 unchanged (the words exist).
+seal1: fenced "## " lines belong to the section; absent -> \0absent; asset rename keeps the seal, asset bytes
+  break it; Notes edits keep it. Random 2,000 documents, 2,898 level-2 sections: childless -> seal text == own
+  text (2,403/2,403); with children -> own text is a prefix (495/495).
+Redaction vs purge (redact.py): secret evidence line in 8 places before redaction. After redaction: not in
+  current, still in 7 (log:1, log:2, snapshot:2, custody, conflict copy, backup b1, offline backup b2). Purge of
+  an unredacted line refused. After purge: only "backup:b2 (offline)", reported as pending; chain verifies
+  (entries commit to payload digests; a purged payload is accepted only under a logged purge naming the line);
+  a tampered payload is still detected. A stale copy from peer B arriving later is stripped on receipt; B holds
+  it in 2 places until it applies the purge, then 0.
+Canvas, 2,500 random histories (2-4 replicas, 2-10 steps, 8 kinds of edit incl. unknown keys and reorders,
+  random partial syncs, then full sync): whole-document invalid siblings 0, non-converged 0, siblings that no
+  writer wrote 0; sibling counts {1: 663, 2: 1,203, 3: 522, 4: 112}. Same histories per-node (0.7): dangling edge
+  215, order register missing a node 867, invalid in any way 1,017. Obsidian reformat (indent, key order) -> 1 value.
+Excalidraw: the same scene compressed at levels 9 and 1 -> different bytes, equal scene, no conflict; delete
+  rectangle || add bound text -> 2 valid siblings; an element-wise merge would leave text t9 contained in the
+  deleted r1.
+R23 input paths (remote instance after a local instance laundered SECRET through it): record read, module
+  state, cache, index query snippet, attachment of a public record, private type, derived record, deleted
+  private source, local provider result -> remote sees nothing or Denied in 9/9; job arguments (1 done, 1
+  refused); sent = public note only.
+R23 exits: logs, attachments, state and caches exported outside -> only "log:m:0" and "state:m:pub" (both written
+  before the private read); refused cache, chart.png, log:m:1, state:m:priv; device-local export keeps all; the
+  local instance's remote request is recorded with label [pk_j, pk_n] and not sent.
+R23 random programs: 3,000 programs over 3 local/remote instances x 11 operations, content oracle (unique token
+  per private record): 2,076 send attempts, 0 leaks.
+Revocation memory: log-only rewind with a queued call -> refused:rewound; after catching up -> ran; compaction
+  keeps the epoch (1 -> 1).
+Publish: 0.7 publish07 with a record made private (and given a passport number) between closure and render ->
+  writes notes.md with X1234567. Pinned: edit after closure or after pin -> no leak, output names snapshot
+  9f9cbf68471ef497; the next publish refuses (private record). Unsupported content: dataviewjs, dataview,
+  <iframe>, Templater -> refused; a dataview fence shown inside a ````md block and ```base -> published.
+Jobs: crash grid 30 cases (dedupe x {before-pending, after-pending, provider acted then crash, after-call, none}
+  x 1-3 restarts): effects <= 1 in all, final in {done, unknown}; with dedupe always done/1. Without dedupe:
+  after-pending -> unknown with 0 effects (an honest unknown), provider-crash/after-call -> unknown/1.
+  Takeover (A pending, paused past its lease, B takes over, A then calls): no dedupe -> B unknown, A
+  stale-owner, 1 effect; dedupe -> B done, 1 effect. Timeout: no dedupe -> unknown, unknown, 1 effect; dedupe ->
+  retry-later, done, 1. Cancel before start -> cancelled, 0 effects; while pending -> cancel-requested, then
+  unknown. Deleting every run-log file leaves the receipt: done, 1 effect.
+Scheduler, Europe/Budapest 2026 (spring 29 Mar 02:00->03:00, fall 25 Oct 03:00->02:00):
+  daily 02:30: 29 Mar fires 03:30+02:00 (gap, RFC 5545 rule); 25 Oct fires once at the first 02:30 (+02:00,
+  fold). 02:00 on 29 Mar -> 03:00+02:00. 01:59, 02:00, 02:30, 03:00 around both changes: one slot per local date,
+  no date skipped. Elapsed hourly: 23 slots on 29 Mar, 25 on 25 Oct. Naive local-minute ticker at 02:30: 0 runs
+  on 29 Mar. Asleep 27-31 Mar: skip -> 0 runs (4 missed), once -> 31 Mar, all -> 28, 29, 30, 31 Mar. Fall-back
+  night ticked every minute, then the clock stepped back 60 min: 1 run. tick() takes UTC; the device tz is never
+  read (the spring run fires at 03:30+02:00 regardless).
+Run logs: 60 runs, 384 events, rotation at 8 KiB keeping 3: 4 files, largest rotated 8,064 B, 128 events kept,
+  per-run seq contiguous; 112 private step texts -> 0 on disk (withheld: true, 39 kept after rotation); unknown
+  field and free text in refs refused (2/2); a torn tail line skipped (1); journal line
+  "- 09:06 · agent:claude-fable-5.2 · triaged 3 notes (4 steps, ok) · run:run059".
+
+=====================================================================================================
+3. AMENDMENTS (where R22/R23 as staged failed or needed changing; the corrected rule)
+=====================================================================================================
+R22
+A1 "Excluded line by line" alone un-reviews a record on its first evidence line (the line creates the heading).
+   Rule: vp2 also drops unfenced empty lines under the append-only headings, and the level-2 heading itself
+   when nothing else under it is kept.
+A2 The grammar match is exact (whole line, no trailing blanks, unfenced, top level). Fenced lines, indented
+   continuations, near misses and another section's grammar are reviewed (the safe direction).
+A3 vp1 attestations stay readable but count only when vp2 keeps nothing under the append-only headings;
+   otherwise the record needs a new review (vp1 never saw that content).
+A4 ev2 must bind the evidence LINE, not only its fields: vp2 excludes grammar lines, and a grammar line carries
+   free text ("what it shows") that is itself a claim; an in-place edit of it was otherwise invisible. Row =
+   line id, line digest, target id, cited selector, match status, current selector. Match status: ok and moved
+   are both "matched" (renames and re-anchors do not flag); the current selector makes a second text change
+   flag again; several matching blocks = matched + selector-ambiguous.
+A5 Seal: the subtree (children included), with own text's grammar AND normalisation (NFC, LF, anchors removed,
+   trailing blanks, empty-line runs). §18's "trimmed raw text" breaks on Obsidian's block anchors. Consequence
+   to state: a seal attests normalised text, not bytes (file_sha256 still seals bytes).
+A6 Purge needs: a prior redaction (refused otherwise); log entries that commit to payload DIGESTS so purge does
+   not break the chain; a remembered purge set that strips payloads ON RECEIPT (a stale peer copy reintroduced
+   the bytes otherwise); purge as a replicated operation; unreachable stores (offline backups) reported pending.
+A7 Whole-document canvases make siblings common under concurrency (1,837 of 2,500 random histories ended with
+   2-4). Equality must be on parsed JSON (keys sorted, arrays in order). 0.7's order register also left the
+   position of a concurrently added node undefined (867/2,500), a second reason to drop per-node merge.
+R23
+B1 "Public input only" must name every input path, including job arguments and index query results (both
+   leaked on 0.7) and local-provider results. A remote instance sees the public partition of state and caches
+   (absence, not an error; the absence of a key is a 1-bit signal, accepted).
+B2 Revocation memory must sit outside every restore scope and must also remember per-member frontiers (seq +
+   hash), so a log-only rewind is detected (refused:rewound) even when no revocation is involved. Residual:
+   memory restored too -> the window lasts until the next sync (tested).
+B3 Publish: 0.7's render re-checked exclusions but not the records the closure had INCLUDED. Rule: closure and
+   render read one pinned snapshot; output names it; reference-emitting blocks the closure cannot evaluate
+   (dataview, dataviewjs, query, tasks, iframe/object/embed/script, Templater) refuse.
+B4 Jobs: a provider TIMEOUT is unknown, never failed; with dedupe the receipt stays pending and the retry reuses
+   the key. The owner re-checks its fence immediately before the call, but a pause after that check remains a
+   window: without provider dedupe, a takeover of a pending job is unknown and must not call (tested: 1
+   effect). "unknown" also covers a crash before the call (0 effects): reconciling is a person's or a
+   provider-specific reconciler's job.
+B5 Scheduler: slot = workflow + local date + wall time + IANA tz (also the job idempotency key); gaps use the
+   offset before the gap and folds the first occurrence (RFC 5545 §3.3.5); interval schedules are elapsed time
+   on UTC; missed-run policy skip | once | all (bounded); ran/missed recorded by key.
+B6 Run logs: filtering on export is not enough (logs get attached to bug reports and read by agents). Rule: the
+   kernel computes sens from prov at WRITE time and private text is never written (withheld: true); the schema
+   is closed; refs hold ids only. Rotation drops old runs (128 of 384 events kept), so receipts and the journal
+   line must not depend on the log (tested).
+
+=====================================================================================================
+4. UNTESTED
+=====================================================================================================
+- A real wasmtime host enforcing local/remote instance kinds and labelled inputs (Python kernel model only);
+  bounded or interruptible WASM host imports (R23) were not touched.
+- Real providers' dedupe semantics (idempotency-key retention windows, keys reused after expiry); redirects and
+  local endpoints that proxy remotely (provider digest binding).
+- Real carriers and real restores (Time Machine, iCloud versions) of the memory file; where the OS puts it.
+- Purge of git history, carrier version history and real backups; text quoted or paraphrased elsewhere.
+- Obsidian's Canvas and Excalidraw plugins writing siblings (whether they open, and how a person resolves);
+  real LZ-String scenes (zlib stands in).
+- Heading syntax that differs between the editor and §11 (setext, headings in lists) for ev2 match status.
+- The chunk index (page 19's evidence row) was not in this brief and was not built.
+- Scheduler on real sleep/wake events and timezone database updates; only Europe/Budapest 2026 was tested.
+- Concurrent writers to one run log (single process here); fsync behaviour on power loss.
+
+Cleanup: tests write only under /tmp/pk-review4-evidence-* (one dir per suite run, printed as "temp:") and do
+not delete them; removal is by the shell's rm. At the end of this run every /tmp/pk-review4-evidence-* path
+(test temp dirs, a debug script and captured outputs) was removed with rm; none remain. No __pycache__.

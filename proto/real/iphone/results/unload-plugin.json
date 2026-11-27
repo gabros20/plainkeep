@@ -1,0 +1,1 @@
+{"windowPlugin":"function Plugin() {\n    [native code]\n}","isDomPlugin":true,"notice":"function","note":"window.Plugin is the WebKit DOM interface (navigator.plugins), not Obsidian Plugin; Obsidian classes are not globals on mobile, so the unload check used Obsidian Component (Plugin base class) found via prototype chain"}

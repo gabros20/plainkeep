@@ -1,0 +1,173 @@
+review3 / transitions : R3 (one transition mechanism), tested in carrier mode
+Python 3.12 stdlib + sqlite3 3.42, macOS APFS. Run each: python3 -B test_reproductions.py | test_r3.py | test_random.py
+(PK_N scales test_random; default 400 histories per transition kind). Final run: 4 + 11 + 4 tests, all OK
+(0.02 s, 44 s, 75 s).
+
+FILES
+  repro06/            COPIED 0.6 code, unmodified (migrate.py, names.py, fences.py, casefold_pinned.json from
+                      proto/review2/rules). Used for the reproductions and, in R3, only to find/rewrite references.
+  pkt.py              R3 on a real file system: no-replace create (renamex_np RENAME_EXCL), custody, transition
+                      record plainkeep/transitions/<id>.md, plan/stage/activate/retire/release/rollback with a crash
+                      point before every file-system action; schema upgrade as a transition.
+  backup.py           backup as a transition (pin under the writer lock, copy outside it, custody by inode).
+  sim.py              multi-replica carrier simulation: 3 replicas, per-replica op log as hash-chained immutable
+                      segments carried by the same carrier as the Markdown; R3 engine and the 0.6 rules.
+  scenarios.py        scripted 1c / 1d. test_*.py as above.
+
+MODEL LIMITS (read the numbers with these in mind)
+  The carrier is a model (per-path versions, 3-way base, Syncthing-style conflict copies, modify beats delete;
+  delivery reordered, delayed, duplicated 8%, dropped-then-redelivered 8%; a 'lww' variant). Rows in the
+  simulation are an OR-set by value hash, not SQLite. Values are identified by content hash (equal across
+  encodings) instead of R1 dots/depth. Every user write appends a unique token, so "edit lost" = a token that
+  is in no live value on some replica and that no user delete saw.
+
+====================================================================================================
+1. REPRODUCTIONS (0.6, all reproduced; test_reproductions.py)
+ 1a occupied destination: hubs/ai-models.md held an unrelated 75-byte record. make_plan lists it as a
+    destination without noticing; apply OVERWROTE it with pk_m1; rollback DELETED the path. Occupant gone.
+ 1b 0.5 -> 0.6: the seq trigger installs on a 0.5 table without error; the next UPDATE fails
+    "no such column: NEW.seq". New: even ALTER TABLE ... RENAME fails on that table ("error in trigger
+    records_external: no such column: NEW.seq") because SQLite re-parses triggers on rename.
+ 1c finding 1 (laptop relocates task files->table; carrier delivers the file removals to the desktop before the
+    log; phone offline edits t1-t3): the desktop recorded 5 deletes before any row arrived; all 5 rows arrived
+    with a deleted hash and were not resurrected (18.4): 5/5 records gone on every replica, and all 3 of the
+    phone's offline edits lost.
+ 1d finding 4 (rename map->hub while an offline old phone edits maps/m1.md and notes/n1.md): the phone's m1
+    edit lands at maps/m1.md with `type: map` (a type that no longer exists), never in hubs/m1.md; m1 is shown
+    from maps/ and hubs/ at once (4 two-authority observations); 3 delete operations recorded for the moved
+    maps (m1-m3). Syncthing: n1 keeps the old link in a conflict copy. LWW carrier: the phone's n1 overwrote the
+    migration's rewrite (old links back in notes/n1.md).
+ Random, 0.6 rules (300 histories, same seeds as R3): 300/300 violate; 223 lose edits (1,774 tokens), 275
+    record transition-caused deletes, 119 show a record in two authorities, 208 have records vanish from view.
+
+====================================================================================================
+2. R3 RERUNS
+ 1a plan refuses ("destination-occupied", hubs/ai-models.md); tree byte-identical, nothing moved.
+    Occupied AFTER the plan: activation raises Contested (no-replace), occupant intact; rollback removes only
+    what the transition created; rest of the tree byte-identical.
+ 1b schema upgrade as a transition (records -> records_t2 staged, per-row hash verify, one SQLite transaction
+    renames, old table kept as records_retired_<epoch>): works from 0.5 and from 0.5 + broken 0.6 trigger, 50
+    rows; afterwards non-engine writes fail ("no such function: pk_engine_write"); rollback restores rows,
+    columns, indexes and triggers; crash at each of 4 points leaves the old table and a rerun completes;
+    pre-existing records_t2 is refused unchanged.
+ 1c 0 deletes, 0 lost (phone's 3 edits and the desktop's row edit kept), 0 two-authority, 0 vanished, all
+    5 records present, retired after the phone acked. Cost: 9 late imports, 3 records with 2 values.
+ 1d (phone = old app: no engine, never acks): phone's m1 edit imported into the hub record (mapped: type hub,
+    links rewritten), n1 rewritten, 0 lost, 0 two-authority, 0 deletes, with Syncthing AND with LWW. Retirement
+    waited: maps/ stayed on disk until the phone was upgraded; then it acked, retired, maps/ removed.
+
+ Type rename on a real file system (test_r3.py LocalRename):
+  - full run: 10 steps (4 moves, 5 in-place rewrites, manifest epoch); 0 unresolved links after retire.
+    During the window (activated, not retired) the copied resolver finds 7 bare links AMBIGUOUS, because the
+    old projection is still on disk next to the new one.
+  - late edit written to maps/ai-models.md after activation: imported into hubs/ai-models.md through the
+    mapping (type and links rewritten). A descriptor held open across retirement wrote into the custody copy:
+    detected and imported on release (the reviewer's held-descriptor loss is closed).
+  - note edited between plan and activation: re-staged from the current bytes (custody keeps the pre-image).
+  - crash before each of 31 file-system actions: resume reaches the clean result at all 32 points; rollback is
+    byte-identical (files and folders) at all 27 points before retirement; 60 double crashes (crash during
+    rollback, roll back again) byte-identical.
+  - rollback after activation: byte-identical; after a new-epoch edit to a created file rollback is REFUSED
+    ("rollback-needs-reverse-transition") and nothing is deleted.
+
+ Backup (test_r3.py Backup): one writer at ~600 ops/s, each op touching a log segment, the row (SQLite WAL),
+    the file (replaced through custody) and device.json. 25 trials each:
+    naive (file copy, then SQLite online backup, then device state): 25/25 restores inconsistent, 765 record
+    mismatches. R3 (pin under lock: op count, log head, SQLite backup, device bytes, file signatures; copy
+    outside the lock; 71 files changed after the pin were taken from custody by inode): 0/25 inconsistent,
+    manifests verify; lock held median 4.3 ms, max 23 ms (40 records). Ablation, custody released under a pin:
+    10/10 R3 backups fail ("pinned bytes not found") - detected, never silently inconsistent.
+
+====================================================================================================
+3. RANDOM HISTORIES (test_random.py, carrier mode, 3 replicas, phone offline in ~60%)
+ Main: 1,200 histories (400 each: files->table, table->files, rename), 70 steps, chaos carrier, 477 crashes:
+    0 violations: converged, 0 edits lost, 0 misdirected, 0 transition-caused deletes (4,668 absence deletes, all
+    of user-deleted ids), 0 two-authority observations, 0 records vanished from any view, every transition
+    retired (909) or abort-retired (291). Exercised: 12,810 late imports, 4,530 projection removals, 4,321
+    carrier conflict copies, 1,909 modify-beats-delete, 667 duplicates, 692 drop/redeliver.
+ Crash at every phase: 1,140 histories (19 phases x 3 kinds x 20), targeted crashes hit every phase
+    (fold-copy 6 ... flush 189): 0 violations.
+ Abort / rollback: 300 histories aborted with users off the transitioned family: final family folders
+    byte-identical to the pre-plan tree on all 3 replicas in 300/300.
+ Contrasts, 300 histories each, same seeds (histories with a violation):
+    R3                                                     0
+    R3 as written: late file edit based on its path       7  (9 edits lost)
+    R3 as written: inventory hash must match exactly      48 (never activate/retire; 95 edits not shown)
+    no acknowledged retirement                             18 (2 transition deletes, 1 lost, 18 vanish)
+    late tombstone applied before its import               0  (found once by a crash scenario; see A5)
+    no epoch fence / no projection-removal listing         0  (see A9)
+    0.6 rules                                              300
+    R3 with an LWW carrier                                 279 (994 tokens)
+    no transition, LWW carrier                             283 (1,093 tokens)  -> loss is the carrier's
+    no transition, Syncthing carrier                       0
+ Cost of R3: records with >1 value at the end 4.16 per history vs 3.02 with no transition (pure-candidate late
+    imports, A1); 9.4 late imports per history.
+
+====================================================================================================
+AMENDMENTS (where R3 as written failed or needed a rule; each found by a test above)
+ A1 A late edit carried as file bytes has NO knowable base. R3 says "a candidate against its base"; taking
+    the base from the path's plan-time value lost edits (7/300): the carrier had moved that value to a conflict
+    copy and put a concurrent version at the path, so the import tombstoned a live value.
+    Rule: a late edit observed as carrier-delivered bytes is imported as a pure candidate (supersedes nothing).
+    Only a late edit that arrives as a logged operation (a row edit, an engine write) supersedes its logged base.
+ A2 Activation "every object present and verified" by exact hash deadlocks in carrier mode (48/300): the carrier
+    delivers only the newest bytes, so an object edited or deleted on an activated replica never arrives as
+    inventoried. Rule: an object is satisfied when its hash is present, or any file of the same id is in the
+    destination projection, or its value is tombstoned, or a delete of that id under the new epoch is logged.
+ A3 Activation must, in the same durable step, start observing the new projection (absence tracking). Without
+    it a file deleted right after activation (or after a crash) is never seen as absent, its delete is never
+    logged, and the other replicas never activate.
+ A4 Order and authority: late values are imported into the new projection BEFORE the replica flips to it;
+    after an abort, the aborted epoch's values are imported back BEFORE flipping back. Which projection a
+    replica serves is its durable local state, never "what the log says" (an abort read from the log flipped
+    the view before the reverse import and records vanished).
+ A5 A late operation's tombstone takes effect together with its import (otherwise the base disappears from the
+    new projection before the late value arrives). Found by one crash scenario; the ablation shows no violation
+    at this N, so it is a correctness rule with low measured frequency.
+ A6 A logged import still has to be placed locally until its bytes arrive (the log dedupes the decision, not
+    the placement); a replica places it at most once, so a later overwrite is not undone by a re-import.
+ A7 Abort across replicas is itself a transition: one decider (the coordinator decides both retire and abort,
+    so they never race), abort-acks from every member, new-epoch values imported back, created objects removed
+    only after every member acked. Byte-identical rollback holds only where nothing was written under the new
+    epoch; otherwise rollback refuses and a reverse transition is required (tested locally and in 300 aborts).
+ A8 Epochs for carrier bytes: file bytes carry no epoch, so "operations carry the epoch" does not reach them.
+    Rule: a write's epoch is inferred from location and content - a file at a listed old path, or whose
+    content the mapping still transforms (old type, old link form), is an old-epoch write and is mapped.
+    In-place rewrites are re-applied to old-form content that arrives while the transition is active.
+    Identical conflict copies of a main are folded (1/150 rename aborts were not byte-identical without it).
+ A9 What did not show up as needed: projection-removal listing and the epoch fence on tombstones gave 0
+    violations when ablated, because ack-gated retirement already guarantees no member still reads the old
+    projection when it is removed, and absence needs a complete-inventory miss. Keep both as defence in depth;
+    the necessary rule is acknowledged retirement (18/300 without it).
+ A10 Schema: drop the table's triggers and keep their SQL verbatim in the transition record before the rename
+    (SQLite re-parses triggers on RENAME; the 0.6 trigger makes the rename fail). Rename-back rollback is
+    identical in rows/columns/indexes/triggers but SQLite rewrites the stored CREATE text (quotes the name), so
+    it is not byte-identical in sqlite_master; byte identity needs a pre-activation copy (VACUUM INTO).
+ A11 Backup: the pin records signatures, not hashes (hashing under the writer lock would not scale); custody
+    release must be held while a pin exists.
+ A12 The window has a visible cost R3 does not state: until every member acks, the old projection stays on disk
+    next to the new one (Obsidian resolves by file: 7 ambiguous links in the fixture), and a member that never
+    acks (an old app, a lost phone) holds retirement forever. Needs: the PKF resolver excludes listed
+    old-projection paths; membership retirement (R4) to release a stuck transition.
+ A13 Carrier requirement: a carrier that loses concurrent versions (LWW) loses edits with or without a
+    transition (279 vs 283 /300); R3 neither adds nor prevents this. In-place rewrites are one more concurrent
+    writer on such carriers.
+
+====================================================================================================
+4. CAN RELOCATION IN CARRIER MODE BE OFFERED LIVE?
+ In the model, yes for data safety: 1,200 + 1,140 + 300 histories with reordering, duplication, drops, offline
+ devices and crashes at every phase lose nothing, delete nothing and never show a record twice, with A1-A8.
+ Offer it live only when (a) the carrier keeps concurrent versions (Syncthing, iCloud copies, Obsidian Sync
+ merge), not LWW; (b) every member runs an R3 engine or is retired from membership, since one old device holds
+ retirement indefinitely; (c) users accept that offline edits made during the window come back as siblings to
+ resolve (~1 extra multi-valued record per transition here). Until a test on a real carrier passes, keep it
+ behind the explicit conversion as R3 says.
+
+UNTESTED
+ Real carriers (Syncthing, iCloud, Obsidian Sync, Dropbox): model only. Rows in the simulation are not SQLite.
+ R1 dots and depth display (content-hash OR-set used instead). Power loss (crashes are process deaths).
+ Windows/Linux no-replace paths (only macOS renamex_np). Two coordinators planning transitions on the same type
+ concurrently; nested or back-to-back transitions on one type; members joining or retiring mid-transition;
+ more than 3 replicas; large vaults (40 records in backup, ~15 per simulated vault). Owned assets during
+ relocation. Branch/context switches during a transition. The phone host without custody (R4). Obsidian's own
+ link resolution during the window (only the copied resolver). Backup restore across format versions.

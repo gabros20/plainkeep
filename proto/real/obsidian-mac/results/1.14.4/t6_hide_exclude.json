@@ -1,0 +1,247 @@
+{
+ "initial": {
+  "explorer_open": 1,
+  "folder_row": true,
+  "folder_displayed": false,
+  "style_elements": 1,
+  "body_class": true,
+  "in_vault": true,
+  "filters": [],
+  "app_json": "{\n  \"alwaysUpdateLinks\": true,\n  \"newLinkFormat\": \"shortest\",\n  \"useMarkdownLinks\": false,\n  \"showUnsupportedFiles\": true,\n  \"promptDelete\": false,\n  \"userIgnoreFilters\": []\n}",
+  "settings": null
+ },
+ "after_reveal": {
+  "explorer_open": 1,
+  "folder_row": true,
+  "folder_displayed": true,
+  "style_elements": 0,
+  "body_class": false,
+  "in_vault": true,
+  "filters": [],
+  "app_json": "{\n  \"alwaysUpdateLinks\": true,\n  \"newLinkFormat\": \"shortest\",\n  \"useMarkdownLinks\": false,\n  \"showUnsupportedFiles\": true,\n  \"promptDelete\": false,\n  \"userIgnoreFilters\": []\n}",
+  "settings": {
+   "hideSystem": false,
+   "excludeConsented": false
+  }
+ },
+ "after_hide": {
+  "explorer_open": 1,
+  "folder_row": true,
+  "folder_displayed": false,
+  "style_elements": 1,
+  "body_class": true,
+  "in_vault": true,
+  "filters": [],
+  "app_json": "{\n  \"alwaysUpdateLinks\": true,\n  \"newLinkFormat\": \"shortest\",\n  \"useMarkdownLinks\": false,\n  \"showUnsupportedFiles\": true,\n  \"promptDelete\": false,\n  \"userIgnoreFilters\": []\n}",
+  "settings": {
+   "hideSystem": true,
+   "excludeConsented": false
+  }
+ },
+ "hide_without_explorer": {
+  "explorer_open": 0,
+  "folder_row": false,
+  "folder_displayed": null,
+  "style_elements": 1,
+  "body_class": true,
+  "in_vault": true,
+  "filters": [],
+  "app_json": "{\n  \"alwaysUpdateLinks\": true,\n  \"newLinkFormat\": \"shortest\",\n  \"useMarkdownLinks\": false,\n  \"showUnsupportedFiles\": true,\n  \"promptDelete\": false,\n  \"userIgnoreFilters\": []\n}",
+  "settings": {
+   "hideSystem": true,
+   "excludeConsented": false
+  }
+ },
+ "explorer_reopened": {
+  "explorer_open": 1,
+  "folder_row": true,
+  "folder_displayed": false,
+  "style_elements": 1,
+  "body_class": true,
+  "in_vault": true,
+  "filters": [],
+  "app_json": "{\n  \"alwaysUpdateLinks\": true,\n  \"newLinkFormat\": \"shortest\",\n  \"useMarkdownLinks\": false,\n  \"showUnsupportedFiles\": true,\n  \"promptDelete\": false,\n  \"userIgnoreFilters\": []\n}",
+  "settings": {
+   "hideSystem": true,
+   "excludeConsented": false
+  }
+ },
+ "selector_mismatch": {
+  "explorer_open": 1,
+  "folder_row": true,
+  "folder_displayed": true,
+  "style_elements": 1,
+  "body_class": true,
+  "in_vault": true,
+  "filters": [],
+  "app_json": "{\n  \"alwaysUpdateLinks\": true,\n  \"newLinkFormat\": \"shortest\",\n  \"useMarkdownLinks\": false,\n  \"showUnsupportedFiles\": true,\n  \"promptDelete\": false,\n  \"userIgnoreFilters\": []\n}",
+  "settings": {
+   "hideSystem": true,
+   "excludeConsented": false
+  }
+ },
+ "probe_before": {
+  "search_sys": [
+   "plainkeep/types/note.md",
+   "plainkeep/vault.md"
+  ],
+  "search_out": [
+   "probe/links-in.md"
+  ],
+  "switcher_vault": [
+   "plainkeep/vault"
+  ],
+  "switcher_note": [
+   "plainkeep/types/note",
+   "templates/tpl-note",
+   "notes/beta",
+   "notes/gamma",
+   "notes/alpha",
+   "links/other/readme8"
+  ],
+  "graph_nodes_total": 197,
+  "graph_has_plainkeep": [
+   "plainkeep/vault.md",
+   "plainkeep/types/note.md"
+  ],
+  "resolved_probe": {
+   "plainkeep/vault.md": 1,
+   "plainkeep/types/note.md": 1
+  },
+  "unresolved_probe": {},
+  "backlinks_vault": [
+   "Home.md",
+   "probe/links-in.md"
+  ],
+  "dest_vault": "plainkeep/vault.md",
+  "files_listed": [
+   "plainkeep/vault.md",
+   "plainkeep/types/note.md"
+  ],
+  "isUserIgnored": false
+ },
+ "suggest_before": [
+  "vault plainkeep/"
+ ],
+ "after_cancel": {
+  "explorer_open": 1,
+  "folder_row": true,
+  "folder_displayed": false,
+  "style_elements": 1,
+  "body_class": true,
+  "in_vault": true,
+  "filters": [],
+  "app_json": "{\n  \"alwaysUpdateLinks\": true,\n  \"newLinkFormat\": \"shortest\",\n  \"useMarkdownLinks\": false,\n  \"showUnsupportedFiles\": true,\n  \"promptDelete\": false,\n  \"userIgnoreFilters\": []\n}",
+  "settings": {
+   "hideSystem": true,
+   "excludeConsented": false
+  }
+ },
+ "after_consent": {
+  "explorer_open": 1,
+  "folder_row": true,
+  "folder_displayed": false,
+  "style_elements": 1,
+  "body_class": true,
+  "in_vault": true,
+  "filters": [
+   "plainkeep/"
+  ],
+  "app_json": "{\n  \"alwaysUpdateLinks\": true,\n  \"newLinkFormat\": \"shortest\",\n  \"useMarkdownLinks\": false,\n  \"showUnsupportedFiles\": true,\n  \"promptDelete\": false,\n  \"userIgnoreFilters\": [\n    \"plainkeep/\"\n  ]\n}",
+  "settings": {
+   "hideSystem": true,
+   "excludeConsented": true
+  }
+ },
+ "probe_excluded": {
+  "search_sys": [],
+  "search_out": [
+   "probe/links-in.md"
+  ],
+  "switcher_vault": [
+   "plainkeep/vault"
+  ],
+  "switcher_note": [
+   "templates/tpl-note",
+   "notes/beta",
+   "notes/gamma",
+   "notes/alpha",
+   "links/other/readme8",
+   "plainkeep/types/note"
+  ],
+  "graph_nodes_total": 195,
+  "graph_has_plainkeep": [],
+  "resolved_probe": {
+   "plainkeep/vault.md": 1,
+   "plainkeep/types/note.md": 1
+  },
+  "unresolved_probe": {},
+  "backlinks_vault": [
+   "Home.md",
+   "probe/links-in.md"
+  ],
+  "dest_vault": "plainkeep/vault.md",
+  "files_listed": [
+   "plainkeep/vault.md",
+   "plainkeep/types/note.md"
+  ],
+  "isUserIgnored": true
+ },
+ "suggest_excluded": [
+  "vault plainkeep/"
+ ],
+ "after_unexclude": {
+  "explorer_open": 1,
+  "folder_row": true,
+  "folder_displayed": false,
+  "style_elements": 1,
+  "body_class": true,
+  "in_vault": true,
+  "filters": [],
+  "app_json": "{\n  \"alwaysUpdateLinks\": true,\n  \"newLinkFormat\": \"shortest\",\n  \"useMarkdownLinks\": false,\n  \"showUnsupportedFiles\": true,\n  \"promptDelete\": false,\n  \"userIgnoreFilters\": []\n}",
+  "settings": {
+   "hideSystem": true,
+   "excludeConsented": false
+  }
+ },
+ "probe_restored": {
+  "search_sys": [
+   "plainkeep/types/note.md",
+   "plainkeep/vault.md"
+  ],
+  "search_out": [
+   "probe/links-in.md"
+  ],
+  "switcher_vault": [
+   "plainkeep/vault"
+  ],
+  "switcher_note": [
+   "plainkeep/types/note",
+   "templates/tpl-note",
+   "notes/beta",
+   "notes/gamma",
+   "notes/alpha",
+   "links/other/readme8"
+  ],
+  "graph_nodes_total": 197,
+  "graph_has_plainkeep": [
+   "plainkeep/vault.md",
+   "plainkeep/types/note.md"
+  ],
+  "resolved_probe": {
+   "plainkeep/vault.md": 1,
+   "plainkeep/types/note.md": 1
+  },
+  "unresolved_probe": {},
+  "backlinks_vault": [
+   "Home.md",
+   "probe/links-in.md"
+  ],
+  "dest_vault": "plainkeep/vault.md",
+  "files_listed": [
+   "plainkeep/vault.md",
+   "plainkeep/types/note.md"
+  ],
+  "isUserIgnored": false
+ }
+}

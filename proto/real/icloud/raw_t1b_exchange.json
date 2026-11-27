@@ -1,0 +1,328 @@
+{
+  "trials": [
+    {
+      "in": {
+        "kind": "in-vault",
+        "watch_a": [
+          [
+            0.03,
+            [
+              true,
+              false
+            ]
+          ],
+          [
+            0.11,
+            [
+              false,
+              true
+            ]
+          ],
+          [
+            4.14,
+            [
+              true,
+              false
+            ]
+          ]
+        ],
+        "read_a": {
+          "evicted_after_s": 2.7,
+          "tries": 1,
+          "dataless_seen": true,
+          "data": "B0\n"
+        },
+        "read_b": {
+          "evicted_after_s": 2.6,
+          "tries": 1,
+          "dataless_seen": true,
+          "data": "A0\n"
+        },
+        "correct": true
+      },
+      "out": {
+        "kind": "outside-custody",
+        "swap_err": null,
+        "ino_before": 515540729,
+        "ino_after": 515540822,
+        "held_now": "old0\n",
+        "held_flags": "0x0",
+        "watch": [
+          [
+            0.01,
+            [
+              true,
+              false
+            ]
+          ],
+          [
+            0.26,
+            [
+              false,
+              true
+            ]
+          ],
+          [
+            3.44,
+            [
+              true,
+              false
+            ]
+          ]
+        ],
+        "read": {
+          "evicted_after_s": 2.7,
+          "tries": 1,
+          "dataless_seen": true,
+          "data": "new0\n"
+        },
+        "correct": true
+      }
+    },
+    {
+      "in": {
+        "kind": "in-vault",
+        "watch_a": [
+          [
+            0.01,
+            [
+              true,
+              false
+            ]
+          ],
+          [
+            0.08,
+            [
+              false,
+              true
+            ]
+          ],
+          [
+            2.26,
+            [
+              true,
+              false
+            ]
+          ]
+        ],
+        "read_a": {
+          "evicted_after_s": 2.8,
+          "tries": 1,
+          "dataless_seen": true,
+          "data": "B1\n"
+        },
+        "read_b": {
+          "evicted_after_s": 2.6,
+          "tries": 1,
+          "dataless_seen": true,
+          "data": "A1\n"
+        },
+        "correct": true
+      },
+      "out": {
+        "kind": "outside-custody",
+        "swap_err": null,
+        "ino_before": 515541856,
+        "ino_after": 515542112,
+        "held_now": "old1\n",
+        "held_flags": "0x0",
+        "watch": [
+          [
+            0.01,
+            [
+              true,
+              false
+            ]
+          ],
+          [
+            0.08,
+            [
+              false,
+              true
+            ]
+          ],
+          [
+            2.94,
+            [
+              true,
+              false
+            ]
+          ]
+        ],
+        "read": {
+          "evicted_after_s": 2.6,
+          "tries": 1,
+          "dataless_seen": true,
+          "data": "new1\n"
+        },
+        "correct": true
+      }
+    },
+    {
+      "in": {
+        "kind": "in-vault",
+        "watch_a": [
+          [
+            0.02,
+            [
+              true,
+              false
+            ]
+          ],
+          [
+            0.18,
+            [
+              false,
+              true
+            ]
+          ],
+          [
+            3.67,
+            [
+              true,
+              false
+            ]
+          ]
+        ],
+        "read_a": {
+          "evicted_after_s": 2.7,
+          "tries": 1,
+          "dataless_seen": true,
+          "data": "B2\n"
+        },
+        "read_b": {
+          "evicted_after_s": 2.6,
+          "tries": 1,
+          "dataless_seen": true,
+          "data": "A2\n"
+        },
+        "correct": true
+      },
+      "out": {
+        "kind": "outside-custody",
+        "swap_err": null,
+        "ino_before": 515543827,
+        "ino_after": 515543943,
+        "held_now": "old2\n",
+        "held_flags": "0x0",
+        "watch": [
+          [
+            0.03,
+            [
+              true,
+              false
+            ]
+          ],
+          [
+            0.11,
+            [
+              false,
+              true
+            ]
+          ],
+          [
+            2.81,
+            [
+              true,
+              false
+            ]
+          ]
+        ],
+        "read": {
+          "evicted_after_s": 2.6,
+          "tries": 1,
+          "dataless_seen": true,
+          "data": "new2\n"
+        },
+        "correct": true
+      }
+    },
+    {
+      "in": {
+        "kind": "in-vault",
+        "watch_a": [
+          [
+            0.04,
+            [
+              true,
+              false
+            ]
+          ],
+          [
+            0.19,
+            [
+              false,
+              true
+            ]
+          ],
+          [
+            3.76,
+            [
+              true,
+              false
+            ]
+          ]
+        ],
+        "read_a": {
+          "evicted_after_s": 2.7,
+          "tries": 1,
+          "dataless_seen": true,
+          "data": "B3\n"
+        },
+        "read_b": {
+          "evicted_after_s": 2.6,
+          "tries": 1,
+          "dataless_seen": true,
+          "data": "A3\n"
+        },
+        "correct": true
+      },
+      "out": {
+        "kind": "outside-custody",
+        "swap_err": null,
+        "ino_before": 515544435,
+        "ino_after": 515544581,
+        "held_now": "old3\n",
+        "held_flags": "0x0",
+        "watch": [
+          [
+            0.03,
+            [
+              true,
+              false
+            ]
+          ],
+          [
+            0.26,
+            [
+              false,
+              true
+            ]
+          ],
+          [
+            3.17,
+            [
+              true,
+              false
+            ]
+          ]
+        ],
+        "read": {
+          "evicted_after_s": 2.7,
+          "tries": 1,
+          "dataless_seen": true,
+          "data": "new3\n"
+        },
+        "correct": true
+      }
+    }
+  ],
+  "in_vault_correct": 4,
+  "outside_correct": 4,
+  "n": 4,
+  "brctl": {
+    "rc": 0,
+    "total_lines": 4,
+    "test_lines": []
+  }
+}

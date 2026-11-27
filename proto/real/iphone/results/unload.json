@@ -1,0 +1,22 @@
+{
+ "componentClass": "Se",
+ "hasPluginGlobal": "function",
+ "vaultListenersBefore": 6,
+ "whileLoaded": {
+  "interval": 9,
+  "vault": 3,
+  "dom": 1,
+  "worker": 1,
+  "leaked": 9
+ },
+ "vaultListenersLoaded": 7,
+ "afterUnloadDelta": {
+  "interval": 0,
+  "vault": 0,
+  "dom": 0,
+  "worker": 0,
+  "leaked": 12
+ },
+ "vaultListenersAfter": 6,
+ "verdict": true
+}

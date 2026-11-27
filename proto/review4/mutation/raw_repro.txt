@@ -1,0 +1,44 @@
+== 1a  writable shared mapping, descriptor closed, file removed through custody ==
+   v07 (retention 0.5 s, holder gate = descriptors): sweep released=5 busy=0; mmap write WROTE 0; LOST 5/5
+   r8  (keep 0.5 s, retention by default): sweep released=0; auto cleanup: 'automatic release needs complete holder evidence: incomplete: 229 of 714 processes not inspectable'
+       explicit approved cleanup while mapped: released=0 kept=['held: 78858:map(w)'] (holder scan 139.6 ms; incomplete: 229 of 714 processes not inspectable)
+       mmap write WROTE 0 -> candidates=1 found in .plainkeep/engine/custody/op/x; LOST 0/5; after the writer exits cleanup keeps it: ['candidate']
+   r8 control, explicit cleanup with DESCRIPTOR-ONLY evidence (the v07 gate): released=5; LOST 5/5  -> why release needs mapping evidence and is never automatic here
+== 1c  a different record takes alpha.md between the move's check and the move ==
+   v07: plan done, problems 0; notes/beta.md holds pk_other; pk_alpha at ['notes/alpha-old.md']; n0 links ['alpha-old', 'n1']
+   r8 (move-intent): plan partial; move contested (wrong-record); 5 rewrites suspended; problems 5 ['unrewritten-link']; beta holds None; alpha holds pk_other; pk_alpha at ['notes/alpha-old.md']
+   r8 (move-taken ): plan done; move applied (None); 0 rewrites suspended; problems 0 []; beta holds pk_alpha; alpha holds pk_other; pk_alpha at ['notes/beta.md']
+== 1d  after the rewrites: n0 changed back to [[alpha]], alpha.md filled with another record ==
+   v07: plan done, problems 0; n0 on disk ['alpha', 'n1'] -> ['pk_other', 'pk_n1'] (validator checked the planned text [[beta]])
+   r8:  plan partial (persisted: partial); problems 2:
+        occurrence-missing: notes/n0.md 'beta' want pk_alpha got -
+        occurrence-changed: notes/n0.md 'alpha' want pk_alpha got pk_other
+        recovery details persisted: 2 entries
+== 1e  mixed plan; the twin's move becomes contested after the journal ==
+   v07 (§4.4 order): rows committed; file plan partial ({'mv': 'contested', 'rw-index': 'suspended', 'sum': 'applied', 'rm': 'applied'}); row pk_tx1 rev 2 note=archive/report-2026.md -> holds pk_foreign
+   r8: plan partial ({'mv': ('contested', 'destination-exists'), 'rw-index': ('suspended', None), 'r1': ('suspended', None), 'r2': ('applied', None), 'sum': ('suspended', None), 'rm': ('applied', None)})
+       row pk_tx1 rev 1 note=notes/report.md -> holds pk_report; pk_tx2 rev 2; outbox ['rm', 'r2']; run status partial; recovery details 4
+== R15 render: 'beta' registered in projects/ for pk_proj; its file appears after the rename ==
+   v07       : plan done; rendered [[beta]]; after projects/beta.md appears: 5/5 links no longer reach pk_alpha
+   r8        : plan done; rendered [[notes/beta]]; after projects/beta.md appears: 0/5 links no longer reach pk_alpha
+   r8-noclaim: plan done; rendered [[beta]]; nothing registered: the bare form stays the normal form
+== 1b  weak volumes: create interrupted after O_EXCL open; a foreign prefix takes the path ==
+   FAT32 file ids: written file re-created after delete got the SAME id 20/20; an O_EXCL empty file's id 18446744073709551487 becomes 20 at its first write
+   FAT32 empty file id before / after remount: 18446744073709551477 / 18446744073709551614 (changed)
+   FAT32 v07  foreign=none         left by kill=0 B; recovery -> done ['applied', 'finished-copy']; c.md is engine's; ino 18446744073709551526; planned bytes kept in engine state: False
+   FAT32 v07  foreign=editor-empty left by kill=0 B; recovery -> done ['applied', 'finished-copy']; c.md is MIXED; ino 18446744073709551419; planned bytes kept in engine state: False
+   FAT32 v07  foreign=stub-prefix  left by kill=0 B; recovery -> done ['applied', 'finished-copy']; c.md is TAKEN OVER (completed); ino 96; planned bytes kept in engine state: False
+   FAT32 r8  foreign=none         left by kill=0 B; recovery -> partial ['contested', 'unproven-file-at-path']; c.md is empty; ino 18446744073709551154; planned bytes kept in engine state: True
+   FAT32 r8  foreign=editor-empty left by kill=0 B; recovery -> partial ['contested', 'unproven-file-at-path']; c.md is editor's; ino 18446744073709550987; planned bytes kept in engine state: True
+   FAT32 r8  foreign=stub-prefix  left by kill=0 B; recovery -> partial ['contested', 'unproven-file-at-path']; c.md is stub kept; ino 519; planned bytes kept in engine state: True
+   FAT32 detached: True
+   exFAT file ids: written file re-created after delete got the SAME id 0/20; an O_EXCL empty file's id 18446744073709551492 becomes 89 at its first write
+   exFAT empty file id before / after remount: 18446744073709551489 / 18446744073709551615 (changed)
+   exFAT v07  foreign=none         left by kill=0 B; recovery -> done ['applied', 'finished-copy']; c.md is engine's; ino 18446744073709551554; planned bytes kept in engine state: False
+   exFAT v07  foreign=editor-empty left by kill=0 B; recovery -> done ['applied', 'finished-copy']; c.md is MIXED; ino 18446744073709551478; planned bytes kept in engine state: False
+   exFAT v07  foreign=stub-prefix  left by kill=0 B; recovery -> done ['applied', 'finished-copy']; c.md is TAKEN OVER (completed); ino 203; planned bytes kept in engine state: False
+   exFAT r8  foreign=none         left by kill=0 B; recovery -> partial ['contested', 'unproven-file-at-path']; c.md is empty; ino 18446744073709551276; planned bytes kept in engine state: True
+   exFAT r8  foreign=editor-empty left by kill=0 B; recovery -> partial ['contested', 'unproven-file-at-path']; c.md is editor's; ino 18446744073709551146; planned bytes kept in engine state: True
+   exFAT r8  foreign=stub-prefix  left by kill=0 B; recovery -> partial ['contested', 'unproven-file-at-path']; c.md is stub kept; ino 819; planned bytes kept in engine state: True
+   exFAT detached: True
+== test_repro: PASS  (37 s) ==

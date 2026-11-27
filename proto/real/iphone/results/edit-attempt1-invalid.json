@@ -1,0 +1,48 @@
+{
+ "note": "invalid: user typed hello into the inline title (renamed files); watcher fired on an empty buffer while the view loaded",
+ "files": [
+  "pk-real/edit/b-modify-hello.md",
+  "pk-real/edit/a-process-hello.md",
+  "pk-real/edit/c-editor-hello.md"
+ ],
+ "contents": {
+  "pk-real/edit/b-modify-hello.md": "Note B (vault.modify after read)\n\nline one\n",
+  "pk-real/edit/a-process-hello.md": "Note A (Vault.process)\n\nline one\nPLUGIN-PROCESS-LINE\n",
+  "pk-real/edit/c-editor-hello.md": "Note C (editor transaction)\n\nline one\n"
+ },
+ "run": {
+  "a-process.md": {
+   "detectedAt": 235125,
+   "bufferAtDetect": "",
+   "diskAtDetect": "Note A (Vault.process)\n\nline one\n",
+   "samples": [
+    {
+     "at": 0,
+     "buffer": "Note A (Vault.process)\n\nline one\n",
+     "disk": "Note A (Vault.process)\n\nline one\nPLUGIN-PROCESS-LINE\n"
+    },
+    {
+     "at": 200,
+     "buffer": "Note A (Vault.process)\n\nline one\nPLUGIN-PROCESS-LINE\n",
+     "disk": "Note A (Vault.process)\n\nline one\nPLUGIN-PROCESS-LINE\n"
+    },
+    {
+     "at": 1000,
+     "buffer": "Note A (Vault.process)\n\nline one\nPLUGIN-PROCESS-LINE\n",
+     "disk": "Note A (Vault.process)\n\nline one\nPLUGIN-PROCESS-LINE\n"
+    },
+    {
+     "at": 3000,
+     "buffer": "Note A (Vault.process)\n\nline one\nPLUGIN-PROCESS-LINE\n",
+     "disk": "Note A (Vault.process)\n\nline one\nPLUGIN-PROCESS-LINE\n"
+    },
+    {
+     "at": 6000,
+     "buffer": "Note A (Vault.process)\n\nline one\nPLUGIN-PROCESS-LINE\n",
+     "disk": "Note A (Vault.process)\n\nline one\nPLUGIN-PROCESS-LINE\n"
+    }
+   ],
+   "changeReturnedAt": 235129
+  }
+ }
+}

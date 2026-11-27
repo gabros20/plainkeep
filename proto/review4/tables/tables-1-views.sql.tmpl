@@ -1,0 +1,13 @@
+-- PKF 0.8 profile `tables`, schema version tables/1: the per-type views, one pair per table type, in
+-- ascending type-name order, generated from the type contracts. {type} is the type name (a-z, 0-9, _);
+-- {cols} and {exact_cols} repeat once per declared property in ascending code-point order, each item
+-- preceded by ",\n    " (nothing when there are no properties), from these two lines ({p} the property name, {path} the JSON path '$."<p>"'):
+--   col:   json_extract(header, '{path}') AS "{p}"
+--   exact: CASE json_type(header, '{path}') WHEN 'text' THEN json_extract(header, '{path}') WHEN 'null' THEN NULL WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' ELSE header -> '{path}' END AS "{p}"
+CREATE VIEW "t_{type}" AS
+  SELECT id, slug, path, package, rev{cols}
+  FROM records WHERE type = '{type}'
+;;
+CREATE VIEW "t_{type}_exact" AS
+  SELECT id, slug, path, package, rev{exact_cols}
+  FROM records WHERE type = '{type}'

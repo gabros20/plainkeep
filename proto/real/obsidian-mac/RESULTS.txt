@@ -1,0 +1,292 @@
+REAL-OBSIDIAN SAFETY CONTRACT TEST  (Core r8 §9, §4.5; PKF 0.8 §20, §9.3, Appendix A L4)
+Run 2026-11-27, macOS 27.2 (arm64), in the real Obsidian app, by a worker agent.
+
+VERSIONS (case 8, results/<v>/t8_version.json)
+  Installer build: Obsidian.app CFBundleVersion 1.14.4; Electron 43.7.7, Chrome 150.0.7871.250, Node 24.21.0.
+  Run A: app 1.14.4 (the installer's own obsidian.asar).
+  Run B: app 1.15.1 (obsidian-1.15.1.asar loaded from the isolated profile, on installer 1.14.4).
+  The asar came from the previous oracle profile's auto-update, not from the user's profile.
+  Community plugins: Excalidraw 2.29.4, Dataview 0.5.68, Templater 2.27.0, Linter 1.35.0 (official GitHub releases).
+  Every case ran on both versions with identical results, except where noted below.
+  So every verdict here holds for app 1.14.4 and 1.15.1 on installer 1.14.4, desktop macOS only.
+
+SET-UP AND SAFETY
+  - The isolated instance: Obsidian --user-data-dir=/tmp/pk-real-obsidian-<ts>/userdata --remote-debugging-port=9555.
+    It ran alongside the user's own Obsidian (pid unchanged throughout). The profile's obsidian.json held only
+    the test vault, with "updateDisabled": true. obsidian.log shows 0 update checks.
+  - Driving: CDP (cdp.py). Input.dispatchKeyEvent sends real key events to that renderer only; there were no
+    OS-level keystrokes, so the user's window could not receive input. Runtime.evaluate was used for the API steps.
+  - The user's ~/Library/Application Support/obsidian/obsidian.json was backed up first and was byte-identical at
+    the end (sha256 413cb210...ec95a3 before and after). The user's profile was never written to.
+  - obsidian-cli with two instances running: it answered from the isolated instance ("1.15.1 (installer 1.14.4)",
+    vault path /tmp/...), because that was the only profile with the CLI enabled. It was used read-only.
+  - Cleanup: the isolated instance was stopped by its own pid. /tmp/pk-real-obsidian-1795806000 was removed with
+    rm (aliased to trash). No /tmp/pk-real-obsidian-* paths remain.
+
+FILES
+  pk-contract/            the test plugin: plain JS, implements the contract and logs to .plainkeep/
+  make_vault.py           fixtures, .obsidian config, profile obsidian.json
+  cdp.py, h.py            CDP client, shared helpers (classification uses the R20 kit reader, review4/files/kit)
+  t1_dirty.py  t2_rename.py  t3_writers.py (+t3_bases.py)  t4_canvas_excalidraw.py  t5_lifecycle.py
+  t6_hide_exclude.py  t7_links.py  t8_version.py   run_all.sh   summarize.py
+  results/<version>/*.json   raw results; *.log is console output; pk-contract-log.jsonl is the plugin's event log
+  results/summary.json       the numbers quoted below
+
+==================================================================================================================
+RULE 1  Dirty buffers                                                     VIOLATED as worded -> NEEDS-CHANGE
+==================================================================================================================
+Set-up: a fresh record open in pane A and in a second pane B. Real key events typed unsaved text into A, then a
+competing write ran d ms later (d = 0, 500, 1500, 2500; Obsidian autosaves about 2 s after the last key). Disk and
+both panes were read 5 s later. 5 repetitions per cell; 120 trials per version, 240 in total.
+
+  write under test                          d=0..1500 ms (editor dirty)          d=2500 ms (editor already saved)
+  Vault.process, non-overlapping change     both survive 15/15                   both survive 5/5
+  Vault.process, overlapping change         MERGED INTO A GARBLE 15/15           refused 5/5 (sibling draft)
+  external process rewrites the whole file  both survive 15/15                   both survive 5/5
+  vault.modify with a stale read            both survive 15/15                   USER TEXT LOST 5/5
+  save open editors, then Vault.process     both survive 15/15                   both survive 5/5
+  same, overlapping change                  refused 15/15 (sibling draft)        refused 5/5
+  pane A == pane B after every trial: 240/240. Editor == disk after every trial: 240/240.
+
+The surprise: Vault.process does NOT see the editor buffer.
+  - The transform's input contained the unsaved text 0/30 times while the editor was dirty, and 10/10 times once
+    it had saved. Vault.process reads the file on disk.
+  - Obsidian then merges the result into the dirty editor. When the two edits overlap, a precondition checked in
+    the callback passes against stale text. The merge then produces a line that neither writer meant (15/15):
+      user typed   "Line one. USER005"      pk wanted "Line one, edited by pk."
+      result       "Line one USER005, edited by pk."
+  - Core r8 §4.5 ("atomic with the editor's current text") and the PKF §20 sentence on Vault.process overstate it.
+  - Saving every open view of the file first (MarkdownView.save()) makes the precondition see the user's text.
+    With that, the overlapping case was refused 20/20 and the non-overlapping case applied 20/20, with no loss.
+Residual risk, not measured: a keystroke landing between save() and the process callback (a few ms).
+
+Recommended Core r8 §9 text:
+  "A note is open, possibly with unsaved text, or in a second pane: the editor buffer and the file on disk are two
+   versions, and Vault.process reads the file on disk, not the buffer; Obsidian merges its result into a dirty
+   editor. So a change to an open note first saves every open view of that file (MarkdownView.save()), then
+   applies one narrowly scoped Vault.process transform. The transform checks its precondition (the token) inside
+   the callback, routed by the plugin itself. A failed precondition is a refusal with a sibling draft. The native
+   engine never writes an open note directly. The plugin never uses vault.modify after a read (it lost the user's
+   text 10/10 once the editor had saved), nor processFrontMatter on PKF records."
+Recommended PKF §20 text:
+  "Vault.process reads the file on disk, not the editor: with unsaved text it saw none of it (0/30), and
+   Obsidian merged its result into the editor character by character, garbling overlapping edits (30/30). Saving
+   the open views first made a precondition refuse every overlapping edit (40/40). An external rewrite merged
+   with unsaved text 40/40. vault.modify after a stale read lost the user's text 10/10 once the editor had saved.
+   Two panes on one file never diverged (240/240)."
+
+==================================================================================================================
+RULE 2  Rename ownership                    Obsidian-owned: VERIFIED.  plainkeep-owned: NEEDS-CHANGE (Canvas)
+==================================================================================================================
+Per version, 12 targets. Each has 3 Markdown sources (wikilink, alias label, heading link, Markdown link, embed,
+frontmatter link, path-form link), a .base file, a canvas (file node and text node), and on 5 targets an
+Excalidraw drawing.
+
+Obsidian-owned renames: 2 by typing into the inline title with real keys, 4 by FileManager.renameFile. 6 of 6
+per version (12/12 in total) behaved as follows:
+  - Inbound links captured before the rewrite: 4-5 sources each.
+  - Obsidian rewrote every Markdown source, the frontmatter link, the canvas file node and text node, and the
+    Excalidraw "## Text Elements" section. Verification against resolvedLinks: all sources link to the new path
+    and none to the old one.
+  - Never rewritten: the .base file (`file.name == "target-NN"`, `link("target-NN")`), 12/12. It went into a
+    proposal. Nothing was rewritten twice by the plugin.
+  - Header re-serialisation: the unquoted `big: 12345678901234567890` in an unrelated source became
+    ...567000, 12/12. This is the known §5 rule.
+  - Settle timing:
+    - resolvedLinks showed the new path 25-53 ms after the rename event, and Markdown writes landed within 2-31 ms.
+    - Every canvas was then written AGAIN 501-510 ms later (Canvas's own debounced save), 12/12.
+    - So "the metadata cache has settled" does not mean "writes have stopped". In run A the plugin verified the
+      canvas before that second write.
+    - Recommendation: verify after resolvedLinks shows the new path AND no write for 600 ms.
+
+plainkeep-owned renames: Vault.rename plus the plugin's own narrow rewrite, 4 per version.
+  - Obsidian's Markdown link updater did NOT run (0 of 12 sources per version touched by Obsidian). The plugin
+    rewrote every source once. The unquoted big number survived 12/12, because a narrow text replacement does
+    not re-serialise the header.
+  - The Canvas core plugin still rewrote every canvas's file node on Vault.rename, about 500 ms later (4/4 per
+    version). The plugin then patched the canvas text node, so canvases got 2 writers each (8/8).
+    This is the "second automatic rewrite" the rule forbids, on canvases only.
+  - Negative control: FileManager.renameFile plus the plugin rewrite, 2 per version. Obsidian rewrote
+    everything; each of the plugin's preconditions then refused (9/9 per version, no double text write).
+    It also wrote useless sibling drafts, so the plugin should not draft a refusal that is caused by the link
+    already being correct.
+
+Recommended Core r8 §9 text:
+  "One rewrite owner per rename. For a rename in Obsidian: capture inbound ids first, and let Obsidian rewrite
+   (it covers Markdown bodies, headers, canvases and Excalidraw text elements, but not .base files). Wait until
+   resolvedLinks shows the new path and no file has been written for 600 ms (Canvas saves about 500 ms after the
+   rename). Then verify, and propose the rest (.base files). For a plainkeep rename: check open buffers first,
+   use Vault.rename (never FileManager.renameFile, which starts Obsidian's own rewrite), and rewrite Markdown
+   links with narrow transforms. Leave canvas file nodes to Obsidian's Canvas, which updates them on every vault
+   rename, and patch canvas text nodes only after that write has landed. Verify afterwards. Never a second
+   automatic rewrite of the same span."
+Recommended PKF §20 addition:
+  "A rename in Obsidian rewrites Markdown links, frontmatter links, canvas file and text nodes and Excalidraw
+   text elements, and does not rewrite .base files (12/12 on 1.14.4 and 1.15.1). Vault.rename skips the
+   Markdown link updater but not Canvas's file-node update."
+
+==================================================================================================================
+RULE 3  External writers                         VERIFIED (detect, keep bytes, diagnose) + 2 NEEDS-CHANGE details
+==================================================================================================================
+Each change was classified by the kit reader (content hash, ids, value types, anchors by section, seal span), and
+separately by the plugin's own listener. Results were identical on both versions.
+  - Properties panel, real keys: text 'closed', number '13.75', list +'gamma'. Also processFrontMatter, and
+    Bases cells (text, number) with real keys.
+    - 7/7: only the intended property changed. The rest of the header rewrite was presentation-only: the comment
+      dropped, flow lists turned into block lists, 12.50 -> 12.5, "yes" -> yes.
+    - Quoted "0012" and quoted big digits survived 7/7. No diagnostic, no churn: the plugin never wrote back.
+  - Linter "typical" profile (8 formatting rules, lint on Cmd+S): body-edited only.
+    - Heading case changed (`## notes` -> `## Notes`), trailing spaces removed, one blank line removed.
+    - No id, property, anchor or seal change.
+    - The plugin's simplified anchor check reported a false "anchor-moved" because the parent heading text
+      changed. Compare anchors by their own section's folded key, as the kit does.
+  - Linter with yaml-timestamp (and the every-rule profile): it ADDS `date created: Friday, November 27th 2026...`.
+    That is a key with a space, outside PKF's key grammar, so the record became UNPARSEABLE (bad-key-line), 2/2 per
+    version. A diagnostic was raised and the incoming bytes were kept.
+  - Templater, a snippet appended (with ^ins1): body-edited.
+  - Templater, a template with its own header inserted into an existing record: it merged the header and REPLACED
+    the record's id with the template's id. id-changed and id-duplicated were caught; a diagnostic was raised and
+    the bytes kept.
+  - Templater, 3 new notes from a template that carries an id: pk-contract enrolled each with a fresh distinct id
+    (3/3 per version, outcome applied).
+  - Dataview: DQL, DataviewJS and inline queries rendered (14 blocks) in reading and live-preview modes. 0 files
+    written, 0 mtimes changed, 0 vault events.
+Recommended Core r8 §9 text, appended to the external-writers row:
+  "...keeps the incoming bytes and raises a diagnostic. An id changed under a known record (a Templater insertion
+   replaces it with the template's) also becomes a proposal to restore the previous id. A writer that adds keys
+   outside the key grammar (Linter's yaml-timestamp writes `date created:`) makes the record unreadable: the
+   diagnostic names the rule. Templates get fresh ids when the note is enrolled (3/3)."
+Recommended PKF §20 addition:
+  "Properties, processFrontMatter and Bases cell edits change only the edited value; everything else they rewrite
+   is presentation-only. Linter's default timestamp keys contain spaces and are not valid PKF keys."
+
+==================================================================================================================
+RULE 4  Canvas and Excalidraw                                                                          VERIFIED
+==================================================================================================================
+  - Canvas: merely OPENING a canvas rewrote its bytes. The 2-space indent became Obsidian's own tab layout and
+    the final newline was dropped; the parsed value was unchanged.
+  - Canvas: a node move rewrote the file in a different node order (the group node moved first). A text edit
+    kept that order.
+  - Unknown top-level and node-level keys survived 3/3 steps per version. The value was equal except for the
+    intended change 3/3.
+  - So "whole-document value, keyed by node id, never bytes" holds. Add: opening a canvas alone changes its bytes.
+  - Excalidraw: after the renames, the reopened scene showed the new link in 5/5 drawings per version. That
+    includes the 2 drawings where only pk-contract had rewritten `## Text Elements` (via Vault.rename): on load,
+    Excalidraw 2.29.4 rebuilds the text elements from that section, even though the scene is compressed.
+    Verifying by reopening the scene works, and patching `## Text Elements` was enough.
+
+==================================================================================================================
+RULE 5  Disable, re-enable, uninstall                                                                  VERIFIED
+==================================================================================================================
+5 disable/enable cycles plus an uninstall, per version:
+  - Tagged handlers: vault 4, metadataCache 2 while enabled; 0 and 0 when disabled. No growth over the cycles.
+  - The interval ticked 6 times per 1.2 s when enabled and 0 when disabled. The Web Worker sent 6 messages when
+    enabled and 0 when disabled (terminated).
+  - The explorer style element and body class: 1 when enabled, 0 when disabled; never duplicated.
+  - Commands: 4 when enabled, 0 when disabled.
+  - Proposals (7 in run A, 6 in run B) and drafts (34) were kept across every disable and the uninstall.
+  - The uninstall removed .obsidian/plugins/pk-contract, including data.json, so the hide preference was lost.
+    .plainkeep/ was kept.
+Note for §9: proposals and recovery state must live outside the plugin folder (here .plainkeep/), because
+uninstalling deletes that folder.
+
+==================================================================================================================
+RULE 6  Hiding plainkeep/                                                   VERIFIED; PKF §20 sentence NEEDS-CHANGE
+==================================================================================================================
+  - Hiding is a CSS-only preference: app.json was never touched by hide or reveal. The reveal and hide commands
+    toggled it 1/1 each way.
+  - Hiding with the explorer closed applied when the explorer reopened.
+  - When the selector stopped matching (a simulated DOM change), the folder stayed visible and nothing else
+    changed.
+  - Excluded files was set only after consent: Cancel left userIgnoreFilters at [], and Exclude set
+    ['plainkeep/']. Unexclude restored every probe exactly.
+  - What Excluded files changes on 1.14.4 and 1.15.1:
+      search          plainkeep files removed from results (2 -> 0)
+      graph           plainkeep nodes removed (2 -> 0)
+      quick switcher  still listed, demoted to the end ("note" query: 1st -> last)
+      link [[ suggest STILL OFFERED ("vault plainkeep/")
+      resolvedLinks, backlinks, getFirstLinkpathDest   unchanged (links still resolve)
+      metadataCache.isUserIgnored                      false -> true
+Recommended PKF §20 text:
+  "Hiding plainkeep/ from the explorer is a reversible, CSS-only preference with a command to reveal it. Adding it
+   to Obsidian's Excluded files, done only with the user's consent, removes it from search and the graph, demotes
+   it in the quick switcher, and leaves link suggestions, link resolution and backlinks unchanged."
+
+==================================================================================================================
+CASE 7  Link resolution against PKF 0.8                                                 PKF §20 NEEDS-CHANGE
+==================================================================================================================
+70 fixture links per version (t7_links.json): 41 agree, 17 PKF ambiguous where Obsidian picks one, 8 PKF
+resolves where Obsidian has none, 4 PKF missing where Obsidian resolves.
+Obsidian's rule, read from app.js (MetadataCache.getLinkpathDest) and matching every fixture:
+  1. Candidates are files whose basename matches, compared with JavaScript toLowerCase (with ".md" appended when
+     needed). A unique bare name resolves directly.
+  2. `./` and `../` links: an exact path only. A `..` above the root CLAMPS to the root, and the link then falls
+     through to the name search (`[[../dup1]]` from the root resolved; PKF: outside-vault).
+  3. A leading `/` is stripped. An exact full-path match wins over everything, including a same-folder file:
+     `[[dup4]]` from links/t4/ resolved to /dup4.md, not links/t4/dup4.md.
+     A `/` link with no exact match is unresolved.
+  4. Otherwise: candidates whose lowercased path ENDS WITH the link text. This is a plain string suffix, not
+     component-aligned: `[[ne/n9]]` resolved to only/one/n9.md, where PKF says no-such-path.
+     - Those whose path starts with the source's folder come first. That is also a plain string prefix, so
+       subfolders count: from links/t2/deep/ it picked deep/er/dup2, not the shorter z/dup2.
+     - Within each group, the shortest path wins.
+     - Equal lengths keep Obsidian's internal file order, which is NOT stable: p/sub/n6 vs q/sub/n6 gave q on
+       1.14.4 and p on 1.15.1. Creation order did not decide (t3 vs t3b both gave aa).
+  5. Markdown links use the same search: `[m](dup1.md)` from another folder resolved by basename; PKF says
+     no-such-path.
+Case folding (toLowerCase vs PKF full fold), Obsidian unresolved / PKF resolved:
+  - Straße vs STRASSE / strasse, and ẞig vs ssig (ß does not become ss).
+  - ﬁlename vs filename / FILENAME (the ligature does not fold).
+  - ΟΔΟΣ vs οδος / Οδος: the final sigma. toLowerCase gives σ before ".md"; a typed ς never matches.
+  These agree with PKF: İstanbul (both match i+U+0307, both reject plain "istanbul"), ı/I (both distinct),
+  Kelvin sign, NFC vs NFD (an NFD file name was matched by an NFC link in both), Ä/ä.
+Recommended PKF §20 text, replacing the "Resolution differences" paragraph:
+  "Where PKF says ambiguous, Obsidian picks one file:
+   - an exact vault path first;
+   - then files under the source's folder (string prefix, subfolders included), shortest path first;
+   - then all others, shortest first;
+   - ties are in an internal order that changed between runs.
+   Obsidian also resolves what PKF reports missing:
+   - suffixes not aligned to a path component;
+   - `../` above the root (clamped);
+   - Markdown links by file name from any folder;
+   - bare links to folder-scoped names.
+   It matches names with JavaScript toLowerCase: ß/ss, ligatures and final sigma differ from PKF's full fold;
+   İ, ı, the Kelvin sign and NFC/NFD agree. The engine reports Obsidian's choice and writes path-form links
+   wherever the two would differ. Obsidian does not resolve [[alias]]."
+The engine's `resolve(link, from)` under the obsidian profile can implement rules 1-5 exactly as above.
+
+==================================================================================================================
+CASE 8  Version gating                                                                                 VERIFIED
+==================================================================================================================
+  - Every rule above was verified on app 1.14.4 and app 1.15.1, both on installer 1.14.4, macOS desktop.
+  - The only behavioural difference between them was the unstable tie in case 7.
+  - The plugin gates automatic changes per (app version, installer version, platform). Read them from
+    obsidian.apiVersion and from ipcRenderer.sendSync('version'), which returns the installer version.
+  - Recommended Core r8 §9 sentence: "The capability tests are pinned to app version + installer version +
+    platform; 1.14.4/1.14.4 and 1.15.1/1.14.4 on macOS desktop pass with the changes above."
+
+STILL NEEDS A HUMAN
+  1. Mobile (iOS/Android) and Windows/Linux desktops: none of this ran there. Phone suspend (visibilitychange)
+     is untested.
+  2. Human-speed typing during the save()+process window, and IME composition (CJK) during a transform.
+     CDP key events are real input events, but not a person.
+  3. Bases cells and the Properties panel were driven by DOM focus plus real keys. A mouse-and-keyboard pass by a
+     person, including drag in the Properties list widget, is still worth one look.
+  4. Canvas edits by mouse (drag, resize, group) and an Excalidraw edit done by hand after a rename. Here the
+     scene was only reopened and read through ExcalidrawAutomate.
+  5. Other sync plugins (Obsidian Sync, Remotely Save, Syncthing) as competing writers: not installed, not tested.
+  6. The "one byte carrier per context" rule was not exercisable in a single-device vault.
+  7. Whether to ship flush-first (save() then process) or apply edits to open notes through the Editor API
+     instead: a design choice for the plugin owner.
+
+CAVEATS
+  - Run A's rename proposals listed a canvas and Excalidraw text "leftover" because of a prefix-match bug in the
+    plugin's scan (`target-01` matched `target-01-renamed`). It was fixed before run B; run A's disk contents
+    were re-checked by hand and only the .base file was left over. Run B's proposals still list the canvas for
+    Obsidian-owned renames, for a different reason. The scan ran about 450 ms after the rename, before Canvas's
+    own save at about 500 ms, so it saw a canvas that was not yet updated. On disk, the canvas was correct
+    afterwards. This is the evidence for the 600 ms rule.
+  - Run A's first Properties number case typed '.' as the Delete key (a harness key-code bug). It was fixed and
+    rerun; the result is in results/1.14.4/t3_writers.json.
+  - "settled_ms" in t2 is approximate (quiet window of 400 ms). Use the per-write timeline in pk-contract-log.jsonl.

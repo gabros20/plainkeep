@@ -2,15 +2,15 @@
 
 Page: [Plainkeep · Design Map](https://claude.ai/artifact/JCivTMKVEA1yp55co948FB) · this file is the same map as text.
 
-**Start here: [Page 16 · Format 0.6](https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i).** Then [Page 15 · Response to the second review](pages/15-review-response.md) and the specs it changed: [PKF 0.6 · Plainkeep Format specification](spec/pkf-0.6.md) and [Core r6 · plainkeep-core engine design](engine/core-r6.md).
+**Start here: [Page 20 · Format 0.8](https://claude.ai/artifact/GmviPX6dtszvp5SLGLneLB).** Then [Page 19 · Response to the fourth review](pages/19-review-response.md) and the specs it changed: [PKF 0.8 · Plainkeep Format specification](spec/pkf-0.8.md) and [Core r8 · plainkeep-core engine design](engine/core-r8.md).
 
 ## Latest versions
 
 | Series | Latest | Older, kept |
 |---|---|---|
-| Format spec | [PKF 0.6 · Plainkeep Format specification](spec/pkf-0.6.md) · explained on [Page 16 · Format 0.6](https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i) | PKF 0.5 to 0.1; PKF 0.4 also as a page: [PKF 0.4 · Full text](https://claude.ai/artifact/EoPXQWAUJ1C1Ace4qGeSBR) |
-| Engine design | [Core r6 · plainkeep-core engine design](engine/core-r6.md) | Core r5 to r0 |
-| Pages | [Page 16 · Format 0.6](https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i) | Pages 01 to 15 |
+| Format spec | [PKF 0.8 · Plainkeep Format specification](spec/pkf-0.8.md) · explained on [Page 20 · Format 0.8](https://claude.ai/artifact/GmviPX6dtszvp5SLGLneLB) | PKF 0.7 to 0.1; PKF 0.4 also as a page: [PKF 0.4 · Full text](https://claude.ai/artifact/EoPXQWAUJ1C1Ace4qGeSBR) |
+| Engine design | [Core r8 · plainkeep-core engine design](engine/core-r8.md) | Core r7 to r0 |
+| Pages | [Page 20 · Format 0.8](https://claude.ai/artifact/GmviPX6dtszvp5SLGLneLB) | Pages 01 to 19 |
 
 ## How docs are named
 
@@ -18,34 +18,31 @@ Three series. Each has one file pattern, one title pattern and one place in the 
 
 | Series | File | Title (in the file and on the page) | New version |
 |---|---|---|---|
-| Format spec | `spec/pkf-X.Y.md` | `PKF X.Y · Plainkeep Format specification` | next file: `pkf-0.7.md` |
-| Engine design | `engine/core-rN.md` | `Core rN · plainkeep-core engine design` | next file: `core-r7.md` |
-| Pages | `pages/NN-slug.html` and/or `pages/NN-slug.md` | `Page NN · Title` | next number: `18-slug` |
+| Format spec | `spec/pkf-X.Y.md` | `PKF X.Y · Plainkeep Format specification` | next file: `pkf-0.9.md` |
+| Engine design | `engine/core-rN.md` | `Core rN · plainkeep-core engine design` | next file: `core-r9.md` |
+| Pages | `pages/NN-slug.html` and/or `pages/NN-slug.md` | `Page NN · Title` | next number: `21-slug` |
 
 Rules:
 - **One file per version.** A new spec version or engine revision is a new file. The old one is kept and marked superseded; nothing is overwritten.
 - **Pages are numbered in the order they were made.** A new number is a new page, not a new version of an old one. A `.md` and an `.html` with the same name are the same page as text and as a page. A page number may hold a pair: `NN-codex-review.md` (the review, verbatim) and `NN-review-response.md` (the decision record).
-- **Every format version gets an explainer page** named `NN-format-X.Y.html` (Pages 13, 14 and 16). Engine revisions are explained inside those pages and in the engine file itself.
+- **Every format version gets an explainer page** named `NN-format-X.Y.html` (Pages 13, 14, 16, 18 and 20). Engine revisions are explained inside those pages and in the engine file itself.
 - **The artifact title is the file's title** with `Plainkeep · ` in front: `Plainkeep · Page 16 · Format 0.6`, `Plainkeep · PKF 0.4 · Full text`, `Plainkeep · Design Map`. No other names.
 - **Every `.md` starts the same way**: frontmatter (`doc`, `title`, `kind`, `status`, `superseded_by` or `folded_into`, `supersedes`, `date`, `page`), the title, one **Status** line, and one **See also** line.
 - **Every page starts and ends the same way**: a kicker `Plainkeep · <id> · <kind> · <date> · <status>`, and a closing **Pages** section with the Design Map, the previous and next page, what replaced it, and the current format page.
-- **Status** is one of: `current`; `superseded by X`; `record`, for a review, decision or test whose results were folded into later versions. A record does not go out of date.
+- **Status** is one of: `current`; `superseded by X`; `record`, for a review, decision or test whose results were folded into later versions (a record does not go out of date); `staged`, for decisions made but not yet tested or folded.
 - **Kinds**: `spec`, `engine`, `proposal`, `explainer`, `test`, `review`, `decision`.
 - Renamed files are listed in [rename-map.tsv](rename-map.tsv).
 
 ## Current, in reading order
 
-1. **[Page 16 · Format 0.6](https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i)** (current). The format explained, with the second review's thirteen findings reproduced, fixed and tested; who carries what between devices; every folder; where things go; and the changes from 0.5. Files: `spec/pkf-0.6.md`, `engine/core-r6.md`.
-2. **[Page 17 · Third review (Codex, verbatim)](pages/17-codex-review.md)** (record). The third review: a second pass on the 13 fixes (1 fixed, 12 partly fixed) and 10 new findings, 4 critical. Not yet answered. Files: `pages/17-codex-review.md`.
-3. **[PKF 0.6 · Plainkeep Format specification](spec/pkf-0.6.md)** (current). The specification itself: Core plus profiles, every rule, and §22, the changes from 0.5. Files: `spec/pkf-0.6.md`.
-4. **[Core r6 · plainkeep-core engine design](engine/core-r6.md)** (current). The engine: kernel, modules, providers, writes, catch-up, sync, grants, the phone and the editor API. §18 lists the changes from r5. Files: `engine/core-r6.md`.
-5. **[Page 15 · Response to the second review](pages/15-review-response.md)** (record). The second review's thirteen findings, a decision for each, and what each test found and changed. The review itself is beside it. Files: `pages/15-review-response.md`, `pages/15-codex-review.md`.
+1. **[Page 20 · Format 0.8](https://claude.ai/artifact/GmviPX6dtszvp5SLGLneLB)** (current). The format explained: what 0.8 changed and why, with the measured result for each change; who carries what; links resolved one way everywhere; safe editing in other editors; every folder; and the changes from 0.7. Files: `spec/pkf-0.8.md`, `engine/core-r8.md`.
+2. **[PKF 0.8 · Plainkeep Format specification](spec/pkf-0.8.md)** (current). The specification: PKF Files with its normative grammar (Appendix A), six profiles, the tables schema (Appendix B), transitions and backups, and §24, the changes from 0.7. Files: `spec/pkf-0.8.md`.
+3. **[Core r8 · plainkeep-core engine design](engine/core-r8.md)** (current). The engine: retention and verified plans, agent runs, carrier-mode sync, transitions and backups, the tables contract, the plugin's safety contract, a web host, the editor API and the log wire format. §16 lists the changes from r7. Files: `engine/core-r8.md`.
+4. **[Page 19 · Response to the fourth review](pages/19-review-response.md)** (record). The fourth review distilled, the decisions R13–R25, where we changed our mind, the other assistant's ideas decided, and what six prototypes found and changed. Files: `pages/19-review-response.md`, `pages/19-codex-review.md`.
+5. **[Page 17 · Response to the third review](pages/17-review-response.md)** (record). The third review's five root causes and twelve redesigns, with their tests. Files: `pages/17-review-response.md`.
 6. **[Page 12 · Names and layers](https://claude.ai/artifact/1wuzApWwNDhX5fMy3LgMCH)** (current). The big picture: the format, the engine (plainkeep-core, in Rust) and the products, with the boundary rule, the hosts and the packages.
 7. **[Page 04 · The working loop](https://claude.ai/artifact/288MvgXdYJR4Y2St5C7YwR)** (current). How the system behaves, built and tested: atomic notes, gates, freshness, review, scheduling, the two-model test.
 8. **[Page 11 · Verification run](https://claude.ai/artifact/Fjr7WHHfHXTbskYbdJTZN7)** (record). The seven unverified items, built and tested: SQLite on iOS, the real Obsidian app, Rust speed, two Macs syncing offline, real OCR and speech, the module sandbox.
-9. **[Page 10 · Response to the first review](https://claude.ai/artifact/7JgvCDCmSnib5sGHkGMdES)** (record). The first review's findings and the fixes: one commit protocol for files and rows, a strict codec, convergent replication, grants, a build plan.
-10. **[Page 09 · Storage encodings](https://claude.ai/artifact/UkMqE3eQB35EmQmQGSVacD)** (record). Markdown files, SQLite rows, or both per collection, moved either way without loss.
-11. **[Page 08 · Media fit test](https://claude.ai/artifact/WQEtTTuzh53CMrhWsskQR6)** (record). A mymind-style collection (images, video, PDFs, recordings, drawings, canvases, SQLite) in the format, tested.
 
 ## Everything, in the order it was made
 
@@ -89,12 +86,21 @@ Rules:
 | 36 | 27 Nov | page | [Page 14 · Format 0.5](https://claude.ai/artifact/V3iueLYNQCC8KbnW9SoTjp) | [14-format-0.5.html](pages/14-format-0.5.html) | Superseded by Page 16. |
 | 37 | 27 Nov | page | Page 15 · Second review (Codex, verbatim) | [15-codex-review.md](pages/15-codex-review.md) | Record. Answered on the same page number by the response. |
 | 38 | 27 Nov | page | Page 15 · Response to the second review | [15-review-response.md](pages/15-review-response.md) · `proto/review2/` | Record. Folded into PKF 0.6 and Core r6. |
-| 39 | 27 Nov | spec | PKF 0.6 · Plainkeep Format specification | [pkf-0.6.md](spec/pkf-0.6.md) | Current. |
-| 40 | 27 Nov | engine | Core r6 · plainkeep-core engine design | [core-r6.md](engine/core-r6.md) | Current. |
-| 41 | 27 Nov | page | [Page 16 · Format 0.6](https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i) | [16-format-0.6.html](pages/16-format-0.6.html) | Current. |
-| 42 | 27 Nov | page | Page 17 · Third review (Codex, verbatim) | [17-codex-review.md](pages/17-codex-review.md) | Record. Not yet answered. |
-| 43 | 27 Nov | change | Naming convention | [README.md](README.md) | Current. See “How docs are named”. |
+| 39 | 27 Nov | spec | PKF 0.6 · Plainkeep Format specification | [pkf-0.6.md](spec/pkf-0.6.md) | Superseded by PKF 0.7. |
+| 40 | 27 Nov | engine | Core r6 · plainkeep-core engine design | [core-r6.md](engine/core-r6.md) | Superseded by Core r7. |
+| 41 | 27 Nov | page | [Page 16 · Format 0.6](https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i) | [16-format-0.6.html](pages/16-format-0.6.html) | Superseded by Page 18. |
+| 42 | 27 Nov | page | Page 17 · Third review (Codex, verbatim) | [17-codex-review.md](pages/17-codex-review.md) | Record. Answered on the same page number by the response. |
+| 43 | 27 Nov | change | Naming convention | [README.md](README.md) | Record. See “How docs are named”. |
+| 44 | 27 Nov | page | Page 17 · Response to the third review | [17-review-response.md](pages/17-review-response.md) · `proto/review3/` | Record. Folded into PKF 0.7 and Core r7. |
+| 45 | 27 Nov | spec | PKF 0.7 · Plainkeep Format specification | [pkf-0.7.md](spec/pkf-0.7.md) | Superseded by PKF 0.8. |
+| 46 | 27 Nov | engine | Core r7 · plainkeep-core engine design | [core-r7.md](engine/core-r7.md) | Superseded by Core r8. |
+| 47 | 27 Nov | page | [Page 18 · Format 0.7](https://claude.ai/artifact/NPR3XW77pBWQhmSK2Z9wuo) | [18-format-0.7.html](pages/18-format-0.7.html) | Superseded by Page 20. |
+| 48 | 27 Nov | page | Page 19 · Fourth review (Codex, verbatim) | [19-codex-review.md](pages/19-codex-review.md) | Record. Answered on the same page number by the response. |
+| 49 | 27 Nov | page | Page 19 · Response to the fourth review | [19-review-response.md](pages/19-review-response.md) · `proto/review4/` | Record. Folded into PKF 0.8 and Core r8. |
+| 50 | 27 Nov | spec | PKF 0.8 · Plainkeep Format specification | [pkf-0.8.md](spec/pkf-0.8.md) | Current. |
+| 51 | 27 Nov | engine | Core r8 · plainkeep-core engine design | [core-r8.md](engine/core-r8.md) | Current. |
+| 52 | 27 Nov | page | [Page 20 · Format 0.8](https://claude.ai/artifact/GmviPX6dtszvp5SLGLneLB) | [20-format-0.8.html](pages/20-format-0.8.html) | Current. |
 
-Prototypes: `proto/kernel/` (Python reference), `proto/rust/` (Rust codec, kernel, benchmarks), `proto/sandbox/` (wasmtime modules), `proto/obsidian/` (real-Obsidian oracle), `proto/sync2/` (two machines), `proto/extract/` (OCR and speech), `proto/ios-probe/` (the iPhone), `proto/turso/`, `proto/pk2/`, `proto/media/`, `proto/storage/`, `proto/review2/` (the second review's tests). Reports exist for `sandbox`, `obsidian`, `sync2`, `extract`, `rust` and `ios-probe` (`REPORT.md`), Turso (`results/SUMMARY.md`) and each `review2` area (`RESULTS.txt`); `kernel`, `pk2`, `media` and `storage` are written up in the pages listed above.
+Prototypes: `proto/kernel/` (Python reference), `proto/rust/` (Rust codec, kernel, benchmarks), `proto/sandbox/` (wasmtime modules), `proto/obsidian/` (real-Obsidian oracle), `proto/sync2/` (two machines), `proto/extract/` (OCR and speech), `proto/ios-probe/` (the iPhone), `proto/turso/`, `proto/pk2/`, `proto/media/`, `proto/storage/`, `proto/review2/`, `proto/review3/` and `proto/review4/` (the second, third and fourth reviews' tests). Reports exist for `sandbox`, `obsidian`, `sync2`, `extract`, `rust` and `ios-probe` (`REPORT.md`), Turso (`results/SUMMARY.md`) and each `review2`, `review3` and `review4` area (`RESULTS.txt`); `kernel`, `pk2`, `media` and `storage` are written up in the pages listed above.
 
 The older proposals still in `docs/design/proposals/` (July to October 2026, including `core-design-v2`) belong to the previous engine, not to this redesign.

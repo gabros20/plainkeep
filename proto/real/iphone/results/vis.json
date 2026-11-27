@@ -1,0 +1,70 @@
+{
+ "events": [
+  [
+   184528,
+   "blur",
+   "visible"
+  ],
+  [
+   185213,
+   "visibilitychange",
+   "hidden"
+  ],
+  [
+   232496,
+   "visibilitychange",
+   "visible"
+  ],
+  [
+   232525,
+   "resume",
+   "visible"
+  ],
+  [
+   232759,
+   "focus",
+   "visible"
+  ],
+  [
+   233182,
+   "focus",
+   "visible"
+  ],
+  [
+   233182,
+   "focus",
+   "visible"
+  ]
+ ],
+ "writes": [
+  {
+   "n": 0,
+   "kind": "small",
+   "bytes": 80285,
+   "hiddenAt": 185213,
+   "doneAfterMs": 30,
+   "stateAtDone": "hidden"
+  },
+  {
+   "n": 0,
+   "kind": "big8MB",
+   "bytes": 8388693,
+   "hiddenAt": 185213,
+   "doneAfterMs": 199,
+   "stateAtDone": "hidden"
+  }
+ ],
+ "files": {
+  "big-0.pkj": {
+   "ok": true,
+   "gen": 1000,
+   "bytes": 8388693
+  },
+  "log-0.json": 280,
+  "pending-0.pkj": {
+   "ok": true,
+   "gen": 2065853986,
+   "bytes": 80285
+  }
+ }
+}

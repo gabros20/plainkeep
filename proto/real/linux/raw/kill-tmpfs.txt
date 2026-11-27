@@ -1,0 +1,6 @@
+== tmpfs: probe {'exchange': True, 'excl': True, 'link': True} weak=False
+   mixed tmpfs exchange        :  33 checkpoints killed; outcomes {'not-journaled': 2, 'done': 31}; failures=0
+   mixed tmpfs noexchange      :  35 checkpoints killed; outcomes {'not-journaled': 2, 'done': 33}; failures=0
+   files tmpfs exchange        :  60 checkpoints killed; outcomes {'not-journaled': 7, 'done': 53}; failures=0
+   files tmpfs noexchange      :  72 checkpoints killed; outcomes {'not-journaled': 7, 'done': 65}; failures=0
+   inbox tmpfs exchange        :  11 checkpoints killed; outcomes {'done': 11}; failures=0

@@ -2,13 +2,14 @@
 doc: core-r6
 title: "Core r6 · plainkeep-core engine design"
 kind: engine
-status: current
+status: superseded
+superseded_by: core-r7
 supersedes: core-r5, page-06, page-07
 date: 2026-11-27
 ---
 # Core r6 · plainkeep-core engine design
 
-**Status:** current · **Date:** 27 Nov 2026 · **Supersedes:** [Core r5](core-r5.md), [Page 06 · The engine](https://claude.ai/artifact/FiCGECKvchYshaYpF266Nx), [Page 07 · Modules and sync](https://claude.ai/artifact/GtK3qEEePKtMzkYvCitBoo)
+**Status:** superseded by [Core r7](core-r7.md) · **Date:** 27 Nov 2026 · **Supersedes:** [Core r5](core-r5.md), [Page 06 · The engine](https://claude.ai/artifact/FiCGECKvchYshaYpF266Nx), [Page 07 · Modules and sync](https://claude.ai/artifact/GtK3qEEePKtMzkYvCitBoo)
 
 **See also:** [PKF 0.6](../spec/pkf-0.6.md) · [Page 15 · Response to the second review](../pages/15-review-response.md) · [Page 16 · Format 0.6](https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i)
 

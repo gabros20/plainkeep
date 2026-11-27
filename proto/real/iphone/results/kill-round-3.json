@@ -1,0 +1,33 @@
+{
+ "round": 3,
+ "A": {
+  "finals": 13,
+  "finalsWhole": 13,
+  "finalsTorn": [],
+  "parts": 0,
+  "partsWhole": 0,
+  "partsTorn": [],
+  "maxGen": 18
+ },
+ "B": {
+  "finals": 13,
+  "finalsWhole": 13,
+  "finalsTorn": [],
+  "parts": 0,
+  "partsWhole": 0,
+  "partsTorn": [],
+  "maxGen": 18
+ },
+ "C3mb": {
+  "ok": true,
+  "gen": 17,
+  "bytes": 3145728
+ },
+ "C8mb": {
+  "ok": true,
+  "gen": 17,
+  "bytes": 8388608
+ },
+ "lastPhase": null,
+ "lastStatusBeforeKill": null
+}

@@ -3,12 +3,12 @@ doc: page-17
 title: "Page 17 · Third review (Codex, verbatim)"
 kind: review
 status: record
-folded_into: []
+folded_into: [page-17r]
 date: 2026-11-27
 ---
 # Page 17 · Third review (Codex, verbatim)
 
-**Status:** record, not yet answered · **Date:** 27 Nov 2026
+**Status:** record, answered in [Page 17 · Response to the third review](17-review-response.md) · **Date:** 27 Nov 2026
 
 **See also:** [PKF 0.6](../spec/pkf-0.6.md) · [Core r6](../engine/core-r6.md) · [Page 15 · Response to the second review](15-review-response.md)
 

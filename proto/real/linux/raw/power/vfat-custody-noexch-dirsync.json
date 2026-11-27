@@ -1,0 +1,2609 @@
+{
+ "fail_kinds": {
+  "HALF FILE notes/x.md (f8b7a80e)": 4,
+  "engine state missing": 5,
+  "recover crashed": 145
+ },
+ "failures": 154,
+ "first_failures": [
+  {
+   "acked": [],
+   "cut": 58,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 62,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 64,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 66,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 72,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 78,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "state_kind": "flush"
+  }
+ ],
+ "fs": "vfat",
+ "fsck_failures": 185,
+ "log": {
+  "bytes": 74752,
+  "flushes": 23,
+  "fua": 0,
+  "marks": [
+   "start",
+   "ack-replace",
+   "ack-remove",
+   "ack-create"
+  ],
+  "workload_secs": 0.1,
+  "writes": 62
+ },
+ "outcomes": {
+  "fail": 4,
+  "ok": 31,
+  "recover-crash": 145,
+  "setup-lost": 5
+ },
+ "results": [
+  {
+   "acked": [],
+   "cut": 42,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128958 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 47,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 49,
+   "dropped": 0,
+   "errs": [],
+   "fsck": ": (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 13 files, 65/129022 clusters\n",
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 51,
+   "dropped": 0,
+   "errs": [],
+   "fsck": ": (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 13 files, 65/129022 clusters\n",
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 53,
+   "dropped": 0,
+   "errs": [],
+   "fsck": ": (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 13 files, 65/129022 clusters\n",
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 58,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128883 vs. really 128884)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 62,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 64,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 66,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 72,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 17 files, 154/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 78,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 16 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 80,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 16 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 82,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 16 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 84,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 16 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 89,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128866 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 93,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 99,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128851 vs. really 128863)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 159/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 105,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128856)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 166/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 107,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128856)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 166/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 109,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128856)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 166/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 115,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128827 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 117,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128827 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 125,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128811 vs. really 128824)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 198/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 38,
+   "dropped": 0,
+   "errs": [],
+   "fsck": ": (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 39,
+   "dropped": 0,
+   "errs": [],
+   "fsck": ": (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 40,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128958 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 41,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128958 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 43,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128958 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 44,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128958 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 45,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 46,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 48,
+   "dropped": 0,
+   "errs": [],
+   "fsck": ": (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 13 files, 65/129022 clusters\n",
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 50,
+   "dropped": 0,
+   "errs": [],
+   "fsck": ": (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 13 files, 65/129022 clusters\n",
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 52,
+   "dropped": 0,
+   "errs": [],
+   "fsck": ": (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 13 files, 65/129022 clusters\n",
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 54,
+   "dropped": 0,
+   "errs": [],
+   "fsck": ": (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 13 files, 65/129022 clusters\n",
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 55,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128884 vs. really 128885)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 17 files, 137/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 56,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128883 vs. really 128884)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 57,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128883 vs. really 128884)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 59,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128883 vs. really 128884)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 60,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 61,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 63,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 65,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 67,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 68,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 69,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "luster chain length is 12800 bytes.\n  Truncating file to 12800 bytes.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 70,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 17 files, 154/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 71,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 17 files, 154/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 74,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 17 files, 154/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 75,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128868 vs. really 128880)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 16 files, 142/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 76,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 16 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 77,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 16 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 79,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 16 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 81,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 16 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 83,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 16 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 85,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 16 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 86,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128880)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 142/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 87,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128866 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 88,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128866 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 90,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128866 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 91,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 92,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 94,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 95,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 96,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 97,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128851 vs. really 128863)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 159/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 98,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128851 vs. really 128863)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 159/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 101,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128851 vs. really 128863)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 159/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 102,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128851 vs. really 128864)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 158/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 103,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128856)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 166/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 104,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128856)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 166/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 106,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128856)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 166/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 108,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128856)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 166/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 110,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128856)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 166/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 111,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128856)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 166/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 112,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128856)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 166/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 113,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128827 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 114,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128827 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 118,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128827 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 119,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128827 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 120,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128827 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 121,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128811 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 122,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128811 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 123,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128811 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 124,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128811 vs. really 128824)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 198/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 81,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 16 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 57,
+   "dropped": 2,
+   "errs": [],
+   "fsck": ": (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 13 files, 65/129022 clusters\n",
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 123,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128827 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 55,
+   "dropped": 1,
+   "errs": [],
+   "fsck": ": (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 13 files, 65/129022 clusters\n",
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 76,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 16 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 56,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128884 vs. really 128885)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 17 files, 137/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 91,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128866 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 120,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128827 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 69,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 54,
+   "dropped": 1,
+   "errs": [],
+   "fsck": ": (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 13 files, 65/129022 clusters\n",
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 123,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128811 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 43,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128958 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 87,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128866 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 16 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 56,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128956 vs. really 128957)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 13 files, 65/129022 clusters\n",
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 50,
+   "dropped": 1,
+   "errs": [],
+   "fsck": ": (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 13 files, 65/129022 clusters\n",
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 68,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 57,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128884 vs. really 128885)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 17 files, 137/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 39,
+   "dropped": 3,
+   "errs": [
+    "HALF FILE notes/x.md (f8b7a80e)",
+    "HALF FILE notes/y.md (a6e67850)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "fsck": ": (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 60,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128883 vs. really 128884)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 92,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128866 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 123,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128827 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 90,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128866 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 97,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 124,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128827 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 88,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128880)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 142/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 46,
+   "dropped": 4,
+   "errs": [],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128958 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 86,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 16 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 119,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128827 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 70,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 60,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128883 vs. really 128884)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 67,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 98,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 101,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128851 vs. really 128863)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 159/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 65,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 61,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 60,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 87,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128866 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 75,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 17 files, 154/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 46,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128958 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 45,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 92,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128866 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 95,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 57,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128883 vs. really 128884)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 40,
+   "dropped": 5,
+   "errs": [],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128894 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 103,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128856)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 166/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 114,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128827 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 95,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 48,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 76,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128868 vs. really 128880)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 16 files, 142/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 68,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 39,
+   "dropped": 4,
+   "errs": [
+    "HALF FILE notes/x.md (f8b7a80e)",
+    "HALF FILE notes/y.md (a6e67850)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128906 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 45,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128958 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 112,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128856)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 166/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 76,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128868)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 17 files, 154/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 55,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128884 vs. really 128885)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 17 files, 137/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 71,
+   "dropped": 5,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 97,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128851 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 104,
+   "dropped": 4,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128851 vs. really 128863)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 159/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 83,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 16 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 113,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128856)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 166/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 94,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 121,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128811 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 104,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128856)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 166/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 123,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128811 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 86,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 16 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 123,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128811 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 39,
+   "dropped": 6,
+   "errs": [
+    "engine state missing"
+   ],
+   "fsck": "Dirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128897 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 41,
+   "dropped": 7,
+   "errs": [
+    "engine state missing"
+   ],
+   "fsck": "Dirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128897 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 123,
+   "dropped": 5,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128827 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 92,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 113,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128827 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 40,
+   "dropped": 7,
+   "errs": [
+    "HALF FILE notes/x.md (f8b7a80e)",
+    "HALF FILE notes/y.md (a6e67850)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128906 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 122,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128811 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 103,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128851 vs. really 128864)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 158/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 113,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128856)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 166/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 87,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 16 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 38,
+   "dropped": 3,
+   "errs": [
+    "engine state missing"
+   ],
+   "fsck": "Dirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128897 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 95,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 104,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128863)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 159/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 63,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 71,
+   "dropped": 4,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "luster chain length is 12800 bytes.\n  Truncating file to 12800 bytes.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 87,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 16 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 41,
+   "dropped": 5,
+   "errs": [
+    "engine state missing"
+   ],
+   "fsck": "Dirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128885 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 71,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128868 vs. really 128884)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 45,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128957 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 121,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128827 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 114,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128856)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 166/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 87,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128880)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 142/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 121,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128827 vs. really 128840)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 182/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 75,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 17 files, 154/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 112,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128843 vs. really 128856)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 18 files, 166/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 44,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128958 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 10 files, 52/129022 clusters\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 79,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 16 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 124,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128811 vs. really 128824)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 198/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 39,
+   "dropped": 4,
+   "errs": [
+    "HALF FILE notes/x.md (f8b7a80e)",
+    "HALF FILE notes/y.md (a6e67850)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "fsck": "rty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128906 vs. really 128970)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 10 files, 52/129022 clusters\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 103,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128851 vs. really 128864)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 158/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 71,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": " (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 17 files, 138/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 98,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128851 vs. really 128879)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash2.img: 18 files, 143/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 40,
+   "dropped": 5,
+   "errs": [
+    "engine state missing"
+   ],
+   "fsck": "Dirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128885 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash1.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 87,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": "ty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128867 vs. really 128880)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-custody-noexch-dirsync/crash0.img: 18 files, 142/129022 clusters\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  }
+ ],
+ "scenario": "custody",
+ "secs": 8,
+ "states": {
+  "flush": 23,
+  "prefix": 62,
+  "subset": 100
+ },
+ "tag": "vfat-custody-noexch-dirsync",
+ "total": 185,
+ "variant": "noexch-dirsync"
+}

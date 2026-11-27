@@ -2,13 +2,14 @@
 doc: pkf-0.6
 title: "PKF 0.6 · Plainkeep Format specification"
 kind: spec
-status: current
+status: superseded
+superseded_by: pkf-0.7
 supersedes: pkf-0.5
 date: 2026-11-27
 ---
 # PKF 0.6 · Plainkeep Format specification
 
-**Status:** current · **Date:** 27 Nov 2026 · **Supersedes:** [PKF 0.5](pkf-0.5.md)
+**Status:** superseded by [PKF 0.7](pkf-0.7.md) · **Date:** 27 Nov 2026 · **Supersedes:** [PKF 0.5](pkf-0.5.md)
 
 **See also:** [Core r6](../engine/core-r6.md) · [Page 15 · Response to the second review](../pages/15-review-response.md) · [Page 16 · Format 0.6](https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i)
 

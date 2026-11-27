@@ -1,0 +1,36 @@
+== R2 custody protocol per file system (disk images under /tmp) ==
+-- APFS image: exchange=True RENAME_EXCL=True link=True
+   create race (2 writers x 300 names): double winners=0 damaged files=0
+   create=native       vs an editor saving the same new name (500 races): editor bytes destroyed by the engine=0  engine said applied, other bytes at path=62  contested=438  reads: empty=0 partial=0
+   missing path: 0 of 1369690 reader polls during 2000 replaces (2000 applied, 1391 us each); empty reads=0
+   missing path, exchange disabled: 615799 of 1637612 polls (2000 applied, 1586 us each)
+   late same-size write into custody, mtime restored: signature unchanged in 0/10; imported as candidate 10/10
+   descriptor held across a move, written after it: followed to the new path 10/10, imported from custody 0/10, lost 0/10
+   APFS image plan kill matrix : 37 checkpoints killed, recovered twice each; failures=0
+-- HFS+ image: exchange=False RENAME_EXCL=True link=True
+   create race (2 writers x 300 names): double winners=0 damaged files=0
+   create=native       vs an editor saving the same new name (500 races): editor bytes destroyed by the engine=0  engine said applied, other bytes at path=41  contested=459  reads: empty=0 partial=0
+   missing path: 498242 of 1158148 reader polls during 2000 replaces (2000 applied, 1424 us each); empty reads=0
+   late same-size write into custody, mtime restored: signature unchanged in 10/10; imported as candidate 10/10
+   descriptor held across a move, written after it: followed to the new path 10/10, imported from custody 0/10, lost 0/10
+   HFS+ image plan kill matrix : 49 checkpoints killed, recovered twice each; failures=0
+-- FAT32 image: exchange=False RENAME_EXCL=False link=False
+   create race (2 writers x 300 names): double winners=0 damaged files=0
+   create=placeholder  vs an editor saving the same new name (500 races): editor bytes destroyed by the engine=90  engine said applied, other bytes at path=132  contested=278  reads: empty=127087 partial=0
+   create=check-rename vs an editor saving the same new name (500 races): editor bytes destroyed by the engine=17  engine said applied, other bytes at path=274  contested=209  reads: empty=0 partial=0
+   create=excl-write   vs an editor saving the same new name (500 races): editor bytes destroyed by the engine=0  engine said applied, other bytes at path=77  contested=423  reads: empty=145408 partial=0
+   missing path: 9150647 of 32947726 reader polls during 2000 replaces (2000 applied, 34842 us each); empty reads=2567294
+   late same-size write into custody, mtime restored: signature unchanged in 10/10; imported as candidate 10/10
+   descriptor held across a move, written after it: followed to the new path 0/10, imported from custody 10/10, lost 0/10
+   FAT32 image plan kill matrix: 67 checkpoints killed, recovered twice each; failures=0
+-- exFAT image: exchange=False RENAME_EXCL=False link=False
+   create race (2 writers x 300 names): double winners=0 damaged files=0
+   create=placeholder  vs an editor saving the same new name (500 races): editor bytes destroyed by the engine=41  engine said applied, other bytes at path=78  contested=381  reads: empty=39308 partial=0
+   create=check-rename vs an editor saving the same new name (500 races): editor bytes destroyed by the engine=20  engine said applied, other bytes at path=303  contested=177  reads: empty=0 partial=0
+   create=excl-write   vs an editor saving the same new name (500 races): editor bytes destroyed by the engine=0  engine said applied, other bytes at path=167  contested=333  reads: empty=28311 partial=0
+   missing path: 5411170 of 16758857 reader polls during 2000 replaces (2000 applied, 11963 us each); empty reads=1306325
+   late same-size write into custody, mtime restored: signature unchanged in 10/10; imported as candidate 10/10
+   descriptor held across a move, written after it: followed to the new path 0/10, imported from custody 10/10, lost 0/10
+   exFAT image plan kill matrix: 67 checkpoints killed, recovered twice each; failures=0
+   images detached: 4/4
+== test_fs: PASS  (219 s) ==

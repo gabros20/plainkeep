@@ -1,0 +1,1925 @@
+{
+ "fail_kinds": {
+  "ACKED remove lost": 30
+ },
+ "failures": 30,
+ "first_failures": [
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 85,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 86,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 90,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 91,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 96,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 97,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "state_kind": "flush"
+  }
+ ],
+ "fs": "btrfs",
+ "fsck_failures": 0,
+ "log": {
+  "bytes": 757760,
+  "flushes": 10,
+  "fua": 10,
+  "marks": [
+   "start",
+   "ack-replace",
+   "ack-remove",
+   "ack-create"
+  ],
+  "workload_secs": 0.26,
+  "writes": 38
+ },
+ "outcomes": {
+  "fail": 30,
+  "ok": 79
+ },
+ "results": [
+  {
+   "acked": [],
+   "cut": 45,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 52,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 53,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 56,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 57,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 60,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 61,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 65,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 66,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 70,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 71,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 74,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 75,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 79,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 80,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 85,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 86,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 90,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 91,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 96,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 97,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 47,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 48,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 49,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 50,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 51,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 54,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 55,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 58,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 59,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 62,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 63,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 64,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 68,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 69,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 72,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 73,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 76,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 77,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 78,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 82,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 83,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 84,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 87,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 88,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 89,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 93,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 94,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 95,
+   "dropped": 0,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 51,
+   "dropped": 4,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 48,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 48,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 69,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 73,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 48,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 78,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 77,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 88,
+   "dropped": 1,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 78,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 64,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 62,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 69,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 84,
+   "dropped": 2,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 83,
+   "dropped": 1,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 94,
+   "dropped": 1,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 55,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 64,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 78,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 49,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 89,
+   "dropped": 1,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 48,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 55,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 69,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 88,
+   "dropped": 1,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 58,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 88,
+   "dropped": 2,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 51,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 59,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 64,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 84,
+   "dropped": 2,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 95,
+   "dropped": 1,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 73,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 47,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 78,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 51,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 63,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 50,
+   "dropped": 5,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 68,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 95,
+   "dropped": 1,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 95,
+   "dropped": 1,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 93,
+   "dropped": 1,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 50,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 89,
+   "dropped": 3,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 51,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 51,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 77,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 72,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 89,
+   "dropped": 1,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 47,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 49,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 54,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 84,
+   "dropped": 1,
+   "errs": [
+    "ACKED remove lost: y.md is OLD_Y"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 50,
+   "dropped": 4,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 50,
+   "dropped": 4,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 50,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 76,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 49,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 59,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 51,
+   "dropped": 4,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  }
+ ],
+ "scenario": "custody",
+ "secs": 21,
+ "states": {
+  "flush": 21,
+  "prefix": 28,
+  "subset": 60
+ },
+ "tag": "btrfs-custody-noexch",
+ "total": 109,
+ "variant": "noexch"
+}

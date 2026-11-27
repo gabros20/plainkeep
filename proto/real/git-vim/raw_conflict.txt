@@ -1,0 +1,30 @@
+title-both-changed                         merge  git_rc=1 A=bad-key-line@3 B=bad-key-line@3 agree=True id=None markers=True
+title-both-changed                         diff3  git_rc=1 A=bad-key-line@3 B=bad-key-line@3 agree=True id=None markers=True
+title-both-changed                         zdiff3 git_rc=1 A=bad-key-line@3 B=bad-key-line@3 agree=True id=None markers=True
+title-both-changed                         union  git_rc=0 A=duplicate-key@4 B=duplicate-key@4 agree=True id=None markers=False
+id-line-both-changed                       merge  git_rc=1 A=bad-key-line@2 B=bad-key-line@2 agree=True id=None markers=True
+id-line-both-changed                       diff3  git_rc=1 A=bad-key-line@2 B=bad-key-line@2 agree=True id=None markers=True
+id-line-both-changed                       zdiff3 git_rc=1 A=bad-key-line@2 B=bad-key-line@2 agree=True id=None markers=True
+id-line-both-changed                       union  git_rc=0 A=duplicate-key@3 B=duplicate-key@3 agree=True id=None markers=False
+first-line-conflict (both added a header)  merge  git_rc=1 A=bad-key-line@2 B=bad-key-line@2 agree=True id=None markers=True
+first-line-conflict (both added a header)  diff3  git_rc=1 A=no-header@-1 B=no-header@-1 agree=True id=None markers=True
+first-line-conflict (both added a header)  zdiff3 git_rc=1 A=bad-key-line@2 B=bad-key-line@2 agree=True id=None markers=True
+first-line-conflict (both added a header)  union  git_rc=0 A=duplicate-key@3 B=duplicate-key@3 agree=True id=None markers=False
+conflict spans the closer                  merge  git_rc=1 A=bad-key-line@3 B=bad-key-line@3 agree=True id=None markers=True
+conflict spans the closer                  diff3  git_rc=2 A=bad-key-line@3 B=bad-key-line@3 agree=True id=None markers=True
+conflict spans the closer                  zdiff3 git_rc=2 A=bad-key-line@3 B=bad-key-line@3 agree=True id=None markers=True
+conflict spans the closer                  union  git_rc=0 A=ok@- B=ok@- agree=True id=pk_m4 markers=False
+body-only                                  merge  git_rc=1 A=ok@- B=ok@- agree=True id=pk_m5 markers=True
+body-only                                  diff3  git_rc=1 A=ok@- B=ok@- agree=True id=pk_m5 markers=True
+body-only                                  zdiff3 git_rc=1 A=ok@- B=ok@- agree=True id=pk_m5 markers=True
+body-only                                  union  git_rc=0 A=ok@- B=ok@- agree=True id=pk_m5 markers=False
+crlf header conflict                       merge  git_rc=1 A=bad-key-line@3 B=bad-key-line@3 agree=True id=None markers=True
+crlf header conflict                       diff3  git_rc=1 A=bad-key-line@3 B=bad-key-line@3 agree=True id=None markers=True
+crlf header conflict                       zdiff3 git_rc=1 A=bad-key-line@3 B=bad-key-line@3 agree=True id=None markers=True
+crlf header conflict                       union  git_rc=0 A=duplicate-key@4 B=duplicate-key@4 agree=True id=None markers=False
+block list item conflict                   merge  git_rc=1 A=bad-key-line@5 B=bad-key-line@5 agree=True id=None markers=True
+block list item conflict                   diff3  git_rc=1 A=bad-key-line@5 B=bad-key-line@5 agree=True id=None markers=True
+block list item conflict                   zdiff3 git_rc=1 A=bad-key-line@5 B=bad-key-line@5 agree=True id=None markers=True
+block list item conflict                   union  git_rc=0 A=ok@- B=ok@- agree=True id=pk_m7 markers=False
+
+observer over 29 files (28 conflicted + setext + .gitignore-less vault): bytes changed 0, mtimes touched 0, review items 26 {'conflict-markers-in-body': 3, 'unparseable:bad-key-line': 17, 'unparseable:duplicate-key': 4, 'unparseable:no-header': 1, 'duplicate-id': 1}, records indexed 4, ids minted 0 (the observer has no code path that mints), setext heading flagged: False, A/B disagreements 0

@@ -1,0 +1,129 @@
+# Typora 1.10.9 saves (snapshots in /tmp/pk-real-gui-typora-state). 0=fixtures; t_lf: 1=Cmd+S no edit, 2=typed, autosaved on focus loss; t_crlf 3=typed (autosave on focus loss); t_noeol 6=typed+Cmd+S; t_cr 7=typed+Cmd+S
+## cmp 0 1-nosave-edit
+beta.md          bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 0,0,10->0,0,10 final True->True trailws 0->0 curly 0->0 hdr_eq=True links_eq=True pkf True->True hash 385fcd86ffa77dd2->385fcd86ffa77dd2
+t_cr.md          bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 0,42,0->0,42,0 final True->True trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf False->False hash ERR:no-header->ERR:no-header
+t_crlf.md        bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 42,0,0->42,0,0 final True->True trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash 5a0f2ad307f75ce4->5a0f2ad307f75ce4
+t_lf.md          bytes_equal=True  in_place=False sigΔ=mtime_ns,ctime_ns,ino    xattr_lost=[] eol(crlf,cr,lf) 0,0,42->0,0,42 final True->True trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash 5a0f2ad307f75ce4->5a0f2ad307f75ce4
+t_noeol.md       bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 0,0,41->0,0,41 final False->False trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash 5a0f2ad307f75ce4->5a0f2ad307f75ce4
+## cmp 0 2-typed
+beta.md          bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 0,0,10->0,0,10 final True->True trailws 0->0 curly 0->0 hdr_eq=True links_eq=True pkf True->True hash 385fcd86ffa77dd2->385fcd86ffa77dd2
+t_cr.md          bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 0,42,0->0,42,0 final True->True trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf False->False hash ERR:no-header->ERR:no-header
+t_crlf.md        bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 42,0,0->42,0,0 final True->True trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash 5a0f2ad307f75ce4->5a0f2ad307f75ce4
+t_lf.md          bytes_equal=False in_place=False sigΔ=size,mtime_ns,ctime_ns,ino xattr_lost=[] eol(crlf,cr,lf) 0,0,42->0,0,42 final True->True trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash 5a0f2ad307f75ce4->fda2118efc416940
+    @@ -42 +42 @@
+    -'last line\n'
+    +'last line typora-edit "q" --\n'
+t_noeol.md       bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 0,0,41->0,0,41 final False->False trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash 5a0f2ad307f75ce4->5a0f2ad307f75ce4
+## cmp 0 3
+beta.md          bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 0,0,10->0,0,10 final True->True trailws 0->0 curly 0->0 hdr_eq=True links_eq=True pkf True->True hash 385fcd86ffa77dd2->385fcd86ffa77dd2
+t_cr.md          bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 0,42,0->0,42,0 final True->True trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf False->False hash ERR:no-header->ERR:no-header
+t_crlf.md        bytes_equal=False in_place=False sigΔ=size,mtime_ns,ctime_ns,ino xattr_lost=[] eol(crlf,cr,lf) 42,0,0->42,0,0 final True->True trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash 5a0f2ad307f75ce4->572aceb12d10d7b2
+    @@ -42 +42 @@
+    -'last line\r\n'
+    +'last lineX\r\n'
+t_lf.md          bytes_equal=False in_place=False sigΔ=size,mtime_ns,ctime_ns,ino xattr_lost=[] eol(crlf,cr,lf) 0,0,42->0,0,42 final True->True trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash 5a0f2ad307f75ce4->fda2118efc416940
+    @@ -42 +42 @@
+    -'last line\n'
+    +'last line typora-edit "q" --\n'
+t_noeol.md       bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 0,0,41->0,0,41 final False->False trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash 5a0f2ad307f75ce4->5a0f2ad307f75ce4
+## cmp 5 6
+beta.md          bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 0,0,10->0,0,10 final True->True trailws 0->0 curly 0->0 hdr_eq=True links_eq=True pkf True->True hash 385fcd86ffa77dd2->385fcd86ffa77dd2
+t_cr.md          bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 0,42,0->0,42,0 final True->True trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf False->False hash ERR:no-header->ERR:no-header
+t_crlf.md        bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 42,0,0->42,0,0 final True->True trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash a6d866b3581d7552->a6d866b3581d7552
+t_lf.md          bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 0,0,42->0,0,42 final True->True trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash fda2118efc416940->fda2118efc416940
+t_noeol.md       bytes_equal=False in_place=False sigΔ=size,mtime_ns,ctime_ns,ino xattr_lost=[] eol(crlf,cr,lf) 0,0,41->0,0,41 final False->False trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash 5a0f2ad307f75ce4->661ad36362a8444f
+    @@ -42 +42 @@
+    -'last line'
+    +'last lineN'
+## cmp 6 7
+beta.md          bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 0,0,10->0,0,10 final True->True trailws 0->0 curly 0->0 hdr_eq=True links_eq=True pkf True->True hash 385fcd86ffa77dd2->385fcd86ffa77dd2
+t_cr.md          bytes_equal=False in_place=False sigΔ=mtime_ns,ctime_ns,ino    xattr_lost=[] eol(crlf,cr,lf) 0,42,0->0,0,41 final True->False trailws 3->3 curly 4->4 hdr_eq=False links_eq=False pkf False->True hash ERR:no-header->c31ce976144657c3
+    @@ -1,42 +1,42 @@
+    -'---\r'
+    -'type: note\r'
+    -'id: pk_gui_alpha\r'
+    -'title: "Alpha: a test"\r'
+    -'tags: [x, y] # topics\r'
+    -'up: "[[beta]]"\r'
+    -'n: 12.50\r'
+    -'aliases:\r'
+    -'  - Alpha One\r'
+    -'---\r'
+    -'# Alpha\r'
+    -'\r'
+    -'See [[beta]], [[beta#Details|the details]], [[beta#^blk1]] and [[beta|Beta alias]].\r'
+    -'A path link: [one](beta.md) and [two](<sub dir/gamma.md>) and ![[pic.png]].\r'
+    -'It\'s "straight" and “curly” and ‘single’ -- dash — em ... dots\r'
+    -'Hard break here  \r'
+    -'trailing tab\t\r'
+    -'trailing spaces   \r'
+    -'\r'
+    -'* star item\r'
+    -'+ plus item\r'
+    -'1) paren list\r'
+    -'\r'
+    -'A paragraph with a block anchor. ^blk1\r'
+    -'\r'
+    -'Setext heading\r'
+    -'==============\r'
+    -'\r'
+    -'| a | b |\r'
+    -'|---|:-:|\r'
+    -'| 1 | 2 |\r'
+    -'\r'
+    -'<!-- an html comment -->\r'
+    -'_under_ and *star* emphasis, __strong__, `code`, a\\_escaped\\_word\r'
+    -'Footnote ref[^1].\r'
+    -'\r'
+    -'[^1]: The footnote.\r'
+    -'\r'
+    -'- [ ] task open\r'
+t_crlf.md        bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 42,0,0->42,0,0 final True->True trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash a6d866b3581d7552->a6d866b3581d7552
+t_lf.md          bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 0,0,42->0,0,42 final True->True trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash fda2118efc416940->fda2118efc416940
+t_noeol.md       bytes_equal=True  in_place=True  sigΔ=-                        xattr_lost=[] eol(crlf,cr,lf) 0,0,41->0,0,41 final False->False trailws 3->3 curly 4->4 hdr_eq=True links_eq=True pkf True->True hash 661ad36362a8444f->661ad36362a8444f
+## watcher log (names appearing during saves, inode per file)
+{"t": 0.0002, "file": "beta.md", "ino": 515693638}
+{"t": 0.0002, "file": "t_cr.md", "ino": 515693636}
+{"t": 0.0002, "file": "t_crlf.md", "ino": 515693635}
+{"t": 0.0002, "file": "t_lf.md", "ino": 515693634}
+{"t": 0.0002, "file": "t_noeol.md", "ino": 515693637}
+{"t": 17.1398, "appeared": "t_lf.md.sb-05042739-1S8b82"}
+{"t": 17.1399, "file": "t_lf.md", "ino": 515694109}
+{"t": 17.1413, "appeared": "t_lf~.md"}
+{"t": 17.1413, "vanished": "t_lf.md.sb-05042739-1S8b82"}
+{"t": 17.1427, "file": "t_lf~.md", "ino": 515693634}
+{"t": 17.156, "vanished": "t_lf~.md"}
+{"t": 17.1561, "file": "t_lf~.md", "ino": null}
+{"t": 60.9657, "appeared": "t_lf.md.sb-05042739-ZUW0wS"}
+{"t": 60.9679, "file": "t_lf.md", "ino": 515695080}
+{"t": 60.9694, "vanished": "t_lf.md.sb-05042739-ZUW0wS"}
+{"t": 104.9354, "appeared": "t_crlf.md.sb-05042739-dXQlgw"}
+{"t": 104.9371, "appeared": "t_crlf~.md"}
+{"t": 104.9371, "vanished": "t_crlf.md.sb-05042739-dXQlgw"}
+{"t": 104.9371, "file": "t_crlf.md", "ino": 515698875}
+{"t": 104.9385, "file": "t_crlf~.md", "ino": 515693635}
+{"t": 104.952, "vanished": "t_crlf~.md"}
+{"t": 104.952, "file": "t_crlf~.md", "ino": null}
+{"t": 159.2136, "appeared": "t_crlf.md.sb-05042739-GAWMJZ"}
+{"t": 159.2151, "vanished": "t_crlf.md.sb-05042739-GAWMJZ"}
+{"t": 159.2152, "file": "t_crlf.md", "ino": 515716037}
+{"t": 165.6974, "appeared": "t_crlf.md.sb-05042739-KFEiEA"}
+{"t": 165.6989, "file": "t_crlf.md", "ino": 515716156}
+{"t": 165.7002, "vanished": "t_crlf.md.sb-05042739-KFEiEA"}
+{"t": 260.8483, "appeared": "t_noeol.md.sb-05042739-ATHTm4"}
+{"t": 260.8502, "appeared": "t_noeol~.md"}
+{"t": 260.8502, "vanished": "t_noeol.md.sb-05042739-ATHTm4"}
+{"t": 260.8503, "file": "t_noeol.md", "ino": 515717066}
+{"t": 260.8516, "file": "t_noeol~.md", "ino": 515693637}
+{"t": 260.8711, "vanished": "t_noeol~.md"}
+{"t": 260.8712, "file": "t_noeol~.md", "ino": null}
+{"t": 279.1856, "appeared": "t_cr.md.sb-05042739-P7fkp9"}
+{"t": 279.187, "file": "t_cr.md", "ino": 515717661}
+{"t": 279.189, "appeared": "t_cr~.md"}
+{"t": 279.189, "vanished": "t_cr.md.sb-05042739-P7fkp9"}
+{"t": 279.1908, "file": "t_cr~.md", "ino": 515693636}
+{"t": 279.2128, "file": "t_cr~.md", "ino": null}
+{"t": 279.2159, "vanished": "t_cr~.md"}
+{"t": 491.1446, "appeared": "t_lf.md.sb-05042739-sJnSyD"}
+{"t": 491.1481, "vanished": "t_lf.md.sb-05042739-sJnSyD"}
+{"t": 491.1482, "file": "t_lf.md", "ino": 515720099}

@@ -1,0 +1,2744 @@
+{
+ "fail_kinds": {
+  "HALF FILE .plainkeep/engine/custody/p1/rc.pkc.new (03a41efb)": 2,
+  "HALF FILE notes/x.md (e3b0c442)": 5,
+  "HALF FILE notes/x.md (f8b7a80e)": 4,
+  "HALF FILE notes/y.md (a6e67850)": 2,
+  "journal disk I/O error": 15,
+  "original OLD_Y lost (in no file)": 1,
+  "recover crashed": 13
+ },
+ "failures": 42,
+ "first_failures": [
+  {
+   "acked": [],
+   "cut": 55,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: urn json.load(f)\n           ~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 298, in load\n    return loads(fp.read(),\n                 ~~~~~~~^^\n  File \"<frozen codecs>\", line 325, in decode\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0x8c in position 140: invalid start byte\n"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 56,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: urn json.load(f)\n           ~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 298, in load\n    return loads(fp.read(),\n                 ~~~~~~~^^\n  File \"<frozen codecs>\", line 325, in decode\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0x8c in position 140: invalid start byte\n"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 57,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: urn json.load(f)\n           ~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 298, in load\n    return loads(fp.read(),\n                 ~~~~~~~^^\n  File \"<frozen codecs>\", line 325, in decode\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0x8c in position 140: invalid start byte\n"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 58,
+   "dropped": 0,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 73,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 74,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "state_kind": "prefix"
+  }
+ ],
+ "fs": "exfat",
+ "fsck_failures": 59,
+ "log": {
+  "bytes": 70144,
+  "flushes": 11,
+  "fua": 0,
+  "marks": [
+   "start",
+   "ack-replace",
+   "ack-remove",
+   "ack-create"
+  ],
+  "workload_secs": 0.31,
+  "writes": 48
+ },
+ "outcomes": {
+  "fail": 29,
+  "ok": 117,
+  "recover-crash": 13
+ },
+ "results": [
+  {
+   "acked": [],
+   "cut": 44,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 48,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 53,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 62,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 67,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 72,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 79,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 84,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 92,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 94,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 100,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 39,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 40,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 41,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 42,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 43,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 45,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 46,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ep/engine/custody/p1/rx.pkc.json.w: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e060. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 4\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 47,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 49,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 50,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "/v/.plainkeep/engine/custody/p1/rx: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e0c0. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 51,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "/v/.plainkeep/engine/custody/p1/rx: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e0c0. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 52,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 54,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 55,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: urn json.load(f)\n           ~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 298, in load\n    return loads(fp.read(),\n                 ~~~~~~~^^\n  File \"<frozen codecs>\", line 325, in decode\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0x8c in position 140: invalid start byte\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 56,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: urn json.load(f)\n           ~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 298, in load\n    return loads(fp.read(),\n                 ~~~~~~~^^\n  File \"<frozen codecs>\", line 325, in decode\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0x8c in position 140: invalid start byte\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 57,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: urn json.load(f)\n           ~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 298, in load\n    return loads(fp.read(),\n                 ~~~~~~~^^\n  File \"<frozen codecs>\", line 325, in decode\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0x8c in position 140: invalid start byte\n"
+   ],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite-wal: broken cluster chain. truncate to 4096 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 7\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 58,
+   "dropped": 0,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite-wal: broken cluster chain. truncate to 4096 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 59,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: cluster 0x25 is marked as free at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash2.img: corrupted. directories 9, files 3\n/root/rec/power/exfat-custody-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 60,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 61,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 64,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 65,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ep/engine/custody/p1/ry.pkc.json.w: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e000. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 66,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 68,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 69,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "/v/.plainkeep/engine/custody/p1/ry: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e060. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 70,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "/v/.plainkeep/engine/custody/p1/ry: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e060. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 71,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 73,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 74,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 75,
+   "dropped": 0,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": ": 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 24576 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 8\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 76,
+   "dropped": 0,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": ": 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 24576 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash2.img: corrupted. directories 9, files 7\n/root/rec/power/exfat-custody-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 77,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: cluster 0x28 is marked as free at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 78,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 81,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 82,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "nkeep/engine/custody/p1/rc.pkc.new: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e000. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 83,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 85,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 86,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 87,
+   "dropped": 0,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": ": 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 32768 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 8\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 88,
+   "dropped": 0,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": ": 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 32768 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash2.img: corrupted. directories 9, files 7\n/root/rec/power/exfat-custody-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 89,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: cluster 0x2a is marked as free at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 90,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 91,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 95,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 96,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 97,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "rogs version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: broken cluster chain. truncate to 4096 bytes at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash2.img: corrupted. directories 9, files 8\n/root/rec/power/exfat-custody-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 98,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: cluster 0x2c is marked as free at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 99,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 51,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 51,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "/v/.plainkeep/engine/custody/p1/rx: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e0c0. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 78,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 87,
+   "dropped": 1,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": ": 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 32768 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash2.img: corrupted. directories 9, files 8\n/root/rec/power/exfat-custody-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 70,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "/v/.plainkeep/engine/custody/p1/ry: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e060. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 56,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: urn json.load(f)\n           ~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 298, in load\n    return loads(fp.read(),\n                 ~~~~~~~^^\n  File \"<frozen codecs>\", line 325, in decode\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0x8c in position 140: invalid start byte\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 52,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 75,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 78,
+   "dropped": 4,
+   "errs": [],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: cluster 0x26 is marked as free at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 50,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 39,
+   "dropped": 4,
+   "errs": [
+    "HALF FILE notes/x.md (f8b7a80e)",
+    "HALF FILE notes/y.md (a6e67850)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 52,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "/v/.plainkeep/engine/custody/p1/rx: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e0c0. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 86,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 89,
+   "dropped": 2,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": ": 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 32768 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 8\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 96,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 70,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 60,
+   "dropped": 6,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 87,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 56,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 61,
+   "dropped": 6,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite-wal: broken cluster chain. truncate to 4096 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 71,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "/v/.plainkeep/engine/custody/p1/ry: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e060. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 59,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 83,
+   "dropped": 2,
+   "errs": [
+    "HALF FILE .plainkeep/engine/custody/p1/rc.pkc.new (03a41efb)"
+   ],
+   "fsck": "nkeep/engine/custody/p1/rc.pkc.new: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e000. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 46,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ep/engine/custody/p1/rx.pkc.json.w: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e060. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 4\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 99,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "rogs version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: broken cluster chain. truncate to 4096 bytes at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash2.img: corrupted. directories 9, files 8\n/root/rec/power/exfat-custody-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 52,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "/v/.plainkeep/engine/custody/p1/rx: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e0c0. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 97,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 50,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "/v/.plainkeep/engine/custody/p1/rx: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e0c0. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash2.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 97,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "rogs version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: broken cluster chain. truncate to 4096 bytes at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 8\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 91,
+   "dropped": 4,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 41,
+   "dropped": 5,
+   "errs": [
+    "HALF FILE notes/x.md (f8b7a80e)",
+    "original OLD_X lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 86,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 91,
+   "dropped": 5,
+   "errs": [],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: cluster 0x2a is marked as free at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 52,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 97,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "rogs version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: broken cluster chain. truncate to 4096 bytes at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 8\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 45,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 91,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 83,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "nkeep/engine/custody/p1/rc.pkc.new: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e000. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 76,
+   "dropped": 1,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": ": 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 24576 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 7\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 85,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 46,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 59,
+   "dropped": 4,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 58,
+   "dropped": 1,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite-wal: broken cluster chain. truncate to 4096 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash2.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 59,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 46,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 89,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: cluster 0x2a is marked as free at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash2.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 90,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: cluster 0x2a is marked as free at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 78,
+   "dropped": 4,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": ": 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 24576 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 7\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 42,
+   "dropped": 9,
+   "errs": [
+    "HALF FILE notes/x.md (e3b0c442)",
+    "HALF FILE notes/y.md (e3b0c442)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 71,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "/v/.plainkeep/engine/custody/p1/ry: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e060. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 70,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 43,
+   "dropped": 8,
+   "errs": [
+    "HALF FILE notes/x.md (e3b0c442)",
+    "HALF FILE notes/y.md (e3b0c442)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /v/.plainkeep/engine/custody/p1: cluster 0x20 is marked as free at 0x20c000. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash2.img: corrupted. directories 8, files 3\n/root/rec/power/exfat-custody-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 41,
+   "dropped": 7,
+   "errs": [
+    "HALF FILE notes/x.md (e3b0c442)",
+    "HALF FILE notes/y.md (e3b0c442)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 55,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 55,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 86,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 43,
+   "dropped": 6,
+   "errs": [],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /v/.plainkeep/engine/custody/p1: cluster 0x20 is marked as free at 0x20c000. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash2.img: corrupted. directories 8, files 3\n/root/rec/power/exfat-custody-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 91,
+   "dropped": 4,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": "nkeep/engine/custody/p1/rc.pkc.new: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e000. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 8\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 2, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 74,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 95,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 82,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 76,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 97,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 89,
+   "dropped": 5,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 75,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 43,
+   "dropped": 4,
+   "errs": [
+    "HALF FILE notes/y.md (a6e67850)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "fsck": "R: /v/.plainkeep/engine/custody/p1: cluster is already allocated for the other file. truncated to 0 bytes at 0x20c000. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash2.img: corrupted. directories 8, files 3\n/root/rec/power/exfat-custody-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 98,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 60,
+   "dropped": 2,
+   "errs": [
+    "recover crashed: urn json.load(f)\n           ~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 298, in load\n    return loads(fp.read(),\n                 ~~~~~~~^^\n  File \"<frozen codecs>\", line 325, in decode\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0x8c in position 140: invalid start byte\n"
+   ],
+   "fsck": "keep/engine/custody/p1/rx.pkc.json: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e060. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 7\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 41,
+   "dropped": 3,
+   "errs": [
+    "HALF FILE notes/x.md (f8b7a80e)",
+    "original OLD_X lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 77,
+   "dropped": 3,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": ": 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 24576 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 7\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 82,
+   "dropped": 1,
+   "errs": [
+    "HALF FILE .plainkeep/engine/custody/p1/rc.pkc.new (03a41efb)"
+   ],
+   "fsck": "nkeep/engine/custody/p1/rc.pkc.new: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e000. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 51,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "/v/.plainkeep/engine/custody/p1/rx: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e0c0. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash2.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 75,
+   "dropped": 1,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": ": 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 24576 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 8\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 81,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 59,
+   "dropped": 3,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite-wal: broken cluster chain. truncate to 4096 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 98,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: cluster 0x2c is marked as free at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash2.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 90,
+   "dropped": 4,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 42,
+   "dropped": 4,
+   "errs": [
+    "HALF FILE notes/y.md (a6e67850)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 75,
+   "dropped": 2,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": ": 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 24576 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash2.img: corrupted. directories 9, files 7\n/root/rec/power/exfat-custody-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 91,
+   "dropped": 6,
+   "errs": [],
+   "fsck": "nkeep/engine/custody/p1/rc.pkc.new: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e000. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 7\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 47,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 66,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 77,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: cluster 0x28 is marked as free at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 75,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 90,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 43,
+   "dropped": 6,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 40,
+   "dropped": 6,
+   "errs": [
+    "HALF FILE notes/x.md (f8b7a80e)",
+    "HALF FILE notes/y.md (a6e67850)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 77,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: .raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+   ],
+   "fsck": ": 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 24576 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash2.img: corrupted. directories 9, files 8\n/root/rec/power/exfat-custody-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 66,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "ep/engine/custody/p1/ry.pkc.json.w: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e000. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash1.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 88,
+   "dropped": 2,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": ": 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 32768 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash0.img: corrupted. directories 9, files 8\n/root/rec/power/exfat-custody-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 97,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 40,
+   "dropped": 2,
+   "errs": [
+    "HALF FILE notes/x.md (e3b0c442)",
+    "HALF FILE notes/y.md (e3b0c442)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 76,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 60,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: urn json.load(f)\n           ~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 298, in load\n    return loads(fp.read(),\n                 ~~~~~~~^^\n  File \"<frozen codecs>\", line 325, in decode\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0x8c in position 140: invalid start byte\n"
+   ],
+   "fsck": "keep/engine/custody/p1/rx.pkc.json: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e060. Truncate (y/N)? n\n/root/rec/power/exfat-custody-plain/crash2.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-plain/crash2.img: files corrupted 2, files fixed 0\n",
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 89,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 58,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 42,
+   "dropped": 10,
+   "errs": [
+    "HALF FILE notes/x.md (e3b0c442)",
+    "HALF FILE notes/y.md (e3b0c442)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 65,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 57,
+   "dropped": 3,
+   "errs": [
+    "recover crashed: urn json.load(f)\n           ~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 298, in load\n    return loads(fp.read(),\n                 ~~~~~~~^^\n  File \"<frozen codecs>\", line 325, in decode\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0x8c in position 140: invalid start byte\n"
+   ],
+   "kind": "recover-crash",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 71,
+   "dropped": 3,
+   "errs": [
+    "original OLD_Y lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  }
+ ],
+ "scenario": "custody",
+ "secs": 6,
+ "states": {
+  "flush": 11,
+  "prefix": 48,
+  "subset": 100
+ },
+ "tag": "exfat-custody-plain",
+ "total": 159,
+ "variant": "plain"
+}

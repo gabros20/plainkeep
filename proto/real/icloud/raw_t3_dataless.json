@@ -1,0 +1,564 @@
+{
+  "before": {
+    "small": {
+      "size": 160,
+      "mtime_ns": 1795806719122349034,
+      "ctime_ns": 1795806723897459053,
+      "ino": 515615571,
+      "blocks": 8,
+      "flags": "0x40",
+      "dataless": false
+    },
+    "big": {
+      "size": 1048576,
+      "mtime_ns": 1795806719126201242,
+      "ctime_ns": 1795806726894013229,
+      "ino": 515615572,
+      "blocks": 2048,
+      "flags": "0x40",
+      "dataless": false
+    }
+  },
+  "file_trials": [
+    {
+      "small": {
+        "evict": [
+          true,
+          null
+        ],
+        "dataless_after_s": 0.0,
+        "sig_evicted": {
+          "size": 160,
+          "mtime_ns": 1795806719122349034,
+          "ctime_ns": 1795806729402836832,
+          "ino": 515615571,
+          "blocks": 0,
+          "flags": "0x40000060",
+          "dataless": true
+        },
+        "ubiq_evicted": "NSURLUbiquitousItemDownloadingStatusNotDownloaded",
+        "stat_default": {
+          "policy": "default",
+          "op": "stat",
+          "size": 160,
+          "blocks": 0,
+          "flags": "0x40000060",
+          "dataless": true,
+          "exists": true,
+          "isfile": true,
+          "ms": 0.0,
+          "dataless_after": true
+        },
+        "xattr_default": {
+          "policy": "default",
+          "op": "xattr",
+          "xattr": [
+            "com.apple.provenance"
+          ],
+          "ms": 3.2,
+          "dataless_after": true
+        },
+        "open_default": {
+          "policy": "default",
+          "op": "open",
+          "opened": true,
+          "ms": 0.0,
+          "dataless_after": true
+        },
+        "read_off": {
+          "policy": "off",
+          "op": "read",
+          "error": "EDEADLK",
+          "strerror": "Resource deadlock avoided",
+          "ms": 0.1,
+          "dataless_after": true
+        },
+        "read_default": {
+          "policy": "default",
+          "op": "read",
+          "error": "EDEADLK",
+          "strerror": "Resource deadlock avoided",
+          "ms": 0.1,
+          "dataless_after": true
+        },
+        "sig_materialised": {
+          "size": 160,
+          "mtime_ns": 1795806719122349034,
+          "ctime_ns": 1795806729402836832,
+          "ino": 515615571,
+          "blocks": 0,
+          "flags": "0x40000060",
+          "dataless": true
+        }
+      },
+      "big": {
+        "evict": [
+          true,
+          null
+        ],
+        "dataless_after_s": 0.0,
+        "sig_evicted": {
+          "size": 1048576,
+          "mtime_ns": 1795806719126201242,
+          "ctime_ns": 1795806730114496563,
+          "ino": 515615572,
+          "blocks": 0,
+          "flags": "0x40000060",
+          "dataless": true
+        },
+        "ubiq_evicted": "NSURLUbiquitousItemDownloadingStatusNotDownloaded",
+        "stat_default": {
+          "policy": "default",
+          "op": "stat",
+          "size": 1048576,
+          "blocks": 0,
+          "flags": "0x40000060",
+          "dataless": true,
+          "exists": true,
+          "isfile": true,
+          "ms": 0.0,
+          "dataless_after": true
+        },
+        "xattr_default": {
+          "policy": "default",
+          "op": "xattr",
+          "xattr": [
+            "com.apple.provenance"
+          ],
+          "ms": 4.1,
+          "dataless_after": true
+        },
+        "open_default": {
+          "policy": "default",
+          "op": "open",
+          "opened": true,
+          "ms": 0.0,
+          "dataless_after": true
+        },
+        "read_off": {
+          "policy": "off",
+          "op": "read",
+          "error": "EDEADLK",
+          "strerror": "Resource deadlock avoided",
+          "ms": 0.1,
+          "dataless_after": true
+        },
+        "read_default": {
+          "policy": "default",
+          "op": "read",
+          "error": "EDEADLK",
+          "strerror": "Resource deadlock avoided",
+          "ms": 0.1,
+          "dataless_after": true
+        },
+        "sig_materialised": {
+          "size": 1048576,
+          "mtime_ns": 1795806719126201242,
+          "ctime_ns": 1795806730114496563,
+          "ino": 515615572,
+          "blocks": 0,
+          "flags": "0x40000060",
+          "dataless": true
+        }
+      }
+    },
+    {
+      "small": {
+        "evict": [
+          true,
+          null
+        ],
+        "dataless_after_s": 0.0,
+        "sig_evicted": {
+          "size": 160,
+          "mtime_ns": 1795806719122349034,
+          "ctime_ns": 1795806729402836832,
+          "ino": 515615571,
+          "blocks": 0,
+          "flags": "0x40000060",
+          "dataless": true
+        },
+        "ubiq_evicted": "NSURLUbiquitousItemDownloadingStatusNotDownloaded",
+        "stat_default": {
+          "policy": "default",
+          "op": "stat",
+          "size": 160,
+          "blocks": 0,
+          "flags": "0x40000060",
+          "dataless": true,
+          "exists": true,
+          "isfile": true,
+          "ms": 0.0,
+          "dataless_after": true
+        },
+        "xattr_default": {
+          "policy": "default",
+          "op": "xattr",
+          "xattr": [
+            "com.apple.provenance"
+          ],
+          "ms": 3.5,
+          "dataless_after": true
+        },
+        "open_default": {
+          "policy": "default",
+          "op": "open",
+          "opened": true,
+          "ms": 0.0,
+          "dataless_after": true
+        },
+        "read_off": {
+          "policy": "off",
+          "op": "read",
+          "error": "EDEADLK",
+          "strerror": "Resource deadlock avoided",
+          "ms": 0.1,
+          "dataless_after": true
+        },
+        "read_default": {
+          "policy": "default",
+          "op": "read",
+          "error": "EDEADLK",
+          "strerror": "Resource deadlock avoided",
+          "ms": 0.1,
+          "dataless_after": true
+        },
+        "sig_materialised": {
+          "size": 160,
+          "mtime_ns": 1795806719122349034,
+          "ctime_ns": 1795806729402836832,
+          "ino": 515615571,
+          "blocks": 0,
+          "flags": "0x40000060",
+          "dataless": true
+        }
+      },
+      "big": {
+        "evict": [
+          true,
+          null
+        ],
+        "dataless_after_s": 0.0,
+        "sig_evicted": {
+          "size": 1048576,
+          "mtime_ns": 1795806719126201242,
+          "ctime_ns": 1795806730114496563,
+          "ino": 515615572,
+          "blocks": 0,
+          "flags": "0x40000060",
+          "dataless": true
+        },
+        "ubiq_evicted": "NSURLUbiquitousItemDownloadingStatusNotDownloaded",
+        "stat_default": {
+          "policy": "default",
+          "op": "stat",
+          "size": 1048576,
+          "blocks": 0,
+          "flags": "0x40000060",
+          "dataless": true,
+          "exists": true,
+          "isfile": true,
+          "ms": 0.0,
+          "dataless_after": true
+        },
+        "xattr_default": {
+          "policy": "default",
+          "op": "xattr",
+          "xattr": [
+            "com.apple.provenance"
+          ],
+          "ms": 3.2,
+          "dataless_after": true
+        },
+        "open_default": {
+          "policy": "default",
+          "op": "open",
+          "opened": true,
+          "ms": 0.1,
+          "dataless_after": true
+        },
+        "read_off": {
+          "policy": "off",
+          "op": "read",
+          "error": "EDEADLK",
+          "strerror": "Resource deadlock avoided",
+          "ms": 0.1,
+          "dataless_after": true
+        },
+        "read_default": {
+          "policy": "default",
+          "op": "read",
+          "error": "EDEADLK",
+          "strerror": "Resource deadlock avoided",
+          "ms": 0.1,
+          "dataless_after": true
+        },
+        "sig_materialised": {
+          "size": 1048576,
+          "mtime_ns": 1795806719126201242,
+          "ctime_ns": 1795806730114496563,
+          "ino": 515615572,
+          "blocks": 0,
+          "flags": "0x40000060",
+          "dataless": true
+        }
+      }
+    },
+    {
+      "small": {
+        "evict": [
+          true,
+          null
+        ],
+        "dataless_after_s": 0.0,
+        "sig_evicted": {
+          "size": 160,
+          "mtime_ns": 1795806719122349034,
+          "ctime_ns": 1795806729402836832,
+          "ino": 515615571,
+          "blocks": 0,
+          "flags": "0x40000060",
+          "dataless": true
+        },
+        "ubiq_evicted": "NSURLUbiquitousItemDownloadingStatusNotDownloaded",
+        "stat_default": {
+          "policy": "default",
+          "op": "stat",
+          "size": 160,
+          "blocks": 0,
+          "flags": "0x40000060",
+          "dataless": true,
+          "exists": true,
+          "isfile": true,
+          "ms": 0.0,
+          "dataless_after": true
+        },
+        "xattr_default": {
+          "policy": "default",
+          "op": "xattr",
+          "xattr": [
+            "com.apple.provenance"
+          ],
+          "ms": 3.1,
+          "dataless_after": true
+        },
+        "open_default": {
+          "policy": "default",
+          "op": "open",
+          "opened": true,
+          "ms": 0.1,
+          "dataless_after": true
+        },
+        "read_off": {
+          "policy": "off",
+          "op": "read",
+          "error": "EDEADLK",
+          "strerror": "Resource deadlock avoided",
+          "ms": 0.1,
+          "dataless_after": true
+        },
+        "read_default": {
+          "policy": "default",
+          "op": "read",
+          "error": "EDEADLK",
+          "strerror": "Resource deadlock avoided",
+          "ms": 0.1,
+          "dataless_after": true
+        },
+        "sig_materialised": {
+          "size": 160,
+          "mtime_ns": 1795806719122349034,
+          "ctime_ns": 1795806729402836832,
+          "ino": 515615571,
+          "blocks": 0,
+          "flags": "0x40000060",
+          "dataless": true
+        }
+      },
+      "big": {
+        "evict": [
+          true,
+          null
+        ],
+        "dataless_after_s": 0.0,
+        "sig_evicted": {
+          "size": 1048576,
+          "mtime_ns": 1795806719126201242,
+          "ctime_ns": 1795806730114496563,
+          "ino": 515615572,
+          "blocks": 0,
+          "flags": "0x40000060",
+          "dataless": true
+        },
+        "ubiq_evicted": "NSURLUbiquitousItemDownloadingStatusNotDownloaded",
+        "stat_default": {
+          "policy": "default",
+          "op": "stat",
+          "size": 1048576,
+          "blocks": 0,
+          "flags": "0x40000060",
+          "dataless": true,
+          "exists": true,
+          "isfile": true,
+          "ms": 0.0,
+          "dataless_after": true
+        },
+        "xattr_default": {
+          "policy": "default",
+          "op": "xattr",
+          "xattr": [
+            "com.apple.provenance"
+          ],
+          "ms": 3.2,
+          "dataless_after": true
+        },
+        "open_default": {
+          "policy": "default",
+          "op": "open",
+          "opened": true,
+          "ms": 0.0,
+          "dataless_after": true
+        },
+        "read_off": {
+          "policy": "off",
+          "op": "read",
+          "error": "EDEADLK",
+          "strerror": "Resource deadlock avoided",
+          "ms": 0.1,
+          "dataless_after": true
+        },
+        "read_default": {
+          "policy": "default",
+          "op": "read",
+          "error": "EDEADLK",
+          "strerror": "Resource deadlock avoided",
+          "ms": 0.1,
+          "dataless_after": true
+        },
+        "sig_materialised": {
+          "size": 1048576,
+          "mtime_ns": 1795806719126201242,
+          "ctime_ns": 1795806730114496563,
+          "ino": 515615572,
+          "blocks": 0,
+          "flags": "0x40000060",
+          "dataless": true
+        }
+      }
+    }
+  ],
+  "dir": {
+    "evict_dir": [
+      true,
+      null
+    ],
+    "dir_dataless_after_s": 30.08,
+    "dir_stat": {
+      "ino": 515615573,
+      "dev": 16777232,
+      "size": 160,
+      "blocks": 0,
+      "mtime_ns": 1795806725000000000,
+      "ctime_ns": 1795806726891011281,
+      "flags": "0x0",
+      "dataless": false,
+      "nlink": 5
+    },
+    "scandir_off": {
+      "policy": "off",
+      "op": "scandir",
+      "entries": [
+        {
+          "name": "n0.md",
+          "is_file": true,
+          "is_dir": false,
+          "size": 7,
+          "dataless": true
+        },
+        {
+          "name": "n1.md",
+          "is_file": true,
+          "is_dir": false,
+          "size": 7,
+          "dataless": true
+        },
+        {
+          "name": "n2.md",
+          "is_file": true,
+          "is_dir": false,
+          "size": 7,
+          "dataless": true
+        }
+      ],
+      "ms": 0.1,
+      "dataless_after": false
+    },
+    "walk_off_parent": {
+      "policy": "off",
+      "op": "walk",
+      "walk": [
+        [
+          "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127/t3",
+          [
+            "dir"
+          ],
+          [
+            "big.bin",
+            "small.md"
+          ]
+        ],
+        [
+          "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127/t3/dir",
+          [],
+          [
+            "n0.md",
+            "n1.md",
+            "n2.md"
+          ]
+        ]
+      ],
+      "ms": 0.1,
+      "dataless_after": false
+    },
+    "scandir_default": {
+      "policy": "default",
+      "op": "scandir",
+      "entries": [
+        {
+          "name": "n0.md",
+          "is_file": true,
+          "is_dir": false,
+          "size": 7,
+          "dataless": true
+        },
+        {
+          "name": "n1.md",
+          "is_file": true,
+          "is_dir": false,
+          "size": 7,
+          "dataless": true
+        },
+        {
+          "name": "n2.md",
+          "is_file": true,
+          "is_dir": false,
+          "size": 7,
+          "dataless": true
+        }
+      ],
+      "ms": 0.1,
+      "dataless_after": false
+    },
+    "dir_stat_after": {
+      "ino": 515615573,
+      "dev": 16777232,
+      "size": 160,
+      "blocks": 0,
+      "mtime_ns": 1795806725000000000,
+      "ctime_ns": 1795806726891011281,
+      "flags": "0x0",
+      "dataless": false,
+      "nlink": 5
+    }
+  }
+}

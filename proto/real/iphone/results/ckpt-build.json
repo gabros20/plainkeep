@@ -1,0 +1,48 @@
+{
+ "build_ms": 537,
+ "chunks": [
+  {
+   "path": ".pk-real/ckpt/chunk-000.ndjson.gz",
+   "gz": 497211,
+   "decoded": 4193384,
+   "rows": 4487
+  },
+  {
+   "path": ".pk-real/ckpt/chunk-001.ndjson.gz",
+   "gz": 496958,
+   "decoded": 4193869,
+   "rows": 4487
+  },
+  {
+   "path": ".pk-real/ckpt/chunk-002.ndjson.gz",
+   "gz": 496493,
+   "decoded": 4194086,
+   "rows": 4480
+  },
+  {
+   "path": ".pk-real/ckpt/chunk-003.ndjson.gz",
+   "gz": 496587,
+   "decoded": 4193731,
+   "rows": 4479
+  },
+  {
+   "path": ".pk-real/ckpt/chunk-004.ndjson.gz",
+   "gz": 496265,
+   "decoded": 4194296,
+   "rows": 4482
+  },
+  {
+   "path": ".pk-real/ckpt/chunk-005.ndjson.gz",
+   "gz": 496336,
+   "decoded": 4193885,
+   "rows": 4479
+  },
+  {
+   "path": ".pk-real/ckpt/chunk-006.ndjson.gz",
+   "gz": 344643,
+   "decoded": 2909989,
+   "rows": 3106
+  }
+ ],
+ "manifestBytes": 781339
+}

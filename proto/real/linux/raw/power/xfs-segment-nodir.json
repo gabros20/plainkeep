@@ -1,0 +1,1029 @@
+{
+ "fail_kinds": {
+  "ACKED segment 1 missing": 3,
+  "ACKED segment 10 missing": 3,
+  "ACKED segment 11 missing": 3,
+  "ACKED segment 12 missing": 1,
+  "ACKED segment 2 missing": 3,
+  "ACKED segment 3 missing": 3,
+  "ACKED segment 4 missing": 3,
+  "ACKED segment 5 missing": 3,
+  "ACKED segment 6 missing": 3,
+  "ACKED segment 7 missing": 3,
+  "ACKED segment 8 missing": 3,
+  "ACKED segment 9 missing": 3
+ },
+ "failures": 34,
+ "first_failures": [
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 11,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 1 missing"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 15,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 2 missing"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 19,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 3 missing"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 23,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 4 missing"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 27,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 5 missing"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 31,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 6 missing"
+   ],
+   "state_kind": "flush"
+  }
+ ],
+ "fs": "xfs",
+ "fsck_failures": 0,
+ "log": {
+  "bytes": 98304,
+  "flushes": 12,
+  "fua": 12,
+  "marks": [
+   "start",
+   "seg-1",
+   "seg-2",
+   "seg-3",
+   "seg-4",
+   "seg-5",
+   "seg-6",
+   "seg-7",
+   "seg-8",
+   "seg-9",
+   "seg-10",
+   "seg-11",
+   "seg-12"
+  ],
+  "workload_secs": 0.25,
+  "writes": 24
+ },
+ "outcomes": {
+  "fail": 34,
+  "ok": 16
+ },
+ "results": [
+  {
+   "acked": [],
+   "cut": 4,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 0,
+   "state_kind": "flush",
+   "valid": 0
+  },
+  {
+   "acked": [],
+   "cut": 7,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 0,
+   "state_kind": "flush",
+   "valid": 0
+  },
+  {
+   "acked": [],
+   "cut": 8,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 11,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 1 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 12,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 1
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 15,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 2 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 1
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 16,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 2
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 19,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 3 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 2
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 20,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 3
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 23,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 4 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 3
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 24,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 4
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 27,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 5 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 4
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 28,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 5
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 31,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 6 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 5
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 32,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 6
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 35,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 7 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 6
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 36,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 7
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 39,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 8 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 7
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 40,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 8
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 43,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 9 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 8
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 44,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 47,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 10 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 48,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 10
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 51,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 11 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 10
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 52,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 11
+  },
+  {
+   "acked": [],
+   "cut": 6,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 0,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 10,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 1 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 14,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 2 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 1
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 18,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 3 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 2
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 22,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 4 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 3
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 26,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 5 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 4
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 30,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 6 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 5
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 34,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 7 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 6
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 38,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 8 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 7
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 42,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 9 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 8
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 46,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 10 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 50,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 11 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 10
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-12",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 53,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 12 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 11
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 10,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 1 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 14,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 2 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 1
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 26,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 5 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 4
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 38,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 8 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 7
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 46,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 10 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 9
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 30,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 6 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 5
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 34,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 7 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 6
+  },
+  {
+   "acked": [],
+   "cut": 6,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "parts": 0,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 42,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 9 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 8
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 50,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 11 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 10
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 22,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 4 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 3
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 18,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 3 missing"
+   ],
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 2
+  }
+ ],
+ "scenario": "segment",
+ "secs": 2,
+ "states": {
+  "flush": 25,
+  "prefix": 13,
+  "subset": 12
+ },
+ "tag": "xfs-segment-nodir",
+ "total": 50,
+ "variant": "nodir"
+}

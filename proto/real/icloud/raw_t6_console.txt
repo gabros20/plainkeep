@@ -1,0 +1,5 @@
+READY 20:18:00
+0.0 {"new": [], "flags": {"note.md": false, "pic.png": false}, "versions": {"pic.png": [], "note.md": []}}
+189.2 {"new": [], "flags": {"note.md": false, "pic.png": true}, "versions": {"pic.png": [{"name": "pic.png", "device": "macbook (2)", "mtime": "2026-11-27 19:20:49 +0000", "url": "/System/Volumes/Data/.DocumentRevisions-V100/PerUID/501/8b6a/com.apple.ubiquity/E20A8AAF-BB70-45D2-B956-DB388F6D92C6_f5dff_a6lp.png"}], "note.md": []}}
+CONFLICT SIGNAL at 189.2 - writing stopped
+/Users/tamas/Documents/Personal/Projects/plainkeep/proto/real/icloud/raw_t6_conflict.json

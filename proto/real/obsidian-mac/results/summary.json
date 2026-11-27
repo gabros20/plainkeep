@@ -1,0 +1,2772 @@
+{
+ "1.14.4": {
+  "version": {
+   "apiVersion": "1.14.4",
+   "installer": "1.14.4",
+   "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) obsidian/1.14.4 Chrome/150.0.7871.250 Electron/43.7.7 Safari/537.36",
+   "electron": "43.7.7",
+   "chrome": "150.0.7871.250",
+   "node": "24.21.0",
+   "platform": "darwin",
+   "arch": "arm64",
+   "plugins": {
+    "dataview": "0.5.68",
+    "obsidian-excalidraw-plugin": "2.29.4",
+    "obsidian-linter": "1.35.0",
+    "pk-contract": "0.1.0",
+    "templater-obsidian": "2.27.0"
+   },
+   "vault": "/tmp/pk-real-obsidian-1795806000/vault",
+   "bundle": {
+    "CFBundleShortVersionString": "1.14.4",
+    "CFBundleVersion": "1.14.4",
+    "LSMinimumSystemVersion": "12.0"
+   },
+   "macos": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2.1\nBuildVersion:\t\t26B131\n",
+   "cli_version": "1.14.4 (installer 1.14.4)",
+   "cli_vault_path": "name\tvault\npath\t/tmp/pk-real-obsidian-1795806000/vault\nfiles\t186\nfolders\t52\nsize\t33781",
+   "run_label": "1.14.4"
+  },
+  "t1": {
+   "process@0": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process@500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process@1500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process@2500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process_conflict@0": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process_conflict@500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process_conflict@1500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process_conflict@2500": {
+    "n": 5,
+    "both_survive": 0,
+    "user_lost": 0,
+    "op_lost": 5,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 5
+   },
+   "external@0": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "external@500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "external@1500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "external@2500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "modify_stale@0": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "modify_stale@500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "modify_stale@1500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "modify_stale@2500": {
+    "n": 5,
+    "both_survive": 0,
+    "user_lost": 5,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "_process_saw_unsaved_text": {
+    "process@0": "0/5",
+    "process@500": "0/5",
+    "process@1500": "0/5",
+    "process@2500": "5/5",
+    "process_conflict@0": "0/5",
+    "process_conflict@500": "0/5",
+    "process_conflict@1500": "0/5",
+    "process_conflict@2500": "5/5",
+    "process_flushed@0": "5/5",
+    "process_flushed@500": "5/5",
+    "process_flushed@1500": "5/5",
+    "process_flushed@2500": "5/5",
+    "process_conflict_flushed@0": "5/5",
+    "process_conflict_flushed@500": "5/5",
+    "process_conflict_flushed@1500": "5/5",
+    "process_conflict_flushed@2500": "5/5"
+   },
+   "_process_conflict_merged_lines": [
+    "Line one USER005, edited by pk.",
+    "Line one USER006, edited by pk.",
+    "Line one USER007, edited by pk.",
+    "Line one USER021, edited by pk.",
+    "Line one USER022, edited by pk.",
+    "Line one USER023, edited by pk.",
+    "Line one USER037, edited by pk.",
+    "Line one USER038, edited by pk.",
+    "Line one USER039, edited by pk.",
+    "Line one USER053, edited by pk.",
+    "Line one USER054, edited by pk.",
+    "Line one USER055, edited by pk.",
+    "Line one USER069, edited by pk.",
+    "Line one USER070, edited by pk.",
+    "Line one USER071, edited by pk."
+   ],
+   "process_flushed@0": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process_flushed@500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process_flushed@1500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process_flushed@2500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process_conflict_flushed@0": {
+    "n": 5,
+    "both_survive": 0,
+    "user_lost": 0,
+    "op_lost": 5,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 5
+   },
+   "process_conflict_flushed@500": {
+    "n": 5,
+    "both_survive": 0,
+    "user_lost": 0,
+    "op_lost": 5,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 5
+   },
+   "process_conflict_flushed@1500": {
+    "n": 5,
+    "both_survive": 0,
+    "user_lost": 0,
+    "op_lost": 5,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 5
+   },
+   "process_conflict_flushed@2500": {
+    "n": 5,
+    "both_survive": 0,
+    "user_lost": 0,
+    "op_lost": 5,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 5
+   }
+  },
+  "t2": [
+   {
+    "i": 1,
+    "how": "obsidian-inline-title",
+    "links_updated_ms": 26,
+    "settled_ms": 42,
+    "double_rewrite_flag": false,
+    "obsidian_rewrote_during_pk_rename": null,
+    "writes_per_source": {
+     "board.canvas": 1,
+     "draw-01.excalidraw.md": 1,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": true,
+    "big_number_corrupted_in": [
+     "src-b.md"
+    ],
+    "proposal": [
+     [
+      "board.canvas",
+      "canvas"
+     ],
+     [
+      "draw-01.excalidraw.md",
+      "excalidraw-scene-needs-reopen"
+     ],
+     [
+      "draw-01.excalidraw.md",
+      "excalidraw-text-elements"
+     ],
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 2,
+    "how": "obsidian-inline-title",
+    "links_updated_ms": 53,
+    "settled_ms": 44,
+    "double_rewrite_flag": false,
+    "obsidian_rewrote_during_pk_rename": null,
+    "writes_per_source": {
+     "board.canvas": 1,
+     "draw-02.excalidraw.md": 1,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": true,
+    "big_number_corrupted_in": [
+     "src-b.md"
+    ],
+    "proposal": [
+     [
+      "board.canvas",
+      "canvas"
+     ],
+     [
+      "draw-02.excalidraw.md",
+      "excalidraw-scene-needs-reopen"
+     ],
+     [
+      "draw-02.excalidraw.md",
+      "excalidraw-text-elements"
+     ],
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 3,
+    "how": "obsidian-fileManager.renameFile",
+    "links_updated_ms": 26,
+    "settled_ms": 18,
+    "double_rewrite_flag": false,
+    "obsidian_rewrote_during_pk_rename": null,
+    "writes_per_source": {
+     "board.canvas": 1,
+     "draw-03.excalidraw.md": 1,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": true,
+    "big_number_corrupted_in": [
+     "src-b.md"
+    ],
+    "proposal": [
+     [
+      "board.canvas",
+      "canvas"
+     ],
+     [
+      "draw-03.excalidraw.md",
+      "excalidraw-scene-needs-reopen"
+     ],
+     [
+      "draw-03.excalidraw.md",
+      "excalidraw-text-elements"
+     ],
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 4,
+    "how": "obsidian-fileManager.renameFile",
+    "links_updated_ms": 26,
+    "settled_ms": 19,
+    "double_rewrite_flag": false,
+    "obsidian_rewrote_during_pk_rename": null,
+    "writes_per_source": {
+     "board.canvas": 1,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": false,
+    "big_number_corrupted_in": [
+     "src-b.md"
+    ],
+    "proposal": [
+     [
+      "board.canvas",
+      "canvas"
+     ],
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 5,
+    "how": "obsidian-fileManager.renameFile",
+    "links_updated_ms": 26,
+    "settled_ms": 18,
+    "double_rewrite_flag": false,
+    "obsidian_rewrote_during_pk_rename": null,
+    "writes_per_source": {
+     "board.canvas": 1,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": false,
+    "big_number_corrupted_in": [
+     "src-b.md"
+    ],
+    "proposal": [
+     [
+      "board.canvas",
+      "canvas"
+     ],
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 6,
+    "how": "obsidian-fileManager.renameFile",
+    "links_updated_ms": 27,
+    "settled_ms": 16,
+    "double_rewrite_flag": false,
+    "obsidian_rewrote_during_pk_rename": null,
+    "writes_per_source": {
+     "board.canvas": 1,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": false,
+    "big_number_corrupted_in": [
+     "src-b.md"
+    ],
+    "proposal": [
+     [
+      "board.canvas",
+      "canvas"
+     ],
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 7,
+    "how": "plainkeep-pkRename-via-vault",
+    "links_updated_ms": 26,
+    "settled_ms": 17,
+    "double_rewrite_flag": true,
+    "obsidian_rewrote_during_pk_rename": [
+     "rename/t07/board.canvas"
+    ],
+    "writes_per_source": {
+     "board.canvas": 2,
+     "draw-07.excalidraw.md": 1,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": true,
+    "big_number_corrupted_in": [],
+    "proposal": [
+     [
+      "board.canvas",
+      "canvas"
+     ],
+     [
+      "draw-07.excalidraw.md",
+      "excalidraw-scene-needs-reopen"
+     ],
+     [
+      "draw-07.excalidraw.md",
+      "excalidraw-text-elements"
+     ],
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 8,
+    "how": "plainkeep-pkRename-via-vault",
+    "links_updated_ms": 27,
+    "settled_ms": 16,
+    "double_rewrite_flag": true,
+    "obsidian_rewrote_during_pk_rename": [
+     "rename/t08/board.canvas"
+    ],
+    "writes_per_source": {
+     "board.canvas": 2,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": false,
+    "big_number_corrupted_in": [],
+    "proposal": [
+     [
+      "board.canvas",
+      "canvas"
+     ],
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 9,
+    "how": "plainkeep-pkRename-via-vault",
+    "links_updated_ms": 26,
+    "settled_ms": 16,
+    "double_rewrite_flag": true,
+    "obsidian_rewrote_during_pk_rename": [
+     "rename/t09/board.canvas"
+    ],
+    "writes_per_source": {
+     "board.canvas": 2,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": false,
+    "big_number_corrupted_in": [],
+    "proposal": [
+     [
+      "board.canvas",
+      "canvas"
+     ],
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 10,
+    "how": "plainkeep-pkRename-via-vault",
+    "links_updated_ms": 27,
+    "settled_ms": 18,
+    "double_rewrite_flag": true,
+    "obsidian_rewrote_during_pk_rename": [
+     "rename/t10/board.canvas"
+    ],
+    "writes_per_source": {
+     "board.canvas": 2,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": false,
+    "big_number_corrupted_in": [],
+    "proposal": [
+     [
+      "board.canvas",
+      "canvas"
+     ],
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 11,
+    "how": "plainkeep-pkRename-via-fileManager",
+    "links_updated_ms": 0,
+    "settled_ms": -400,
+    "double_rewrite_flag": true,
+    "obsidian_rewrote_during_pk_rename": [
+     "rename/t11/board.canvas",
+     "rename/t11/draw-11.excalidraw.md",
+     "rename/t11/src-a.md",
+     "rename/t11/src-b.md",
+     "rename/t11/src-c.md"
+    ],
+    "writes_per_source": {
+     "board.canvas": 2,
+     "draw-11.excalidraw.md": 1,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": true,
+    "big_number_corrupted_in": [
+     "src-b.md"
+    ],
+    "proposal": [
+     [
+      "board.canvas",
+      "canvas"
+     ],
+     [
+      "draw-11.excalidraw.md",
+      "excalidraw-scene-needs-reopen"
+     ],
+     [
+      "draw-11.excalidraw.md",
+      "excalidraw-text-elements"
+     ],
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 12,
+    "how": "plainkeep-pkRename-via-fileManager",
+    "links_updated_ms": 0,
+    "settled_ms": -400,
+    "double_rewrite_flag": true,
+    "obsidian_rewrote_during_pk_rename": [
+     "rename/t12/board.canvas",
+     "rename/t12/src-a.md",
+     "rename/t12/src-b.md",
+     "rename/t12/src-c.md"
+    ],
+    "writes_per_source": {
+     "board.canvas": 2,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": false,
+    "big_number_corrupted_in": [
+     "src-b.md"
+    ],
+    "proposal": [
+     [
+      "board.canvas",
+      "canvas"
+     ],
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   }
+  ],
+  "t3": {
+   "properties-text": {
+    "kit": [
+     "property-edited:status:['s', 'open']->['s', 'closed']"
+    ],
+    "plugin": [
+     [
+      "property-edited:status"
+     ]
+    ],
+    "diagnostic": false
+   },
+   "properties-number": {
+    "kit": [
+     "property-edited:price:['n', '12.5']->['n', '13.75']"
+    ],
+    "plugin": [
+     [
+      "property-edited:price"
+     ]
+    ],
+    "diagnostic": false
+   },
+   "properties-list": {
+    "kit": [
+     "property-edited:tags:['list', [['s', 'alpha'], ['s', 'beta']]]->['list', [['s', 'alpha'], ['s', 'beta'], ['s', 'gamma']]]"
+    ],
+    "plugin": [
+     [
+      "property-edited:tags"
+     ]
+    ],
+    "diagnostic": false
+   },
+   "processFrontMatter": {
+    "kit": [
+     "property-edited:status:['s', 'open']->['s', 'closed']"
+    ],
+    "plugin": [
+     [
+      "property-edited:status"
+     ]
+    ],
+    "diagnostic": false
+   },
+   "bases-cell-text": {
+    "kit": [
+     "property-edited:status:['s', 'open']->['s', 'closed']"
+    ],
+    "plugin": [
+     [
+      "property-edited:status"
+     ]
+    ],
+    "diagnostic": false
+   },
+   "bases-cell-number": {
+    "kit": [
+     "property-edited:count:['n', '3']->['n', '4']"
+    ],
+    "plugin": [
+     [
+      "property-edited:count"
+     ]
+    ],
+    "diagnostic": false
+   },
+   "linter-typical": {
+    "kit": [
+     "body-edited"
+    ],
+    "plugin": [
+     [
+      "body-edited"
+     ],
+     [
+      "anchor-moved:f1"
+     ]
+    ],
+    "diagnostic": true
+   },
+   "linter-yaml-escape-timestamp": {
+    "kit": [
+     "unparseable:bad-key-line"
+    ],
+    "plugin": [
+     [
+      "body-edited"
+     ],
+     [
+      "unparseable:bad key line: date created: Friday, November 27th 2026, 8:07:53 pm"
+     ]
+    ],
+    "diagnostic": true
+   },
+   "linter-every-rule": {
+    "kit": [
+     "unparseable:bad-key-line"
+    ],
+    "plugin": [
+     [
+      "body-edited"
+     ],
+     [
+      "unparseable:bad key line: date created: Friday, November 27th 2026, 8:07:53 pm"
+     ]
+    ],
+    "diagnostic": true
+   },
+   "templater-insert-snippet": {
+    "kit": [
+     "body-edited"
+    ],
+    "plugin": [
+     [
+      "body-edited"
+     ]
+    ],
+    "diagnostic": false
+   },
+   "templater-insert-header-template": {
+    "kit": [
+     "id-changed",
+     "id-duplicated",
+     "property-edited:status:['s', 'open']->['s', 'templated']",
+     "body-edited"
+    ],
+    "plugin": [
+     [
+      "id-changed",
+      "id-duplicated",
+      "property-edited:status",
+      "body-edited"
+     ]
+    ],
+    "diagnostic": true
+   },
+   "templater-new-notes": {
+    "ids": {
+     "writers/from-tpl-1.md": [
+      "s",
+      "pk_d6db6bab1ec76ce932b1"
+     ],
+     "writers/from-tpl-2.md": [
+      "s",
+      "pk_405fa6fa1f16abf69842"
+     ],
+     "writers/from-tpl-3.md": [
+      "s",
+      "pk_7eb2866d2df82af3e92f"
+     ]
+    },
+    "enrolled": 3,
+    "template_id": "pk_template000000000001"
+   },
+   "dataview-read-only": {
+    "rendered_blocks": 14,
+    "api_pages": 15,
+    "files_with_new_mtime": [],
+    "modify_events": []
+   }
+  },
+  "t4": {
+   "canvas": [
+    {
+     "step": "open-only",
+     "bytes_equal": false,
+     "value_equal": true,
+     "value_equal_except_intended": true,
+     "node_order_before": [
+      "b2",
+      "a1",
+      "g0"
+     ],
+     "node_order_after": [
+      "b2",
+      "a1",
+      "g0"
+     ],
+     "unknown_top_key_kept": true,
+     "unknown_node_key_kept": true,
+     "trailing_newline": false,
+     "indent_before": "  \"n",
+     "indent_after": "\t\"no"
+    },
+    {
+     "step": "move",
+     "bytes_equal": false,
+     "value_equal": false,
+     "value_equal_except_intended": true,
+     "node_order_before": [
+      "b2",
+      "a1",
+      "g0"
+     ],
+     "node_order_after": [
+      "g0",
+      "b2",
+      "a1"
+     ],
+     "unknown_top_key_kept": true,
+     "unknown_node_key_kept": true,
+     "trailing_newline": false,
+     "indent_before": "\t\"no",
+     "indent_after": "\t\"no"
+    },
+    {
+     "step": "edit-text",
+     "bytes_equal": false,
+     "value_equal": false,
+     "value_equal_except_intended": true,
+     "node_order_before": [
+      "g0",
+      "b2",
+      "a1"
+     ],
+     "node_order_after": [
+      "g0",
+      "b2",
+      "a1"
+     ],
+     "unknown_top_key_kept": true,
+     "unknown_node_key_kept": true,
+     "trailing_newline": false,
+     "indent_before": "\t\"no",
+     "indent_after": "\t\"no",
+     "text_node_after": [
+      {
+       "id": "b2",
+       "type": "text",
+       "text": "second, edited",
+       "pk_node": "kept?",
+       "x": 400,
+       "y": 0,
+       "width": 200,
+       "height": 60
+      }
+     ]
+    }
+   ],
+   "excalidraw": [
+    {
+     "i": 1,
+     "how": "obsidian-inline-title",
+     "compressed": true,
+     "text_elements_has_new": true,
+     "scene_has_new": true,
+     "err": null
+    },
+    {
+     "i": 2,
+     "how": "obsidian-inline-title",
+     "compressed": true,
+     "text_elements_has_new": true,
+     "scene_has_new": true,
+     "err": null
+    },
+    {
+     "i": 3,
+     "how": "obsidian-fileManager.renameFile",
+     "compressed": true,
+     "text_elements_has_new": true,
+     "scene_has_new": true,
+     "err": null
+    },
+    {
+     "i": 7,
+     "how": "plainkeep-pkRename-via-vault",
+     "compressed": true,
+     "text_elements_has_new": true,
+     "scene_has_new": true,
+     "err": null
+    },
+    {
+     "i": 11,
+     "how": "plainkeep-pkRename-via-fileManager",
+     "compressed": true,
+     "text_elements_has_new": true,
+     "scene_has_new": true,
+     "err": null
+    }
+   ]
+  },
+  "t5": [
+   {
+    "step": "enabled-initial",
+    "loaded": true,
+    "handlers": {
+     "vault": 4,
+     "metadataCache": 2,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 6,
+    "worker_msgs_1200ms": 6,
+    "style_elements": 1,
+    "body_class": true,
+    "commands": 4,
+    "proposals": 7,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "disabled-0",
+    "loaded": false,
+    "handlers": {
+     "vault": 0,
+     "metadataCache": 0,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 0,
+    "worker_msgs_1200ms": 0,
+    "style_elements": 0,
+    "body_class": false,
+    "commands": 0,
+    "proposals": 7,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "enabled-0",
+    "loaded": true,
+    "handlers": {
+     "vault": 4,
+     "metadataCache": 2,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 6,
+    "worker_msgs_1200ms": 6,
+    "style_elements": 1,
+    "body_class": true,
+    "commands": 4,
+    "proposals": 7,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "disabled-1",
+    "loaded": false,
+    "handlers": {
+     "vault": 0,
+     "metadataCache": 0,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 0,
+    "worker_msgs_1200ms": 0,
+    "style_elements": 0,
+    "body_class": false,
+    "commands": 0,
+    "proposals": 7,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "enabled-1",
+    "loaded": true,
+    "handlers": {
+     "vault": 4,
+     "metadataCache": 2,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 6,
+    "worker_msgs_1200ms": 6,
+    "style_elements": 1,
+    "body_class": true,
+    "commands": 4,
+    "proposals": 7,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "disabled-2",
+    "loaded": false,
+    "handlers": {
+     "vault": 0,
+     "metadataCache": 0,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 0,
+    "worker_msgs_1200ms": 0,
+    "style_elements": 0,
+    "body_class": false,
+    "commands": 0,
+    "proposals": 7,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "enabled-2",
+    "loaded": true,
+    "handlers": {
+     "vault": 4,
+     "metadataCache": 2,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 6,
+    "worker_msgs_1200ms": 6,
+    "style_elements": 1,
+    "body_class": true,
+    "commands": 4,
+    "proposals": 7,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "disabled-3",
+    "loaded": false,
+    "handlers": {
+     "vault": 0,
+     "metadataCache": 0,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 0,
+    "worker_msgs_1200ms": 0,
+    "style_elements": 0,
+    "body_class": false,
+    "commands": 0,
+    "proposals": 7,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "enabled-3",
+    "loaded": true,
+    "handlers": {
+     "vault": 4,
+     "metadataCache": 2,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 6,
+    "worker_msgs_1200ms": 6,
+    "style_elements": 1,
+    "body_class": true,
+    "commands": 4,
+    "proposals": 7,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "disabled-4",
+    "loaded": false,
+    "handlers": {
+     "vault": 0,
+     "metadataCache": 0,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 0,
+    "worker_msgs_1200ms": 0,
+    "style_elements": 0,
+    "body_class": false,
+    "commands": 0,
+    "proposals": 7,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "enabled-4",
+    "loaded": true,
+    "handlers": {
+     "vault": 4,
+     "metadataCache": 2,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 6,
+    "worker_msgs_1200ms": 6,
+    "style_elements": 1,
+    "body_class": true,
+    "commands": 4,
+    "proposals": 7,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "enabled-after-touch",
+    "loaded": true,
+    "handlers": {
+     "vault": 4,
+     "metadataCache": 2,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 6,
+    "worker_msgs_1200ms": 6,
+    "style_elements": 1,
+    "body_class": true,
+    "commands": 4,
+    "proposals": 7,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "uninstalled",
+    "loaded": false,
+    "handlers": {
+     "vault": 0,
+     "metadataCache": 0,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 0,
+    "worker_msgs_1200ms": 0,
+    "style_elements": 0,
+    "body_class": false,
+    "commands": 0,
+    "proposals": 7,
+    "drafts": 34,
+    "plugin_dir": false
+   }
+  ],
+  "t6": {
+   "states": {
+    "initial": {
+     "explorer_open": 1,
+     "folder_displayed": false,
+     "style_elements": 1,
+     "filters": []
+    },
+    "after_reveal": {
+     "explorer_open": 1,
+     "folder_displayed": true,
+     "style_elements": 0,
+     "filters": []
+    },
+    "after_hide": {
+     "explorer_open": 1,
+     "folder_displayed": false,
+     "style_elements": 1,
+     "filters": []
+    },
+    "hide_without_explorer": {
+     "explorer_open": 0,
+     "folder_displayed": null,
+     "style_elements": 1,
+     "filters": []
+    },
+    "explorer_reopened": {
+     "explorer_open": 1,
+     "folder_displayed": false,
+     "style_elements": 1,
+     "filters": []
+    },
+    "selector_mismatch": {
+     "explorer_open": 1,
+     "folder_displayed": true,
+     "style_elements": 1,
+     "filters": []
+    },
+    "after_cancel": {
+     "explorer_open": 1,
+     "folder_displayed": false,
+     "style_elements": 1,
+     "filters": []
+    },
+    "after_consent": {
+     "explorer_open": 1,
+     "folder_displayed": false,
+     "style_elements": 1,
+     "filters": [
+      "plainkeep/"
+     ]
+    },
+    "after_unexclude": {
+     "explorer_open": 1,
+     "folder_displayed": false,
+     "style_elements": 1,
+     "filters": []
+    }
+   },
+   "app_json_changed_by_hide_or_reveal": false,
+   "excluded_effects_before_after": {
+    "search": [
+     [
+      "plainkeep/types/note.md",
+      "plainkeep/vault.md"
+     ],
+     []
+    ],
+    "graph_plainkeep_nodes": [
+     [
+      "plainkeep/vault.md",
+      "plainkeep/types/note.md"
+     ],
+     []
+    ],
+    "switcher_note": [
+     [
+      "plainkeep/types/note",
+      "templates/tpl-note",
+      "notes/beta",
+      "notes/gamma",
+      "notes/alpha",
+      "links/other/readme8"
+     ],
+     [
+      "templates/tpl-note",
+      "notes/beta",
+      "notes/gamma",
+      "notes/alpha",
+      "links/other/readme8",
+      "plainkeep/types/note"
+     ]
+    ],
+    "switcher_vault": [
+     [
+      "plainkeep/vault"
+     ],
+     [
+      "plainkeep/vault"
+     ]
+    ],
+    "link_suggestions": [
+     [
+      "vault plainkeep/"
+     ],
+     [
+      "vault plainkeep/"
+     ]
+    ],
+    "resolved_links": [
+     {
+      "plainkeep/vault.md": 1,
+      "plainkeep/types/note.md": 1
+     },
+     {
+      "plainkeep/vault.md": 1,
+      "plainkeep/types/note.md": 1
+     }
+    ],
+    "backlinks": [
+     [
+      "Home.md",
+      "probe/links-in.md"
+     ],
+     [
+      "Home.md",
+      "probe/links-in.md"
+     ]
+    ],
+    "isUserIgnored": [
+     false,
+     true
+    ]
+   },
+   "restored_equals_before": {
+    "search_sys": true,
+    "search_out": true,
+    "switcher_vault": true,
+    "switcher_note": true,
+    "graph_nodes_total": true,
+    "graph_has_plainkeep": true,
+    "resolved_probe": true,
+    "unresolved_probe": true,
+    "backlinks_vault": true,
+    "dest_vault": true,
+    "files_listed": true,
+    "isUserIgnored": true
+   }
+  },
+  "t7": {
+   "summary": {
+    "PKF-ambiguous/Obsidian-picks-a-candidate": 17,
+    "agree": 38,
+    "PKF-missing/Obsidian-resolves": 4,
+    "PKF-resolves/Obsidian-unresolved": 8,
+    "agree-missing": 3
+   },
+   "differences": [
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/t1/a/s.md wikilink 'dup1' -> obsidian links/t1/a/dup1.md / pkf ambiguous ['links/t1/a/dup1.md', 'links/t1/b/dup1.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/t1/b/s.md wikilink 'dup1' -> obsidian links/t1/b/dup1.md / pkf ambiguous ['links/t1/a/dup1.md', 'links/t1/b/dup1.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/t1/c/s.md wikilink 'dup1' -> obsidian links/t1/a/dup1.md / pkf ambiguous ['links/t1/a/dup1.md', 'links/t1/b/dup1.md']",
+    "PKF-missing/Obsidian-resolves: links/t1/c/s.md link 'dup1.md' -> obsidian links/t1/a/dup1.md / pkf missing no-such-path",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/t1/s.md wikilink 'dup1' -> obsidian links/t1/a/dup1.md / pkf ambiguous ['links/t1/a/dup1.md', 'links/t1/b/dup1.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: s-root-t1.md wikilink 'dup1' -> obsidian links/t1/a/dup1.md / pkf ambiguous ['links/t1/a/dup1.md', 'links/t1/b/dup1.md']",
+    "PKF-missing/Obsidian-resolves: s-root-t1.md wikilink '../dup1' -> obsidian links/t1/a/dup1.md / pkf missing outside-vault",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: s-root-t1.md wikilink 'dup1.md' -> obsidian links/t1/a/dup1.md / pkf ambiguous ['links/t1/a/dup1.md', 'links/t1/b/dup1.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/t2/s.md wikilink 'dup2' -> obsidian links/t2/z/dup2.md / pkf ambiguous ['links/t2/deep/er/dup2.md', 'links/t2/z/dup2.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/t2/deep/s.md wikilink 'dup2' -> obsidian links/t2/deep/er/dup2.md / pkf ambiguous ['links/t2/deep/er/dup2.md', 'links/t2/z/dup2.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/t3/s.md wikilink 'dup3' -> obsidian links/t3/aa/dup3.md / pkf ambiguous ['links/t3/aa/dup3.md', 'links/t3/zz/dup3.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/t3b/s.md wikilink 'dup3b' -> obsidian links/t3b/aa/dup3b.md / pkf ambiguous ['links/t3b/aa/dup3b.md', 'links/t3b/zz/dup3b.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/t4/s.md wikilink 'dup4' -> obsidian dup4.md / pkf ambiguous ['dup4.md', 'links/t4/dup4.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/t4/x/s.md wikilink 'dup4' -> obsidian dup4.md / pkf ambiguous ['dup4.md', 'links/t4/dup4.md']",
+    "PKF-resolves/Obsidian-unresolved: links/case-src.md wikilink 'STRASSE' -> obsidian None / pkf resolved links/case/Straße.md",
+    "PKF-resolves/Obsidian-unresolved: links/case-src.md wikilink 'strasse' -> obsidian None / pkf resolved links/case/Straße.md",
+    "PKF-resolves/Obsidian-unresolved: links/case-src.md wikilink 'οδος' -> obsidian None / pkf resolved links/case/ΟΔΟΣ.md",
+    "PKF-resolves/Obsidian-unresolved: links/case-src.md wikilink 'Οδος' -> obsidian None / pkf resolved links/case/ΟΔΟΣ.md",
+    "PKF-resolves/Obsidian-unresolved: links/case-src.md wikilink 'filename' -> obsidian None / pkf resolved links/case/ﬁlename.md",
+    "PKF-resolves/Obsidian-unresolved: links/case-src.md wikilink 'FILENAME' -> obsidian None / pkf resolved links/case/ﬁlename.md",
+    "PKF-resolves/Obsidian-unresolved: links/case-src.md wikilink 'ssig' -> obsidian None / pkf resolved links/case/ẞig.md",
+    "PKF-resolves/Obsidian-unresolved: links/case-src.md link 'case/strasse.md' -> obsidian None / pkf resolved links/case/Straße.md",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/sfx/s.md wikilink 'sub/n6' -> obsidian links/sfx/q/sub/n6.md / pkf ambiguous ['links/sfx/p/sub/n6.md', 'links/sfx/q/sub/n6.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/sfx/s.md wikilink 'api/index7' -> obsidian api/index7.md / pkf ambiguous ['api/index7.md', 'links/sfx/docs/api/index7.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/sfx/s.md wikilink 'index7' -> obsidian links/sfx/docs/api/index7.md / pkf ambiguous ['api/index7.md', 'links/sfx/docs/api/index7.md']",
+    "PKF-missing/Obsidian-resolves: links/sfx/s.md wikilink 'ne/n9' -> obsidian links/sfx/only/one/n9.md / pkf missing no-such-path",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/sfx/s.md wikilink 'sub/n6.md' -> obsidian links/sfx/q/sub/n6.md / pkf ambiguous ['links/sfx/p/sub/n6.md', 'links/sfx/q/sub/n6.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/sfx/s.md wikilink 'SUB/N6' -> obsidian links/sfx/q/sub/n6.md / pkf ambiguous ['links/sfx/p/sub/n6.md', 'links/sfx/q/sub/n6.md']",
+    "PKF-missing/Obsidian-resolves: links/s8.md wikilink 'guide8' -> obsidian links/scoped2/guide8.md / pkf missing ['links/scoped2/guide8.md']"
+   ]
+  }
+ },
+ "1.15.1": {
+  "version": {
+   "apiVersion": "1.15.1",
+   "installer": "1.15.1",
+   "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) obsidian/1.14.4 Chrome/150.0.7871.250 Electron/43.7.7 Safari/537.36",
+   "electron": "43.7.7",
+   "chrome": "150.0.7871.250",
+   "node": "24.21.0",
+   "platform": "darwin",
+   "arch": "arm64",
+   "plugins": {
+    "dataview": "0.5.68",
+    "obsidian-excalidraw-plugin": "2.29.4",
+    "obsidian-linter": "1.35.0",
+    "pk-contract": "0.1.0",
+    "templater-obsidian": "2.27.0"
+   },
+   "vault": "/tmp/pk-real-obsidian-1795806000/vault",
+   "bundle": {
+    "CFBundleShortVersionString": "1.14.4",
+    "CFBundleVersion": "1.14.4",
+    "LSMinimumSystemVersion": "12.0"
+   },
+   "macos": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2.1\nBuildVersion:\t\t26B131\n",
+   "cli_version": "1.15.1 (installer 1.14.4)",
+   "cli_vault_path": "name\tvault\npath\t/tmp/pk-real-obsidian-1795806000/vault\nfiles\t138\nfolders\t51\nsize\t21600",
+   "run_label": "1.15.1"
+  },
+  "t1": {
+   "process@0": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process@500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process@1500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process@2500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process_conflict@0": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process_conflict@500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process_conflict@1500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process_conflict@2500": {
+    "n": 5,
+    "both_survive": 0,
+    "user_lost": 0,
+    "op_lost": 5,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 5
+   },
+   "external@0": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "external@500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "external@1500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "external@2500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "modify_stale@0": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "modify_stale@500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "modify_stale@1500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "modify_stale@2500": {
+    "n": 5,
+    "both_survive": 0,
+    "user_lost": 5,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "_process_saw_unsaved_text": {
+    "process@0": "0/5",
+    "process@500": "0/5",
+    "process@1500": "0/5",
+    "process@2500": "5/5",
+    "process_conflict@0": "0/5",
+    "process_conflict@500": "0/5",
+    "process_conflict@1500": "0/5",
+    "process_conflict@2500": "5/5",
+    "process_flushed@0": "5/5",
+    "process_flushed@500": "5/5",
+    "process_flushed@1500": "5/5",
+    "process_flushed@2500": "5/5",
+    "process_conflict_flushed@0": "5/5",
+    "process_conflict_flushed@500": "5/5",
+    "process_conflict_flushed@1500": "5/5",
+    "process_conflict_flushed@2500": "5/5"
+   },
+   "_process_conflict_merged_lines": [
+    "Line one USER005, edited by pk.",
+    "Line one USER006, edited by pk.",
+    "Line one USER007, edited by pk.",
+    "Line one USER021, edited by pk.",
+    "Line one USER022, edited by pk.",
+    "Line one USER023, edited by pk.",
+    "Line one USER037, edited by pk.",
+    "Line one USER038, edited by pk.",
+    "Line one USER039, edited by pk.",
+    "Line one USER053, edited by pk.",
+    "Line one USER054, edited by pk.",
+    "Line one USER055, edited by pk.",
+    "Line one USER069, edited by pk.",
+    "Line one USER070, edited by pk.",
+    "Line one USER071, edited by pk."
+   ],
+   "process_flushed@0": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process_flushed@500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process_flushed@1500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process_flushed@2500": {
+    "n": 5,
+    "both_survive": 5,
+    "user_lost": 0,
+    "op_lost": 0,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 0
+   },
+   "process_conflict_flushed@0": {
+    "n": 5,
+    "both_survive": 0,
+    "user_lost": 0,
+    "op_lost": 5,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 5
+   },
+   "process_conflict_flushed@500": {
+    "n": 5,
+    "both_survive": 0,
+    "user_lost": 0,
+    "op_lost": 5,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 5
+   },
+   "process_conflict_flushed@1500": {
+    "n": 5,
+    "both_survive": 0,
+    "user_lost": 0,
+    "op_lost": 5,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 5
+   },
+   "process_conflict_flushed@2500": {
+    "n": 5,
+    "both_survive": 0,
+    "user_lost": 0,
+    "op_lost": 5,
+    "panes_diverge": 0,
+    "editor_ne_disk": 0,
+    "refused": 5
+   }
+  },
+  "t2": [
+   {
+    "i": 1,
+    "how": "obsidian-inline-title",
+    "links_updated_ms": 51,
+    "settled_ms": 50,
+    "double_rewrite_flag": false,
+    "obsidian_rewrote_during_pk_rename": null,
+    "writes_per_source": {
+     "board.canvas": 1,
+     "draw-01.excalidraw.md": 1,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": true,
+    "big_number_corrupted_in": [
+     "src-b.md"
+    ],
+    "proposal": [
+     [
+      "board.canvas",
+      "canvas"
+     ],
+     [
+      "draw-01.excalidraw.md",
+      "excalidraw-scene-needs-reopen"
+     ],
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 2,
+    "how": "obsidian-inline-title",
+    "links_updated_ms": 26,
+    "settled_ms": 21,
+    "double_rewrite_flag": false,
+    "obsidian_rewrote_during_pk_rename": null,
+    "writes_per_source": {
+     "board.canvas": 1,
+     "draw-02.excalidraw.md": 1,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": true,
+    "big_number_corrupted_in": [
+     "src-b.md"
+    ],
+    "proposal": [
+     [
+      "board.canvas",
+      "canvas"
+     ],
+     [
+      "draw-02.excalidraw.md",
+      "excalidraw-scene-needs-reopen"
+     ],
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 3,
+    "how": "obsidian-fileManager.renameFile",
+    "links_updated_ms": 26,
+    "settled_ms": 21,
+    "double_rewrite_flag": false,
+    "obsidian_rewrote_during_pk_rename": null,
+    "writes_per_source": {
+     "board.canvas": 1,
+     "draw-03.excalidraw.md": 1,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": true,
+    "big_number_corrupted_in": [
+     "src-b.md"
+    ],
+    "proposal": [
+     [
+      "board.canvas",
+      "canvas"
+     ],
+     [
+      "draw-03.excalidraw.md",
+      "excalidraw-scene-needs-reopen"
+     ],
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 4,
+    "how": "obsidian-fileManager.renameFile",
+    "links_updated_ms": 26,
+    "settled_ms": 23,
+    "double_rewrite_flag": false,
+    "obsidian_rewrote_during_pk_rename": null,
+    "writes_per_source": {
+     "board.canvas": 1,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": false,
+    "big_number_corrupted_in": [
+     "src-b.md"
+    ],
+    "proposal": [
+     [
+      "board.canvas",
+      "canvas"
+     ],
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 5,
+    "how": "obsidian-fileManager.renameFile",
+    "links_updated_ms": 26,
+    "settled_ms": 21,
+    "double_rewrite_flag": false,
+    "obsidian_rewrote_during_pk_rename": null,
+    "writes_per_source": {
+     "board.canvas": 1,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": false,
+    "big_number_corrupted_in": [
+     "src-b.md"
+    ],
+    "proposal": [
+     [
+      "board.canvas",
+      "canvas"
+     ],
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 6,
+    "how": "obsidian-fileManager.renameFile",
+    "links_updated_ms": 25,
+    "settled_ms": 23,
+    "double_rewrite_flag": false,
+    "obsidian_rewrote_during_pk_rename": null,
+    "writes_per_source": {
+     "board.canvas": 1,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": false,
+    "big_number_corrupted_in": [
+     "src-b.md"
+    ],
+    "proposal": [
+     [
+      "board.canvas",
+      "canvas"
+     ],
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 7,
+    "how": "plainkeep-pkRename-via-vault",
+    "links_updated_ms": 26,
+    "settled_ms": 20,
+    "double_rewrite_flag": true,
+    "obsidian_rewrote_during_pk_rename": [
+     "rename/t07/board.canvas"
+    ],
+    "writes_per_source": {
+     "board.canvas": 2,
+     "draw-07.excalidraw.md": 1,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": true,
+    "big_number_corrupted_in": [],
+    "proposal": [
+     [
+      "draw-07.excalidraw.md",
+      "excalidraw-scene-needs-reopen"
+     ],
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 8,
+    "how": "plainkeep-pkRename-via-vault",
+    "links_updated_ms": 26,
+    "settled_ms": 26,
+    "double_rewrite_flag": true,
+    "obsidian_rewrote_during_pk_rename": [
+     "rename/t08/board.canvas"
+    ],
+    "writes_per_source": {
+     "board.canvas": 2,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": false,
+    "big_number_corrupted_in": [],
+    "proposal": [
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 9,
+    "how": "plainkeep-pkRename-via-vault",
+    "links_updated_ms": 26,
+    "settled_ms": 26,
+    "double_rewrite_flag": true,
+    "obsidian_rewrote_during_pk_rename": [
+     "rename/t09/board.canvas"
+    ],
+    "writes_per_source": {
+     "board.canvas": 2,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": false,
+    "big_number_corrupted_in": [],
+    "proposal": [
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 10,
+    "how": "plainkeep-pkRename-via-vault",
+    "links_updated_ms": 26,
+    "settled_ms": 23,
+    "double_rewrite_flag": true,
+    "obsidian_rewrote_during_pk_rename": [
+     "rename/t10/board.canvas"
+    ],
+    "writes_per_source": {
+     "board.canvas": 2,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": false,
+    "big_number_corrupted_in": [],
+    "proposal": [
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 11,
+    "how": "plainkeep-pkRename-via-fileManager",
+    "links_updated_ms": 0,
+    "settled_ms": -400,
+    "double_rewrite_flag": true,
+    "obsidian_rewrote_during_pk_rename": [
+     "rename/t11/board.canvas",
+     "rename/t11/draw-11.excalidraw.md",
+     "rename/t11/src-a.md",
+     "rename/t11/src-b.md",
+     "rename/t11/src-c.md"
+    ],
+    "writes_per_source": {
+     "board.canvas": 2,
+     "draw-11.excalidraw.md": 1,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": true,
+    "big_number_corrupted_in": [
+     "src-b.md"
+    ],
+    "proposal": [
+     [
+      "draw-11.excalidraw.md",
+      "excalidraw-scene-needs-reopen"
+     ],
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   },
+   {
+    "i": 12,
+    "how": "plainkeep-pkRename-via-fileManager",
+    "links_updated_ms": 0,
+    "settled_ms": -399,
+    "double_rewrite_flag": true,
+    "obsidian_rewrote_during_pk_rename": [
+     "rename/t12/board.canvas",
+     "rename/t12/src-a.md",
+     "rename/t12/src-b.md",
+     "rename/t12/src-c.md"
+    ],
+    "writes_per_source": {
+     "board.canvas": 2,
+     "src-a.md": 1,
+     "src-b.md": 1,
+     "src-c.md": 1
+    },
+    "all_sources_verified": true,
+    "base_rewritten": false,
+    "canvas_rewritten": true,
+    "excalidraw_rewritten": false,
+    "big_number_corrupted_in": [
+     "src-b.md"
+    ],
+    "proposal": [
+     [
+      "view.base",
+      "base"
+     ]
+    ]
+   }
+  ],
+  "t3": {
+   "properties-text": {
+    "kit": [
+     "property-edited:status:['s', 'open']->['s', 'closed']"
+    ],
+    "plugin": [
+     [
+      "property-edited:status"
+     ]
+    ],
+    "diagnostic": false
+   },
+   "properties-number": {
+    "kit": [
+     "property-edited:price:['n', '12.5']->['n', '13.75']"
+    ],
+    "plugin": [
+     [
+      "property-edited:price"
+     ]
+    ],
+    "diagnostic": false
+   },
+   "properties-list": {
+    "kit": [
+     "property-edited:tags:['list', [['s', 'alpha'], ['s', 'beta']]]->['list', [['s', 'alpha'], ['s', 'beta'], ['s', 'gamma']]]"
+    ],
+    "plugin": [
+     [
+      "property-edited:tags"
+     ]
+    ],
+    "diagnostic": false
+   },
+   "processFrontMatter": {
+    "kit": [
+     "property-edited:status:['s', 'open']->['s', 'closed']"
+    ],
+    "plugin": [
+     [
+      "property-edited:status"
+     ]
+    ],
+    "diagnostic": false
+   },
+   "bases-cell-text": {
+    "kit": [
+     "property-edited:status:['s', 'open']->['s', 'closed']"
+    ],
+    "plugin": [
+     [
+      "property-edited:status"
+     ]
+    ],
+    "diagnostic": false
+   },
+   "bases-cell-number": {
+    "kit": [
+     "property-edited:count:['n', '3']->['n', '4']"
+    ],
+    "plugin": [
+     [
+      "property-edited:count"
+     ]
+    ],
+    "diagnostic": false
+   },
+   "linter-typical": {
+    "kit": [
+     "body-edited"
+    ],
+    "plugin": [
+     [
+      "body-edited"
+     ],
+     [
+      "anchor-moved:f1"
+     ]
+    ],
+    "diagnostic": true
+   },
+   "linter-yaml-escape-timestamp": {
+    "kit": [
+     "unparseable:bad-key-line"
+    ],
+    "plugin": [
+     [
+      "body-edited"
+     ],
+     [
+      "unparseable:bad key line: date created: Friday, November 27th 2026, 8:35:25 pm"
+     ]
+    ],
+    "diagnostic": true
+   },
+   "linter-every-rule": {
+    "kit": [
+     "unparseable:bad-key-line"
+    ],
+    "plugin": [
+     [
+      "body-edited"
+     ],
+     [
+      "unparseable:bad key line: date created: Friday, November 27th 2026, 8:35:25 pm"
+     ]
+    ],
+    "diagnostic": true
+   },
+   "templater-insert-snippet": {
+    "kit": [
+     "body-edited"
+    ],
+    "plugin": [
+     [
+      "body-edited"
+     ]
+    ],
+    "diagnostic": false
+   },
+   "templater-insert-header-template": {
+    "kit": [
+     "id-changed",
+     "id-duplicated",
+     "property-edited:status:['s', 'open']->['s', 'templated']",
+     "body-edited"
+    ],
+    "plugin": [
+     [
+      "id-changed",
+      "id-duplicated",
+      "property-edited:status",
+      "body-edited"
+     ]
+    ],
+    "diagnostic": true
+   },
+   "templater-new-notes": {
+    "ids": {
+     "writers/from-tpl-1.md": [
+      "s",
+      "pk_ce51f6fa9766596890cd"
+     ],
+     "writers/from-tpl-2.md": [
+      "s",
+      "pk_25926473810010406699"
+     ],
+     "writers/from-tpl-3.md": [
+      "s",
+      "pk_66f10a2258ef0b877091"
+     ]
+    },
+    "enrolled": 3,
+    "template_id": "pk_template000000000001"
+   },
+   "dataview-read-only": {
+    "rendered_blocks": 14,
+    "api_pages": 15,
+    "files_with_new_mtime": [],
+    "modify_events": []
+   }
+  },
+  "t4": {
+   "canvas": [
+    {
+     "step": "open-only",
+     "bytes_equal": false,
+     "value_equal": true,
+     "value_equal_except_intended": true,
+     "node_order_before": [
+      "b2",
+      "a1",
+      "g0"
+     ],
+     "node_order_after": [
+      "b2",
+      "a1",
+      "g0"
+     ],
+     "unknown_top_key_kept": true,
+     "unknown_node_key_kept": true,
+     "trailing_newline": false,
+     "indent_before": "  \"n",
+     "indent_after": "\t\"no"
+    },
+    {
+     "step": "move",
+     "bytes_equal": false,
+     "value_equal": false,
+     "value_equal_except_intended": true,
+     "node_order_before": [
+      "b2",
+      "a1",
+      "g0"
+     ],
+     "node_order_after": [
+      "g0",
+      "b2",
+      "a1"
+     ],
+     "unknown_top_key_kept": true,
+     "unknown_node_key_kept": true,
+     "trailing_newline": false,
+     "indent_before": "\t\"no",
+     "indent_after": "\t\"no"
+    },
+    {
+     "step": "edit-text",
+     "bytes_equal": false,
+     "value_equal": false,
+     "value_equal_except_intended": true,
+     "node_order_before": [
+      "g0",
+      "b2",
+      "a1"
+     ],
+     "node_order_after": [
+      "g0",
+      "b2",
+      "a1"
+     ],
+     "unknown_top_key_kept": true,
+     "unknown_node_key_kept": true,
+     "trailing_newline": false,
+     "indent_before": "\t\"no",
+     "indent_after": "\t\"no",
+     "text_node_after": [
+      {
+       "id": "b2",
+       "type": "text",
+       "text": "second, edited",
+       "pk_node": "kept?",
+       "x": 400,
+       "y": 0,
+       "width": 200,
+       "height": 60
+      }
+     ]
+    }
+   ],
+   "excalidraw": [
+    {
+     "i": 1,
+     "how": "obsidian-inline-title",
+     "compressed": true,
+     "text_elements_has_new": true,
+     "scene_has_new": true,
+     "err": null
+    },
+    {
+     "i": 2,
+     "how": "obsidian-inline-title",
+     "compressed": true,
+     "text_elements_has_new": true,
+     "scene_has_new": true,
+     "err": null
+    },
+    {
+     "i": 3,
+     "how": "obsidian-fileManager.renameFile",
+     "compressed": true,
+     "text_elements_has_new": true,
+     "scene_has_new": true,
+     "err": null
+    },
+    {
+     "i": 7,
+     "how": "plainkeep-pkRename-via-vault",
+     "compressed": true,
+     "text_elements_has_new": true,
+     "scene_has_new": true,
+     "err": null
+    },
+    {
+     "i": 11,
+     "how": "plainkeep-pkRename-via-fileManager",
+     "compressed": true,
+     "text_elements_has_new": true,
+     "scene_has_new": true,
+     "err": null
+    }
+   ]
+  },
+  "t5": [
+   {
+    "step": "enabled-initial",
+    "loaded": true,
+    "handlers": {
+     "vault": 4,
+     "metadataCache": 2,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 6,
+    "worker_msgs_1200ms": 6,
+    "style_elements": 1,
+    "body_class": true,
+    "commands": 4,
+    "proposals": 6,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "disabled-0",
+    "loaded": false,
+    "handlers": {
+     "vault": 0,
+     "metadataCache": 0,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 0,
+    "worker_msgs_1200ms": 0,
+    "style_elements": 0,
+    "body_class": false,
+    "commands": 0,
+    "proposals": 6,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "enabled-0",
+    "loaded": true,
+    "handlers": {
+     "vault": 4,
+     "metadataCache": 2,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 6,
+    "worker_msgs_1200ms": 6,
+    "style_elements": 1,
+    "body_class": true,
+    "commands": 4,
+    "proposals": 6,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "disabled-1",
+    "loaded": false,
+    "handlers": {
+     "vault": 0,
+     "metadataCache": 0,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 0,
+    "worker_msgs_1200ms": 0,
+    "style_elements": 0,
+    "body_class": false,
+    "commands": 0,
+    "proposals": 6,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "enabled-1",
+    "loaded": true,
+    "handlers": {
+     "vault": 4,
+     "metadataCache": 2,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 6,
+    "worker_msgs_1200ms": 6,
+    "style_elements": 1,
+    "body_class": true,
+    "commands": 4,
+    "proposals": 6,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "disabled-2",
+    "loaded": false,
+    "handlers": {
+     "vault": 0,
+     "metadataCache": 0,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 0,
+    "worker_msgs_1200ms": 0,
+    "style_elements": 0,
+    "body_class": false,
+    "commands": 0,
+    "proposals": 6,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "enabled-2",
+    "loaded": true,
+    "handlers": {
+     "vault": 4,
+     "metadataCache": 2,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 6,
+    "worker_msgs_1200ms": 6,
+    "style_elements": 1,
+    "body_class": true,
+    "commands": 4,
+    "proposals": 6,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "disabled-3",
+    "loaded": false,
+    "handlers": {
+     "vault": 0,
+     "metadataCache": 0,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 0,
+    "worker_msgs_1200ms": 0,
+    "style_elements": 0,
+    "body_class": false,
+    "commands": 0,
+    "proposals": 6,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "enabled-3",
+    "loaded": true,
+    "handlers": {
+     "vault": 4,
+     "metadataCache": 2,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 6,
+    "worker_msgs_1200ms": 6,
+    "style_elements": 1,
+    "body_class": true,
+    "commands": 4,
+    "proposals": 6,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "disabled-4",
+    "loaded": false,
+    "handlers": {
+     "vault": 0,
+     "metadataCache": 0,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 0,
+    "worker_msgs_1200ms": 0,
+    "style_elements": 0,
+    "body_class": false,
+    "commands": 0,
+    "proposals": 6,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "enabled-4",
+    "loaded": true,
+    "handlers": {
+     "vault": 4,
+     "metadataCache": 2,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 6,
+    "worker_msgs_1200ms": 6,
+    "style_elements": 1,
+    "body_class": true,
+    "commands": 4,
+    "proposals": 6,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "enabled-after-touch",
+    "loaded": true,
+    "handlers": {
+     "vault": 4,
+     "metadataCache": 2,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 6,
+    "worker_msgs_1200ms": 6,
+    "style_elements": 1,
+    "body_class": true,
+    "commands": 4,
+    "proposals": 6,
+    "drafts": 34,
+    "plugin_dir": true
+   },
+   {
+    "step": "uninstalled",
+    "loaded": false,
+    "handlers": {
+     "vault": 0,
+     "metadataCache": 0,
+     "workspace": 0
+    },
+    "interval_ticks_1200ms": 0,
+    "worker_msgs_1200ms": 0,
+    "style_elements": 0,
+    "body_class": false,
+    "commands": 0,
+    "proposals": 6,
+    "drafts": 34,
+    "plugin_dir": false
+   }
+  ],
+  "t6": {
+   "states": {
+    "initial": {
+     "explorer_open": 1,
+     "folder_displayed": false,
+     "style_elements": 1,
+     "filters": []
+    },
+    "after_reveal": {
+     "explorer_open": 1,
+     "folder_displayed": true,
+     "style_elements": 0,
+     "filters": []
+    },
+    "after_hide": {
+     "explorer_open": 1,
+     "folder_displayed": false,
+     "style_elements": 1,
+     "filters": []
+    },
+    "hide_without_explorer": {
+     "explorer_open": 0,
+     "folder_displayed": null,
+     "style_elements": 1,
+     "filters": []
+    },
+    "explorer_reopened": {
+     "explorer_open": 1,
+     "folder_displayed": false,
+     "style_elements": 1,
+     "filters": []
+    },
+    "selector_mismatch": {
+     "explorer_open": 1,
+     "folder_displayed": true,
+     "style_elements": 1,
+     "filters": []
+    },
+    "after_cancel": {
+     "explorer_open": 1,
+     "folder_displayed": false,
+     "style_elements": 1,
+     "filters": []
+    },
+    "after_consent": {
+     "explorer_open": 1,
+     "folder_displayed": false,
+     "style_elements": 1,
+     "filters": [
+      "plainkeep/"
+     ]
+    },
+    "after_unexclude": {
+     "explorer_open": 1,
+     "folder_displayed": false,
+     "style_elements": 1,
+     "filters": []
+    }
+   },
+   "app_json_changed_by_hide_or_reveal": false,
+   "excluded_effects_before_after": {
+    "search": [
+     [
+      "plainkeep/types/note.md",
+      "plainkeep/vault.md"
+     ],
+     []
+    ],
+    "graph_plainkeep_nodes": [
+     [
+      "plainkeep/types/note.md",
+      "plainkeep/vault.md"
+     ],
+     []
+    ],
+    "switcher_note": [
+     [
+      "plainkeep/types/note",
+      "templates/tpl-note",
+      "notes/beta",
+      "notes/gamma",
+      "notes/alpha",
+      "links/other/readme8"
+     ],
+     [
+      "templates/tpl-note",
+      "notes/beta",
+      "notes/gamma",
+      "notes/alpha",
+      "links/other/readme8",
+      "plainkeep/types/note"
+     ]
+    ],
+    "switcher_vault": [
+     [
+      "plainkeep/vault"
+     ],
+     [
+      "plainkeep/vault"
+     ]
+    ],
+    "link_suggestions": [
+     [
+      "vault plainkeep/"
+     ],
+     [
+      "vault plainkeep/"
+     ]
+    ],
+    "resolved_links": [
+     {
+      "plainkeep/vault.md": 1,
+      "plainkeep/types/note.md": 1
+     },
+     {
+      "plainkeep/vault.md": 1,
+      "plainkeep/types/note.md": 1
+     }
+    ],
+    "backlinks": [
+     [
+      "Home.md",
+      "probe/links-in.md"
+     ],
+     [
+      "Home.md",
+      "probe/links-in.md"
+     ]
+    ],
+    "isUserIgnored": [
+     false,
+     true
+    ]
+   },
+   "restored_equals_before": {
+    "search_sys": true,
+    "search_out": true,
+    "switcher_vault": true,
+    "switcher_note": true,
+    "graph_nodes_total": true,
+    "graph_has_plainkeep": true,
+    "resolved_probe": true,
+    "unresolved_probe": true,
+    "backlinks_vault": true,
+    "dest_vault": true,
+    "files_listed": true,
+    "isUserIgnored": true
+   }
+  },
+  "t7": {
+   "summary": {
+    "PKF-ambiguous/Obsidian-picks-a-candidate": 17,
+    "agree": 38,
+    "PKF-missing/Obsidian-resolves": 4,
+    "PKF-resolves/Obsidian-unresolved": 8,
+    "agree-missing": 3
+   },
+   "differences": [
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/t1/a/s.md wikilink 'dup1' -> obsidian links/t1/a/dup1.md / pkf ambiguous ['links/t1/a/dup1.md', 'links/t1/b/dup1.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/t1/b/s.md wikilink 'dup1' -> obsidian links/t1/b/dup1.md / pkf ambiguous ['links/t1/a/dup1.md', 'links/t1/b/dup1.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/t1/c/s.md wikilink 'dup1' -> obsidian links/t1/a/dup1.md / pkf ambiguous ['links/t1/a/dup1.md', 'links/t1/b/dup1.md']",
+    "PKF-missing/Obsidian-resolves: links/t1/c/s.md link 'dup1.md' -> obsidian links/t1/a/dup1.md / pkf missing no-such-path",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/t1/s.md wikilink 'dup1' -> obsidian links/t1/a/dup1.md / pkf ambiguous ['links/t1/a/dup1.md', 'links/t1/b/dup1.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: s-root-t1.md wikilink 'dup1' -> obsidian links/t1/a/dup1.md / pkf ambiguous ['links/t1/a/dup1.md', 'links/t1/b/dup1.md']",
+    "PKF-missing/Obsidian-resolves: s-root-t1.md wikilink '../dup1' -> obsidian links/t1/a/dup1.md / pkf missing outside-vault",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: s-root-t1.md wikilink 'dup1.md' -> obsidian links/t1/a/dup1.md / pkf ambiguous ['links/t1/a/dup1.md', 'links/t1/b/dup1.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/t2/s.md wikilink 'dup2' -> obsidian links/t2/z/dup2.md / pkf ambiguous ['links/t2/deep/er/dup2.md', 'links/t2/z/dup2.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/t2/deep/s.md wikilink 'dup2' -> obsidian links/t2/deep/er/dup2.md / pkf ambiguous ['links/t2/deep/er/dup2.md', 'links/t2/z/dup2.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/t3/s.md wikilink 'dup3' -> obsidian links/t3/aa/dup3.md / pkf ambiguous ['links/t3/aa/dup3.md', 'links/t3/zz/dup3.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/t3b/s.md wikilink 'dup3b' -> obsidian links/t3b/aa/dup3b.md / pkf ambiguous ['links/t3b/aa/dup3b.md', 'links/t3b/zz/dup3b.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/t4/s.md wikilink 'dup4' -> obsidian dup4.md / pkf ambiguous ['dup4.md', 'links/t4/dup4.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/t4/x/s.md wikilink 'dup4' -> obsidian dup4.md / pkf ambiguous ['dup4.md', 'links/t4/dup4.md']",
+    "PKF-resolves/Obsidian-unresolved: links/case-src.md wikilink 'STRASSE' -> obsidian None / pkf resolved links/case/Straße.md",
+    "PKF-resolves/Obsidian-unresolved: links/case-src.md wikilink 'strasse' -> obsidian None / pkf resolved links/case/Straße.md",
+    "PKF-resolves/Obsidian-unresolved: links/case-src.md wikilink 'οδος' -> obsidian None / pkf resolved links/case/ΟΔΟΣ.md",
+    "PKF-resolves/Obsidian-unresolved: links/case-src.md wikilink 'Οδος' -> obsidian None / pkf resolved links/case/ΟΔΟΣ.md",
+    "PKF-resolves/Obsidian-unresolved: links/case-src.md wikilink 'filename' -> obsidian None / pkf resolved links/case/ﬁlename.md",
+    "PKF-resolves/Obsidian-unresolved: links/case-src.md wikilink 'FILENAME' -> obsidian None / pkf resolved links/case/ﬁlename.md",
+    "PKF-resolves/Obsidian-unresolved: links/case-src.md wikilink 'ssig' -> obsidian None / pkf resolved links/case/ẞig.md",
+    "PKF-resolves/Obsidian-unresolved: links/case-src.md link 'case/strasse.md' -> obsidian None / pkf resolved links/case/Straße.md",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/sfx/s.md wikilink 'sub/n6' -> obsidian links/sfx/p/sub/n6.md / pkf ambiguous ['links/sfx/p/sub/n6.md', 'links/sfx/q/sub/n6.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/sfx/s.md wikilink 'api/index7' -> obsidian api/index7.md / pkf ambiguous ['api/index7.md', 'links/sfx/docs/api/index7.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/sfx/s.md wikilink 'index7' -> obsidian links/sfx/docs/api/index7.md / pkf ambiguous ['api/index7.md', 'links/sfx/docs/api/index7.md']",
+    "PKF-missing/Obsidian-resolves: links/sfx/s.md wikilink 'ne/n9' -> obsidian links/sfx/only/one/n9.md / pkf missing no-such-path",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/sfx/s.md wikilink 'sub/n6.md' -> obsidian links/sfx/p/sub/n6.md / pkf ambiguous ['links/sfx/p/sub/n6.md', 'links/sfx/q/sub/n6.md']",
+    "PKF-ambiguous/Obsidian-picks-a-candidate: links/sfx/s.md wikilink 'SUB/N6' -> obsidian links/sfx/p/sub/n6.md / pkf ambiguous ['links/sfx/p/sub/n6.md', 'links/sfx/q/sub/n6.md']",
+    "PKF-missing/Obsidian-resolves: links/s8.md wikilink 'guide8' -> obsidian links/scoped2/guide8.md / pkf missing ['links/scoped2/guide8.md']"
+   ]
+  }
+ }
+}

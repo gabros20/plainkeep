@@ -1,0 +1,15 @@
+{
+ "adapter_open": "async open(t){let e=this.getFullPath(t);return this.fs.open(e)}",
+ "adapter_process": "async process(t,e,i){return this.queue(async()=>{let r=this.getFullPath(t),n=await this.fs.read(r),a=e(n);if(a===n)return n;try{await this.fs.write(r,a),i&&((i.ctime||i.mtime)&&await this.fs.setTimes(r,i.ctime,i.mtime),i.immediate&&i.immediate())}finally{await this.reconcileInternalFile(t)}return a})}",
+ "adapter_write": "write(t,e,i){return this.queue(async()=>{let r=this.getFullPath(t);try{await this.fs.write(r,e),i&&((i.ctime||i.mtime)&&await this.fs.setTimes(r,i.ctime,i.mtime),i.immediate&&i.immediate())}finally{await this.reconcileInternalFile(t)}})}",
+ "adapter_writeBinary": "writeBinary(t,e,i){return this.queue(async()=>{let r=this.getFullPath(t);try{await this.fs.writeBinary(r,e),i&&((i.ctime||i.mtime)&&await this.fs.setTimes(r,i.ctime,i.mtime),i.immediate&&i.immediate())}finally{await this.reconcileInternalFile(t)}})}",
+ "adapter_rename": "async rename(t,e){t!==e&&await this.queue(async()=>{let i=this.getFullPath(t),r=this.getFullPath(e);if(await this._exists(r,!1)&&!(this.insensitive&&t.toLowerCase()===e.toLowerCase()))throw new Error(\"Destination file already exists!\");let n=this.files[t],a=n?n.realpath:null;if(await this.fs.rename(i,r),!n)return;delete this.files[t];let s=this.getRealPath(e);if(n.realpath=s,this.files[e]=n,this.trigger(\"renamed\",e,t),n.type===\"folder\"){for(let l in this.files)if(Object.hasOwn(this.files,l)&&l.startsWith(t+\"/\")){let c=l.slice(t.length),d=e+c,h=this.files[l];delete this.files[l];let u=h.realpath.slice(a.length);h.realpath=s+u,this.files[d]=h,this.trigger(\"renamed\",d,l)}}})}",
+ "fs_open": "async open(t){await ko(oi.open({directory:this.dir,path:t}))}",
+ "fs_write": "async write(t,e){await ko(oi.writeFile({directory:this.dir,path:t,data:e,encoding:uv.UTF8}))}",
+ "fs_writeBinary": "async writeBinary(t,e){await ko(this.writeBinaryInternal(t,e))}",
+ "fs_writeBinaryInternal": "async writeBinaryInternal(t,e,i){let r=this.dir;if(e.byteLength<KZ){i?await oi.appendFile({directory:r,path:t,data:Ys(e)}):await oi.writeFile({directory:r,path:t,data:Ys(e)});return}i||await oi.writeFile({directory:r,path:t,data:\"\"});try{let n=0;for(;n<e.byteLength;){let a=Math.min(tve,e.byteLength-n),s=new Uint8Array(e,n,a),l=i9(s);await oi.appendFile({directory:r,path:t,data:l}),n+=a}}catch(n){throw i||await oi.deleteFile({directory:r,path:t}),n}}",
+ "fs_rename": "async rename(t,e){await ko(oi.rename({directory:this.dir,from:t,to:e}))}",
+ "fs_append": "async append(t,e){await ko(oi.appendFile({directory:this.dir,path:t,data:e,encoding:uv.UTF8}))}",
+ "fs_appendBinary": "async appendBinary(t,e){await ko(this.writeBinaryInternal(t,e,!0))}",
+ "fs_copy": "async copy(t,e){await ko(oi.copy({directory:this.dir,from:t,to:e}))}"
+}

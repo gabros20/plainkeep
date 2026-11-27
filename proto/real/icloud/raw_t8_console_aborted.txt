@@ -1,0 +1,3 @@
+READY 21:00:29 {"doc_ids": {"c.png": 35714, "d.md": 35715}, "inodes": {"c.png": 515693340, "d.md": 515693341}, "start": "2026-11-27 21:00:29"}
+0.0 21:00:29 {"listing": ["c.png", "d.md"], "c_conf": false, "c_size_foreign": true, "d_exists": true} []
+STOP WRITING at 0.0

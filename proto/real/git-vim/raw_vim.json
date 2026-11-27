@@ -1,0 +1,1113 @@
+{
+ "vim": "VIM - Vi IMproved 9.1 (2024 Jan 02, compiled Oct  3 2026 17:07:02)",
+ "has_xattr_acl_fsync": [
+  "0",
+  "1",
+  "1"
+ ],
+ "saves": [
+  {
+   "case": "m01",
+   "opts": "bkc=yes wb nobk swf",
+   "edit": "$put ='added by vim'",
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".note.md.swp",
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m02",
+   "opts": "bkc=yes wb nobk noswf",
+   "edit": "$put ='added by vim'",
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m03",
+   "opts": "bkc=yes nowb nobk swf",
+   "edit": "$put ='added by vim'",
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".note.md.swp",
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m04",
+   "opts": "bkc=yes nowb nobk noswf",
+   "edit": "$put ='added by vim'",
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m05",
+   "opts": "bkc=no wb nobk swf",
+   "edit": "$put ='added by vim'",
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".note.md.swp",
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m06",
+   "opts": "bkc=no wb nobk noswf",
+   "edit": "$put ='added by vim'",
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m07",
+   "opts": "bkc=no nowb nobk swf",
+   "edit": "$put ='added by vim'",
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".note.md.swp",
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m08",
+   "opts": "bkc=no nowb nobk noswf",
+   "edit": "$put ='added by vim'",
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m09",
+   "opts": "bkc=auto wb nobk swf",
+   "edit": "$put ='added by vim'",
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".note.md.swp",
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m10",
+   "opts": "bkc=auto wb nobk noswf",
+   "edit": "$put ='added by vim'",
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m11",
+   "opts": "bkc=auto nowb nobk swf",
+   "edit": "$put ='added by vim'",
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".note.md.swp",
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m12",
+   "opts": "bkc=auto nowb nobk noswf",
+   "edit": "$put ='added by vim'",
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m13",
+   "opts": "bkc=yes wb nobk swf",
+   "edit": "$put ='added by vim'",
+   "link": "hardlink",
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".note.md.swp",
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 1,
+   "msg": "",
+   "hardlink_sees_new_bytes": true,
+   "nlink_after": 2
+  },
+  {
+   "case": "m14",
+   "opts": "bkc=yes wb nobk swf",
+   "edit": "$put ='added by vim'",
+   "link": "symlink",
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".plainkeep",
+    ".real.md.swp"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 1,
+   "msg": "",
+   "still_symlink": true
+  },
+  {
+   "case": "m15",
+   "opts": "bkc=yes wb bk swf",
+   "edit": "$put ='added by vim'",
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".note.md.swp",
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m16",
+   "opts": "bkc=no wb nobk swf",
+   "edit": "$put ='added by vim'",
+   "link": "hardlink",
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".note.md.swp",
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 1,
+   "msg": "",
+   "hardlink_sees_new_bytes": true,
+   "nlink_after": 2
+  },
+  {
+   "case": "m17",
+   "opts": "bkc=no wb nobk swf",
+   "edit": "$put ='added by vim'",
+   "link": "symlink",
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".plainkeep",
+    ".real.md.swp"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 1,
+   "msg": "",
+   "still_symlink": true
+  },
+  {
+   "case": "m18",
+   "opts": "bkc=no wb bk swf",
+   "edit": "$put ='added by vim'",
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".note.md.swp",
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m19",
+   "opts": "bkc=auto wb nobk swf",
+   "edit": "$put ='added by vim'",
+   "link": "hardlink",
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".note.md.swp",
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 1,
+   "msg": "",
+   "hardlink_sees_new_bytes": true,
+   "nlink_after": 2
+  },
+  {
+   "case": "m20",
+   "opts": "bkc=auto wb nobk swf",
+   "edit": "$put ='added by vim'",
+   "link": "symlink",
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".plainkeep",
+    ".real.md.swp"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 1,
+   "msg": "",
+   "still_symlink": true
+  },
+  {
+   "case": "m21",
+   "opts": "bkc=auto wb bk swf",
+   "edit": "$put ='added by vim'",
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".note.md.swp",
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m22",
+   "opts": "bkc=yes fixeol",
+   "edit": null,
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".note.md.swp",
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": false,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": false,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m23",
+   "opts": "bkc=yes nofixeol",
+   "edit": null,
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".note.md.swp",
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": true,
+   "final_eol_before": false,
+   "final_eol_after": false,
+   "crlf_after": false,
+   "content_hash_changed": false,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m24",
+   "opts": "bkc=no fixeol",
+   "edit": null,
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".note.md.swp",
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": false,
+   "final_eol_after": true,
+   "crlf_after": false,
+   "content_hash_changed": false,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m25",
+   "opts": "bkc=no nofixeol",
+   "edit": null,
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".note.md.swp",
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": true,
+   "final_eol_before": false,
+   "final_eol_after": false,
+   "crlf_after": false,
+   "content_hash_changed": false,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m26",
+   "opts": "bkc=yes",
+   "edit": "set ff=dos",
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".note.md.swp",
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": true,
+   "content_hash_changed": false,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m27",
+   "opts": "bkc=yes",
+   "edit": "$put ='added by vim'",
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".note.md.swp",
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": true,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m28",
+   "opts": "bkc=no",
+   "edit": "set ff=dos",
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".note.md.swp",
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": true,
+   "content_hash_changed": false,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  },
+  {
+   "case": "m29",
+   "opts": "bkc=no",
+   "edit": "$put ='added by vim'",
+   "link": null,
+   "vim_rc": 0,
+   "in_place": true,
+   "changed": [
+    "size",
+    "mtime_ns",
+    "ctime_ns"
+   ],
+   "xattrs_before": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "com.apple.provenance",
+    "org.plainkeep.test"
+   ],
+   "xattrs_after": [
+    "com.apple.provenance"
+   ],
+   "xattrs_lost": [
+    "com.apple.metadata:_kMDItemUserTags",
+    "org.plainkeep.test"
+   ],
+   "folder_during_vim": [
+    ".note.md.swp",
+    ".plainkeep"
+   ],
+   "left_behind": [],
+   "bytes_equal": false,
+   "final_eol_before": true,
+   "final_eol_after": true,
+   "crlf_after": true,
+   "content_hash_changed": true,
+   "observer_rid": "note.md",
+   "observer_items": 0,
+   "msg": ""
+  }
+ ]
+}

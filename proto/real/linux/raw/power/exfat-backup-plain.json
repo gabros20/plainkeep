@@ -1,0 +1,2140 @@
+{
+ "fail_kinds": {
+  "ACKED backup missing": 27,
+  "HALF BACKUP under its final name": 10
+ },
+ "failures": 37,
+ "first_failures": [
+  {
+   "acked": [
+    "returned"
+   ],
+   "cut": 572,
+   "dropped": 0,
+   "errs": [
+    "HALF BACKUP under its final name: JSONDecodeError Expecting value: line 1 column 1 (char 0)"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "cut": 576,
+   "dropped": 0,
+   "errs": [
+    "HALF BACKUP under its final name: JSONDecodeError Expecting value: line 1 column 1 (char 0)"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "cut": 561,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "cut": 562,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "cut": 563,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "cut": 564,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "state_kind": "prefix"
+  }
+ ],
+ "fs": "exfat",
+ "fsck_failures": 95,
+ "log": {
+  "bytes": 109568,
+  "flushes": 9,
+  "fua": 0,
+  "marks": [
+   "start",
+   "returned"
+  ],
+  "workload_secs": 0.07,
+  "writes": 54
+ },
+ "outcomes": {
+  "fail": 37,
+  "ok": 126
+ },
+ "results": [
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 520,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 522,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 524,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 528,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 538,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 549,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 559,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": true,
+   "cut": 572,
+   "dropped": 0,
+   "errs": [
+    "HALF BACKUP under its final name: JSONDecodeError Expecting value: line 1 column 1 (char 0)"
+   ],
+   "fsck": "of a file is wrong, expected: 0xf7e6 at 0x2d1fc0. Delete (y/N)? n\nERROR: /bk.pool: unknown entry type 0xc0 at 0x2d1fe0. Delete (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 28, files 144\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": true,
+   "cut": 576,
+   "dropped": 0,
+   "errs": [
+    "HALF BACKUP under its final name: JSONDecodeError Expecting value: line 1 column 1 (char 0)"
+   ],
+   "fsck": "of a file is wrong, expected: 0xf7e6 at 0x2d1fc0. Delete (y/N)? n\nERROR: /bk.pool: unknown entry type 0xc0 at 0x2d1fe0. Delete (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 28, files 144\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 513,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 514,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 515,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 516,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /vault/.plainkeep/device.json: cluster 0xd2 is marked as free at 0x2091a0. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 18, files 66\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 517,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /vault/.plainkeep/device.json: cluster 0xd2 is marked as free at 0x2091a0. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 20, files 66\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 518,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 519,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 521,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 523,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 525,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 526,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /bk.attempt0/.staging/vault.sqlite: cluster 0xd8 is marked as free at 0x2d3000. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 21, files 68\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 527,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 529,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 530,
+   "dropped": 0,
+   "errs": [],
+   "fsck": " : 1.3.2\nERROR: /vault/.plainkeep/vault.sqlite-wal: less clusters are allocated. truncates to 45056 bytes at 0x209200. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 21, files 68\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 531,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "0. Truncate (y/N)? n\nERROR: /vault/.plainkeep/custody/op00000012-0.066721: cluster 0xe3 is marked as free at 0x20a500. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 21, files 68\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 532,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "0. Truncate (y/N)? n\nERROR: /vault/.plainkeep/custody/op00000012-0.066721: cluster 0xe3 is marked as free at 0x20a500. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 21, files 67\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 533,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "0. Truncate (y/N)? n\nERROR: /vault/.plainkeep/custody/op00000012-0.066721: cluster 0xe3 is marked as free at 0x20a500. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 21, files 67\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 534,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "0. Truncate (y/N)? n\nERROR: /vault/.plainkeep/custody/op00000012-0.066721: cluster 0xe3 is marked as free at 0x20a500. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 21, files 67\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 535,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ustody/op00000012-0.066721/t010.md: cluster is already allocated for the other file. truncated to 0 bytes at 0x2e1000. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 22, files 68\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 536,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 537,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 539,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 540,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 541,
+   "dropped": 0,
+   "errs": [],
+   "fsck": " : 1.3.2\nERROR: /vault/.plainkeep/vault.sqlite-wal: less clusters are allocated. truncates to 49152 bytes at 0x209200. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 22, files 68\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 542,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "0. Truncate (y/N)? n\nERROR: /vault/.plainkeep/custody/op00000013-0.788961: cluster 0xdc is marked as free at 0x20a580. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 22, files 68\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 543,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "0. Truncate (y/N)? n\nERROR: /vault/.plainkeep/custody/op00000013-0.788961: cluster 0xdc is marked as free at 0x20a580. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 22, files 68\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 544,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "rogs version : 1.3.2\nERROR: /vault/.plainkeep/custody/op00000013-0.788961: cluster 0xdc is marked as free at 0x20a580. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 22, files 69\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 545,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ustody/op00000013-0.788961/t011.md: cluster is already allocated for the other file. truncated to 0 bytes at 0x2da000. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 23, files 69\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 546,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 547,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 548,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 550,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 551,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ted.\n [1] Insert the name you want to rename.\n [2] Automatically renames filename.\n [3] Bypass this check(No repair)\nSelect (Number : 3)\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 23, files 71\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 552,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "\nSelect (Number : 3)\nERROR: /vault/.plainkeep/custody/op00000014-0.475587: cluster 0xe0 is marked as free at 0x20a600. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 23, files 71\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 3, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 553,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "\nSelect (Number : 3)\nERROR: /vault/.plainkeep/custody/op00000014-0.475587: cluster 0xe0 is marked as free at 0x20a600. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 23, files 71\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 3, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 554,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "\nSelect (Number : 3)\nERROR: /vault/.plainkeep/custody/op00000014-0.475587: cluster 0xe0 is marked as free at 0x20a600. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 23, files 72\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 555,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ustody/op00000014-0.475587/t012.md: cluster is already allocated for the other file. truncated to 0 bytes at 0x2de000. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 24, files 72\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 556,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ted.\n [1] Insert the name you want to rename.\n [2] Automatically renames filename.\n [3] Bypass this check(No repair)\nSelect (Number : 3)\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 24, files 73\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 557,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ted.\n [1] Insert the name you want to rename.\n [2] Automatically renames filename.\n [3] Bypass this check(No repair)\nSelect (Number : 3)\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 24, files 74\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 558,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 561,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 562,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ed as free at 0x2d20c0. Truncate (y/N)? n\nERROR: /bk.attempt0/.plainkeep: cluster 0x145 is marked as free at 0x2d2120. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 23, files 92\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 4, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 563,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ed as free at 0x2d20c0. Truncate (y/N)? n\nERROR: /bk.attempt0/.plainkeep: cluster 0x145 is marked as free at 0x2d2120. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 23, files 92\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 4, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 564,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ed as free at 0x2d20c0. Truncate (y/N)? n\nERROR: /bk.attempt0/.plainkeep: cluster 0x145 is marked as free at 0x2d2120. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 23, files 92\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 4, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 565,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ed as free at 0x2d20c0. Truncate (y/N)? n\nERROR: /bk.attempt0/.plainkeep: cluster 0x145 is marked as free at 0x2d2120. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 23, files 92\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 4, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 566,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ed as free at 0x2d20c0. Truncate (y/N)? n\nERROR: /bk.attempt0/.plainkeep: cluster 0x145 is marked as free at 0x2d2120. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 23, files 92\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 4, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 567,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ed as free at 0x2d20c0. Truncate (y/N)? n\nERROR: /bk.attempt0/.plainkeep: cluster 0x145 is marked as free at 0x2d2120. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 23, files 92\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 4, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 568,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ed as free at 0x2d20c0. Truncate (y/N)? n\nERROR: /bk.attempt0/.plainkeep: cluster 0x145 is marked as free at 0x2d2120. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 23, files 92\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 4, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 569,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ed as free at 0x2d20c0. Truncate (y/N)? n\nERROR: /bk.attempt0/.plainkeep: cluster 0x145 is marked as free at 0x2d2120. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 23, files 92\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 4, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 570,
+   "dropped": 0,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "of a file is wrong, expected: 0xf7e6 at 0x2d1fc0. Delete (y/N)? n\nERROR: /bk.pool: unknown entry type 0xc0 at 0x2d1fe0. Delete (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 28, files 144\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": true,
+   "cut": 571,
+   "dropped": 0,
+   "errs": [
+    "HALF BACKUP under its final name: JSONDecodeError Expecting value: line 1 column 1 (char 0)"
+   ],
+   "fsck": "of a file is wrong, expected: 0xf7e6 at 0x2d1fc0. Delete (y/N)? n\nERROR: /bk.pool: unknown entry type 0xc0 at 0x2d1fe0. Delete (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 28, files 144\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": true,
+   "cut": 573,
+   "dropped": 0,
+   "errs": [
+    "HALF BACKUP under its final name: JSONDecodeError Expecting value: line 1 column 1 (char 0)"
+   ],
+   "fsck": "of a file is wrong, expected: 0xf7e6 at 0x2d1fc0. Delete (y/N)? n\nERROR: /bk.pool: unknown entry type 0xc0 at 0x2d1fe0. Delete (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 28, files 144\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": true,
+   "cut": 574,
+   "dropped": 0,
+   "errs": [
+    "HALF BACKUP under its final name: JSONDecodeError Expecting value: line 1 column 1 (char 0)"
+   ],
+   "fsck": "of a file is wrong, expected: 0xf7e6 at 0x2d1fc0. Delete (y/N)? n\nERROR: /bk.pool: unknown entry type 0xc0 at 0x2d1fe0. Delete (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 28, files 144\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": true,
+   "cut": 575,
+   "dropped": 0,
+   "errs": [
+    "HALF BACKUP under its final name: JSONDecodeError Expecting value: line 1 column 1 (char 0)"
+   ],
+   "fsck": "of a file is wrong, expected: 0xf7e6 at 0x2d1fc0. Delete (y/N)? n\nERROR: /bk.pool: unknown entry type 0xc0 at 0x2d1fe0. Delete (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 28, files 144\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": true,
+   "cut": 571,
+   "dropped": 4,
+   "errs": [
+    "HALF BACKUP under its final name: JSONDecodeError Expecting value: line 1 column 1 (char 0)"
+   ],
+   "fsck": "8 is marked as free at 0x2d20c0. Truncate (y/N)? n\nERROR: /bk/.plainkeep: cluster 0x145 is marked as free at 0x2d2120. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 23, files 92\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 4, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 533,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "0. Truncate (y/N)? n\nERROR: /vault/.plainkeep/custody/op00000012-0.066721: cluster 0xe3 is marked as free at 0x20a500. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 21, files 67\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 562,
+   "dropped": 2,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 567,
+   "dropped": 3,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ed as free at 0x2d20c0. Truncate (y/N)? n\nERROR: /bk.attempt0/.plainkeep: cluster 0x145 is marked as free at 0x2d2120. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 23, files 92\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 4, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 537,
+   "dropped": 4,
+   "errs": [],
+   "fsck": "ustody/op00000012-0.066721/t010.md: cluster is already allocated for the other file. truncated to 0 bytes at 0x2e1000. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 22, files 68\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 3, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 567,
+   "dropped": 3,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ed as free at 0x2d20c0. Truncate (y/N)? n\nERROR: /bk.attempt0/.plainkeep: cluster 0x145 is marked as free at 0x2d2120. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 23, files 92\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 4, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 543,
+   "dropped": 3,
+   "errs": [],
+   "fsck": " : 1.3.2\nERROR: /vault/.plainkeep/vault.sqlite-wal: less clusters are allocated. truncates to 49152 bytes at 0x209200. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 22, files 68\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 548,
+   "dropped": 8,
+   "errs": [],
+   "fsck": " : 1.3.2\nERROR: /vault/.plainkeep/vault.sqlite-wal: less clusters are allocated. truncates to 49152 bytes at 0x209200. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 22, files 68\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 533,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "0. Truncate (y/N)? n\nERROR: /vault/.plainkeep/custody/op00000012-0.066721: cluster 0xe3 is marked as free at 0x20a500. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 21, files 68\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 537,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "0. Truncate (y/N)? n\nERROR: /vault/.plainkeep/custody/op00000012-0.066721: cluster 0xe3 is marked as free at 0x20a500. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 21, files 67\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 534,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /vault/.plainkeep/vault.sqlite-wal: more clusters are allocated. truncate to 45056 bytes at 0x209200. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 21, files 68\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 554,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "\nSelect (Number : 3)\nERROR: /vault/.plainkeep/custody/op00000014-0.475587: cluster 0xe0 is marked as free at 0x20a600. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 23, files 71\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 3, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 565,
+   "dropped": 4,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 531,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "rogs version : 1.3.2\nERROR: /vault/.plainkeep/custody/op00000012-0.066721: cluster 0xe3 is marked as free at 0x20a500. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 21, files 69\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 565,
+   "dropped": 2,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 532,
+   "dropped": 4,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 530,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 542,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "0. Truncate (y/N)? n\nERROR: /vault/.plainkeep/custody/op00000013-0.788961: cluster 0xdc is marked as free at 0x20a580. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 22, files 68\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 558,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /vault/.plainkeep/vault.sqlite-wal: more clusters are allocated. truncate to 53248 bytes at 0x209200. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 23, files 70\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 558,
+   "dropped": 8,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 537,
+   "dropped": 5,
+   "errs": [],
+   "fsck": "atprogs version : 1.3.2\nERROR: /bk.attempt0/.staging/vault.sqlite-journal: cluster 0xd7 is marked as free at 0x2d3060. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 21, files 68\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 514,
+   "dropped": 45,
+   "errs": [],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /vault/.plainkeep/device.json: cluster 0xd2 is marked as free at 0x2091a0. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 18, files 66\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 23,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 563,
+   "dropped": 2,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 540,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 553,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "rogs version : 1.3.2\nERROR: /vault/.plainkeep/custody/op00000014-0.475587: cluster 0xe0 is marked as free at 0x20a600. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 23, files 72\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 517,
+   "dropped": 46,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 40,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": true,
+   "cut": 575,
+   "dropped": 2,
+   "errs": [
+    "HALF BACKUP under its final name: JSONDecodeError Expecting value: line 1 column 1 (char 0)"
+   ],
+   "fsck": "of a file is wrong, expected: 0xf7e6 at 0x2d1fc0. Delete (y/N)? n\nERROR: /bk.pool: unknown entry type 0xc0 at 0x2d1fe0. Delete (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 28, files 144\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 543,
+   "dropped": 2,
+   "errs": [],
+   "fsck": " : 1.3.2\nERROR: /vault/.plainkeep/vault.sqlite-wal: less clusters are allocated. truncates to 49152 bytes at 0x209200. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 22, files 68\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 531,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 548,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 527,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 548,
+   "dropped": 5,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 563,
+   "dropped": 2,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 548,
+   "dropped": 5,
+   "errs": [],
+   "fsck": "ted.\n [1] Insert the name you want to rename.\n [2] Automatically renames filename.\n [3] Bypass this check(No repair)\nSelect (Number : 3)\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 22, files 71\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 553,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ted.\n [1] Insert the name you want to rename.\n [2] Automatically renames filename.\n [3] Bypass this check(No repair)\nSelect (Number : 3)\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 23, files 71\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 545,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "rogs version : 1.3.2\nERROR: /vault/.plainkeep/custody/op00000013-0.788961: cluster 0xdc is marked as free at 0x20a580. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 22, files 69\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 553,
+   "dropped": 4,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 542,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "rogs version : 1.3.2\nERROR: /vault/.plainkeep/custody/op00000013-0.788961: cluster 0xdc is marked as free at 0x20a580. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 22, files 70\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 548,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "ustody/op00000013-0.788961/t011.md: cluster is already allocated for the other file. truncated to 0 bytes at 0x2da000. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 23, files 70\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 527,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 544,
+   "dropped": 4,
+   "errs": [],
+   "fsck": "0. Truncate (y/N)? n\nERROR: /vault/.plainkeep/custody/op00000013-0.788961: cluster 0xdc is marked as free at 0x20a580. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 22, files 68\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 534,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "0. Truncate (y/N)? n\nERROR: /vault/.plainkeep/custody/op00000012-0.066721: cluster 0xe3 is marked as free at 0x20a500. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 21, files 68\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 539,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 521,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 544,
+   "dropped": 4,
+   "errs": [],
+   "fsck": "rogs version : 1.3.2\nERROR: /vault/.plainkeep/custody/op00000013-0.788961: cluster 0xdc is marked as free at 0x20a580. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 22, files 70\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 547,
+   "dropped": 6,
+   "errs": [],
+   "fsck": " : 1.3.2\nERROR: /vault/.plainkeep/vault.sqlite-wal: less clusters are allocated. truncates to 49152 bytes at 0x209200. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 22, files 68\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": true,
+   "cut": 573,
+   "dropped": 1,
+   "errs": [
+    "HALF BACKUP under its final name: JSONDecodeError Expecting value: line 1 column 1 (char 0)"
+   ],
+   "fsck": "of a file is wrong, expected: 0xf7e6 at 0x2d1fc0. Delete (y/N)? n\nERROR: /bk.pool: unknown entry type 0xc0 at 0x2d1fe0. Delete (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 28, files 144\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 556,
+   "dropped": 6,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 566,
+   "dropped": 3,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 569,
+   "dropped": 4,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 534,
+   "dropped": 4,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /vault/.plainkeep/vault.sqlite-wal: more clusters are allocated. truncate to 45056 bytes at 0x209200. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 21, files 68\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 567,
+   "dropped": 4,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 564,
+   "dropped": 2,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ed as free at 0x2d20c0. Truncate (y/N)? n\nERROR: /bk.attempt0/.plainkeep: cluster 0x145 is marked as free at 0x2d2120. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 23, files 92\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 4, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 545,
+   "dropped": 6,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 546,
+   "dropped": 4,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 516,
+   "dropped": 37,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 21,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 543,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "0. Truncate (y/N)? n\nERROR: /vault/.plainkeep/custody/op00000013-0.788961: cluster 0xdc is marked as free at 0x20a580. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 22, files 68\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 555,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "0. Truncate (y/N)? n\nERROR: /vault/.plainkeep/custody/op00000014-0.475587: cluster 0xe0 is marked as free at 0x20a600. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 23, files 71\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 554,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /vault/.plainkeep/vault.sqlite-wal: more clusters are allocated. truncate to 53248 bytes at 0x209200. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 23, files 71\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 558,
+   "dropped": 5,
+   "errs": [],
+   "fsck": "rogs version : 1.3.2\nERROR: /vault/.plainkeep/custody/op00000014-0.475587: cluster 0xe0 is marked as free at 0x20a600. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 23, files 73\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 547,
+   "dropped": 7,
+   "errs": [],
+   "fsck": "rogs version : 1.3.2\nERROR: /vault/.plainkeep/custody/op00000013-0.788961: cluster 0xdc is marked as free at 0x20a580. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 22, files 71\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 557,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "ustody/op00000014-0.475587/t012.md: cluster is already allocated for the other file. truncated to 0 bytes at 0x2de000. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 24, files 72\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 568,
+   "dropped": 3,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 517,
+   "dropped": 41,
+   "errs": [],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /vault/.plainkeep/device.json: cluster 0xd2 is marked as free at 0x2091a0. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 18, files 66\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 14,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 558,
+   "dropped": 7,
+   "errs": [],
+   "fsck": "rogs version : 1.3.2\nERROR: /vault/.plainkeep/custody/op00000014-0.475587: cluster 0xe0 is marked as free at 0x20a600. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 23, files 72\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 525,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 562,
+   "dropped": 1,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ed as free at 0x2d20c0. Truncate (y/N)? n\nERROR: /bk.attempt0/.plainkeep: cluster 0x145 is marked as free at 0x2d2120. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 23, files 92\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 4, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 544,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "0. Truncate (y/N)? n\nERROR: /vault/.plainkeep/custody/op00000013-0.788961: cluster 0xdc is marked as free at 0x20a580. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 22, files 69\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 537,
+   "dropped": 3,
+   "errs": [],
+   "fsck": " : 1.3.2\nERROR: /vault/.plainkeep/vault.sqlite-wal: less clusters are allocated. truncates to 45056 bytes at 0x209200. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 21, files 67\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 544,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "rogs version : 1.3.2\nERROR: /vault/.plainkeep/custody/op00000013-0.788961: cluster 0xdc is marked as free at 0x20a580. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 22, files 70\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 547,
+   "dropped": 5,
+   "errs": [],
+   "fsck": " : 1.3.2\nERROR: /vault/.plainkeep/vault.sqlite-wal: less clusters are allocated. truncates to 49152 bytes at 0x209200. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 22, files 68\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 567,
+   "dropped": 3,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ed as free at 0x2d20c0. Truncate (y/N)? n\nERROR: /bk.attempt0/.plainkeep: cluster 0x145 is marked as free at 0x2d2120. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 23, files 92\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 4, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 563,
+   "dropped": 3,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 519,
+   "dropped": 43,
+   "errs": [],
+   "fsck": "0xd3 is marked as free at 0x203140. Truncate (y/N)? n\nERROR: /bk.attempt0: cluster 0xd4 is marked as free at 0x2031a0. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 18, files 67\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 40,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 515,
+   "dropped": 40,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 16,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 519,
+   "dropped": 49,
+   "errs": [],
+   "fsck": "0xd3 is marked as free at 0x203140. Truncate (y/N)? n\nERROR: /bk.attempt0: cluster 0xd4 is marked as free at 0x2031a0. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 18, files 67\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 40,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 546,
+   "dropped": 6,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 547,
+   "dropped": 4,
+   "errs": [],
+   "fsck": "n : 1.3.2\nERROR: /vault/.plainkeep/vault.sqlite-wal: more clusters are allocated. truncate to 49152 bytes at 0x209200. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 22, files 70\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 553,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "\nSelect (Number : 3)\nERROR: /vault/.plainkeep/custody/op00000014-0.475587: cluster 0xe0 is marked as free at 0x20a600. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 23, files 71\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 3, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 530,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 541,
+   "dropped": 2,
+   "errs": [],
+   "fsck": " : 1.3.2\nERROR: /vault/.plainkeep/vault.sqlite-wal: less clusters are allocated. truncates to 49152 bytes at 0x209200. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 22, files 68\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 0,
+   "bk": true,
+   "cut": 571,
+   "dropped": 8,
+   "errs": [
+    "HALF BACKUP under its final name: FileNotFoundError [Errno 2] No such file or directory: '/root/rec/power/exfat-backup-plain/rmnt0/bk/backup-manifest.json'"
+   ],
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 543,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "0. Truncate (y/N)? n\nERROR: /vault/.plainkeep/custody/op00000013-0.788961: cluster 0xdc is marked as free at 0x20a580. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 22, files 68\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 518,
+   "dropped": 43,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 17,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 558,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "ustody/op00000014-0.475587/t012.md: cluster is already allocated for the other file. truncated to 0 bytes at 0x2de000. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 24, files 73\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 569,
+   "dropped": 3,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "fsck": "ed as free at 0x2d20c0. Truncate (y/N)? n\nERROR: /bk.attempt0/.plainkeep: cluster 0x145 is marked as free at 0x2d2120. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 23, files 92\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 4, files fixed 0\n",
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 515,
+   "dropped": 41,
+   "errs": [],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /vault/.plainkeep/device.json: cluster 0xd2 is marked as free at 0x2091a0. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 18, files 66\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 40,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 540,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 529,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 526,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "exfatprogs version : 1.3.2\nERROR: /bk.attempt0/.staging/vault.sqlite: cluster 0xd8 is marked as free at 0x2d3000. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash2.img: corrupted. directories 21, files 68\n/root/rec/power/exfat-backup-plain/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 543,
+   "dropped": 2,
+   "errs": [],
+   "fsck": " : 1.3.2\nERROR: /vault/.plainkeep/vault.sqlite-wal: less clusters are allocated. truncates to 49152 bytes at 0x209200. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 22, files 68\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 531,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "rogs version : 1.3.2\nERROR: /vault/.plainkeep/custody/op00000012-0.066721: cluster 0xe3 is marked as free at 0x20a500. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash1.img: corrupted. directories 21, files 69\n/root/rec/power/exfat-backup-plain/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 543,
+   "dropped": 5,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 550,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 2,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 540,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 0,
+   "bk": false,
+   "cut": 514,
+   "dropped": 44,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 40,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 543,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "rogs version : 1.3.2\nERROR: /vault/.plainkeep/custody/op00000013-0.788961: cluster 0xdc is marked as free at 0x20a580. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 22, files 70\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "returned"
+   ],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 564,
+   "dropped": 3,
+   "errs": [
+    "ACKED backup missing"
+   ],
+   "kind": "fail",
+   "source_half_files": 3,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 542,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "source_half_files": 1,
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "attempt_dirs": 1,
+   "bk": false,
+   "cut": 535,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "0. Truncate (y/N)? n\nERROR: /vault/.plainkeep/custody/op00000012-0.066721: cluster 0xe3 is marked as free at 0x20a500. Truncate (y/N)? n\n/root/rec/power/exfat-backup-plain/crash0.img: corrupted. directories 21, files 67\n/root/rec/power/exfat-backup-plain/crash0.img: files corrupted 2, files fixed 0\n",
+   "kind": "ok",
+   "source_half_files": 0,
+   "state_kind": "subset"
+  }
+ ],
+ "scenario": "backup",
+ "secs": 3,
+ "states": {
+  "flush": 9,
+  "prefix": 54,
+  "subset": 100
+ },
+ "tag": "exfat-backup-plain",
+ "total": 163,
+ "variant": "plain"
+}

@@ -1,0 +1,168 @@
+============================== CAPABILITIES
+probe                                 ext4          xfs           btrfs         tmpfs         vfat          exfat         
+RENAME_EXCHANGE                       yes           yes           yes           yes           yes           no(EINVAL)    
+RENAME_NOREPLACE (free name)          yes           yes           yes           yes           yes           yes           
+NOREPLACE onto taken -> EEXIST        yes           yes           yes           yes           yes           yes           
+link()                                yes           yes           yes           yes           no(EPERM)     no(EPERM)     
+O_EXCL                                yes           yes           yes           yes           yes           yes           
+O_TMPFILE + linkat                    yes           yes           yes           yes           no(ENOTSUP)   no(ENOTSUP)   
+FICLONE (reflink)                     no(ENOTSUP)   yes           yes           no(ENOTSUP)   no(ENOTSUP)   no(ENOTSUP)   
+ctime changes, 400 rapid writes       400/400       400/400       400/400       400/400       0/400         0/400         
+ctime min step (ns)                   875           916           958           1000          None          None          
+ctime changes after 2.1 s             changes       changes       changes       changes       changes       changes       
+ino same after write/rename/dir move  yes           yes           yes           yes           yes           yes           
+ino same after remount                yes           yes           yes           n/a           NO            NO            
+re-created file: same ino /20         20            1             0             0             0             0             
+  same ino+generation /20             0             0             0             no FS_IOC_GET no FS_IOC_GET no FS_IOC_GET 
+  same ino+btime /20                  0             0             0             0             0             0             
+statx btime                           yes           yes           yes           yes           yes           yes           
+/proc maps dev:ino == stat()          yes           yes           NO            yes           yes           yes           
+
+============================== FSYNC LITMUS
+litmus (durable at ack?)ext4    xfs     btrfs   vfat    exfat     what
+exchange-both-dirs      YES     YES     YES     no      n/a       c/x.new (fsynced) RENAME_EXCHANGE v/x, fsync(v), fsync(c)
+exchange-journal        YES     YES     no      no      n/a       c/x.new (fsynced) RENAME_EXCHANGE v/x, then only the journal fsync
+link-dir                YES     YES     YES     n/a     n/a       write t, fsync(t), link(t, f), unlink(t), fsync(dir)
+new-fsync-file          no      no      no      no      no        write f.part, fsync(f.part), rename f.part -> f (new name). No directory fsync
+new-fsync-file-dir      YES     YES     YES     no      YES       as above, then fsync(dir)
+new-fsync-file-syncfs   YES     YES     YES     no      no        write f.part, fsync(f.part), rename -> f, syncfs()
+new-nofsync-dir         no!     no!     no!     no      no!~      write f.part (NO fsync), rename -> f, fsync(dir)
+new-rename-fsyncfile    YES     YES     YES     YES     YES       write f.part, fsync, rename -> f, then fsync(f) again (the file, by its new name)
+noreplace-dir           YES     YES     YES     no      YES       write t, fsync(t), renameat2(t, f, RENAME_NOREPLACE), fsync(dir)
+over-fsync-file         no      no      no      no      no        f exists (old). write t, fsync(t), rename t over f. No directory fsync
+over-fsync-file-dir     YES     YES     YES     no!~    YES       as above, then fsync(dir)
+over-nofsync-dir        no!     no!     no!     no!~    no!~      f exists (old). write t (NO fsync), rename over f, fsync(dir)
+xdir-both-dirs          YES     YES     YES~    no      YES~      rename v/x -> c/x, fsync(c), fsync(v)
+xdir-dst-dir            YES     YES     no!     no      YES~      rename v/x -> c/x, fsync(c) only (the destination directory)
+xdir-fsync-all          YES     YES     YES     no!~    YES~      rename v/x -> c/x, fsync(c/x) (the moved file), fsync(c), fsync(v)
+xdir-fsync-file         YES     YES     YES     no!~    YES~      rename v/x -> c/x, fsync(c/x) only (the moved file)
+xdir-journal            YES     YES     no      no      YES~      rename v/x -> c/x (into custody), then only an fsync of an unrelated file (the journal)
+xdir-src-first          YES     YES     YES     no      YES~      rename v/x -> c/x, fsync(v) then fsync(c) (source directory first)
+xdir-syncfs             YES     YES     YES     no!     no!~      rename v/x -> c/x, syncfs()
+  YES = holds in every crash state at the ack; ! = a torn/empty/zero/EIO file or the record at both
+  or neither path after the ack; ~ = such a state exists before the ack (inside the operation)
+
+flushes per durability step (FLUSH / FUA writes between start and ack):
+  new-fsync-file-dir    ext4:2/2  xfs:2/2  btrfs:2/2  vfat:2/0  exfat:2/0
+  xdir-both-dirs        ext4:1/1  xfs:1/1  btrfs:2/2  vfat:2/0  exfat:2/0
+  exchange-both-dirs    ext4:1/1  xfs:1/1  btrfs:1/1  vfat:2/0
+  xdir-journal          ext4:1/1  xfs:1/1  btrfs:1/1  vfat:1/0  exfat:1/0
+
+============================== KILL MATRICES
+fs       matrix                  points  failures
+ext4     mixed/exchange              33         0
+ext4     mixed/noexchange            35         0
+ext4     files/exchange              60         0
+ext4     files/noexchange            72         0
+ext4     inbox/exchange              11         0
+ext4     mutant/payload-after-journal      33         3   detected=True
+ext4     mutant/outbox-outside-txn      33         1   detected=True
+ext4     mutant/move-no-target-check      33         4   detected=True
+xfs      mixed/exchange              33         0
+xfs      mixed/noexchange            35         0
+xfs      files/exchange              60         0
+xfs      files/noexchange            72         0
+xfs      inbox/exchange              11         0
+btrfs    mixed/exchange              33         0
+btrfs    mixed/noexchange            35         0
+btrfs    files/exchange              60         0
+btrfs    files/noexchange            72         0
+btrfs    inbox/exchange              11         0
+tmpfs    mixed/exchange              33         0
+tmpfs    mixed/noexchange            35         0
+tmpfs    files/exchange              60         0
+tmpfs    files/noexchange            72         0
+tmpfs    inbox/exchange              11         0
+vfat     mixed/exchange              33         0
+vfat     mixed/noexchange            35         0
+vfat     files/exchange              60         0
+vfat     files/noexchange            72         0
+vfat     inbox/exchange              11         0
+exfat    mixed/noexchange            35         0
+exfat    files/noexchange            72         0
+exfat    inbox/exchange              11         0
+
+============================== HOLDERS
+H1 reviewer's case (writable shared mapping, descriptor closed, explicit approved cleanup), lost/5:
+   fs       fd-only   maps dev+ino maps ino 
+   ext4     5         0            0        
+   xfs      5         0            0        
+   btrfs    5         5            0        
+   tmpfs    5         0            0        
+H2 census as user pkuser / as root (median of 7 scans):
+   0+0       sleepers(user+root): pids=16 user: denied=16 fd+maps=0.0 ms fd-only=0.0 ms found=0 | root: denied=0 fd+maps=0.9 ms found=1
+   300+300   sleepers(user+root): pids=616 user: denied=316 fd+maps=7.9 ms fd-only=1.9 ms found=0 | root: denied=0 fd+maps=19.5 ms found=1
+   600+600   sleepers(user+root): pids=1216 user: denied=616 fd+maps=26.8 ms fd-only=4.5 ms found=0 | root: denied=0 fd+maps=35.9 ms found=1
+H3 invisible holders (a non-dumpable same-user process holds the target by fd AND writable mapping):
+   pid-namespace        pids=0 denied=0 complete=True found=0
+   same-namespace-root  pids=1216 denied=0 complete=True found=1
+   hidepid              pids=600 denied=0 complete=True found=0
+
+============================== POWER LOSS
+fs       scenario/variant         writes flush  fua | flush prefix subset |  fail  fsck  failure kinds
+ext4     backup/durable              192    67   63 |   130    129    100 |     0     0  
+ext4     backup/plain                 24     8    5 |    13     19     91 |     4     0  ACKED backup missing x4
+ext4     custody/dirsync              48    18   17 |    35     31     65 |     0     0  
+ext4     custody/noexch               34    11   10 |    22     24     62 |     0     0  
+ext4     custody/noexch-dirsync       50    19   18 |    37     32     70 |     0     0  
+ext4     custody/plain                43    12   10 |    23     33    100 |     0     0  
+ext4     files/dirsync               267    94   90 |   184    177    100 |     0     0  
+ext4     files/plain                 207    68   64 |   132    143    100 |     0     0  
+ext4     plan/dirsync                124    45   41 |    86     83    100 |     0     0  
+ext4     plan/plain                  104    35   31 |    66     73    100 |     0     0  
+ext4     segment/full                 61    24   24 |    48     38     69 |     0     0  
+ext4     segment/nodir                37    12   12 |    24     26     61 |    79     0  ACKED segment 1 missing x11; ACKED segment 10 missing x7; ACKED segment 11 missing x7; ACKED segment 2 missing x7; ACKED segment 3 missing x7; ACKED s
+ext4     segment/nofsync               0     0    0 |     0      1      0 |     1     0  ACKED segment 10 missing x1
+xfs      backup/durable               48    69   25 |    95     23     31 |     0     0  
+xfs      backup/plain                 18     9    6 |    16     12     22 |     8     0  ACKED backup missing x7; HALF BACKUP under its final name x1
+xfs      custody/dirsync              30    18   17 |    36     13     19 |     0     0  
+xfs      custody/noexch               24    11   10 |    22     14     21 |     0     0  
+xfs      custody/noexch-dirsync       32    19   18 |    38     14     22 |     0     0  
+xfs      custody/plain                24    11   10 |    22     14     21 |     0     0  
+xfs      files/dirsync               164    93   91 |   185     73     56 |     0     0  
+xfs      files/plain                 139    68   66 |   135     73     56 |     0     0  
+xfs      plan/dirsync                 83    45   43 |    89     40     43 |     0     0  
+xfs      plan/plain                   73    35   33 |    69     40     50 |     0     0  
+xfs      segment/full                 36    24   24 |    49     13     12 |     0     0  
+xfs      segment/nodir                24    12   12 |    25     13     12 |    34     0  ACKED segment 1 missing x3; ACKED segment 10 missing x3; ACKED segment 11 missing x3; ACKED segment 2 missing x3; ACKED segment 3 missing x3; ACKED se
+xfs      segment/nofsync               0     0    0 |     1      1      0 |     1     0  ACKED segment 7 missing x1
+btrfs    backup/durable              221    71   71 |   143    150     60 |     0     0  
+btrfs    backup/plain                 31     8    8 |    17     23     59 |    15     0  ACKED backup missing x14; HALF BACKUP under its final name x1
+btrfs    custody/dirsync              79    19   19 |    39     60     60 |     0     0  
+btrfs    custody/noexch               38    10   10 |    21     28     60 |    30     0  ACKED remove lost x30
+btrfs    custody/noexch-dirsync       76    21   21 |    43     55     60 |     0     0  
+btrfs    custody/plain                47    10   10 |    21     37     60 |    28     0  ACKED remove lost x28
+btrfs    files/dirsync               386    94   94 |   188    190     60 |     0     0  
+btrfs    files/plain                 300    70   70 |   140    189     60 |    60     0  y.md not removed x60
+btrfs    plan/dirsync                193    48   48 |    96    145     60 |     0     0  
+btrfs    plan/plain                  146    37   37 |    74    109     60 |    85     0  old.md not removed x85
+btrfs    segment/full                 86    24   24 |    49     63     60 |     0     0  
+btrfs    segment/nodir                50    12   12 |    25     39     60 |    93     0  ACKED segment 10 missing x10; ACKED segment 11 missing x9; ACKED segment 2 missing x9; ACKED segment 6 missing x9; ACKED segment 7 missing x9; ACKED s
+btrfs    segment/nofsync               0     0    0 |     1      1      0 |     1     0  ACKED segment 4 missing x1
+vfat     backup/durable              165    72    0 |    72    165    100 |    10   337  ACKED backup missing x5; vault missing x4; checker exception OSError x1
+vfat     backup/plain                 35     9    0 |     9     35    100 |    31   144  ACKED backup missing x17; vault missing x10; checker exception OSError x4
+vfat     custody/dirsync              60    21    0 |    21     60    100 |   168   181  recover crashed x159; engine state missing x5; HALF FILE notes/x.md (f8b7a80e) x4
+vfat     custody/noexch               46    11    0 |    11     46    100 |   112   157  ACKED replace lost x96; engine state missing x8; HALF FILE notes/x.md (f8b7a80e) x5; journal disk I/O error x3
+vfat     custody/noexch-dirsync       62    23    0 |    23     62    100 |   154   185  recover crashed x145; engine state missing x5; HALF FILE notes/x.md (f8b7a80e) x4
+vfat     custody/plain                52    11    0 |    11     52    100 |   123   163  ACKED replace lost x98; engine state missing x9; recover crashed x8; HALF FILE notes/c.md (e3b0c442) x3; journal disk I/O error x3; HALF FILE notes/x.
+vfat     files/dirsync               360   106    0 |   106    360    100 |   511   566  recover crashed x465; state partial {'mv' x45; plan not in the journal but files changed x1
+vfat     files/plain                 296    71    0 |    71    296    100 |   407   467  state partial {'mv' x305; recover crashed x97; pk_alpha at ['notes/alpha.md'] x5
+vfat     plan/dirsync                171    53    0 |    53    171    100 |   265   324  recover crashed x264; engine state missing after start x1
+vfat     plan/plain                  150    38    0 |    38    150    100 |   230   288  recover crashed x228; engine state missing after start x2
+vfat     segment/full                 78    24    0 |    24     79    100 |   194   202  TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12 x183; log dir missing x7; ACKED segment 1 missing x4
+vfat     segment/nodir                48    12    0 |    12     49    100 |   154   161  TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12 x139; log dir missing x10; ACKED segment 1 missing x5
+vfat     segment/nofsync               0     0    0 |     0      1      0 |     1     1  ACKED segment 10 missing x1
+exfat    backup/durable              171    72    0 |    72    171    100 |     0   287  
+exfat    backup/plain                 54     9    0 |     9     54    100 |    37    95  ACKED backup missing x27; HALF BACKUP under its final name x10
+exfat    custody/dirsync              67    23    0 |    23     67    100 |    27    29  journal disk I/O error x9; HALF FILE notes/x.md (e3b0c442) x8; HALF FILE notes/x.md (f8b7a80e) x3; HALF FILE .plainkeep/engine/custody/p1/rc.pkc.new (
+exfat    custody/noexch               48    11    0 |    11     48    100 |    50    43  recover crashed x17; journal disk I/O error x15; HALF FILE notes/x.md (e3b0c442) x10; HALF FILE notes/x.md (f8b7a80e) x5; HALF FILE .plainkeep/engine/
+exfat    custody/noexch-dirsync       67    23    0 |    23     67    100 |    29    32  journal disk I/O error x12; HALF FILE notes/x.md (e3b0c442) x5; HALF FILE notes/x.md (f8b7a80e) x4; original OLD_X lost (in no file) x3; HALF FILE not
+exfat    custody/plain                48    11    0 |    11     48    100 |    42    59  journal disk I/O error x15; recover crashed x13; HALF FILE notes/x.md (e3b0c442) x5; HALF FILE notes/x.md (f8b7a80e) x4; HALF FILE .plainkeep/engine/c
+exfat    files/dirsync               369   118    0 |   118    369    100 |    78    44  recover crashed x60; state partial {'mv' x13; plan not in the journal but files changed x3; original bytes of notes/y.md lost x2
+exfat    files/plain                 297    71    0 |    71    297    100 |   114    78  recover crashed x104; state partial {'mv' x5; plan not in the journal but files changed x3; original bytes of notes/y.md lost x2
+exfat    plan/dirsync                177    55    0 |    55    177    100 |    54    29  recover crashed x41; plan not in the journal but files changed x6; row pk_tx1 references notes/report.md, which holds None x4; original bytes of notes
+exfat    plan/plain                  149    38    0 |    38    149    100 |    69    44  recover crashed x59; plan not in the journal but files changed x9; pk_report in ['notes/report.md', 'archive/report-2026.md'] x1
+exfat    segment/full                 60    24    0 |    24     61    100 |    12    28  log dir missing x12
+exfat    segment/nodir                39    12    0 |    12     40    100 |    94    46  log dir missing x14; ACKED segment 7 missing x9; TORN SEGMENT UNDER ITS FINAL NAME 0000000028-0000000030-67dd x9; ACKED segment 4 missing x8; ACKED se
+exfat    segment/nofsync               0     0    0 |     0      1      0 |     1     0  ACKED segment 3 missing x1
+

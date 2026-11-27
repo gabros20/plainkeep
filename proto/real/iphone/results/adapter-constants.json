@@ -1,0 +1,48 @@
+{
+ "urls": [
+  "capacitor://localhost/lib/codemirror/codemirror.js",
+  "capacitor://localhost/lib/codemirror/overlay.js",
+  "capacitor://localhost/lib/codemirror/markdown.js",
+  "capacitor://localhost/lib/codemirror/cm-addons.js",
+  "capacitor://localhost/lib/codemirror/vim.js",
+  "capacitor://localhost/lib/codemirror/meta.min.js",
+  "capacitor://localhost/lib/moment.min.js",
+  "capacitor://localhost/lib/i18next.min.js",
+  "capacitor://localhost/lib/scrypt.js",
+  "capacitor://localhost/lib/turndown.js",
+  "capacitor://localhost/enhance.js",
+  "capacitor://localhost/i18n.js",
+  "capacitor://localhost/app.js"
+ ],
+ "hits": {
+  "pluginMethods": [
+   "app.js: getUri,startWatch,verifyIcloud,readFile,writeFile,appendFile,deleteFile,mkdir,readdir,stat,watchAndStatAll,setTimes,rmdir,rename,copy,open,trash,addListener,stopWatch,checkPerms,requestPermissions,requestPerms,choose"
+  ],
+  "flushWords_codemirror.js": [
+   "synchronize"
+  ],
+  "flushWords_overlay.js": [],
+  "flushWords_markdown.js": [],
+  "flushWords_cm-addons.js": [],
+  "flushWords_vim.js": [],
+  "flushWords_meta.min.js": [],
+  "flushWords_moment.min.js": [],
+  "flushWords_i18next.min.js": [],
+  "flushWords_scrypt.js": [],
+  "flushWords_turndown.js": [],
+  "flushWords_enhance.js": [],
+  "flushWords_i18n.js": [
+   "synchronize"
+  ],
+  "KZ": [
+   "app.js: 5*1024*1024"
+  ],
+  "tve": [
+   "app.js: 1024*1024"
+  ],
+  "flushWords_app.js": [
+   "flush",
+   "synchronize"
+  ]
+ }
+}

@@ -1,0 +1,880 @@
+[
+{
+"k": 1,
+"mode": "exchange",
+"delay": 2.036,
+"typed": true,
+"cmd_s": [
+4.005,
+4.914
+],
+"engine": "applied",
+"engine_why": null,
+"engine_candidate": false,
+"engine_t": [
+2.041,
+2.048
+],
+"path_changes": [
+[
+0.0002,
+[
+515734443,
+20799
+]
+],
+[
+2.0463,
+[
+515731971,
+20815
+]
+],
+[
+28.3109,
+[
+515734528,
+20799
+]
+]
+],
+"modal": {
+"buttons": [
+"Cancel",
+"OK",
+"new tab"
+],
+"text": [
+"File content is changed by external applications. Reload content from disk ? You could undo this operation later via `Edit` \u2192 `Undo`."
+],
+"answered": "Cancel",
+"after": null
+},
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 22,
+"busy": 0
+},
+"final": "editor",
+"v_lost": false,
+"v_lost_from_disk": false,
+"v_hidden": false,
+"v_only_custody": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": true
+},
+{
+"k": 2,
+"mode": "rename-into-custody",
+"delay": 2.519,
+"typed": true,
+"cmd_s": [
+4.002,
+4.918
+],
+"engine": "applied",
+"engine_why": null,
+"engine_candidate": false,
+"engine_t": [
+2.523,
+2.53
+],
+"path_changes": [
+[
+0.0003,
+[
+515734528,
+20799
+]
+],
+[
+2.5267,
+null
+],
+[
+2.5297,
+[
+515734548,
+20815
+]
+]
+],
+"modal": {
+"buttons": [
+"Cancel",
+"OK",
+"new tab"
+],
+"text": [
+"File content is changed by external applications. Reload content from disk ? You could undo this operation later via `Edit` \u2192 `Undo`."
+],
+"answered": "OK",
+"after": null
+},
+"v_at": [],
+"e_at": [
+"path"
+],
+"v_in_buffer": false,
+"e_in_buffer": true,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 22,
+"busy": 0
+},
+"final": "engine",
+"v_lost": true,
+"v_lost_from_disk": true,
+"v_hidden": [],
+"v_only_custody": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": false
+},
+{
+"k": 3,
+"mode": "inplace",
+"delay": 4.159,
+"typed": true,
+"cmd_s": [
+4.003,
+4.313
+],
+"engine": "applied",
+"engine_why": "in-place",
+"engine_candidate": null,
+"engine_t": [
+4.159,
+4.16
+],
+"path_changes": [
+[
+0.0003,
+[
+515734548,
+20799
+]
+],
+[
+4.1605,
+[
+515734548,
+20815
+]
+],
+[
+4.7656,
+[
+515734578,
+20799
+]
+]
+],
+"modal": null,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 22,
+"busy": 0
+},
+"final": "editor",
+"v_lost": false,
+"v_lost_from_disk": false,
+"v_hidden": false,
+"v_only_custody": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": true
+},
+{
+"k": 4,
+"mode": "exchange",
+"delay": 2.095,
+"typed": true,
+"cmd_s": [
+4.009,
+4.901
+],
+"engine": "applied",
+"engine_why": null,
+"engine_candidate": false,
+"engine_t": [
+2.106,
+2.112
+],
+"path_changes": [
+[
+0.0002,
+[
+515734578,
+20799
+]
+],
+[
+2.1103,
+[
+515732423,
+20815
+]
+],
+[
+22.2835,
+[
+515734693,
+20799
+]
+]
+],
+"modal": {
+"buttons": [
+"Cancel",
+"OK",
+"new tab"
+],
+"text": [
+"File content is changed by external applications. Reload content from disk ? You could undo this operation later via `Edit` \u2192 `Undo`."
+],
+"answered": "OK",
+"after": null
+},
+"v_at": [],
+"e_at": [],
+"v_in_buffer": false,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 22,
+"busy": 0
+},
+"final": "b0",
+"v_lost": true,
+"v_lost_from_disk": true,
+"v_hidden": [],
+"v_only_custody": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": true
+},
+{
+"k": 5,
+"mode": "rename-into-custody",
+"delay": 2.285,
+"typed": true,
+"cmd_s": [
+4.004,
+5.034
+],
+"engine": "applied",
+"engine_why": null,
+"engine_candidate": false,
+"engine_t": [
+2.286,
+2.288
+],
+"path_changes": [
+[
+0.0001,
+[
+515734693,
+20799
+]
+],
+[
+2.2871,
+null
+],
+[
+2.2884,
+[
+515734783,
+20815
+]
+],
+[
+7.9708,
+[
+515734883,
+20799
+]
+],
+[
+28.4206,
+[
+515735012,
+20799
+]
+]
+],
+"modal": {
+"buttons": [
+"Cancel",
+"OK",
+"new tab"
+],
+"text": [
+"File content is changed by external applications. Reload content from disk ? You could undo this operation later via `Edit` \u2192 `Undo`."
+],
+"answered": "Cancel",
+"after": null
+},
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 22,
+"busy": 0
+},
+"final": "editor",
+"v_lost": false,
+"v_lost_from_disk": false,
+"v_hidden": false,
+"v_only_custody": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": true
+},
+{
+"k": 6,
+"mode": "inplace",
+"delay": 2.643,
+"typed": true,
+"cmd_s": [
+4.002,
+5.169
+],
+"engine": "applied",
+"engine_why": "in-place",
+"engine_candidate": null,
+"engine_t": [
+2.648,
+2.649
+],
+"path_changes": [
+[
+0.0002,
+[
+515735012,
+20799
+]
+],
+[
+2.6488,
+[
+515735012,
+20815
+]
+],
+[
+8.0514,
+[
+515735123,
+20799
+]
+]
+],
+"modal": {
+"buttons": [
+"Cancel",
+"OK",
+"new tab"
+],
+"text": [
+"File content is changed by external applications. Reload content from disk ? You could undo this operation later via `Edit` \u2192 `Undo`."
+],
+"answered": "OK",
+"after": null
+},
+"v_at": [],
+"e_at": [],
+"v_in_buffer": false,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 22,
+"busy": 0
+},
+"final": "b0",
+"v_lost": true,
+"v_lost_from_disk": true,
+"v_hidden": [],
+"v_only_custody": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": true
+},
+{
+"k": 7,
+"mode": "exchange",
+"delay": 0.831,
+"typed": true,
+"cmd_s": [
+4.001,
+5.057
+],
+"engine": "applied",
+"engine_why": null,
+"engine_candidate": false,
+"engine_t": [
+0.832,
+0.834
+],
+"path_changes": [
+[
+0.0002,
+[
+515735123,
+20799
+]
+],
+[
+0.8336,
+[
+515732808,
+20815
+]
+],
+[
+7.9406,
+[
+515735338,
+20799
+]
+],
+[
+28.4769,
+[
+515735440,
+20799
+]
+]
+],
+"modal": {
+"buttons": [
+"Cancel",
+"OK",
+"new tab"
+],
+"text": [
+"File content is changed by external applications. Reload content from disk ? You could undo this operation later via `Edit` \u2192 `Undo`."
+],
+"answered": "Cancel",
+"after": null
+},
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 22,
+"busy": 0
+},
+"final": "editor",
+"v_lost": false,
+"v_lost_from_disk": false,
+"v_hidden": false,
+"v_only_custody": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": true
+},
+{
+"k": 8,
+"mode": "rename-into-custody",
+"delay": 2.304,
+"typed": true,
+"cmd_s": [
+4.005,
+5.088
+],
+"engine": "applied",
+"engine_why": null,
+"engine_candidate": false,
+"engine_t": [
+2.309,
+2.311
+],
+"path_changes": [
+[
+0.0001,
+[
+515735440,
+20799
+]
+],
+[
+2.3106,
+null
+],
+[
+2.3118,
+[
+515735482,
+20815
+]
+],
+[
+7.9621,
+[
+515735533,
+20799
+]
+]
+],
+"modal": {
+"buttons": [
+"Cancel",
+"OK",
+"new tab"
+],
+"text": [
+"File content is changed by external applications. Reload content from disk ? You could undo this operation later via `Edit` \u2192 `Undo`."
+],
+"answered": "OK",
+"after": null
+},
+"v_at": [],
+"e_at": [],
+"v_in_buffer": false,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 22,
+"busy": 0
+},
+"final": "b0",
+"v_lost": true,
+"v_lost_from_disk": true,
+"v_hidden": [],
+"v_only_custody": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": true
+},
+{
+"k": 9,
+"mode": "inplace",
+"delay": 2.834,
+"typed": true,
+"cmd_s": [
+4.005,
+5.337
+],
+"engine": "applied",
+"engine_why": "in-place",
+"engine_candidate": null,
+"engine_t": [
+2.84,
+2.84
+],
+"path_changes": [
+[
+0.0001,
+[
+515735533,
+20799
+]
+],
+[
+2.8402,
+[
+515735533,
+0
+]
+],
+[
+2.8408,
+[
+515735533,
+20815
+]
+],
+[
+8.2169,
+[
+515735635,
+20799
+]
+],
+[
+28.7223,
+[
+515735702,
+20799
+]
+]
+],
+"modal": {
+"buttons": [
+"Cancel",
+"OK",
+"new tab"
+],
+"text": [
+"File content is changed by external applications. Reload content from disk ? You could undo this operation later via `Edit` \u2192 `Undo`."
+],
+"answered": "Cancel",
+"after": null
+},
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 22,
+"busy": 0
+},
+"final": "editor",
+"v_lost": false,
+"v_lost_from_disk": false,
+"v_hidden": false,
+"v_only_custody": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": true
+},
+{
+"k": 10,
+"mode": "exchange",
+"delay": 3.568,
+"typed": true,
+"cmd_s": [
+4.005,
+4.521
+],
+"engine": "applied",
+"engine_why": null,
+"engine_candidate": false,
+"engine_t": [
+3.574,
+3.577
+],
+"path_changes": [
+[
+0.0002,
+[
+515735702,
+20799
+]
+],
+[
+3.5771,
+[
+515733370,
+20815
+]
+],
+[
+4.693,
+[
+515735772,
+20799
+]
+]
+],
+"modal": null,
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 22,
+"busy": 0
+},
+"final": "editor",
+"v_lost": false,
+"v_lost_from_disk": false,
+"v_hidden": false,
+"v_only_custody": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": true
+},
+{
+"k": 11,
+"mode": "rename-into-custody",
+"delay": 0.424,
+"typed": true,
+"cmd_s": [
+4.005,
+5.093
+],
+"engine": "applied",
+"engine_why": null,
+"engine_candidate": false,
+"engine_t": [
+0.429,
+0.433
+],
+"path_changes": [
+[
+0.0002,
+[
+515735772,
+20799
+]
+],
+[
+0.4314,
+null
+],
+[
+0.4333,
+[
+515735797,
+20815
+]
+],
+[
+7.9821,
+[
+515735862,
+20799
+]
+],
+[
+28.474,
+[
+515735927,
+20799
+]
+]
+],
+"modal": {
+"buttons": [
+"Cancel",
+"OK",
+"new tab"
+],
+"text": [
+"File content is changed by external applications. Reload content from disk ? You could undo this operation later via `Edit` \u2192 `Undo`."
+],
+"answered": "Cancel",
+"after": null
+},
+"v_at": [
+"path"
+],
+"e_at": [],
+"v_in_buffer": true,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 22,
+"busy": 0
+},
+"final": "editor",
+"v_lost": false,
+"v_lost_from_disk": false,
+"v_hidden": false,
+"v_only_custody": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": true
+},
+{
+"k": 12,
+"mode": "inplace",
+"delay": 1.365,
+"typed": true,
+"cmd_s": [
+4.001,
+5.076
+],
+"engine": "applied",
+"engine_why": "in-place",
+"engine_candidate": null,
+"engine_t": [
+1.371,
+1.372
+],
+"path_changes": [
+[
+0.0001,
+[
+515735927,
+20799
+]
+],
+[
+1.3723,
+[
+515735927,
+20815
+]
+],
+[
+7.9626,
+[
+515736018,
+20799
+]
+]
+],
+"modal": {
+"buttons": [
+"Cancel",
+"OK",
+"new tab"
+],
+"text": [
+"File content is changed by external applications. Reload content from disk ? You could undo this operation later via `Edit` \u2192 `Undo`."
+],
+"answered": "OK",
+"after": null
+},
+"v_at": [],
+"e_at": [],
+"v_in_buffer": false,
+"e_in_buffer": false,
+"candidate_flagged": false,
+"sweep": {
+"released": 0,
+"candidates": 0,
+"held": 22,
+"busy": 0
+},
+"final": "b0",
+"v_lost": true,
+"v_lost_from_disk": true,
+"v_hidden": [],
+"v_only_custody": false,
+"v_custody_unflagged": false,
+"e_applied_but_gone": true
+}
+]

@@ -1,0 +1,49 @@
+{
+ "fs": "ext4",
+ "caps": {
+  "exchange": true,
+  "excl": true,
+  "link": true
+ },
+ "mixed/exchange": {
+  "points": 33,
+  "failures": 0,
+  "first": []
+ },
+ "mixed/noexchange": {
+  "points": 35,
+  "failures": 0,
+  "first": []
+ },
+ "files/exchange": {
+  "points": 60,
+  "failures": 0,
+  "first": []
+ },
+ "files/noexchange": {
+  "points": 72,
+  "failures": 0,
+  "first": []
+ },
+ "inbox/exchange": {
+  "points": 11,
+  "failures": 0,
+  "first": []
+ },
+ "mutant/payload-after-journal": {
+  "points": 33,
+  "failures": 3,
+  "detected": true
+ },
+ "mutant/outbox-outside-txn": {
+  "points": 33,
+  "failures": 1,
+  "detected": true
+ },
+ "mutant/move-no-target-check": {
+  "points": 33,
+  "failures": 4,
+  "detected": true
+ },
+ "secs": 130
+}

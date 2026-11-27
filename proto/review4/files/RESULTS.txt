@@ -1,0 +1,245 @@
+R20 · Close PKF Files as a standard — test round 4, area files/
+Run 2026-11-27 on macOS (APFS), Python 3.12.0 (unicodedata 15.0.0 = the pinned table), PyYAML 6.0.3 (a
+YAML 1.1 reader, used only as evidence), markdown-it-py 3.0.0 (already installed; used ONLY by
+implementation A, a port of markdown-it 13.0.1 = CommonMark 0.30). Everything else is stdlib.
+
+Files (all in proto/review4/files/)
+  GRAMMAR.md            the closed text: header PEG + error precedence (H), lexical canonical form (C), names (N),
+                        AST link extraction and resolver (L), adoption and globs (A), result shapes (R)
+  header_a.py links_a.py  implementation A: hand-written line scanner; markdown-it AST + PKF inline rules
+  header_b.py links_b.py  implementation B: written by a separate agent from GRAMMAR.md alone (it never saw A);
+                        regex-free, table-driven header machine; its own CommonMark block+inline scanner
+  adopt.py              globs, discovery without following links, enrollment state machine, observe-only index
+  kit/                  Files conformance kit: vectors/*.json (expected outputs as data), reader.py (standalone
+                        minimal reader, stdlib + casefold_pinned.json), run_kit.py, make_vectors.py
+  gen_headers.py gen_links.py diff_headers.py diff_links.py   seeded corpora and the differential runners
+  repro.py              reproductions on copied 0.7 code; legacy/ holds the COPIES (codec07.py = proto/kernel/codec.py,
+                        gen_cases.py = proto/rust/diff/gen_cases.py with only its import changed, the 0.4 and Rust
+                        vectors, names.py, casefold_pinned.json, names_vectors.json)
+  test_repro.py test_adopt.py test_editors.py test_differential.py test_kit.py   run: python3 -B run_all.py
+  (all five pass; each runs alone as python3 -B test_*.py)
+
+=====================================================================================================
+1. REPRODUCTIONS (copied 0.7 code; `python3 -B repro.py`)
+=====================================================================================================
+(a) Header cases on which two careful readers of PKF 0.7 §6 disagree. 0.7 codec vs R20 (and the §6 text):
+  key: [a, "[[b|c]]"] # comment      0.7 codec: error "unclosed list" (comments stripped only from scalars);
+                                      YAML/R20: [a, "[[b|c]]"]
+  key: "a"# c                         0.7: accepted as "a"; YAML: error; R20: text-after-quoted
+  rel: [[[a]], [[b]]]                 0.7: "nested structure"; §6.1 table says [[...]] is a scalar and lists
+                                      hold scalars; R20: ["[[a]]", "[[b]]"]
+  key:<NBSP>x                         0.7: "\u00a0x"; YAML: one plain scalar (error); R20: bad-key-line
+  key: x<NBSP>                        0.7 canonical writes it bare; a JS String.trim() reader reads "x"
+  body ending in a lone CR            0.7 canonical form is NOT a fixed point (CR + added LF = CRLF, which
+                                      the next pass turns into LF): reproduced; 1,991 docs of the old corpus
+  header-only file without final LF   0.7 codec accepts; "between two lines that are exactly ---" is silent
+  whitespace-only body lines          0.7 keeps "  \n\t\n" before text and a "   " body; CommonMark calls them
+                                      blank lines: different hashes (1,871 docs of the old corpus)
+  key: a: b                           §6.1 table: "anything else ... a string"; 0.7 codec: error
+  key:value                           0.7: "value"; YAML: error
+  tags:\n- a                          PyYAML's default output; 0.7: bad key line; YAML: [a]
+  [a, b,]                             YAML 1.2: [a, b]; 0.7: empty list item
+  [a #c, b]                           0.7: [a, b]; YAML: error
+  tags: # c\n  - a                    YAML: [a]; 0.7: the string "# c", then a stray line error
+  key: #c                             YAML: null; 0.7: the string "#c"
+  key: "a<TAB>b"                      JSON forbids a raw TAB, YAML allows it; 0.7 rejects
+  key: -   /   key: ]x                YAML: error; 0.7: strings
+  value<TAB># c                       0.7 strips comments only after a SPACE, although §6.1 says whitespace is
+                                      SP and TAB: 286 docs of the old corpus read "x\t# c" as the string
+(b) YAML 1.1 vs 1.2 typing (PyYAML for 1.1, the YAML 1.2.2 core-schema regexes for 1.2):
+  differ: yes/No/on/OFF (bool|str), 1e3 and .5e3 (str|float), 1_000, 0b101, +0x1F, 0x_1F, 1:20 (int|str),
+  0o17 (str|int), 017 (octal 15|decimal 17), 2026-11-25 (date|str), = and << (1.1 constructor ERROR|str),
+  x<U+2028>y and x<U+0085>y (1.1 line break -> scanner ERROR|str).
+  0.7's "would a YAML 1.1 or 1.2 reader type it" rule writes BARE: 1_000, 0b101, +0x1F, 0x_1F, =, <<,
+  x<U+2028>y, x<U+0085>y (all misread or fatal in YAML 1.1). Random sweep of 50,000 strings: 0.7's rule
+  produced 992 YAML-1.1 misreads and 599 YAML-1.1 load errors.
+(c) Link cases where 0.7 §9 gives no single answer:
+  [t](my note.md)        a regex reader of the §9.3 table: a link; CommonMark: not a link
+  [t](my%20note.md)      no decoding rule: literal "my%20note.md" or "my note.md"
+  [[C# tips]]            0.7 tokeniser: target "C", heading " tips"; a file with # needs [t](C%23%20tips.md)
+  [[50%25 off]]          decoded or not
+  [t](../../x.md)        RFC 3986/urljoin clamps at the root -> "x.md"; nothing says "refuse"
+  [t][r] + [r]: x.md     §9.3 lists inline forms only: a reference link is not in the graph
+  [[a\|label]]           0.7 tokeniser: target "a\" (missing)
+  [[a]](b.md)            plain CommonMark: "[" + link 'a' to b.md + "]"
+  [ı][] + [I]: x.md      CommonMark says "Unicode case fold" (no match); markdown-it and commonmark.js use
+                         toLowerCase().toUpperCase() (match)
+  [[api/index]]          the 0.7 prototype resolves exact path first, then a unique suffix: it resolves to
+                         docs/api/index, and SILENTLY RETARGETS to api/index when that file appears
+(d) The checked-in 0.3/0.4 differential corpus (copied gen_cases.py, seed 42, 40,000 docs) against R20:
+  20,216 both reject; 5,973 identical canonical bytes;
+  6,066 accept/reject differences (largest: 1,307 bad-key-line [key:value, NBSP after colon],
+    1,181 comment-in-flow-list, 873 old "unclosed list" now accepted [comment after a list],
+    710 old "nested in list" now accepted [bare wikilinks], 585 stray-line, 499 text-after-quoted,
+    431 not-flat-scalar, 291 trailing comma now accepted);
+  406 same document, different VALUES (286 comment after a TAB, 68 comment-only value, 48 bare wikilink lists, 4 other);
+  7,339 same values, different canonical bytes (3,477 quoting only, 1,991 lone CR, 1,871 whitespace-only lines);
+  2,041 identical content with a different REVISION: 0.4 ASCII-lowercased the slug, R21/R20 hash it as written (NFC).
+  The 34 + 10 checked-in vectors: 5 change, all canonical quoting (NBSP/BOM at a value's edge, ".ınf");
+  none changes accept/reject.
+(e) Two library findings, not in the brief:
+  - markdown-it-py 3.0.0 (markdown-it 13.0.1): `[a`b] x `z`` renders with NO code span; CommonMark gives
+    `[a<code>b] x </code>z``. The backtick "nothing after here" cache is set during a failed speculative
+    link-label scan and then applied to an earlier opener. Found by the A/B differential (28 documents);
+    A works around it by clearing the cache per call. A reader that "just uses a CommonMark library" can
+    miss or invent links.
+  - `import markdown_it.rules_inline.link as m` binds the FUNCTION `link`, not the module; A's first
+    label-folding patch silently did nothing (fixed via sys.modules).
+
+=====================================================================================================
+2. RULES DECIDED that the staged R20 decision did not specify (GRAMMAR.md D-numbers)
+=====================================================================================================
+Header
+  H2   closed error set (18 codes) and precedence: encoding > no-header > unclosed-header > lines in file
+       order; within a line control-char > classification > duplicate-key > value scanned left to right
+  D2   the closer may be the last, unterminated line; "---\r" at EOF is not a closer; the opener needs LF
+  D3   block items may be zero-indented or tab-indented, mixed; "-" must be followed by SP/TAB/end
+  D4   "key:" must be followed by SP, TAB or end ("key:value", "key :" are bad-key-line)
+  D5   "[[a]]" alone is the string; bare wikilinks are allowed as flow-list items; "[[a, b]]" stays nested-list
+  D6   a raw TAB is allowed in double quotes; escapes = JSON + "\/"; pairs combine; a high escape not
+       followed by a low one is lone-surrogate even if what follows is malformed (B: G-H2)
+  D7   plain scalars may not start with { } [ ] , & * ! | > % @ ` (and # in a flow item, A2), may not be
+       "-", "?", ":" or start with one + WS, may not contain ": " or end in ":" (YAML's nested map)
+  D8   one trailing comma is allowed; "[,]" and "[a,,b]" are empty-list-item
+  D9   flow lists are single-line; a WS-preceded # inside one is comment-in-flow-list; # after a TAB is a
+       comment everywhere; a comment-only value is null and may open a block list
+  PEG  ordered choice, no backtracking: 'task'' is unterminated (the kit reader's regex got it wrong)
+Canonical form
+  D10  BARE(s) is purely lexical: no control/C1/U+2028/U+2029/U+FEFF/U+FFFE/U+FFFF; no EDGE space at either end
+       (SP, TAB, NBSP, U+1680, U+180E, U+2000-200A, U+202F, U+205F, U+3000); DATE/DATETIME bare; else no
+       : # [ ] { } , & * ! | > ' " % @ `, first char not 0-9 - ? + . ~, and ASCII-lowercase not in
+       {true false yes no on off y n null = <<}. Those QCHARS are \u-escaped inside quotes.
+       Cost: strings starting with a digit ("2nd", "3d-print") are now quoted.
+  D11  body: CRLF and lone CR -> LF (A1); blank = empty or SP/TAB only; blank lines removed at both ends
+  D12  revision = SHA-256(NFC(slug as written) + LF + content hash) (R21)
+  D13  external id = pk_ + base32(SHA-256("pkf-external-id/1" 0 vault 0 claim))[:20]. Team decision (with
+       tables4), replacing this round's earlier "smallest pair" default: the connector NAMES the claim at
+       ingestion and there is no default. Order (record_id, as tables8.py): explicit id > named claim >
+       external_ids without a claim = claim-required > a fresh id. Refusals: bad-vault-id (empty vault id or
+       NUL; checked first), bad-external-id (system not 1-64 ASCII [A-Za-z0-9.+_-] starting with a letter or
+       digit, empty id, id over 1,024 UTF-8 bytes, NUL), claim-not-in-external-ids. System ASCII-lowercased,
+       id byte-exact (an NFD id is a different id). kit/vectors/external_id.json = tables4's 13 id vectors
+       imported unchanged ("id") + 20 ingestion vectors ("ingest", 12 refusals); the id-producing ones
+       also match tables4's pkf8.external_id. revision_vectors.json is tables4's file, copied.
+Names and links
+  D14  name_key = NFC(fold15(NFD(s))); scopes compared by path key (A4)
+  D15  WIKILINK T excludes [ ] ` CR LF; tried before link/image; "\[" escapes it; a wikilink may sit inside
+       link text; [[a]](b.md) is a wikilink + text
+  D16  reference labels: trim/collapse SP TAB LF, then the pinned full fold, no normalisation
+  D17  [[a\|b]]: a "\" before the first | is dropped (table cells)
+  D18  wikilink text is never percent-decoded, unescaped or entity-decoded
+  new  wikilink forms: [[/full/path]] root-anchored (the unshadowable form), [[./x]] [[../x]] source-relative
+  D19  no precedence between a full-path and a suffix-path match: several -> ambiguous, never a retarget
+  D20  no alias precedence: a live slug and another record's alias with one key -> ambiguous
+  D21  an empty destination is consumed but is not an occurrence (G-L20)
+  D22  scheme = ALPHA (ALPHA DIGIT + . -)* ":" or "//" -> external ("C:/x" is external)
+  D23  split at "/" first, then percent-decode each segment; %2F is never a separator; bad UTF-8 ->
+       bad-encoding; a lone "%" stays literal
+  D24  ".." above the vault root is refused (outside-vault), never clamped; "a//b" bad-path; "dir/" not-a-file
+  --   R = path; also R+".md" when R has no .md; both match -> ambiguous; aliases never match Markdown paths
+  --   query-ignored, spelling-differs (vs the path as written, G-L11), unmanaged-target, not-enrolled
+  --   fragments: ^id exact; heading paths as a subsequence of the ancestor chain; non-.md targets not-checked
+  D25  discovery never follows symlinks, reparse points or other volumes; they are inventory entries that
+       resolve to missing symlink / other-volume
+  D30  a bare link from a folder-scoped source looks in its own scope first (an adopted wiki's own [[x]]
+       links resolve; nothing created elsewhere can take them)
+  A3   a package main file's registry name is the folder name: [[book-a]] by name, [[book-a/MAIN]] by path
+  D33  only files ending in ".md" (lowercase) are records; ".MD" files are opaque assets; in link text a
+       final .md is removed ASCII case-insensitively, and only when something remains
+Adoption
+  D26  globs: * ? ** on name keys, a pattern also covers the subtree of a folder it matches; more leading
+       literal components wins; tie -> unmanaged; collection, types/, plainkeep/, dot paths, Home.md are
+       never adopted or unmanaged; a .md outside everything is "stray" (reported, treated as unmanaged)
+  D27  discovered (indexed as unenrolled, linkable, read-only) -> preview (pure; token = SHA-256 of bytes)
+       -> enroll(token) is the only id-writing act; stale token -> stale-preview
+  D28  enrollment keeps an id already in the header when it is free; a taken id needs new_id=true
+  D29  contract paths may use {p} only when p is listed in "stable:"
+  D31  adopted Markdown with no header reads as empty header + whole body; a file starting with "---" must
+       parse (unparseable is refused, never guessed)
+  D32  a header value written as a Markdown link is not a relation; observation reports header-markdown-link
+B's 31 SPEC GAPS (G-H1..10, G-L1..21, docstrings of header_b.py/links_b.py) were all accepted and folded in.
+
+=====================================================================================================
+3. DIFFERENTIAL RESULTS
+=====================================================================================================
+Headers (parse result incl. error code and line, value model, raw body, canonical bytes, content hash, and
+for accepted docs: canonical re-parses to the same model and is a fixed point, on A and on B):
+  first run, 10,000 docs: 247 disagreements -> 236 non-idempotent canonical forms (lone CR, A1) and 11
+  "#" in flow items (A2). After the amendments, seeds 20, 1, 2, 3 x 60,000 docs:
+  240,000 documents, 101,637 accepted, 138,363 rejected (all 18 error codes hit), 0 disagreements.
+  Kit reader (third implementation) vs A: 30,000 docs, 0 disagreements (in test_differential.py).
+Links (every occurrence: kind, text, status, target, id, candidates, reason, warnings, fragment, order):
+  first run 3,000 cases: 144 disagreements -> A3 (package names), A4 (scope by key), A5 (warning on
+  ambiguous) and a markdown-it HTML-block artefact in the generator; then 28 -> the markdown-it backtick bug.
+  Final, seeds 7, 1, 2, 3: 40,000 document cases with 176,281 occurrences + 48,000 destination cases =
+  224,281 link cases, 0 disagreements (all 9 missing reasons, 5 statuses, every warning and fragment
+  status occur). Kit reader vs A: 8,000 destination cases, 0 disagreements.
+Harness check: injected bugs are caught (a quoting word removed, a case-sensitive .md strip, stock
+markdown-it without the PKF rules). The .md one first went UNDETECTED: the generator never wrote ".MD";
+fixed in gen_links.py.
+Conformance kit (kit/vectors): 678 header vectors (all 18 error codes), 400 destination-level and 169
+document-level link vectors, 48 glob vectors, external_id.json (tables4's 13 id vectors + 20 ingestion
+vectors incl. claim-required) and tables4's 12 revision vectors (test_kit.py checks both against
+proto/review4/tables). The revision vectors match A, B and the kit reader. kit/reader.py passes all
+1,171 it covers (no Markdown parser: the 169 document vectors are skipped); A passes 1,340/1,340;
+B passes 1,292/1,292 (it has no globs: 48 skipped). make_vectors.py requires A == B on every ingestion
+vector, refusals included.
+
+"Safe to edit anywhere" (test_editors.py, 13 tests, all pass) on a vault with managed, folder-scoped and
+enrolled adopted records, after simulated Foam generated definitions, iA Writer smart punctuation and
+library-absolute/relative paths, Typora links with spaces and slug anchors, formatter/Ulysses reference
+conversion, Zettlr/Obsidian header rewrites (dropping comments, block lists, 12.50 -> 12.5, quotes), id
+removal, broken header, a saved copy, a move out of scope and a delete:
+  observe() wrote 0 vault bytes; no id disappeared without a diagnostic (id-lost, unparseable, absent,
+  duplicate-id, moved, stray-markdown, header-markdown-link); no id was minted; link-style rewrites kept
+  every link on the same target id; a presentation-only header rewrite kept the content hash.
+  Observed: Foam's generated definitions turn plain "[Page One]" text into a real link (CommonMark), and
+  smart quotes break [[it's here]] into an explicit missing link (the target is untouched).
+test_adopt.py (13 tests): preview never changes bytes or mtimes; enroll is the only writer; symlinked files
+and folders (pointing outside the vault) are not followed and resolve to missing symlink; CRLF headers keep
+CRLF; glob precedence is order-independent.
+
+=====================================================================================================
+4. AMENDMENTS (where R20 as written failed or needed changing)
+=====================================================================================================
+A1  C4 must turn a lone CR into LF too: 0.7's "lone CR stays" makes the canonical form non-idempotent.
+A2  A flow-list item starting with # is not-flat-scalar (the first draft read the string "#a").
+A3  The registry needs a name distinct from the path for package main files (0.7 §8.4: slug = folder name,
+    file = MAIN.md); inventory entries carry "name".
+A4  Folder scopes must be compared by path key, not as written.
+A5  shadows-folder-scoped belongs only on a resolved link, never on an ambiguous one.
+A6  spelling-differs must compare with the path as written; the draft's "R, NFC" could never see an
+    NFC difference (B's G-L11).
+A7  "Use CommonMark 0.31.2" is not enough to close link extraction: label folding is ambiguous in practice
+    (ı/I) and the most used library has a code-span bug; the kit must carry document-level extraction
+    vectors (it does), and the label fold must be pinned (D16).
+A8  R20's "adoption as a state" needs D31 (headerless adopted files) and D30 (own-scope bare links):
+    without them every legacy wiki note is a header error and every link inside it is needs-path.
+A9  R20's "explicit stable-path fields" is a contract key: "stable: [p]" (D29).
+A10 R15's "shortest form that stays unambiguous" interacts with suffix paths: under D19 a new file makes a
+    suffix link ambiguous instead of retargeting it (the 0.7 prototype retargets); [[/full/path]] is the
+    form that cannot be shadowed.
+
+=====================================================================================================
+5. UNTESTED
+=====================================================================================================
+- No real editor ran (Foam, iA Writer, Typora, Zettlr, Ulysses): behaviours are simulated from their docs.
+- Obsidian: whether it resolves [[/full/path]], [[./x]], [[../x]], [[a\|b]] outside tables, [[book-a]] for a
+  package and the own-scope rule (D30) as R20 does. Needs the real-app oracle (R24 area).
+- CommonMark coverage: the corpora have no lists, block quotes, setext headings, thematic breaks, HTML
+  blocks, tables, nested links ([a [b](c)](d)), multi-line definitions, or wikilinks in image alt text.
+  markdown-it-py implements CommonMark 0.30, not 0.31.2.
+- B was written by a separate agent of the same model family from GRAMMAR.md only; independent code, not
+  an independent mind. The kit reader was written by the same author as A.
+- other-volume discovery on a real mount, Windows reparse points, HFS+ NFD names: not exercised
+  (synthetic inventory entries only). Symlinks were tested on APFS.
+- name_key uses the runtime's NFC/NFD (15.0 here = the pin); file names with code points unassigned in
+  15.0 could normalise differently on a newer runtime. Slugs are protected by §9.1; adopted file names
+  and assets are not.
+- Part I shrinking (Canvas merge, .base/Excalidraw rewriting, review attestations to profiles) is a spec
+  edit; here Files readers treat .canvas/.base/.excalidraw files as opaque assets.
+- Performance, the row form (R21), and rename rendering (R15) were out of scope.
+
+Cleanup: temporary vaults were created only under /tmp/pk-review4-files-*. All 165 were removed with the
+shell's `rm` (aliased to trash) after the last run; running the tests again recreates them (test_adopt,
+test_editors), and they need the same `rm /tmp/pk-review4-files*` afterwards. No __pycache__ was written.

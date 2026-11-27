@@ -1,0 +1,322 @@
+REAL iCLOUD DRIVE BEHAVIOUR — plainkeep PKF 0.8 / Core r8
+==========================================================
+Machine: macOS 27.2.1 (26B131), APFS Data volume (dev 16777232), iCloud Drive on, "Optimise Mac
+Storage" on (com.apple.bird optimize-storage = 1). Python 3.12 (/usr/local/bin/python3) with PyObjC
+12.1 already installed (Foundation only; FSEvents bindings absent, so FSEvents is used through ctypes).
+Test folder (the only place written): ~/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127/
+Date: 2026-11-27, 20:00–20:50 local.
+
+How upload/server state was established (not assumed):
+  - per-item NSURL resource keys (IsUbiquitousItem, IsUploaded, IsUploading, IsExcludedFromSync,
+    HasUnresolvedConflicts, DownloadingStatus), polled at 50–250 ms;
+  - END TO END: evict the local bytes (NSFileManager evictUbiquitousItemAtURL — `brctl evict` no longer
+    exists on macOS 27) and read back, which materialises the SERVER copy;
+  - fileproviderd's own job log (`log show`, subsystem com.apple.FileProvider): create-item /
+    update-item / delete-item / populate-conflicts per item, matched by the APFS document id
+    (getattrlist ATTR_CMN_DOCUMENT_ID with FSOPT_ATTR_CMN_EXTENDED) or by short names. Only lines about
+    test items were kept (names <= 5 chars are logged in clear; longer ones as first+{n}+last char).
+  - `brctl status com.apple.CloudDocs`, filtered to the test folder: always 0 pending lines once settled.
+
+Scripts (run with python3 -B from this folder): common.py, fsev.py, t1_caps.py, t1b_exchange.py,
+t2_exclusion.py, t2b_race.py (+ t2b_log.sh), t3_dataless.py, t3b_materialise.py, t4_sqlite.py,
+t5_location.py, t6_conflict.py, t6b_resolve.py, t6c_selfconflict.py, t7_watch.py, t7_deletes.py,
+t7b_delete_delay.py, t7c_mdquery.py. Raw results: raw_*.json / raw_*.txt / raw_t7_watch.jsonl.
+
+
+1. VOLUME CAPABILITIES INSIDE AN iCLOUD FOLDER
+----------------------------------------------
+F1.1 Every file in the domain carries UF_TRACKED (st_flags 0x40): fileproviderd tracks items by APFS
+     DOCUMENT ID, not by inode or path.                                   [raw_t1_caps.json, provider log]
+F1.2 renamex_np RENAME_SWAP works. Uploads after an exchange are correct:
+       in-vault swap of two uploaded files          4/4 + 1/1 correct (evict + read back = swapped bytes)
+       r8 replace with the held file OUTSIDE the vault (/tmp, same APFS volume), swapped in
+                                                    4/4 correct (server copy = new bytes)
+     The provider log shows the outside swap as `update-item` of the SAME docID with diffs:content —
+     not delete + create — because the APFS document id follows the path through a swap. So a custody
+     exchange is an ordinary content update to iCloud and to every other device.  [raw_t1b_exchange.json]
+     The old bytes, now held outside the domain, lose UF_TRACKED (flags 0x0).
+F1.3 Upload state LAGS a swap: IsUploaded stays true for 10–260 ms after the exchange, then
+     Uploading for 2.2–4.1 s, then Uploaded. Eviction right after a swap failed once ("couldn't be
+     saved") and succeeded later.                                         [raw_t1b_exchange.json watch]
+F1.4 RENAME_EXCL onto a free name: works. Onto a taken name: EEXIST, both files kept.
+F1.5 link(): succeeds locally (nlink 2, both names report Uploaded), but the iCloud plug-in then
+     REFUSES to evict either name ("The plug-in returned an error"). Server-side meaning of a hard link
+     is not observable from one Mac.                                     [raw_t1c_hardlink.json]
+F1.6 clonefile(): works; the clone uploaded in 3.1 s. The provider itself clones files to snapshot
+     them for upload (FSEvents ItemCloned on every write, ~0.5 s after it).
+F1.7 O_EXCL: works (second O_EXCL -> EEXIST).
+F1.8 ctime changes on a same-size write with mtime restored (as on plain APFS). NEW: ctime also changes
+     on EVICTION (9 of 10) and on MATERIALISATION (10 of 10); size and inode never change; mtime is
+     rewritten on materialisation to double precision (…719.126201242 -> …719.126201152, a ~100 ns
+     loss), so a file that comes back from the server never has its original mtime_ns.
+                                                                          [raw_t3b_materialise.json]
+F1.9 inode and NSURLFileResourceIdentifier stable across write, upload, eviction, materialisation.
+
+2. DOT-FOLDERS AND EXCLUSION
+----------------------------
+F2.1 `.plainkeep/` IS uploaded: its file was Uploaded after 6.3 s, evictable, i.e. on the server.
+F2.2 Exclusions that work when in place BEFORE the first upload (each verified: IsUbiquitousItem false,
+     IsExcludedFromSync true, eviction impossible, no create-item reached the server):
+       `<name>.nosync` folder and `<name>.nosync` file   (the provider's create-item fails with
+                                                         NSFileProviderError -2010 excludedFromSync;
+                                                         the folder gets xattr com.apple.fileprovider.dir#N)
+       xattr com.apple.fileprovider.ignore#P = 1 set right after mkdir    10/10, no create-item logged
+       folder made outside the domain with the xattr, renamed in           3/3, no create-item logged
+       NSURL setResourceValue IsExcludedFromSyncKey = true -> writes the same ignore#P xattr
+                                                                          [raw_t2_exclusion.json, raw_t2b_*]
+F2.3 LATE exclusion is a DELETE ON EVERY OTHER DEVICE. A folder already uploaded, then excluded by the
+     xattr, by the NSURL key, or by renaming it to `.nosync`: 3/3 produced a server
+     `delete-item(fileID(..)) why:itemIgnored` within ~1 s; the local copy stays. Locally this shows
+     only as FSEvents ItemXattrMod (or a rename).                         [provider log, raw_t7_deletes.json]
+
+3. DATALESS PLACEHOLDERS
+------------------------
+F3.1 Evicted file: st_flags 0x40000060 (SF_DATALESS | UF_COMPRESSED | UF_TRACKED), st_blocks 0,
+     st_size kept, inode kept, mtime kept, ctime changed. NSURL DownloadingStatus = NotDownloaded.
+F3.2 NOT materialising (all 5 x 2 files, plus a folder of 3): os.stat, os.lstat, os.path.exists /
+     isfile (True), os.scandir + DirEntry.stat (entries listed, dataless visible in st_flags), os.walk,
+     open() without read, listing xattrs. A scanner using scandir/stat never sees a dataless file as
+     missing.                                                            [raw_t3_dataless.json]
+F3.3 Reading: with no I/O policy call (what every tool does) a read MATERIALISES: 629–1,029 ms,
+     median ~965 ms, the same for 160 B and 1 MiB (latency-bound). With
+     setiopolicy_np(IOPOL_TYPE_VFS_MATERIALIZE_DATALESS_FILES, PROCESS, OFF) the read fails in 0.1 ms
+     with EDEADLK and nothing is fetched. Surprise: explicitly setting the policy to DEFAULT (0) also
+     gave EDEADLK in this unentitled process; only "no call" or ON (2) materialised.
+F3.4 Evicting a FOLDER evicted its children; the folder itself stayed non-dataless (flags 0 after
+     30 s) and its listing stayed complete. A dataless directory was not produced.
+F3.5 Consequence for Core r8 §4.7: the inventory signature (size, mtime_ns, ctime_ns, inode) changes
+     on every eviction and materialisation, and "hash on any difference" then either downloads the
+     file (~1 s each, serial: 70,000 files ≈ 19 h and the whole vault re-downloaded, undoing Optimise
+     Storage) or fails with EDEADLK.
+
+4. SQLITE IN AN iCLOUD FOLDER                                          [raw_t4_sqlite.json, raw_t4_provider_jobs.txt]
+-----------------------------
+WAL (autocheckpoint off, 98 commits at 5/s for 20 s):
+F4.1 main, -wal AND -shm were each uploaded as separate documents (three create-item jobs). The -shm
+     (a shared-memory index meaningless on another machine) is uploaded like any file.
+F4.2 -wal uploaded as snapshots taken while it was being appended: the server got 12,392 B, then
+     119,512 B (one upload attempt errored because the file changed under it and was redone); the local
+     -wal reached 515,032 B and that state never reached the server before the close checkpoint. Main
+     was uploaded at 4,096 B (schema only) while frames sat in -wal; after close, 61,440 B.
+F4.3 Eviction of a database held open: refused ("couldn't be locked" for main, "couldn't be saved" for
+     -wal/-shm). Integrity and all 98 rows fine locally; after close, evict + reopen: 98 rows, ok.
+Rollback journal (DELETE mode, cache_size 8 so a 400-row UPDATE spilled into main before COMMIT, the
+transaction held open 20 s):
+F4.4 the hot -journal (192,024 B) was UPLOADED to the server at +7.4 s while the transaction was open;
+     the main file, already modified on disk, was not uploaded until after COMMIT. Server sequence:
+     {old main + hot journal} 21 s -> journal delete-item -> {old main} 8 s -> {new main}.
+F4.5 There is no grouping: each sidecar is its own document, uploaded on the provider's schedule. In
+     this run the order happened to be safe; nothing guarantees it. A peer holding the new main and a
+     not-yet-deleted hot journal would roll back a committed transaction; a peer with main + a
+     mid-append -wal snapshot sees an older state; two writers get per-file conflicts on binary files.
+     This confirms PKF §3.2's reason for keeping live databases out of replicated folders.
+
+5. DEVICE-STATE LOCATION ON THIS MAC                                   [raw_t5_location.json]
+------------------------------------
+F5.1 Is /Users/tamas/Documents/Personal/Projects/plainkeep under iCloud "Desktop & Documents"? NO.
+     Evidence (folder metadata only, nothing listed):
+       defaults com.apple.finder FXICloudDriveDesktop = 0, FXICloudDriveDocuments = 0
+         (FXICloudDriveEnabled = 1: iCloud Drive itself is on)
+       ~/Documents, ~/Desktop and the repo: NSURLIsUbiquitousItemKey nil (the test folder: true),
+         st_flags 0, no com.apple.file-provider* xattr, realpath = itself, same volume
+       ~/Library/Mobile Documents/com~apple~CloudDocs/Documents and …/Desktop do not exist
+F5.2 What the r8 detector (proto/review4/tables/carrier.py) concludes: placement OUTSIDE, because
+     "icloud-desktop-and-documents?" is undecidable by name (excludes_plainkeep None); git is also
+     found and excludes .plainkeep/ (check-ignore exit 0). With the system asked, the only carrier is
+     git and the correct placement is INSIDE. For the iCloud test folder it concludes OUTSIDE
+     (icloud-drive) — correct, see F2.1.
+     Not verifiable here: the positive case (Desktop & Documents ON) — that needs a settings change.
+
+6. CONFLICTS
+------------
+F6.1 A REAL iCloud conflict from ONE Mac: rewriting t6/pic.png (a 449-byte synthetic PNG) and
+     t6/note.md every 0.5 s, after 189 s (348 rewrites) pic.png got a conflict: provider job
+     `populate-conflicts … newLosers:[…]`, NSURLUbiquitousItemHasUnresolvedConflictsKey = true, one
+     NSFileVersion loser saved by this Mac ("macbook (2)"), stored in
+     /System/Volumes/Data/.DocumentRevisions-V100/PerUID/501/…/com.apple.ubiquity/. All versions in the
+     log were 447–449 B, i.e. Mac-made; no phone edit took part.     [raw_t6_conflict.json, provider log]
+F6.2 NO FILE APPEARS. The folder listing stayed {note.md, pic.png}; no "pic 2.png". The only local
+     signals: the NSURL conflicts key and an FSEvents ItemXattrMod on the file. Resolving needs
+     NSFileVersion (setResolved + removeOtherVersions): done, key back to false.   [raw_t6b_resolve.json]
+F6.3 note.md (same loop) did not conflict. Markdown-only self-conflict trial: see F6.5.
+F6.4 Not produced: a two-device content conflict and an iCloud "name 2.ext" duplicate (which comes
+     from a NAME collision between devices, not from a content conflict). A one-line phone action was
+     offered via main; it was not needed for F6.1. What the person then did is in F6.6.
+F6.5 Markdown-only trial (t6c): 3 files rewritten every 0.3 s for 5 min (892 rounds, 2,676 writes):
+     0 conflicts, 0 versions. Self-conflicts are therefore possible but rare (1 of 5 rapidly
+     rewritten files in all trials); the rule must still handle them because no file signals them.
+                                                                          [raw_t6c_selfconflict_0.3.json]
+
+F6.6 PERSON'S ACTIONS (recorded after the fact from the provider log, which persisted after
+     cleanup)                                                        [raw_t6t7_phone_actions_log.txt]
+     Markup on t6/pic.png, 20:32:39: pic.png 449 -> 1,764 B, diffs content|mtime|quarantine. This was
+       11 min after the Mac's writer stopped (20:21:09 + 90 s), so it was a plain edit: no
+       populate-conflicts job afterwards (0), no conflict flag. A two-device CONFLICT was still not
+       produced.
+     CONFIRMED LOCAL: the user confirmed the Markup was done on this Mac, not the phone. This matches
+     the log: first an `FS snapshot mutation` (disk side), then `FS1 fetch-content` (bytes read from
+     the local disk), then `update-item` to the provider (upload), with no FP-side fetch-content and a
+     quarantine xattr added. Reading the job direction this way is therefore consistent for local edits.
+     Delete of t7/remote/del-me.md, 20:33:07: CONFIRMED LOCAL. The user confirmed it was deleted in
+     Finder on this Mac, which matches the log direction above (F7.6).
+
+7. DELETION EVIDENCE (for a carrier adapter)
+--------------------------------------------
+FSEvents (file events, extended data with inode), one event set per action:  [raw_t7_deletes.json]
+F7.1 unlink by a tool            ItemRemoved|ItemIsFile (+OwnEvent only for the watcher's own process)
+     move out of the vault       ONE ItemRenamed at the old path, no partner (same as a rename whose
+                                 other half is outside the watched root)
+     rename inside the vault     TWO ItemRenamed with the SAME inode (pairable)
+     eviction                    ItemModified|ItemXattrMod — never ItemRemoved
+     late exclusion              ItemXattrMod only — yet the server deletes it (F2.3)
+     iCloud conflict             ItemXattrMod only (F6.2)
+     FSEvents carries no actor: changes applied by fileproviderd look like any other process's.
+F7.2 Provider job log: direction is visible — a local delete is `delete-item(docID(N) target:<id:f…>)`
+     (disk item -> provider item); an exclusion is `delete-item(fileID(N)) why:itemIgnored`. But the
+     unified log is not an interface: undocumented format, names obfuscated beyond 5 characters, and
+     reading it means reading every other app's entries. Diagnostic only, never an adapter source.
+F7.3 Local unlink -> server delete-item: 1.7, 1.7, 2.3 s (n=3).        [raw_t7b_delete_delay.json]
+F7.4 The carrier's own index is unreachable: NSMetadataQuery from this (unentitled) process returned
+     0 results in UbiquitousDocuments, UbiquitousData and AccessibleUbiquitousExternalDocuments scopes,
+     with the predicate restricted to the test folder.                    [raw_t7c_mdquery.json]
+     Third-party apps can query only their own iCloud container, not iCloud Drive (com.apple.CloudDocs).
+F7.5 Hence: there is NO authoritative per-file deletion source for iCloud Drive that plainkeep can use.
+     What IS available per item (NSURL keys, no entitlement): present-but-dataless, uploaded/uploading,
+     excluded, has-unresolved-conflicts, document id.
+F7.6 t7/remote/del-me.md (made for a phone delete) was deleted at 20:33:07 in FINDER ON THIS MAC
+     (confirmed by the user).
+     [raw_t7_watch.jsonl, raw_t7_remote_delete_log.txt]
+       FSEvents: ONE ItemRenamed at the old path (same inode 515663020, no OwnEvent, no partner event in
+       the vault), then ItemInodeMetaMod on the folder, then a NEW .DS_Store in that folder.
+       Provider log: the item's parent became the iCloud Drive trash (`p:trash` / `p:.trash`,
+       diffs:parentID); the job went from the disk item to the provider item
+       (`update-item(propagated:<docID(35671)…> target:<id:f5efb…>`), i.e. the change started ON THIS
+       MAC's disk, and the .DS_Store is a Finder signature, as confirmed.
+     So a Finder delete in iCloud Drive is a MOVE into iCloud's trash, not an unlink: to a watcher on
+     the vault it is exactly the "move out" of F7.1.
+F7.7 NOT OBSERVED: a delete arriving FROM ANOTHER DEVICE. Every delete in this test (F7.1, F7.3,
+     F7.6) was made on this Mac, so how iCloud applies a remote delete locally (unlink, move to trash,
+     which FSEvents flags) is unverified. Since F7.4 rules out an adapter anyway, the rule stays:
+     on iCloud every missing file is a review item.
+     The deleted test file now sits in the iCloud Drive trash (outside the test folder, not touched).
+
+
+8. REPEAT ROUND: CHANGES FROM ANOTHER DEVICE (iPhone, Files app)       [t8_phone.py, raw_t8_*]
+-----------------------------------------------------------------
+Setup: new folder ~/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127b/ with c.png
+(the Mac rewrote it every 0.5 s, a ~449 B synthetic PNG) and d.md (to be deleted on the phone).
+Watchers: FSEvents (file events + inode), NSURL upload/conflict/dataless state at 250 ms, folder
+listing, NSFileVersion conflict versions with saving device, APFS document ids (c.png 35714,
+d.md 35715) for the provider log. Main got the exact steps ("ON THE iPHONE, IN THE FILES APP …").
+Two windows: 21:01–21:16 (1,444 rewrites) and 21:17–21:33 (896 rewrites before a stop).
+Note: the first start (21:00:29) stopped writing at once (the first PNG's size was not counted as the
+Mac's own) and was restarted at 21:01:04 without recreating the files [raw_t8_console_aborted.txt].
+
+F8.1 NOTHING FROM THE PHONE ARRIVED in 32 minutes, and no "phone done" reply came back through main.
+     d.md stayed present the whole time (its only provider jobs: create 21:00:25, update 21:00:29).
+     c.png never showed a phone-sized version; every version seen was 447–449 B. The provider log
+     for both document ids has 0 download-side (FP) content jobs; the only FP-side job is the
+     conflict below. FSEvents showed only the Mac's own writes, the provider's upload clones,
+     periodic ItemInodeMetaMod on the folder, and one ItemXattrMod on c.png at 21:15:07 when the
+     writer stopped.
+F8.2 A SECOND SELF-CONFLICT: in window 2, after 498.6 s (~997 rewrites), c.png's conflict flag turned
+     true. The provider logged `populate-conflicts … newLosers` at 21:25:14.161, with one NSFileVersion
+     loser saved by this Mac ("macbook (2)", 449 B). Again no "c 2.png" appeared and the listing was
+     unchanged. Resolved with NSFileVersion. In window 1, 1,444 rewrites produced none. Total across
+     all runs: 2 self-conflicts in 4 rapidly rewritten PNG runs (0 in 3 Markdown files).
+F8.3 STILL UNVERIFIED: how a content change and a delete ARRIVING FROM ANOTHER DEVICE look locally
+     (FSEvents flags, unlink vs move to trash, FP-side job order), and a two-device conflict. F7.7
+     stands. The rules in RECOMMENDED RULE CHANGES do not depend on it: with no adapter, every
+     missing file on iCloud is a review item whatever its local form, and conflicts are found through
+     the conflict flag, which fired for both self-conflicts.
+
+
+RECOMMENDED RULE CHANGES
+========================
+
+PKF 0.8 §3.2 (where device state lives) — replace the iCloud / Desktop & Documents sentences with:
+  "iCloud Drive replicates dot-folders: `.plainkeep/` is uploaded like any folder. It excludes a
+  folder named `*.nosync` or carrying the File Provider attribute `com.apple.fileprovider.ignore#P`,
+  but only if the exclusion exists before the folder's first upload; excluding a folder that was
+  already uploaded deletes it from the server and so from every other device. A fixed name cannot
+  carry `.nosync`, and an attribute can be lost by any tool that copies without it, so on iCloud
+  device state lives outside the vault. Whether `~/Desktop` or `~/Documents` is synced by iCloud
+  ('Desktop & Documents') is asked of the system, never guessed from the path: a vault root that
+  reports NSURLIsUbiquitousItemKey true (or that resolves under ~/Library/Mobile Documents or
+  ~/Library/CloudStorage) is replicated by iCloud; one that reports nil/false with
+  FXICloudDriveDesktop/FXICloudDriveDocuments = 0 is not. Only when the system cannot be asked does the
+  path decide, and then it decides 'outside'."
+  And replace "A rollback journal does not make a live database safe…" with:
+  "A live SQLite database in a replicated folder is uploaded as independent files with no ordering
+  between them: measured on iCloud, -wal and -shm were uploaded, -wal as snapshots taken mid-append,
+  and a hot rollback journal reached the server while its transaction was open. So no database file
+  ever lives in a replicated folder; the database uses WAL everywhere."
+
+PKF 0.8 §16.3 (carrier conflict files) — replace "iCloud `* 2.md`" with:
+  "iCloud Drive keeps the losing side of a content conflict as a file version outside the vault
+  (NSFileVersion), not as a file: nothing appears in the folder, and the only local signs are the
+  item's has-unresolved-conflicts flag and an attribute change. One Mac rewriting one file every
+  0.5 s produced such a conflict twice (after 189 s and 499 s). An engine on iCloud checks that flag for every record whose
+  attributes change, imports each unresolved version as a value of that record held in custody, and
+  only then marks it resolved. iCloud's `* 2.md` files are name collisions between devices and are
+  handled like any other carrier conflict file."
+
+PKF 0.8 §16.4 (absence) — add:
+  "A dataless placeholder (APFS SF_DATALESS; iCloud 'Optimise Storage') is present, never missing.
+  iCloud Drive offers no authoritative per-file deletion events to an ordinary process (FSEvents has
+  no actor; the provider's index is not queryable), so in carrier mode on iCloud every missing file is
+  a review item. A Finder delete there is a move into iCloud's trash (one rename event, the inode
+  unchanged), so a watcher must never read a rename event as a delete or a rename by itself.
+  Excluding a folder from iCloud after its first upload deletes it on every other device; on those
+  devices it arrives as an ordinary absence."
+
+Core r8 §4.2 (capabilities per volume) — add a column "File Provider domain (iCloud Drive), APFS":
+  Atomic exchange: yes — measured 8/8 with server copies verified by eviction and read-back, including
+    a held file outside the vault on the same volume; the provider follows the APFS document id, so a
+    swap uploads as an update of the same item.
+  No-replace rename onto a free name: yes. Hard links: created, but they make both names
+    non-evictable; the engine never links inside a File Provider domain.
+  ctime: changes on every write AND on eviction and materialisation; mtime is rounded (~100 ns) when
+    a file is materialised. The signature only schedules work; the hash decides — and see §4.7.
+  Upload state: lags a write by up to 0.26 s and is never an acknowledgement.
+  And add two probes: "in a File Provider domain" (NSURLIsUbiquitousItemKey on the vault root) and
+  "dataless placeholders possible" (the domain, or any SF_DATALESS file seen).
+  Note in the weak-volume text that custody's exchange from Application Support into the vault needs
+  the same volume; across volumes it is EXDEV and replace falls back to two renames.
+
+Core r8 §4.7 (index) — add:
+  "Dataless files. The scanner runs with dataless materialisation OFF (setiopolicy_np,
+  IOPOL_TYPE_VFS_MATERIALIZE_DATALESS_FILES = OFF; a read then fails at once with EDEADLK). A file with
+  SF_DATALESS is *unavailable*: listed, never missing, never hashed. If size and inode match the index
+  it keeps its last hash; otherwise it is marked changed-unavailable. Eviction and materialisation
+  change ctime, so a dataless transition alone never schedules a hash. Reading an unavailable file is
+  an explicit per-file request (~1 s each, measured) made only when an operation needs its bytes."
+  (Measured: setting the policy to DEFAULT explicitly also refused reads; the engine sets OFF to scan
+  and ON for a deliberate read, never DEFAULT.)
+
+Core r8 §7 (carrier adapter) — add:
+  "There is no carrier adapter for iCloud Drive: it exposes no authoritative per-file deletion events
+  to an ordinary process (FSEvents has no actor, NSMetadataQuery over iCloud Drive returns nothing,
+  the unified log is not an interface). Carrier mode on iCloud therefore runs without an adapter:
+  every missing file is a review item. What the module does read, per record, from the item's NSURL
+  keys when an attribute-change event arrives: has-unresolved-conflicts (import the versions as
+  siblings, PKF §16.3), excluded-from-sync (warn: on other devices this is a deletion), and dataless."
+
+
+CLEANUP
+=======
+- Test folder removed with the shell's `rm` (alias for `trash`, no flags): it went to the Trash,
+  which iCloud propagates as a delete. Verified gone.
+- /tmp/pk-real-icloud-* (custody, prep, moved, log captures, console outputs) removed the same way.
+  The raw unified-log captures held other apps' entries and were NOT copied into this folder; only
+  lines about test items were kept (raw_t2b_log.txt, raw_t4_provider_jobs.txt,
+  raw_t7_remote_delete_log.txt).
+- Not removed (outside the allowed paths, left untouched): t7/remote/del-me.md, which the person's
+  Finder delete put in the iCloud Drive trash (F7.6), and the trashed test folder itself, now in the
+  Trash.
+- Nothing was refused.
+- Note on F6.6/F7.6: both of the person's actions (the Markup and the del-me.md delete) are confirmed
+  as local edits on this Mac; no change from another device was observed (F7.7).
+- Round 8: pk-icloud-test-20261127b removed with plain `rm` (alias for trash, no flags), after the
+  conflict was resolved with NSFileVersion. Verified gone; no /tmp paths were created; nothing refused.
+  It was removed without a phone reply, after both windows had closed.

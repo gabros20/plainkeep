@@ -1,0 +1,216 @@
+{
+ "sizes": {
+  "pk-real/bench 4096": {
+   "part_rename": {
+    "median": 4,
+    "max": 17
+   },
+   "direct_new": {
+    "median": 2,
+    "max": 2
+   },
+   "inplace": {
+    "median": 1,
+    "max": 3
+   },
+   "rename_only": {
+    "median": 2,
+    "max": 3
+   },
+   "badAfterWrite": 0
+  },
+  "pk-real/bench 65536": {
+   "part_rename": {
+    "median": 4,
+    "max": 4
+   },
+   "direct_new": {
+    "median": 2,
+    "max": 3
+   },
+   "inplace": {
+    "median": 2,
+    "max": 3
+   },
+   "rename_only": {
+    "median": 2,
+    "max": 2
+   },
+   "badAfterWrite": 0
+  },
+  "pk-real/bench 1048576": {
+   "part_rename": {
+    "median": 14,
+    "max": 20
+   },
+   "direct_new": {
+    "median": 13,
+    "max": 15
+   },
+   "inplace": {
+    "median": 12,
+    "max": 15
+   },
+   "rename_only": {
+    "median": 2,
+    "max": 2
+   },
+   "badAfterWrite": 0
+  },
+  "pk-real/bench 4194304": {
+   "part_rename": {
+    "median": 53,
+    "max": 93
+   },
+   "direct_new": {
+    "median": 48,
+    "max": 50
+   },
+   "inplace": {
+    "median": 47,
+    "max": 53
+   },
+   "rename_only": {
+    "median": 2,
+    "max": 44
+   },
+   "badAfterWrite": 0
+  },
+  "pk-real/bench 8388608": {
+   "part_rename": {
+    "median": 89,
+    "max": 101
+   },
+   "direct_new": {
+    "median": 91,
+    "max": 96
+   },
+   "inplace": {
+    "median": 91,
+    "max": 99
+   },
+   "rename_only": {
+    "median": 2,
+    "max": 2
+   },
+   "badAfterWrite": 0
+  },
+  ".pk-real/bench 4096": {
+   "part_rename": {
+    "median": 2,
+    "max": 4
+   },
+   "direct_new": {
+    "median": 1,
+    "max": 1
+   },
+   "inplace": {
+    "median": 1,
+    "max": 1
+   },
+   "rename_only": {
+    "median": 1,
+    "max": 2
+   },
+   "badAfterWrite": 0
+  },
+  ".pk-real/bench 65536": {
+   "part_rename": {
+    "median": 3,
+    "max": 3
+   },
+   "direct_new": {
+    "median": 2,
+    "max": 2
+   },
+   "inplace": {
+    "median": 1,
+    "max": 2
+   },
+   "rename_only": {
+    "median": 1,
+    "max": 1
+   },
+   "badAfterWrite": 0
+  },
+  ".pk-real/bench 1048576": {
+   "part_rename": {
+    "median": 13,
+    "max": 16
+   },
+   "direct_new": {
+    "median": 11,
+    "max": 13
+   },
+   "inplace": {
+    "median": 11,
+    "max": 12
+   },
+   "rename_only": {
+    "median": 2,
+    "max": 4
+   },
+   "badAfterWrite": 0
+  },
+  ".pk-real/bench 4194304": {
+   "part_rename": {
+    "median": 54,
+    "max": 61
+   },
+   "direct_new": {
+    "median": 45,
+    "max": 115
+   },
+   "inplace": {
+    "median": 45,
+    "max": 63
+   },
+   "rename_only": {
+    "median": 1,
+    "max": 2
+   },
+   "badAfterWrite": 0
+  },
+  ".pk-real/bench 8388608": {
+   "part_rename": {
+    "median": 90,
+    "max": 94
+   },
+   "direct_new": {
+    "median": 87,
+    "max": 93
+   },
+   "inplace": {
+    "median": 90,
+    "max": 93
+   },
+   "rename_only": {
+    "median": 1,
+    "max": 2
+   },
+   "badAfterWrite": 0
+  }
+ },
+ "renameOntoExisting": "error: Destination file already exists!",
+ "events": {
+  "create": 69,
+  "modify": 25,
+  "rename": 30,
+  "delete": 0,
+  "paths": [
+   "create pk-real",
+   "create pk-real/bench",
+   "create pk-real/bench/s4096-0.pkj.part",
+   "rename pk-real/bench/s4096-0.pkj",
+   "create pk-real/bench/d4096-0.pkj",
+   "create pk-real/bench/inplace-4096.bin",
+   "create pk-real/bench/s4096-1.pkj.part",
+   "rename pk-real/bench/s4096-1.pkj"
+  ]
+ },
+ "renameOntoExistingAfter": {
+  "x": true,
+  "y": "Y"
+ },
+ "tfilesUnderBench": 67
+}

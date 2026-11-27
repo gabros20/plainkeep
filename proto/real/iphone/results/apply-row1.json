@@ -1,0 +1,62 @@
+{
+ "mode": "row",
+ "fts": true,
+ "parse_ms": 71,
+ "instantiate_ms": 22,
+ "heapStart": 17432576,
+ "chunks": [
+  {
+   "n": 0,
+   "rows": 4487,
+   "ms": 79,
+   "heap": 17432576
+  },
+  {
+   "n": 1,
+   "rows": 4487,
+   "ms": 70,
+   "heap": 25165824
+  },
+  {
+   "n": 2,
+   "rows": 4480,
+   "ms": 62,
+   "heap": 36306944
+  },
+  {
+   "n": 3,
+   "rows": 4479,
+   "ms": 67,
+   "heap": 43581440
+  },
+  {
+   "n": 4,
+   "rows": 4482,
+   "ms": 65,
+   "heap": 62783488
+  },
+  {
+   "n": 5,
+   "rows": 4479,
+   "ms": 62,
+   "heap": 62783488
+  },
+  {
+   "n": 6,
+   "rows": 3106,
+   "ms": 43,
+   "heap": 75366400
+  }
+ ],
+ "peakJsHeldBytes": 4690827,
+ "apply_ms": 806,
+ "count": 30000,
+ "coverageMissing": 0,
+ "ftsHits": 6,
+ "fts_ms": 1,
+ "likeHits": 0,
+ "like_ms": 42,
+ "sqliteVersion": "3.50.4",
+ "compileFts5": 1,
+ "heapEnd": 75366400
+}

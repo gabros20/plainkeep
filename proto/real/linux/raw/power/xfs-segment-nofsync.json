@@ -1,0 +1,126 @@
+{
+ "fail_kinds": {
+  "ACKED segment 7 missing": 1
+ },
+ "failures": 1,
+ "first_failures": [
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-12",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 17,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 7 missing",
+    "ACKED segment 2 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 10 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 1 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 11 missing",
+    "ACKED segment 12 missing",
+    "ACKED segment 3 missing"
+   ],
+   "state_kind": "prefix"
+  }
+ ],
+ "fs": "xfs",
+ "fsck_failures": 0,
+ "log": {
+  "bytes": 0,
+  "flushes": 0,
+  "fua": 0,
+  "marks": [
+   "start",
+   "seg-1",
+   "seg-2",
+   "seg-3",
+   "seg-4",
+   "seg-5",
+   "seg-6",
+   "seg-7",
+   "seg-8",
+   "seg-9",
+   "seg-10",
+   "seg-11",
+   "seg-12"
+  ],
+  "workload_secs": 0.25,
+  "writes": 0
+ },
+ "outcomes": {
+  "fail": 1,
+  "ok": 1
+ },
+ "results": [
+  {
+   "acked": [],
+   "cut": 4,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "parts": 0,
+   "state_kind": "flush",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-12",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 17,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 7 missing",
+    "ACKED segment 2 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 10 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 1 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 11 missing",
+    "ACKED segment 12 missing",
+    "ACKED segment 3 missing"
+   ],
+   "kind": "fail",
+   "parts": 0,
+   "state_kind": "prefix",
+   "valid": 0
+  }
+ ],
+ "scenario": "segment",
+ "secs": 0,
+ "states": {
+  "flush": 1,
+  "prefix": 1
+ },
+ "tag": "xfs-segment-nofsync",
+ "total": 2,
+ "variant": "nofsync"
+}

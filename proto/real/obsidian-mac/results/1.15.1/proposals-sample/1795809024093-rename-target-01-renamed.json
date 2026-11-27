@@ -1,0 +1,79 @@
+{
+ "owner": "obsidian",
+ "from": "rename/t01/target-01.md",
+ "to": "rename/t01/target-01-renamed.md",
+ "at": 1795809024093,
+ "captured": [
+  "rename/t01/board.canvas",
+  "rename/t01/draw-01.excalidraw.md",
+  "rename/t01/src-a.md",
+  "rename/t01/src-b.md",
+  "rename/t01/src-c.md"
+ ],
+ "ids": {
+  "rename/t01/board.canvas": null,
+  "rename/t01/draw-01.excalidraw.md": null,
+  "rename/t01/src-a.md": "pk_r0100000000000001",
+  "rename/t01/src-b.md": "pk_r0100000000000002",
+  "rename/t01/src-c.md": "pk_r0100000000000003"
+ },
+ "settle": {
+  "settled": true,
+  "links_updated_ms": 51,
+  "settled_ms": 50
+ },
+ "verify": {
+  "rename/t01/board.canvas": {
+   "links_new": true,
+   "links_old": false,
+   "id_kept": true,
+   "writes": 1
+  },
+  "rename/t01/draw-01.excalidraw.md": {
+   "links_new": true,
+   "links_old": false,
+   "id_kept": true,
+   "writes": 1
+  },
+  "rename/t01/src-a.md": {
+   "links_new": true,
+   "links_old": false,
+   "id_kept": true,
+   "writes": 1
+  },
+  "rename/t01/src-b.md": {
+   "links_new": true,
+   "links_old": false,
+   "id_kept": true,
+   "writes": 1
+  },
+  "rename/t01/src-c.md": {
+   "links_new": true,
+   "links_old": false,
+   "id_kept": true,
+   "writes": 1
+  }
+ },
+ "proposal": [
+  {
+   "path": "rename/t01/draw-01.excalidraw.md",
+   "kind": "excalidraw-scene-needs-reopen",
+   "needle": "target-01"
+  },
+  {
+   "path": "rename/t01/view.base",
+   "kind": "base",
+   "needle": "target-01",
+   "lines": [
+    "    - file.name == \"target-01\"",
+    "    - file.hasLink(link(\"target-01\"))"
+   ]
+  },
+  {
+   "path": "rename/t01/board.canvas",
+   "kind": "canvas",
+   "needle": "target-01"
+  }
+ ],
+ "double_rewrite": false
+}

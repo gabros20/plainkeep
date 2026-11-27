@@ -1,0 +1,215 @@
+review3/evidence RESULTS  (R7 citations/reviews, R8 egress)       2026-11-27
+Python 3.12 stdlib. 6 suites, 39 tests, all pass. Run each as: python3 -B test_<name>.py
+  test_repro06.py  9   1a-1d reproduced on the copied 0.6 code (legacy06/, unmodified), each rerun on R7/R8
+  test_owntext.py  5   39 vectors x 2 implementations; 6,000 random documents; invariances; CommonMark oracle
+  test_cite.py    12   grammar, researcher scenario (17 cases, with the 0.6 verdict beside each), merge, vp1
+  test_egress.py   8   30,720-row grant table with dispatch-time dimensions; replicas; chain; persistence
+  test_taint.py    2   13 laundering cases; provenance replicated in the header
+  test_publish.py  3   1d fixed step by step; 8 reference kinds; privacy decided at publish time
+Files: owntext.py (normative rule + implementation A), owntext_b.py (implementation B), owntext_vectors.py/.json,
+cite.py, verify.py, egress.py, provenance.py, publish.py, scenarios.py, codec.py (copy of proto/kernel/codec.py),
+legacy.py + legacy06/ (copies of proto/review2/rules/{cite,fences,grants}.py).
+
+=====================================================================================================
+1. REPRODUCTIONS (0.6 code, copied unmodified)
+=====================================================================================================
+1a  Pin vs PKF §15 own text, heading with a child section ("## Findings ... ### Method ..."):
+      prototype cite.section_text (descendants included)  d51883389f1de378
+      PKF 0.6 §15 read literally (up to next heading)     49b0dc2fdc61fed8   -> different, as Codex found
+    (Codex's 65005c59.../bca765df... came from its own document, which is not available; the case was
+    reconstructed.) Editing only the CHILD section ("200" -> "300") also moves the prototype's pin.
+1b  verified_rev:
+      body-only helper: title "Rates rose" -> "Rates FELL", revision cdb75efc784915f1 unchanged,
+      status stays "human-reviewed".
+      §12 projection read literally includes verified_rev: verify -> ba55d81758028e0d, write it into the
+      header -> the record now hashes to 8bd4ffbc12b0c3d5, i.e. "verified an earlier revision" at once.
+1c  Queued provider call after a revocation from another device (Core r6 §6.3: grant checked at queue):
+      revocation synced before the worker ran: 1 of 1 queued calls ran.
+      0.6 + a dispatch re-check: the person re-approves on A after seeing the revocation -> the stale
+      queued call ran (1 of 1). The seen-revocations rule cannot tell old queued work from new.
+1d  Publish of a public page with a straightforward 0.6 exporter (§19 + §10.2/§11 link set, module-declared
+    derivations): 3 leaks in the output:
+      board.canvas     "anna-passport-scan"   group background filename (0.6 canvas links omit background)
+      chart.png        "mood from journal"    module-made chart; the module CLAIMED a public source
+      project-site.md  "divorce"              cached ai-assist summary rendered by the template
+
+=====================================================================================================
+2. RERUNS ON R7 / R8
+=====================================================================================================
+1a  owntext A 49b0dc2fdc61fed8 = owntext B 49b0dc2fdc61fed8 = spec rule; editing the child section leaves it.
+1b  vp1 before and after adding the attestation itself: 55bd751446d63002 = 55bd751446d63002.
+    After also setting verified_rev/verified_at/checked/updated: still human-reviewed.
+    After the title edit: reviewed-earlier-version.
+1c  R8 replicas A, B: c1 after the synced revocation -> refused:grant; c2 after A re-approves ->
+    refused:epoch; new call c3 under the new epoch -> ran.
+1d  Closure refuses 5 items, each with its path:
+      project-site -> cached summary ai-assist:summary:pk_pub -> derived_from pk_j1
+      project-site -> query tag: team -> result anna-1on1                 (its name would be published)
+      project-site -> header cover -> embed chart.png -> derived_from pk_j1
+      project-site -> embed board.canvas -> node g1 background -> embed anna-passport-scan.png -> owner pk_pp
+      project-site -> embed roadmap -> embed meeting-digest -> derived_from pk_a1   (chained derivation)
+    strict output: none. omit output (containers rewritten): 3 files, 0 leaks, 0 name hits.
+    Without rewriting, the ALLOWED canvas still carries the refused background filename (see B8).
+
+=====================================================================================================
+3. TESTS
+=====================================================================================================
+Own text, two independent implementations (A: regex line scanner; B: char-offset block parser, no regex)
+  39 hand-written vectors (expected TEXT written by hand, hashes derived): both pass. Covers nested
+  headings, duplicates, heading paths, fences with # lines, tilde/backtick, longer closer, backtick in
+  info, unclosed fence, CRLF, lone CR, NFD text and headings, trailing whitespace, both hard-break
+  forms, empty-line runs, block anchors (tail, own line, after an empty line, multi-line, in fences),
+  transcript anchors, ATX edge cases (7 #, 4 spaces, tab, closing runs, '\#'), setext, containers.
+  Random: 6,000 documents, 19,401 sections, 8,358 anchors, 52,825 fragment lookups: 0 disagreements.
+  The fuzz has teeth: 5 bugs injected into B one at a time were each caught within the first 7 documents.
+  Invariance: 3,403 sections; CRLF and added trailing spaces never change a selector.
+  CommonMark oracle (markdown-it-py 3.0.0, optional, not stdlib; skipped if absent): 2,000 container-free
+  documents, heading lines/levels/texts: 0 disagreements.
+
+Researcher scenario (cite a survey page by [[mill-town-survey#Text#Page 2]] + id + selector + quote, a
+transcript section and a transcript line; one change at a time)          R7                     0.6 prototype
+  re-extract, identical bytes                                             ok                     pass
+  re-extract, CRLF + NFD + trailing spaces                                ok                     pass
+  re-extract, reflowed (same words, new line breaks)                      DRIFT quote-present    drift quote-gone
+  re-extract, words move to the next page                                 DRIFT quote-moved:Text#Page 3  drift quote-gone
+  re-extract, OCR changes the words                                       DRIFT quote-gone       drift quote-gone
+  rename target, wikilink not yet rewritten                               ok (relink)            broken-link
+  edit target title                                                       ok                     pass
+  edit another section of the target                                      ok                     pass
+  add a child heading inside the cited section                            ok                     DRIFT (false)
+  rename the cited heading, link not rewritten                            moved (re-anchor)      broken-heading
+  reorder pages                                                           ok                     pass
+  target deleted, slug reused by a copy with identical text               DRIFT target-deleted,  PASS (false fresh)
+                                                                          link-reused
+  transcript re-anchored: heading citation                                ok                     DRIFT (false)
+  transcript re-anchored: block citation ^t0072 -> ^t0071                 moved (re-anchor ^t0071) broken-heading
+  block citation, words of the line edited                                DRIFT                  drift
+  someone links a line in the cited section (Obsidian appends ^id)        ok                     DRIFT (false)
+  duplicate '### Q&A', second one cited                                   ok (resolved by sel)   ambiguous + drift
+  Flags drift: words changed or moved, reflow (soft: quote still present), target deleted.
+  Correctly does not: renames, title/other-section edits, child sections, reordering, anchors, CRLF/NFD.
+Verification (report reviewed with an attestation carrying ev1)
+  reviewed -> human-reviewed; + evidence line -> human-reviewed + evidence-changed-since-review;
+  target title edited -> human-reviewed (no qualifier); cited source words moved -> human-reviewed +
+  evidence-changed-since-review; own title edited -> reviewed-earlier-version; hard break added in own
+  text -> reviewed-earlier-version; agent check only -> machine-checked.
+  '## Reviews' inside a fence stays in the projection; its subsections leave with it.
+Evidence merge: 3,000 random 3-replica distributions and merge orders -> identical result; idempotent;
+  a redaction that arrives before its target still removes it; a redaction of a redaction is refused;
+  display: chain a->b->e shows e; two concurrent corrections -> correction-conflict, both shown.
+
+Grants, the 0.6 480-row table x dispatch dimensions (late revocation {none, arrived, arrived+re-approved,
+in flight}, provider reconfigured, inputs became private, remote/local, lease expired) = 30,720 rows,
+0 mismatches against an oracle written from the rule. Outcomes: not-queued 30,208 (the 0.6 table's
+refusals), ran 80, refused:grant 320, epoch 64, private 32, lease 16. 512 rows reach dispatch.
+  The 480 enqueue-time verdicts equal grants06.effective row for row.
+  Replicas: in flight within lease -> ran (the honest window); in flight past lease -> refused:lease;
+  after delivery -> refused:grant. Carrier drops the revocation segment but delivers the later heartbeat
+  -> held (chain gap) -> refused:lease. Forged segment -> rejected. sha-specific revocation stops only
+  that artifact. Re-approved after the provider was repointed -> refused:provider.
+  Persistence (sqlite under /tmp/pk-review3-evidence-*): after restart refused:grant; after restoring a
+  pre-revocation grants.sqlite still refused:grant; epoch 1 (rebuilt from the log).
+Provenance, 13 laundering cases: state, derived record (module's derived_from: [] overwritten), chain,
+  local embedding then remote vector, declared-public ids, later-private source, deleted source: all
+  denied/private. Instance memory: per-call taint SENT the private text; sticky taint denied; fresh
+  instance per call had nothing to send. Declassify: agent refused, person accepted, audited; the same
+  instance stays tainted until re-instantiated. On a second device the header's derived_from still makes
+  the record private; a generated record with derived_from removed is private.
+Publish: wikilink, Markdown link, transclusion, Markdown image, <img>, derived thumbnail, private title in
+  prose: all refused; a link inside fenced code is not a reference. Fixing the 1d page step by step:
+  5 -> 4 -> 2 -> 0 refusals, then the strict publish writes 3 files with 0 leaks. A source made private
+  after the chart was made: publish refused at publish time.
+
+=====================================================================================================
+4. AMENDMENTS (where R7/R8 as written failed or needed changing; the corrected rule)
+=====================================================================================================
+R7
+A1  "Defined once, with vectors" needs a grammar, not a sentence. Rule: owntext.py docstring (fences per
+    CommonMark §4.5 incl. backtick-info and longer closers and unclosed fences; ATX only, with closing
+    runs; setext, block quotes, list markers, 4 spaces and tab are NOT headings; own text = up to the next
+    heading of any level). Setext/HTML-block masking left out on purpose (needs paragraph/container
+    state); writers of the knowledge profile write ATX. Vectors: owntext_vectors.json.
+A2  '#' is both a heading character and the heading-path separator (vector "### foo#" was unaddressable).
+    Rule: in heading matching, '#' in heading text compares as a space (with NFC, space runs collapsed,
+    case folded).
+A3  Block anchors are identity, not text: outside fences remove a trailing ' ^id' and drop '^id'-only
+    lines, then collapse empty-line runs outside fences. Without it, Obsidian's own block-link insertion
+    drifted every citation of the section (0.6: e221db30 -> d21b8dff; R7: unchanged).
+A4  Hard breaks: two trailing spaces are NOT kept in the selector. The selector attests words and lines,
+    not layout; trailing spaces are invisible and stripped by common tooling; a backslash break is text
+    and is kept; and vp1 (byte-for-byte canonical body) DOES see the change, so a review goes stale while
+    citations do not drift. Tested both ways.
+A5  Quote matching collapses all whitespace including newlines; otherwise reflowed re-extraction reports
+    "quote-gone" (0.6 did).
+A6  Drift classes need re-anchoring: when the fragment is missing or changed, search the target's
+    sections and blocks by selector -> "moved" (not drift), preferring the same fragment kind; duplicate
+    headings are resolved by selector. Codes: ok | moved | text-changed{quote-present, quote-moved:<where>,
+    quote-gone, no-quote} | section-gone | target-deleted | target-missing; flags relink, link-reused.
+A7  vp1 exclusions are FIXED by version, never read from a type contract: a contract-dependent projection
+    let a contract edit (marking '## Claim' append-only) hide a content edit (tested). v1 excludes level-2
+    Evidence, Log, Reviews and keys verified_rev, verified_by, verified_at, checked, UPDATED (an editor
+    bumping `updated` on the save that appends evidence would otherwise un-review). Other contract-declared
+    append-only sections make a review stale (safe direction); a vp2 can list them in the attestation.
+A8  "Newest attestation" is undefined under union merge (same date, order by random id). Rule: consider
+    every attestation whose digest equals the current vp1; any human 'reviewed' -> human-reviewed, unless a
+    'disputed' at the same or a later date; only agent/process -> machine-checked; none match ->
+    reviewed-earlier-version.
+A9  Codex finding 7 (target or its supporting evidence changes): vp1 alone keeps the review fresh while its
+    sources move. Add an optional ev1 digest to the attestation (line id = current own-text selector of
+    each live citation, by target id); mismatch adds "evidence-changed-since-review" without un-reviewing.
+A10 redacts:^id must drop the bytes at merge (the redaction line is the tombstone); display-only hiding
+    leaves the text in every replica and union merge restores it. A redaction of a redaction is refused
+    (it would resurrect dropped bytes). History (git, carrier versions) still holds the text: purge is a
+    separate, untested operation.
+A11 corrects:^id: chains are followed to their end; concurrent corrections of one line are a
+    correction-conflict, all shown and all checked.
+R8
+B1  "Queued calls under an older epoch fail closed, including across replicas" holds only once the
+    revocation reaches the replica. Before that the window is the carrier's delay; epochs cannot close it.
+    Rule: say so, and offer an opt-in lease: a remote dispatch needs, from every active member, a
+    contiguous log up to a heartbeat younger than `lease`. Cost: a member offline longer than the lease
+    blocks remote calls on every device.
+B2  The lease is sound only because segments are hash-chained and applied as a contiguous prefix (a
+    heartbeat delivered past a dropped revocation segment must not count). Tested.
+B3  Grants bind the provider's LOCAL configuration digest (endpoint, model, remote flag), and calls carry
+    it: a provider name repointed from localhost to a remote host is a new provider.
+B4  Epochs are computed from the replicated log (size of the matching revocation-id set), never stored
+    in grants.sqlite: restoring an old device file cannot roll a revocation back.
+B5  "Tagged with the records the module read" read per call leaks through instance memory (tested). Rule:
+    taint is per INSTANCE and sticky until the kernel re-instantiates (9-13 us per proto/sandbox); or the
+    kernel instantiates fresh per call for modules that may read private records.
+B6  Provenance must travel with records: the kernel writes `derived_from` and `generated_by` into the
+    header of every module-written record (module-supplied values are overwritten); a generated record
+    without `derived_from` is private. Device-local state keeps provenance in a kernel table.
+B7  Fail-closed taint over-approximates; a `declassify` operation by a human (recorded) is required.
+    Declassifying a summary as written publishes what it paraphrases ("divorce", tested): declassify is a
+    publication decision and should show the value.
+B8  The closure is not enough by itself: an allowed container (the canvas) still names a refused item
+    (the background filename). Rule: publish is all-or-nothing by default (strict); an 'omit' mode must
+    rewrite every container (embeds, links, canvas nodes and backgrounds, query results, header values)
+    and then scan the output for the names and titles of everything excluded. Plain links and query
+    results to private records are refusals too: they publish names.
+
+=====================================================================================================
+5. UNTESTED
+=====================================================================================================
+- A real wasmtime host enforcing sticky taint / re-instantiation (the kernel here is a Python model).
+- Real carriers delivering segments; device clock skew in heartbeat ages (the sender's clock sets `at`).
+- Engine rename rewriting of evidence wikilinks (only shown: the id still reaches a renamed target).
+- Obsidian's own resolution of heading links containing '#', setext headings and headings in lists
+  (PKF deliberately differs; the Obsidian CLI was not run).
+- Real extractors (scenario text is synthetic); real Bases queries (a tag filter stands in); canvas
+  edges/groups beyond `background`; Excalidraw/tldraw embeds.
+- Purging redacted text from git and carrier history.
+- Actor authentication: an attestation's actor is self-declared text until membership exists (R4/R8).
+- 16-hex digests: fine for accidental change; an adversary controlling both versions needs ~2^32 work for
+  a vp1 collision. Use 32 hex if attestations are relied on between people.
+- Paraphrase of private content typed by a person: only exact names/titles are scanned.
+
+Cleanup: test_egress.py makes one sqlite temp dir per run under /tmp/pk-review3-evidence-* and prints its
+path; it does not delete it (deletion goes through the shell's rm). Earlier runs used Python's default temp
+folder by mistake (macOS $TMPDIR) and deleted themselves with shutil; fixed (dir="/tmp", no self-delete).
+Deletion with rm was REFUSED by the permission system for both remaining dirs, so they are left in place:
+  /var/folders/fg/wxc979cs1hb4kk06zzmd4r4r0000gn/T/pk-review3-evidence-e58habwk
+  /tmp/pk-review3-evidence-r7mbwgp5
+No __pycache__ (all runs with -B). Nothing outside proto/review3/evidence/ and these temp dirs was written.

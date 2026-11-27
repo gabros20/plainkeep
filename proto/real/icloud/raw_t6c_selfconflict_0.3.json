@@ -1,0 +1,28 @@
+{
+  "period_s": 0.3,
+  "minutes": 5.0,
+  "rounds": 892,
+  "first_conflict": {},
+  "end": {
+    "s0.md": {
+      "conflicts_key": false,
+      "versions": 0,
+      "devices": []
+    },
+    "s1.md": {
+      "conflicts_key": false,
+      "versions": 0,
+      "devices": []
+    },
+    "s2.md": {
+      "conflicts_key": false,
+      "versions": 0,
+      "devices": []
+    }
+  },
+  "listing": [
+    "s0.md",
+    "s1.md",
+    "s2.md"
+  ]
+}

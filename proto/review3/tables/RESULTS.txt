@@ -1,0 +1,221 @@
+proto/review3/tables — R5 (tables), R6 (names, assets, links), R10 (packages, adopted folders), R12 (write tokens)
+=====================================================================================================================
+Date 2026-11-27. Python 3.12.0 (unicodedata 15.0.0), Python's sqlite3 module 3.42.0, the macOS sqlite3 command-line tool 3.54.0
+as the "foreign tool", APFS (case-insensitive) volume. Stdlib only. Temporary files only under /tmp/pk-review3-tables-*.
+
+Files
+  codec.py, casefold_pinned.json   copied unchanged from proto/kernel and proto/review2/rules
+  schema06.py                       the published PKF 0.6 §8 DDL, verbatim (reproductions only)
+  names.py                          slug grammar (0.6 and amended), component/path platform rules, name_key, scope_key
+  store.py                          R5 schema + engine: guard triggers, pk_inbox drain, pk_names registry, tokens, resolver
+  names_vectors.json                49 slug vectors, 24 collision vectors (9 scripts)
+  test_repro06.py                   1a-1c on the 0.6 DDL (passes when the failure reproduces)
+  test_tables.py                    R5/R12: 9 tests
+  test_names.py                     R6/R10: 12 tests
+  test_perf.py                      100,000-row benchmark (PK_PERF_N to change)
+Run each as  python3 -B test_<name>.py . Result: 3/3 reproduced, 9/9 pass, 12/12 pass, perf completes (~40 s).
+
+
+1. REPRODUCTIONS (published 0.6 DDL)
+-------------------------------------
+1a  UNIQUE INDEX records_slug ON records(slug COLLATE NOCASE):
+      docs/api/index + docs/infra/index  -> second REJECTED "UNIQUE constraint failed: records.slug" (PKF allows it)
+      straße + strasse                   -> both ACCEPTED (PKF says one name)
+      Äpfel + äpfel                      -> both ACCEPTED (NOCASE folds ASCII only)
+1b  sqlite3 CLI: UPDATE records SET id='pk_bbbb…' on an engine-clean row (dirty=0, seq=1): exit 0;
+      after: id=pk_bbbb…, header.id=pk_aaaa…, dirty=0, seq=1, rev unchanged. Two identities, nothing flags it.
+1c  Two offline connectors import gmail:18c2f0a1: ids pk_0a1f… and pk_8737… (random, different), both pass local checks.
+      Merge by id: the slug index refuses the second row (one device's record is lost or must be renamed);
+      with distinct slugs (connector appended -2) the merge holds 2 records claiming the same external id.
+
+
+2. TESTS (R5 as built, with the amendments in section 3)
+--------------------------------------------------------
+1a rerun   doc (names: folder) docs/api/index + docs/infra/index: both accepted, keys (docs/api,index), (docs/infra,index).
+           straße then strasse: name-taken. Äpfel then äpfel: name-taken. A raw duplicate insert on the ENGINE connection
+           is refused by the schema too: "UNIQUE constraint failed: records.scope_key, records.name_key".
+1b rerun   Foreign connections read everything (Python and CLI). Every write to an engine table fails:
+             Python  sqlite3.OperationalError: no such function: write_through_pk_inbox
+             CLI     exit 1, "Parse error in 2nd command line argument: no such function: write_through_pk_inbox"
+           PREPARE-TIME: "UPDATE … WHERE 0" and "EXPLAIN UPDATE …" (never executed) fail the same way. The CLI labels it
+           a parse error. Covered: INSERT/UPDATE/DELETE on records, pk_names, pk_folders, pk_external, pkf_meta (epoch),
+           and UPDATE/DELETE on pk_inbox. INSERT into pk_inbox works from both (CLI exit 0). Inserting an inbox row that
+           is already 'applied' fails at RUN time: "pk_inbox: submit pending rows without a result" (RAISE).
+           After the attempts: same id, same rev, same token, header.id == id. Both submitted inbox rows then applied.
+Identity   Engine connection itself: UPDATE id -> "records.id is immutable"; header with another id / without id /
+           numeric id -> CHECK constraint failed (amended CHECK). Duplicate "id" keys whose FIRST matches -> ACCEPTED by
+           SQL (SQLite reads the first, Python json the last); verify_all() reports id-mismatch + rev-mismatch.
+Bypass     (a) CLI "DROP TRIGGER records_guard_u; UPDATE …": exit 0, write lands. Engine's next write: SchemaTampered
+           (PRAGMA schema_version + sqlite_master fingerprint, 1000 checks in 1-2 ms). verify_all: rev-mismatch.
+           (b) A Python tool that registers write_through_pk_inbox itself: writes succeed, schema unchanged, undetectable
+           by schema; verify_all catches it only because the tool did not recompute rev.
+           (c) "sqlite3 db .dump | sqlite3 new" restores fine (triggers are created after the data).
+           (d) Engine connection with PRAGMA trusted_schema=OFF: "unsafe use of write_through_pk_inbox()". The macOS CLI
+           defaults trusted_schema to 0; Python's module to 1.
+1c rerun   Same message on two devices (different capture times, external_ids in different order and system case
+           "gmail"/"GMAIL"): both get pk_laipvrs263cziq3pi7yw. Merge by id: 1 record, 2 concurrent values.
+           Other vault -> other id. Second import on one device -> external-id-claimed. Re-import after delete ->
+           external-id-tombstoned (no resurrection). Same message via another system (imap:<…>) -> a DIFFERENT id.
+Inbox      create applied (id + token in result); idempotent retry (same principal, op, key) -> same seq, one record;
+           same key, other principal -> separate. Rejected with codes written back: unknown-type, bad-slug (con),
+           name-taken (Pay-Invoice vs pay-invoice), id-mismatch, bad-token (forged), invalid-record (no header),
+           duplicate-key (json_valid accepts {"type":..,"type":..}; the engine parser refuses).
+           put with result token -> applied; second put with the same old token -> rejected stale-token (rev) + current
+           token; retry with it -> applied. After an epoch bump, delete with the earlier token -> stale-token (epoch).
+Atomicity  A failure injected after apply, before the result write (temp trigger): records 0, pk_names 0, inbox still
+           pending. Redrain -> applied, 1 record.
+Concurrency A second engine connection holds BEGIN IMMEDIATE and writes the record; the drain blocks 0.36 s on the lock,
+           then rejects the inbox put (stale-token, rev); record shows the engine edit. Reverse order: the drain applies,
+           the engine write holding the old token gets stale-token (rev). Exactly one write wins each time.
+Tokens     put/delete with: older rev -> rev; token from before a move (path change) -> path; forged token with the
+           CURRENT rev but the old path -> path; after epoch bump -> epoch; after delete -> id.
+
+Names (test_names.py)
+  Unicode    Runtime unicodedata 15.0.0 = the pin; the shipped table and str.casefold differ on 0 code points.
+             (Python 3.13 ships 15.1, 3.14 ships 16.0: the pinned table is what keeps keys stable.)
+             Over all 286,719 assigned code points name_key is idempotent and NFC/NFD-invariant (0 failures).
+  Slugs      24 valid + 25 invalid vectors pass under the amended rules. Accepted by 0.6 as written but refused amended:
+             leading ZWJ, trailing ZWNJ, ZWNJ next to a hyphen, a leading combining mark, "com0".
+             "ǖ"x100 is a valid 200-byte slug but 300 UTF-16 units in NFD -> warning hfs-plus-nfd-too-long.
+  Collisions 24 vectors (German ß/ẞ, Turkish I/ı/İ/i̇, Greek final sigma and dialytika, Hangul NFC/NFD and compatibility
+             jamo, Devanagari with/without ZWJ, Persian with/without ZWNJ, Cyrillic/Latin, ligature ﬁ, Ohm, DŽ, Cherokee,
+             Hungarian): 0 wrong. Obsidian's lowercase comparison differs from PKF on 6 (ß, ẞ, NFD, final sigma, ﬁ,
+             Hangul NFD). Turkish: ISTANBUL=istanbul; ıstanbul, İstanbul distinct; İstanbul = i+U+0307 stanbul.
+  Disk       APFS case-insensitive: on all 24 vectors the disk's "same file" equals PKF's "same name" (17 same, 7
+             distinct), including straße/strasse, σας/σασ, ﬁle/file, Cherokee. Never "PKF two names, disk one file".
+  Scopes     api/index + infra/index and their twins api/index.png + infra/index.png coexist. docs/api/Index -> name-taken.
+             Unowned attachments/index.png ok, attachments/2026/INDEX.PNG -> name-taken. A vault note "index" coexists
+             with the folder-scoped ones; its twin notes/index.png -> name-taken (vault scope already holds index.png).
+             Same path claimed by a vault-scoped and a folder-scoped type -> path-taken; docs/API/… -> folder-case-collision.
+  Links      9 links x 3 situations. [[docs/api/index]], [[api/index]], [[DOCS/API/INDEX]], [[…#Setup]] resolve to one id.
+             [[index]] with only folder-scoped candidates -> missing (needs-path, with hints); Obsidian shows
+             docs/api/index.md (same-folder rule). After a vault note "index" exists: PKF -> notes/index.md with warning
+             shadows-folder-scoped; Obsidian from docs/api/ shows docs/api/index.md. PKF target != Obsidian file on
+             3/9 links from docs/api before, 3/9 after, 1/9 from notes/.
+  Relocation Moving clients/acme/index onto clients/globex/index -> name-taken (precondition failure, no rename).
+             After moving it to initech: [[clients/acme/index]] still resolves to the same id (stale-link); a new record
+             at clients/acme/index -> name-reserved-by-alias.
+  Packages   R10 as written (member keeps its type's scope, chapter names: vault): book-a/introduction ok,
+             book-b/introduction -> name-taken. Amended (members scoped to the package folder): both ok, at
+             manuscripts/book-X/chapters/introduction.md. [[introduction]] -> missing (needs-path, 2 hints);
+             [[chapters/introduction]] -> ambiguous; [[book-a/chapters/introduction]] -> resolved. A second package
+             named book-a in another collection -> name-taken. A non-member type in a package -> not-a-member-type.
+             [[book-a]] resolves in PKF; Obsidian has no file called book-a (null). Row members are invisible to Obsidian.
+  Adopted    research/legacy/2019/notes + 2020/notes coexist (folder scope). "Meeting Notes 2019.md" accepted adopted,
+             bad-slug in a managed collection. Adopted CON.md and "Q3: plan.md" registered with warnings, not refused.
+             notes.md + Notes.md in one adopted folder (from a case-sensitive disk): second -> name-taken.
+  Components {client} = "ACME/Corp" -> refused (separator in value). con, COM0, "Acme ", .hidden, .., "Q3: plan",
+             256-byte value -> bad-path. 85 x ő ok. "Acme" then "acme" -> folder-case-collision. {kind} in a template
+             whose contract does not fix kind -> refused. 813-byte path ok with windows-max-path-risk; > 1023 bytes error.
+
+Performance (100,000 rows, WAL, synchronous=NORMAL; seconds; SQL only = rows precomputed)
+                                      insert 1 tx   insert 1000/tx   update body 1 tx   db MB
+  plain (no triggers/generated/CHECK)     0.62          0.47             0.27            88.6
+  generated + CHECK                       0.68          0.62             0.35            90.1
+  full R5 (+ guard triggers)              1.59          0.93             0.39            90.1
+  PKF 0.6 DDL (reference)                 0.85            -              0.42
+  The guard costs ~9 µs per inserted row here because the function is a Python callback; updates +0.04 s.
+  Foreign connection reads, best of 3 (plain / gen+CHECK / full R5): full scan id,title 0.083/0.084/0.088;
+  10k point lookups 0.041/0.044/0.045; count type+status 0.062/0.065/0.065; 1000 name-key lookups 0.003 each.
+  Reads are unaffected by the triggers. (The indexed generated `type` column does not help when every row has the
+  same type.)
+  Engine full path in Python (validate, keys, canonical JSON, hash, pk_names, pk_folders, row): create 100k in one tx
+  11.4 s (114 µs/record); put with token check 5.4 s; create in its own tx 0.23 ms/write; verify_all 1.3 s;
+  foreign full scan of the engine database 0.10 s. Earlier runs ranged up to 14.4 s / 12.0 s (machine noise).
+
+
+3. AMENDMENTS (where R5/R6/R10/R12 as written failed or needed changing)
+------------------------------------------------------------------------
+A1 (R5) The CHECK as written lets a missing or non-text id through. CHECK (json_extract(header,'$.id') = id) ACCEPTED a
+   header without id (NULL passes a CHECK), a numeric id 5 for row '5' (column affinity converts it, STRICT included),
+   and duplicate id keys. Even json_type(..)='text' passes a missing id. Corrected rule:
+     CHECK (json_type(header,'$.id') IS 'text' AND json_extract(header,'$.id') IS id)
+   plus: the engine writes only canonical JSON (no duplicate keys). SQL cannot see duplicate keys, so "identity
+   enforced by the schema" holds only together with engine-only writes.
+A2 (R5) The guard fails at PREPARE time with SQLite's own text. A missing function cannot carry a custom message, so
+   name the function as the instruction (write_through_pk_inbox). Spec text: the foreign tool sees "no such function:
+   write_through_pk_inbox" (CLI: "Parse error …", exit 1), even for statements that would touch no row. Checks done with
+   RAISE (inbox submission shape) fail at run time with the custom message.
+A3 (R5) The engine must be able to run its own function inside triggers: register it SQLITE_INNOCUOUS (C/Rust; Python
+   cannot) or open with PRAGMA trusted_schema=ON. With trusted_schema OFF (the macOS CLI's default) the engine blocks
+   itself: "unsafe use of write_through_pk_inbox()".
+A4 (R5) Guard every engine-owned table, not only records: name registry, folder registry, external ids, pkf_meta (the
+   epoch: a foreign UPDATE would invalidate every token), and UPDATE/DELETE of pk_inbox (a tool could mark its own
+   request applied). pk_inbox INSERT gets a run-time trigger forcing state='pending' and result NULL.
+A5 (R5) "There is nothing left to detect" is too strong. The guard stops accidents, not a tool that drops a trigger
+   (DDL is not guarded) or registers the function itself. Keep two cheap checks: the schema fingerprint on open and
+   whenever PRAGMA schema_version changes (refuse to write: SchemaTampered), and verify_all (recompute rev and keys,
+   1.3 s per 100k rows in Python) after a tamper or an unclean shutdown. A tool that impersonates the engine AND
+   recomputes rev is indistinguishable from it; say so.
+A6 (R5/R6) UNIQUE(scope_key, name_key) on records cannot enforce names: file records are not rows, aliases and assets
+   reserve names too. One engine-owned registry for both encodings: pk_names(scope_key, name_key) PRIMARY KEY, kind
+   record|alias|asset, plus a partial unique index on the folded full path (kind <> 'alias') — two scopes can
+   otherwise claim the same file (vault-scoped "page" and folder-scoped "doc" at docs/api/index.md: path-taken). The
+   records index stays as defence in depth.
+A7 (R6) scope_key is the folder path with EVERY component name-keyed (NFC + full folding), not the raw folder. And all
+   records' folders must agree on spelling: a registry of folder keys refuses "Acme" next to "acme"
+   (folder-case-collision), which a case-sensitive disk would otherwise create and a Mac would merge.
+A8 (R6) A bare link never resolves to a folder-scoped record: it is missing with reason needs-path and the candidates as
+   hints. (Resolving a unique folder-scoped candidate, as 0.6 allowed with a warning, retargets silently when a
+   vault-scoped record with that name appears later.) When a vault-scoped name is shadowed by folder-scoped names,
+   PKF resolves to the vault-scoped record and warns shadows-folder-scoped; Obsidian shows the same-folder file. The
+   engine must write such links in path form ([[notes/index]]) so both agree.
+A9 (R6) Twins of a vault-scoped owner share the vault scope with unowned attachments (notes/index.png vs
+   attachments/index.png collide). State it, or the twin rule surprises.
+A10 (R10) Members must be scoped to their package folder, whatever their type declares. As written (the member keeps its
+   type's names: vault), two manuscripts cannot both have a chapter "introduction". Also needed in the text:
+   - where a member goes: <package folder>/<member collection>/<member path> (tested layout);
+   - how a ROW member records its package: by id (header key package: <id>) — a row has no location to infer it from;
+   - links inside a package: [[chapters/introduction]] is ambiguous across packages; require the package prefix
+     ([[book-a/chapters/introduction]]) or define package-relative resolution;
+   - the package's own name is its folder slug: [[book-a]] resolves in PKF but not in Obsidian; write [[book-a/MAIN]].
+A11 (R10) Adopted records' names are FILE names, not slugs ("Meeting Notes 2019"): check platform rules and report
+   (CON.md, "Q3: plan.md" are warnings), never refuse. Two existing files that collide under folding (notes.md and
+   Notes.md from a case-sensitive disk) must become a review item and an ambiguous link, not a refusal: the engine
+   cannot rename them.
+A12 (R5) Deterministic ids need a canonical claim: system ASCII-lowercased, external id byte-exact, and the claiming pair
+   chosen order-independently (smallest canonical pair), else two devices with the same pairs in a different order
+   still diverge. The same object imported via another system still gets another id: on merge, records whose
+   external_ids overlap must be kept as competing ids for review (not tested). An external id outlives its record as
+   a tombstone, or a deterministic re-import resurrects a deliberately deleted record with the same id.
+A13 (R6) Slug grammar: add COM0 and LPT0 (and COM¹²³/LPT¹²³ for path components) to the device names; a joiner only
+   between two letters/marks (not first, last, or beside a hyphen or another joiner); the first character a letter or
+   digit (a leading combining mark attaches to the "/" before it). Character validity must come from the pinned 15.0
+   table like folding does, or a 3.14 runtime (Unicode 16.0) accepts letters 15.0 does not have.
+A14 (R6) Path limits stated: every expanded component <= 255 UTF-8 bytes and <= 255 UTF-16 units; a template value with
+   "/" or "\" is refused (it would invent a folder level); "." and ".." refused; vault-relative path <= 1023 bytes;
+   warn above 200 UTF-16 units (Windows MAX_PATH with a 60-unit root) and when the NFD form exceeds 255 UTF-16 units
+   (HFS+). Path templates must not use {kind} unless the contract fixes it (R10, enforced).
+A15 (R12) Placement in the token is (storage, path); a path-only change (a move, a relocation) makes the token stale
+   even when rev is unchanged, which a rev-only check misses. Open: R3 says writes from an older epoch are imported as
+   late edits, R12 says a token from an older epoch fails. The inbox here rejects with the current token; the spec must
+   pick one for inbox requests (suggest: reject + current token for interactive tools, import as candidate only for
+   replicated operations).
+A16 (R5/R12) The inbox is per device (it lives in .plainkeep/vault.sqlite), so idempotency keys scoped to (principal, op)
+   dedupe only on one device; cross-device duplicates are prevented by deterministic ids, not keys. `principal` is a
+   self-declared column: any tool can claim any principal. Say it is attribution, not authentication.
+
+
+4. UNTESTED
+-----------
+- The real Obsidian app. The "what Obsidian would show" result uses the observed same-folder rule (proto/obsidian case 3)
+  and ASSUMES: exact vault-root path first, then shortest path, then lexicographic; matching by JavaScript
+  toLowerCase() (taken as Python str.lower()); no alias resolution; rows invisible.
+- File systems other than APFS case-insensitive: case-sensitive APFS, ext4, NTFS, HFS+, exFAT; the Windows MAX_PATH
+  limit with a real vault root; Windows device-name behaviour itself.
+- Separate OS processes (the race used two connections in one process with threads); other SQLite builds (Rust
+  rusqlite with SQLITE_INNOCUOUS, defensive mode), CLI versions other than macOS 3.54.0.
+- R1 merge semantics: replication was reduced to a union by id; no log, dots, depth or tombstone exchange.
+- Competing ids for the same object imported via different systems; UTS #39 confusable warnings.
+- Moving a package with its members; alias release after member acknowledgement; renaming an owner with its twins.
+- Inbox: payload size limits, a crash at the OS level mid-drain (only an injected SQL failure), very long queues.
+- The pk_names registry at 100k under concurrent writers; registry rebuild from files after loss of the database.
+
+
+5. CLEANUP
+----------
+Tests delete their own /tmp/pk-review3-tables-* folders (verified: none left by test runs). The deletion of the scratch
+folder /tmp/pk-review3-tables-scratch was REFUSED by the permission system, both with /bin/rm -rf and with the
+shell's configured rm; it still holds probe
+files (apfs/, edit.py, edit2.py, perf.json, probe.py, t.db, test_*.py.out). Not worked around. Nothing was written
+outside proto/review3/tables/ and /tmp; no __pycache__ in proto/review3/tables/.

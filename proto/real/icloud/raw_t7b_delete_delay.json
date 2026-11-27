@@ -1,0 +1,20 @@
+[
+  {
+    "docID": 35685,
+    "unlinked": "20:22:23",
+    "delete_item_at": "20:22:26.083",
+    "delay_s": 2.3
+  },
+  {
+    "docID": 35687,
+    "unlinked": "20:22:41",
+    "delete_item_at": "20:22:43.014",
+    "delay_s": 1.7
+  },
+  {
+    "docID": 35689,
+    "unlinked": "20:22:58",
+    "delete_item_at": "20:23:00.408",
+    "delay_s": 1.7
+  }
+]

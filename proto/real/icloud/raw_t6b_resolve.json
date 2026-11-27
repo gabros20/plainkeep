@@ -1,0 +1,24 @@
+{
+  "before": {
+    "listing": [
+      "note.md",
+      "pic.png"
+    ],
+    "conflicts_key": true,
+    "versions": [
+      "/System/Volumes/Data/.DocumentRevisions-V100/PerUID/501/8b6a/com.apple.ubiquity/E20A8AAF-BB70-45D2-B956-DB388F6D92C6_f5dff_a6lp.png"
+    ]
+  },
+  "after": {
+    "listing": [
+      "note.md",
+      "pic.png"
+    ],
+    "conflicts_key": false,
+    "versions": 0,
+    "remove_other_versions": [
+      true,
+      null
+    ]
+  }
+}

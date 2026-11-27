@@ -1,0 +1,21 @@
+{
+  "NSMetadataQueryUbiquitousDocumentsScope": {
+    "started": true,
+    "results": 0,
+    "gathering": false
+  },
+  "NSMetadataQueryUbiquitousDataScope": {
+    "started": true,
+    "results": 0,
+    "gathering": false
+  },
+  "NSMetadataQueryAccessibleUbiquitousExternalDocumentsScope": {
+    "started": true,
+    "results": 0,
+    "gathering": false
+  },
+  "local-scope:test-folder": {
+    "started": true,
+    "results": 0
+  }
+}

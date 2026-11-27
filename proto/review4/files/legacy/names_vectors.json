@@ -1,0 +1,202 @@
+{
+ "_about": "R6 name vectors. slug_valid / slug_invalid use the AMENDED slug rules; 'spec06' notes where PKF 0.6 as written differs. collisions: name_key equality (NFC + full case folding, Unicode 15.0). obsidian: str.lower() equality (assumed = JS toLowerCase).",
+ "slug_valid": {
+  "日本語-メモ": "Japanese",
+  "メモ・ノート": "U+30FB allowed by 0.6",
+  "árvíztűrő-tükörfúrógép": "Hungarian",
+  "Őszi-ütem": "Hungarian upper",
+  "مرحبا-بالعالم": "Arabic",
+  "αλφάβητο-ελληνικά": "Greek",
+  "σας": "final sigma",
+  "ΣΑΣ": "Greek upper",
+  "Привет-мир": "Cyrillic",
+  "हिन्दी-नोट": "Devanagari with virama",
+  "क्‍ष": "Devanagari with ZWJ between virama and letter",
+  "क्ष": "Devanagari conjunct without joiner",
+  "می‌خواهم": "Persian with ZWNJ",
+  "한글-메모": "Hangul syllables",
+  "straße": "German",
+  "İstanbul": "Turkish dotted capital",
+  "ıstanbul": "Turkish dotless",
+  "Äpfel": "German upper",
+  "system-sketch.excalidraw": "listed suffix",
+  "ǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖǖ": "200 bytes, valid; HFS+ NFD length 300 UTF-16 units (warning)",
+  "con-notes": "not a device name",
+  "console": "not a device name",
+  "lpt10": "not a device name",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "exactly 200 bytes"
+ },
+ "slug_invalid": {
+  "con": "windows-device-name",
+  "CON": "windows-device-name",
+  "Con.excalidraw": "windows-device-name",
+  "lpt1": "windows-device-name",
+  "com0": "windows-device-name (amended: Microsoft lists COM0/LPT0)",
+  "name.": "trailing-dot-or-space",
+  "a:b": "forbidden-char",
+  "a/b": "forbidden-char",
+  "a\tb": "control-char",
+  "a--b": "double-hyphen",
+  "-a": "hyphen-at-edge",
+  "a-": "hyphen-at-edge",
+  "rocket-🚀": "disallowed-char",
+  "a_b": "disallowed-char",
+  "a b": "disallowed-char",
+  "Café": "not-nfc",
+  "": "empty",
+  "a--conflict-b": "conflict-marker",
+  "‍abc": "joiner-placement (amended; 0.6 accepts)",
+  "abc‌": "joiner-placement (amended; 0.6 accepts)",
+  "a‌-b": "joiner-placement (amended; 0.6 accepts)",
+  "́abc": "bad-first-char (amended; 0.6 accepts)",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "too-long",
+  "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé": "too-long (202 bytes)",
+  "Kelvin-K": "not-nfc (U+212A normalises to K)"
+ },
+ "collisions": [
+  [
+   "Äpfel",
+   "äpfel",
+   true,
+   "German umlaut case"
+  ],
+  [
+   "Straße",
+   "strasse",
+   true,
+   "ß folds to ss"
+  ],
+  [
+   "ẞ",
+   "ss",
+   true,
+   "capital sharp s"
+  ],
+  [
+   "Äpfel",
+   "Äpfel",
+   true,
+   "NFD vs NFC"
+  ],
+  [
+   "ΣΑΣ",
+   "σας",
+   true,
+   "Greek upper vs final sigma"
+  ],
+  [
+   "σας",
+   "σασ",
+   true,
+   "final sigma folds to sigma"
+  ],
+  [
+   "ΜΑΪΟΣ",
+   "μαϊος",
+   true,
+   "Greek dialytika"
+  ],
+  [
+   "Привет",
+   "привет",
+   true,
+   "Cyrillic"
+  ],
+  [
+   "ISTANBUL",
+   "istanbul",
+   true,
+   "ASCII I folds to i (no Turkic folding)"
+  ],
+  [
+   "ISTANBUL",
+   "ıstanbul",
+   false,
+   "dotless i is its own letter"
+  ],
+  [
+   "İstanbul",
+   "istanbul",
+   false,
+   "dotted capital I folds to i + U+0307"
+  ],
+  [
+   "İstanbul",
+   "i̇stanbul",
+   true,
+   "dotted capital I vs i + combining dot"
+  ],
+  [
+   "ıstanbul",
+   "istanbul",
+   false,
+   "dotless vs dotted lowercase"
+  ],
+  [
+   "ﬁle",
+   "file",
+   true,
+   "fi ligature (full folding)"
+  ],
+  [
+   "한글",
+   "한글",
+   true,
+   "Hangul NFC vs conjoining jamo (NFD)"
+  ],
+  [
+   "한",
+   "ㅎㅏㄴ",
+   false,
+   "Hangul syllable vs compatibility jamo"
+  ],
+  [
+   "क्ष",
+   "क्‍ष",
+   false,
+   "Devanagari: ZWJ makes a different name (confusable)"
+  ],
+  [
+   "میخواهم",
+   "می‌خواهم",
+   false,
+   "Persian: ZWNJ makes a different name (confusable)"
+  ],
+  [
+   "a",
+   "а",
+   false,
+   "Latin a vs Cyrillic a (confusable, UTS #39 not implemented)"
+  ],
+  [
+   "Ǆ",
+   "ǆ",
+   true,
+   "DŽ digraph"
+  ],
+  [
+   "K",
+   "k",
+   true,
+   "Kelvin sign"
+  ],
+  [
+   "Ω",
+   "ω",
+   true,
+   "Ohm sign (NFC to Omega, then folds)"
+  ],
+  [
+   "Ꭰ",
+   "ꭰ",
+   true,
+   "Cherokee: folding maps lowercase to UPPERCASE"
+  ],
+  [
+   "Őszi",
+   "őszi",
+   true,
+   "Hungarian double acute"
+  ]
+ ]
+}

@@ -1,0 +1,122 @@
+review3 / causal : R1 (one operation log, absence as observation) and R4 (phone guarantees)
+Run: python3 -B test_repro.py (6 s) · python3 -B test_phone4.py (2 s) · python3 -B test_causal.py (4 min). All OK.
+Stdlib only. 1a uses real git repos under /tmp/pk-review3-causal-*, removed by the test itself.
+
+FILES
+- v06_repl.py, v06_conflicts.py, v06_phone.py   verbatim copies of proto/review2 (never edited)
+- repro06.py      part 1: the five 0.6 failures on the copied code (+ a real git repo for 1a)
+- causal.py       R1/R4 model: ops with dot, ctx, depth; Store (union of ops, pure view); hash-chained
+                  immutable segments; chunked snapshots + manifest; replica engine (context-keyed device
+                  state, scan, absence rules, projection, verbs); 3-way carrier (Syncthing-like conflicts,
+                  modify beats delete, placeholders, selective-sync exclusion, torn/rewind/dup faults)
+- histories.py    random 3-replica histories, ground truth, the four invariants
+- phone4.py       R4 phone over a fault-injecting FS (write points, process kill, power loss, visibility)
+- test_repro.py · test_causal.py · test_phone4.py
+
+1. REPRODUCTIONS (0.6 code)                                   R1/R4 rerun
+a  git switch main->maint, main has 100 more notes:            R1 (engine reads .git/HEAD, state keyed by context):
+   100 tombstones; back on main the 100 come back with         0 tombstones, 120/120 alive, git status clean (100 and 5).
+   ledger-listed bytes: 100 trashed, git status 100 deleted.   Without reading HEAD: 2 notes -> 2 tombstones; 5 and 100
+   With 5 notes: 5 / 5 / 5.                                    only stopped by the mass guard. Context keying does the work.
+b  rename delivered late (old path gone first), 50 notes:      Carrier mode, 200-note vault, 3 renamed, removal first, new
+   50 tombstones, 50 trashed, 0 alive.                         files next, log last. R1 AS WRITTEN: 3 tombstones on B, 3 into
+                                                               custody, 9 tombstones in all, 0/3 notes survive.
+                                                               Amended (causal settle): 0 tombstones, 3/3 present.
+c  restore of exact old bytes: blocked 50/50 on the restorer;  restore op names the delete: 50/50 restored everywhere with
+   with 0.6's device-local mark, gone everywhere 50/50.        exact bytes, plainkeep and carrier mode.
+d  display: typo fix moves to a conflict copy 67/200.         deepest value: 0/200 (also after settling on the other copy).
+e  phone, Core r6 §9 rule (replay own unacknowledged only),    R4 (image + every retained op outside coverage): 0/200.
+   older image after a peer ack: 200/200 runs miss edits
+   (867). review2's model replayed everything: 0 (stronger
+   than its spec, as the reviewer said).
+
+2. RANDOM HISTORIES (amended rules) : 3,000, 0 violations
+   1,500 plainkeep mode + 1,500 carrier mode, 30-70 steps each, 3 replicas, then settle (max 9/10 rounds).
+   Invariants: convergence (same op set, same vault files); no write lost unless superseded by an op that saw
+   it; every tombstone answers a user's delete intent and nothing is gone without one; no 'alive' op made on a
+   deleted record unless it is a restore; carrier: no file shows bytes a live tombstone lists.
+   Exercised (plainkeep / carrier): branch switches 1190 / - (6301 notes absent on a branch), carrier rewinds
+   1123/1198, duplicated old segments 362/271, torn deliveries 946/575, device-state losses 1156/1146, retires
+   177/186, rejoins 155/155, restores 519/433, delete ops 4810/6822 (observed 922/1588), mass-absence reviews
+   282/705, folder-gone reviews -/167 (546 selective-sync exclusions), absences waiting for peers -/2535,
+   old bytes into custody 1340/100, own segments republished 888/1056, peer republished 1517/1638, gaps filled
+   from snapshots 1843/1521, orphan segments of retired members 8141/5598, snapshots 1693/1802 (2745/2557
+   chunks), bootstraps from snapshot 434/487, candidates 727/341, observed moves 1545/1887, carrier conflict
+   files -/1115, edits that beat a delete (revived by unlisted bytes) -/1387.
+   Reported apart, not hidden: 9 / 7 double-fault losses (an op held only by a device whose state was lost,
+   whose own log files a carrier rewind then removed: no design can recover it); 75 Finder deletes in carrier
+   mode that no surviving engine observed (file gone everywhere, no tombstone: 0.6 caveat B remains).
+   Phone (test_phone4): kill at all 151 phone write points: 0 acknowledged saves lost, 0 divergence; 600 double
+   kills (second during restart): 0. Retire while offline then rejoin, 200 runs: 0 lost, 496 offline saves
+   read as candidates, always a new member. Alias release, 300 histories: 0 releases before every active
+   member acknowledged the rename and dropped its links (54 released, 246 still gated).
+
+3. R1/R4 AS WRITTEN vs AMENDED (500 histories per mode, same seeds)
+   as written: plainkeep 21/500 violate (stores and files differ); carrier 30/500 (stores differ).
+   amended minus one amendment: peer_repair 13 + 22, gap_snapshots 3 + 0, causal_settle 0 + 8 (tombstones
+   without intent); the others 0 in random runs and shown by the targeted tests below.
+
+AMENDMENTS (where R1 or R4 as written failed or needed changing; corrected rule)
+A1 Carrier mode: settle by peers, not by time. As written, an absence settled over two scans and a period;
+   a rename (or any removal) delivered before its new file and log made tombstones (1b: 3/3 notes lost; 8/500
+   random histories with tombstones nobody asked for; branch switch of a worktree carried by a file service:
+   6 tombstones, 0/3 notes survive). RULE: in carrier mode an absence becomes a delete only when every other
+   active member has scanned after seeing this replica's probe (written after the absence was first seen) and
+   this replica holds that member's log up to that acknowledgement. A member that logs a move does so before
+   renaming, and every member scans before it acknowledges, so the move is always known first. Cost: an
+   offline member delays observed deletes (explicit deletes are immediate) until it returns or is retired.
+A2 Carrier mode: old bytes wait the same way. Bytes a live tombstone lists are held as 'suspect', not taken
+   into custody, until A1's condition holds; a restore whose op arrives later than its file is then honoured.
+A3 Absence of a whole folder is a scope change. Dropbox-style selective sync removes a folder with no
+   placeholder; as written 2 tombstones and the notes vanished from every replica (0/2). RULE: if the folder
+   itself is gone, the absences are one review item ('folder-gone'), never deletes (amended 2/2 kept).
+A4 Mass guard floor. "More than 20 or 2%" makes every absence 'mass' below 50 records (2% < 1): one Finder
+   delete in a 30-note vault became a review item. RULE: more than min(20, max(3, 2% of records)) unsettled
+   absences at once (counted over all pending absences, not one scan). Usability, not safety.
+A5 Peer repair. "The replica republishes from its own state" fails when the owner lost its device state
+   or is away (13/500 + 22/500 diverged without it). RULE: any replica that applied a verified segment may
+   republish it verbatim into the owner's folder (bytes are identical; no write conflict), except segments a
+   snapshot acknowledged by every active member covers.
+A6 Snapshots fill gaps at any time, not only at bootstrap. A member that bootstrapped before a snapshot
+   existed and then lost a segment to a rewind never recovered it (3/500). RULE: whenever a verified snapshot
+   covers more of a member's log than this replica applied, load it (union) and continue the chain from its
+   head hash. Also: the loaded image is the UNION of the newest verified snapshot of every owner.
+A7 A retired member's surviving segments are applied one by one (each on its own trailer, no chain), ops
+   beyond the retire point as candidates. Otherwise one lost segment makes all later ones unusable.
+A8 A device retires its own former members as soon as it learns of them (not only at bootstrap); otherwise a
+   member whose join was invisible at bootstrap stays 'active' forever and blocks A1 and compaction.
+A9 Phone (R4): a device that finds a torn own segment, or a peer acknowledgement beyond its own head, must
+   continue as a NEW member (retiring the old). As written, after a power loss without flush the phone
+   reused sequence numbers and a peer stuck on its chain (1-2/151 kill points); amended 0/151.
+A10 Segments carry their context (branch) and only same-context segments apply. A file carrier on a git
+   worktree mixes branches' log folders; unlabelled, a branch edit leaked into main (test e).
+A11 Carrier mode also logs `create` (no bytes), so delete and move ops have a causal context to supersede.
+   A move writes exist=alive: a move beats a concurrent delete like any edit.
+A12 Engine rules R1 relies on (R2 territory, found here): a verb on an unavailable (placeholder) file
+   downloads it first, else a delete or move destroys bytes the engine never saw (found by the random test);
+   a delete records the bytes it removed, and a restore writes those and never over a present file; a move
+   refuses an occupied destination; every projection write imports unscanned bytes first.
+Held as written: dots + causal context + depth; display = deepest then greatest hash; restore names the
+   delete; context-keyed device state; complete-inventory move detection; placeholders are unavailable not
+   absent; settled over two scans; chunked snapshots with coverage; loaded image = image + every retained op
+   outside coverage; four save states (phone without flush reports written, written-not-flushed, received,
+   covered); explicit membership, retire, rejoin as new member with candidates; causal context not LWW.
+
+UNTESTED / LIMITS
+- No real carrier (Syncthing, iCloud, Obsidian Sync, Dropbox) and no real phone: carriers and the phone FS are
+  models. Obsidian line merges and iCloud 'name 2.md' folding were not re-run (round 2 covered them).
+- Carrier mode cannot stop a stale backup from overwriting a LIVE note (the carrier pushes it); random
+  stale restores in carrier mode were limited to deleted records. Carrier mode on a git worktree: the engine
+  keeps the logs right (test d) but the carrier itself spreads checkouts as file removals; recommend refusing
+  or warning about carrier mode on a git worktree.
+- Engine deletes are only as complete as observation: a Finder delete no surviving engine saw has no
+  tombstone (75 cases), so old bytes of it could come back unrecognised. Edits concurrent with a delete
+  revive the record (edit beats delete, 1387 cases), by design.
+- Compaction was rarely reached in random runs (16 segments compacted in carrier mode, 0 in plainkeep): the
+  all-members gate is seldom met with frequent device resets and offline members. The gate itself was tested
+  in test_phone4 (alias release and covered state) and test a, not at scale.
+- Power loss is pessimistic: unflushed data stays at risk until a flush (real OSes write back in seconds);
+  rename durability without a directory fsync was not modelled. 63 'written' saves lost on every device after
+  power loss without flush is the reason the phone must promise only 'written'.
+- Transition ops (R3), epochs, real text merging, the 100k-record scale and real clocks: not covered here.
+- Settle period, probes and acks are per tick, not wall clock; the 4 MB chunk limit is scaled to 1.5 KB/64 B.

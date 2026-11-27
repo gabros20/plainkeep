@@ -1,0 +1,1750 @@
+{
+ "trials": [
+  {
+   "kind": "process",
+   "delay_ms": 0,
+   "rep": 0,
+   "path": "dirty/process-0-0-1.md",
+   "typed_ms": 11,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000001\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER001\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 500,
+   "rep": 0,
+   "path": "dirty/process-500-0-2.md",
+   "typed_ms": 9,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000002\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER002\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 1500,
+   "rep": 0,
+   "path": "dirty/process-1500-0-3.md",
+   "typed_ms": 18,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000003\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER003\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 2500,
+   "rep": 0,
+   "path": "dirty/process-2500-0-4.md",
+   "typed_ms": 23,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000004\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER004\n"
+  },
+  {
+   "kind": "process_conflict",
+   "delay_ms": 0,
+   "rep": 0,
+   "path": "dirty/process_conflict-0-0-5.md",
+   "typed_ms": 12,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000005\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one USER005, edited by pk.\n"
+  },
+  {
+   "kind": "process_conflict",
+   "delay_ms": 500,
+   "rep": 0,
+   "path": "dirty/process_conflict-500-0-6.md",
+   "typed_ms": 22,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000006\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one USER006, edited by pk.\n"
+  },
+  {
+   "kind": "process_conflict",
+   "delay_ms": 1500,
+   "rep": 0,
+   "path": "dirty/process_conflict-1500-0-7.md",
+   "typed_ms": 9,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000007\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one USER007, edited by pk.\n"
+  },
+  {
+   "kind": "process_conflict",
+   "delay_ms": 2500,
+   "rep": 0,
+   "path": "dirty/process_conflict-2500-0-8.md",
+   "typed_ms": 9,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000008\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER008\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 0,
+   "rep": 0,
+   "path": "dirty/external-0-0-9.md",
+   "typed_ms": 9,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: external"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000009\ntitle: trial\nstatus: external\n---\n\n# Trial\n\nLine one.\nUSER009\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 500,
+   "rep": 0,
+   "path": "dirty/external-500-0-10.md",
+   "typed_ms": 10,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: external"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000010\ntitle: trial\nstatus: external\n---\n\n# Trial\n\nLine one.\nUSER010\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 1500,
+   "rep": 0,
+   "path": "dirty/external-1500-0-11.md",
+   "typed_ms": 10,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: external"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000011\ntitle: trial\nstatus: external\n---\n\n# Trial\n\nLine one.\nUSER011\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 2500,
+   "rep": 0,
+   "path": "dirty/external-2500-0-12.md",
+   "typed_ms": 9,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: external"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000012\ntitle: trial\nstatus: external\n---\n\n# Trial\n\nLine one.\nUSER012\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 0,
+   "rep": 0,
+   "path": "dirty/modify_stale-0-0-13.md",
+   "typed_ms": 19,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: modified"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000013\ntitle: trial\nstatus: modified\n---\n\n# Trial\n\nLine one.\nUSER013\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 500,
+   "rep": 0,
+   "path": "dirty/modify_stale-500-0-14.md",
+   "typed_ms": 14,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: modified"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000014\ntitle: trial\nstatus: modified\n---\n\n# Trial\n\nLine one.\nUSER014\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 1500,
+   "rep": 0,
+   "path": "dirty/modify_stale-1500-0-15.md",
+   "typed_ms": 13,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: modified"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000015\ntitle: trial\nstatus: modified\n---\n\n# Trial\n\nLine one.\nUSER015\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 2500,
+   "rep": 0,
+   "path": "dirty/modify_stale-2500-0-16.md",
+   "typed_ms": 16,
+   "op_result": null,
+   "typed_in_editor_after_op": false,
+   "process_saw_typed": null,
+   "user_on_disk": false,
+   "op_on_disk": true,
+   "user_in_A": false,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: modified"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000016\ntitle: trial\nstatus: modified\n---\n\n# Trial\n\nLine one.\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 0,
+   "rep": 1,
+   "path": "dirty/process-0-1-17.md",
+   "typed_ms": 14,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000017\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER017\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 500,
+   "rep": 1,
+   "path": "dirty/process-500-1-18.md",
+   "typed_ms": 12,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000018\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER018\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 1500,
+   "rep": 1,
+   "path": "dirty/process-1500-1-19.md",
+   "typed_ms": 15,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000019\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER019\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 2500,
+   "rep": 1,
+   "path": "dirty/process-2500-1-20.md",
+   "typed_ms": 16,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000020\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER020\n"
+  },
+  {
+   "kind": "process_conflict",
+   "delay_ms": 0,
+   "rep": 1,
+   "path": "dirty/process_conflict-0-1-21.md",
+   "typed_ms": 15,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000021\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one USER021, edited by pk.\n"
+  },
+  {
+   "kind": "process_conflict",
+   "delay_ms": 500,
+   "rep": 1,
+   "path": "dirty/process_conflict-500-1-22.md",
+   "typed_ms": 13,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000022\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one USER022, edited by pk.\n"
+  },
+  {
+   "kind": "process_conflict",
+   "delay_ms": 1500,
+   "rep": 1,
+   "path": "dirty/process_conflict-1500-1-23.md",
+   "typed_ms": 12,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000023\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one USER023, edited by pk.\n"
+  },
+  {
+   "kind": "process_conflict",
+   "delay_ms": 2500,
+   "rep": 1,
+   "path": "dirty/process_conflict-2500-1-24.md",
+   "typed_ms": 13,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000024\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER024\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 0,
+   "rep": 1,
+   "path": "dirty/external-0-1-25.md",
+   "typed_ms": 12,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: external"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000025\ntitle: trial\nstatus: external\n---\n\n# Trial\n\nLine one.\nUSER025\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 500,
+   "rep": 1,
+   "path": "dirty/external-500-1-26.md",
+   "typed_ms": 10,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: external"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000026\ntitle: trial\nstatus: external\n---\n\n# Trial\n\nLine one.\nUSER026\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 1500,
+   "rep": 1,
+   "path": "dirty/external-1500-1-27.md",
+   "typed_ms": 11,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: external"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000027\ntitle: trial\nstatus: external\n---\n\n# Trial\n\nLine one.\nUSER027\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 2500,
+   "rep": 1,
+   "path": "dirty/external-2500-1-28.md",
+   "typed_ms": 10,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: external"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000028\ntitle: trial\nstatus: external\n---\n\n# Trial\n\nLine one.\nUSER028\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 0,
+   "rep": 1,
+   "path": "dirty/modify_stale-0-1-29.md",
+   "typed_ms": 10,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: modified"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000029\ntitle: trial\nstatus: modified\n---\n\n# Trial\n\nLine one.\nUSER029\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 500,
+   "rep": 1,
+   "path": "dirty/modify_stale-500-1-30.md",
+   "typed_ms": 9,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: modified"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000030\ntitle: trial\nstatus: modified\n---\n\n# Trial\n\nLine one.\nUSER030\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 1500,
+   "rep": 1,
+   "path": "dirty/modify_stale-1500-1-31.md",
+   "typed_ms": 8,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: modified"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000031\ntitle: trial\nstatus: modified\n---\n\n# Trial\n\nLine one.\nUSER031\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 2500,
+   "rep": 1,
+   "path": "dirty/modify_stale-2500-1-32.md",
+   "typed_ms": 12,
+   "op_result": null,
+   "typed_in_editor_after_op": false,
+   "process_saw_typed": null,
+   "user_on_disk": false,
+   "op_on_disk": true,
+   "user_in_A": false,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: modified"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000032\ntitle: trial\nstatus: modified\n---\n\n# Trial\n\nLine one.\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 0,
+   "rep": 2,
+   "path": "dirty/process-0-2-33.md",
+   "typed_ms": 11,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000033\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER033\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 500,
+   "rep": 2,
+   "path": "dirty/process-500-2-34.md",
+   "typed_ms": 15,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000034\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER034\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 1500,
+   "rep": 2,
+   "path": "dirty/process-1500-2-35.md",
+   "typed_ms": 24,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000035\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER035\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 2500,
+   "rep": 2,
+   "path": "dirty/process-2500-2-36.md",
+   "typed_ms": 10,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000036\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER036\n"
+  },
+  {
+   "kind": "process_conflict",
+   "delay_ms": 0,
+   "rep": 2,
+   "path": "dirty/process_conflict-0-2-37.md",
+   "typed_ms": 18,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000037\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one USER037, edited by pk.\n"
+  },
+  {
+   "kind": "process_conflict",
+   "delay_ms": 500,
+   "rep": 2,
+   "path": "dirty/process_conflict-500-2-38.md",
+   "typed_ms": 15,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000038\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one USER038, edited by pk.\n"
+  },
+  {
+   "kind": "process_conflict",
+   "delay_ms": 1500,
+   "rep": 2,
+   "path": "dirty/process_conflict-1500-2-39.md",
+   "typed_ms": 20,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000039\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one USER039, edited by pk.\n"
+  },
+  {
+   "kind": "process_conflict",
+   "delay_ms": 2500,
+   "rep": 2,
+   "path": "dirty/process_conflict-2500-2-40.md",
+   "typed_ms": 18,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000040\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER040\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 0,
+   "rep": 2,
+   "path": "dirty/external-0-2-41.md",
+   "typed_ms": 19,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: external"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000041\ntitle: trial\nstatus: external\n---\n\n# Trial\n\nLine one.\nUSER041\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 500,
+   "rep": 2,
+   "path": "dirty/external-500-2-42.md",
+   "typed_ms": 21,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: external"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000042\ntitle: trial\nstatus: external\n---\n\n# Trial\n\nLine one.\nUSER042\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 1500,
+   "rep": 2,
+   "path": "dirty/external-1500-2-43.md",
+   "typed_ms": 44,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: external"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000043\ntitle: trial\nstatus: external\n---\n\n# Trial\n\nLine one.\nUSER043\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 2500,
+   "rep": 2,
+   "path": "dirty/external-2500-2-44.md",
+   "typed_ms": 72,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: external"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000044\ntitle: trial\nstatus: external\n---\n\n# Trial\n\nLine one.\nUSER044\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 0,
+   "rep": 2,
+   "path": "dirty/modify_stale-0-2-45.md",
+   "typed_ms": 17,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: modified"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000045\ntitle: trial\nstatus: modified\n---\n\n# Trial\n\nLine one.\nUSER045\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 500,
+   "rep": 2,
+   "path": "dirty/modify_stale-500-2-46.md",
+   "typed_ms": 12,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: modified"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000046\ntitle: trial\nstatus: modified\n---\n\n# Trial\n\nLine one.\nUSER046\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 1500,
+   "rep": 2,
+   "path": "dirty/modify_stale-1500-2-47.md",
+   "typed_ms": 13,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: modified"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000047\ntitle: trial\nstatus: modified\n---\n\n# Trial\n\nLine one.\nUSER047\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 2500,
+   "rep": 2,
+   "path": "dirty/modify_stale-2500-2-48.md",
+   "typed_ms": 12,
+   "op_result": null,
+   "typed_in_editor_after_op": false,
+   "process_saw_typed": null,
+   "user_on_disk": false,
+   "op_on_disk": true,
+   "user_in_A": false,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: modified"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000048\ntitle: trial\nstatus: modified\n---\n\n# Trial\n\nLine one.\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 0,
+   "rep": 3,
+   "path": "dirty/process-0-3-49.md",
+   "typed_ms": 18,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000049\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER049\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 500,
+   "rep": 3,
+   "path": "dirty/process-500-3-50.md",
+   "typed_ms": 8,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000050\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER050\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 1500,
+   "rep": 3,
+   "path": "dirty/process-1500-3-51.md",
+   "typed_ms": 8,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000051\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER051\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 2500,
+   "rep": 3,
+   "path": "dirty/process-2500-3-52.md",
+   "typed_ms": 8,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000052\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER052\n"
+  },
+  {
+   "kind": "process_conflict",
+   "delay_ms": 0,
+   "rep": 3,
+   "path": "dirty/process_conflict-0-3-53.md",
+   "typed_ms": 48,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000053\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one USER053, edited by pk.\n"
+  },
+  {
+   "kind": "process_conflict",
+   "delay_ms": 500,
+   "rep": 3,
+   "path": "dirty/process_conflict-500-3-54.md",
+   "typed_ms": 22,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000054\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one USER054, edited by pk.\n"
+  },
+  {
+   "kind": "process_conflict",
+   "delay_ms": 1500,
+   "rep": 3,
+   "path": "dirty/process_conflict-1500-3-55.md",
+   "typed_ms": 13,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000055\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one USER055, edited by pk.\n"
+  },
+  {
+   "kind": "process_conflict",
+   "delay_ms": 2500,
+   "rep": 3,
+   "path": "dirty/process_conflict-2500-3-56.md",
+   "typed_ms": 10,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000056\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER056\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 0,
+   "rep": 3,
+   "path": "dirty/external-0-3-57.md",
+   "typed_ms": 11,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: external"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000057\ntitle: trial\nstatus: external\n---\n\n# Trial\n\nLine one.\nUSER057\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 500,
+   "rep": 3,
+   "path": "dirty/external-500-3-58.md",
+   "typed_ms": 12,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: external"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000058\ntitle: trial\nstatus: external\n---\n\n# Trial\n\nLine one.\nUSER058\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 1500,
+   "rep": 3,
+   "path": "dirty/external-1500-3-59.md",
+   "typed_ms": 10,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: external"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000059\ntitle: trial\nstatus: external\n---\n\n# Trial\n\nLine one.\nUSER059\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 2500,
+   "rep": 3,
+   "path": "dirty/external-2500-3-60.md",
+   "typed_ms": 25,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: external"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000060\ntitle: trial\nstatus: external\n---\n\n# Trial\n\nLine one.\nUSER060\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 0,
+   "rep": 3,
+   "path": "dirty/modify_stale-0-3-61.md",
+   "typed_ms": 16,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: modified"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000061\ntitle: trial\nstatus: modified\n---\n\n# Trial\n\nLine one.\nUSER061\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 500,
+   "rep": 3,
+   "path": "dirty/modify_stale-500-3-62.md",
+   "typed_ms": 14,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: modified"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000062\ntitle: trial\nstatus: modified\n---\n\n# Trial\n\nLine one.\nUSER062\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 1500,
+   "rep": 3,
+   "path": "dirty/modify_stale-1500-3-63.md",
+   "typed_ms": 15,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: modified"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000063\ntitle: trial\nstatus: modified\n---\n\n# Trial\n\nLine one.\nUSER063\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 2500,
+   "rep": 3,
+   "path": "dirty/modify_stale-2500-3-64.md",
+   "typed_ms": 13,
+   "op_result": null,
+   "typed_in_editor_after_op": false,
+   "process_saw_typed": null,
+   "user_on_disk": false,
+   "op_on_disk": true,
+   "user_in_A": false,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: modified"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000064\ntitle: trial\nstatus: modified\n---\n\n# Trial\n\nLine one.\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 0,
+   "rep": 4,
+   "path": "dirty/process-0-4-65.md",
+   "typed_ms": 51,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000065\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER065\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 500,
+   "rep": 4,
+   "path": "dirty/process-500-4-66.md",
+   "typed_ms": 17,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000066\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER066\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 1500,
+   "rep": 4,
+   "path": "dirty/process-1500-4-67.md",
+   "typed_ms": 16,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000067\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER067\n"
+  },
+  {
+   "kind": "process",
+   "delay_ms": 2500,
+   "rep": 4,
+   "path": "dirty/process-2500-4-68.md",
+   "typed_ms": 24,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000068\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER068\n"
+  },
+  {
+   "kind": "process_conflict",
+   "delay_ms": 0,
+   "rep": 4,
+   "path": "dirty/process_conflict-0-4-69.md",
+   "typed_ms": 63,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000069\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one USER069, edited by pk.\n"
+  },
+  {
+   "kind": "process_conflict",
+   "delay_ms": 500,
+   "rep": 4,
+   "path": "dirty/process_conflict-500-4-70.md",
+   "typed_ms": 14,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000070\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one USER070, edited by pk.\n"
+  },
+  {
+   "kind": "process_conflict",
+   "delay_ms": 1500,
+   "rep": 4,
+   "path": "dirty/process_conflict-1500-4-71.md",
+   "typed_ms": 11,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": false,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000071\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one USER071, edited by pk.\n"
+  },
+  {
+   "kind": "process_conflict",
+   "delay_ms": 2500,
+   "rep": 4,
+   "path": "dirty/process_conflict-2500-4-72.md",
+   "typed_ms": 14,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000072\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER072\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 0,
+   "rep": 4,
+   "path": "dirty/external-0-4-73.md",
+   "typed_ms": 15,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: external"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000073\ntitle: trial\nstatus: external\n---\n\n# Trial\n\nLine one.\nUSER073\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 500,
+   "rep": 4,
+   "path": "dirty/external-500-4-74.md",
+   "typed_ms": 16,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: external"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000074\ntitle: trial\nstatus: external\n---\n\n# Trial\n\nLine one.\nUSER074\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 1500,
+   "rep": 4,
+   "path": "dirty/external-1500-4-75.md",
+   "typed_ms": 18,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: external"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000075\ntitle: trial\nstatus: external\n---\n\n# Trial\n\nLine one.\nUSER075\n"
+  },
+  {
+   "kind": "external",
+   "delay_ms": 2500,
+   "rep": 4,
+   "path": "dirty/external-2500-4-76.md",
+   "typed_ms": 13,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: external"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000076\ntitle: trial\nstatus: external\n---\n\n# Trial\n\nLine one.\nUSER076\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 0,
+   "rep": 4,
+   "path": "dirty/modify_stale-0-4-77.md",
+   "typed_ms": 23,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: modified"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000077\ntitle: trial\nstatus: modified\n---\n\n# Trial\n\nLine one.\nUSER077\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 500,
+   "rep": 4,
+   "path": "dirty/modify_stale-500-4-78.md",
+   "typed_ms": 15,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: modified"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000078\ntitle: trial\nstatus: modified\n---\n\n# Trial\n\nLine one.\nUSER078\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 1500,
+   "rep": 4,
+   "path": "dirty/modify_stale-1500-4-79.md",
+   "typed_ms": 14,
+   "op_result": null,
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": null,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: modified"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000079\ntitle: trial\nstatus: modified\n---\n\n# Trial\n\nLine one.\nUSER079\n"
+  },
+  {
+   "kind": "modify_stale",
+   "delay_ms": 2500,
+   "rep": 4,
+   "path": "dirty/modify_stale-2500-4-80.md",
+   "typed_ms": 18,
+   "op_result": null,
+   "typed_in_editor_after_op": false,
+   "process_saw_typed": null,
+   "user_on_disk": false,
+   "op_on_disk": true,
+   "user_in_A": false,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: modified"
+   ],
+   "disk": "---\ntype: note\nid: pk_dirty000000000080\ntitle: trial\nstatus: modified\n---\n\n# Trial\n\nLine one.\n"
+  }
+ ],
+ "summary": {
+  "process@0": {
+   "n": 5,
+   "both_survive": 5,
+   "user_lost": 0,
+   "op_lost": 0,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 0
+  },
+  "process@500": {
+   "n": 5,
+   "both_survive": 5,
+   "user_lost": 0,
+   "op_lost": 0,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 0
+  },
+  "process@1500": {
+   "n": 5,
+   "both_survive": 5,
+   "user_lost": 0,
+   "op_lost": 0,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 0
+  },
+  "process@2500": {
+   "n": 5,
+   "both_survive": 5,
+   "user_lost": 0,
+   "op_lost": 0,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 0
+  },
+  "process_conflict@0": {
+   "n": 5,
+   "both_survive": 5,
+   "user_lost": 0,
+   "op_lost": 0,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 0
+  },
+  "process_conflict@500": {
+   "n": 5,
+   "both_survive": 5,
+   "user_lost": 0,
+   "op_lost": 0,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 0
+  },
+  "process_conflict@1500": {
+   "n": 5,
+   "both_survive": 5,
+   "user_lost": 0,
+   "op_lost": 0,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 0
+  },
+  "process_conflict@2500": {
+   "n": 5,
+   "both_survive": 0,
+   "user_lost": 0,
+   "op_lost": 5,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 5
+  },
+  "external@0": {
+   "n": 5,
+   "both_survive": 5,
+   "user_lost": 0,
+   "op_lost": 0,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 0
+  },
+  "external@500": {
+   "n": 5,
+   "both_survive": 5,
+   "user_lost": 0,
+   "op_lost": 0,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 0
+  },
+  "external@1500": {
+   "n": 5,
+   "both_survive": 5,
+   "user_lost": 0,
+   "op_lost": 0,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 0
+  },
+  "external@2500": {
+   "n": 5,
+   "both_survive": 5,
+   "user_lost": 0,
+   "op_lost": 0,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 0
+  },
+  "modify_stale@0": {
+   "n": 5,
+   "both_survive": 5,
+   "user_lost": 0,
+   "op_lost": 0,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 0
+  },
+  "modify_stale@500": {
+   "n": 5,
+   "both_survive": 5,
+   "user_lost": 0,
+   "op_lost": 0,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 0
+  },
+  "modify_stale@1500": {
+   "n": 5,
+   "both_survive": 5,
+   "user_lost": 0,
+   "op_lost": 0,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 0
+  },
+  "modify_stale@2500": {
+   "n": 5,
+   "both_survive": 0,
+   "user_lost": 5,
+   "op_lost": 0,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 0
+  }
+ }
+}

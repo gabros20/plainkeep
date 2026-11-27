@@ -1,0 +1,314 @@
+[
+ {
+  "name": "nested-1",
+  "body": "# A\na1\n## B\nb1\n### C\nc1\n## D\nd1\n",
+  "fragment": "A",
+  "own_text": "a1",
+  "sel": "f55ff16f66f43360",
+  "note": "child sections are not own text"
+ },
+ {
+  "name": "nested-2",
+  "body": "# A\na1\n## B\nb1\n### C\nc1\n## D\nd1\n",
+  "fragment": "B",
+  "own_text": "b1",
+  "sel": "7dc96f776c8423e5",
+  "note": ""
+ },
+ {
+  "name": "nested-3",
+  "body": "# A\na1\n## B\nb1\n### C\nc1\n## D\nd1\n",
+  "fragment": "C",
+  "own_text": "c1",
+  "sel": "d0f631ca1ddba8db",
+  "note": ""
+ },
+ {
+  "name": "codex-d9",
+  "body": "## Findings\nThe rate rose 4%.\n\n### Method\nSurvey of 200.\n",
+  "fragment": "Findings",
+  "own_text": "The rate rose 4%.",
+  "sel": "49b0dc2fdc61fed8",
+  "note": "0.6 prototype included '### Method' (descendants); PKF 0.6 §15 did not"
+ },
+ {
+  "name": "duplicate-first",
+  "body": "## Notes\nfirst\n## Other\nx\n## Notes\nsecond\n",
+  "fragment": "Notes",
+  "own_text": "first",
+  "sel": "a7937b64b8caa58f",
+  "note": "first match; checkers disambiguate duplicates by selector"
+ },
+ {
+  "name": "heading-path",
+  "body": "# Part 1\n## Notes\none\n# Part 2\n## Notes\ntwo\n",
+  "fragment": "Part 2#Notes",
+  "own_text": "two",
+  "sel": "3fc4ccfe745870e2",
+  "note": "Obsidian heading path"
+ },
+ {
+  "name": "heading-path-subseq",
+  "body": "# A\n## B\n### C\nc\n# X\n### C\nxc\n",
+  "fragment": "A#C",
+  "own_text": "c",
+  "sel": "2e7d2c03a9507ae2",
+  "note": "path segments are a subsequence of ancestors"
+ },
+ {
+  "name": "heading-path-2",
+  "body": "# A\n## B\n### C\nc\n# X\n### C\nxc\n",
+  "fragment": "X#C",
+  "own_text": "xc",
+  "sel": "207f5c1d8a3ec09f",
+  "note": ""
+ },
+ {
+  "name": "fence-hash-lines",
+  "body": "## Code\n```python\n# comment\n## not heading\n```\nafter\n## Next\nn\n",
+  "fragment": "Code",
+  "own_text": "```python\n# comment\n## not heading\n```\nafter",
+  "sel": "81bbf4ef1b8e1e16",
+  "note": "'#' lines in a fence are text"
+ },
+ {
+  "name": "fence-tilde-long",
+  "body": "## T\n~~~~\n```\n# x\n~~~\n~~~~~\nz\n## U\n",
+  "fragment": "T",
+  "own_text": "~~~~\n```\n# x\n~~~\n~~~~~\nz",
+  "sel": "fafb6670ef498e92",
+  "note": "a shorter closer does not close; a longer one does"
+ },
+ {
+  "name": "fence-backtick-info",
+  "body": "## I\n``` a`b\n# real heading\nq\n",
+  "fragment": "I",
+  "own_text": "``` a`b",
+  "sel": "bb46e4f0a28daaa2",
+  "note": "a backtick fence whose info has a backtick is not a fence"
+ },
+ {
+  "name": "fence-backtick-info-2",
+  "body": "## I\n``` a`b\n# real heading\nq\n",
+  "fragment": "real heading",
+  "own_text": "q",
+  "sel": "8e35c2cd3bf6641b",
+  "note": ""
+ },
+ {
+  "name": "fence-unclosed",
+  "body": "## U\n```\n# x\n\n\n",
+  "fragment": "U",
+  "own_text": "```\n# x",
+  "sel": "4b816d88fe413d65",
+  "note": "unclosed fence runs to the end; trailing empty lines go"
+ },
+ {
+  "name": "fence-blank-runs",
+  "body": "## F\n```\na\n\n\nb\n```\n",
+  "fragment": "F",
+  "own_text": "```\na\n\n\nb\n```",
+  "sel": "60408bd082ea348f",
+  "note": "empty-line runs inside a fence are kept"
+ },
+ {
+  "name": "crlf",
+  "body": "## A\r\nline one  \r\nline two\r\n",
+  "fragment": "A",
+  "own_text": "line one\nline two",
+  "sel": "b6858b03a6cae635",
+  "note": ""
+ },
+ {
+  "name": "lone-cr",
+  "body": "## A\rx\ry",
+  "fragment": "A",
+  "own_text": "x\ny",
+  "sel": "9ab9de25768ac172",
+  "note": ""
+ },
+ {
+  "name": "nfd-text",
+  "body": "## Notes\ncrème brûlée\n",
+  "fragment": "Notes",
+  "own_text": "crème brûlée",
+  "sel": "70766d13e529a74a",
+  "note": "NFC"
+ },
+ {
+  "name": "nfd-heading",
+  "body": "## Café\nx\n",
+  "fragment": "Café",
+  "own_text": "x",
+  "sel": "2d711642b726b044",
+  "note": "heading text matched after NFC"
+ },
+ {
+  "name": "case-space-heading",
+  "body": "##   Key   Points  \nx\n",
+  "fragment": "key points",
+  "own_text": "x",
+  "sel": "2d711642b726b044",
+  "note": "matching folds case and spaces"
+ },
+ {
+  "name": "trailing-ws",
+  "body": "## W\na \t\nb\t\n",
+  "fragment": "W",
+  "own_text": "a\nb",
+  "sel": "7e18f737311b2dc3",
+  "note": ""
+ },
+ {
+  "name": "hard-break-spaces",
+  "body": "## H\nroses are red  \nviolets\n",
+  "fragment": "H",
+  "own_text": "roses are red\nviolets",
+  "sel": "27ee9a8dca37fa3e",
+  "note": "two-space hard break is not kept (same hash as a soft break)"
+ },
+ {
+  "name": "hard-break-backslash",
+  "body": "## H\nroses are red\\\nviolets\n",
+  "fragment": "H",
+  "own_text": "roses are red\\\nviolets",
+  "sel": "d8f5f2163b2813cd",
+  "note": "backslash break is text"
+ },
+ {
+  "name": "blank-runs",
+  "body": "## B\n\n\na\n\n\n\nb\n\n",
+  "fragment": "B",
+  "own_text": "a\n\nb",
+  "sel": "38022fd2b8dbc5cb",
+  "note": "empty-line runs outside fences become one"
+ },
+ {
+  "name": "anchors-stripped",
+  "body": "## P\nfirst para ^abc123\n\nsecond\n^def\n\n- item\n",
+  "fragment": "P",
+  "own_text": "first para\n\nsecond\n\n- item",
+  "sel": "8629fb27397c4364",
+  "note": "block anchors are identity, not text"
+ },
+ {
+  "name": "anchor-block-tail",
+  "body": "## P\nfirst para ^abc123\n\nsecond\n^def\n\n- item\n",
+  "fragment": "^abc123",
+  "own_text": "first para",
+  "sel": "503630ec61863f8b",
+  "note": ""
+ },
+ {
+  "name": "anchor-block-own-line",
+  "body": "## P\nfirst para ^abc123\n\nsecond\n^def\n\n- item\n",
+  "fragment": "^def",
+  "own_text": "second",
+  "sel": "16367aacb67a4a01",
+  "note": ""
+ },
+ {
+  "name": "anchor-block-after-blank",
+  "body": "## P\n| a | b |\n| 1 | 2 |\n\n^tbl\n",
+  "fragment": "^tbl",
+  "own_text": "| a | b |\n| 1 | 2 |",
+  "sel": "4d2422e4d65b90e3",
+  "note": "an id line may follow one empty line (tables, quotes)"
+ },
+ {
+  "name": "anchor-multiline-block",
+  "body": "## P\nline one\nline two ^blk\n",
+  "fragment": "^blk",
+  "own_text": "line one\nline two",
+  "sel": "b6858b03a6cae635",
+  "note": ""
+ },
+ {
+  "name": "anchor-in-fence",
+  "body": "## Q\n```\nx ^notanchor\n```\n",
+  "fragment": "Q",
+  "own_text": "```\nx ^notanchor\n```",
+  "sel": "0ba30cf653621d57",
+  "note": "no anchors in fences"
+ },
+ {
+  "name": "anchor-in-fence-none",
+  "body": "## Q\n```\nx ^notanchor\n```\n",
+  "fragment": "^notanchor",
+  "own_text": null,
+  "sel": null,
+  "note": ""
+ },
+ {
+  "name": "transcript-anchors",
+  "body": "## Transcript\n- [00:01:12] **Anna:** It rose. ^t0072\n- [00:01:20] Then fell. ^t0080\n",
+  "fragment": "Transcript",
+  "own_text": "- [00:01:12] **Anna:** It rose.\n- [00:01:20] Then fell.",
+  "sel": "21c0f127ad0ce909",
+  "note": "re-anchoring a transcript does not drift"
+ },
+ {
+  "name": "atx-edges-root",
+  "body": "#tag line\n#\tTabbed\n####### seven\n    # indented code\n\t# tab code\n # one space\n## closing ##\n### foo#\n#### \\#esc ##\n",
+  "fragment": "",
+  "own_text": "#tag line",
+  "sel": "35eae493f797d76c",
+  "note": "root own text = before the first heading"
+ },
+ {
+  "name": "atx-edges-tab",
+  "body": "#tag line\n#\tTabbed\n####### seven\n    # indented code\n\t# tab code\n # one space\n## closing ##\n### foo#\n#### \\#esc ##\n",
+  "fragment": "Tabbed",
+  "own_text": "####### seven\n    # indented code\n\t# tab code",
+  "sel": "f2026801e9f191f6",
+  "note": "7 hashes, 4 spaces and a tab are not headings"
+ },
+ {
+  "name": "atx-closing",
+  "body": "## closing ##\nc\n### foo#\nf\n",
+  "fragment": "closing",
+  "own_text": "c",
+  "sel": "2e7d2c03a9507ae2",
+  "note": "closing sequence removed"
+ },
+ {
+  "name": "atx-no-closing",
+  "body": "## closing ##\nc\n### foo#\nf\n",
+  "fragment": "foo",
+  "own_text": "f",
+  "sel": "252f10c83610ebca",
+  "note": "'#' without a space before is heading text; in a fragment '#' separates a path, so it matches as a space"
+ },
+ {
+  "name": "atx-empty",
+  "body": "##\nbody\n",
+  "fragment": "",
+  "own_text": "",
+  "sel": "e3b0c44298fc1c14",
+  "note": "root is empty"
+ },
+ {
+  "name": "setext-not-heading",
+  "body": "Title\n=====\ntext\n## Real\nr\n",
+  "fragment": "",
+  "own_text": "Title\n=====\ntext",
+  "sel": "f66f0766ff34ae27",
+  "note": "setext is not a section heading"
+ },
+ {
+  "name": "containers-not-heading",
+  "body": "> # quoted\n- # listed\n## R\nr\n",
+  "fragment": "",
+  "own_text": "> # quoted\n- # listed",
+  "sel": "e11d8ab900b070b0",
+  "note": "no headings inside block quotes or list markers"
+ },
+ {
+  "name": "missing",
+  "body": "## A\nx\n",
+  "fragment": "B",
+  "own_text": null,
+  "sel": null,
+  "note": "no such heading"
+ }
+]

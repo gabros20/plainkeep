@@ -1,0 +1,85 @@
+{
+  "detector": {
+    "/Users/tamas/Documents/Personal/Projects/plainkeep": {
+      "vault": "/Users/tamas/Documents/Personal/Projects/plainkeep",
+      "carriers": [
+        {
+          "carrier": "icloud-desktop-and-documents?",
+          "excludes_plainkeep": null,
+          "evidence": "under ~/Documents: iCloud 'Desktop & Documents' cannot be told apart by name"
+        },
+        {
+          "carrier": "git",
+          "excludes_plainkeep": true,
+          "evidence": "repository at /Users/tamas/Documents/Personal/Projects/plainkeep; check-ignore exit 0"
+        }
+      ],
+      "placement": "outside",
+      "reason": "a carrier replicates the vault folder and is not known to exclude .plainkeep/: icloud-desktop-and-documents?"
+    },
+    "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127": {
+      "vault": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127",
+      "carriers": [
+        {
+          "carrier": "icloud-drive",
+          "excludes_plainkeep": false,
+          "evidence": "under ~/Library/Mobile Documents/com~apple~CloudDocs"
+        }
+      ],
+      "placement": "outside",
+      "reason": "a carrier replicates the vault folder and is not known to exclude .plainkeep/: icloud-drive"
+    }
+  },
+  "evidence": {
+    "defaults com.apple.finder FXICloudDriveEnabled": "1",
+    "defaults com.apple.finder FXICloudDriveDesktop": "0",
+    "defaults com.apple.finder FXICloudDriveDocuments": "0",
+    "/Users/tamas/Documents": {
+      "NSURLIsUbiquitousItem": null,
+      "excluded": null,
+      "realpath": "/Users/tamas/Documents",
+      "st_dev": 16777232,
+      "st_flags": "0x0",
+      "xattr_names": [
+        "com.apple.macl"
+      ]
+    },
+    "/Users/tamas/Desktop": {
+      "NSURLIsUbiquitousItem": null,
+      "excluded": null,
+      "realpath": "/Users/tamas/Desktop",
+      "st_dev": 16777232,
+      "st_flags": "0x0",
+      "xattr_names": [
+        "com.apple.macl"
+      ]
+    },
+    "/Users/tamas/Documents/Personal/Projects/plainkeep": {
+      "NSURLIsUbiquitousItem": null,
+      "excluded": null,
+      "realpath": "/Users/tamas/Documents/Personal/Projects/plainkeep",
+      "st_dev": 16777232,
+      "st_flags": "0x0",
+      "xattr_names": [
+        "com.apple.FinderInfo",
+        "com.apple.macl",
+        "com.apple.metadata:_kMDItemUserTags",
+        "com.apple.provenance"
+      ]
+    },
+    "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127": {
+      "NSURLIsUbiquitousItem": true,
+      "excluded": false,
+      "realpath": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261127",
+      "st_dev": 16777232,
+      "st_flags": "0x0",
+      "xattr_names": [
+        "com.apple.macl",
+        "com.apple.provenance"
+      ]
+    },
+    "CloudDocs/Documents exists": false,
+    "CloudDocs/Desktop exists": false
+  },
+  "git_check_ignore_repo": 0
+}

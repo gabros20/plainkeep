@@ -1,0 +1,110 @@
+[
+ {
+  "name": "mixed case",
+  "slug": "Alpha",
+  "file": "---\ntype: note\nid: pk_4d97498dde08c69aa63a\ntitle: Alpha\n---\n\nBody.\n",
+  "hash": "1acf81b2c6b5ab0768d69e506dbff44207fd18613688a2535eae2086d847de3f",
+  "rev": "edaf0788e6eb5503711b59d1b6266737189d458ea13f1d4628d60330f5b832da",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_4d97498dde08c69aa63a\",\"title\":\"Alpha\"}",
+  "engine": "ok"
+ },
+ {
+  "name": "lower case",
+  "slug": "alpha",
+  "file": "---\ntype: note\nid: pk_4d97498dde08c69aa63a\ntitle: Alpha\n---\n\nBody.\n",
+  "hash": "1acf81b2c6b5ab0768d69e506dbff44207fd18613688a2535eae2086d847de3f",
+  "rev": "c0e48f3d89c92f26b8efcd7183df10606522b57070f885065cb554f1cc47033b",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_4d97498dde08c69aa63a\",\"title\":\"Alpha\"}",
+  "engine": "ok"
+ },
+ {
+  "name": "NFD file name",
+  "slug": "Ápfel",
+  "file": "---\ntype: note\nid: pk_b1e047cb96522f5ca1e4\n---\n",
+  "hash": "f2c5214a5ba36fc20edb2fbe33cf943ca10b3bd901b5badbe8b6dbd05634ed9d",
+  "rev": "3d6527463255eba35f015f9cedeb5100e5e3aa9b96b3dce4c055186c1a8b652c",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_b1e047cb96522f5ca1e4\"}",
+  "engine": "ok"
+ },
+ {
+  "name": "NFC file name",
+  "slug": "Ápfel",
+  "file": "---\ntype: note\nid: pk_b1e047cb96522f5ca1e4\n---\n",
+  "hash": "f2c5214a5ba36fc20edb2fbe33cf943ca10b3bd901b5badbe8b6dbd05634ed9d",
+  "rev": "3d6527463255eba35f015f9cedeb5100e5e3aa9b96b3dce4c055186c1a8b652c",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_b1e047cb96522f5ca1e4\"}",
+  "engine": "ok"
+ },
+ {
+  "name": "German",
+  "slug": "straße",
+  "file": "---\ntype: note\nid: pk_243f8aa0f7a40cb148b1\ntitle: \"Straße: Plan\"\n---\nText\n",
+  "hash": "db97981de0a6e6674bb60c2b5c38e24950cfa83cd4a14d4499920df9801a6209",
+  "rev": "160b8d7691dfd7ac3abc74fa596693e36c1b0efa6c42ee837b93b41d2e985175",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_243f8aa0f7a40cb148b1\",\"title\":\"Straße: Plan\"}",
+  "engine": "ok"
+ },
+ {
+  "name": "CJK",
+  "slug": "日本語メモ",
+  "file": "---\ntype: note\nid: pk_d3033791b87ab39289e6\ntags: [メモ, ノート]\n---\n本文\n",
+  "hash": "6083ea0a584c42a7384aeba26b68770777be9f3263b4f0a3e332efecf11e1676",
+  "rev": "ebf3bf07e0c8719792a56b672c5a5389d8edbae007c25572b94598c98c20beb4",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_d3033791b87ab39289e6\",\"tags\":[\"メモ\",\"ノート\"]}",
+  "engine": "ok"
+ },
+ {
+  "name": "Persian ZWNJ",
+  "slug": "می‌خواهم",
+  "file": "---\ntype: note\nid: pk_02293e97f1fba9857f66\n---\n",
+  "hash": "204247eba0c5dbcd63921b97317493a916d7d996b03e8a579f2d55c1a6de0377",
+  "rev": "a9eeed88a5d9e1d8a0c10a5b5af1abf7693f38244c2564181ed9e3c02c91c774",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_02293e97f1fba9857f66\"}",
+  "engine": "ok"
+ },
+ {
+  "name": "unknown fields + order",
+  "slug": "u1",
+  "file": "---\nzeta: 1\ntype: note\nid: pk_940cd99c36004bf600a3\nalpha: 'single'\nmid: [b, a]\n---\nx\n",
+  "hash": "f1c12508f647ff0bb86fff8ee7e90a8a725576e6844be9c5e68f12b66c2a1b00",
+  "rev": "4a3853525c17ac1291728f24594d0336647acfca78d68c67714fcfd69abe1363",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_940cd99c36004bf600a3\",\"alpha\":\"single\",\"mid\":[\"b\",\"a\"],\"zeta\":1}",
+  "engine": "ok"
+ },
+ {
+  "name": "body whitespace",
+  "slug": "ws",
+  "file": "---\r\ntype: note\nid: pk_af3fd1959af92b0be5ac\r\n---\r\n\r\n\r\nLine  \r\n\tTab\r\n\r\n\r\n",
+  "hash": "ee399c58c0957f65f3c858c4ef93a2ec4daba20878ff2d551d5a83d2fe706ec1",
+  "rev": "9ad73dc2ccf5e3869e0919b506325016f90be3d83e2c1593841f1f9c0160aa8a",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_af3fd1959af92b0be5ac\"}",
+  "engine": "ok"
+ },
+ {
+  "name": "comments + quoting",
+  "slug": "cq",
+  "file": "---\n# comment\ntype: note\nid: pk_114948c63f40b78287c5\ntitle: \"plain\"   # trailing\nflag: yes\n---\n",
+  "hash": "8b9d16c0879dad73905e7a28d8e9ef9aec0d40e6e17b09048aaa637351a411cd",
+  "rev": "07d310c4354580a0e480448dd3c7979aff52925d454fb7ca16cb455a41850bbc",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_114948c63f40b78287c5\",\"title\":\"plain\",\"flag\":\"yes\"}",
+  "engine": "ok"
+ },
+ {
+  "name": "large numbers",
+  "slug": "num",
+  "file": "---\ntype: note\nid: pk_f87abc7348834a71fefe\namount: 12345678901234567890\nrating: 0.1000000000000000055511151231257827\nneg: -0.0\n---\n",
+  "hash": "98f4a077a06621570d739613d46828f14198af6f876d91d5e9fad79060504502",
+  "rev": "da60f95e1c2c58c985d009e0a034ecf957e593bcdacdfb77752def260a583575",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_f87abc7348834a71fefe\",\"amount\":12345678901234567890,\"neg\":0,\"rating\":0.1000000000000000055511151231257827}",
+  "engine": "ok"
+ },
+ {
+  "name": "empty list vs null",
+  "slug": "el",
+  "file": "---\ntype: note\nid: pk_7b95a56b82e5fee2a9c6\na: []\nb:\n---\n",
+  "hash": "3326a8276f504533c2dd64d14278d5a6f0a59d624ec2399d37b4b27ef2a494e5",
+  "rev": "41c67ee6cbf70330f118421a0f6c6d6e1bca9c29b5a0b1ea432890ed1b60520f",
+  "row_header": "{\"type\":\"note\",\"id\":\"pk_7b95a56b82e5fee2a9c6\",\"a\":[],\"b\":null}",
+  "engine": "ok"
+ }
+]

@@ -1,0 +1,14 @@
+/tmp/pk-real-git-branch-28536
+/tmp/pk-real-git-reset-28536
+/tmp/pk-real-git-cofile-28536
+/tmp/pk-real-git-stash-28536
+/tmp/pk-real-git-rebase-28536
+/tmp/pk-real-git-merge-28536
+/tmp/pk-real-git-wt-28536
+/tmp/pk-real-git-wt2-28536
+/tmp/pk-real-git-wt3-28536
+/tmp/pk-real-git-clean-28536
+/tmp/pk-real-git-sparse-28536
+/tmp/pk-real-git-devA-28536
+/tmp/pk-real-git-origin-28536
+/tmp/pk-real-git-devB-28536

@@ -1,0 +1,293 @@
+proto/review4/tables — R21 (Tables: a narrow opt-in with an exact interchange contract) and R25 (scale)
+=========================================================================================================
+Date 2026-11-27. Apple M3 Pro, 18 GB, APFS (case-insensitive), macOS. Python 3.12.0 with its sqlite3 module (SQLite
+3.42.0, statically linked), the macOS sqlite3 CLI 3.54.0 as the foreign tool, node v24.16.0 for the second
+implementation, Rust: cargo works OFFLINE here (rusqlite 0.43 + bundled SQLite 3.54.1 from the local registry cache).
+Temporary files only under /tmp/pk-review4-tables-*. Nothing under docs/ or other proto/ folders was modified.
+
+Files
+  codec.py, names.py, casefold_pinned.json   copied unchanged from proto/review3/tables (codec = proto/kernel/codec.py)
+  codec.mjs                                   copied unchanged from proto/kernel (independent JS codec)
+  owntext.py, owntext_vectors.json            copied unchanged from proto/review3/evidence (normative own text, PKF §11)
+  store07.py                                  proto/review3/tables/store.py copied unchanged (the 0.7 prototype)
+  spec07.py                                   PKF 0.7 §15.1 DDL verbatim + §13 formula as published (reproductions only)
+  tables-1.sql, tables-1-views.sql.tmpl       THE schema of profile tables/1: the engine executes these files, nothing else
+  pkf8.py                                     revision, external id, token, exact JSON, Files<->Tables conversion
+  tables8.py                                  R21 engine: verification at open, repair, inbox (create/put/delete/move), probe
+  carrier.py                                  where .plainkeep/ lives: carrier detection and the outside-the-vault key
+  chunker.py                                  heading-path chunk index (derived), on owntext.py
+  scale.py                                    R25 harness: generator, index, inventory/catch-up, rename fan-out, phone build
+  xcheck.mjs                                  second implementation of the revision and id vectors (node:crypto + codec.mjs)
+  rust_probe/                                 rusqlite probe: SQLITE_INNOCUOUS vs plain registration under trusted_schema=OFF
+  revision_vectors.json, id_vectors.json, inbox_vectors.json   vectors written by test_r21.py (deterministic)
+  test_repro07.py   1a-1f on copied 0.7 code (passes when the failure REPRODUCES)
+  test_r21.py       R21 as built + the reruns of 1a-1f (10 tests)
+  test_carrier.py   database location by carrier (3 tests)
+  test_chunks.py    chunk index against the own-text vectors (2 tests)
+  test_scale.py     R25 at 100,000 records (9 checks; ~10 min)
+Run each as  python3 -B test_<name>.py .  Results: 6/6 reproduced; 10/10, 3/3, 2/2 pass; scale 9/9 checks.
+Rust probe: cd rust_probe && CARGO_TARGET_DIR=/tmp/pk-review4-tables-rust/target cargo build --release --offline
+(test_r21 uses /tmp/pk-review4-tables-rust/target/release/pkinnoc when present, PK_RUST_PROBE to override).
+
+
+1. REPRODUCTIONS (copied 0.7 code and the published 0.7 text)
+--------------------------------------------------------------
+1a  Inbox contract. The §15.1 DDL (verbatim) built by the CLI: a request written from it INSERTs (exit 0), but
+      into the prototype's database: "table pk_inbox has no column named request";
+      the prototype's submit() on the normative schema: "table pk_inbox has no column named idem_key";
+      the prototype's drain() on the normative schema: "no such column: seq";
+      op='move' (advertised in §15.2): accepted by the normative schema, "CHECK constraint failed: op IN
+      ('create','put','delete')" in the prototype;
+      the normative schema accepts a client row with state='applied' and its own result, and two rows with the
+      same idempotency_key and different requests (count 2);
+      tokens: "no such column: token" on records, 0 views; the prototype's token format (pkw1.<base64 JSON>)
+      appears nowhere in PKF 0.7; a tool passing rev or id:rev as a token gets bad-token.
+    => an ordinary SQL client can neither form a request the engine reads nor obtain a token. REPRODUCED.
+1b  Slug `Alpha`, same content hash: Files codec revision a5981b3e… (codec lowercases the slug), table store
+      e21e15b4… (slug as written) — different (values vary per run with the random id; always unequal).
+      Also: in the Files codec revision('Alpha') == revision('alpha') (a case-only rename is invisible to
+      concurrency checks), and revision(NFD 'Ápfel') != revision(NFC 'Ápfel') (a name read back as NFD from a
+      disk gets another revision); the table store refuses the NFD slug (bad-slug). REPRODUCED.
+1c  vault pk_vault + gmail:message-1: published §13 -> pk_i7d7iz6r2yimljtvt2k6, prototype -> pk_mvujujjson5x5kpcnvrv.
+      Smallest of a CHANGING set: device A imports with [gmail:message-1], device B after the RFC 822 alias is
+      known [gmail:message-1, email:<m1@example.org>] -> published pk_i7d7… / pk_sontoiqw…, prototype pk_mvuj… /
+      pk_bnz3mbrx… : two ids for one object under BOTH formulas. The prototype also folds the system with
+      Unicode lower(): 'GMAİL' -> 'gmai̇l' (an extra U+0307), ASCII folding keeps 'gmaİl'. REPRODUCED.
+1d  json_extract on large numbers (Python 3.42 and CLI 3.54 agree):
+      12345678901234567890 -> REAL 1.2345678901234567e+19;  2^63 -> REAL 9.223372036854776e+18 (CLI prints
+      9.2233720368547758e+18);  2^53+1 stays INTEGER (fits 64 bits). `header -> '$.amount'` returns the exact
+      JSON text in every case. REPRODUCED.
+    Side findings in the 0.7 prototype (not only SQL):
+      - a decimal submitted through the inbox as raw JSON (0.1000000000000000055511151231257827) is STORED as 0.1:
+        drain() parses requests with Python floats;
+      - codec.Num('12.50') passed to Engine.create is stored as the JSON STRING "12.5" (json.dumps of a str
+        subclass), so the value changes type.
+1e  Package member: as a file (membership = folder) content hash 77fffcaa…; converted Files->Tables the prototype
+      adds "package":"pk_book…" to the header -> 89ba3a4d… : the conversion changes the hash. REPRODUCED.
+1f  17 guard triggers. CLI: DROP TRIGGER records_guard_u; UPDATE (exit 0). Engine: SchemaTampered; verify_all ->
+      rev-mismatch. Following 0.7 (recompute rev, writing resumes after verification passes): verify_all clean,
+      engine writes again, 16 guard triggers remain; a second foreign UPDATE succeeds (exit 0) and the engine's
+      next write does not notice (fingerprint re-accepted). REPRODUCED.
+
+
+2. TESTS (R21 as built; amendments in section 3)
+-------------------------------------------------
+DDL     tables-1.sql (sha256 9694804…) + the view template: 44 statements -> 7 tables, 10 indexes, 19 triggers
+        (17 guards), 10 views (4 fixed + one pair per table type). Every statement is stored verbatim in
+        sqlite_master; nothing stored that is not in the files; no DDL text in tables8.py; a fresh database
+        verifies {}. The spec form and the implementation are the same two files.
+1a rerun  The CLI alone, from the published schema: INSERT a create (key k1) -> pending while intake is disabled
+        (drain does nothing) -> after `set_intake(True)` applied; id and token read from pk_status, and the token
+        equals the one in pk_tokens. Identical retry: changes()=0, still 1 row (also with different JSON
+        whitespace: requests compare as json()). Same key, different request: refused AT INSERT with
+        "pk_inbox: idempotency-key-reused…". Same key, other principal: accepted (separate scope).
+        put with the token -> applied; the same token again -> rejected stale-token. move {"slug":"hello-world"}
+        -> applied; the old name is an alias; a put with the pre-move token -> stale-token (path). delete ->
+        applied. Refused at INSERT: state='applied' (submit-shape), op 'rename' (CHECK), a 1 MiB+ request (CHECK),
+        a JSON array as request (CHECK), the 10,001st pending request (queue-full). CLI writes to records,
+        pk_inbox (UPDATE) and pkf_meta: "no such function: write_through_pk_inbox".
+Inbox vectors  24 request/result vectors (inbox_vectors.json), 0 wrong. Codes: bad-external-id, bad-id, bad-slug,
+        bad-token, claim-not-in-external-ids, claim-required, external-id-claimed, id-exists, invalid-request,
+        invalid-value, name-reserved-by-alias, name-taken, no-such-package, not-a-table-type, stale-token,
+        token-required, unknown-type (+ at INSERT: submit-shape, queue-full, idempotency-key-reused, CHECK;
+        in the engine API also inexact-number, duplicate-key, put-changes-placement, schema-mismatch,
+        intake-not-allowed).
+1b rerun  12 records written as files (mixed case, lower case, NFD and NFC file names, German, CJK, Persian ZWNJ,
+        unknown fields out of order, CRLF + blank-line bodies, comments and needless quotes, large numbers,
+        [] vs null), each imported as a row through the engine: content hash, revision and row header JSON
+        equal in both encodings for all 12; exporting the row gives the canonical file bytes back.
+        rev('Alpha') != rev('alpha'); rev(NFD name) == rev(NFC name).
+1c rerun  external_id('pk_vault','gmail:message-1') = pk_mvujujjson5x5kpcnvrv (the 0.7 PROTOTYPE's bytes, now
+        pinned); 'GMAIL:message-1' gives the same id; 'Gmail:Message-1' another (the id part is byte-exact);
+        NFC vs NFD external ids give different ids (byte-exact, stated); 'GMAİL:x', 'gmail:', '-sys:x' ->
+        bad-external-id. Changing set with the claim pinned by the connector: device A [gmail:message-1], device B
+        [email:<m1@…>, gmail:message-1] claim gmail:message-1 -> both pk_mvuj…: one id.
+Node     xcheck.mjs (written separately; JS codec from proto/kernel) recomputes 12 revision vectors (from the
+        FILE text: parse, content hash, NFC slug, rev, and the row JSON) and 13 id vectors: 25 vectors, 0 mismatches.
+1d rerun  Five values submitted by the CLI as raw JSON (12345678901234567890, 2^63, 0.1000000000000000055511151231257827,
+        123456789012345678901234567890.5, -0.000000000000000000001): t_note_exact, pk_fields_exact, the CLI and
+        the engine's read all return the exact canonical decimal; the convenience view t_note returns REAL
+        (1.2345678901234567e+19, 0.1). A binary float through the API -> inexact-number; duplicate keys in a
+        request -> duplicate-key; a numeric title 12345678901234567890 in the generated `title` column stays exact.
+1e rerun  Package member as a file at manuscripts/book-a/chapters/introduction.md -> imported as a row: same content
+        hash, same revision, header WITHOUT `package`, package column = book-a's id, same path; export gives the
+        same path and the canonical bytes. move to book-b: hash and rev unchanged, path changes, the pre-move
+        token is stale. A second 'introduction' in book-b -> name-taken; reusing 'introduction' in book-a right
+        after the move -> name-reserved-by-alias (the old name stays reserved, R6).
+1f rerun  Four tampers, each by the CLI: drop a guard trigger + update a row; plant a trigger that fires on the
+        engine's own inbox writes; replace the pk_tokens view; add an index. In every case:
+          the OPEN engine's next write -> schema-mismatch (PRAGMA schema_version moved);
+          a new open -> SchemaMismatch naming the object (missing / extra / changed); read-only open reads, refuses writes;
+          repair() -> fresh database from the expected DDL, data re-validated, damaged file kept as <db>.damaged-1,
+          the tampered row reported as changed outside the engine, epoch +1;
+          after repair: verify {}, 17 guards, a foreign UPDATE fails again, the pre-repair token is stale, a fresh
+          token writes.
+        Why verification must come first: an engine connection that skips it (guard registered, trusted_schema=ON)
+        runs the planted trigger on its first drain: 1 record rewritten to 'evil'.
+        A foreign `.dump | sqlite3` restore verifies {} (schema text kept) but loses application_id and user_version
+        (0, 0); a CLI `PRAGMA user_version=7` does not move schema_version (the open engine keeps writing). See A1.
+Guard    Python: function registered + trusted_schema=OFF -> "unsafe use of write_through_pk_inbox()" (Python cannot
+        set SQLITE_INNOCUOUS). Rust rusqlite 0.43, bundled SQLite 3.54.1, trusted_schema=0: registered INNOCUOUS ->
+        guarded UPDATE ok; registered plain -> "unsafe use of write_through_pk_inbox()". FTS5 present.
+Probe    Python sqlite3 3.42.0: json, -> (exact), generated columns, FTS5, STRICT all present; trusted_schema default 1.
+        macOS CLI 3.54.0: same, trusted_schema default 0.
+        rusqlite bundled 3.54.1: FTS5 present. The CLI with trusted_schema=OFF reads the generated columns (count 1). (iPhone sql.js: not run; the earlier probe had no FTS5.)
+Carrier  test_carrier.py, fixtures with a fake home under /tmp (16 cases):
+          inside:  plain folder; git with .plainkeep/ ignored; Obsidian Sync on; Obsidian without Sync; Syncthing with
+                   "(?d).plainkeep" in .stignore; Dropbox with com.dropbox.ignored=1; Dropbox File Provider with
+                   com.apple.fileprovider.ignore#P=1;
+          outside: git not ignored; Syncthing without .stignore; .stignore using #include; Dropbox without the
+                   attribute; iCloud Drive and Obsidian's iCloud container (by NAME); iCloud + Obsidian Sync; ~/Documents
+                   (iCloud Desktop & Documents cannot be told apart by name); OneDrive under ~/Library/CloudStorage.
+        Outside state: <base>/vaults/<vault id>/contexts/<context id>/<lock key>, lock key = hash(dev, inode of the
+        vault root): another context -> another folder; a move on the volume keeps it; a copy of the folder gets
+        a new one (joins as a new member); a base inside a synced location is refused.
+        This repository, by name: ~/Documents -> outside (unknown carrier), and git ignores .plainkeep/.
+Chunks   test_chunks.py: on the 39 own-text vectors (32 applicable: heading and root fragments), every expected
+        selector is a chunk's selector (0 missing). Nested paths, contiguous byte spans covering the body, spans
+        starting at their heading, block anchors outside the selector, UTF-8 byte offsets.
+
+R25 SCALE (test_scale.py; Python + SQLite 3.42 on an M3 Pro shared with other agents' jobs: UPPER BOUNDS, and two
+full runs differ by up to 2.3x on the long phases; both runs given as run2 / run1 where they differ)
+  Vault   70,000 Markdown files (notes 40k, journal 10k in year folders, docs 10k folder-scoped in 50 areas, tasks
+          10k; 168 MB; ~1% Unicode slugs; 2-6 ATX sections each, fences, block anchors) + 30,000 rows in
+          vault.sqlite through the R21 engine (20k transactions, 8k saved posts with bodies, 2k measurements).
+          One note, hub-record, is linked by 4,000 files (8,000 occurrences) and 1,000 rows (header field).
+  Cold    NOT measured: `sudo purge` is unavailable, so every phase is "fresh process, warm OS file cache"
+          (the files were just written). Process wall times below include Python start-up (~60 ms).
+  First index (fresh process: scan, parse, canonical hash, links, FTS5 over 70k bodies, 30k rows' links)
+          21.5 s / 49.9 s, scan alone 0.22 s, index 315 MB, peak RSS 59 MB.
+  Warm open (fresh process: open index + vault.sqlite, schema verification against tables/1, two queries:
+          backlinks of the hub = 5,000, an FTS5 AND query) median 2.3 ms open+verify, 6.3 ms to first answers,
+          75 ms process wall, RSS 27 MB.                                              target < 300 ms: met
+  Full inventory (signatures of 70,000 files vs the index) 0.28-0.30 s / 0.33-0.75 s, 0 dirty; RSS 76 MB.
+  Watcher gap: while nothing watched, 800 appends, 100 same-size edits with mtime restored, 100 atomic saves
+          (new inode), 200 deletes, 200 renames, 300 new files, 500 row edits, 50 row deletes.
+          Catch-up (inventory + re-read of what differs + rows by rev) 1.05 s / 3.57 s; it classified exactly
+          1,000 changed (the mtime-restored edits caught by ctime), 300 new, 200 deleted, 200 moved (by inode),
+          500 rows changed, 50 rows gone. The index after catch-up == a full rebuild (digest of files, links, rows
+          and FTS text): YES.                                                          target < 5 s: met
+  Rename fan-out: hub-record -> hub-renamed with 4,290 linking files (8,280 occurrences) and 1,000 linking rows:
+          plan (backlinks) 0.43 s, rewrite files 1.65 s / 2.40 s (temp + rename, no fsync), rows 0.08 s (1,000
+          token-checked puts in one transaction), post-validation by RE-READING every touched file and parsing
+          its links 0.28 s: 0 problems, 0 rows still linking the old name; total 2.4 s / 3.3 s. Folding it into
+          the index (catch-up of 4,291 files + 1,000 rows) 2.5 s; index == full rebuild: YES.
+          Durability cost per file (200-file sample): none 0.14 ms, fsync 0.14-0.83 ms, F_FULLFSYNC 6.3-10.8 ms,
+          i.e. 27-46 s if every one of 4,290 files took F_FULLFSYNC (see A16).
+  Chunk index (chunker.py over all 70,000 bodies) 321,597 chunks, 131.5 estimated tokens per chunk, 16.4 s /
+          42.3 s, 64.7 MB; re-chunking the 1,500 files of the gap 0.60 s / 0.98 s.
+  Phone (fresh process; rows as JSON lines, zlib, each transfer chunk <= 4 MB: 29,950 rows = 18.0 MB raw ->
+          2 chunks, 5.1 MB, largest 3.70 MB; built into an in-memory tables/1 database = 21.6 MB of pages):
+                                  Python heap peak   SQLite peak   peak RSS (baseline ~26 MB)   load
+          whole chunk decoded          50.4 MB          25.5 MB          104 MB                  0.43 s
+          + FTS5 (title, body)         50.4 MB          28.3 MB          102 MB                  +0.09 s
+          streamed (64 KiB, per row)    4.5 MB          25.5 MB           60 MB                  0.54 s
+          streamed + FTS5               4.5 MB          28.3 MB           65 MB                  +0.09 s
+          A 4 MB COMPRESSED chunk is 12 MB of JSON and ~50 MB of decoded Python objects: the transfer bound does not
+          bound memory; decoding row by row does (A15). (Rust 0.7: 502 MB peak for 100k rows; here 30k rows peak at
+          ~34 MB above baseline when streamed.)
+  Checks: 9/9 (backlinks 5,000; warm inventory clean; gap classified; two rebuild-equals-live conformance checks;
+          rename post-validation clean; no stale row link; chunks <= 4 MB; every row on the phone in both modes).
+
+
+3. AMENDMENTS (where R21/R25 as staged failed or needed changing)
+------------------------------------------------------------------
+A1 (R21) Identity of a table database is DATA, not pragmas: pkf_meta('profile') = 'tables/1' (and format, vault_id,
+   epoch, intake). application_id/user_version may be set for file(1) but are advisory: a foreign .dump drops them,
+   and changing them does not move PRAGMA schema_version, so an open engine would never notice.
+A2 (R21) Verification compares sqlite_master with a database the ENGINE builds from its own copy of the profile's
+   DDL (never with a fingerprint stored in the database, which 1f shows a tool or a careless recovery can
+   re-bless). It runs at open BEFORE the engine registers write_through_pk_inbox or enables trusted_schema, and
+   again whenever schema_version moves inside a write transaction. Any difference (missing, extra, changed) makes
+   the database read-only until repair. A row rehash is NOT a repair.
+A3 (R21) Repair = build a fresh database from the expected DDL, copy and re-validate data (records re-hashed;
+   names, folders, external ids, inbox rows copied through the engine), keep the damaged file beside it, bump the
+   epoch so every earlier token is stale, and report rows whose stored hash/rev did not match their content as
+   "changed outside the engine" (a review item: their content is kept, their authorship unknown).
+A4 (R21) SQLITE_INNOCUOUS is required for production engines (measured working in rusqlite). A host that cannot set
+   it (Python's sqlite3) may enable trusted_schema on the engine connection ONLY after A2's verification passed,
+   because trusted_schema=ON lets planted schema objects call the engine's functions (shown: 1 record rewritten).
+A5 (R21) The interchange is exactly tables-1.sql: pk_inbox(n, principal, op, request, token, idempotency_key, state,
+   result, submitted, done), ops create | put | delete | move, request = one JSON object <= 1 MiB, token <= 4 KiB,
+   key 1..200 chars, principal <= 200 chars (a label), at most 10,000 pending rows. Request objects:
+     create {slug, header, body?, package?, claim?}   put {header, body?} + token   delete {} + token
+     move {slug?, package?} + token (package: null leaves the package)
+   Unknown request keys are refused (invalid-request), so a misspelt field never silently drops data.
+A6 (R21) Idempotency: scope (principal, idempotency_key). "Same request" = same op, same token and json()-equal
+   request (whitespace-insensitive; key order and number spelling count). A same request is ignored AT INSERT
+   (changes() = 0; the client reads pk_status by key); a different one is refused AT INSERT. The window is the
+   inbox's retention (pruning not built here; say it). Across devices, deterministic ids (A8) dedupe creates.
+A7 (R21) Results and status: the engine writes {ok, id, token} or {ok:false, error, …, current?} into the same row in
+   the same transaction; pk_status is the persistent operation-status lookup (pending | applied | rejected) by
+   n or by (principal, key). Intake is an explicit local policy in pkf_meta (default OFF; per-op allow list); while
+   off, requests stay pending and visible.
+A8 (R21) External id, one formula (= the 0.7 prototype's bytes, now normative; §13's text is retired):
+     id = "pk_" + first 20 chars of lowercase RFC 4648 base32 of
+          SHA-256( "pkf-external-id/1" 0x00 UTF-8(vault id) 0x00 UTF-8(system ":" id) )
+   system: ASCII [A-Za-z0-9][A-Za-z0-9.+_-]{0,63}, lowercased ASCII-only; id: 1..1024 bytes, BYTE-EXACT (no case
+   folding, no NFC: an NFD and an NFC external id are different objects), no U+0000. The CLAIMING pair is named by
+   the connector at ingestion (`claim`), must be among external_ids, and is recorded (pk_external.claim = 1);
+   "the smallest pair" is withdrawn (1c: two ids for one object). external_ids without claim and without id ->
+   claim-required. Vectors: id_vectors.json (13), checked by two implementations.
+A9 (R21) Revision = SHA-256( NFC(slug as written) "\n" content hash ). The slug is not case-folded: Alpha -> alpha is
+   a new revision in both encodings (the Files codec must change). File names read back as NFD are normalised
+   first. Vectors: revision_vectors.json (12), checked by two implementations.
+A10 (R21) Package membership is placement in BOTH encodings: the folder for a file, the `package` column for a row;
+   `package` is never written into a header, so Files <-> Tables never changes a hash or a revision. A move between
+   packages changes the path (token stale) and nothing else.
+A11 (R21) Exact values: the engine decodes header and request JSON with duplicate-key refusal and exact decimals
+   (0.7 decoded requests as binary floats) and refuses binary floats at its API (0.7 turned a number into a
+   string). SQL readers get two views per type: t_<type> (convenience: json_extract, numbers may be REAL) and
+   t_<type>_exact (TEXT via `header -> path`, exact), plus pk_fields / pk_fields_exact. The generated `title`
+   column uses the exact form for numbers. Requires SQLite >= 3.38 (the -> operator): part of the feature probe.
+A12 (R21) Database location: device state lives INSIDE the vault only when every carrier that replicates the folder
+   is POSITIVELY known to exclude .plainkeep/ (git check-ignore, Obsidian Sync, a Syncthing .stignore line,
+   Dropbox's com.dropbox.ignored or com.apple.fileprovider.ignore#P attribute). Otherwise OUTSIDE — iCloud Drive,
+   ~/Desktop and ~/Documents (Desktop & Documents sync is invisible by name), any ~/Library/CloudStorage provider
+   without an ignore mechanism, an .stignore we cannot evaluate. Outside key: vault id / context id / local lock
+   key (device + inode of the vault root), under a non-synced base (macOS ~/Library/Application Support/plainkeep;
+   iOS the app's Application Support, excluded from backup). Consequence: the database is never in a replicated
+   folder, so §15.4's "rollback journal when a sync service watches the folder" goes: WAL everywhere.
+A13 (R21) `put` may not change placement (put-changes-placement); a slug or package change is a `move`, whose old
+   name becomes an alias. A move whose inbound links live in Markdown files is applied as a row move only; the
+   link rewrite is a kernel plan (R16: mixed-store plans are not offered through the inbox).
+A14 (chunks) The chunk index is derived and keyed (target id, rev, seq); offsets are UTF-8 BYTE offsets into the
+   canonical body; a span runs from its heading line to the next heading of any level, so the selector is the
+   PKF own-text selector of that span; text before the first heading is chunk 0 when its own text is non-empty;
+   token estimates (ceil(bytes/4)) live only in this index. A body with lone CR (never canonical) is chunked
+   LF-normalised and flagged.
+A15 (R25) Phone memory is bounded by DECODED size, not transfer size: a chunk is applied row by row as it
+   decompresses (or chunks are capped at ~4 MB uncompressed), never decoded whole. Peak = database pages + one row
+   + the decompressor window (measured 60-65 MB RSS incl. a 26 MB Python baseline, vs 104 MB whole-chunk).
+A16 (R25) Rename fan-out durability: per-file F_FULLFSYNC costs 6-11 ms on this Mac (27-46 s for 4,290 files). The
+   plan writes every file aside, then makes them durable as a batch (fsync each, ONE F_FULLFSYNC at the end), then
+   renames into place and post-validates by re-reading (R15). Untested beyond the 200-file sample.
+A17 (R25) Freshness: the measured inventory (0.3-0.75 s for 70k files in Python) is cheap enough to be the
+   watermark after any gap, and catch-up must compare (size, mtime_ns, ctime_ns, inode): 100 of 1,000 gap edits
+   kept size and mtime and were caught only by ctime. A move is matched by inode, then by id; the index after
+   catch-up must equal a rebuild (measured equal twice).
+
+
+4. UNTESTED
+-----------
+- True cold-cache numbers (needs `sudo purge` or a reboot); any real iOS device (the phone build is Python on the Mac).
+- The Rust engine itself: only the INNOCUOUS registration was run in Rust; every other number is Python.
+- iPhone sql.js / SQLite WASM builds against tables-1.sql (the -> operator needs SQLite >= 3.38; FTS5 was absent in
+  the earlier sql.js probe).
+- Real carriers: Dropbox (both attributes are from Dropbox's documented behaviour, set here on /tmp folders only),
+  Syncthing's matcher on the patterns we accept, Obsidian Sync, iCloud Drive and Desktop & Documents. No path under
+  ~/Library/Mobile Documents was read or written. `.nosync`-suffixed folders under iCloud were not tried.
+- Inbox retention/pruning (and therefore the length of the idempotency window); a read-only exported SQL snapshot
+  for tools that cannot read the live schema; separate OS processes draining concurrently (review3 covered threads).
+- Concurrent commits at scale; watcher event streams (the gap is simulated by editing with no watcher, then a full
+  inventory); hydration of dataless files.
+- Rows' bodies in the chunk index (files only); FTS over rows on the phone beyond the in-memory build.
+
+
+5. CLEANUP
+----------
+All /tmp/pk-review4-tables-* folders and files (test databases, the two 100k vaults, the Rust build directory, run
+logs) were removed at the end with the shell's `rm` (aliased to trash); afterwards none remained. The Rust probe
+must be rebuilt into /tmp to rerun its two lines (see Files). Tests do not delete their own temp folders; each prints
+its path. No __pycache__ in proto/review4/tables/. Nothing outside proto/review4/tables/ and /tmp was written; no git
+commits; no network; nothing read or written under ~/Library/Mobile Documents (iCloud matched by name only).

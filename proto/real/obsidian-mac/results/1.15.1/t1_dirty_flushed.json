@@ -1,0 +1,878 @@
+{
+ "trials": [
+  {
+   "kind": "process_flushed",
+   "delay_ms": 0,
+   "rep": 0,
+   "path": "dirty/t1_dirty_flushed-process_flushed-0-0-1.md",
+   "typed_ms": 21,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_551bddec17aac3c25a1d\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER001\n"
+  },
+  {
+   "kind": "process_flushed",
+   "delay_ms": 500,
+   "rep": 0,
+   "path": "dirty/t1_dirty_flushed-process_flushed-500-0-2.md",
+   "typed_ms": 19,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_c7fbbf517bda2f761ca0\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER002\n"
+  },
+  {
+   "kind": "process_flushed",
+   "delay_ms": 1500,
+   "rep": 0,
+   "path": "dirty/t1_dirty_flushed-process_flushed-1500-0-3.md",
+   "typed_ms": 29,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_30f0562e693ea638ecbb\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER003\n"
+  },
+  {
+   "kind": "process_flushed",
+   "delay_ms": 2500,
+   "rep": 0,
+   "path": "dirty/t1_dirty_flushed-process_flushed-2500-0-4.md",
+   "typed_ms": 16,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_00d4995a9f21b1293874\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER004\n"
+  },
+  {
+   "kind": "process_conflict_flushed",
+   "delay_ms": 0,
+   "rep": 0,
+   "path": "dirty/t1_dirty_flushed-process_conflict_flushed-0-0-5.md",
+   "typed_ms": 12,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_242892c70a264ac8cdf6\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER005\n"
+  },
+  {
+   "kind": "process_conflict_flushed",
+   "delay_ms": 500,
+   "rep": 0,
+   "path": "dirty/t1_dirty_flushed-process_conflict_flushed-500-0-6.md",
+   "typed_ms": 17,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_a9943b63b18a8cfd1dd2\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER006\n"
+  },
+  {
+   "kind": "process_conflict_flushed",
+   "delay_ms": 1500,
+   "rep": 0,
+   "path": "dirty/t1_dirty_flushed-process_conflict_flushed-1500-0-7.md",
+   "typed_ms": 9,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_d1d9f1b5b2f9a3d8fb74\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER007\n"
+  },
+  {
+   "kind": "process_conflict_flushed",
+   "delay_ms": 2500,
+   "rep": 0,
+   "path": "dirty/t1_dirty_flushed-process_conflict_flushed-2500-0-8.md",
+   "typed_ms": 21,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_26f41cbdd32c4dd8adbc\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER008\n"
+  },
+  {
+   "kind": "process_flushed",
+   "delay_ms": 0,
+   "rep": 1,
+   "path": "dirty/t1_dirty_flushed-process_flushed-0-1-9.md",
+   "typed_ms": 21,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_932290ff417a233a4a39\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER009\n"
+  },
+  {
+   "kind": "process_flushed",
+   "delay_ms": 500,
+   "rep": 1,
+   "path": "dirty/t1_dirty_flushed-process_flushed-500-1-10.md",
+   "typed_ms": 10,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_c8affd138156aa351ecc\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER010\n"
+  },
+  {
+   "kind": "process_flushed",
+   "delay_ms": 1500,
+   "rep": 1,
+   "path": "dirty/t1_dirty_flushed-process_flushed-1500-1-11.md",
+   "typed_ms": 29,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_102bd4a7d791a6f45e11\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER011\n"
+  },
+  {
+   "kind": "process_flushed",
+   "delay_ms": 2500,
+   "rep": 1,
+   "path": "dirty/t1_dirty_flushed-process_flushed-2500-1-12.md",
+   "typed_ms": 26,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_74e023ed22a0a0529dac\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER012\n"
+  },
+  {
+   "kind": "process_conflict_flushed",
+   "delay_ms": 0,
+   "rep": 1,
+   "path": "dirty/t1_dirty_flushed-process_conflict_flushed-0-1-13.md",
+   "typed_ms": 13,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_e34b50e9640f365bb11c\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER013\n"
+  },
+  {
+   "kind": "process_conflict_flushed",
+   "delay_ms": 500,
+   "rep": 1,
+   "path": "dirty/t1_dirty_flushed-process_conflict_flushed-500-1-14.md",
+   "typed_ms": 21,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_3f159c3f7407b3873af5\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER014\n"
+  },
+  {
+   "kind": "process_conflict_flushed",
+   "delay_ms": 1500,
+   "rep": 1,
+   "path": "dirty/t1_dirty_flushed-process_conflict_flushed-1500-1-15.md",
+   "typed_ms": 15,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_d02bf41d25dff8726d33\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER015\n"
+  },
+  {
+   "kind": "process_conflict_flushed",
+   "delay_ms": 2500,
+   "rep": 1,
+   "path": "dirty/t1_dirty_flushed-process_conflict_flushed-2500-1-16.md",
+   "typed_ms": 19,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_64458dd9859fb10f6abc\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER016\n"
+  },
+  {
+   "kind": "process_flushed",
+   "delay_ms": 0,
+   "rep": 2,
+   "path": "dirty/t1_dirty_flushed-process_flushed-0-2-17.md",
+   "typed_ms": 11,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_32c6cc1eca12cc14ee90\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER017\n"
+  },
+  {
+   "kind": "process_flushed",
+   "delay_ms": 500,
+   "rep": 2,
+   "path": "dirty/t1_dirty_flushed-process_flushed-500-2-18.md",
+   "typed_ms": 14,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_75dcaf7cbacf0af914a9\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER018\n"
+  },
+  {
+   "kind": "process_flushed",
+   "delay_ms": 1500,
+   "rep": 2,
+   "path": "dirty/t1_dirty_flushed-process_flushed-1500-2-19.md",
+   "typed_ms": 18,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_dd0ce430478a828313ce\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER019\n"
+  },
+  {
+   "kind": "process_flushed",
+   "delay_ms": 2500,
+   "rep": 2,
+   "path": "dirty/t1_dirty_flushed-process_flushed-2500-2-20.md",
+   "typed_ms": 11,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_cd694f41a03c9fa050ae\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER020\n"
+  },
+  {
+   "kind": "process_conflict_flushed",
+   "delay_ms": 0,
+   "rep": 2,
+   "path": "dirty/t1_dirty_flushed-process_conflict_flushed-0-2-21.md",
+   "typed_ms": 23,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_f078bd83d2d7cdbed8f6\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER021\n"
+  },
+  {
+   "kind": "process_conflict_flushed",
+   "delay_ms": 500,
+   "rep": 2,
+   "path": "dirty/t1_dirty_flushed-process_conflict_flushed-500-2-22.md",
+   "typed_ms": 16,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_924635de6ad402ebde58\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER022\n"
+  },
+  {
+   "kind": "process_conflict_flushed",
+   "delay_ms": 1500,
+   "rep": 2,
+   "path": "dirty/t1_dirty_flushed-process_conflict_flushed-1500-2-23.md",
+   "typed_ms": 30,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_39a59847d83625687d63\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER023\n"
+  },
+  {
+   "kind": "process_conflict_flushed",
+   "delay_ms": 2500,
+   "rep": 2,
+   "path": "dirty/t1_dirty_flushed-process_conflict_flushed-2500-2-24.md",
+   "typed_ms": 15,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_a1384a4f441c8b7717f0\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER024\n"
+  },
+  {
+   "kind": "process_flushed",
+   "delay_ms": 0,
+   "rep": 3,
+   "path": "dirty/t1_dirty_flushed-process_flushed-0-3-25.md",
+   "typed_ms": 27,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_68e6e0c799b1f05c2230\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER025\n"
+  },
+  {
+   "kind": "process_flushed",
+   "delay_ms": 500,
+   "rep": 3,
+   "path": "dirty/t1_dirty_flushed-process_flushed-500-3-26.md",
+   "typed_ms": 26,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_602838cf0c6fd80593a7\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER026\n"
+  },
+  {
+   "kind": "process_flushed",
+   "delay_ms": 1500,
+   "rep": 3,
+   "path": "dirty/t1_dirty_flushed-process_flushed-1500-3-27.md",
+   "typed_ms": 13,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_a35ea847461e849ec9e5\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER027\n"
+  },
+  {
+   "kind": "process_flushed",
+   "delay_ms": 2500,
+   "rep": 3,
+   "path": "dirty/t1_dirty_flushed-process_flushed-2500-3-28.md",
+   "typed_ms": 28,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_1e2c00df9135c0b26cf4\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER028\n"
+  },
+  {
+   "kind": "process_conflict_flushed",
+   "delay_ms": 0,
+   "rep": 3,
+   "path": "dirty/t1_dirty_flushed-process_conflict_flushed-0-3-29.md",
+   "typed_ms": 19,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_ed02511e0019953f019a\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER029\n"
+  },
+  {
+   "kind": "process_conflict_flushed",
+   "delay_ms": 500,
+   "rep": 3,
+   "path": "dirty/t1_dirty_flushed-process_conflict_flushed-500-3-30.md",
+   "typed_ms": 16,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_0ee3889842303b0a33a4\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER030\n"
+  },
+  {
+   "kind": "process_conflict_flushed",
+   "delay_ms": 1500,
+   "rep": 3,
+   "path": "dirty/t1_dirty_flushed-process_conflict_flushed-1500-3-31.md",
+   "typed_ms": 11,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_32e8ccafeac9eeeb8e31\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER031\n"
+  },
+  {
+   "kind": "process_conflict_flushed",
+   "delay_ms": 2500,
+   "rep": 3,
+   "path": "dirty/t1_dirty_flushed-process_conflict_flushed-2500-3-32.md",
+   "typed_ms": 21,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_723a7fbdec9874d6f5a8\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER032\n"
+  },
+  {
+   "kind": "process_flushed",
+   "delay_ms": 0,
+   "rep": 4,
+   "path": "dirty/t1_dirty_flushed-process_flushed-0-4-33.md",
+   "typed_ms": 18,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_77220fe446a9035615c0\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER033\n"
+  },
+  {
+   "kind": "process_flushed",
+   "delay_ms": 500,
+   "rep": 4,
+   "path": "dirty/t1_dirty_flushed-process_flushed-500-4-34.md",
+   "typed_ms": 29,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_bb5db07f18645f147a5a\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER034\n"
+  },
+  {
+   "kind": "process_flushed",
+   "delay_ms": 1500,
+   "rep": 4,
+   "path": "dirty/t1_dirty_flushed-process_flushed-1500-4-35.md",
+   "typed_ms": 30,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_39b3afe72f912ac35b46\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER035\n"
+  },
+  {
+   "kind": "process_flushed",
+   "delay_ms": 2500,
+   "rep": 4,
+   "path": "dirty/t1_dirty_flushed-process_flushed-2500-4-36.md",
+   "typed_ms": 9,
+   "op_result": "applied",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": true,
+   "user_in_A": true,
+   "op_in_A": true,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: done"
+   ],
+   "disk": "---\ntype: note\nid: pk_b757ea754c364c762797\ntitle: trial\nstatus: done\n---\n\n# Trial\n\nLine one.\nUSER036\n"
+  },
+  {
+   "kind": "process_conflict_flushed",
+   "delay_ms": 0,
+   "rep": 4,
+   "path": "dirty/t1_dirty_flushed-process_conflict_flushed-0-4-37.md",
+   "typed_ms": 16,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_38ef21742db0d858307c\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER037\n"
+  },
+  {
+   "kind": "process_conflict_flushed",
+   "delay_ms": 500,
+   "rep": 4,
+   "path": "dirty/t1_dirty_flushed-process_conflict_flushed-500-4-38.md",
+   "typed_ms": 12,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_174d2d05775d3272529d\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER038\n"
+  },
+  {
+   "kind": "process_conflict_flushed",
+   "delay_ms": 1500,
+   "rep": 4,
+   "path": "dirty/t1_dirty_flushed-process_conflict_flushed-1500-4-39.md",
+   "typed_ms": 22,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_18c16b3411c02b4930fb\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER039\n"
+  },
+  {
+   "kind": "process_conflict_flushed",
+   "delay_ms": 2500,
+   "rep": 4,
+   "path": "dirty/t1_dirty_flushed-process_conflict_flushed-2500-4-40.md",
+   "typed_ms": 24,
+   "op_result": "refused",
+   "typed_in_editor_after_op": true,
+   "process_saw_typed": true,
+   "user_on_disk": true,
+   "op_on_disk": false,
+   "user_in_A": true,
+   "op_in_A": false,
+   "A_eq_B": true,
+   "A_eq_disk": true,
+   "status_line_disk": [
+    "status: open"
+   ],
+   "disk": "---\ntype: note\nid: pk_90dfe922068eb20e5916\ntitle: trial\nstatus: open\n---\n\n# Trial\n\nLine one. USER040\n"
+  }
+ ],
+ "summary": {
+  "process_flushed@0": {
+   "n": 5,
+   "both_survive": 5,
+   "user_lost": 0,
+   "op_lost": 0,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 0
+  },
+  "process_flushed@500": {
+   "n": 5,
+   "both_survive": 5,
+   "user_lost": 0,
+   "op_lost": 0,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 0
+  },
+  "process_flushed@1500": {
+   "n": 5,
+   "both_survive": 5,
+   "user_lost": 0,
+   "op_lost": 0,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 0
+  },
+  "process_flushed@2500": {
+   "n": 5,
+   "both_survive": 5,
+   "user_lost": 0,
+   "op_lost": 0,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 0
+  },
+  "process_conflict_flushed@0": {
+   "n": 5,
+   "both_survive": 0,
+   "user_lost": 0,
+   "op_lost": 5,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 5
+  },
+  "process_conflict_flushed@500": {
+   "n": 5,
+   "both_survive": 0,
+   "user_lost": 0,
+   "op_lost": 5,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 5
+  },
+  "process_conflict_flushed@1500": {
+   "n": 5,
+   "both_survive": 0,
+   "user_lost": 0,
+   "op_lost": 5,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 5
+  },
+  "process_conflict_flushed@2500": {
+   "n": 5,
+   "both_survive": 0,
+   "user_lost": 0,
+   "op_lost": 5,
+   "panes_diverge": 0,
+   "editor_ne_disk": 0,
+   "refused": 5
+  }
+ }
+}

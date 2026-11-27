@@ -1,0 +1,3224 @@
+{
+ "fail_kinds": {
+  "HALF FILE .plainkeep/engine/custody/p1/rc.pkc.new (03a41efb)": 1,
+  "HALF FILE notes/x.md (e3b0c442)": 5,
+  "HALF FILE notes/x.md (f8b7a80e)": 4,
+  "HALF FILE notes/y.md (a6e67850)": 2,
+  "journal disk I/O error": 12,
+  "original OLD_X lost (in no file)": 3,
+  "original OLD_Y lost (in no file)": 2
+ },
+ "failures": 29,
+ "first_failures": [
+  {
+   "acked": [],
+   "cut": 53,
+   "dropped": 0,
+   "errs": [
+    "original OLD_X lost (in no file)"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 75,
+   "dropped": 0,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 88,
+   "dropped": 0,
+   "errs": [
+    "original OLD_Y lost (in no file)"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 103,
+   "dropped": 0,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 120,
+   "dropped": 0,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 121,
+   "dropped": 3,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "state_kind": "subset"
+  }
+ ],
+ "fs": "exfat",
+ "fsck_failures": 32,
+ "log": {
+  "bytes": 79872,
+  "flushes": 23,
+  "fua": 0,
+  "marks": [
+   "start",
+   "ack-replace",
+   "ack-remove",
+   "ack-create"
+  ],
+  "workload_secs": 0.28,
+  "writes": 67
+ },
+ "outcomes": {
+  "fail": 29,
+  "ok": 161
+ },
+ "results": [
+  {
+   "acked": [],
+   "cut": 44,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 48,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 51,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 55,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 57,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 61,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 65,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 69,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 71,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 78,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 83,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 86,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 90,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 92,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 96,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 100,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 106,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 111,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 115,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 117,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 123,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 125,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 131,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "flush"
+  },
+  {
+   "acked": [],
+   "cut": 39,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 40,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 41,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 42,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 43,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 45,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 46,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "p1/rx.pkc.json.w: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e060. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: corrupted. directories 9, files 4\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 47,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 49,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 50,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 52,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 53,
+   "dropped": 0,
+   "errs": [
+    "original OLD_X lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 54,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 56,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 58,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 59,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 60,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 62,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 63,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 64,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 66,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 67,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 68,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 70,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 72,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 73,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 74,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 75,
+   "dropped": 0,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": "RROR: /v/.plainkeep/engine/ack.sqlite-wal: broken cluster chain. truncate to 4096 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 76,
+   "dropped": 0,
+   "errs": [],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: cluster 0x23 is marked as free at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: corrupted. directories 9, files 4\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 77,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 80,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 81,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "p1/ry.pkc.json.w: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e000. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 82,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 84,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 85,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 87,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 88,
+   "dropped": 0,
+   "errs": [
+    "original OLD_Y lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 89,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 91,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 93,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 94,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 95,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 97,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 98,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 99,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 101,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 102,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 103,
+   "dropped": 0,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": ".plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 24576 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: corrupted. directories 9, files 7\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 104,
+   "dropped": 0,
+   "errs": [],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: cluster 0x26 is marked as free at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash2.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-noexch-dirsync/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 105,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 108,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 109,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "dy/p1/rc.pkc.new: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e000. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash2.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-noexch-dirsync/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 110,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 112,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 113,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 114,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 116,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 118,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 119,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 120,
+   "dropped": 0,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": ".plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 32768 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: corrupted. directories 9, files 8\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 121,
+   "dropped": 0,
+   "errs": [],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: cluster 0x2a is marked as free at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash2.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-noexch-dirsync/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 122,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 126,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 127,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 128,
+   "dropped": 0,
+   "errs": [],
+   "fsck": ".2\nERROR: /v/.plainkeep/engine/ack.sqlite: broken cluster chain. truncate to 4096 bytes at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: corrupted. directories 9, files 8\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 129,
+   "dropped": 0,
+   "errs": [],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: cluster 0x2c is marked as free at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 130,
+   "dropped": 0,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "prefix"
+  },
+  {
+   "acked": [],
+   "cut": 60,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 130,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 95,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 127,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 95,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 59,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 46,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "p1/rx.pkc.json.w: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e060. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: corrupted. directories 9, files 4\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 95,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 85,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 121,
+   "dropped": 2,
+   "errs": [],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: cluster 0x2a is marked as free at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 121,
+   "dropped": 3,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": ".plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 32768 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: corrupted. directories 9, files 8\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 41,
+   "dropped": 3,
+   "errs": [
+    "HALF FILE notes/y.md (a6e67850)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 75,
+   "dropped": 1,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": "RROR: /v/.plainkeep/engine/ack.sqlite-wal: broken cluster chain. truncate to 4096 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 70,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 73,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 45,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 84,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 130,
+   "dropped": 2,
+   "errs": [],
+   "fsck": ".2\nERROR: /v/.plainkeep/engine/ack.sqlite: broken cluster chain. truncate to 4096 bytes at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash2.img: corrupted. directories 9, files 8\n/root/rec/power/exfat-custody-noexch-dirsync/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 110,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 127,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 63,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 113,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 73,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 102,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 121,
+   "dropped": 1,
+   "errs": [],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: cluster 0x2a is marked as free at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 47,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 97,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 104,
+   "dropped": 3,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": ".plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 24576 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: corrupted. directories 9, files 7\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 116,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 53,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 103,
+   "dropped": 1,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": ".plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 24576 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: corrupted. directories 9, files 7\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 128,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 109,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 49,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 60,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 68,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 54,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "ne/custody/p1/rx: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e0c0. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 118,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 88,
+   "dropped": 1,
+   "errs": [
+    "original OLD_Y lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 68,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 53,
+   "dropped": 1,
+   "errs": [
+    "original OLD_X lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 39,
+   "dropped": 3,
+   "errs": [
+    "HALF FILE notes/x.md (e3b0c442)",
+    "HALF FILE notes/y.md (e3b0c442)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 98,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 40,
+   "dropped": 4,
+   "errs": [
+    "HALF FILE notes/x.md (f8b7a80e)",
+    "HALF FILE notes/y.md (a6e67850)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 52,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 43,
+   "dropped": 6,
+   "errs": [
+    "HALF FILE notes/x.md (f8b7a80e)",
+    "original OLD_X lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 42,
+   "dropped": 8,
+   "errs": [
+    "HALF FILE notes/x.md (e3b0c442)",
+    "HALF FILE notes/y.md (e3b0c442)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 76,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 119,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 104,
+   "dropped": 1,
+   "errs": [],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: cluster 0x26 is marked as free at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 87,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 80,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 68,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "dy/p1/rx.pkc.new: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e000. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 110,
+   "dropped": 1,
+   "errs": [
+    "HALF FILE .plainkeep/engine/custody/p1/rc.pkc.new (03a41efb)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 41,
+   "dropped": 5,
+   "errs": [
+    "HALF FILE notes/x.md (f8b7a80e)",
+    "original OLD_X lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 121,
+   "dropped": 1,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": ".plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 32768 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: corrupted. directories 9, files 8\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 93,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 63,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 53,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 91,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 120,
+   "dropped": 2,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": ".plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 32768 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash2.img: corrupted. directories 9, files 8\n/root/rec/power/exfat-custody-noexch-dirsync/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 64,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 54,
+   "dropped": 2,
+   "errs": [],
+   "fsck": "ne/custody/p1/rx: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e0c0. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 56,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 75,
+   "dropped": 4,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 68,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 99,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 59,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 113,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 76,
+   "dropped": 4,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 39,
+   "dropped": 3,
+   "errs": [
+    "HALF FILE notes/x.md (e3b0c442)",
+    "HALF FILE notes/y.md (e3b0c442)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 94,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 105,
+   "dropped": 3,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 81,
+   "dropped": 1,
+   "errs": [],
+   "fsck": "p1/ry.pkc.json.w: cluster is already allocated for the other file. truncated to 0 bytes at 0x21e000. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: corrupted. directories 9, files 5\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [
+    "leftover ry.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 105,
+   "dropped": 2,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": ".plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 24576 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash2.img: corrupted. directories 9, files 7\n/root/rec/power/exfat-custody-noexch-dirsync/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 81,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 64,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 101,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-create",
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 129,
+   "dropped": 1,
+   "errs": [],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: cluster 0x2c is marked as free at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 77,
+   "dropped": 4,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 82,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 40,
+   "dropped": 5,
+   "errs": [
+    "HALF FILE notes/x.md (f8b7a80e)",
+    "HALF FILE notes/y.md (a6e67850)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 41,
+   "dropped": 6,
+   "errs": [
+    "HALF FILE notes/x.md (e3b0c442)",
+    "HALF FILE notes/y.md (e3b0c442)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 67,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 63,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 103,
+   "dropped": 2,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": ".plainkeep/engine/ack.sqlite-wal: less clusters are allocated. truncates to 24576 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: corrupted. directories 9, files 7\n/root/rec/power/exfat-custody-noexch-dirsync/crash1.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 50,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 122,
+   "dropped": 2,
+   "errs": [],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: cluster 0x2a is marked as free at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 75,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 109,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 77,
+   "dropped": 4,
+   "errs": [
+    "journal disk I/O error"
+   ],
+   "fsck": "RROR: /v/.plainkeep/engine/ack.sqlite-wal: broken cluster chain. truncate to 4096 bytes at 0x20b180. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: corrupted. directories 9, files 6\n/root/rec/power/exfat-custody-noexch-dirsync/crash0.img: files corrupted 1, files fixed 0\n",
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 59,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "x absent, original in custody"
+   ],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 54,
+   "dropped": 1,
+   "errs": [
+    "original OLD_X lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 50,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [
+    "leftover rx.pkc.json.w"
+   ],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-replace"
+   ],
+   "cut": 102,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 76,
+   "dropped": 1,
+   "errs": [],
+   "fsck": " version : 1.3.2\nERROR: /v/.plainkeep/engine/ack.sqlite: cluster 0x23 is marked as free at 0x20b120. Truncate (y/N)? n\n/root/rec/power/exfat-custody-noexch-dirsync/crash2.img: corrupted. directories 9, files 4\n/root/rec/power/exfat-custody-noexch-dirsync/crash2.img: files corrupted 1, files fixed 0\n",
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "NEW_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 43,
+   "dropped": 6,
+   "errs": [
+    "HALF FILE notes/y.md (a6e67850)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 42,
+   "dropped": 2,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": "OLD_X",
+    "y": "OLD_Y"
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 39,
+   "dropped": 3,
+   "errs": [
+    "HALF FILE notes/x.md (e3b0c442)",
+    "HALF FILE notes/y.md (e3b0c442)",
+    "original OLD_X lost (in no file)",
+    "original OLD_Y lost (in no file)"
+   ],
+   "kind": "fail",
+   "notes": [],
+   "state": {
+    "c": null,
+    "x": null,
+    "y": null
+   },
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "ack-remove",
+    "ack-replace"
+   ],
+   "cut": 120,
+   "dropped": 1,
+   "errs": [],
+   "kind": "ok",
+   "notes": [],
+   "state": {
+    "c": "NEW_C",
+    "x": "NEW_X",
+    "y": null
+   },
+   "state_kind": "subset"
+  }
+ ],
+ "scenario": "custody",
+ "secs": 7,
+ "states": {
+  "flush": 23,
+  "prefix": 67,
+  "subset": 100
+ },
+ "tag": "exfat-custody-noexch-dirsync",
+ "total": 190,
+ "variant": "noexch-dirsync"
+}

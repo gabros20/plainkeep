@@ -1,0 +1,96 @@
+process 0 0 user@disk True op@disk True A==B True A==disk True applied
+process 500 0 user@disk True op@disk True A==B True A==disk True applied
+process 1500 0 user@disk True op@disk True A==B True A==disk True applied
+process 2500 0 user@disk True op@disk True A==B True A==disk True applied
+process_conflict 0 0 user@disk True op@disk True A==B True A==disk True applied
+process_conflict 500 0 user@disk True op@disk True A==B True A==disk True applied
+process_conflict 1500 0 user@disk True op@disk True A==B True A==disk True applied
+process_conflict 2500 0 user@disk True op@disk False A==B True A==disk True refused
+external 0 0 user@disk True op@disk True A==B True A==disk True None
+external 500 0 user@disk True op@disk True A==B True A==disk True None
+external 1500 0 user@disk True op@disk True A==B True A==disk True None
+external 2500 0 user@disk True op@disk True A==B True A==disk True None
+modify_stale 0 0 user@disk True op@disk True A==B True A==disk True None
+modify_stale 500 0 user@disk True op@disk True A==B True A==disk True None
+modify_stale 1500 0 user@disk True op@disk True A==B True A==disk True None
+modify_stale 2500 0 user@disk False op@disk True A==B True A==disk True None
+process 0 1 user@disk True op@disk True A==B True A==disk True applied
+process 500 1 user@disk True op@disk True A==B True A==disk True applied
+process 1500 1 user@disk True op@disk True A==B True A==disk True applied
+process 2500 1 user@disk True op@disk True A==B True A==disk True applied
+process_conflict 0 1 user@disk True op@disk True A==B True A==disk True applied
+process_conflict 500 1 user@disk True op@disk True A==B True A==disk True applied
+process_conflict 1500 1 user@disk True op@disk True A==B True A==disk True applied
+process_conflict 2500 1 user@disk True op@disk False A==B True A==disk True refused
+external 0 1 user@disk True op@disk True A==B True A==disk True None
+external 500 1 user@disk True op@disk True A==B True A==disk True None
+external 1500 1 user@disk True op@disk True A==B True A==disk True None
+external 2500 1 user@disk True op@disk True A==B True A==disk True None
+modify_stale 0 1 user@disk True op@disk True A==B True A==disk True None
+modify_stale 500 1 user@disk True op@disk True A==B True A==disk True None
+modify_stale 1500 1 user@disk True op@disk True A==B True A==disk True None
+modify_stale 2500 1 user@disk False op@disk True A==B True A==disk True None
+process 0 2 user@disk True op@disk True A==B True A==disk True applied
+process 500 2 user@disk True op@disk True A==B True A==disk True applied
+process 1500 2 user@disk True op@disk True A==B True A==disk True applied
+process 2500 2 user@disk True op@disk True A==B True A==disk True applied
+process_conflict 0 2 user@disk True op@disk True A==B True A==disk True applied
+process_conflict 500 2 user@disk True op@disk True A==B True A==disk True applied
+process_conflict 1500 2 user@disk True op@disk True A==B True A==disk True applied
+process_conflict 2500 2 user@disk True op@disk False A==B True A==disk True refused
+external 0 2 user@disk True op@disk True A==B True A==disk True None
+external 500 2 user@disk True op@disk True A==B True A==disk True None
+external 1500 2 user@disk True op@disk True A==B True A==disk True None
+external 2500 2 user@disk True op@disk True A==B True A==disk True None
+modify_stale 0 2 user@disk True op@disk True A==B True A==disk True None
+modify_stale 500 2 user@disk True op@disk True A==B True A==disk True None
+modify_stale 1500 2 user@disk True op@disk True A==B True A==disk True None
+modify_stale 2500 2 user@disk False op@disk True A==B True A==disk True None
+process 0 3 user@disk True op@disk True A==B True A==disk True applied
+process 500 3 user@disk True op@disk True A==B True A==disk True applied
+process 1500 3 user@disk True op@disk True A==B True A==disk True applied
+process 2500 3 user@disk True op@disk True A==B True A==disk True applied
+process_conflict 0 3 user@disk True op@disk True A==B True A==disk True applied
+process_conflict 500 3 user@disk True op@disk True A==B True A==disk True applied
+process_conflict 1500 3 user@disk True op@disk True A==B True A==disk True applied
+process_conflict 2500 3 user@disk True op@disk False A==B True A==disk True refused
+external 0 3 user@disk True op@disk True A==B True A==disk True None
+external 500 3 user@disk True op@disk True A==B True A==disk True None
+external 1500 3 user@disk True op@disk True A==B True A==disk True None
+external 2500 3 user@disk True op@disk True A==B True A==disk True None
+modify_stale 0 3 user@disk True op@disk True A==B True A==disk True None
+modify_stale 500 3 user@disk True op@disk True A==B True A==disk True None
+modify_stale 1500 3 user@disk True op@disk True A==B True A==disk True None
+modify_stale 2500 3 user@disk False op@disk True A==B True A==disk True None
+process 0 4 user@disk True op@disk True A==B True A==disk True applied
+process 500 4 user@disk True op@disk True A==B True A==disk True applied
+process 1500 4 user@disk True op@disk True A==B True A==disk True applied
+process 2500 4 user@disk True op@disk True A==B True A==disk True applied
+process_conflict 0 4 user@disk True op@disk True A==B True A==disk True applied
+process_conflict 500 4 user@disk True op@disk True A==B True A==disk True applied
+process_conflict 1500 4 user@disk True op@disk True A==B True A==disk True applied
+process_conflict 2500 4 user@disk True op@disk False A==B True A==disk True refused
+external 0 4 user@disk True op@disk True A==B True A==disk True None
+external 500 4 user@disk True op@disk True A==B True A==disk True None
+external 1500 4 user@disk True op@disk True A==B True A==disk True None
+external 2500 4 user@disk True op@disk True A==B True A==disk True None
+modify_stale 0 4 user@disk True op@disk True A==B True A==disk True None
+modify_stale 500 4 user@disk True op@disk True A==B True A==disk True None
+modify_stale 1500 4 user@disk True op@disk True A==B True A==disk True None
+modify_stale 2500 4 user@disk False op@disk True A==B True A==disk True None
+process@0 {'n': 5, 'both_survive': 5, 'user_lost': 0, 'op_lost': 0, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 0}
+process@500 {'n': 5, 'both_survive': 5, 'user_lost': 0, 'op_lost': 0, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 0}
+process@1500 {'n': 5, 'both_survive': 5, 'user_lost': 0, 'op_lost': 0, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 0}
+process@2500 {'n': 5, 'both_survive': 5, 'user_lost': 0, 'op_lost': 0, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 0}
+process_conflict@0 {'n': 5, 'both_survive': 5, 'user_lost': 0, 'op_lost': 0, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 0}
+process_conflict@500 {'n': 5, 'both_survive': 5, 'user_lost': 0, 'op_lost': 0, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 0}
+process_conflict@1500 {'n': 5, 'both_survive': 5, 'user_lost': 0, 'op_lost': 0, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 0}
+process_conflict@2500 {'n': 5, 'both_survive': 0, 'user_lost': 0, 'op_lost': 5, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 5}
+external@0 {'n': 5, 'both_survive': 5, 'user_lost': 0, 'op_lost': 0, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 0}
+external@500 {'n': 5, 'both_survive': 5, 'user_lost': 0, 'op_lost': 0, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 0}
+external@1500 {'n': 5, 'both_survive': 5, 'user_lost': 0, 'op_lost': 0, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 0}
+external@2500 {'n': 5, 'both_survive': 5, 'user_lost': 0, 'op_lost': 0, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 0}
+modify_stale@0 {'n': 5, 'both_survive': 5, 'user_lost': 0, 'op_lost': 0, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 0}
+modify_stale@500 {'n': 5, 'both_survive': 5, 'user_lost': 0, 'op_lost': 0, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 0}
+modify_stale@1500 {'n': 5, 'both_survive': 5, 'user_lost': 0, 'op_lost': 0, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 0}
+modify_stale@2500 {'n': 5, 'both_survive': 0, 'user_lost': 5, 'op_lost': 0, 'panes_diverge': 0, 'editor_ne_disk': 0, 'refused': 0}

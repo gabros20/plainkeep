@@ -1,0 +1,4302 @@
+{
+ "fail_kinds": {
+  "ACKED segment 1 missing": 5,
+  "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12": 139,
+  "log dir missing": 10
+ },
+ "failures": 154,
+ "first_failures": [
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 18,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "ACKED segment 1 torn:empty"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 24,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 30,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 2 torn:empty"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 36,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 2 torn:empty"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 42,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty"
+   ],
+   "state_kind": "flush"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 48,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 5 missing"
+   ],
+   "state_kind": "flush"
+  }
+ ],
+ "fs": "vfat",
+ "fsck_failures": 161,
+ "log": {
+  "bytes": 61440,
+  "flushes": 12,
+  "fua": 0,
+  "marks": [
+   "start",
+   "seg-1",
+   "seg-2",
+   "seg-3",
+   "seg-4",
+   "seg-5",
+   "seg-6",
+   "seg-7",
+   "seg-8",
+   "seg-9",
+   "seg-10",
+   "seg-11",
+   "seg-12"
+  ],
+  "workload_secs": 0.24,
+  "writes": 48
+ },
+ "outcomes": {
+  "fail": 144,
+  "ok": 7,
+  "setup-lost": 10
+ },
+ "results": [
+  {
+   "acked": [],
+   "cut": 12,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ifferences: (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 4 files, 11/129022 clusters\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 18,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (129004 vs. really 129011)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 5 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 24,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128997 vs. really 129011)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 30,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128989 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 36,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128982 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 42,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128975 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 48,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 5 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128968 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 54,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 6 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128960 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 60,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 5 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128953 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 66,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 9 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128946 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 72,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 8 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 10 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 5 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128939 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 78,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 8 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 11 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 10 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128931 vs. really 129008)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 14/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "flush",
+   "valid": 0
+  },
+  {
+   "acked": [],
+   "cut": 8,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "Differences: (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 3 files, 4/129022 clusters\n",
+   "kind": "ok",
+   "parts": 0,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [],
+   "cut": 9,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ize is 3500 bytes, cluster chain length is 0 bytes.\n  Truncating file to 0 bytes.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 4 files, 4/129022 clusters\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [],
+   "cut": 10,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "tomatically fixing this.\nFATs differ but appear to be intact.\n  Using first FAT.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 4 files, 11/129022 clusters\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [],
+   "cut": 11,
+   "dropped": 0,
+   "errs": [],
+   "fsck": "ifferences: (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 4 files, 11/129022 clusters\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 14,
+   "dropped": 0,
+   "errs": [
+    "ACKED segment 1 missing"
+   ],
+   "fsck": "ifferences: (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 4 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 15,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (129011 vs. really 129018)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 5 files, 4/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 16,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (129004 vs. really 129011)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 5 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 17,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (129004 vs. really 129011)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 5 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 20,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "ACKED segment 2 missing",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (129004 vs. really 129011)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 5 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 21,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (129004 vs. really 129018)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 4/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 22,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128997 vs. really 129011)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 23,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128997 vs. really 129011)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 26,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128997 vs. really 129011)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 27,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128997 vs. really 129018)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 4/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 28,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128989 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 29,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128989 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 32,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 4 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128989 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 33,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128989 vs. really 129017)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 5/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 34,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128982 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 35,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 4 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128982 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 38,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 5 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128982 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 39,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128982 vs. really 129017)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 5/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 40,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128975 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 41,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 5 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128975 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 44,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128975 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 45,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 4 missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128975 vs. really 129017)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 5/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 46,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 5 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128968 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 47,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128968 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 50,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 7 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128968 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 51,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 5 missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128968 vs. really 129017)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 5/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 52,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128960 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 53,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128960 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 56,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128960 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 57,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 7 missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128960 vs. really 129016)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 6/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 58,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 8 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 5 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128953 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 59,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 8 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128953 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 62,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 8 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128953 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 63,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 9 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128953 vs. really 129016)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 6/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 64,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 4 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128946 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 65,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 8 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 9 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 6 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128946 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 68,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 10 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 4 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128946 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 69,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 9 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 10 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128946 vs. really 129016)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 6/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 70,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 8 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 9 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 10 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 5 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128939 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 71,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 10 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 5 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128939 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 74,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 11 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 8 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 10 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128939 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 75,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 11 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 10 missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128939 vs. really 129016)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 6/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 76,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 11 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 10 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 4 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128931 vs. really 129008)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 14/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 77,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 11 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 10 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128931 vs. really 129008)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 14/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-12",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 79,
+   "dropped": 0,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 12 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 10 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 8 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 11 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128931 vs. really 129008)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 14/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "prefix",
+   "valid": 0
+  },
+  {
+   "acked": [],
+   "cut": 8,
+   "dropped": 3,
+   "errs": [
+    "log dir missing"
+   ],
+   "fsck": "ck.fat 4.2 (2021-01-31)\nFATs differ but appear to be intact.\n  Using first FAT.\nReclaimed 3 unused clusters (1536 bytes).\nFree cluster summary wrong (129018 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 33,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128989 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 27,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128997 vs. really 129018)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 4/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 40,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 5 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128975 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 35,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128982 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 64,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 9 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128953 vs. really 129016)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 6/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 47,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128968 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 27,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128997 vs. really 129011)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [],
+   "cut": 10,
+   "dropped": 4,
+   "errs": [],
+   "fsck": "utomatically fixing this.\nFATs differ but appear to be intact.\n  Using first FAT.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 3 files, 4/129022 clusters\n",
+   "kind": "ok",
+   "parts": 0,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 51,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128968 vs. really 129017)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 5/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 34,
+   "dropped": 3,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128989 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 32,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128989 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 29,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128989 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 41,
+   "dropped": 3,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128982 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 70,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 10 missing",
+    "ACKED segment 4 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128939 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [],
+   "cut": 8,
+   "dropped": 4,
+   "errs": [
+    "log dir missing"
+   ],
+   "fsck": "fsck.fat 4.2 (2021-01-31)\nFATs differ but appear to be intact.\n  Using first FAT.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 9,
+   "dropped": 3,
+   "errs": [
+    "log dir missing"
+   ],
+   "fsck": "Differences: (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 57,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 7 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128960 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 52,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128968 vs. really 129017)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 5/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 52,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128968 vs. really 129017)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 5/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 34,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128989 vs. really 129017)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 5/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 77,
+   "dropped": 3,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 9 missing",
+    "ACKED segment 11 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 10 missing",
+    "ACKED segment 5 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128939 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 21,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (129004 vs. really 129018)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 4/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 52,
+   "dropped": 3,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128968 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 34,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128982 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [],
+   "cut": 8,
+   "dropped": 4,
+   "errs": [
+    "log dir missing"
+   ],
+   "fsck": "fsck.fat 4.2 (2021-01-31)\nReclaimed 3 unused clusters (1536 bytes).\nFree cluster summary wrong (129018 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 46,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 4 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128968 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 51,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128968 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 45,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128975 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 17,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (129004 vs. really 129011)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 5 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 46,
+   "dropped": 3,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128975 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [],
+   "cut": 11,
+   "dropped": 6,
+   "errs": [
+    "log dir missing"
+   ],
+   "fsck": "Differences: (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 46,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128975 vs. really 129017)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 5/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [],
+   "cut": 8,
+   "dropped": 3,
+   "errs": [
+    "log dir missing"
+   ],
+   "fsck": "ntact.\n  Using first FAT.\n/plainkeep\n  Contains a free cluster (3). Assuming EOF.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 1 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 17,
+   "dropped": 3,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (129011 vs. really 129018)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 5 files, 4/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 58,
+   "dropped": 3,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128960 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 14,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 1 missing"
+   ],
+   "fsck": "ifferences: (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 4 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 56,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 6 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128960 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 77,
+   "dropped": 3,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 10 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 8 missing",
+    "ACKED segment 11 missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128939 vs. really 129016)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 6/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 21,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (129004 vs. really 129011)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 5 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 69,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 10 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128946 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 41,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128982 vs. really 129017)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 5/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 76,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 10 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 11 missing",
+    "ACKED segment 9 missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128939 vs. really 129016)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 6/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 27,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128997 vs. really 129011)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [],
+   "cut": 9,
+   "dropped": 4,
+   "errs": [
+    "log dir missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (129018 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 28,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128997 vs. really 129011)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 39,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128982 vs. really 129017)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 5/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 64,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 8 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128946 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 45,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 6 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128975 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 75,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 9 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 11 missing",
+    "ACKED segment 10 missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128939 vs. really 129016)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 6/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 71,
+   "dropped": 3,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 10 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 7 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128946 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 59,
+   "dropped": 3,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128960 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 44,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128975 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 58,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 8 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128953 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 62,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 9 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 4 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128953 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 20,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "ACKED segment 2 missing",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (129004 vs. really 129011)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 5 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 16,
+   "dropped": 3,
+   "errs": [
+    "ACKED segment 1 missing"
+   ],
+   "fsck": "ifferences: (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 4 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 76,
+   "dropped": 3,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 10 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 11 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128939 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 35,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128982 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 29,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128989 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 70,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 8 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 10 missing",
+    "ACKED segment 6 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128946 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [],
+   "cut": 8,
+   "dropped": 4,
+   "errs": [
+    "log dir missing"
+   ],
+   "fsck": "utomatically fixing this.\nFATs differ but appear to be intact.\n  Using first FAT.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 52,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 7 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128968 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 63,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128953 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 52,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128960 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 39,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 4 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128982 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 26,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128997 vs. really 129011)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 59,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 5 missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128960 vs. really 129016)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 6/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 65,
+   "dropped": 3,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128953 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 74,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 10 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 11 missing",
+    "ACKED segment 4 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128939 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 75,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 9 missing",
+    "ACKED segment 11 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 10 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128939 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 69,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 9 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 10 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128946 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 23,
+   "dropped": 3,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (129004 vs. really 129018)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 4/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 59,
+   "dropped": 3,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 4 missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128960 vs. really 129016)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 6/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 15,
+   "dropped": 2,
+   "errs": [
+    "ACKED segment 1 missing"
+   ],
+   "fsck": "ifferences: (offset:original/backup)\n  65:01/00\n  Not automatically fixing this.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 4 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 65,
+   "dropped": 3,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 9 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 4 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128953 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 77,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 8 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 11 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 10 missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128939 vs. really 129016)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 6/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 16,
+   "dropped": 1,
+   "errs": [
+    "ACKED segment 1 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (129004 vs. really 129011)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 4 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [],
+   "cut": 10,
+   "dropped": 5,
+   "errs": [
+    "log dir missing"
+   ],
+   "fsck": "k.fat 4.2 (2021-01-31)\nFATs differ but appear to be intact.\n  Using first FAT.\nReclaimed 10 unused clusters (5120 bytes).\nFree cluster summary wrong (129011 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  },
+  {
+   "acked": [],
+   "cut": 11,
+   "dropped": 3,
+   "errs": [],
+   "fsck": "tomatically fixing this.\nFATs differ but appear to be intact.\n  Using first FAT.\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 4 files, 11/129022 clusters\n",
+   "kind": "ok",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 71,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 9 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 10 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 7 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128939 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 76,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 11 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 10 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 8 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128931 vs. really 129008)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 14/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 63,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 6 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128953 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2"
+   ],
+   "cut": 22,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "ACKED segment 2 missing",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128997 vs. really 129011)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 5 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8"
+   ],
+   "cut": 59,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 8 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128953 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 69,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 10 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 7 missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128946 vs. really 129016)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 6/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 35,
+   "dropped": 3,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128989 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 71,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 10 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128939 vs. really 129009)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 13/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 64,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 5 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 9 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128953 vs. really 129016)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 6/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5"
+   ],
+   "cut": 40,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128975 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 77,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 10 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 11 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128931 vs. really 129008)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 14/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4"
+   ],
+   "cut": 35,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128989 vs. really 129010)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 12/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7"
+   ],
+   "cut": 53,
+   "dropped": 3,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 5 missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128968 vs. really 129017)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 5/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6"
+   ],
+   "cut": 47,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 4 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 5 missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128975 vs. really 129017)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 5/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3"
+   ],
+   "cut": 28,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing",
+    "ACKED segment 2 torn:empty"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128997 vs. really 129018)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 6 files, 4/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 65,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 7 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 9 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128953 vs. really 129016)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 6/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-11",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 76,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 8 missing",
+    "ACKED segment 3 missing",
+    "ACKED segment 11 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 9 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 10 missing",
+    "ACKED segment 6 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 5 missing"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128931 vs. really 129008)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 6 files, 14/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1"
+   ],
+   "cut": 16,
+   "dropped": 1,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "ACKED segment 1 torn:empty"
+   ],
+   "fsck": "bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (129004 vs. really 129011)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash1.img: 5 files, 11/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [
+    "seg-1",
+    "seg-10",
+    "seg-2",
+    "seg-3",
+    "seg-4",
+    "seg-5",
+    "seg-6",
+    "seg-7",
+    "seg-8",
+    "seg-9"
+   ],
+   "cut": 71,
+   "dropped": 2,
+   "errs": [
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000001-0000000003-ea12e072.pkj: torn:empty",
+    "TORN SEGMENT UNDER ITS FINAL NAME 0000000004-0000000006-d129b8cf.pkj: torn:empty",
+    "ACKED segment 9 missing",
+    "ACKED segment 8 missing",
+    "ACKED segment 2 torn:empty",
+    "ACKED segment 6 missing",
+    "ACKED segment 10 missing",
+    "ACKED segment 4 missing",
+    "ACKED segment 7 missing",
+    "ACKED segment 5 missing",
+    "ACKED segment 1 torn:empty",
+    "ACKED segment 3 missing"
+   ],
+   "fsck": " bytes).\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\nFree cluster summary wrong (128946 vs. really 129016)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash2.img: 6 files, 6/129022 clusters\n",
+   "kind": "fail",
+   "parts": 1,
+   "state_kind": "subset",
+   "valid": 0
+  },
+  {
+   "acked": [],
+   "cut": 9,
+   "dropped": 4,
+   "errs": [
+    "log dir missing"
+   ],
+   "fsck": "ck.fat 4.2 (2021-01-31)\nFATs differ but appear to be intact.\n  Using first FAT.\nReclaimed 3 unused clusters (1536 bytes).\nFree cluster summary wrong (129018 vs. really 129021)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/root/rec/power/vfat-segment-nodir/crash0.img: 0 files, 1/129022 clusters\n",
+   "kind": "setup-lost",
+   "state_kind": "subset"
+  }
+ ],
+ "scenario": "segment",
+ "secs": 3,
+ "states": {
+  "flush": 12,
+  "prefix": 49,
+  "subset": 100
+ },
+ "tag": "vfat-segment-nodir",
+ "total": 161,
+ "variant": "nodir"
+}

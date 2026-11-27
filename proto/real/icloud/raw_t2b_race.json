@@ -1,0 +1,421 @@
+{
+  "t_start": "2026-11-27 20:10:35",
+  "items": {
+    "m0": {
+      "folder": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x83\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612291
+      },
+      "file": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x84\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612292
+      }
+    },
+    "m1": {
+      "folder": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x85\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612293
+      },
+      "file": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x86\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612294
+      }
+    },
+    "m2": {
+      "folder": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x87\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612295
+      },
+      "file": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x88\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612296
+      }
+    },
+    "m3": {
+      "folder": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x89\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612297
+      },
+      "file": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x8a\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612298
+      }
+    },
+    "m4": {
+      "folder": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x8b\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612299
+      },
+      "file": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x8c\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612300
+      }
+    },
+    "m5": {
+      "folder": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x8d\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612301
+      },
+      "file": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x8e\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612302
+      }
+    },
+    "m6": {
+      "folder": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x8f\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612303
+      },
+      "file": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x90\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612304
+      }
+    },
+    "m7": {
+      "folder": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x91\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612305
+      },
+      "file": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x92\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612306
+      }
+    },
+    "m8": {
+      "folder": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x93\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612307
+      },
+      "file": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x94\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612308
+      }
+    },
+    "m9": {
+      "folder": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x95\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612309
+      },
+      "file": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x96\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612310
+      }
+    },
+    "o0": {
+      "folder": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x97\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612311
+      },
+      "file": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x98\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612312
+      }
+    },
+    "o1": {
+      "folder": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x99\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612313
+      },
+      "file": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x9a\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612314
+      }
+    },
+    "o2": {
+      "folder": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x9b\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612315
+      },
+      "file": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x9c\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612316
+      }
+    },
+    "s0.nosync": {
+      "folder": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x9d\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612317
+      },
+      "file": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x9e\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612318
+      }
+    },
+    "s1.nosync": {
+      "folder": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\x9f\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612319
+      },
+      "file": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\xa0\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612320
+      }
+    },
+    "s2.nosync": {
+      "folder": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\xa1\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612321
+      },
+      "file": {
+        "ubiq": false,
+        "uploaded": null,
+        "uploading": null,
+        "upload_err": null,
+        "dl_status": null,
+        "downloading": null,
+        "conflicts": null,
+        "excluded": true,
+        "file_res_id": "b'\\xa2\\x9e\\xbb\\x1e\\x00\\x00\\x00\\x00gEd\\x0",
+        "file_id": 515612322
+      }
+    }
+  }
+}

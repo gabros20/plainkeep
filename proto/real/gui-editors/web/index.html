@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PK OPFS probe</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 14px/1.4 -apple-system, system-ui, sans-serif; margin: 16px; background: Canvas; color: CanvasText; }
+  pre { white-space: pre-wrap; word-break: break-word; }
+</style>
+</head>
+<body>
+<h1>PK OPFS probe</h1>
+<p>Runs automatically: OPFS, storage persistence, File System Access, SQLite WASM (opfs and opfs-sahpool VFS, FTS5).
+Results are posted to the local test server.</p>
+<pre id="out">running…</pre>
+<script>
+const phase = new URLSearchParams(location.search).get("phase") || "unnamed";
+const out = document.getElementById("out");
+const R = { phase, href: location.href, t: new Date().toISOString() };
+
+async function post() {
+  out.textContent = JSON.stringify(R, null, 1);
+  try { await fetch("/log", { method: "POST", body: JSON.stringify(R) }); } catch (e) { out.textContent += "\nPOST failed " + e; }
+}
+
+function withTimeout(p, ms, what) {
+  return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(what + " timed out")), ms))]);
+}
+
+async function main() {
+  R.env = {
+    ua: navigator.userAgent, secure: isSecureContext, coi: self.crossOriginIsolated,
+    sab: typeof SharedArrayBuffer, atomicsWait: typeof Atomics?.wait,
+    showDirectoryPicker: "showDirectoryPicker" in self, showOpenFilePicker: "showOpenFilePicker" in self,
+    showSaveFilePicker: "showSaveFilePicker" in self,
+    createWritable: typeof FileSystemFileHandle !== "undefined" && "createWritable" in FileSystemFileHandle.prototype,
+    createSyncAccessHandle: typeof FileSystemFileHandle !== "undefined" && "createSyncAccessHandle" in FileSystemFileHandle.prototype,
+    FileSystemObserver: typeof self.FileSystemObserver, webkitdirectoryInput: "webkitdirectory" in document.createElement("input"),
+    storageBuckets: "storageBuckets" in navigator,
+  };
+  // storage persistence
+  try {
+    R.persist = { before: await navigator.storage.persisted() };
+    R.persist.request = await withTimeout(navigator.storage.persist(), 5000, "persist()");
+    R.persist.after = await navigator.storage.persisted();
+  } catch (e) { R.persist = { ...(R.persist || {}), error: String(e) }; }
+  try { const e = await navigator.storage.estimate(); R.estimate = { usage: e.usage, quota: e.quota }; } catch (e) { R.estimate = String(e); }
+
+  // OPFS plain files: read what remains from earlier phases, then append this phase
+  try {
+    const root = await navigator.storage.getDirectory();
+    const names = [];
+    for await (const [name, h] of root.entries()) names.push(name + (h.kind === "directory" ? "/" : ""));
+    R.opfs = { entries_before: names.sort() };
+    const fh = await root.getFileHandle("pk-phases.txt", { create: true });
+    const prev = await (await fh.getFile()).text();
+    R.opfs.phases_before = prev.split("\n").filter(Boolean);
+    if (R.env.createWritable) {
+      const w = await fh.createWritable({ keepExistingData: true });
+      await w.write({ type: "write", position: prev.length, data: phase + " " + R.t + "\n" });
+      await w.close();
+      R.opfs.wrote_with = "createWritable";
+    } else {
+      R.opfs.wrote_with = "none (no createWritable on main thread)";
+    }
+    R.opfs.phases_after = (await (await fh.getFile()).text()).split("\n").filter(Boolean).length;
+  } catch (e) { R.opfs = { ...(R.opfs || {}), error: String(e) }; }
+  await post();
+
+  // SQLite WASM in a worker (both VFSes)
+  R.sqlite = await new Promise((resolve) => {
+    let w;
+    try { w = new Worker("sqlite-worker.js?sqlite3.dir=jswasm&phase=" + encodeURIComponent(phase)); }
+    catch (e) { resolve({ error: "worker: " + e }); return; }
+    let last = null;
+    const timer = setTimeout(() => resolve({ error: "worker timed out after 60 s", last }), 60000);
+    w.onmessage = (ev) => {
+      if (ev.data && ev.data.partial) { last = ev.data.R; return; }
+      clearTimeout(timer); resolve(ev.data); w.terminate();
+    };
+    w.onerror = (ev) => { clearTimeout(timer); resolve({ error: "worker error: " + (ev.message || ev) }); };
+  });
+  R.done = true;
+  await post();
+}
+
+// The test server can steer this window to the next phase (Safari offers no safe way to type a URL into
+// a background window, and keystrokes are never sent): poll /next, navigate when it names a URL.
+setInterval(async () => {
+  try {
+    const r = await fetch("/next?from=" + encodeURIComponent(phase), { cache: "no-store" });
+    if (r.status === 200) { const j = await r.json(); if (j.url) location.href = j.url; }
+  } catch (e) {}
+}, 1500);
+main().catch((e) => { R.fatal = String(e && e.stack || e); post(); });
+</script>
+</body>
+</html>

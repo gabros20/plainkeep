@@ -1,0 +1,25 @@
+0.9 as published: {'no-neighbours': 21, 'no-template': 20, 'no-meaning': 16, 'shadows-core-key': 1, 'package-and-plain': 1, 'key-reuses-built-in-word': 1, 'name-only': 6, 'path-not-unique': 1, 'vocabulary-conflict': 1, 'undefined-type-used': 1}
+    shadows-core-key book author: core key `author` already means something else (§5)
+    package-and-plain book books/my-novel/MAIN.md with members: chapter (Page 22)
+    key-reuses-built-in-word book `members` is also the built-in `member` type and plainkeep/members/
+    path-not-unique entry {created:yyyy}/{created:mm}/{created:date}: two records can get the same path
+    vocabulary-conflict superseded_by link(note) vs link(report)
+    undefined-type-used task doc
+PASS repro: no published type says which type to use instead
+PASS repro: 6 types are names only; 16 of 21 state no meaning
+PASS repro: `book` is both a book you read and a package you write
+PASS repro: book's `author` collides with the core key `author`
+PASS repro: a day and a week entry made the same day get one path
+PASS repro: the docs use a `doc` type the library does not define
+PASS repro: package `members` reuses the built-in `member` word
+PASS repro: superseded_by has a different datatype per type
+PASS amended library: 0 findings
+PASS all 24 contracts written to types/ as PKF Files records and read back ([])
+PASS rendering is deterministic (same bytes twice)
+PASS a vault type cannot take another type's folder
+PASS a vault type cannot reuse `client` with another datatype
+PASS a copy of `note` under a new name is flagged as a near-duplicate
+PASS a vault type cannot redefine a core key
+PASS a sound vault type (recipe) passes
+
+ALL PASS

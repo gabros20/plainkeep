@@ -20,7 +20,7 @@ Three series. Each has one file pattern, one title pattern and one place in the 
 |---|---|---|---|
 | Format spec | `spec/pkf-X.Y.md` | `PKF X.Y · Plainkeep Format specification` | next file: `pkf-0.10.md` |
 | Engine design | `engine/core-rN.md` | `Core rN · plainkeep-core engine design` | next file: `core-r10.md` |
-| Pages | `pages/NN-slug.html` and/or `pages/NN-slug.md` | `Page NN · Title` | next number: `23-slug` |
+| Pages | `pages/NN-slug.html` and/or `pages/NN-slug.md` | `Page NN · Title` | next number: `24-slug` (`23-review-response` answers Page 23) |
 
 Rules:
 - **One file per version.** A new spec version or engine revision is a new file. The old one is kept and marked superseded; nothing is overwritten.
@@ -35,15 +35,17 @@ Rules:
 
 ## Current, in reading order
 
-1. **[Page 22 · Format 0.9](https://claude.ai/artifact/AvudTqbm7uT8AWDRrqTUir)** (current). The format explained: what the real hosts showed and what changed, with the measured result for each fix; where device state lives; measured editor rows; and the changes from 0.8. Files: `spec/pkf-0.9.md`, `engine/core-r9.md`.
-2. **[PKF 0.9 · Plainkeep Format specification](spec/pkf-0.9.md)** (current). The specification: PKF Files with its normative grammar (Appendix A), six profiles, the tables schema (Appendix B), transitions and backups, and §24, the changes from 0.8. Files: `spec/pkf-0.9.md`.
-3. **[Core r9 · plainkeep-core engine design](engine/core-r9.md)** (current). The engine: durable plans with directory syncs, applied-but-unconfirmed, stable inventories, carrier-mode sync with iCloud and git rules, the plugin's verified safety contract, the web host, the editor API and the log wire format. §16 lists the changes from r8. Files: `engine/core-r9.md`.
-4. **[Page 21 · Real-world test run](pages/21-real-world-tests.md)** (record). The real-world test run: 52 findings from Obsidian, an iPhone, iCloud, Linux power loss, git, vim, Typora, Cursor and Safari, each with its fix and where it landed, and what is still untested. Files: `pages/21-real-world-tests.md`.
-5. **[Page 19 · Response to the fourth review](pages/19-review-response.md)** (record). The fourth review distilled, the decisions R13–R25, and what six prototypes found and changed. Files: `pages/19-review-response.md`, `pages/19-codex-review.md`.
-6. **[Page 17 · Response to the third review](pages/17-review-response.md)** (record). The third review's five root causes and twelve redesigns, with their tests. Files: `pages/17-review-response.md`.
-7. **[Page 12 · Names and layers](https://claude.ai/artifact/1wuzApWwNDhX5fMy3LgMCH)** (current). The big picture: the format, the engine (plainkeep-core, in Rust) and the products, with the boundary rule, the hosts and the packages.
-8. **[Page 04 · The working loop](https://claude.ai/artifact/288MvgXdYJR4Y2St5C7YwR)** (current). How the system behaves, built and tested: atomic notes, gates, freshness, review, scheduling, the two-model test.
-9. **[Page 11 · Verification run](https://claude.ai/artifact/Fjr7WHHfHXTbskYbdJTZN7)** (record). The seven unverified items, built and tested: SQLite on iOS, the real Obsidian app, Rust speed, two Macs syncing offline, real OCR and speech, the module sandbox.
+1. **[Page 23 · Fifth review (Codex, verbatim)](pages/23-codex-review.md)** (open). The fifth Codex review, of the foundation: the format's structure, topology and ontology, adopt-and-forget fitness, the LLM-wiki pattern and the engine split. Verdict: yes, with changes. Files: `pages/23-codex-review.md`.
+2. **[Page 23 · Foundation review (Fable, verbatim)](pages/23-fable-review.md)** (open). A first, independent review by Fable 5.2 from the same brief. Verdict: yes, with changes; cut tables, managed sync and live transitions from the foundation. Files: `pages/23-fable-review.md`.
+3. **[Page 22 · Format 0.9](https://claude.ai/artifact/AvudTqbm7uT8AWDRrqTUir)** (current). The format explained: what the real hosts showed and what changed, with the measured result for each fix; where device state lives; measured editor rows; and the changes from 0.8. Files: `spec/pkf-0.9.md`, `engine/core-r9.md`.
+4. **[PKF 0.9 · Plainkeep Format specification](spec/pkf-0.9.md)** (current). The specification: PKF Files with its normative grammar (Appendix A), six profiles and a checked type library, the tables schema (Appendix B), transitions and backups, and §24, the changes from 0.8. Files: `spec/pkf-0.9.md`.
+5. **[Core r9 · plainkeep-core engine design](engine/core-r9.md)** (current). The engine: durable plans with directory syncs, applied-but-unconfirmed, stable inventories, carrier-mode sync with iCloud and git rules, the plugin's verified safety contract, the web host, the editor API and the log wire format. §16 lists the changes from r8. Files: `engine/core-r9.md`.
+6. **[Page 21 · Real-world test run](pages/21-real-world-tests.md)** (record). The real-world test run: 52 findings from Obsidian, an iPhone, iCloud, Linux power loss, git, vim, Typora, Cursor and Safari, each with its fix and where it landed, and what is still untested. Files: `pages/21-real-world-tests.md`.
+7. **[Page 19 · Response to the fourth review](pages/19-review-response.md)** (record). The fourth review distilled, the decisions R13–R25, and what six prototypes found and changed. Files: `pages/19-review-response.md`, `pages/19-codex-review.md`.
+8. **[Page 17 · Response to the third review](pages/17-review-response.md)** (record). The third review's five root causes and twelve redesigns, with their tests. Files: `pages/17-review-response.md`.
+9. **[Page 12 · Names and layers](https://claude.ai/artifact/1wuzApWwNDhX5fMy3LgMCH)** (current). The big picture: the format, the engine (plainkeep-core, in Rust) and the products, with the boundary rule, the hosts and the packages.
+10. **[Page 04 · The working loop](https://claude.ai/artifact/288MvgXdYJR4Y2St5C7YwR)** (current). How the system behaves, built and tested: atomic notes, gates, freshness, review, scheduling, the two-model test.
+11. **[Page 11 · Verification run](https://claude.ai/artifact/Fjr7WHHfHXTbskYbdJTZN7)** (record). The seven unverified items, built and tested: SQLite on iOS, the real Obsidian app, Rust speed, two Macs syncing offline, real OCR and speech, the module sandbox.
 
 ## Everything, in the order it was made
 

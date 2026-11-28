@@ -252,7 +252,7 @@ a.pg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <div><code>engine/core-rN.md</code><span>Core rN · plainkeep-core engine design. Each revision is a new file.</span></div>
     <div><code>pages/NN-slug.html</code><span>Page NN · Title, numbered in the order made. A .md with the same name is that page as text.</span></div>
     <div><code>artifact title</code><span>Plainkeep · &lt;id&gt; · &lt;title&gt;: the same words as the file&#x27;s title.</span></div>
-    <div><code>status</code><span>current, superseded by X, record (a review, decision or test; its results were folded into later versions), or staged (decided, not yet tested).</span></div>
+    <div><code>status</code><span>current, superseded by X, record (a review, decision or test; its results were folded into later versions), open (a review not yet answered), or staged (decided, not yet tested).</span></div>
     <div><code>header</code><span>Every .md starts with the same frontmatter and one Status line. Every page has a kicker with the same facts and ends with the same Pages links.</span></div>
   </div>
 </section>
@@ -263,51 +263,61 @@ a.pg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <p>What the design is today, in reading order. <em>Record</em> means a review, decision or test whose results are folded into the current spec and engine.</p>
   </div>
   <div class="cur-grid">
+    <div class="pg">
+      <div class="row"><h3>1 · Page 23 · Fifth review (Codex, verbatim)</h3><span class="badge b-part">open</span></div>
+      <p>The fifth Codex review, of the foundation: the format&#x27;s structure, topology and ontology, adopt-and-forget fitness, the LLM-wiki pattern and the engine split. Verdict: yes, with changes.</p>
+      <span class="file">pages/23-codex-review.md</span>
+    </div>
+    <div class="pg">
+      <div class="row"><h3>2 · Page 23 · Foundation review (Fable, verbatim)</h3><span class="badge b-part">open</span></div>
+      <p>A first, independent review by Fable 5.2 from the same brief. Verdict: yes, with changes; cut tables, managed sync and live transitions from the foundation.</p>
+      <span class="file">pages/23-fable-review.md</span>
+    </div>
     <a class="pg" href="https://claude.ai/artifact/AvudTqbm7uT8AWDRrqTUir">
-      <div class="row"><h3>1 · Page 22 · Format 0.9</h3><span class="badge b-cur">current</span></div>
+      <div class="row"><h3>3 · Page 22 · Format 0.9</h3><span class="badge b-cur">current</span></div>
       <p>The format explained: what the real hosts showed and what changed, with the measured result for each fix; where device state lives; measured editor rows; and the changes from 0.8.</p>
       <span class="file">spec/pkf-0.9.md · engine/core-r9.md</span>
       <span class="go">Page 22 →</span>
     </a>
     <div class="pg">
-      <div class="row"><h3>2 · PKF 0.9 · Plainkeep Format specification</h3><span class="badge b-cur">current</span></div>
-      <p>The specification: PKF Files with its normative grammar (Appendix A), six profiles, the tables schema (Appendix B), transitions and backups, and §24, the changes from 0.8.</p>
+      <div class="row"><h3>4 · PKF 0.9 · Plainkeep Format specification</h3><span class="badge b-cur">current</span></div>
+      <p>The specification: PKF Files with its normative grammar (Appendix A), six profiles and a checked type library, the tables schema (Appendix B), transitions and backups, and §24, the changes from 0.8.</p>
       <span class="file">spec/pkf-0.9.md</span>
     </div>
     <div class="pg">
-      <div class="row"><h3>3 · Core r9 · plainkeep-core engine design</h3><span class="badge b-cur">current</span></div>
+      <div class="row"><h3>5 · Core r9 · plainkeep-core engine design</h3><span class="badge b-cur">current</span></div>
       <p>The engine: durable plans with directory syncs, applied-but-unconfirmed, stable inventories, carrier-mode sync with iCloud and git rules, the plugin&#x27;s verified safety contract, the web host, the editor API and the log wire format. §16 lists the changes from r8.</p>
       <span class="file">engine/core-r9.md</span>
     </div>
     <div class="pg">
-      <div class="row"><h3>4 · Page 21 · Real-world test run</h3><span class="badge b-part">record</span></div>
+      <div class="row"><h3>6 · Page 21 · Real-world test run</h3><span class="badge b-part">record</span></div>
       <p>The real-world test run: 52 findings from Obsidian, an iPhone, iCloud, Linux power loss, git, vim, Typora, Cursor and Safari, each with its fix and where it landed, and what is still untested.</p>
       <span class="file">pages/21-real-world-tests.md</span>
     </div>
     <div class="pg">
-      <div class="row"><h3>5 · Page 19 · Response to the fourth review</h3><span class="badge b-part">record</span></div>
+      <div class="row"><h3>7 · Page 19 · Response to the fourth review</h3><span class="badge b-part">record</span></div>
       <p>The fourth review distilled, the decisions R13–R25, and what six prototypes found and changed.</p>
       <span class="file">pages/19-review-response.md · pages/19-codex-review.md</span>
     </div>
     <div class="pg">
-      <div class="row"><h3>6 · Page 17 · Response to the third review</h3><span class="badge b-part">record</span></div>
+      <div class="row"><h3>8 · Page 17 · Response to the third review</h3><span class="badge b-part">record</span></div>
       <p>The third review&#x27;s five root causes and twelve redesigns, with their tests.</p>
       <span class="file">pages/17-review-response.md</span>
     </div>
     <a class="pg" href="https://claude.ai/artifact/1wuzApWwNDhX5fMy3LgMCH">
-      <div class="row"><h3>7 · Page 12 · Names and layers</h3><span class="badge b-cur">current</span></div>
+      <div class="row"><h3>9 · Page 12 · Names and layers</h3><span class="badge b-cur">current</span></div>
       <p>The big picture: the format, the engine (plainkeep-core, in Rust) and the products, with the boundary rule, the hosts and the packages.</p>
       <span class="file">pages/12-names-and-layers.html</span>
       <span class="go">Page 12 →</span>
     </a>
     <a class="pg" href="https://claude.ai/artifact/288MvgXdYJR4Y2St5C7YwR">
-      <div class="row"><h3>8 · Page 04 · The working loop</h3><span class="badge b-cur">current</span></div>
+      <div class="row"><h3>10 · Page 04 · The working loop</h3><span class="badge b-cur">current</span></div>
       <p>How the system behaves, built and tested: atomic notes, gates, freshness, review, scheduling, the two-model test.</p>
       <span class="file">pages/04-working-loop.html</span>
       <span class="go">Page 04 →</span>
     </a>
     <a class="pg" href="https://claude.ai/artifact/Fjr7WHHfHXTbskYbdJTZN7">
-      <div class="row"><h3>9 · Page 11 · Verification run</h3><span class="badge b-part">record</span></div>
+      <div class="row"><h3>11 · Page 11 · Verification run</h3><span class="badge b-part">record</span></div>
       <p>The seven unverified items, built and tested: SQLite on iOS, the real Obsidian app, Rust speed, two Macs syncing offline, real OCR and speech, the module sandbox.</p>
       <span class="file">pages/11-verification-run.html</span>
       <span class="go">Page 11 →</span>
@@ -374,9 +384,9 @@ a.pg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <div class="step x"><span class="n">51 · ENGINE · 27 NOV</span><span class="t">Core r8 · plainkeep-core engine design</span><p>Retention by default and cleanup as a command; verified moves and re-reading post-validation; one plan state machine across stores with an outbox; agent runs and revert; carrier-mode sync; the plugin&#x27;s version-gated safety contract; a web host; the log wire format.</p><p class="fl"><span class="mono">engine/core-r8.md</span></p><p class="kept drop"><b>Superseded by Core r9.</b></p></div>
     <div class="step x"><span class="n">52 · PAGE · 27 NOV</span><a href="https://claude.ai/artifact/GmviPX6dtszvp5SLGLneLB">Page 20 · Format 0.8</a><p>The format explained, with an explorer of what 0.8 changed (R13–R25: what went wrong in 0.7, the change, the measured result), who carries what, links resolved one way everywhere, safe editing in other editors, and the changes from 0.7.</p><p class="fl"><span class="mono">pages/20-format-0.8.html</span></p><p class="kept drop"><b>Superseded by Page 22.</b></p></div>
     <div class="step"><span class="n">53 · PAGE · 27 NOV</span><span class="t">Page 21 · Real-world test run</span><p>The 0.8 design run against real hosts: Obsidian 1.14.4 and 1.15.1 on a Mac, Obsidian on an iPhone, iCloud Drive, Linux file systems with every write replayed to every crash point, git and vim, Typora, Cursor and Safari. 52 findings (W1–W52), each with its fix and the section it changes, and what is still untested.</p><p class="fl"><span class="mono">pages/21-real-world-tests.md</span> <span class="mono">proto/real/</span></p><p class="kept"><b>Record.</b> Folded into PKF 0.9 and Core r9.</p></div>
-    <div class="step"><span class="n">54 · SPEC · 27 NOV</span><span class="t">PKF 0.9 · Plainkeep Format specification</span><p>Device state in git&#x27;s own directory under git, outside the vault on iCloud, never on FAT32 or exFAT, and located by asking the system; safe to edit anywhere with scratch files and extended attributes; absence that tells unreadable files, conflict markers and placeholders from missing ones; iCloud&#x27;s hidden conflict versions; durable saves that sync their directories; the Obsidian profile as measured; a lone CR ends a header line.</p><p class="fl"><span class="mono">spec/pkf-0.9.md</span></p><p class="kept"><b>Current.</b></p></div>
-    <div class="step"><span class="n">55 · ENGINE · 27 NOV</span><span class="t">Core r9 · plainkeep-core engine design</span><p>Directory syncs after every rename; capability columns for Linux and iCloud; applied-but-unconfirmed for editors that overwrite engine changes; stable inventories keyed on git; placeholders scanned without download; the plugin&#x27;s safety contract as verified in the real app (save before Vault.process, a 600 ms rename settle); no iCloud adapter; the web host in Safari.</p><p class="fl"><span class="mono">engine/core-r9.md</span></p><p class="kept"><b>Current.</b></p></div>
-    <div class="step"><span class="n">56 · PAGE · 27 NOV</span><a href="https://claude.ai/artifact/AvudTqbm7uT8AWDRrqTUir">Page 22 · Format 0.9</a><p>The format explained, with an explorer of what the real hosts showed (W1–W52: what the host did, the fix, the measured result), measured rows for Typora, Cursor and vim, where device state lives, and the changes from 0.8.</p><p class="fl"><span class="mono">pages/22-format-0.9.html</span></p><p class="kept"><b>Current.</b></p></div>
+    <div class="step"><span class="n">54 · SPEC · 27 NOV</span><span class="t">PKF 0.9 · Plainkeep Format specification</span><p>Device state in git&#x27;s own directory under git, outside the vault on iCloud, never on FAT32 or exFAT, and located by asking the system; safe to edit anywhere with scratch files and extended attributes; absence that tells unreadable files, conflict markers and placeholders from missing ones; iCloud&#x27;s hidden conflict versions; durable saves that sync their directories; the Obsidian profile as measured; a lone CR ends a header line; and (folded in on 28 Nov) a completed, collision-checked type library with doc, decision, manuscript, organization and invoice, and §8.6 on adding a type of your own; one vault for work and personal life, with the work profile renamed action and privacy left to engines.</p><p class="fl"><span class="mono">spec/pkf-0.9.md</span></p><p class="kept"><b>Current.</b></p></div>
+    <div class="step"><span class="n">55 · ENGINE · 27 NOV</span><span class="t">Core r9 · plainkeep-core engine design</span><p>Directory syncs after every rename; capability columns for Linux and iCloud; applied-but-unconfirmed for editors that overwrite engine changes; stable inventories keyed on git; placeholders scanned without download; the plugin&#x27;s safety contract as verified in the real app (save before Vault.process, a 600 ms rename settle); no iCloud adapter; the web host in Safari; types() and check_type(), with agents proposing new types.</p><p class="fl"><span class="mono">engine/core-r9.md</span></p><p class="kept"><b>Current.</b></p></div>
+    <div class="step"><span class="n">56 · PAGE · 27 NOV</span><a href="https://claude.ai/artifact/AvudTqbm7uT8AWDRrqTUir">Page 22 · Format 0.9</a><p>The format explained, with an explorer of what the real hosts showed (W1–W52: what the host did, the fix, the measured result), measured rows for Typora, Cursor and vim, where device state lives, the completed type library with what was left out and why, and the changes from 0.8.</p><p class="fl"><span class="mono">pages/22-format-0.9.html</span></p><p class="kept"><b>Current.</b></p></div>
   </div>
 </section>
 

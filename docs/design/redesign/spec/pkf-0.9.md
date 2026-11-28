@@ -27,7 +27,12 @@ actually do, and where 0.8 was wrong about them:
   directory is synced (§16.7);
 - the **Obsidian profile** states what Obsidian 1.14.4 and 1.15.1 actually do: its editor, its renames, its
   resolver, Excluded files; and the editors table holds measured rows for Typora, Cursor and vim (§20);
-- the **header grammar** treats a lone CR as a line ending, as the body already did (Appendix A H1).
+- the **header grammar** treats a lone CR as a line ending, as the body already did (Appendix A H1);
+- the **type library** is complete and checked: every type states what it is, what it is not and its
+  template; `doc`, `decision`, `manuscript` (with `chapter` parts), `organization` and `invoice` are added,
+  and the collisions of the first 0.9 text are removed. §8.6 says how anyone, a person or an agent, adds
+  or changes a type. One vault holds work and personal life together, so the `work` profile is now
+  `action`, and privacy is left to engines (§12.2). (Folded into 0.9 on 28 Nov at the owner's request, without a new version.)
 
 Each change cites its finding (W1–W52) on [Page 21](../pages/21-real-world-tests.md). The format stays
 the 0.8 format: §24 lists every change, and migrating a 0.8 vault moves only device state.
@@ -50,7 +55,7 @@ Reference implementation and tests:
 PKF has one small required part and optional profiles.
 
 - **PKF Files (Part I)**, required of every implementation: discovery, the vault layout, identity, the
-  header, opaque Markdown bodies, paths, names and link resolution, plus provenance and sensitivity.
+  header, opaque Markdown bodies, paths, names and link resolution, plus provenance.
   **Appendix A is its normative grammar**; the sections of Part I explain it. A vault that uses only Part
   I is a typed, linked collection of Markdown files that any editor can read and any program can check,
   with no database and no network.
@@ -59,7 +64,8 @@ PKF has one small required part and optional profiles.
   - `replication`: copies of a vault that converge (§16);
   - `knowledge`: notes, citations, reviews, freshness and hubs (§17);
   - `media`: seals, derived data, captured files, drawings and canvases (§18);
-  - `work`: tasks, projects, workflows, the journal (§19);
+  - `action`: what you do and track, at work and in the rest of life: tasks, projects and areas, the
+    journal, meetings, decisions, manuscripts, invoices, workflows and agent records (§19);
   - `obsidian`: what an Obsidian vault needs, where Obsidian differs, and what other editors may rely
     on (§20).
   Profiles version separately from Files. Rewriting links inside `.base` files, Excalidraw text elements
@@ -100,7 +106,8 @@ Non-goals: a fixed taxonomy; a query language of its own; an execution runtime.
 | Encoding | How records of a type are stored: `files` (one Markdown file each, Part I) or `table` (one row each, §15) |
 | Type | The contract that records of one kind follow; itself a record in `types/` |
 | Collection | All records of one type, and the folder that holds them |
-| Package | A record whose file is the fixed main file of its own folder; it may own member records (§8.4) |
+| Package | A record whose file is the fixed main file of its own folder; it may own parts (§8.4) |
+| Part | A record that belongs to one package and lives in its folder (§8.4) |
 | Asset | A non-Markdown file in the vault (§10) |
 | Twin | An asset a record owns, stored beside it under the record's name |
 | Slug | A record's name: its file name without `.md`, or its row's `slug` |
@@ -256,7 +263,7 @@ id: pk_9f2c41aa07d3e5b1c2d4
 title: Tamas's vault
 format: "0.9"
 epoch: 3
-profiles: [replication@0.9, knowledge@0.9, media@0.9, work@0.9, obsidian@0.9]
+profiles: [replication@0.9, knowledge@0.9, media@0.9, action@0.9, obsidian@0.9]
 files_sync: carrier
 adopted: ["projects/legacy-wiki/**"]
 unmanaged: [README.md]
@@ -327,7 +334,6 @@ Core properties, valid on every record:
 | `tags` | no | Free facets |
 | `description` | no | One sentence |
 | `author` | no | An actor (§12) |
-| `sensitivity` | no | `private`: no module may send this record to a provider outside the machine (§12) |
 | `external_ids` | no | `system:id` strings identifying this record in other systems (§13) |
 | `derived_from`, `generated_by` | written by the kernel | Provenance of a generated record (§12.1) |
 
@@ -425,10 +431,10 @@ path: "{kind}/{created:yyyy}/{slug}"
 kind_fixed: true                   # an article stays an article
 names: vault                       # vault | folder
 storage: files                     # files | table (profile tables)
-statuses: []
-kinds: [article, post, image, video, pdf, product, recording, bookmark]
+statuses: [queued, reading, read, dropped]
+kinds: [bookmark, article, post, paper, book, image, video, podcast, course, pdf, product, recording, email, chat]
 required: [title, kind, captured]
-properties: ["origin: url", "captured: date", "file: file", "price: number @product", "projects: links(project)"]
+properties: ["origin: url", "captured: date", "published: date", "creators: list", "file: file", "rating: number", "projects: links(project)", "price: number @product", "isbn: text @book", "doi: text @paper", "publisher: text @article,paper,book", "citekey: text @article,paper,book,post,video,podcast"]
 append_only: [Highlights]
 suffixes: []
 ---
@@ -446,7 +452,7 @@ suffixes: []
 | `properties` | `"name: datatype"`, optionally `@kind1,kind2` to allow it only for those kinds |
 | `append_only` | Body sections whose lines are only ever added (§16.5) |
 | `suffixes` | Dotted suffixes allowed in slugs, for files that plugins name (`excalidraw`) |
-| `members` | For a package type: the types of the records it may own (§8.4) |
+| `parts` | For a package type: the types of the records it may own (§8.4) |
 | `stable` | Properties whose value never changes after creation; only these may appear in `path` |
 
 Profiles add contract keys of their own (`sealed`, `derived`, `max_words`, `volatility`).
@@ -482,25 +488,63 @@ Every expanded path is checked:
 A package type's path ends in its fixed main file, e.g. `{slug}/SKILL`; its slug is the folder name.
 Rows keep the path they would have as files.
 
-### 8.4 Packages and members
+### 8.4 Packages and parts
 
-A package type MAY list `members: [chapter, scene]`. A **member** record belongs to one package:
-- **where it goes**: `<package folder>/<member collection>/<member path>.md`, with its twins beside
-  it. A manuscript keeps its chapters, scenes and figures together, and every record is still typed;
-- **its name scope is the package folder**, whatever its type declares, so two books can both have a
-  chapter named `introduction`;
+A package type MAY list `parts: [chapter]`. A **part** is a record that belongs to one package:
+- **where it goes**: `<package folder>/<part collection>/<part path>.md`, with its twins beside it. A
+  manuscript keeps its chapters and figures together, and every record is still typed. A type named in
+  some package's `parts` is placed only inside a package;
+- **its name scope is the package folder**, whatever its type declares, so two manuscripts can both
+  have a chapter named `introduction`;
 - **how it records its package**: in placement, never in the header: the folder for a file, the
-  `package` column for a row (§15). Moving a member between encodings never changes its hash;
-- **links to a member carry the package**: `[[book-a/chapters/introduction]]`. Links to the package
-  itself are written `[[book-a/MAIN]]`, the form Obsidian also resolves; from inside the package,
-  `[[book-a]]` resolves too, because a package's registry name is its folder name.
+  `package` column for a row (§15). Moving a part between encodings never changes its hash;
+- **links to a part carry the package**: `[[my-novel/chapters/introduction]]`. Links to the package
+  itself are written `[[my-novel/MAIN]]`, the form Obsidian also resolves; from inside the package,
+  `[[my-novel]]` resolves too, because a package's registry name is its folder name.
 
-Moving a package moves its members with it, in one plan (Core r9 §4.4).
+Moving a package moves its parts with it, in one plan (Core r9 §4.4). (0.9 first called parts
+*members*, the word the built-in `member` type and `plainkeep/members/` already use.)
 
 ### 8.5 When a new type is justified
 
 A new type is justified only when its records need a different lifecycle, storage or treatment.
 Different fields alone are a kind with kind-scoped properties.
+
+### 8.6 Adding and changing a type
+
+Anyone may add a type: a person writing `types/<name>.md` in any editor, a command that copies a library
+contract or a blank one, or an agent's proposal. A type exists when its file is a valid record whose header
+is a valid contract; nothing else registers it.
+
+**Every new or changed contract is checked** before any record is placed by it. An engine runs the checks
+as `check_type` (Core r9 §11.1); `proto/library/check.py` is the reference. A contract that fails is
+reported and not used, and its records stay where they are:
+- its `name` and `collection` are unique, and the collection is not a reserved folder (§3.3);
+- its properties are well-formed and never a core key (§5); **a property name another contract in the
+  vault already uses keeps that datatype** (`vocabulary-conflict`), so `client` is a link to an
+  organization everywhere;
+- its path uses only the placeholders of §8.3 and ends in `{slug}` or a package's main file, so two records
+  never get one path;
+- kind-scoped properties name the contract's own kinds, links name types that exist, and a kind never names
+  another type;
+- its body has `## Meaning` (what a record of the type is), `## Not this` (each neighbouring type, and when
+  to use it instead) and `## Template`;
+- **a near-duplicate**, a contract whose statuses and properties overlap another's by 80% or more, names
+  that type under `## Not this` and says how its lifecycle, storage or treatment differs (§8.5); otherwise
+  it is reported, because different fields alone are a kind.
+
+The three body sections are how a reader, and above all an agent, chooses a type: it reads `types/` (always
+files) and picks by `## Meaning` and `## Not this` instead of making a near-copy.
+
+**What a change does.**
+- **Adding** a type creates one record and moves nothing. Files already in its collection folder stay
+  strays (§3.3) until each is enrolled, one explicit act, as for adopted files.
+- **A change that only validates** (a new property, kind, status or template) applies at once. A record
+  the changed contract no longer accepts keeps its bytes and gets a diagnostic; nothing rewrites it.
+- **A change that moves or renames records** (the `name`, `collection`, `path` or `storage`; removing a
+  kind or status still in use; merging two types) is a transition (§21) with a mapping, previewed first.
+- **Dropping a type** that still has records is refused until a transition maps them to another type.
+- Editing a contract never changes a record's hash (§7).
 
 ## 9. Names and links
 
@@ -539,7 +583,7 @@ Implementations SHOULD also warn when two names are confusable under the Unicode
 - `names: vault` (the default): unique across the whole vault, in both encodings;
 - `names: folder`: unique within the record's folder. The scope key is the folder path with every
   component name-keyed;
-- members of a package are scoped to the package folder (§8.4); adopted records to their folder
+- parts of a package are scoped to the package folder (§8.4); adopted records to their folder
   (§3.3).
 
 **One registry holds every name**: record slugs in both encodings, aliases, and assets (§10). A name
@@ -560,7 +604,7 @@ can never both claim `docs/api/index.md`.
 | Form | Target |
 |---|---|
 | `[[slug]]`, `[[slug\|label]]` | A record by name (§9.2) |
-| `[[folder/slug]]` | A record by a path suffix: required for folder-scoped records and package members |
+| `[[folder/slug]]` | A record by a path suffix: required for folder-scoped records and package parts |
 | `[[/full/path]]`, `[[./x]]`, `[[../x]]` | A record by a root-anchored or source-relative path |
 | `[[slug#Heading]]`, `[[slug#A#B]]`, `[[slug#^id]]` | A section (§11), a nested heading, or a block |
 | `[[folder/MAIN]]` | The main file of a package; `[[folder]]` from inside the package |
@@ -617,7 +661,7 @@ relation, and is reported as such rather than dropped.
 An asset is a non-Markdown file inside the vault. Assets are not records.
 
 - **Asset names are in the name registry** (§9.2). A twin shares its owner's scope: twins of a
-  folder-scoped record or of a package member are scoped to that folder, so `api/index.png` and
+  folder-scoped record or of a package part are scoped to that folder, so `api/index.png` and
   `infra/index.png` coexist, and links to them carry the path. Twins of a vault-scoped record share
   the vault scope with unowned assets, so `notes/index.png` and `attachments/index.png` collide.
 - **Twins.** An asset a record owns sits next to the record's path, named `<slug>.<ext>` or
@@ -669,7 +713,7 @@ and are `ambiguous-heading` otherwise.
 **Chunks** for retrieval are derived by engines from the same spans (one per section, plus text before
 the first heading); they are an index, not part of a record, and token estimates live only there.
 
-## 12. Provenance and sensitivity
+## 12. Provenance
 
 ### 12.1 Actors and provenance
 
@@ -680,24 +724,15 @@ authenticated keys (§16.1), anyone who can write the vault can write any actor'
 **Generated records carry their provenance.** A record written by a module carries
 `generated_by: <module>@<version>` and `derived_from: [<id>, …]`, the records the module read to produce
 it. These keys are written by the kernel, never by the module. A generated record without `derived_from`
-is treated as derived from something private.
+cannot be traced, and engines treat it as derived from everything its module could read.
 
-### 12.2 Sensitivity
+### 12.2 Privacy is not part of the format
 
-`sensitivity: private` on a record, or on a type contract, means no program may send the record's
-content to a service outside the machine.
-- **It propagates** through everything derived: extracted text, summaries, embeddings, search snippets,
-  chunks, module state, caches, attachments, logs and exports. Propagation is recorded by the kernel,
-  not claimed by modules.
-- **A module instance that can send data to a remote provider only ever receives public input**: its
-  record reads, its query results, its job arguments and progress, and the results of local providers
-  are all filtered before they reach it. (In 0.7 two rules disagreed, and a "fresh instance" leaked
-  private text through its job progress and its queries.)
-- **Declassifying** is a recorded decision by a person, made on the value itself, because a summary can
-  paraphrase what it was meant to hide.
-- **What can be enforced.** An implementation controls what it sends to providers and what it publishes
-  (§22). It does not control a sync service that carries the vault folder: a private record in a
-  carrier-synced vault is as private as that carrier.
+PKF does not classify records as private or public. What a program may send off the machine, publish or
+export is the policy of the engine or tool that reads the vault (Core r9 §5, §6.2). Such a policy may
+match anything a record has: a tag, a type, a link to an area such as `health`, a path. Every key is
+preserved (§5), so a vault may keep a key such as `sensitivity` for its tools to read; the format gives it
+no meaning. Whatever the policy, a vault in a synced folder is as private as the service that carries it.
 
 ### 12.3 Requests, grants and revocations
 
@@ -792,7 +827,7 @@ in either direction is a transition (§21), and a verified portable export (§22
 **Appendix B is the complete schema** (`tables/1`): there is no other DDL. In summary:
 - `records(id, slug, path, scope_key, name_key, package, header, body, hash, rev, …)` with generated
   `type`, `title`, `kind` and `status` columns. **Identity is enforced by the schema**: `id` is immutable,
-  and the header's `id` is text and equals the row's. **Package membership is placement**, a column,
+  and the header's `id` is text and equals the row's. **A part's package is placement**, a column,
   never a header key, so moving a record between encodings never changes its hash or revision.
 - `pk_names` and `pk_folders`: the name registry of §9.2 for both encodings, with aliases and assets.
 - `pk_external`: external ids, their claims and their tombstones (§13).
@@ -1094,9 +1129,12 @@ A review is a line in `## Reviews`:
 
 ### 17.3 Notes, reports, freshness and hubs
 
-Note kinds are `concept`, `fact`, `trend`, `howto` and `question`. **Reports** are long documents kept
-whole, with status `snapshot` once they are no longer maintained. **Supersession**: `status:
-superseded` plus `superseded_by: "[[slug]]"`; the record is kept.
+Note kinds are `concept`, `fact`, `trend`, `howto` and `question`. A note holds one idea within
+`max_words`; anything longer, or with sections a reader navigates, is a doc. **Docs** (`type: doc`,
+collection `docs/`) are documents read whole: guides, references, runbooks, specs, policies, research,
+analyses and answers. A doc is maintained while `active` and becomes a `snapshot` when it is kept as it
+was. **Supersession** (notes, docs and decisions): `status: superseded` plus
+`superseded_by: "[[slug]]"`; the record is kept.
 
 **Freshness.** `checked` (date) and `volatility`. The default windows are `stable` (never due), `slow`
 365 days, `medium` 180, `fast` 90 and `live` 30. A record is due when `checked` plus its window is on or
@@ -1160,8 +1198,10 @@ is written inside a fenced `text` block, with a longer fence if the text contain
 it and its provenance keys. If it does not, a person has edited it: the new text is written beside
 it as `## Transcript (<extractor>)`, and the edited section is kept.
 
-**Kinds of source**: `bookmark`, `article`, `post`, `image`, `video`, `pdf`, `product`,
-`recording`.
+**Kinds of source**: `bookmark`, `article`, `post`, `paper`, `book`, `image`, `video`, `podcast`, `course`, `pdf`, `product`, `recording`, `email`, `chat`. The most specific kind
+wins: a paper received as a PDF is `paper`, a podcast episode is `podcast`. A source you are reading or plan
+to has status `queued`, `reading`, `read` or `dropped`; one you only keep has none. Its makers are
+`creators`, a list of names; `author` is the core key for who wrote the record (§5).
 
 **Transcripts.** Transcript lines carry their time and an anchor: `- [00:01:12] **Anna:** … ^t0072`.
 - The anchor is `t` plus the start second, at least 4 digits, with more allowed past 2.8 hours.
@@ -1181,21 +1221,64 @@ record's own header and sections come first, then the plugin's sections. Saving 
 - Links on the drawing are written as plain wikilinks under `## Text Elements`, so a reader needs
   no Excalidraw parser to see them.
 
-## 19. Profile `work`
+## 19. Profile `action`
+
+**One vault holds a person's whole life**, work and personal together. A meeting with a client and
+coffee with a friend are both meetings; what part of life a record belongs to is an **area** (a project
+of kind `area`: `health`, `family`, `home`, `finances`, a client) that it links in `projects`. Folders
+never divide a vault by part of life, and no type is personal or professional.
 
 **Tasks**: statuses `inbox active waiting done dropped`; properties `projects: links(project)`,
-`parent: link(task)`, `due: date`, `priority: enum(low, normal, high)`, and `repeat` (RFC 5545
-RRULE). `## Log` is append-only.
+`parent: link(task)`, `due: date`, `priority: enum(low, normal, high)`, `owner: link(person)` and `repeat`
+(RFC 5545 RRULE). `## Log` is append-only.
 
-**Projects** have kinds `project` and `area`.
+**Projects** have kinds `project` (an outcome), `area` (a responsibility, never done) and `goal` (a target
+for a period, with `target` and `period`), statuses `idea active paused done dropped`, and
+`client: link(organization)`.
+
+**The journal**: `journal/` holds `entry` records of kinds `day`, `week`, `month`, `quarter` and `year`,
+at `journal/{created:yyyy}/{slug}`. **The slug is the period**: `2026-11-27`, `2026-W48` (ISO week),
+`2026-11`, `2026-Q4`, `2026`; a slug that does not match its kind is `period-slug`. An entry's `created` is
+its period's first day, so an entry written late still lands in its period's year (an ISO week that
+starts in December, such as `2026-W01`, sits in that December's year). (0.9 first placed
+entries at `{created:date}`, which gave a day and a week entry made on the same day one path.)
+A program that changes the vault SHOULD append `- HH:MM <operation> | [[slug]] | detail ^id` to the day's
+entry. A deletion's line includes the record's id (`… | id=pk_…`) for people to read; the machine record
+of deletions is the operation log (§16), which does not depend on this profile.
+
+**Meetings** (`meetings/`): statuses `scheduled held cancelled`; `start: datetime`, `people`,
+`organizations`, `projects`, and the recording as `file`, a twin; with `media`, transcripts follow §18.
+`## Decisions` links decision records and `## Actions` links tasks.
+
+**Decisions** (`decisions/`): statuses `proposed accepted rejected superseded`; a body of `## Context`,
+`## Options`, `## Decision`, `## Consequences` and an append-only `## Log`. **Once accepted, `## Decision`
+is not rewritten**: an edit to it raises `decision-changed-after-accept` and keeps the bytes; a changed
+decision is a new record, and the old one becomes `superseded`. A decision record kept in a code
+repository stays there, and a vault decision links it.
+
+**Manuscripts** (`manuscripts/`) are packages (§8.4) at `{slug}/MAIN`: writing of your own for an
+audience, of kinds `book paper article essay post newsletter talk proposal letter`, with statuses `idea
+drafting revising final published`. `published` means released to its audience: posted, submitted or
+sent; sending stays a person's act. Its parts are `chapter` records (kinds `chapter scene appendix front
+back`, statuses `drafting revising final`, `order: number`) in `<slug>/chapters/`; figures are its twins
+and assets. A word such as `article` or `book` is a kind of manuscript for what you write and a kind of
+source for what others wrote: kinds belong to their type.
+
+**Invoices** (`invoices/`): kinds `invoice` and `credit-note`, statuses `draft issued paid void`; `client`
+and `currency` required; `number` (unique in the vault once issued, `duplicate-invoice-number`), `issued`,
+`due`, `paid`, `total` and `tax`, exact decimals (§5) in the invoice's currency; a credit note `corrects`
+an invoice. **An issued invoice is never edited**: an edit raises `invoice-changed-after-issue` and keeps
+the bytes, and a correction is a credit note. Lines are a table under `## Lines`; computing tax is a
+module's business.
 
 **Workflows** declare `schedule` (`hourly`, `daily HH:MM`, `weekly <day> HH:MM`) and `steps`;
 which steps exist is the engine's business.
 
-**The journal**: `journal/` holds `entry` records of kinds `day` and `week`. A program that changes
-the vault SHOULD append `- HH:MM <operation> | [[slug]] | detail ^id` to the day's entry. A
-deletion's line includes the record's id (`… | id=pk_…`) for people to read; the machine record of
-deletions is the operation log (§16), which does not depend on this profile.
+**Agent records** are what agents already load: `prompt` (a reusable text for one job, with `inputs`: a
+slash command, a `.prompt.md`), `instruction` (a standing rule for a scope, with `applies_to`: the rules of
+an `AGENTS.md` or `CLAUDE.md`), `skill` (a package at `{slug}/SKILL`, the Agent Skills layout) and
+`agent` (a package at `{slug}/AGENT`: a role, a `model`, `tools`). Writing them into an agent's own
+folders is a mapping (§22).
 
 ## 20. Profile `obsidian`
 
@@ -1348,8 +1431,8 @@ an operation against the base it names; file bytes as a sibling that supersedes 
   - **publish**: a chosen subset, rendered **from one pinned snapshot**. Publishing computes the
     dependency closure (embeds, assets, canvas nodes and backgrounds, transclusions, query results,
     header values, cached summaries) and re-checks the records it includes as well as those it excludes.
-    By default it is all or nothing: anything private in the closure refuses the whole publish, with the
-    path that reached it. Content that can emit references at render time (Dataview queries, Templater
+    By default it is all or nothing: anything in the closure that the engine's policy withholds (Core r9
+    §5) refuses the whole publish, with the path that reached it. Content that can emit references at render time (Dataview queries, Templater
     templates, iframes) refuses the publish unless it is resolved first.
 
 ### 22.1 Backups
@@ -1397,6 +1480,7 @@ Shipped with the format and normative.
   kills, compaction), transitions (offline rivals, lost coordinators, crashes at every phase), backups
   under adversarial writers, canvas conflicts, review projections and drift cases.
 - **Export restore tests** for portable, backup and publish.
+- **The type library** (`proto/library/`): every library contract as a type record, checked with the §8.6 checks.
 - **Real-host records** (`proto/real/`), cited by the rules they ground: Obsidian write, rename and
   resolution fixtures on 1.14.4 and 1.15.1; iPhone kill rounds; iCloud capability, exclusion, placeholder
   and conflict probes; power-loss crash states replayed on ext4, XFS, btrfs, FAT32 and exFAT; git
@@ -1425,12 +1509,21 @@ W-numbers name the findings.
 | §20.1: measured rows for Typora, Cursor and vim (W48, W49, W52) | Typora overwrote engine changes 24 of 24 within a second of its save |
 | §22.1: backups published with flushes; a restore verifies first (W33) | 27 of 272 crash states lost a returned backup; 0 of 861 with flushes |
 | Appendix A H1: a lone CR ends a line (W49) | Editors normalise lone-CR files, which under 0.8 had no header |
+| **The type library completed** (folded in on 28 Nov): every type has a meaning, neighbours and a template; `doc` replaces `report`, `organization` replaces `company`, `book` becomes a source kind; `decision`, `manuscript` with `chapter` parts, and `invoice` added; `meeting` moves to the `action` profile (formerly `work`); new source and journal kinds; shared properties; §8.6, adding and changing a type; the package key `members` becomes `parts` | `proto/library/`: the first 0.9 library had 8 collisions (`book` both read and written, `author` shadowing a core key, a day and a week entry on one path, an undefined `doc`, `members` reusing a built-in word, `superseded_by` with two datatypes), and 16 of 21 types stated no meaning; the amended library has none |
+| **One vault for all of life**: the `work` profile renamed `action`; areas say which part of life a record belongs to; the `sensitivity` key and §12.2's privacy rules removed from the format and left to engines (folded in on 28 Nov) | The owner's decision: a meeting or a task has the same lifecycle at work and at home, and what may leave the machine is the reading tool's policy |
 
 **Migrating a 0.8 vault**: set `format: "0.9"` and the profile versions. Content hashes, revisions and
 records do not change. Device state moves where §3.2 now says (into the git directory in a git checkout;
 out of the vault on iCloud, on FAT32 or exFAT, or wherever the system reports replication), and the
 context id moves into git's config. A file with lone-CR line endings, which 0.8 reported as `no-header`,
 is now read as a record.
+
+**The library changes** are transitions (§21) in a vault that uses them: `reports/` to `docs/` (`type:
+doc`; a report of kind `log` becomes an entry or a doc of kind `reference`), `companies/` to
+`organizations/` (a person's `company:` becomes `organizations:`), `books/` to `sources/book/<yyyy>/`
+(a book's `author` becomes `creators`), journal entries from `<yyyy>/<mm>/<date>` to `<yyyy>/<slug>`, and
+the contract key `members:` to `parts:`. The profile `work@0.8` becomes `action@0.9`. A `sensitivity` key
+stays as an ordinary key, which an engine's policy may match.
 
 ## Changes from 0.7 (in 0.8)
 
@@ -1588,17 +1681,101 @@ All of these come from the [verification run](../pages/11-verification-run.md).
 
 ## Appendix: the standard type library
 
-Shipped as profiles, optional to adopt:
+Shipped as profiles, optional to adopt. Each contract is a type record in `proto/library/types/`, with its
+`## Meaning`, `## Not this` and `## Template`; `proto/library/test_library.py` checks the library with the
+§8.6 checks and finds nothing. A vault MAY add, rename or drop types: the format is the contract
+mechanism, not the list.
 
-| Profile | Types |
+| Profile | Type | Folder | Path inside it | Kinds | Statuses |
+|---|---|---|---|---|---|
+| `knowledge` | `note` | `notes/` | `{slug}` | concept · fact · trend · howto · question | draft · active · contested · superseded |
+| `knowledge` | `doc` | `docs/` | `{slug}` | guide · reference · runbook · spec · policy · research · analysis · answer | draft · active · snapshot · superseded |
+| `knowledge` | `hub` | `hubs/` | `{slug}` | home · collection · topic · space | — |
+| `knowledge` | `source` | `sources/` | `{kind}/{created:yyyy}/{slug}` | bookmark · article · post · paper · book · image · video · podcast · course · pdf · product · recording · email · chat | queued · reading · read · dropped |
+| `knowledge` | `capture` | `captures/` | `{created:yyyy}/{slug}` | text · voice · screenshot | inbox · processed |
+| `knowledge` | `person` | `people/` | `{slug}` | — | — |
+| `knowledge` | `organization` | `organizations/` | `{slug}` | company · institution · nonprofit · community · government | — |
+| `knowledge` | `tool` | `tools/` | `{slug}` | — | evaluating · using · dropped |
+| `media` | `drawing` | `drawings/` | `{slug}` | excalidraw · tldraw | — |
+| `media` | `canvas` | `canvases/` | `{slug}` | — | — |
+| `media` | `dataset` | `datasets/` | `{slug}` | — | — |
+| `action` | `task` | `tasks/` | `{created:yyyy}/{slug}` | — | inbox · active · waiting · done · dropped |
+| `action` | `project` | `projects/` | `{slug}` | project · area · goal | idea · active · paused · done · dropped |
+| `action` | `entry` | `journal/` | `{created:yyyy}/{slug}` | day · week · month · quarter · year | — |
+| `action` | `meeting` | `meetings/` | `{created:yyyy}/{slug}` | — | scheduled · held · cancelled |
+| `action` | `decision` | `decisions/` | `{slug}` | — | proposed · accepted · rejected · superseded |
+| `action` | `manuscript` | `manuscripts/` | `{slug}/MAIN` | book · paper · article · essay · post · newsletter · talk · proposal · letter | idea · drafting · revising · final · published |
+| `action` | `chapter` | `chapters/` | `{slug}` | chapter · scene · appendix · front · back | drafting · revising · final |
+| `action` | `invoice` | `invoices/` | `{created:yyyy}/{slug}` | invoice · credit-note | draft · issued · paid · void |
+| `action` | `workflow` | `workflows/` | `{slug}` | — | active · paused |
+| `action` | `prompt` | `prompts/` | `{slug}` | — | — |
+| `action` | `skill` | `skills/` | `{slug}/SKILL` | — | draft · stable |
+| `action` | `agent` | `agents/` | `{slug}/AGENT` | — | draft · stable |
+| `action` | `instruction` | `instructions/` | `{slug}` | — | — |
+
+Built into Part I: `vault`, `type`, `hub`, `member` and `transition`. `chapter` is placed only inside a
+manuscript (§8.4).
+
+**Shared properties.** One name, one datatype, in every contract that uses it; a vault's own type that
+reuses a name keeps the datatype (§8.6).
+
+| Property | Datatype | Used by |
+|---|---|---|
+| `projects` | `links(project)` | note, doc, source, capture, tool, drawing, canvas, dataset, task, meeting, decision, manuscript, invoice |
+| `file` | `file` | source, capture, canvas, dataset, meeting |
+| `due` | `date` | task, project, manuscript, invoice |
+| `checked` | `date` | note, doc, tool |
+| `client` | `link(organization)` | project, manuscript, invoice |
+| `owner` | `link(person)` | doc, task, project |
+| `people` | `links(person)` | project, meeting, decision |
+| `superseded_by` | `link(any)` | note, doc, decision |
+| `volatility` | `enum(stable, slow, medium, fast, live)` | note, doc, tool |
+| `website` | `url` | person, organization, tool |
+| `organizations` | `links(organization)` | person, meeting |
+| `origin` | `url` | source, dataset |
+| `published` | `date` | source, manuscript |
+| `relationship` | `list` | person, organization |
+
+`relationship` values are free; the library uses `client`, `prospect`, `vendor`, `partner`, `employer`
+and `colleague`.
+
+**Considered and left out.** Each candidate collides with a type above or has no lifecycle of its own
+(§8.5):
+
+| Candidate | Where it goes | Why |
+|---|---|---|
+| `report` | `doc` (kinds `research`, `analysis`, `answer`) | The same lifecycle as any maintained document; the first 0.9 text had `report` and also used an undefined `doc` |
+| `book` as a type | `source` kind `book` (one you read); `manuscript` kind `book` (one you write) | One name held two lifecycles: Page 22 used `books/` for both |
+| `company` | `organization` | Institutions, nonprofits, communities and public bodies are organisations too |
+| `client`, `vendor`, `prospect` | `relationship` on an organization or a person | One organisation can be several at once; a folder per relationship would move files when it changes |
+| `idea` | `capture`, project status `idea`, note kind `question` | No lifecycle of its own |
+| `glossary`, `term` | note kind `concept`, hub kind `collection` | A definition is one idea |
+| `goal`, OKR | project kind `goal` | A project's lifecycle with a target |
+| weekly or monthly review | entry kinds `week`, `month`, `quarter`, `year` | A period's entry |
+| spec, runbook, guide, policy, wiki page | doc kinds | One lifecycle: draft, active, snapshot, superseded |
+| ADR | `decision`; one in a code repository stays there | |
+| email, chat thread, podcast, course, paper | source kinds | The same capture and reading lifecycle |
+| event, calendar | `meeting` for conversations; calendars stay in calendar apps | Mapped to iCalendar |
+| contact | `person` | |
+| quote, estimate | a vault's own type | Sent, accepted, declined and expired is not an invoice's lifecycle |
+| habit, recipe, place, trip | a vault's own type | Personal rather than knowledge work; §8.6 checks it the same way |
+| snippet, code | its `~/work` repository; a doc of kind `reference` describes it | |
+| template | each type's `## Template` | Not a record |
+| report kind `log` | dropped | The word already names `## Log` sections and the operation log |
+| package key `members` | `parts` | `member` is the built-in replication type and `plainkeep/members/` |
+| separate work and personal vaults, or types | one vault; an `area` says which part of life a record belongs to | A meeting, a task or a decision has the same lifecycle at work and at home |
+| privacy levels (`sensitivity`) | the engine's policy, which may match any key, type or area link | What may leave the machine is a decision of the tool reading the vault, not a property of the format |
+
+**Mappings** (connectors, §22):
+
+| Type | Standard |
 |---|---|
-| `knowledge` | `note`, `report`, `hub`, `source`, `capture`, `person`, `company`, `book`, `tool` |
-| `media` | `drawing`, `canvas`, `dataset`, `meeting` |
-| `work` | `task`, `project`, `entry`, `workflow`, `prompt`, `skill`, `agent`, `instruction` |
-
-Built into Part I: `vault`, `type`, `hub`, `member` and `transition`.
-
-A vault MAY add, rename or drop types; the format is the contract mechanism, not the list.
+| `source` | CSL-JSON and BibTeX: `creators` → author, `published` → issued, `doi`, `isbn`, `publisher`, `origin` → URL, `citekey` → id |
+| `person`, `organization` | vCard 4 (RFC 6350): FN, ORG, TITLE from `role`, EMAIL, URL |
+| `task` | iCalendar VTODO (RFC 5545): status, DUE, RRULE |
+| `meeting` | iCalendar VEVENT: DTSTART from `start`, ATTENDEE from `people` |
+| `invoice` | EN 16931 and UBL e-invoices, through a connector |
+| `skill`, `agent`, `prompt`, `instruction` | Agent Skills `SKILL.md`, subagent files, slash commands, `AGENTS.md` |
 
 ## Appendix A. The PKF Files grammar (normative)
 
@@ -1910,7 +2087,7 @@ members; a twin has its owner's scope):
 | kind | in name registry | matched by |
 |---|---|---|
 | `record` (managed or enrolled adopted) | yes, by slug, scope `vault` or `folder` | names and paths |
-| (package main file) | its registry name is the entry's `name`, the package folder name, not `MAIN` (A3) | `[[book-a]]` by name, `[[book-a/MAIN]]` by path |
+| (package main file) | its registry name is the entry's `name`, the package folder name, not `MAIN` (A3) | `[[my-novel]]` by name, `[[my-novel/MAIN]]` by path |
 | `unenrolled` (adopted, discovered, no id yet) | yes, as a pending name | names and paths; result carries `not-enrolled` |
 | `asset` | yes, by file name, scope `vault` or `folder` | names and paths |
 | `alias` (of a record) | yes, in the record's scope; its path is `<record folder>/<alias>` | names and wikilink paths |

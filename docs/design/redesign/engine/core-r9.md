@@ -22,7 +22,9 @@ date: 2026-11-27
   git, vim, Typora, Cursor and Safari. It adds the directory syncs that power loss showed were missing,
   rewrites the plugin's safety contract to what Obsidian actually does, adds the applied-but-unconfirmed
   check for editors that overwrite engine changes, makes inventories wait for git, and scans cloud
-  placeholders without downloading them. It implements [PKF 0.9](../spec/pkf-0.9.md). §16 lists what
+  placeholders without downloading them. It implements [PKF 0.9](../spec/pkf-0.9.md), including its
+completed type library, with calls to list and check types and the rule that agents propose new types
+(§6.2, §11.1; folded in on 28 Nov). §16 lists what
   changed, with the finding (W1–W52) behind each.
 
 Prototypes:
@@ -382,8 +384,11 @@ Rules:
 - Credentials are references (an environment variable name or `op://…`).
 - Results carry the provider's identity (`model_id`).
 - A provider that fails fails its module's call, never the kernel.
-- **Data leaves the machine only through a grant checked at dispatch** (§6.2). A record or type marked `sensitivity:
-  private` is never sent to a provider marked remote.
+- **Data leaves the machine only through a grant checked at dispatch** (§6.2), and only what the
+  **egress policy** allows. The policy belongs to the engine, not the format (PKF §12.2): rules a person
+  sets, kept with the grants, that withhold records by any property, type, area link or path (for
+  example everything linked to `health`, or tagged `private`). A withheld record is never sent to a
+  provider marked remote, and neither is anything derived from it.
 
 ## 6. Modules
 
@@ -411,10 +416,10 @@ name: semantic-search
 version: 0.1.0
 kernel_api: ">=1,<2"
 implements_profiles: []
-reads: [note, report, source]          # types; "*" needs explicit approval
+reads: [note, doc, source]             # types; "*" needs explicit approval
 writes: none                           # none | propose | apply, optionally per type
 providers:
-  embedding: {send: [note, report, source], remote_ok: false}
+  embedding: {send: [note, doc, source], remote_ok: false}
 part_readers: []
 state: rebuildable                     # none | rebuildable | durable
 budget: {fuel_per_call: 2e8, wall_ms: 200, host_calls_per_call: 20000, host_ms_per_call: 100,
@@ -426,6 +431,12 @@ config: {blend_weight: number, chunk_words: number}
 
 The host shows the manifest before enabling a module and again when an update asks for more. A
 module gets only what its manifest lists.
+
+**Types are proposed, not applied.** A module or agent that adds or changes a contract in `types/` does
+so as a proposal: a plan whose preview shows the contract, the result of `check_type` (§11.1) and every
+record the change would move. A person applies it, unless that person granted the module `apply` on
+`types/`. A change that moves records is a transition (PKF §21) whoever makes it. A person editing
+`types/` by hand is an outside edit (§4.5): the contract is checked, and used only if it passes.
 
 **Requests sync; grants do not.** `plainkeep/modules/<name>.md` is a request every copy sees; it grants
 nothing (PKF §12.3). An effective grant lives in the context's `grants.sqlite`, is made by a local person
@@ -440,15 +451,15 @@ in 7 of 250 random restore sequences), and a rewound log is detected. A revocati
 takes effect when it arrives; a vault may opt in to a lease that requires a recent heartbeat from every
 active member before any remote call.
 
-**Remote-capable instances get only public input.** A module instance that can send data to a remote
-provider receives only public data on every input path: record reads, query results, job arguments and
+**Remote-capable instances get only what the egress policy allows.** A module instance that can send
+data to a remote provider receives only policy-allowed data on every input path: record reads, query results, job arguments and
 progress, and local-provider results are filtered before they reach it. 0.7 offered "fresh instances" for
 modules that read private data; one leaked private text through its job progress and another through its
-queries. A module that needs private data runs local-only.
+queries. A module that needs withheld data runs local-only.
 
 **Provenance** is assigned by the kernel to everything a module writes: records, state, caches,
-attachments, logs and provider requests. Sensitivity follows it to every exit, exports and publishing
-included (PKF §12.2, §22).
+attachments, logs and provider requests. The egress policy follows it to every exit: anything derived
+from a withheld record is withheld too, exports and publishing included (PKF §22).
 
 ### 6.3 Jobs
 
@@ -507,7 +518,7 @@ while a misbehaving module runs.
     159 ms.
   - `query` is bounded: a result cap, a scan budget, and a snapshot read that holds no lock.
 - **Privacy is structural.** An instance that can send data to a remote provider receives only
-  public input on every path (§6.2). Checking the record ids a module declares was bypassed by leaving
+  policy-allowed input on every path (§6.2). Checking the record ids a module declares was bypassed by leaving
   them out, and per-call taint leaked through the instance's own memory.
 - **WASI:**
   - no preopened folders, no environment, no arguments, no sockets, no processes;
@@ -542,7 +553,7 @@ First-party modules compile into the engine as optional features, under the same
 | knowledge | The `knowledge` profile: operations (create, extend, confirm, supersede, link, add to a hub), gates, freshness, review queue, themes | none (semantic gate when semantic-search is on) | propose or apply | rebuildable |
 | media | The `media` profile: seals, captured files, derived data with provenance and the re-extraction rule (PKF §18), previews, part readers (tldraw, Excalidraw JSON, SQLite schema, EPUB, STL) | extractor | propose | rebuildable |
 | capture | Turns a bundle from a share sheet or extension (URL, HTML, selection, files) into a source record with twins | extractor | apply (new records only) | none |
-| work | The `work` profile: tasks, recurrence, the journal | none | apply | none |
+| action | The `action` profile: tasks, recurrence, the journal, meetings, decisions, invoices | none | apply | none |
 | full-text-search | Ranked search over both stores, part text included, with property facets | none | no | rebuildable |
 | semantic-search | Vector search blended with full text, including images | embedding | no | rebuildable |
 | ai-assist | Distil, triage, describe, summarise | language model | propose | none |
@@ -734,7 +745,7 @@ writers, Windows and Linux desktops, Android.
 | Own app (Tauri) | The same, in the backend | One engine; windows are views |
 | Obsidian plugin | `Vault.process`, Obsidian's events; the native engine as a child process on desktop | Mobile: read-only in-memory SQLite; writes are log segments |
 | **Web app** | SQLite WebAssembly (the official build, 3.54.1 or later, FTS5 included) on OPFS: the `opfs-sahpool` VFS needs no cross-origin isolation but lets one tab own the database (0.34 ms per small commit in Safari 27.2); the `opfs` VFS needs COOP same-origin and COEP require-corp (7 ms per commit). The host asks `navigator.storage.persist()` and shows the answer | Safari 27.2 answered false, so OPFS is best-effort storage there and never the only copy. Direct folder writes need `showDirectoryPicker`, in Chromium-based browsers only; Safari can import a folder read-only through `<input webkitdirectory>`, and export (W51) |
-| MCP server | Through the CLI or a binding | Search, context, plan, validate, review, runs |
+| MCP server | Through the CLI or a binding | Search, context, plan, validate, review, runs, types (list, check, propose) |
 | Agent with nothing installed | — | Writes plan JSON, or a `pk_inbox` row |
 | Scheduler | — | Calls the CLI's due-workflow command |
 
@@ -753,6 +764,8 @@ writers, Windows and Linux desktops, Android.
 | `runs()`, `revert(run)` | Agent runs with their derived status; revert as a compensating plan |
 | `conflicts(id)`, `resolve_conflict(id, value, seen)` | Siblings and the explicit resolution |
 | `capabilities()` | What this host and volume can promise |
+| `types()` | Every contract in the vault, with its `## Meaning`, `## Not this` and `## Template` and the number of records it has: what an agent reads before choosing a type or proposing one |
+| `check_type(contract)` | The PKF §8.6 checks for a new or changed contract against the vault's others (collisions, shared property datatypes, paths, near-duplicates), and for a change, the records it would move or leave invalid |
 
 - **Tokens** carry the id, revision, placement and epoch, and a plan's preconditions include the causal
   bases and name claims it depends on.
@@ -844,6 +857,8 @@ name the findings.
 | Backups published with flushes and verified on restore (W33) | 27 of 272 crash states lost a returned backup |
 | The web host: `opfs-sahpool`, persistence shown, folder writes only in Chromium-based browsers, read-only import in Safari (W51) | Safari 27.2 |
 | The Obsidian-profile resolver implements Obsidian's measured algorithm (W11) | 41 of 70 fixtures agree with PKF; the rest are now predicted |
+| Privacy as engine policy: the **egress policy** (§5) replaces PKF's `sensitivity` key; the `work` module and profile renamed `action` (folded in on 28 Nov) | PKF 0.9 no longer classifies records; the policy matches any property, type or area link |
+| `types()` and `check_type()`; agents and modules propose contract changes, a person applies them (folded in on 28 Nov with PKF 0.9's completed type library) | `proto/library/`: the §8.6 checks reproduced 8 collisions in the first 0.9 library and catch a copied type, a reused property with another datatype, a taken folder and a shadowed core key |
 
 ## Changes from revision 7 (in revision 8)
 

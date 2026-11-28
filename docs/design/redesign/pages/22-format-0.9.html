@@ -329,29 +329,52 @@ for any reader or agent.</pre></div>
     <thead><tr><th>Profile</th><th>Type</th><th>Folder</th><th>Path inside it</th><th>Kinds</th><th>Statuses</th></tr></thead>
     <tbody>
     <tr><td><span class="chip f">knowledge</span></td><td><code>note</code></td><td><code>notes/</code></td><td><code>{slug}</code></td><td class="w">concept · fact · trend · howto · question</td><td class="w">draft · active · contested · superseded</td></tr>
-    <tr><td><span class="chip f">knowledge</span></td><td><code>report</code></td><td><code>reports/</code></td><td><code>{slug}</code></td><td class="w">research · analysis · runbook · answer · reference · log</td><td class="w">draft · active · snapshot · superseded</td></tr>
+    <tr><td><span class="chip f">knowledge</span></td><td><code>doc</code></td><td><code>docs/</code></td><td><code>{slug}</code></td><td class="w">guide · reference · runbook · spec · policy · research · analysis · answer</td><td class="w">draft · active · snapshot · superseded</td></tr>
     <tr><td><span class="chip f">knowledge</span></td><td><code>hub</code></td><td><code>hubs/</code></td><td><code>{slug}</code></td><td class="w">home · collection · topic · space</td><td class="w">—</td></tr>
-    <tr><td><span class="chip f">knowledge</span></td><td><code>source</code></td><td><code>sources/</code></td><td><code>{kind}/{created:yyyy}/{slug}</code></td><td class="w">bookmark · article · post · image · video · pdf · product · recording</td><td class="w">—</td></tr>
-    <tr><td><span class="chip f">knowledge</span></td><td><code>capture</code></td><td><code>captures/</code></td><td><code>{created:yyyy}/{slug}</code></td><td class="w">text · voice · screenshot</td><td class="w">—</td></tr>
+    <tr><td><span class="chip f">knowledge</span></td><td><code>source</code></td><td><code>sources/</code></td><td><code>{kind}/{created:yyyy}/{slug}</code></td><td class="w">bookmark · article · post · paper · book · image · video · podcast · course · pdf · product · recording · email · chat</td><td class="w">queued · reading · read · dropped</td></tr>
+    <tr><td><span class="chip f">knowledge</span></td><td><code>capture</code></td><td><code>captures/</code></td><td><code>{created:yyyy}/{slug}</code></td><td class="w">text · voice · screenshot</td><td class="w">inbox · processed</td></tr>
     <tr><td><span class="chip f">knowledge</span></td><td><code>person</code></td><td><code>people/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td></tr>
-    <tr><td><span class="chip f">knowledge</span></td><td><code>company</code></td><td><code>companies/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td></tr>
-    <tr><td><span class="chip f">knowledge</span></td><td><code>book</code></td><td><code>books/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td></tr>
+    <tr><td><span class="chip f">knowledge</span></td><td><code>organization</code></td><td><code>organizations/</code></td><td><code>{slug}</code></td><td class="w">company · institution · nonprofit · community · government</td><td class="w">—</td></tr>
     <tr><td><span class="chip f">knowledge</span></td><td><code>tool</code></td><td><code>tools/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">evaluating · using · dropped</td></tr>
     <tr><td><span class="chip f">media</span></td><td><code>drawing</code></td><td><code>drawings/</code></td><td><code>{slug}</code></td><td class="w">excalidraw · tldraw</td><td class="w">—</td></tr>
     <tr><td><span class="chip f">media</span></td><td><code>canvas</code></td><td><code>canvases/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td></tr>
     <tr><td><span class="chip f">media</span></td><td><code>dataset</code></td><td><code>datasets/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td></tr>
-    <tr><td><span class="chip f">media</span></td><td><code>meeting</code></td><td><code>meetings/</code></td><td><code>{created:yyyy}/{slug}</code></td><td class="w">—</td><td class="w">—</td></tr>
-    <tr><td><span class="chip f">work</span></td><td><code>task</code></td><td><code>tasks/</code></td><td><code>{created:yyyy}/{slug}</code></td><td class="w">—</td><td class="w">inbox · active · waiting · done · dropped</td></tr>
-    <tr><td><span class="chip f">work</span></td><td><code>project</code></td><td><code>projects/</code></td><td><code>{slug}</code></td><td class="w">project · area</td><td class="w">idea · active · paused · done</td></tr>
-    <tr><td><span class="chip f">work</span></td><td><code>entry</code></td><td><code>journal/</code></td><td><code>{created:yyyy}/{created:mm}/{created:date}</code></td><td class="w">day · week</td><td class="w">—</td></tr>
-    <tr><td><span class="chip f">work</span></td><td><code>workflow</code></td><td><code>workflows/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">active · paused</td></tr>
-    <tr><td><span class="chip f">work</span></td><td><code>prompt</code></td><td><code>prompts/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td></tr>
-    <tr><td><span class="chip f">work</span></td><td><code>skill</code></td><td><code>skills/</code></td><td><code>{slug}/SKILL</code></td><td class="w">—</td><td class="w">draft · stable</td></tr>
-    <tr><td><span class="chip f">work</span></td><td><code>agent</code></td><td><code>agents/</code></td><td><code>{slug}/AGENT</code></td><td class="w">—</td><td class="w">—</td></tr>
-    <tr><td><span class="chip f">work</span></td><td><code>instruction</code></td><td><code>instructions/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td></tr>
+    <tr><td><span class="chip f">action</span></td><td><code>task</code></td><td><code>tasks/</code></td><td><code>{created:yyyy}/{slug}</code></td><td class="w">—</td><td class="w">inbox · active · waiting · done · dropped</td></tr>
+    <tr><td><span class="chip f">action</span></td><td><code>project</code></td><td><code>projects/</code></td><td><code>{slug}</code></td><td class="w">project · area · goal</td><td class="w">idea · active · paused · done · dropped</td></tr>
+    <tr><td><span class="chip f">action</span></td><td><code>entry</code></td><td><code>journal/</code></td><td><code>{created:yyyy}/{slug}</code></td><td class="w">day · week · month · quarter · year</td><td class="w">—</td></tr>
+    <tr><td><span class="chip f">action</span></td><td><code>meeting</code></td><td><code>meetings/</code></td><td><code>{created:yyyy}/{slug}</code></td><td class="w">—</td><td class="w">scheduled · held · cancelled</td></tr>
+    <tr><td><span class="chip f">action</span></td><td><code>decision</code></td><td><code>decisions/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">proposed · accepted · rejected · superseded</td></tr>
+    <tr><td><span class="chip f">action</span></td><td><code>manuscript</code></td><td><code>manuscripts/</code></td><td><code>{slug}/MAIN</code></td><td class="w">book · paper · article · essay · post · newsletter · talk · proposal · letter</td><td class="w">idea · drafting · revising · final · published</td></tr>
+    <tr><td><span class="chip f">action</span></td><td><code>chapter</code></td><td><code>chapters/</code></td><td><code>{slug}</code></td><td class="w">chapter · scene · appendix · front · back</td><td class="w">drafting · revising · final</td></tr>
+    <tr><td><span class="chip f">action</span></td><td><code>invoice</code></td><td><code>invoices/</code></td><td><code>{created:yyyy}/{slug}</code></td><td class="w">invoice · credit-note</td><td class="w">draft · issued · paid · void</td></tr>
+    <tr><td><span class="chip f">action</span></td><td><code>workflow</code></td><td><code>workflows/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">active · paused</td></tr>
+    <tr><td><span class="chip f">action</span></td><td><code>prompt</code></td><td><code>prompts/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td></tr>
+    <tr><td><span class="chip f">action</span></td><td><code>skill</code></td><td><code>skills/</code></td><td><code>{slug}/SKILL</code></td><td class="w">—</td><td class="w">draft · stable</td></tr>
+    <tr><td><span class="chip f">action</span></td><td><code>agent</code></td><td><code>agents/</code></td><td><code>{slug}/AGENT</code></td><td class="w">—</td><td class="w">draft · stable</td></tr>
+    <tr><td><span class="chip f">action</span></td><td><code>instruction</code></td><td><code>instructions/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td></tr>
     </tbody>
   </table></div>
-  <p style="margin-top:12px;color:var(--muted);font-size:.9rem">Two types are built in: <code>vault</code> (the manifest) and <code>type</code> (a contract). The library is optional; a vault may add, rename or drop types, because the format is the contract mechanism, not the list. Folder names and path templates belong to each type's contract: these are the ones the prototypes' contracts use, and <code>book</code>, <code>prompt</code>, <code>agent</code> and <code>instruction</code> follow the same pattern. A record's path is <code>&lt;folder&gt;&lt;path&gt;.md</code>, so a task created in 2026 lands at <code>tasks/2026/ship-m1.md</code>.</p>
+  <p style="margin-top:12px;color:var(--muted);font-size:.9rem">Built in: <code>vault</code>, <code>type</code>, <code>hub</code>, <code>member</code> (a device that syncs) and <code>transition</code>. Every library type is a real record in <code>types/</code> with three sections a person or an agent reads before choosing: <b>Meaning</b>, <b>Not this</b> (which neighbouring type to use instead) and <b>Template</b>. A record's path is <code>&lt;folder&gt;/&lt;path&gt;.md</code>, so a task created in 2026 lands at <code>tasks/2026/ship-m1.md</code>. One property name has one datatype everywhere: <code>client</code> is always a link to an organization.</p>
+  <h3 style="margin:28px 0 12px">Considered and left out</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Candidate</th><th>Where it goes</th><th>Why</th></tr></thead>
+    <tbody>
+    <tr><td>report</td><td class="w"><code>doc</code>, kinds research, analysis, answer</td><td class="w">the same lifecycle as any maintained document</td></tr>
+    <tr><td>book</td><td class="w"><code>source</code> kind book to read; <code>manuscript</code> kind book to write</td><td class="w">one name held two lifecycles</td></tr>
+    <tr><td>company</td><td class="w"><code>organization</code></td><td class="w">institutions, nonprofits and communities are organisations too</td></tr>
+    <tr><td>client, vendor</td><td class="w"><code>relationship</code> on an organization</td><td class="w">one organisation can be several; a folder would move files</td></tr>
+    <tr><td>goal, OKR</td><td class="w"><code>project</code> kind goal</td><td class="w">a project's lifecycle with a target</td></tr>
+    <tr><td>spec, runbook, wiki page</td><td class="w"><code>doc</code> kinds</td><td class="w">draft, active, snapshot, superseded</td></tr>
+    <tr><td>ADR</td><td class="w"><code>decision</code></td><td class="w">one in a code repository stays there</td></tr>
+    <tr><td>email, podcast, paper</td><td class="w"><code>source</code> kinds</td><td class="w">the same capture and reading lifecycle</td></tr>
+    <tr><td>idea, glossary</td><td class="w"><code>capture</code>; note kind concept</td><td class="w">no lifecycle of its own</td></tr>
+    <tr><td>quote, recipe, habit</td><td class="w">a type of your own</td><td class="w">checked the same way</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid two" style="margin-top:14px">
+    <div class="card"><h3>A type of your own</h3><p>Write <code>types/recipe.md</code> in any editor, or ask for one. Before any record is placed by it, plainkeep checks it: a folder another type has, a property name reused with another datatype, a core key such as <code>author</code>, a path two records could share, or a near-copy of an existing type that does not say how it differs. Adding a type moves nothing.</p></div>
+    <div class="card"><h3>Agents propose types</h3><p>An agent reads <code>types/</code> and picks by Meaning and Not this. When nothing fits it proposes a contract, with the check result and every record the change would move, and you apply it. A change that moves records is a previewed transition, whoever makes it.</p></div>
+  </div>
   <div class="notes" style="margin-top:12px"><ul>
     <li><b>Goals:</b> readable without tools, parseable without a special SDK, diffable, navigable in Obsidian and any Markdown editor, operable by an agent with shell tools alone, stored as files or rows without loss, copies that converge.</li>
     <li><b>Non-goals:</b> a fixed taxonomy, a query language of its own, an execution runtime.</li>
@@ -437,7 +460,7 @@ Why software should keep working without the cloud.
 - 2026-11-20 · "You own your data, in spite of the cloud."</pre>
     </div>
     <div class="notes"><ul>
-      <li><b>Every record has <code>type</code> and <code>id</code>.</b> The id is stable across every copy and never reused. <code>title</code>, <code>kind</code>, <code>status</code>, <code>created</code>, <code>aliases</code>, <code>tags</code>, <code>author</code>, <code>sensitivity</code> and <code>external_ids</code> are optional core keys.</li>
+      <li><b>Every record has <code>type</code> and <code>id</code>.</b> The id is stable across every copy and never reused. <code>title</code>, <code>kind</code>, <code>status</code>, <code>created</code>, <code>aliases</code>, <code>tags</code>, <code>author</code> and <code>external_ids</code> are optional core keys. Privacy is not in the format: what may leave the machine is the engine's policy, which can match any key, type or area.</li>
       <li><b>Unknown keys are kept</b> by every writer and never make a record invalid.</li>
       <li><b>Numbers are exact decimals</b>, never passed through floating point. A number beyond 2^53 or with more than 15 significant digits is written as a quoted string, because Obsidian rounded <code>12345678901234567890</code> in records nobody opened.</li>
       <li><b>Dates are strings</b> in <code>YYYY-MM-DD</code> or RFC 3339 form.</li>
@@ -661,9 +684,9 @@ append_only: [Highlights]
       <li>Never seal what a program extracted. OCR and transcripts carry provenance keys.</li>
       <li>Canvases and drawings conflict as whole documents, never node by node.</li>
     </ul></div>
-    <div><h3>work</h3><ul>
-      <li>Tasks: <code>inbox active waiting done dropped</code>, due dates, priority, RFC 5545 repeats, an append-only log.</li>
-      <li>Projects and areas; workflows with a schedule; the journal.</li>
+    <div><h3>action</h3><ul>
+      <li>What you do and track, at work and at home, in one vault. Tasks: <code>inbox active waiting done dropped</code>, due dates, priority, RFC 5545 repeats, an append-only log.</li>
+      <li>Projects, goals and areas (health, family, a client); meetings, decisions, manuscripts, invoices; workflows; the journal by day, week, month, quarter and year.</li>
     </ul></div>
     <div><h3>obsidian</h3><ul>
       <li>Every place Obsidian differs from PKF, stated only for the Obsidian version it was tested on (1.14.4).</li>
@@ -702,6 +725,7 @@ append_only: [Highlights]
     <tr><td class="w">An applied change is done</td><td class="w">Applied but unconfirmed: an editor that wrote over it raises a review item</td></tr>
     <tr><td class="w">iCloud conflict copies named <code>* 2.md</code></td><td class="w">Hidden file versions, imported as siblings; no iCloud deletion adapter</td></tr>
     <tr><td class="w">A lone CR is header content</td><td class="w">A lone CR ends a line everywhere</td></tr>
+    <tr><td class="w">A type library of names, with <code>report</code>, <code>company</code> and <code>book</code></td><td class="w">Every type with its meaning, neighbours and template, checked for collisions; <code>doc</code>, <code>organization</code>, <code>decision</code>, <code>manuscript</code> and <code>invoice</code>; adding a type of your own (added 28 Nov)</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -757,7 +781,7 @@ append_only: [Highlights]
     <div><i>27 Nov</i><b>0.6</b><p>Answers the second review: one sync owner, a deletion ledger, deliberate conflicts, Unicode names, pinned citations.</p><a href="https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i">Page 16 →</a></div>
     <div><i>27 Nov</i><b>0.7</b><p>Answers the third review: one operation log, custody, transitions, engine-only rows, ids everywhere; PKF Files plus six profiles.</p><a href="https://claude.ai/artifact/NPR3XW77pBWQhmSK2Z9wuo">Page 18 →</a></div>
     <div><i>27 Nov</i><b>0.8</b><p>Answers the fourth review: a closed Files grammar, carrier mode that never infers deletes, verified plans and backups, tables as an opt-in.</p><a href="https://claude.ai/artifact/GmviPX6dtszvp5SLGLneLB">Page 20 →</a></div>
-    <div><i>27 Nov</i><b>0.9</b><p>The real-world run: Obsidian, iPhone, iCloud, Linux power loss, git, vim, Typora, Cursor, Safari. Current.</p><a href="#top">This page</a></div>
+    <div><i>27 Nov</i><b>0.9</b><p>The real-world run: Obsidian, iPhone, iCloud, Linux power loss, git, vim, Typora, Cursor, Safari; and a completed type library. Current.</p><a href="#top">This page</a></div>
   </div>
 </section>
 
@@ -799,30 +823,32 @@ append_only: [Highlights]
   const fmt = s => esc(s).replace(/&lt;c>/g,'<span class="c">').replace(/&lt;\/c>/g,'</span>');
   // name, tag, one-liner, is, type, kinds, statuses, path, storage, tree, rules
   const F = [
-   ['agents/','work','an agent persona','an agent persona: who it is and how it works','agent','—','draft · stable','{slug}/AGENT','files','agents/\n  research-lead/\n    AGENT.md\n    overlays/',['A package type: the record is AGENT.md inside its own folder, and the folder name is the slug.','Link it as [[research-lead/AGENT]], always with the folder.']],
+   ['agents/','action','an agent persona','an agent persona: who it is and how it works','agent','—','draft · stable','{slug}/AGENT','files','agents/\n  research-lead/\n    AGENT.md\n    overlays/',['A package type: the record is AGENT.md inside its own folder, and the folder name is the slug.','Link it as [[research-lead/AGENT]], always with the folder.']],
    ['attachments/','core','files no record owns','a file no record owns, such as an image pasted into several notes','—','—','—','any name','files','attachments/\n  team-photo-2026.jpg\n  logo.svg',['Asset names are unique across the vault, like slugs.','A file a record owns sits beside that record as a twin instead.']],
-   ['books/','know','a book','a book you read or plan to','book','—','—','{slug}','files','books/\n  working-in-public.md',['Contract fields come from the vault; the library suggests author and rating.']],
    ['canvases/','media','a JSON Canvas board','a canvas: the record, with its .canvas file as a twin','canvas','—','—','{slug}','files','canvases/\n  roadmap.md\n  roadmap.canvas    <c>twin; nodes link records</c>',['File nodes and wikilinks in text nodes are links of the record; Obsidian shows them as backlinks.','Compared and merged as parsed JSON keyed by node id, because Obsidian reorders it on save.']],
-   ['captures/','know','something caught quickly','a quick capture: a thought, a voice memo, a screenshot','capture','text · voice · screenshot','—','{created:yyyy}/{slug}','files or table','captures/\n  2026/\n    idea-0412.md\n    idea-0412.m4a    <c>twin; transcript derived</c>',['A voice memo\'s transcript is derived text: fenced, with provenance keys, never sealed.']],
-   ['companies/','know','an organisation','an organisation: client, prospect, employer','company','—','—','{slug}','files','companies/\n  racehub.md        <c>relationship: client</c>\n  peak-fintech.md   <c>relationship: prospect</c>',['Relationships are properties, not folders.']],
+   ['captures/','know','something caught quickly','a quick capture: a thought, a voice memo, a screenshot','capture','text · voice · screenshot','inbox · processed','{created:yyyy}/{slug}','files or table','captures/\n  2026/\n    idea-0412.md\n    idea-0412.m4a    <c>twin; transcript derived</c>',['A voice memo\'s transcript is derived text: fenced, with provenance keys, never sealed.']],
    ['datasets/','media','a working database or table','a dataset: the record, with its .sqlite or .csv as a twin','dataset','—','—','{slug}','files','datasets/\n  expenses.md\n  expenses.sqlite   <c>working file; no seal</c>',['A working file is meant to change, so it has no file_sha256.']],
+   ['decisions/','action','a choice and its reasons','a decision: context, options, the decision, its consequences','decision','—','proposed · accepted · rejected · superseded','{slug}','files','decisions/\n  rows-in-sqlite.md   <c>status: accepted</c>',['Once accepted, ## Decision is not rewritten: a change is a new decision that supersedes it.','A meeting links the decisions it made.']],
+   ['docs/','know','a document read whole','a doc: a guide, reference, runbook, spec, policy or report','doc','guide · reference · runbook · spec · policy · research · analysis · answer','draft · active · snapshot · superseded','{slug}','files or table','docs/\n  onboarding.md      <c>kind: guide · active</c>\n  sqlite-on-ios.md   <c>kind: research · snapshot</c>',['One idea is a note; anything longer, or with sections a reader navigates, is a doc.','Maintained while active; kept as it was once a snapshot.']],
    ['drawings/','media','an Excalidraw or tldraw drawing','a drawing, kept by the Excalidraw or tldraw plugin','drawing','excalidraw · tldraw','—','{slug}','files','drawings/\n  system-sketch.excalidraw.md',['The slug carries the .excalidraw suffix its type allows.','Excalidraw keeps the header and our sections, and adds its own # Excalidraw Data part.','Links on the drawing are plain wikilinks under ## Text Elements.']],
    ['hubs/','know','a map of content','a hub: a page whose links are its content, what Obsidian users call a map of content','hub','home · collection · topic · space','—','{slug}','files only','hubs/\n  ai-models.md       <c>topic</c>\n  outreach.md        <c>topic</c>\n  sources.md         <c>collection</c>\n  open-tasks.md      <c>space: a Bases view</c>',['Hubs are always files, so a reader finds them before opening the database.','A space hub holds a ```base block in the portable Bases subset.','Named as in network science and link analysis: a node valued for what it points to. The word map stays free for geographic maps.']],
-   ['instructions/','work','a rule module for agents','a rule module an agent loads, such as a coding style','instruction','—','—','{slug}','files','instructions/\n  coding-style.md',[]],
-   ['journal/','work','a day or a week','a journal entry for one day or week','entry','day · week','—','{created:yyyy}/{created:mm}/{created:date}','files','journal/\n  2026/\n    11/\n      2026-11-27.md   <c>- 09:14 create | [[ship-m1]]</c>',['Every program that changes the vault appends a line to the day\'s entry.','A deletion\'s line includes the record\'s id, so deletions survive in the vault itself.']],
-   ['meetings/','media','a conversation that happened','a meeting, often with its recording as a twin','meeting','—','—','{created:yyyy}/{slug}','files','meetings/\n  2026/\n    racehub-kickoff.md\n    racehub-kickoff.m4a   <c>twin</c>',['Transcript lines carry their time and an anchor: - [00:01:12] … ^t0072.','Link a moment as [[racehub-kickoff#^t0072]].']],
+   ['instructions/','action','a rule module for agents','a rule module an agent loads, such as a coding style','instruction','—','—','{slug}','files','instructions/\n  coding-style.md',[]],
+   ['invoices/','action','a bill you issue','an invoice or a credit note','invoice','invoice · credit-note','draft · issued · paid · void','{created:yyyy}/{slug}','files or table','invoices/\n  2026/\n    racehub-2026-11.md   <c>status: issued · client: [[racehub]]</c>',['An issued invoice is never edited; a correction is a credit note.','Amounts are exact decimals.','A person issues and sends it.']],
+   ['journal/','action','a day, week, month, quarter or year','a journal entry for one period','entry','day · week · month · quarter · year','—','{created:yyyy}/{slug}','files','journal/\n  2026/\n    2026-11-27.md   <c>- 09:14 create | [[ship-m1]]</c>\n    2026-W48.md     <c>kind: week</c>',['The slug is the period, so a day and a week never share a path.','Every program that changes the vault appends a line to the day\'s entry.','A deletion\'s line includes the record\'s id, so deletions survive in the vault itself.']],
+   ['manuscripts/','action','writing for an audience','a manuscript: a book, paper, essay, post, newsletter, talk, proposal or letter','manuscript','book · paper · article · essay · post · newsletter · talk · proposal · letter','idea · drafting · revising · final · published','{slug}/MAIN','files','manuscripts/\n  my-novel/\n    MAIN.md\n    chapters/\n      introduction.md   <c>type: chapter · order: 1</c>\n    cover.png',['A package: its chapters and figures live in its folder.','Two manuscripts can each have a chapter named introduction.','published means released: posted, submitted or sent.']],
+   ['meetings/','action','a conversation planned or held','a meeting, often with its recording as a twin','meeting','—','scheduled · held · cancelled','{created:yyyy}/{slug}','files','meetings/\n  2026/\n    racehub-kickoff.md\n    racehub-kickoff.m4a   <c>twin</c>',['Transcript lines carry their time and an anchor: - [00:01:12] … ^t0072.','Link a moment as [[racehub-kickoff#^t0072]].']],
    ['notes/','know','one idea per note','a note: one idea, titled as a sentence','note','concept · fact · trend · howto · question','draft · active · contested · superseded','{slug}','files or table','notes/\n  local-first-beats-sync.md',['Current text first, under the contract\'s max_words.','## Evidence is append-only: - date · [[source#Heading]] · what it shows.','Due for review when checked plus its volatility window has passed.']],
-   ['people/','know','a person','a person','person','—','—','{slug}','files','people/\n  anna-kovacs.md     <c>company: [[racehub]]</c>',[]],
+   ['organizations/','know','a company or institution','an organisation: a company, institution, nonprofit, community or public body','organization','company · institution · nonprofit · community · government','—','{slug}','files','organizations/\n  racehub.md        <c>relationship: [client]</c>\n  peak-fintech.md   <c>relationship: [prospect]</c>',['Client, vendor and prospect are relationships, not types or folders.']],
+   ['people/','know','a person','a person','person','—','—','{slug}','files','people/\n  anna-kovacs.md     <c>organizations: [[racehub]]</c>',[]],
    ['plainkeep/','format','shared by every copy','the format\'s own files that every copy of the vault needs','—','—','—','fixed','visible, synced','plainkeep/\n  vault.md           <c>the manifest</c>\n  modules/           <c>module requests</c>\n  members/           <c>devices and servers</c>\n  transitions/       <c>relocations, renames, upgrades</c>\n  log/\n    <member-id>/1-40-9f2c41aa.pkj',['Synced by every service, Obsidian Sync included: it is not a dot-folder.','Hidden from Obsidian\'s explorer by the plugin, and kept out of search and Bases.','Records here: vault.md, modules/, members/ and transitions/. A module request grants nothing until a device approves it.','Each member writes only its own log folder, so a file-sync service never has a conflict to resolve; any member can republish a lost segment.']],
-   ['projects/','work','a commitment','a project or an area of responsibility','project','project · area','idea · active · paused · done','{slug}','files','projects/\n  plainkeep.md       <c>kind: project</c>\n  career.md          <c>kind: area</c>',['Tasks, notes and meetings link a project; nothing moves into its folder.']],
-   ['prompts/','work','a reusable prompt','a reusable prompt','prompt','—','—','{slug}','files','prompts/\n  release-review.md',[]],
-   ['reports/','know','a long document kept whole','a report: research, analysis, a runbook, kept whole','report','research · analysis · runbook · answer · reference · log','draft · active · snapshot · superseded','{slug}','files or table','reports/\n  sqlite-on-ios.md   <c>snapshot</c>',['A report no longer maintained becomes a snapshot. A replaced one gets superseded_by and is kept.']],
-   ['skills/','work','a package an agent loads','a skill: SKILL.md plus its scripts and references','skill','—','draft · stable','{slug}/SKILL','files','skills/\n  web-research/\n    SKILL.md\n    scripts/\n    references/',['A package type: link it as [[web-research/SKILL]].']],
-   ['sources/','know','something captured from elsewhere','a source: an article, post, PDF, video or product captured as it was','source','bookmark · article · post · image · video · pdf · product · recording','—','{kind}/{created:yyyy}/{slug} (kind_fixed)','files or table','sources/\n  article/\n    2026/\n      local-first-software.md\n  pdf/\n    2026/\n      apple-review-rules.md\n      apple-review-rules.pdf   <c>twin; sealed</c>',['A captured section is sealed: its sha256 breaks if the text changes, not if the file is renamed.','## Highlights is append-only.','20,000 saved posts fit well as rows (storage: table); their twins stay here.']],
-   ['tasks/','work','one thing to do','a task','task','—','inbox · active · waiting · done · dropped','{created:yyyy}/{slug}','files or table','tasks/\n  2026/\n    ship-m1.md       <c>status: active</c>',['Status is a property, never a folder: a board changes one line.','## Log is append-only. Repeats use an RFC 5545 rule.']],
+   ['projects/','action','a commitment','a project or an area of responsibility','project','project · area · goal','idea · active · paused · done · dropped','{slug}','files','projects/\n  plainkeep.md       <c>kind: project</c>\n  career.md          <c>kind: area</c>',['Tasks, notes and meetings link a project; nothing moves into its folder.']],
+   ['prompts/','action','a reusable prompt','a reusable prompt','prompt','—','—','{slug}','files','prompts/\n  release-review.md',[]],
+   ['skills/','action','a package an agent loads','a skill: SKILL.md plus its scripts and references','skill','—','draft · stable','{slug}/SKILL','files','skills/\n  web-research/\n    SKILL.md\n    scripts/\n    references/',['A package type: link it as [[web-research/SKILL]].']],
+   ['sources/','know','something captured from elsewhere','a source: something someone else made, an article, paper, book, post, video or podcast, kept as it was or tracked while you read it','source','bookmark · article · post · paper · book · image · video · podcast · course · pdf · product · recording · email · chat','queued · reading · read · dropped','{kind}/{created:yyyy}/{slug} (kind_fixed)','files or table','sources/\n  article/\n    2026/\n      local-first-software.md\n  pdf/\n    2026/\n      apple-review-rules.md\n      apple-review-rules.pdf   <c>twin; sealed</c>',['A captured section is sealed: its sha256 breaks if the text changes, not if the file is renamed.','## Highlights is append-only.','20,000 saved posts fit well as rows (storage: table); their twins stay here.']],
+   ['tasks/','action','one thing to do','a task','task','—','inbox · active · waiting · done · dropped','{created:yyyy}/{slug}','files or table','tasks/\n  2026/\n    ship-m1.md       <c>status: active</c>',['Status is a property, never a folder: a board changes one line.','## Log is append-only. Repeats use an RFC 5545 rule.']],
    ['tools/','know','a tool you use or evaluate','a tool','tool','—','evaluating · using · dropped','{slug}','files','tools/\n  dagu.md            <c>status: using</c>',[]],
    ['types/','core','one contract per type','a type contract: the checked header and the meaning in prose','type','—','—','{name}','files only','types/\n  note.md\n  source.md\n  task.md   … one per type',['Always files, so a reader finds every type before opening the database.','Editing a contract never changes any record\'s hash.']],
-   ['workflows/','work','a scheduled sequence','a workflow with a schedule and steps','workflow','—','active · paused','{slug}','files','workflows/\n  weekly-review.md   <c>schedule: weekly mon 09:00</c>',['Which steps exist is the engine\'s business; the format fixes the schedule forms.']],
+   ['workflows/','action','a scheduled sequence','a workflow with a schedule and steps','workflow','—','active · paused','{slug}','files','workflows/\n  weekly-review.md   <c>schedule: weekly mon 09:00</c>',['Which steps exist is the engine\'s business; the format fixes the schedule forms.']],
    ['Home.md','core','the home hub','the home hub: where reading starts, linking every collection','hub','home','—','Home.md','file at the root','Home.md            <c>the only file at the root</c>',['Obsidian lists folders before files, so Home sits at the bottom.','The plugin opens it when the vault opens, and adds a ribbon button and a bookmark.']],
    ['.plainkeep/','device','this device only','the format\'s files that belong to this device only','—','—','—','fixed','hidden, never synced','.plainkeep/\n  vault.sqlite       <c>rows of table collections</c>\n  engine/\n    <context>/       <c>worktree and branch</c>\n      index.sqlite\n      plans.sqlite   <c>plans and agent runs</c>\n      custody/       <c>replaced files, kept until cleanup</c>\n      grants.sqlite  <c>what this device allows</c>',['Not a cache: it holds the rows of table collections on this device.','Inside the vault only where every sync service excludes it; under iCloud or ~/Documents it lives in Application Support instead.','State is kept per context, so a branch switch never reads another branch\'s state.','A copy made by another device is never opened: this copy joins as a new member.']]
   ];
@@ -840,7 +866,7 @@ append_only: [Highlights]
     b.innerHTML = `<span class="no">${esc(f[1])}</span><span class="nm">${esc(f[0])}</span><span class="key">${esc(f[2])}</span>`;
     b.addEventListener('click',()=>show(i)); list.appendChild(b);
   });
-  show(19);
+  show(F.findIndex(f => f[0] === 'sources/'));
 
   const things = [
     ['A passing thought','capture','text','captures/2026/<slug>.md','kind: text'],
@@ -849,11 +875,11 @@ append_only: [Highlights]
     ['A PDF someone sent','source','pdf','sources/pdf/2026/apple-review-rules.md + .pdf','file_sha256 seals the PDF; pages are ### Page N headings'],
     ['A product you might buy','source','product','sources/product/2026/<slug>.md','price is allowed only for kind product'],
     ['One idea worth keeping','note','concept','notes/<the-idea-as-a-sentence>.md','## Evidence links the source heading that shows it'],
-    ['A research write-up','report','research','reports/<slug>.md','becomes a snapshot when no longer maintained'],
+    ['A research write-up','doc','research','docs/<slug>.md','becomes a snapshot when no longer maintained'],
     ['A topic you keep returning to','hub','topic','hubs/<topic>.md','links to its notes, in sentences'],
     ['A note titled in Japanese','note','concept','notes/メモ・ノート.md','names may use any script; Windows-unsafe names are refused'],
-    ['A docs tree with index.md in every folder','doc (names: folder)','—','docs/api/index.md · docs/infra/index.md','unique per folder; links carry the path: [[docs/api/index]]; images too: api/index.png'],
-    ['A book with chapters and figures','book (members: chapter)','—','books/my-novel/MAIN.md · books/my-novel/chapters/introduction.md','a package owns its members; two books can each have an introduction'],
+    ['A docs tree with index.md in every folder','doc, adopted','—','docs/api/index.md · docs/infra/index.md','unique per folder; links carry the path: [[docs/api/index]]; images too: api/index.png'],
+    ['A book you are writing','manuscript','book','manuscripts/my-novel/MAIN.md · manuscripts/my-novel/chapters/introduction.md','a package owns its parts; two manuscripts can each have an introduction'],
     ['An existing folder of notes','adopted','—','projects/legacy-wiki/**','discovered, previewed, then enrolled by one explicit act; never moved or renamed'],
     ['A citation you want to stay honest','note','fact','## Evidence line with cite:<target id>/<selector>','survives renames; the engine reports moved, text-changed or section-gone'],
     ['A map of a hiking trail','map','—','maps/<slug>.md + <slug>.gpx','a type of your own: map and maps/ are free, the format does not use them'],
@@ -863,13 +889,20 @@ append_only: [Highlights]
     ['A whiteboard sketch','drawing','excalidraw','drawings/<slug>.excalidraw.md','links on the drawing count as links'],
     ['A planning canvas','canvas','—','canvases/<slug>.md + <slug>.canvas','file: [[<slug>.canvas]]'],
     ['A spreadsheet of expenses','dataset','—','datasets/<slug>.md + <slug>.sqlite','a working file: no seal'],
-    ['A person','person','—','people/<name>.md','company: [[…]] · role'],
-    ['A book','book','—','books/<title>.md','author'],
-    ['Today\'s journal','entry','day','journal/2026/11/2026-11-27.md','program changes appended as lines'],
+    ['A person','person','—','people/<name>.md','organizations: [[…]] · role'],
+    ['A book you read','source','book','sources/book/2026/<title>.md','status: reading · creators · ## Highlights'],
+    ['A paper to cite','source','paper','sources/paper/2026/<slug>.md','doi · citekey · creators: exports to BibTeX and CSL-JSON'],
+    ['A runbook','doc','runbook','docs/<slug>.md','active while maintained; checked and volatility make it due'],
+    ['A decision','decision','—','decisions/<slug>.md','status: accepted; superseded, never rewritten'],
+    ['A client','organization','company','organizations/<name>.md','relationship: [client]'],
+    ['An invoice','invoice','invoice','invoices/2026/<slug>.md','issued once; corrected by a credit note'],
+    ['Today\'s journal','entry','day','journal/2026/2026-11-27.md','program changes appended as lines'],
+    ['A weekly review','entry','week','journal/2026/2026-W48.md','the slug is the period'],
     ['A reusable prompt','prompt','—','prompts/<slug>.md',''],
     ['An agent skill','skill','—','skills/<slug>/SKILL.md','scripts and references beside it'],
     ['20,000 saved posts','source','post','rows in vault.sqlite (device state)','storage: table, the narrow opt-in for bulk data; any twins stay in sources/'],
-    ['An email a connector imports','source','—','sources/<slug>.md','a deterministic id from the claimed external id, so two offline devices create one record'],
+    ['An email a connector imports','source','email','sources/<slug>.md','a deterministic id from the claimed external id, so two offline devices create one record'],
+    ['A type of your own','type','—','types/recipe.md','checked before use; adding it moves nothing'],
     ['The vault\'s settings','vault','—','plainkeep/vault.md','format · id · profiles · timezone']
   ];
   const chips = document.getElementById('chips'), ans = document.getElementById('answer');

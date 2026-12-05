@@ -1,0 +1,107 @@
+# W6 Results · D5 activation, D7 lifecycle, D3 text
+
+## Reproduction and commands
+
+- Copied `proto/review6/library/` unchanged to `proto/review7/library/v11/`, including rendered types,
+  templates and saved results. `diff -qr proto/review6/library proto/review7/library/v11` returned 0 with no
+  differences, both before and after the probe.
+- The focused probe imports the copied `v11/catalog11.py` and `v11/check11.py` read-only. It reproduces the
+  0.11 first-status behavior for bytes containing `type: task` and no `status`: `first_status` returns `inbox`.
+  Reordering the task contract statuses makes that same byte sequence display as `active`; its SHA-256 stays
+  identical. This is a direct model reproduction of the 0.11 rule, not a host measurement.
+- The copied `test_library11.py` was read but not run: it writes `v11/results/library.txt`, which would change
+  the saved baseline. The focused probe leaves `v11/` untouched.
+
+Commands run:
+
+```text
+cp -R /Users/tamas/Documents/Personal/Projects/plainkeep/proto/review6/library/. /Users/tamas/Documents/Personal/Projects/plainkeep/proto/review7/library/v11/
+diff -qr /Users/tamas/Documents/Personal/Projects/plainkeep/proto/review6/library /Users/tamas/Documents/Personal/Projects/plainkeep/proto/review7/library/v11
+PYTHONDONTWRITEBYTECODE=1 python3 probes/w6_probe.py run-003
+```
+
+Final probe result: **51/51 pass, 0 fail**.
+
+## Activation fixture
+
+The generated ordinary-vault fixture includes unique valid, malformed and duplicate PKF-shaped ids; matching
+`type` and `status` properties; a missing/null status; foreign `source_system` metadata with the same `id`,
+`type` and `status` spellings; an existing `templates/` folder with both a selected type template and a native
+personal template; and an existing `plainkeep/` folder with `local.ini` and an unclaimed Markdown file whose
+frontmatter also contains `id`, `type` and `status`.
+
+- Open, scoped and unscoped preview, and a non-confirmed activation produced identical inventories and hashes.
+- The unscoped preview lists the foreign metadata note as an ambiguous candidate for explicit review. The
+  accepted plan uses the existing `ignore: ["External/**"]` scope to keep it ordinary.
+- The preview also lists `plainkeep/legacy-note.md` as changing from an ordinary note to a reserved shared
+  configuration path. It records its existing keys but does not route them through the task contract because
+  that path is unclaimed. The plan installs only the task contract, so `meeting` metadata in an ordinary note
+  remains an ordinary property.
+- Every in-scope note whose `type` would become a typed record is listed, including notes whose ids are held.
+  A unique valid id is a candidate; a malformed id and both copies of a duplicate id are held. No id is
+  rewritten or repaired.
+- The preview separates the `templates/` directory’s Obsidian lookup role from per-file adoption. It lists both
+  existing template files. The selected `Task template.md` becomes a type template only because the confirmed
+  new contract references it; its bytes stay the same. The other remains a native Obsidian template.
+- Confirmed activation created only `plainkeep/vault.md` and `plainkeep/types/task.type.md`. No pre-existing
+  file hash changed or was removed. The preview token binds approval to the complete observed inventory.
+  Creation uses exclusive no-replace mode, writes the type contract first, and publishes the manifest last.
+  A changed note after preview makes activation stale before any activation write. An occupied contract path
+  is held without overwrite. The new contract uses `ids: required`.
+- A separate fixture has an existing `plainkeep/vault.md` with an unrecognized format. Open remains read-only;
+  preview and activation are held, and the complete inventory/hash map is unchanged.
+- Identity activation is the confirmed manifest write. It has no separate identity feature flag or registry;
+  managed replication admission remains a separate explicit admitted id set/scope. Ids appearing in headers
+  and identity activation do not admit a profile; an explicit delete outside the admitted set makes no
+  managed tombstone.
+
+Raw fixture and evidence paths:
+
+- `probes/fixtures/ordinary-run-003/`
+- `probes/fixtures/unknown-manifest-run-003/`
+- `probes/fixtures/stale-preview-run-003/` and `probes/fixtures/occupied-destination-run-003/`
+- `probes/evidence/activation-run-003.json` — before/open/preview/unconfirmed/confirmed inventories, SHA-256
+  maps, role preview, write plan, unknown-manifest hold and check results.
+
+## Lifecycle and first-write fixture
+
+- Missing and null status display the contract's first status but produce no action, lock, freeze, transition or
+  recurrence effect. An invalid value (including an empty string) remains visible with a diagnostic and has no
+  lifecycle effects.
+- Reordering the task status list changes the implied display state, including a case where it displays `done`,
+  but does not freeze the record or run actions, transitions or recurrence.
+- An explicit `done` state freezes the protected fields. A checked `active → done` transition yields one action
+  and one task-note successor for plainkeep-owned recurrence. A checked step back keeps the Core freeze latch;
+  an explicit unfreeze clears it. The modeled latch is in checked receipts/Core state, not a new Markdown key.
+- Retrying the same accepted completion with the same effect key yields no second successor.
+- Receipt-backed freeze state survives an index rebuild. Fresh import without that evidence holds protected
+  writes. An external status change with a baseline is diagnosed and its incoming bytes are kept; without a
+  baseline it is held. External edits do not replay recurrence.
+- The checkbox successor is an ownership model only; no Tasks host was run. A task with both recurrence owners
+  holds plainkeep’s own successor and reports the conflict; the model makes no claim that plainkeep controls a
+  separate Tasks writer.
+- A plainkeep-created `ids: required` task has both its generated id and first status in its first complete
+  payload, before its sole modeled `Vault.create`; the model has zero post-create modifications. Native core
+  Templates remains ID-free with null status and no lifecycle effects.
+
+Raw lifecycle evidence: `probes/evidence/lifecycle-run-003.json`.
+
+## Evidence labels
+
+- **Fresh model probe:** `PYTHONDONTWRITEBYTECODE=1 python3 probes/w6_probe.py run-003`; 51/51 checks passed.
+- **Historical host evidence:** `proto/review6/library/results/obsidian.txt` and sections B–E of
+  `proto/review6/library/RESULTS.txt` record Obsidian 1.15.1 core Templates/Daily notes findings. They were
+  read, not rerun. No fresh Obsidian host measurement was made in this W6 area.
+- **Baseline model reproduction:** direct `first_status` call from the unchanged copied 0.11 checker; no
+  full baseline suite was run because it overwrites its saved output file.
+
+## Open questions
+
+- Fresh import or lost receipts cannot prove whether an explicit lower status was reached by stepping back
+  from a frozen state. Core should hold protected writes or ask for explicit unfreeze until that history is
+  established.
+- The final UX must decide whether the user confirms the complete itemized plan or selects individual
+  note/template adoptions before enabling a feature.
+- Existing foreign metadata cannot be identified from a matching key spelling alone. The user must review the
+  exact candidate values or keep them out of scope with the existing `ignore` setting.
+

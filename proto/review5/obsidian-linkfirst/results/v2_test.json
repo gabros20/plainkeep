@@ -1,0 +1,106 @@
+{
+ "app": "1.15.1",
+ "plugin": "0.2.0",
+ "1_clicked": true,
+ "1": {
+  "active": "notes/bathroom-plan.md",
+  "new": "---\ntype: note\nid: pk_ovvordmotqnps5wsc6du\naliases:\n  - Bathroom plan\n---\n\n# Bathroom plan\n\n",
+  "link": true,
+  "raw": false
+ },
+ "2_created": "notes/Untitled.md",
+ "2_while_in_it": [
+  "Home.md",
+  "Welcome.md",
+  "notes/# Buy milk.md",
+  "notes/bathroom-plan.md",
+  "notes/create-a-link.md",
+  "notes/garden-ideas.md",
+  "notes/kitchen-plan.md",
+  "notes/weekly.md",
+  "try-this.md"
+ ],
+ "2": {
+  "files": [
+   "Home.md",
+   "Welcome.md",
+   "notes/bathroom-plan.md",
+   "notes/buy-milk.md",
+   "notes/create-a-link.md",
+   "notes/garden-ideas.md",
+   "notes/kitchen-plan.md",
+   "notes/weekly.md",
+   "try-this.md"
+  ],
+  "new": "---\ntype: note\nid: pk_tv5b7nck3pbci5jugkm4\naliases:\n  - \"# Buy milk\"\n---\n\n# # Buy milk\n\nand eggs"
+ },
+ "3_created": "notes/holiday-ideas.md",
+ "3": {
+  "files": [
+   "Home.md",
+   "Welcome.md",
+   "notes/bathroom-plan.md",
+   "notes/buy-milk.md",
+   "notes/create-a-link.md",
+   "notes/garden-ideas.md",
+   "notes/holiday-ideas.md",
+   "notes/kitchen-plan.md",
+   "notes/weekly.md",
+   "try-this.md"
+  ],
+  "new": "---\ntype: note\nid: pk_xw57yjsbwa63mixpe6qq\naliases:\n  - Holiday ideas\n---\n\n# Holiday ideas\n\nSomewhere warm"
+ },
+ "4": {
+  "files": [
+   "Home.md",
+   "Welcome.md",
+   "notes/bathroom-plan.md",
+   "notes/buy-milk.md",
+   "notes/create-a-link.md",
+   "notes/garden-ideas.md",
+   "notes/holiday-ideas.md",
+   "notes/kitchen-plan.md",
+   "notes/shopping-list.md",
+   "notes/weekly.md",
+   "try-this.md"
+  ],
+  "new": "---\ntype: note\nid: pk_mx5drbfnlfghfu6xad7v\naliases:\n  - Shopping list\n---\n\n# Shopping list\n\nmilk\nbread\n",
+  "wikilink": true,
+  "mdlink": true,
+  "editor_has_it": true
+ },
+ "5": {
+  "mdlink_fixed": true,
+  "mdlink_line": [
+   "   [plan as a Markdown link](notes/kitchen-renovation.md)"
+  ],
+  "home": "# Home\n\nThis week: the [[kitchen-renovation|Kitchen plan]] and [[garden-ideas|Garden ideas]].\n"
+ },
+ "6": {
+  "active": "notes/paint-colours.md",
+  "new": "---\ntype: note\nid: pk_nc2bcf3hpuo3epr5b6kw\n---\n\n# Paint colours\n\n"
+ },
+ "log": [
+  "Created notes/bathroom-plan.md, 1 link(s) updated",
+  "Enrolled \"# Buy milk\" as notes/buy-milk.md, heading added",
+  "Created notes/holiday-ideas.md",
+  "Enrolled \"Shopping list\" as notes/shopping-list.md, heading added, 2 link(s) updated",
+  "Fixed 1 Markdown link(s) after renaming notes/kitchen-renovation.md",
+  "Created notes/paint-colours.md"
+ ],
+ "final_files": [
+  "Home.md",
+  "Welcome.md",
+  "notes/bathroom-plan.md",
+  "notes/buy-milk.md",
+  "notes/create-a-link.md",
+  "notes/garden-ideas.md",
+  "notes/holiday-ideas.md",
+  "notes/kitchen-renovation.md",
+  "notes/paint-colours.md",
+  "notes/shopping-list.md",
+  "notes/weekly.md",
+  "try-this.md"
+ ],
+ "try_this": "---\ntype: note\nid: pk_tryth1sprototypenote2\n---\n\n# Try this\n\nEach step shows a short notice saying what plainkeep did. Every part can be switched off in\nSettings → plainkeep prototype, so you can compare with plain Obsidian.\n\n1. **Click a missing link.** [[bathroom-plan|Bathroom plan]] — the page opens as `notes/bathroom-plan.md`, and this\n   link becomes `[[bathroom-plan|Bathroom plan]]` but still reads \"Bathroom plan\".\n2. **Cmd+N.** Type `# Buy milk` and a line, then click back to this note. Nothing happens while you are\n   in it; once you leave, it becomes `notes/buy-milk.md`.\n3. **Quick switcher.** Cmd+O, type `Holiday ideas`, press Shift+Enter, type a line, leave it. It becomes\n   `notes/holiday-ideas.md` with a `# Holiday ideas` heading added.\n4. **A file from outside Obsidian.** In Finder or a terminal, create `notes/Shopping list.md` with a line\n   of text. A couple of seconds later it becomes `notes/shopping-list.md`, and both links below update:\n   - [[shopping-list|Shopping list]]\n   - [the list as a Markdown link](notes/shopping-list.md)\n5. **Rename a note yourself.** Right-click `kitchen-plan` in the file list → Rename → `kitchen-renovation`.\n   Obsidian updates the links; plainkeep then fixes this Markdown link, which Obsidian writes by name only:\n   [plan as a Markdown link](notes/kitchen-renovation.md)\n6. **New record.** Command palette → \"plainkeep prototype: New record\". It asks for the title first, so no\n   renaming at all. You can bind it to Cmd+N under Settings → Hotkeys.\n"
+}

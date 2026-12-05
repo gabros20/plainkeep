@@ -1,0 +1,8 @@
+Updates disabled.
+2026-11-29 19:40:18 Loaded main app package /Applications/Obsidian.app/Contents/Resources/obsidian.asar
+
+DevTools listening on ws://127.0.0.1:61968/devtools/browser/17533024-8b0b-4efd-aa6b-a6097a2b8d82
+Ignored: Error: Argument must be a file path or a NativeImage
+Ignored: Error: ENOENT: no such file or directory, open '/Users/tamas/Documents/Personal/Projects/plainkeep/proto/review7/bridge/probe/runs/w2-20261129T201255-8aee28/host-cursor-rerun-corrected/userdata/383384ec2450422a.json'
+(node:46059) [DEP0180] DeprecationWarning: fs.Stats constructor is deprecated.
+(Use `Obsidian --trace-deprecation ...` to show where the warning was created)

@@ -1,0 +1,61 @@
+Round five · library and types (R30-R32, contract side of R26)
+Run: PYTHONDONTWRITEBYTECODE=1 python3 test_library10.py
+
+== 1. Reproductions on the 0.9 library and rules
+PASS repro (Sol 6, Fable F3): a profile installed alone fails its own checks: action 19, knowledge 11, media 4
+PASS repro: the whole 24-type bundle passes (one bundle in practice)
+PASS repro: 24 of 24 types fail when installed on their own
+PASS repro (Fable F8): notes named ['agent', 'skill', 'prompt', 'workflow', 'tool', 'tasks', 'notes', 'people'] are all refused: a slug may not equal a type or collection name; the library reserves 48 words
+PASS repro (Fable F8): the second `Weekly sync` meeting has no name: 0.9 has no create rule
+PASS repro (both): correcting a source's kind moves it: sources/pdf/2026/attention.md -> sources/paper/2026/attention.md; 0.9 forbids the change (kind_fixed), so a wrong first guess is permanent
+PASS repro (both): a note past 250 words or with sections becomes a doc: new type, folder (notes/ -> docs/) and status vocabulary
+PASS repro (Fable F7): a project cannot name its area (no `projects` property)
+PASS repro (Sol 5): an area, `never done`, may be `done`: statuses have no kind scope
+PASS repro (Fable F7): `withhold everything linked to health` misses the physio project and its tasks
+PASS repro (R30): decision and invoice locks, and unique invoice numbers, exist only as profile prose: no contract key a checker or another implementation can read
+
+== 2. The 0.10 library
+PASS 0.10 library: 0 errors ([])
+PASS 0.10 library: 0 warnings when complete
+PASS 22 types: `doc` merged into `note`
+PASS every type installs alone with no error {}
+PASS pack `starter` alone: no error; 9 warnings
+PASS pack `people` alone: no error; 3 warnings
+PASS pack `meetings` alone: no error; 7 warnings
+PASS pack `writing` alone: no error; 4 warnings
+PASS pack `invoicing` alone: no error; 6 warnings
+PASS pack `agents` alone: no error; 3 warnings
+PASS pack `media` alone: no error; 4 warnings
+PASS pack `tools` alone: no error; 3 warnings
+PASS 3,000 random subsets of the library: 0 with an error
+PASS the starter set (note, source, capture, task, project, entry, person + hub) passes; warnings: ['neighbour-absent', 'type-absent']
+PASS a vault type still cannot take another type's folder
+PASS a vault type still cannot reuse `client` as text
+PASS the vocabulary check spans only the contracts the vault has (invoice alone is enough)
+PASS `kind_fixed` and `{kind}` are refused in 0.10
+PASS a sound vault type (recipe) passes
+PASS a copy of `note` is flagged near-duplicate, as advice, not refused
+PASS all 22 contracts render as PKF Files records and read back ([])
+PASS rendering is deterministic
+
+== 3. Naming, collisions, frozen edits, retype, areas, reserved names
+PASS meetings are named `{start:date}-{title}`; a same-day clash gets -2: 2026-11-28-weekly-sync, 2026-12-05-weekly-sync, 2026-12-05-weekly-sync-2
+PASS a note named `agent` is allowed: types/ is folder-scoped and nothing is reserved
+PASS titles fold with the one §17 fold (files amendment F6): case lowered, any script kept, apostrophes dropped, single hyphens
+PASS journal entries are named by `{period}`; a second entry for one period is refused, never -2: 2026-11-28, 2026-W48, period-exists
+PASS ISO weeks across a year end (2026-W53 starts on 28 Dec 2026)
+PASS decision: `frozen: [## Decision]`, `frozen_from: accepted` flags a rewrite, allows a Log line, and allows edits while proposed
+PASS invoice: marking it paid or void is allowed; changing its total after issue is flagged
+PASS `unique: [number]` finds the duplicate and ignores drafts with no number
+PASS kind-scoped statuses: an area is active, paused or archived, never done
+PASS retype capture -> note keeps id, slug, unknown keys and links; drops the capture kind; status becomes the first note status; one move (captures/2026/bridges-hold.md -> notes/bridges-hold.md); dropped {'kind': 'text', 'status': 'inbox'}
+PASS retype into a type that requires a kind asks for one
+PASS correcting a source's kind (pdf -> paper) no longer moves it
+PASS the egress rule follows `projects` transitively: ['health', 'n1', 'physio', 't1', 't2']; a cycle terminates
+
+== 4. Amendments
+PASS L1: as first written, retype moved an issued invoice into `note`, escaping its lock; a retype from a frozen status is now a frozen edit (refused, kept, reported); a draft retypes freely
+PASS L3 repro: a laptop and a phone offline each create `2026-11-28` (each saw no entry for the day): with random ids that is two records with one name, `ambiguous` for every link to the day
+PASS L3: a `{period}` record gets a deterministic id from the claim pkf-period:<type>:<period> (pk_s67aib4ah6ikqxrtkgq2); both copies create one record, and replication merges their values
+
+ALL PASS

@@ -1,0 +1,194 @@
+review7 / carrier : D6 identity resolution and feature-log delivery
+
+STATUS
+  Prototype/model work is complete. Live iCloud Drive and Obsidian Sync behavior is still owner-test pending;
+  no real Obsidian vault or carrier account was used.
+
+BASELINE (0.11, copied unchanged)
+  Source: proto/review6/carrier/ -> proto/review7/carrier/v11/ (diff -qr exit 0).
+  Command: PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 -B test_carrier11.py
+  Result: 15 tests passed in 6.825 s. The suite passes while preserving its documented D6 residuals.
+  Focused reproduction: probes/baseline_probe.py; output: probes/baseline_probe.out.
+    * Four-scan false settle: the duplicate is held at first observation, then the original disappears before
+      the hold expires. The model marks the id settled; its saved id reference resolves to the Finder copy and
+      writes there. Reproduced: 1 misdirecting agent write; intended truth T1, landed truth T2.
+    * Hash-only path reuse: the remote device writes an identical-byte new Untitled.md. The old path reference
+      is accepted and edits the new note on A, B and C.
+    * Local absence: the model returns `missing` on A/B, `ok-unavailable` on C and `pending-unavailable` on
+      a fresh peer. Engine deletes and scan mutations are both zero. PKF 0.11 §28.3 nevertheless says the
+      carrier has removed the file “everywhere,” which one local scan cannot prove.
+    * Fresh-peer baseline scenario: the 0.11 simulation applies 60/60 row operations, with 103 duplicate
+      sightings skipped. This is model evidence, not a real-carrier measurement or proof of resolution replay.
+  Historical comparison from v11/RESULTS.txt and v11/raw_carrier11.txt:
+    * 300 adversarial histories with hold=4: 23 misdirects; 18 had observed duplicates settle inside the hold.
+    * hold=0: 5 misdirects, at +420 contested-id attention items.
+    * The saved results distinguish attention cost from safety; the hold is unsafe as an identity rule.
+
+REVISED MODEL
+  Files: carrier12.py, test_carrier12.py. Test log: probes/carrier12_test.out.
+  Command: PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 -B test_carrier12.py
+  Result: 15 tests passed. The model is deterministic, stdlib-only and explicitly abstract; it models no real
+  carrier API or service behavior.
+  Core behavior:
+    * Any observed duplicate immediately latches an id hold and emits feature-state evidence. Losing sight of
+      one path does not clear it. Scan counts change attention only.
+    * A resolution names source id, keeper, every observed path, and exact whole-file pre/post hashes and ids.
+      Header edits use the local checked-write precondition; host file instance stays local and is not a
+      portable resolution token. The log is intent, not a Markdown write.
+    * A peer applies resolution only after every named postimage matches and no unlisted path still carries
+      the source id. Header-first and log-first delivery both remain held until the evidence agrees. A changed
+      reused path remains pending. A late unlisted duplicate reopens the hold.
+    * Two different pending resolutions for one source id remain in a held resolution conflict, independent
+      of arrival order. This model has no causal comparison and does not choose a winner.
+    * Id-only references retain the meaning of the explicitly selected keeper. A saved reference known to
+      target a split path stays held for a reference-specific repair. Similarity and hidden versions are
+      repair evidence only.
+    * While a file is unavailable, its remembered id can hold a local action but is not a second observed
+      header and is never emitted as shared duplicate evidence. Its reference returns `pending-unavailable`
+      with no path. Once readable bytes are present and no header carries the old id, it is local `missing`,
+      not a tombstone and not a retarget.
+    * Carrier status is local: absent means `missing`; a placeholder is `unavailable`. Neither produces a
+      tombstone. Managed admission records an explicit id set; a managed tombstone requires explicit delete
+      of an id in that admitted set.
+    * Fresh-peer replay from a checkpoint waits through a gap, ignores torn segments without advancing its
+      cursor, skips duplicate operations, and applies a row and a resolution once. Restart/replay gives the
+      same state.
+  Seeded model batch: seeds 1..50 x six abstract labels (Syncthing, Dropbox, Obsidian Sync conflict-file,
+  Obsidian Sync merge, iCloud Drive, git) = 300 histories. These labels exercise shared identity logic only;
+  they do not simulate each transport. Counts from test output:
+    * 150 observed-duplicate histories held until checked resolution.
+    * 150 unobserved copy-delete histories followed the surviving header (the explicit observation-limited case).
+    * 0 silent retargets outside that case; 0 tombstones from absence; 0 scan mutations.
+  The model’s segment/checkpoint test also covers duplicated and torn operations, a late missing segment, a
+  checkpoint, a row target id, resolution intent, a fresh empty peer and a restart.
+
+SPEC / CORE TEXT PROPOSALS
+  PKF §12.1: Keep path-plus-read-revision operation-scoped. Saved references are id-based; path hints may be
+  evidence for explicit reference repair but never change durable identity.
+  PKF §12.3: Remove “settling for four scans” as an identity state. The first observed duplicate holds all
+  references immediately and keeps both files. That hold survives disappearance of one copy and ends only
+  after explicit resolution evidence matches. Keep the unobserved copy-delete identity carry as the stated
+  observation limit. Shrink E1–E8 to format facts. Similarity/hidden versions suggest repair only. A saved
+  reference known to target a split candidate remains held until that reference is explicitly repaired.
+  PKF §28.2: A `resolve` feature op has a stable uid and names the contested id, chosen keeper, complete
+  observed candidate set, and exact path/id/full-byte pre- and post-state fingerprints. A peer records intent
+  but never rewrites Markdown from that op. Gaps wait; duplicates are idempotent; forks remain evidence.
+  Distinct concurrent resolution intents without causal evidence remain held; a causally superseding op may
+  replace them only after naming the evidence it supersedes.
+  PKF §28.3: Say a scan proves local absence only. Remove “the carrier has already removed it everywhere.”
+  Keep missing and unavailable distinct; neither is a delete or tombstone. Log explicit delete intent only
+  when observed by the authorized host action.
+  PKF §§28.4–28.5: Managed mode requires an explicit admission decision with an approved id set/scope,
+  independent of header ids. A delete outside that admission creates no managed tombstone. Remove
+  stable-absence deletion. The first managed profile propagates deletes only on explicit delete.
+  PKF §28.7: Resolution names the siblings/candidates the person actually saw. An id-only reference follows
+  the explicitly selected keeper; a known reference to a split candidate holds for reference-specific repair.
+  A later unlisted duplicate reopens the hold.
+  PKF §28.8: A checkpoint includes unresolved identity holds, resolution intent/evidence, tombstones, row state
+  and coverage. Describe feature-log support on a carrier only after an empty peer rebuilds a verified
+  checkpoint plus retained segments and reproduces the row/resolution exactly once.
+  PKF §28.9: Keep `former` and late-edit recovery as managed-mode rules. They do not authorize carrier-mode
+  references to follow a path or settle an observed duplicate.
+  Core §4.4: Run each resolution header change through the checked plan/write route. The commit rechecks
+  target id, path, current contested state, exact source bytes and host instance when available. Store the
+  portable full-byte result evidence in the resolution op; instance evidence stays in the local receipt.
+  Core §4.7: Rebuild local `present`/`missing`/`unavailable` observations from the inventory. A remembered
+  placeholder id may block a local action but cannot supply a second observed header or shared contest
+  evidence. Persist hydrated duplicate holds before clearing them. Scan thresholds affect only queue attention;
+  absence, similarity and hidden versions do not establish global delete or identity.
+  Core §7: Replace four-scan identity settling with immediate hold; describe carrier-mode logs as carrying
+  rows and feature evidence only. Explicitly separate managed admission and explicit deletion. State the
+  empty-peer rebuild condition for any feature-log delivery promise.
+  Core Appendix C: Add resolution evidence fields and exactly-once/restart requirements; invalid/torn segments
+  do not advance counters, and an out-of-order operation waits for the missing range. Checkpoint coverage must
+  include held identity state and pending resolution evidence.
+
+OWNER TESTS
+  The single-Mac iCloud Drive subset ran on 2026-11-29 with the dedicated synthetic vault and is recorded
+  under `proto/review7/carrier/icloud/evidence/`. It covers the uploaded fixture, a dataless placeholder,
+  checked duplicate resolution, path reuse, and fresh-peer row/resolution replay. Second-device steps remain
+  unrun; see `proto/review7/carrier/icloud/phone_icloud12.md`. The broader `OWNER_TESTS.md` checklist still
+  covers iCloud Drive and Obsidian Sync. The saved split-path reference is staged while its id is unique,
+  before the duplicate scan. Reuse W2’s phone write-owner fixture rather than duplicating it:
+  `proto/review7/bridge/probe/phone-script.md`.
+
+OPEN LIMITS
+  * The single-Mac placeholder and carrier-log path were measured on the owner's test folder. Offline phone
+    races, first-id assignment on two devices, Obsidian Sync, hidden versions, and an actual plugin/engine
+    database rebuild remain unrun; these results alone do not establish broad carrier support.
+  * After different readable bytes replaced the placeholder, `IdentityPeer.resolve(old_id)` returned local
+    `missing`, which is the intended result under PKF §§12.3 and 28.3. The harness also recorded
+    `held-identity-changed` in a stricter, harness-only guard; that status is not a PKF contract or a carrier12
+    result and must not be used to claim a tombstone or hold after hydration.
+  * An exact byte-for-byte reuse with the same id is observationally indistinguishable from an unobserved copy
+    carrying that id. Preserve this as an explicit format limit; do not infer more than the bytes show.
+  * If a later edit replaces the exact postimage before a peer observes it, that peer stays held and needs an
+    explicit repair. Safety is preserved; the model does not claim zero-friction recovery.
+  * The replay model uses canonical sorted JSON plus SHA-256 for its own test wire; it is not a conformance
+    implementation of Core Appendix C's RFC 8785 encoder. It has no causal ordering model for competing
+    non-identical resolutions, so it conservatively holds both.
+
+COMMANDS / EVIDENCE PATHS
+  Baseline tests: `cd proto/review7/carrier/v11 && PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 -B test_carrier11.py`
+  Baseline test output: `probes/v11_test_baseline.out`
+  Baseline probes: `probes/baseline_probe.py`, output `probes/baseline_probe.out`
+  Saved historical numbers: `v11/RESULTS.txt`, `v11/raw_carrier11.txt`
+  Revised tests: `PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 -B test_carrier12.py`
+  Revised output: `probes/carrier12_test.out`
+  Baseline copy check: `diff -qr proto/review6/carrier proto/review7/carrier/v11` (exit 0)
+
+No spec/core files, git state, project CLI, personal vault, external service, or live Obsidian data were
+changed. The owner-authorized synthetic iCloud test folder is the only live carrier path touched.
+
+LIVE SINGLE-MAC ICLOUD RUN (2026-11-29)
+  Command run by claude:
+    `PYTHONDONTWRITEBYTECODE=1 python3 -B proto/review7/carrier/icloud/run_icloud12.py --step all --attempt 1`
+  Result: exit 0; fixture, placeholder, replace-placeholder, duplicate-resolution, path-reuse, feature-log,
+  and replay-faults all recorded `passed`. Full stdout is in RUN/logs/icloud-attempt1.out. Per-step raw JSON:
+  `icloud/evidence/fixture-attempt-01.json`, `placeholder-attempt-01.json`,
+  `replace-placeholder-attempt-01.json`, `duplicate-resolution-attempt-01.json`,
+  `path-reuse-attempt-01.json`, `feature-log-attempt-01.json`, `replay-faults-attempt-01.json`.
+
+  A — Placeholder and changed bytes. All three fixture files reported `IsUploaded=true` before eviction.
+  `NSFileManager.evictUbiquitousItemAtURL` returned success for `vault/Record.md`; its lstat flags were
+  `0x40000060`, `SF_DATALESS=true`, blocks `0`, size `149`, and NSURL download status was not downloaded.
+  The real scanner ran in a child with materialization policy OFF, used lstat only for that path, reported
+  `unavailable`, and recorded no open, no materialized path, equal before/after signatures and known SHA-256s,
+  and zero model scan mutations. The last hydrated full-byte hash was
+  `c23780a6dbe14a264a65a6296302bcc57cbd64e2aaa958a94903c0e0083edb5b`.
+  In the separate replacement step the old bytes were moved to `_removed/` and the new file hash was
+  `b198c7ad4527430bede8b7db58d8a55c81d02b2f14c635b1707770f779da3a24`, with ID
+  `pk_icloud12_replacement_c`. The saved ID `pk_icloud12_placeholder_a` resolved as local
+  `("missing", None)` in carrier12, as intended after readable bytes with a different ID were observed. The
+  harness separately recorded `("held-identity-changed", None)` in a stricter, harness-only guard; that is
+  not the format result and does not represent a tombstone or retarget.
+
+  B — Duplicate and resolution. `Record.md` was moved into `_removed/`, then Foundation
+  `NSFileManager.copyItemAtURL` copied `Record copy.md` to it with no intervening scanner pass. The next
+  scan observed both files carrying `pk_icloud12_duplicate_b` and held the id. Checked split preimage SHA-256
+  was `9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386`; split postimage SHA-256 was
+  `272a24f56ad5b88b6a1726d4ed95fad07c31095c7df37a019ac85335532a9d34`. Resolution
+  `b84a66c06984d8ef5aa6dd6d34064dd2` kept `Record.md`. Log-first stayed `held-resolving` until the
+  postimage scan; header-first stayed `held-contested` until intent arrived. Afterwards the id-only
+  reference resolved to `Record.md`; the saved `Record copy.md` reference stayed
+  `held-reference-repair`. A separate synthetic iCloud sub-vault reused `Record copy.md` with different
+  bytes/hash `151bb7dd7ff27d1e81bc69e6220dcfc1b3ce353a1242e184d7080dee80a9654d`; the resolution remained
+  pending.
+
+  C — Carrier log and fresh peer. The carrier stored contest seq 1, row seq 2, resolution seq 3, and a
+  checkpoint at coverage 1 under `vault/plainkeep/log/icloud12-device/`. All four paths reported
+  `IsUploaded=true`; all were evicted and reported `NotDownloaded` before download. The fresh in-memory
+  carrier12 peer began with zero files, index entries, references, table rows, pending/applied resolutions,
+  cursor, conflicts, and applied operation UIDs (carrier12 has no disk database/cache). It downloaded the
+  server copies and matched hashes: contest `a0ff36c1f3b5771be03ec853718817ccd915839cfdd7be4b17a4ff4c5450edb9`,
+  row `3a8dbdebb98826b165243d787583f8a20d1defb9761ac3ae8eba6f66c6f61883`, resolution
+  `85c4576a4312d63549f038f8b4ad8d1b8eabbdbbe5b954d6c9ad2cca74d27dd1`, checkpoint
+  `710803261fe0fa6630cf5577e36e5eec968dc85a67ec7b93b1800b62f54916b2`.
+  Rebuild ended at cursor 3 with one row effect, one resolution effect, one applied resolution, the keeper
+  reference resolved, and the split-path reference held. The replay fault matrix on local copies passed:
+  duplicate row/resolution effects stayed at one each; torn `.part` and bad checksum were rejected without
+  advancing cursor 1; seq 3 waited at the gap until seq 2 arrived; restart at checkpoint coverage 2 replayed
+  row and resolution once (the resolution remained pending until postimages are scanned).
+
+  D — `phone_icloud12.md` is still **UNRUN** for offline phone edits/renames, competing first-ID assignment,
+  and Obsidian Sync. No second device or Obsidian Sync was used.

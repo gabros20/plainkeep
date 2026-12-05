@@ -1,0 +1,564 @@
+{
+  "format": "pkf-0.12 property vectors",
+  "version": 1,
+  "hash_terms": {
+    "semantic_content_hash": "meaning of parsed content",
+    "byte_precondition": "exact input bytes plus host instance evidence when available"
+  },
+  "cases": [
+    {
+      "id": "format-only-a",
+      "input": {
+        "text": "---\namount: 12.50 # retained by the reader\n---\n\nBody.\n\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [],
+      "canonical_json": "{\"amount\":12.5}",
+      "normalized_body": "Body.\n",
+      "semantic_content_hash": "187c0d045deafd60acf0e814f960b2bf7db9d7ddbd152ca5bd9e10cc83c24ca0",
+      "byte_precondition": {
+        "byte_hash": "d92b7096202a0143e217845ec8fb4fcc83f3fea4d2d547ac6c6b0dc72864eada"
+      },
+      "path": "notes/Amount.md",
+      "semantic_revision": "b9a7be64beec3af4e4875dd94efa63450951e13e210b1e8eb62636baa016bca3"
+    },
+    {
+      "id": "format-only-b",
+      "input": {
+        "text": "---\r\namount: 12.5\r\n---\r\nBody.\r\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [],
+      "canonical_json": "{\"amount\":12.5}",
+      "normalized_body": "Body.\n",
+      "semantic_content_hash": "187c0d045deafd60acf0e814f960b2bf7db9d7ddbd152ca5bd9e10cc83c24ca0",
+      "byte_precondition": {
+        "byte_hash": "a2a67835fb8cd74d3b86cd1a1d84d859073bed381173eed8a658eb536e59bebe"
+      },
+      "path": "notes/Amount.md",
+      "semantic_revision": "b9a7be64beec3af4e4875dd94efa63450951e13e210b1e8eb62636baa016bca3"
+    },
+    {
+      "id": "meaning-change",
+      "input": {
+        "text": "---\namount: 12.51\n---\nBody.\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [],
+      "canonical_json": "{\"amount\":12.51}",
+      "normalized_body": "Body.\n",
+      "semantic_content_hash": "bbe499c5374c485f1f311bfe7915f73d7099116f06a18d50bb4f751b6ea411dc",
+      "byte_precondition": {
+        "byte_hash": "7acaf7f2bf3ae8279bf3cb230fcd8eb676802b142179f0f58db5a57a34d86103"
+      }
+    },
+    {
+      "id": "equivalent-decimal-a",
+      "input": {
+        "text": "---\nn: 12.50\n---\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [],
+      "canonical_json": "{\"n\":12.5}",
+      "normalized_body": "",
+      "semantic_content_hash": "7acb4abb766bd9d88f763a18b74e88b4b50ade8f7c111f974a08f88d1cf3e56d",
+      "byte_precondition": {
+        "byte_hash": "d36972bc7148a084d49be9ff39419fc90f921969db329a38023ab3a89a196578"
+      }
+    },
+    {
+      "id": "equivalent-decimal-b",
+      "input": {
+        "text": "---\nn: 12.5\n---\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [],
+      "canonical_json": "{\"n\":12.5}",
+      "normalized_body": "",
+      "semantic_content_hash": "7acb4abb766bd9d88f763a18b74e88b4b50ade8f7c111f974a08f88d1cf3e56d",
+      "byte_precondition": {
+        "byte_hash": "fd4fb4d234c6fed669bead8211518127978bdc3d02a7e858a9562927cfdb2a0e"
+      }
+    },
+    {
+      "id": "exact-decimal-long-a",
+      "input": {
+        "text": "---\nn: 123456789012345678901234567890\n---\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [
+        [
+          "number-not-portable",
+          "n"
+        ]
+      ],
+      "canonical_json": "{\"n\":1.2345678901234567890123456789e+29}",
+      "normalized_body": "",
+      "semantic_content_hash": "15e1629a0ff23d9410eec86b5b491456f622fa1b8b8fa90bfd998e7312aa4daa",
+      "byte_precondition": {
+        "byte_hash": "cc7f5501c71b9316821832c5b9c1305f64864f6f594f5f5689a8d8e6a3ae2f19"
+      }
+    },
+    {
+      "id": "exact-decimal-long-b",
+      "input": {
+        "text": "---\nn: 123456789012345678901234567891\n---\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [
+        [
+          "number-not-portable",
+          "n"
+        ]
+      ],
+      "canonical_json": "{\"n\":1.23456789012345678901234567891e+29}",
+      "normalized_body": "",
+      "semantic_content_hash": "221b75913b3b26f87d2bdb1e711d13d173295504dcd302663e3e5ffd772f4788",
+      "byte_precondition": {
+        "byte_hash": "e85fd75f3d67a3322e7f9d27b0aed59f106ce31eb66a5d3bc47641512c58e2a8"
+      }
+    },
+    {
+      "id": "exact-exponent-positive-outside-decimal-range",
+      "input": {
+        "text": "---\nn: 1e100000000000000000000\n---\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [
+        [
+          "number-not-portable",
+          "n"
+        ]
+      ],
+      "canonical_json": "{\"n\":1e+100000000000000000000}",
+      "normalized_body": "",
+      "semantic_content_hash": "fd053e747764a0f9cddadefd1f601a4b7de9d6ad9a7faf6cd8d135dd79d346cd",
+      "byte_precondition": {
+        "byte_hash": "9d0635f82fb97857fecf228d820ebe8aa0f5f9717bf84dc40f22b257f8d6e143"
+      }
+    },
+    {
+      "id": "exact-exponent-negative-outside-decimal-range",
+      "input": {
+        "text": "---\nn: 1e-100000000000000000000\n---\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [
+        [
+          "number-not-portable",
+          "n"
+        ]
+      ],
+      "canonical_json": "{\"n\":1e-100000000000000000000}",
+      "normalized_body": "",
+      "semantic_content_hash": "8b131d742d558a6b81f75f4f51863998692c3004fdd8afaa97f34a3b740a0c7e",
+      "byte_precondition": {
+        "byte_hash": "9c9486357550922cb56df868ac9c10155200f57da7ae0b96aae11a804de208e3"
+      }
+    },
+    {
+      "id": "number-prefix-and-exponent-boundaries",
+      "input": {
+        "text": "---\nn: [-0.00, 017, 0x1F, 0o17, 1e-6, 1e-7, 1e20, 1e21]\n---\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [
+        [
+          "number-not-portable",
+          "n"
+        ]
+      ],
+      "canonical_json": "{\"n\":[0,17,31,15,0.000001,1e-7,100000000000000000000,1e+21]}",
+      "normalized_body": "",
+      "semantic_content_hash": "cb11739bf9c206be5e3e0c21cf6e70e5abd4cca46ed595a272ca5b36c3287999",
+      "byte_precondition": {
+        "byte_hash": "d40fb07b78321792ab05dbc23ee6c676ce275bd1d0c5da9e8e0074361455211d"
+      }
+    },
+    {
+      "id": "signed-prefixed-integers-remain-text",
+      "input": {
+        "text": "---\nn: [-0x1F, +0o17]\n---\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [],
+      "canonical_json": "{\"n\":[\"-0x1F\",\"+0o17\"]}",
+      "normalized_body": "",
+      "semantic_content_hash": "f8790c2193828a05b3cbd4926246f4ee0fc06c49778911104cbb88fe9022b49b",
+      "byte_precondition": {
+        "byte_hash": "e7958a0ea42bdf060e592033982761b6520ac51a8fef195076c5acd87850e89c"
+      }
+    },
+    {
+      "id": "utf16-key-order",
+      "input": {
+        "text": "---\n🎉: 2\n！: 1\n---\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [],
+      "canonical_json": "{\"🎉\":2,\"！\":1}",
+      "normalized_body": "",
+      "semantic_content_hash": "7b3353684fb49d3ee2190b2bf3156145eb1e729b2e182a8e2dd0be4d3616c081",
+      "byte_precondition": {
+        "byte_hash": "5adbd6d9bebdb046adcefaf5b8ad82809cc2a2422cc2b85af513799e1b401dbe"
+      }
+    },
+    {
+      "id": "key-numeric-projection",
+      "input": {
+        "text": "---\n1: integer\n1.20: decimal\ntrue: bool\nnull: nil\n---\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [
+        [
+          "key-not-text",
+          "1"
+        ],
+        [
+          "key-not-text",
+          "1.20"
+        ],
+        [
+          "key-not-text",
+          "true"
+        ],
+        [
+          "key-not-text",
+          "null"
+        ]
+      ],
+      "canonical_json": "{\"\":\"nil\",\"1\":\"integer\",\"1.2\":\"decimal\",\"true\":\"bool\"}",
+      "normalized_body": "",
+      "semantic_content_hash": "0b3513fd8a58ae70df4f59fa9eb2b3ddbae9c546bb25c5df43ff93cc8aa530ed",
+      "byte_precondition": {
+        "byte_hash": "66630fac533a8c135da2838a317a5cbe946cea60e60d7817f151ceae1f1e4b91"
+      }
+    },
+    {
+      "id": "key-numeric-projected-duplicate",
+      "input": {
+        "text": "---\n1: first\n1.0: second\n---\n"
+      },
+      "branch": "raw-bytes",
+      "diagnostics": [
+        [
+          "key-not-text",
+          "1"
+        ],
+        [
+          "key-not-text",
+          "1.0"
+        ],
+        [
+          "duplicate-key",
+          "1"
+        ]
+      ],
+      "canonical_json": null,
+      "normalized_body": null,
+      "semantic_content_hash": "c26b64755af178d14b868787b7582dc97249da228bac1cf73d5118b966d0cd71",
+      "byte_precondition": {
+        "byte_hash": "c26b64755af178d14b868787b7582dc97249da228bac1cf73d5118b966d0cd71"
+      }
+    },
+    {
+      "id": "body-normalization",
+      "input": {
+        "text": "---\nx: true\n---\r\n \t\r\n\r\nAlpha\rBeta\r\n\t \r\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [],
+      "canonical_json": "{\"x\":true}",
+      "normalized_body": "Alpha\nBeta\n",
+      "semantic_content_hash": "c533fba057ebcc6b6d2913a239ed7b4cf8f54a6d990b2b28bdcf307f9504c2c6",
+      "byte_precondition": {
+        "byte_hash": "ea77ff08f68f07c566f0c2bd7d2677e448bd35f237ff386ffba146963e31e991"
+      }
+    },
+    {
+      "id": "no-header-body-branch",
+      "input": {
+        "text": "\r\n  body\r\n\t\r\n"
+      },
+      "branch": "no-header",
+      "diagnostics": [],
+      "canonical_json": "{}",
+      "normalized_body": "  body\n",
+      "semantic_content_hash": "4c19964642722a996da6dbec07c2ec39669c8a0ea9405126ad5aa5c3b42e8ebd",
+      "byte_precondition": {
+        "byte_hash": "d248bc671d642cfebc61603af2a0c4bf99ce9b9247df8c049a9084b36eeb8a76"
+      }
+    },
+    {
+      "id": "unsupported-tag-vs-text",
+      "input": {
+        "text": "---\nv: !!str x # final comment\n---\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [
+        [
+          "unsupported-value",
+          "v"
+        ]
+      ],
+      "canonical_json": "{\"v\":{\"$unsupported\":\"!!str x\"}}",
+      "normalized_body": "",
+      "semantic_content_hash": "b42ae7019d16f0ccbe06867659585b7aed1db52a60c57db9b2198d9885e84de2",
+      "byte_precondition": {
+        "byte_hash": "05d8ccbd25338ef07e89581b9bca2e02677847b4f63d02d9e434e7af4d461ccb"
+      }
+    },
+    {
+      "id": "supported-text-vs-tag",
+      "input": {
+        "text": "---\nv: '!!str x'\n---\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [],
+      "canonical_json": "{\"v\":\"!!str x\"}",
+      "normalized_body": "",
+      "semantic_content_hash": "ced3b7f8ed798d8dd1209832092b5eb26f5cb8d944815e69edd3d3c56685babe",
+      "byte_precondition": {
+        "byte_hash": "d1bf45d6dbd5b43deded34b55da3f8c5bbb7e8edc72d402769277a673e710aa2"
+      }
+    },
+    {
+      "id": "unsupported-block-item-source",
+      "input": {
+        "text": "---\nitems:\n  - !!str foo # final comment\n---\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [
+        [
+          "unsupported-value",
+          "items"
+        ]
+      ],
+      "canonical_json": "{\"items\":[{\"$unsupported\":\"!!str foo\"}]}",
+      "normalized_body": "",
+      "semantic_content_hash": "bc6df34d0bfbac50a590a87728beb3ec9b9fcabaeb5e7c25869f3bb689fe8df3",
+      "byte_precondition": {
+        "byte_hash": "8204af5aa006f9ee1226eb384893b6bf1301cf48a6aa9c0f56ffe24c4639ed5e"
+      }
+    },
+    {
+      "id": "unsupported-block-source-comments",
+      "input": {
+        "text": "---\nx:\n  map:\n    inner: !tag value\n    # internal comment\n    other: 1 # final comment\n---\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [
+        [
+          "unsupported-value",
+          "x"
+        ]
+      ],
+      "canonical_json": "{\"x\":{\"$unsupported\":\"map:\\n    inner: !tag value\\n    # internal comment\\n    other: 1\"}}",
+      "normalized_body": "",
+      "semantic_content_hash": "f8795e4622261ec4eec5a4bae9cc1cee6c02e7afcfce2c0a4ad76919043031b7",
+      "byte_precondition": {
+        "byte_hash": "b14e5341893d6019e6fe49693c6119f6f6e5027c7ecc440b513fe8baad136cb8"
+      }
+    },
+    {
+      "id": "unsupported-multiline-flow-source",
+      "input": {
+        "text": "---\nitems: [a,\n  [b, c]]\n---\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [
+        [
+          "unsupported-value",
+          "items"
+        ]
+      ],
+      "canonical_json": "{\"items\":{\"$unsupported\":\"[a,\\n  [b, c]]\"}}",
+      "normalized_body": "",
+      "semantic_content_hash": "cefe745ea4a2fd6b5415bed03da1deee0012f20e9c495ca5ae454749552e863f",
+      "byte_precondition": {
+        "byte_hash": "3220c4093e7c41b9251c0f0af63082eefa16c50184a98e6ebd6b48df4d9de7a9"
+      }
+    },
+    {
+      "id": "unsupported-multiline-flow-comment-source",
+      "input": {
+        "text": "---\nitems: [a, # internal flow comment\n  [b, c]] # final comment\n---\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [
+        [
+          "unsupported-value",
+          "items"
+        ]
+      ],
+      "canonical_json": "{\"items\":{\"$unsupported\":\"[a, # internal flow comment\\n  [b, c]]\"}}",
+      "normalized_body": "",
+      "semantic_content_hash": "4e17fc3acd423650dbc5db5a0bd9bc273a962d991db82f26b6d8d2ffbf4554c3",
+      "byte_precondition": {
+        "byte_hash": "d73a8153923cc62531cfdc7d561362893420ada6433d64f12d7adf49a4ba1e5a"
+      }
+    },
+    {
+      "id": "duplicate-key-raw-a",
+      "input": {
+        "text": "---\nx: 1\nx: 2\n---\nBody\n"
+      },
+      "branch": "raw-bytes",
+      "diagnostics": [
+        [
+          "duplicate-key",
+          "x"
+        ]
+      ],
+      "canonical_json": null,
+      "normalized_body": null,
+      "semantic_content_hash": "e6f7fc5e8c8da7016ecea6a923898f71fbc80cd5fc93fafb74e0d9bd6086e3bc",
+      "byte_precondition": {
+        "byte_hash": "e6f7fc5e8c8da7016ecea6a923898f71fbc80cd5fc93fafb74e0d9bd6086e3bc"
+      },
+      "path": "notes/Duplicate.md",
+      "semantic_revision": "6c9c98510f0101ca51343e003173a2d8a2456b5e712a3b096ff40e7cbdf37b6a"
+    },
+    {
+      "id": "duplicate-key-raw-b",
+      "input": {
+        "text": "---\nx: 1\nx: 3\n---\nBody\n"
+      },
+      "branch": "raw-bytes",
+      "diagnostics": [
+        [
+          "duplicate-key",
+          "x"
+        ]
+      ],
+      "canonical_json": null,
+      "normalized_body": null,
+      "semantic_content_hash": "004dd9f9cba0aa0956fde8c1665a82de41ab0a5b999ed98bac2713a2d13b9f7d",
+      "byte_precondition": {
+        "byte_hash": "004dd9f9cba0aa0956fde8c1665a82de41ab0a5b999ed98bac2713a2d13b9f7d"
+      },
+      "path": "notes/Duplicate.md",
+      "semantic_revision": "04162216c791d1e249657bb5fa0be542c3add22504af7f99417ddb3c904df70f"
+    },
+    {
+      "id": "malformed-yaml-raw",
+      "input": {
+        "text": "---\n- a\n---\nbody\n"
+      },
+      "branch": "raw-bytes",
+      "diagnostics": [
+        [
+          "invalid-header",
+          "not-a-key-line"
+        ]
+      ],
+      "canonical_json": null,
+      "normalized_body": null,
+      "semantic_content_hash": "f22e72ec259e33e5d0162fc35550dd2ca476932a1068bd9210c514d2b8a3a3fc",
+      "byte_precondition": {
+        "byte_hash": "f22e72ec259e33e5d0162fc35550dd2ca476932a1068bd9210c514d2b8a3a3fc"
+      }
+    },
+    {
+      "id": "invalid-unicode-scalar-raw",
+      "input": {
+        "text": "---\nv: \"\\uD800\"\n---\n"
+      },
+      "branch": "raw-bytes",
+      "diagnostics": [
+        [
+          "invalid-header",
+          "invalid-unicode-scalar"
+        ]
+      ],
+      "canonical_json": null,
+      "normalized_body": null,
+      "semantic_content_hash": "e1866ec90219ca2a42bfaf8f240629cac3a75e7f59279241391f82793abbcbfb",
+      "byte_precondition": {
+        "byte_hash": "e1866ec90219ca2a42bfaf8f240629cac3a75e7f59279241391f82793abbcbfb"
+      }
+    },
+    {
+      "id": "invalid-utf8-raw",
+      "input": {
+        "base64": "/wA="
+      },
+      "branch": "raw-bytes",
+      "diagnostics": [],
+      "canonical_json": null,
+      "normalized_body": null,
+      "semantic_content_hash": "ea5dbf9596d187e9500f23e9a680109475341cf4e81f7e043f7d97152c10772f",
+      "byte_precondition": {
+        "byte_hash": "ea5dbf9596d187e9500f23e9a680109475341cf4e81f7e043f7d97152c10772f"
+      },
+      "file_error": "invalid-utf8"
+    },
+    {
+      "id": "path-nfc-composed",
+      "input": {
+        "text": "---\nx: 1\n---\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [],
+      "canonical_json": "{\"x\":1}",
+      "normalized_body": "",
+      "semantic_content_hash": "bb157861a164e35cdde9d726b0af9ce2765a8f530c35d9e45732b94ee65e9557",
+      "byte_precondition": {
+        "byte_hash": "2764c8e2f7a174ea45292ed728784e44acc28f74dae11c503ad285567f4b87db"
+      },
+      "path": "notes/Å.md",
+      "semantic_revision": "5743c59cd56370e8f7708dc737d00a81013baaec1ee687999e5b960b75d17d04"
+    },
+    {
+      "id": "path-nfc-decomposed",
+      "input": {
+        "text": "---\nx: 1\n---\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [],
+      "canonical_json": "{\"x\":1}",
+      "normalized_body": "",
+      "semantic_content_hash": "bb157861a164e35cdde9d726b0af9ce2765a8f530c35d9e45732b94ee65e9557",
+      "byte_precondition": {
+        "byte_hash": "2764c8e2f7a174ea45292ed728784e44acc28f74dae11c503ad285567f4b87db"
+      },
+      "path": "notes/Å.md",
+      "semantic_revision": "5743c59cd56370e8f7708dc737d00a81013baaec1ee687999e5b960b75d17d04"
+    },
+    {
+      "id": "path-different",
+      "input": {
+        "text": "---\nx: 1\n---\n"
+      },
+      "branch": "readable-header",
+      "diagnostics": [],
+      "canonical_json": "{\"x\":1}",
+      "normalized_body": "",
+      "semantic_content_hash": "bb157861a164e35cdde9d726b0af9ce2765a8f530c35d9e45732b94ee65e9557",
+      "byte_precondition": {
+        "byte_hash": "2764c8e2f7a174ea45292ed728784e44acc28f74dae11c503ad285567f4b87db"
+      },
+      "path": "notes/B.md",
+      "semantic_revision": "12e8ff37f04cb0a500ff13c5a7ad9af9d3c4bd2d3a2d9324e1137767e73c188a"
+    }
+  ],
+  "writes": [
+    {
+      "id": "edit-preserves-untouched-bytes",
+      "input": {
+        "text": "---\r\n# keep\r\nchanged: 1\r\nuntouched: \"yes\" # untouched\r\n---\r\n\r\nBody.\r\n"
+      },
+      "set": {
+        "changed": 2
+      },
+      "expected_text": "---\r\n# keep\r\nchanged: 2\r\nuntouched: \"yes\" # untouched\r\n---\r\n\r\nBody.\r\n",
+      "expected_written_byte_hash": "63e86f39c067e1a8fa8f81e6ecc8d6e108d2502bde746ace697af3f0c298d57a",
+      "expected_written_semantic_content_hash": "3b3bc98d96f9b209c5ccbfeb96421dd69a399ea9a5a0b96df3dd5f04e797dc8d",
+      "untouched_byte_slices": [
+        "# keep\r\n",
+        "untouched: \"yes\" # untouched\r\n",
+        "---\r\n\r\nBody.\r\n"
+      ]
+    }
+  ]
+}

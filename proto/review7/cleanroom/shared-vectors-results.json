@@ -1,0 +1,167 @@
+{
+  "vector_path": "/Users/tamas/Documents/Personal/Projects/plainkeep/proto/review7/props/vectors.json",
+  "hash_cases_total": 30,
+  "hash_cases_passed": 30,
+  "write_cases_total": 1,
+  "write_cases_passed": 1,
+  "total": 31,
+  "passed": 31,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "format-only-a",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "format-only-b",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "meaning-change",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "equivalent-decimal-a",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "equivalent-decimal-b",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "exact-decimal-long-a",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "exact-decimal-long-b",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "exact-exponent-positive-outside-decimal-range",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "exact-exponent-negative-outside-decimal-range",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "number-prefix-and-exponent-boundaries",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "signed-prefixed-integers-remain-text",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "utf16-key-order",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "key-numeric-projection",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "key-numeric-projected-duplicate",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "body-normalization",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "no-header-body-branch",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "unsupported-tag-vs-text",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "supported-text-vs-tag",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "unsupported-block-item-source",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "unsupported-block-source-comments",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "unsupported-multiline-flow-source",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "unsupported-multiline-flow-comment-source",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "duplicate-key-raw-a",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "duplicate-key-raw-b",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "malformed-yaml-raw",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "invalid-unicode-scalar-raw",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "invalid-utf8-raw",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "path-nfc-composed",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "path-nfc-decomposed",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "path-different",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "edit-preserves-untouched-bytes",
+      "pass": true,
+      "mismatches": []
+    }
+  ]
+}

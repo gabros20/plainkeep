@@ -1,0 +1,9 @@
+{
+  "id": "pk-probe",
+  "name": "PK Probe",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Test-only: exposes the obsidian module (parseYaml, stringifyYaml, getFrontMatterInfo) to the CDP harness.",
+  "author": "plainkeep prototype",
+  "isDesktopOnly": true
+}

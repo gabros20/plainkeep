@@ -1,0 +1,805 @@
+{
+  "NSURL_resource_keys": {
+    "Record copy.md": {
+      "NSURL_resource_keys": {
+        "conflicts": false,
+        "dl_status": "NSURLUbiquitousItemDownloadingStatusCurrent",
+        "downloading": false,
+        "excluded": false,
+        "file_id": 517632417,
+        "file_res_id": "b'\\xa1q\\xda\\x1e\\x00\\x00\\x00\\x00gEd\\x00\\x",
+        "ubiq": true,
+        "upload_err": null,
+        "uploaded": true,
+        "uploading": false
+      },
+      "lstat": {
+        "blocks": 8,
+        "ctime_ns": 1795985928969597061,
+        "dataless": false,
+        "dev": 16777232,
+        "flags": "0x40",
+        "ino": 517632417,
+        "mtime_ns": 1795985924996515957,
+        "nlink": 1,
+        "size": 143
+      },
+      "sha256_full_bytes": "151bb7dd7ff27d1e81bc69e6220dcfc1b3ce353a1242e184d7080dee80a9654d",
+      "sha256_observed_now": true,
+      "sha256_source": "current-full-read",
+      "state": "present"
+    },
+    "Record.md": {
+      "NSURL_resource_keys": {
+        "conflicts": false,
+        "dl_status": "NSURLUbiquitousItemDownloadingStatusCurrent",
+        "downloading": false,
+        "excluded": false,
+        "file_id": 517632379,
+        "file_res_id": "b'{q\\xda\\x1e\\x00\\x00\\x00\\x00gEd\\x00\\x00\\",
+        "ubiq": true,
+        "upload_err": null,
+        "uploaded": true,
+        "uploading": false
+      },
+      "lstat": {
+        "blocks": 8,
+        "ctime_ns": 1795985924518707506,
+        "dataless": false,
+        "dev": 16777232,
+        "flags": "0x40",
+        "ino": 517632379,
+        "mtime_ns": 1795985920659514365,
+        "nlink": 1,
+        "size": 142
+      },
+      "sha256_full_bytes": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+      "sha256_observed_now": true,
+      "sha256_source": "current-full-read",
+      "state": "present"
+    }
+  },
+  "after_reuse_scan": {
+    "bytes_read": 285,
+    "errors": [],
+    "lstat_only_for_dataless": true,
+    "materialization_policy": "IOPOL_TYPE_VFS_MATERIALIZE_DATALESS_FILES=OFF",
+    "materialized_paths": [],
+    "open_count": 2,
+    "rows": {
+      "Record copy.md": {
+        "body": "\n# Reused path\n\nDifferent bytes deliberately reuse the split path.\n",
+        "bytes_read": 143,
+        "dataless_after": false,
+        "header_sha256": "99713be3a2001368360c6c3a05aaf62742a7045a684b1df27bbcdfe9b8179789",
+        "id": "pk_icloud12_reused_e",
+        "lstat": {
+          "blocks": 8,
+          "ctime_ns": 1795985928969597061,
+          "dataless": false,
+          "dev": 16777232,
+          "flags": "0x40",
+          "ino": 517632417,
+          "mtime_ns": 1795985924996515957,
+          "nlink": 1,
+          "size": 143
+        },
+        "open_attempted": true,
+        "sha256_full_bytes": "151bb7dd7ff27d1e81bc69e6220dcfc1b3ce353a1242e184d7080dee80a9654d",
+        "state": "present"
+      },
+      "Record.md": {
+        "body": "\n# Duplicate candidate\n\nSynthetic duplicate candidate.\n",
+        "bytes_read": 142,
+        "dataless_after": false,
+        "header_sha256": "a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c",
+        "id": "pk_icloud12_duplicate_b",
+        "lstat": {
+          "blocks": 8,
+          "ctime_ns": 1795985924518707506,
+          "dataless": false,
+          "dev": 16777232,
+          "flags": "0x40",
+          "ino": 517632379,
+          "mtime_ns": 1795985920659514365,
+          "nlink": 1,
+          "size": 142
+        },
+        "open_attempted": true,
+        "sha256_full_bytes": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+        "state": "present"
+      }
+    },
+    "scanner": "icloud12-real-disk-scanner/1"
+  },
+  "attempt": 1,
+  "duplicate_scan": {
+    "bytes_read": 284,
+    "errors": [],
+    "lstat_only_for_dataless": true,
+    "materialization_policy": "IOPOL_TYPE_VFS_MATERIALIZE_DATALESS_FILES=OFF",
+    "materialized_paths": [],
+    "open_count": 2,
+    "rows": {
+      "Record copy.md": {
+        "body": "\n# Duplicate candidate\n\nSynthetic duplicate candidate.\n",
+        "bytes_read": 142,
+        "dataless_after": false,
+        "header_sha256": "a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c",
+        "id": "pk_icloud12_duplicate_b",
+        "lstat": {
+          "blocks": 8,
+          "ctime_ns": 1795985924514003084,
+          "dataless": false,
+          "dev": 16777232,
+          "flags": "0x40",
+          "ino": 517632380,
+          "mtime_ns": 1795985920659802535,
+          "nlink": 1,
+          "size": 142
+        },
+        "open_attempted": true,
+        "sha256_full_bytes": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+        "state": "present"
+      },
+      "Record.md": {
+        "body": "\n# Duplicate candidate\n\nSynthetic duplicate candidate.\n",
+        "bytes_read": 142,
+        "dataless_after": false,
+        "header_sha256": "a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c",
+        "id": "pk_icloud12_duplicate_b",
+        "lstat": {
+          "blocks": 8,
+          "ctime_ns": 1795985924518707506,
+          "dataless": false,
+          "dev": 16777232,
+          "flags": "0x40",
+          "ino": 517632379,
+          "mtime_ns": 1795985920659514365,
+          "nlink": 1,
+          "size": 142
+        },
+        "open_attempted": true,
+        "sha256_full_bytes": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+        "state": "present"
+      }
+    },
+    "scanner": "icloud12-real-disk-scanner/1"
+  },
+  "elapsed_ms": 8740.5,
+  "evidence_path": "/Users/tamas/Documents/Personal/Projects/plainkeep/proto/review7/carrier/icloud/evidence/path-reuse-attempt-01.json",
+  "finished_utc": "2026-11-29T20:58:49.399+00:00",
+  "fixture_writes": [
+    {
+      "created": true,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261129/path-reuse-case/Record.md",
+      "sha256_full_bytes": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386"
+    },
+    {
+      "created": true,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261129/path-reuse-case/Record copy.md",
+      "sha256_full_bytes": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386"
+    }
+  ],
+  "hold_states": {
+    "contested_id": [
+      "held-resolving",
+      null
+    ],
+    "reused_path_id": [
+      "ok",
+      "Record copy.md"
+    ],
+    "split_id": [
+      "missing",
+      null
+    ]
+  },
+  "intent_before_reuse": [
+    "held-resolving",
+    null
+  ],
+  "localization": "separate synthetic iCloud sub-vault; the main resolution postimages remain intact for feature-log rebuild",
+  "resolution_state": {
+    "applied": false,
+    "pending": true
+  },
+  "reuse_receipt": {
+    "after_id": "pk_icloud12_reused_e",
+    "after_sha256_full_bytes": "151bb7dd7ff27d1e81bc69e6220dcfc1b3ce353a1242e184d7080dee80a9654d",
+    "before_id": "pk_icloud12_duplicate_b",
+    "before_sha256_full_bytes": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+    "move_to_removed": {
+      "dst": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261129/_removed/path-reuse-before-reuse-9306f0aea46aaa18.md",
+      "elapsed_ms": 0.4,
+      "error": null,
+      "ok": true,
+      "operation": "NSFileManager.moveItemAtURL",
+      "sha256_full_bytes": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+      "src": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261129/path-reuse-case/Record copy.md"
+    },
+    "moved_preimage_upload_wait": {
+      "NSURL_resource_keys": {
+        "conflicts": false,
+        "dl_status": "NSURLUbiquitousItemDownloadingStatusCurrent",
+        "downloading": false,
+        "excluded": false,
+        "file_id": 517632380,
+        "file_res_id": "b'|q\\xda\\x1e\\x00\\x00\\x00\\x00gEd\\x00\\x00\\",
+        "ubiq": true,
+        "upload_err": null,
+        "uploaded": true,
+        "uploading": false
+      },
+      "elapsed_s": 4.299,
+      "helper_elapsed_s": 4.3,
+      "passed": true,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261129/_removed/path-reuse-before-reuse-9306f0aea46aaa18.md",
+      "started_utc": "2026-11-29T20:58:44.997+00:00",
+      "timeout_s": 180
+    },
+    "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261129/path-reuse-case/Record copy.md"
+  },
+  "reuse_upload_wait": {
+    "NSURL_resource_keys": {
+      "conflicts": false,
+      "dl_status": "NSURLUbiquitousItemDownloadingStatusCurrent",
+      "downloading": false,
+      "excluded": false,
+      "file_id": 517632417,
+      "file_res_id": "b'\\xa1q\\xda\\x1e\\x00\\x00\\x00\\x00gEd\\x00\\x",
+      "ubiq": true,
+      "upload_err": null,
+      "uploaded": true,
+      "uploading": false
+    },
+    "elapsed_s": 0.012,
+    "helper_elapsed_s": 0.0,
+    "passed": true,
+    "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261129/path-reuse-case/Record copy.md",
+    "started_utc": "2026-11-29T20:58:49.296+00:00",
+    "timeout_s": 180
+  },
+  "run_id": "a22cc6eb-438d-4b18-ae13-6588eb53754e",
+  "schema": "icloud12-step-evidence/1",
+  "started_utc": "2026-11-29T20:58:40.659+00:00",
+  "state_after": {
+    "completed_steps": {
+      "duplicate-resolution": 1,
+      "fixture": 1,
+      "path-reuse": 1,
+      "placeholder": 1,
+      "replace-placeholder": 1
+    },
+    "contest_op": {
+      "kind": "contest",
+      "member": "icloud12-device",
+      "observed": [
+        {
+          "content_hash": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+          "header_hash": "a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c",
+          "id": "pk_icloud12_duplicate_b",
+          "path": "Record copy.md"
+        },
+        {
+          "content_hash": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+          "header_hash": "a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c",
+          "id": "pk_icloud12_duplicate_b",
+          "path": "Record.md"
+        }
+      ],
+      "seq": 1,
+      "source_id": "pk_icloud12_duplicate_b",
+      "uid": "df3359ec2fc7a1884932cacc76172238cae7697c5ca18c29c860d7df6b98f200"
+    },
+    "duplicate_pre_resolution_identity": {
+      "admitted_ids": [],
+      "conflicts": {
+        "pk_icloud12_duplicate_b": {
+          "active": true,
+          "evidence": {
+            "Record copy.md|a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c|9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386": {
+              "content_hash": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+              "header_hash": "a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c",
+              "id": "pk_icloud12_duplicate_b",
+              "path": "Record copy.md"
+            },
+            "Record.md|a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c|9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386": {
+              "content_hash": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+              "header_hash": "a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c",
+              "id": "pk_icloud12_duplicate_b",
+              "path": "Record.md"
+            }
+          }
+        }
+      },
+      "deleted_ids": [],
+      "managed_profile": null,
+      "pending_resolutions": {},
+      "person_seq": 0,
+      "reference_repairs": [],
+      "reference_seq": 2,
+      "references": [
+        {
+          "held": false,
+          "id": "pk_icloud12_duplicate_b",
+          "ref_id": "icloud12-laptop:ref:1",
+          "saved_path": null
+        },
+        {
+          "held": false,
+          "id": "pk_icloud12_duplicate_b",
+          "ref_id": "icloud12-laptop:ref:2",
+          "saved_path": "Record copy.md"
+        }
+      ],
+      "resolution_conflicts": {},
+      "resolutions": {},
+      "tombstones": []
+    },
+    "duplicate_pre_resolution_index": {
+      "Record copy.md": {
+        "content_hash": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+        "header_hash": "a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c",
+        "id": "pk_icloud12_duplicate_b",
+        "instance": "16777232:517632131",
+        "metadata": "6eba3c676d141009100a3be4b84d114499608c245c54dd9e40bd2c50d67f0ce1",
+        "state": "present"
+      },
+      "Record.md": {
+        "content_hash": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+        "header_hash": "a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c",
+        "id": "pk_icloud12_duplicate_b",
+        "instance": "16777232:517632251",
+        "metadata": "dcb4a41e44511e3e81e6351305e7f02e64e975c87cbe9c80af3a0b6b923d74e4",
+        "state": "present"
+      },
+      "References.md": {
+        "content_hash": "2530550edcd7b3b69fdc2000ba465207764a1a41cea2564cef56bf2469d9a5f6",
+        "header_hash": "ec85ad1631c0abb8932356e5e59e84f4d83e1dffb7637b54841877e040ebec85",
+        "id": null,
+        "instance": "16777232:517632132",
+        "metadata": "22be57d8007784992a35b1850a4922ce7d5724e0e0574c4efbbfeb08ee67f90c",
+        "state": "present"
+      }
+    },
+    "fixture_events": [],
+    "fixture_hashes": {
+      "Record copy.md": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+      "Record.md": "c23780a6dbe14a264a65a6296302bcc57cbd64e2aaa958a94903c0e0083edb5b",
+      "References.md": "2530550edcd7b3b69fdc2000ba465207764a1a41cea2564cef56bf2469d9a5f6"
+    },
+    "fixture_ids": {
+      "Record copy.md": "pk_icloud12_duplicate_b",
+      "Record.md": "pk_icloud12_placeholder_a",
+      "References.md": null
+    },
+    "fixture_paths": [
+      "Record.md",
+      "Record copy.md",
+      "References.md"
+    ],
+    "id_only_ref": {
+      "held": false,
+      "id": "pk_icloud12_duplicate_b",
+      "ref_id": "icloud12-laptop:ref:1",
+      "saved_path": null
+    },
+    "identity_snapshot": {
+      "admitted_ids": [],
+      "conflicts": {},
+      "deleted_ids": [],
+      "managed_profile": null,
+      "pending_resolutions": {},
+      "person_seq": 0,
+      "reference_repairs": [],
+      "reference_seq": 2,
+      "references": [
+        {
+          "held": false,
+          "id": "pk_icloud12_duplicate_b",
+          "ref_id": "icloud12-laptop:ref:1",
+          "saved_path": null
+        },
+        {
+          "held": true,
+          "id": "pk_icloud12_duplicate_b",
+          "ref_id": "icloud12-laptop:ref:2",
+          "saved_path": "Record copy.md"
+        }
+      ],
+      "resolution_conflicts": {},
+      "resolutions": {
+        "pk_icloud12_duplicate_b": {
+          "entries": [
+            {
+              "after": {
+                "content_hash": "272a24f56ad5b88b6a1726d4ed95fad07c31095c7df37a019ac85335532a9d34",
+                "header_hash": "fcf7802bc0fd3102d9f55f9810f438d37f892257300dfa67ab63b67cb1cb0b16",
+                "id": "pk_icloud12_split_d"
+              },
+              "before": {
+                "content_hash": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+                "header_hash": "a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c",
+                "id": "pk_icloud12_duplicate_b"
+              },
+              "path": "Record copy.md",
+              "role": "split"
+            },
+            {
+              "after": {
+                "content_hash": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+                "header_hash": "a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c",
+                "id": "pk_icloud12_duplicate_b"
+              },
+              "before": {
+                "content_hash": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+                "header_hash": "a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c",
+                "id": "pk_icloud12_duplicate_b"
+              },
+              "path": "Record.md",
+              "role": "keeper"
+            }
+          ],
+          "keeper_path": "Record.md",
+          "resolution_id": "b84a66c06984d8ef5aa6dd6d34064dd2",
+          "source_id": "pk_icloud12_duplicate_b"
+        }
+      },
+      "tombstones": []
+    },
+    "model_index": {
+      "Record copy.md": {
+        "content_hash": "272a24f56ad5b88b6a1726d4ed95fad07c31095c7df37a019ac85335532a9d34",
+        "header_hash": "fcf7802bc0fd3102d9f55f9810f438d37f892257300dfa67ab63b67cb1cb0b16",
+        "id": "pk_icloud12_split_d",
+        "instance": "16777232:517632131",
+        "metadata": "6eba3c676d141009100a3be4b84d114499608c245c54dd9e40bd2c50d67f0ce1",
+        "state": "present"
+      },
+      "Record.md": {
+        "content_hash": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+        "header_hash": "a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c",
+        "id": "pk_icloud12_duplicate_b",
+        "instance": "16777232:517632251",
+        "metadata": "dcb4a41e44511e3e81e6351305e7f02e64e975c87cbe9c80af3a0b6b923d74e4",
+        "state": "present"
+      },
+      "References.md": {
+        "content_hash": "2530550edcd7b3b69fdc2000ba465207764a1a41cea2564cef56bf2469d9a5f6",
+        "header_hash": "ec85ad1631c0abb8932356e5e59e84f4d83e1dffb7637b54841877e040ebec85",
+        "id": null,
+        "instance": "16777232:517632132",
+        "metadata": "22be57d8007784992a35b1850a4922ce7d5724e0e0574c4efbbfeb08ee67f90c",
+        "state": "present"
+      }
+    },
+    "path_reuse_result": [
+      "held-resolving",
+      null
+    ],
+    "placeholder_hold": [
+      "pending-unavailable",
+      null
+    ],
+    "placeholder_pre_scan": {
+      "Record copy.md": {
+        "NSURL_resource_keys": {
+          "conflicts": false,
+          "dl_status": "NSURLUbiquitousItemDownloadingStatusCurrent",
+          "downloading": false,
+          "excluded": false,
+          "file_id": 517632131,
+          "file_res_id": "b'\\x83p\\xda\\x1e\\x00\\x00\\x00\\x00gEd\\x00\\x",
+          "ubiq": true,
+          "upload_err": null,
+          "uploaded": true,
+          "uploading": false
+        },
+        "lstat": {
+          "blocks": 8,
+          "ctime_ns": 1795985903071563118,
+          "dataless": false,
+          "dev": 16777232,
+          "flags": "0x40",
+          "ino": 517632131,
+          "mtime_ns": 1795985896617239468,
+          "nlink": 1,
+          "size": 142
+        },
+        "sha256_full_bytes": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+        "sha256_observed_now": false,
+        "sha256_source": "last-hydrated-observation",
+        "state": "present"
+      },
+      "Record.md": {
+        "NSURL_resource_keys": {
+          "conflicts": false,
+          "dl_status": "NSURLUbiquitousItemDownloadingStatusNotDownloaded",
+          "downloading": false,
+          "excluded": false,
+          "file_id": 517632130,
+          "file_res_id": "b'\\x82p\\xda\\x1e\\x00\\x00\\x00\\x00gEd\\x00\\x",
+          "ubiq": true,
+          "upload_err": null,
+          "uploaded": true,
+          "uploading": false
+        },
+        "lstat": {
+          "blocks": 0,
+          "ctime_ns": 1795985903292636771,
+          "dataless": true,
+          "dev": 16777232,
+          "flags": "0x40000060",
+          "ino": 517632130,
+          "mtime_ns": 1795985896616905090,
+          "nlink": 1,
+          "size": 149
+        },
+        "sha256_full_bytes": "c23780a6dbe14a264a65a6296302bcc57cbd64e2aaa958a94903c0e0083edb5b",
+        "sha256_observed_now": false,
+        "sha256_source": "last-hydrated-observation",
+        "state": "unavailable"
+      },
+      "References.md": {
+        "NSURL_resource_keys": {
+          "conflicts": false,
+          "dl_status": "NSURLUbiquitousItemDownloadingStatusCurrent",
+          "downloading": false,
+          "excluded": false,
+          "file_id": 517632132,
+          "file_res_id": "b'\\x84p\\xda\\x1e\\x00\\x00\\x00\\x00gEd\\x00\\x",
+          "ubiq": true,
+          "upload_err": null,
+          "uploaded": true,
+          "uploading": false
+        },
+        "lstat": {
+          "blocks": 8,
+          "ctime_ns": 1795985903080272788,
+          "dataless": false,
+          "dev": 16777232,
+          "flags": "0x40",
+          "ino": 517632132,
+          "mtime_ns": 1795985896617521179,
+          "nlink": 1,
+          "size": 165
+        },
+        "sha256_full_bytes": "2530550edcd7b3b69fdc2000ba465207764a1a41cea2564cef56bf2469d9a5f6",
+        "sha256_observed_now": false,
+        "sha256_source": "last-hydrated-observation",
+        "state": "present"
+      }
+    },
+    "placeholder_replacement_receipts": [
+      {
+        "dst": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261129/_removed/placeholder-pre-replacement-c23780a6dbe14a26.md",
+        "elapsed_ms": 1.4,
+        "error": null,
+        "ok": true,
+        "operation": "NSFileManager.moveItemAtURL",
+        "sha256_full_bytes": "c23780a6dbe14a264a65a6296302bcc57cbd64e2aaa958a94903c0e0083edb5b",
+        "src": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261129/vault/Record.md"
+      },
+      {
+        "after_sha256_full_bytes": "b198c7ad4527430bede8b7db58d8a55c81d02b2f14c635b1707770f779da3a24",
+        "before_sha256_full_bytes": "c23780a6dbe14a264a65a6296302bcc57cbd64e2aaa958a94903c0e0083edb5b",
+        "file_instance_after": "16777232:517632220",
+        "file_instance_before": null,
+        "id_after": "pk_icloud12_replacement_c",
+        "id_before": "pk_icloud12_placeholder_a",
+        "operation": "replace-bytes-after-explicit-download",
+        "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261129/vault/Record.md"
+      }
+    ],
+    "placeholder_scan": {
+      "bytes_read": 307,
+      "errors": [],
+      "lstat_only_for_dataless": true,
+      "materialization_policy": "IOPOL_TYPE_VFS_MATERIALIZE_DATALESS_FILES=OFF",
+      "materialized_paths": [],
+      "open_count": 2,
+      "rows": {
+        "Record copy.md": {
+          "body": "\n# Duplicate candidate\n\nSynthetic duplicate candidate.\n",
+          "bytes_read": 142,
+          "dataless_after": false,
+          "header_sha256": "a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c",
+          "id": "pk_icloud12_duplicate_b",
+          "lstat": {
+            "blocks": 8,
+            "ctime_ns": 1795985903071563118,
+            "dataless": false,
+            "dev": 16777232,
+            "flags": "0x40",
+            "ino": 517632131,
+            "mtime_ns": 1795985896617239468,
+            "nlink": 1,
+            "size": 142
+          },
+          "open_attempted": true,
+          "sha256_full_bytes": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+          "state": "present"
+        },
+        "Record.md": {
+          "bytes_read": 0,
+          "dataless_after": true,
+          "lstat": {
+            "blocks": 0,
+            "ctime_ns": 1795985903292636771,
+            "dataless": true,
+            "dev": 16777232,
+            "flags": "0x40000060",
+            "ino": 517632130,
+            "mtime_ns": 1795985896616905090,
+            "nlink": 1,
+            "size": 149
+          },
+          "open_attempted": false,
+          "state": "unavailable"
+        },
+        "References.md": {
+          "body": "\n# Synthetic references\n\nid-only-reference: pk_icloud12_duplicate_b\nagent-path-reference: Record copy.md\n",
+          "bytes_read": 165,
+          "dataless_after": false,
+          "header_sha256": "ec85ad1631c0abb8932356e5e59e84f4d83e1dffb7637b54841877e040ebec85",
+          "id": null,
+          "lstat": {
+            "blocks": 8,
+            "ctime_ns": 1795985903080272788,
+            "dataless": false,
+            "dev": 16777232,
+            "flags": "0x40",
+            "ino": 517632132,
+            "mtime_ns": 1795985896617521179,
+            "nlink": 1,
+            "size": 165
+          },
+          "open_attempted": true,
+          "sha256_full_bytes": "2530550edcd7b3b69fdc2000ba465207764a1a41cea2564cef56bf2469d9a5f6",
+          "state": "present"
+        }
+      },
+      "scanner": "icloud12-real-disk-scanner/1"
+    },
+    "postimage_hashes": {
+      "Record copy.md": "272a24f56ad5b88b6a1726d4ed95fad07c31095c7df37a019ac85335532a9d34",
+      "Record.md": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386"
+    },
+    "replacement_hash": "b198c7ad4527430bede8b7db58d8a55c81d02b2f14c635b1707770f779da3a24",
+    "resolution": {
+      "entries": [
+        {
+          "after": {
+            "content_hash": "272a24f56ad5b88b6a1726d4ed95fad07c31095c7df37a019ac85335532a9d34",
+            "header_hash": "fcf7802bc0fd3102d9f55f9810f438d37f892257300dfa67ab63b67cb1cb0b16",
+            "id": "pk_icloud12_split_d"
+          },
+          "before": {
+            "content_hash": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+            "header_hash": "a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c",
+            "id": "pk_icloud12_duplicate_b"
+          },
+          "path": "Record copy.md",
+          "role": "split"
+        },
+        {
+          "after": {
+            "content_hash": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+            "header_hash": "a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c",
+            "id": "pk_icloud12_duplicate_b"
+          },
+          "before": {
+            "content_hash": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+            "header_hash": "a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c",
+            "id": "pk_icloud12_duplicate_b"
+          },
+          "path": "Record.md",
+          "role": "keeper"
+        }
+      ],
+      "keeper_path": "Record.md",
+      "resolution_id": "b84a66c06984d8ef5aa6dd6d34064dd2",
+      "source_id": "pk_icloud12_duplicate_b"
+    },
+    "resolution_effect_count": 1,
+    "resolve_op": {
+      "kind": "resolve",
+      "member": "icloud12-device",
+      "resolution": {
+        "entries": [
+          {
+            "after": {
+              "content_hash": "272a24f56ad5b88b6a1726d4ed95fad07c31095c7df37a019ac85335532a9d34",
+              "header_hash": "fcf7802bc0fd3102d9f55f9810f438d37f892257300dfa67ab63b67cb1cb0b16",
+              "id": "pk_icloud12_split_d"
+            },
+            "before": {
+              "content_hash": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+              "header_hash": "a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c",
+              "id": "pk_icloud12_duplicate_b"
+            },
+            "path": "Record copy.md",
+            "role": "split"
+          },
+          {
+            "after": {
+              "content_hash": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+              "header_hash": "a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c",
+              "id": "pk_icloud12_duplicate_b"
+            },
+            "before": {
+              "content_hash": "9306f0aea46aaa18bd862bb3256269cf190084909f4fea1d421ac0e066fb0386",
+              "header_hash": "a0c525c041eab55108d032a31f7480fa1f8f21b903e63b56e48dd62a5f302e4c",
+              "id": "pk_icloud12_duplicate_b"
+            },
+            "path": "Record.md",
+            "role": "keeper"
+          }
+        ],
+        "keeper_path": "Record.md",
+        "resolution_id": "b84a66c06984d8ef5aa6dd6d34064dd2",
+        "source_id": "pk_icloud12_duplicate_b"
+      },
+      "seq": 3,
+      "uid": "a672b72e7f483ffc065a373bfe2ee134e414560c73b7c462e087127749ced94a"
+    },
+    "revision": 4,
+    "run_id": "a22cc6eb-438d-4b18-ae13-6588eb53754e",
+    "schema": "icloud12-state/1",
+    "split_path_ref": {
+      "held": false,
+      "id": "pk_icloud12_duplicate_b",
+      "ref_id": "icloud12-laptop:ref:2",
+      "saved_path": "Record copy.md"
+    },
+    "stale_unknown_ids": [
+      "pk_icloud12_placeholder_a"
+    ]
+  },
+  "status": "passed",
+  "step": "path-reuse",
+  "test_root": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261129",
+  "waits_IsUploaded": [
+    {
+      "NSURL_resource_keys": {
+        "conflicts": false,
+        "dl_status": "NSURLUbiquitousItemDownloadingStatusCurrent",
+        "downloading": false,
+        "excluded": false,
+        "file_id": 517632379,
+        "file_res_id": "b'{q\\xda\\x1e\\x00\\x00\\x00\\x00gEd\\x00\\x00\\",
+        "ubiq": true,
+        "upload_err": null,
+        "uploaded": true,
+        "uploading": false
+      },
+      "elapsed_s": 4.259,
+      "helper_elapsed_s": 4.3,
+      "passed": true,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261129/path-reuse-case/Record.md",
+      "started_utc": "2026-11-29T20:58:40.659+00:00",
+      "timeout_s": 180
+    },
+    {
+      "NSURL_resource_keys": {
+        "conflicts": false,
+        "dl_status": "NSURLUbiquitousItemDownloadingStatusCurrent",
+        "downloading": false,
+        "excluded": false,
+        "file_id": 517632380,
+        "file_res_id": "b'|q\\xda\\x1e\\x00\\x00\\x00\\x00gEd\\x00\\x00\\",
+        "ubiq": true,
+        "upload_err": null,
+        "uploaded": true,
+        "uploading": false
+      },
+      "elapsed_s": 0.007,
+      "helper_elapsed_s": 0.0,
+      "passed": true,
+      "path": "/Users/tamas/Library/Mobile Documents/com~apple~CloudDocs/pk-icloud-test-20261129/path-reuse-case/Record copy.md",
+      "started_utc": "2026-11-29T20:58:44.919+00:00",
+      "timeout_s": 180
+    }
+  ]
+}

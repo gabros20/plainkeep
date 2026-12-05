@@ -1,0 +1,57 @@
+PASS generated view text repeats identically
+PASS table projection rejects names colliding with base columns
+PASS table projection rejects aliases that collide under SQLite matching
+PASS table contract property names follow the ASCII identifier grammar
+PASS table contract property grammar permits hyphens
+PASS task/task_exact view-name collision is held with a diagnostic
+PASS each colliding type name remains valid by itself
+PASS published Appendix B executed: 30 statements
+PASS generated type view count: 6 statements
+PASS schema is tables/2 without old columns
+PASS t_measurement required column order: ['id', 'name', 'path', 'rev', 'absent', 'active', 'falsehood', 'large', 'nullable', 'precise', 'text', 'weird-name']
+PASS t_measurement drops tables/1 columns
+PASS t_measurement_exact required column order: ['id', 'name', 'path', 'rev', 'absent', 'active', 'falsehood', 'large', 'nullable', 'precise', 'text', 'weird-name']
+PASS t_measurement_exact drops tables/1 columns
+PASS t_bare supports no declared properties: ['id', 'name', 'path', 'rev']
+PASS t_bare_exact supports no declared properties: ['id', 'name', 'path', 'rev']
+PASS empty type returns no records
+PASS populated types are filtered
+PASS exact view preserves large integer and decimal digits: ('12345678901234567890', '0.1000000000000000055511151231257827')
+PASS exact view preserves scalar forms: ('Exact', 'true', 'false', None, None, 'punctuated')
+PASS convenience view returns SQLite numeric values: (1.2345678901234567e+19, 0.1)
+PASS pk_fields_exact distinguishes explicit null from absent key: (('null', None), None)
+PASS inherited quoted-unknown-key base-view limitation is reproduced: ('integer', None)
+PASS every generated and fixed view is queryable: []
+PASS expected fixed and type views exist: ['pk_fields', 'pk_fields_exact', 'pk_status', 'pk_tokens', 't_bare', 't_bare_exact', 't_empty', 't_empty_exact', 't_measurement', 't_measurement_exact']
+PASS repeated generation installs identical views
+PASS same collision key across file and row is refused: {'status': 'refused', 'error': 'cross-store-path-collision'}
+PASS refusal leaves row inventory unchanged
+PASS per-write route cannot override type contract: {'status': 'refused', 'error': 'storage-contract-mismatch'}
+PASS unknown storage authority is held without a fallback: {'status': 'held', 'error': 'storage-authority-unknown'}
+PASS inconsistent type storage rule is held: {'status': 'held', 'error': 'storage-authority-unknown'}
+PASS ordinary untyped note uses file store: {'status': 'committed', 'store': 'file'}
+PASS verified transition route takes precedence over active type contract: file
+PASS successful row commit follows explicit table opt-in and names store in receipt: {'status': 'committed', 'store': 'row'}
+PASS successful file commit follows active contract file default and names store in receipt: {'status': 'committed', 'store': 'file'}
+PASS mixed inventory has zero double placements: ids=set(), paths=set()
+PASS row id returns engine-only row target: {'kind': 'row', 'id': 'pk_cccccccccccccccccccc', 'name': 'Reading 1', 'clickable_path': None}
+PASS native links resolve disk files only
+GAP current row token has 6 fields (pkt1.t.<epoch>.<id>.<rev>.<path-hex>); no distinct byte hash
+PASS byte precondition model detects semantic-equal stored-byte drift
+PASS length framing distinguishes field boundaries
+PASS byte precondition model detects stale row placement
+NOTE proposed Core row token carries an engine-computed byte hash; current schema token does not.
+PASS proposed Appendix B DDL adds guarded byte_hash and pkt2 token: 'pkt2.t.7.pk_iiiiiiiiiiiiiiiiiiii.semantic-rev.446174612f4d6561737572652e6d64.1ffcf95b1261d78687ffa369a2575023f1fa781bf0d91385fd1a2d48df6d3e55'
+PASS unprivileged SQLite connection reads the row token: pkt2.t.7.pk_iiiiiiiiiiiiiiiiiiii.semantic-rev.446174612f4d6561737572652e6d64.1ffcf95b1261d78687ffa369a2575023f1fa781bf0d91385fd1a2d48df6d3e55
+PASS unprivileged write cannot change guarded byte_hash
+PASS unprivileged inbox submission remains allowed and pending: pending
+PASS unprivileged inbox update guard remains intact
+PASS unprivileged inbox delete guard remains intact
+PASS r12 byte-hash fixture changes only stored JSON bytes
+PASS matching token commits inside SQLite transaction
+PASS byte-only drift stales token while semantic rev/path stay fixed: (['446174612f4d6561737572652e6d64', '1ffcf95b1261d78687ffa369a2575023f1fa781bf0d91385fd1a2d48df6d3e55'], ['446174612f4d6561737572652e6d64', 'c2a9c43185318ea6d09989bcb46070e97e21d0f27c338b5a8cca360d4cc5a9c4'])
+PASS stale token is refused inside SQLite transaction
+PASS stale refusal leaves row bytes unchanged
+PASS unprivileged token reflects accepted row hash
+ENV Python 3.12.0; SQLite 3.42.0
+RESULT 53/53 checks passed; 0 failed

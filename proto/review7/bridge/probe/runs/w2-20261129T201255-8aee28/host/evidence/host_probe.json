@@ -1,0 +1,371 @@
+{
+  "app_version": "1.14.4",
+  "plugin": "0.1.0",
+  "owner": {
+    "kind": "bridge",
+    "epoch": "27d11b8d8b3ae60d2b218299b40884fb"
+  },
+  "cases": {
+    "create_template_payload": {
+      "request": {
+        "request_id": "d986b3fd-8aa8-4f80-aa39-f0a12fd9defb",
+        "target": {
+          "kind": "path",
+          "id": "pk_boql3jx6v2gxixixjoaa",
+          "path": "Tasks/W2 CLI first write.md"
+        },
+        "precondition": {
+          "byte_sha256": null,
+          "file_instance": null,
+          "absence": true
+        },
+        "semantic_revision": null,
+        "owner": {
+          "kind": "bridge",
+          "epoch": "27d11b8d8b3ae60d2b218299b40884fb"
+        },
+        "operation": {
+          "kind": "create",
+          "payload": {
+            "initial_bytes": "---\ntype: task\nid: pk_boql3jx6v2gxixixjoaa\nstatus: inbox\ntags: []\n---\n\n# W2 CLI first write\n\n## Notes\n",
+            "template_byte_sha256": "ae72564741c41a1fe42b5947bf0f8c88b9acc8b8d9221c00eac397ce3a7a9307"
+          }
+        }
+      },
+      "response": {
+        "status": "applied",
+        "receipt": {
+          "request_id": "d986b3fd-8aa8-4f80-aa39-f0a12fd9defb",
+          "owner": {
+            "kind": "bridge",
+            "epoch": "27d11b8d8b3ae60d2b218299b40884fb"
+          },
+          "target": {
+            "kind": "path",
+            "id": "pk_boql3jx6v2gxixixjoaa",
+            "path": "Tasks/W2 CLI first write.md"
+          },
+          "precondition": {
+            "byte_sha256": null,
+            "file_instance": null,
+            "absence": true
+          },
+          "committed_byte_sha256": "9acf7f2924ec723f833caaf00c3226e32d63f0d9866566755554e581b7614171"
+        },
+        "first_write": {
+          "id": "pk_boql3jx6v2gxixixjoaa",
+          "byte_sha256": "9acf7f2924ec723f833caaf00c3226e32d63f0d9866566755554e581b7614171",
+          "text": "---\ntype: task\nid: pk_boql3jx6v2gxixixjoaa\nstatus: inbox\ntags: []\n---\n\n# W2 CLI first write\n\n## Notes\n",
+          "file_instance": "27d11b8d8b3ae60d2b218299b40884fb:2"
+        }
+      },
+      "first_write_has_id": true,
+      "first_write_has_first_status": true,
+      "source_template_has_no_id": true,
+      "first_create_events": [
+        {
+          "kind": "create",
+          "path": "Tasks/W2 CLI first write.md",
+          "at": 1795980066910
+        }
+      ],
+      "exactly_one_create_no_modify": true
+    },
+    "valid_two_pane_edit": {
+      "response": {
+        "status": "applied",
+        "receipt": {
+          "request_id": "d7451a02-60dd-4382-9dc9-58b7f7cbaacd",
+          "owner": {
+            "kind": "bridge",
+            "epoch": "27d11b8d8b3ae60d2b218299b40884fb"
+          },
+          "target": {
+            "kind": "note",
+            "id": "pk_homew2fixture000001",
+            "path": "Home.md"
+          },
+          "precondition": {
+            "byte_sha256": "6d335fbeddf61ed24adf8606d595bc9872e983001e70d3674f08b574215642e5",
+            "file_instance": "27d11b8d8b3ae60d2b218299b40884fb:1"
+          },
+          "committed_byte_sha256": "4760b8c2b5944a7b89ca7e11f00bab52c205835008d43f80c174621b1cd58f72"
+        },
+        "observed": {
+          "path": "Home.md",
+          "id": "pk_homew2fixture000001",
+          "byte_sha256": "6d335fbeddf61ed24adf8606d595bc9872e983001e70d3674f08b574215642e5",
+          "file_instance": "27d11b8d8b3ae60d2b218299b40884fb:1",
+          "same_object_as_process_file": true,
+          "same_object_as_read_instance": true,
+          "expected_generation": 1,
+          "observed_generation": 1
+        }
+      },
+      "disk": "---\ntype: note\nid: pk_homew2fixture000001\ntitle: Home\n---\n\n# Home\n\nPara A edited once.\n\nPara B line.\n",
+      "editorA": "---\ntype: note\nid: pk_homew2fixture000001\ntitle: Home\n---\n\n# Home\n\nPara A edited once.\n\nPara B line.\n",
+      "editorB": "---\ntype: note\nid: pk_homew2fixture000001\ntitle: Home\n---\n\n# Home\n\nPara A edited once.\n\nPara B line.\n",
+      "applied_once": true,
+      "both_panes_and_disk_equal": true
+    },
+    "keypress_after_save_overlap": {
+      "request_id": "ce69c83f-3347-46ef-83e3-3e4ce01e9b6f",
+      "save_event": {
+        "kind": "save-started",
+        "request_id": "ce69c83f-3347-46ef-83e3-3e4ce01e9b6f",
+        "path": "Home.md",
+        "panes": 2,
+        "at": 1795980068898
+      },
+      "response": {
+        "status": "proposal",
+        "request_id": "ce69c83f-3347-46ef-83e3-3e4ce01e9b6f",
+        "reason": "open-editor-changed",
+        "observed": {
+          "path": "Home.md",
+          "id": "pk_homew2fixture000001",
+          "byte_sha256": "6d335fbeddf61ed24adf8606d595bc9872e983001e70d3674f08b574215642e5",
+          "file_instance": "27d11b8d8b3ae60d2b218299b40884fb:1",
+          "same_object_as_process_file": true,
+          "same_object_as_read_instance": true,
+          "expected_generation": 1,
+          "observed_generation": 1,
+          "live_editor_sha256": [
+            "1b14c8d265203729bcf04ce877d339dfbd482282e03420f01fc51de67896e18e",
+            "1b14c8d265203729bcf04ce877d339dfbd482282e03420f01fc51de67896e18e"
+          ]
+        },
+        "owner": {
+          "kind": "bridge",
+          "epoch": "27d11b8d8b3ae60d2b218299b40884fb"
+        },
+        "semantic_revision": null
+      },
+      "immediate": {
+        "disk": "---\ntype: note\nid: pk_homew2fixture000001\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n",
+        "editorA": "---\ntype: note\nid: pk_homew2fixture000001\ntitle: Home\n---\n x-overlap-after-save\n# Home\n\nPara A line.\n\nPara B line.\n",
+        "editorB": "---\ntype: note\nid: pk_homew2fixture000001\ntitle: Home\n---\n x-overlap-after-save\n# Home\n\nPara A line.\n\nPara B line.\n",
+        "id": "pk_homew2fixture000001"
+      },
+      "settled": {
+        "disk": "---\ntype: note\nid: pk_homew2fixture000001\ntitle: Home\n---\n x-overlap-after-save\n# Home\n\nPara A line.\n\nPara B line.\n",
+        "editorA": "---\ntype: note\nid: pk_homew2fixture000001\ntitle: Home\n---\n x-overlap-after-save\n# Home\n\nPara A line.\n\nPara B line.\n",
+        "editorB": "---\ntype: note\nid: pk_homew2fixture000001\ntitle: Home\n---\n x-overlap-after-save\n# Home\n\nPara A line.\n\nPara B line.\n",
+        "id": "pk_homew2fixture000001"
+      },
+      "typing_kept_in_expected_paragraph": true,
+      "both_panes_equal_after_autosave": true
+    },
+    "keypress_after_save_apart": {
+      "request_id": "9796e3d5-e418-4ac2-9c3c-06243b5085be",
+      "save_event": {
+        "kind": "save-started",
+        "request_id": "9796e3d5-e418-4ac2-9c3c-06243b5085be",
+        "path": "Home.md",
+        "panes": 2,
+        "at": 1795980073370
+      },
+      "response": {
+        "status": "proposal",
+        "request_id": "9796e3d5-e418-4ac2-9c3c-06243b5085be",
+        "reason": "open-editor-changed",
+        "observed": {
+          "path": "Home.md",
+          "id": "pk_homew2fixture000001",
+          "byte_sha256": "6d335fbeddf61ed24adf8606d595bc9872e983001e70d3674f08b574215642e5",
+          "file_instance": "27d11b8d8b3ae60d2b218299b40884fb:1",
+          "same_object_as_process_file": true,
+          "same_object_as_read_instance": true,
+          "expected_generation": 1,
+          "observed_generation": 1,
+          "live_editor_sha256": [
+            "39b428a319ea2b3f898af96b7573a47ab63586a9dc9941770155ecac6243880c",
+            "39b428a319ea2b3f898af96b7573a47ab63586a9dc9941770155ecac6243880c"
+          ]
+        },
+        "owner": {
+          "kind": "bridge",
+          "epoch": "27d11b8d8b3ae60d2b218299b40884fb"
+        },
+        "semantic_revision": null
+      },
+      "immediate": {
+        "disk": "---\ntype: note\nid: pk_homew2fixture000001\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n",
+        "editorA": "---\ntype: note\nid: pk_homew2fixture000001\ntitle: Home\n---\n\n# Home\n y-apart-after-save\nPara A line.\n\nPara B line.\n",
+        "editorB": "---\ntype: note\nid: pk_homew2fixture000001\ntitle: Home\n---\n\n# Home\n y-apart-after-save\nPara A line.\n\nPara B line.\n",
+        "id": "pk_homew2fixture000001"
+      },
+      "settled": {
+        "disk": "---\ntype: note\nid: pk_homew2fixture000001\ntitle: Home\n---\n\n# Home\n y-apart-after-save\nPara A line.\n\nPara B line.\n",
+        "editorA": "---\ntype: note\nid: pk_homew2fixture000001\ntitle: Home\n---\n\n# Home\n y-apart-after-save\nPara A line.\n\nPara B line.\n",
+        "editorB": "---\ntype: note\nid: pk_homew2fixture000001\ntitle: Home\n---\n\n# Home\n y-apart-after-save\nPara A line.\n\nPara B line.\n",
+        "id": "pk_homew2fixture000001"
+      },
+      "typing_kept_in_expected_paragraph": true,
+      "both_panes_equal_after_autosave": true
+    },
+    "saved_apart_typing": {
+      "response": {
+        "status": "applied",
+        "receipt": {
+          "request_id": "554e771b-26e8-4b36-881c-64d4924719bd",
+          "owner": {
+            "kind": "bridge",
+            "epoch": "27d11b8d8b3ae60d2b218299b40884fb"
+          },
+          "target": {
+            "kind": "note",
+            "id": "pk_homew2fixture000001",
+            "path": "Home.md"
+          },
+          "precondition": {
+            "byte_sha256": "879ae61e42ac29137195b10d2d200724d5d2d91f930438ec3354438d1b4a1ed7",
+            "file_instance": "27d11b8d8b3ae60d2b218299b40884fb:1"
+          },
+          "committed_byte_sha256": "dd98271981a0e236084c1be545807f7e40e5f248ee9f49d457f0729cc663b3a2"
+        },
+        "observed": {
+          "path": "Home.md",
+          "id": "pk_homew2fixture000001",
+          "byte_sha256": "879ae61e42ac29137195b10d2d200724d5d2d91f930438ec3354438d1b4a1ed7",
+          "file_instance": "27d11b8d8b3ae60d2b218299b40884fb:1",
+          "same_object_as_process_file": true,
+          "same_object_as_read_instance": true,
+          "expected_generation": 1,
+          "observed_generation": 1
+        }
+      },
+      "state": {
+        "disk": "---\ntype: note\nid: pk_homew2fixture000001\ntitle: Home\n---\n\n# Home\n z-apart-saved\nPara A edited with saved typing.\n\nPara B line.\n",
+        "editorA": "---\ntype: note\nid: pk_homew2fixture000001\ntitle: Home\n---\n\n# Home\n z-apart-saved\nPara A edited with saved typing.\n\nPara B line.\n",
+        "editorB": "---\ntype: note\nid: pk_homew2fixture000001\ntitle: Home\n---\n\n# Home\n z-apart-saved\nPara A edited with saved typing.\n\nPara B line.\n",
+        "id": "pk_homew2fixture000001"
+      },
+      "typing_stays_in_paragraph": false,
+      "edit_applied_once": true
+    },
+    "target_id_recheck": {
+      "response": {
+        "status": "proposal",
+        "request_id": "c305cff9-286c-46ac-8d7b-5e2b70e21760",
+        "reason": "target-id-mismatch",
+        "observed": {
+          "path": "Home.md",
+          "id": "pk_homew2fixture000001",
+          "byte_sha256": "dd98271981a0e236084c1be545807f7e40e5f248ee9f49d457f0729cc663b3a2",
+          "file_instance": "27d11b8d8b3ae60d2b218299b40884fb:1",
+          "same_object_as_process_file": true,
+          "same_object_as_read_instance": true,
+          "expected_generation": 1,
+          "observed_generation": 1
+        },
+        "owner": {
+          "kind": "bridge",
+          "epoch": "27d11b8d8b3ae60d2b218299b40884fb"
+        },
+        "semantic_revision": null
+      },
+      "before_sha256": "dd98271981a0e236084c1be545807f7e40e5f248ee9f49d457f0729cc663b3a2",
+      "after_sha256": "dd98271981a0e236084c1be545807f7e40e5f248ee9f49d457f0729cc663b3a2",
+      "no_bytes_changed": true
+    },
+    "same_bytes_path_reuse": {
+      "old_sha256": "4d26e02a090112def169c469e45c34834051215f95f822cafe11d71a8cd0e491",
+      "replacement_sha256": "4d26e02a090112def169c469e45c34834051215f95f822cafe11d71a8cd0e491",
+      "replacement_same_object": false,
+      "response": {
+        "status": "proposal",
+        "request_id": "c4a63098-bbc6-46ce-9e8e-58484f1e5c94",
+        "reason": "file-instance-changed",
+        "observed": {
+          "path": "Reused.md",
+          "id": "pk_reusedw2fixture0001",
+          "byte_sha256": "4d26e02a090112def169c469e45c34834051215f95f822cafe11d71a8cd0e491",
+          "file_instance": "27d11b8d8b3ae60d2b218299b40884fb:4",
+          "same_object_as_process_file": true,
+          "same_object_as_read_instance": false,
+          "expected_generation": 1,
+          "observed_generation": 3
+        },
+        "owner": {
+          "kind": "bridge",
+          "epoch": "27d11b8d8b3ae60d2b218299b40884fb"
+        },
+        "semantic_revision": null
+      },
+      "no_write": true,
+      "observed_after_hash": "4d26e02a090112def169c469e45c34834051215f95f822cafe11d71a8cd0e491"
+    },
+    "native_rename_dirty_inbound": {
+      "response": {
+        "status": "applied",
+        "from": "Target.md",
+        "to": "Target renamed.md",
+        "before_sha256": "9273294f631c943aed25d3d5348f152ca852c3b42138148e591e228bd9f51ba1",
+        "target_exists": true,
+        "new_path": "Target renamed.md",
+        "new_text": "---\ntype: note\nid: pk_targetw2fixture00001\ntitle: Target\n---\n\n# Target\n"
+      },
+      "rename_observed": {
+        "kind": "rename-observed",
+        "request_id": "4185f223-7e8d-4a23-b2f9-7948f3d3e808",
+        "from": "Target.md",
+        "to": "Target renamed.md",
+        "at": 1795980080809
+      },
+      "competing_request": {
+        "request_id": "39ac39fb-6d11-4ded-9a8c-e2353595fe4a",
+        "target": {
+          "kind": "note",
+          "id": "pk_inboundw2fixture001",
+          "path": "Inbound.md"
+        },
+        "precondition": {
+          "byte_sha256": "a31c7f313233672e37559a363bab727e4ed5127c259f0f01b26c62e1496931f6",
+          "file_instance": "27d11b8d8b3ae60d2b218299b40884fb:5"
+        },
+        "semantic_revision": null,
+        "owner": {
+          "kind": "bridge",
+          "epoch": "27d11b8d8b3ae60d2b218299b40884fb"
+        },
+        "operation": {
+          "kind": "replace_text",
+          "find": "Inbound paragraph.",
+          "replace": "Engine paragraph must not race rename."
+        }
+      },
+      "competing_response": {
+        "status": "proposal",
+        "request_id": "39ac39fb-6d11-4ded-9a8c-e2353595fe4a",
+        "reason": "native-rename-in-progress",
+        "observed": {
+          "path": "Inbound.md"
+        },
+        "owner": {
+          "kind": "bridge",
+          "epoch": "27d11b8d8b3ae60d2b218299b40884fb"
+        },
+        "semantic_revision": null
+      },
+      "inbound_before": "---\ntype: note\nid: pk_inboundw2fixture001\ntitle: Inbound\n---\n\n# Inbound\n\nSee [[Target]].\n\nInbound paragraph.\n",
+      "inbound_after": {
+        "disk": "---\ntype: note\nid: pk_inboundw2fixture001\ntitle: Inbound\n---\n\n# Inbound\n\nS user-dirtyee [[Target renamed]].\n\nInbound paragraph.\n",
+        "editorA": "---\ntype: note\nid: pk_inboundw2fixture001\ntitle: Inbound\n---\n\n# Inbound\n\nS user-dirtyee [[Target renamed]].\n\nInbound paragraph.\n",
+        "editorB": "---\ntype: note\nid: pk_inboundw2fixture001\ntitle: Inbound\n---\n\n# Inbound\n\nS user-dirtyee [[Target renamed]].\n\nInbound paragraph.\n",
+        "id": "pk_inboundw2fixture001"
+      },
+      "base_before": "filters:\n  or:\n    - file.name == \"Target\"\n    - file.hasLink(link(\"Target\"))\nviews:\n  - type: table\n    name: Target refs\n",
+      "base_after": "filters:\n  or:\n    - file.name == \"Target\"\n    - file.hasLink(link(\"Target\"))\nviews:\n  - type: table\n    name: Target refs\n",
+      "resolved_links": {
+        "Target renamed.md": 1
+      },
+      "link_rewritten_by_obsidian": true,
+      "typed_text_preserved": true,
+      "base_reference_untouched": true,
+      "competing_engine_edit_held": true,
+      "competing_edit_not_present": true,
+      "panes_equal": true
+    }
+  }
+}

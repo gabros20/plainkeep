@@ -1,0 +1,35 @@
+{
+ "n": 10,
+ "in_place": 0,
+ "moved_to_other_text": 10,
+ "lost": 0,
+ "examples": [
+  {
+   "lines": [
+    "Para A edited.",
+    "Para B q0 line."
+   ],
+   "in_place": false,
+   "moved": true,
+   "lost": false
+  },
+  {
+   "lines": [
+    "Para A edited.",
+    "Para B q1 line."
+   ],
+   "in_place": false,
+   "moved": true,
+   "lost": false
+  },
+  {
+   "lines": [
+    "Para A edited.",
+    "Para B q2 line."
+   ],
+   "in_place": false,
+   "moved": true,
+   "lost": false
+  }
+ ]
+}

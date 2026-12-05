@@ -1,0 +1,182 @@
+Round 5 · files and links: R26 (arrive, naming), R27, R28, R29 — proto/review5/files/
+Run 2026-11-28 on macOS (APFS), Python 3.12, markdown-it-py 3.0.0 (used only through the 0.9 resolver).
+Run: python3 -B run_all.py   (all four pass; each test file also runs alone)
+
+Files
+  v09/                 byte-identical copies of the 0.9 code: header_a.py links_a.py adopt.py gen_links.py
+                       legacy/casefold_pinned.json kit/vectors/{links,globs}.json (from proto/review4/files) and
+                       library/{check,catalog}.py (from proto/library). cmp-checked after every run.
+  common.py            scratch folders (outside the repo) for the on-disk 0.9 repro vaults
+  records10.py         R27 membership from bytes, duplicate ids, contract activation, batch enrollment;
+                       R26 arrival and naming. A vault is {path: bytes}; no device state exists.
+                       staged=True reads the page-23 text literally; staged=False is the amended rule.
+  links10.py           R28: the 0.9 resolver with only the bare-name step replaced; the link Tracker
+                       (became-ambiguous / retargeted + repair); the forms the engine writes
+  plans10.py           R29: faults vs diagnostics; gate09 (0.9 §14 as stated) and gate10 (staged / amended)
+  test_repro.py        the reviewer's failures on the 0.9 copies, asserted present
+  test_records10.py test_links10.py test_plans10.py   the redesign; `*_staged_fails` tests show the staged
+                       rule failing and the amendment fixing it
+
+=====================================================================================================
+1. REPRODUCED on the copied 0.9 code (test_repro.py, 6 tests, 9 assertions of failure, all present)
+=====================================================================================================
+Sol 3a (1)  legacy/example.md with type+id, enroll(): written=false, 0 vault writes; the device's observe() says
+            record; a fresh copy (same Markdown + manifest, no .plainkeep/) says unenrolled.
+Sol 3b (1)  library check.py accepts a `recipe` contract for recipes/ (0 findings); adopt.classify turns the
+            adopted recipes/soup.md into "managed" with only `glob-ignored-reserved`; observe() reports nothing
+            else; the never-enrolled recipes/bread.md silently becomes an id-less "record".
+Sol 4 (2)   [[setup]] in legacy/guide.md: notes/setup.md, then legacy/setup.md once discovered (warning only
+            `not-enrolled`, no diagnostic in observe()); [[/notes/setup]] stays bound. Inventory and on-disk.
+Sol 1 (5)   Untitled.md and "Untitled 3.md" at the root are stray, unmanaged, not adoptable (2); an agent's
+            notes/kitchen-plan.md (no header) and notes/agent.md (title only) are id-less "records" that no act
+            can give an id (`not-adoptable`) (2); filing sources/2026/paper.md is refused by the §14 Typed gate
+            because notes/kitchen.md has a draft link [[Kitchen plan]] (1).
+
+=====================================================================================================
+2. THE REDESIGN, TESTED (39 tests: records 24, links 8, plans 7; all pass)
+=====================================================================================================
+R27 membership. A file is a record from its bytes alone: legacy/example.md is a record on the device, on a
+  fresh copy and with a lying .plainkeep/engine/state.json beside it. An adopted file with an id and no type is
+  enrolled by writing `type` (id kept, D28), so every copy agrees; a changed file is `stale-preview`.
+  recipes/: a hand-written contract is a draft and claims nothing; activate() is refused `collection-occupied`
+  (occupants soup.md, bread.md), the reader sees no change; bread.md (a note record) blocks until moved;
+  after the batch, activation writes `status: active` and soup.md is a recipe in the collection.
+  duplicate-id: a Finder and an Obsidian copy of notes/setup.md -> one group, keeper notes/setup.md in all 5
+  shuffled orders (computed path); confirm=false writes nothing; confirm gives the copies new ids. Identical
+  valid-slug copies still give one keeper everywhere (smallest path). A file copied from another vault with its
+  id is a record at once, not an arrival; `misplaced` / `type-absent` are proposals, nothing moves.
+R26 arrival. "New" is decided as follows (the brief's question):
+  - from BYTES: an arrival is a .md that is not a record and has no `id`, located directly in an ACTIVE
+    collection folder (or a folder its path template makes), or at the root / the host's new-note folder.
+    Because activation requires a folder with nothing but its own records (F3), every id-less file in an active
+    collection folder arrived after activation; no device has to remember what it saw. A file MOVED into a
+    collection is an arrival exactly like one created there (same bytes -> the same plan, tested); links that
+    reached it under its old name follow it (F11).
+  - from EVENTS (one device's watcher), only to wait or to ask: an empty file is never enrolled; a file changed
+    within 2 s is `settling`; more than 3 arrivals into one folder within 5 s, or on a cold scan, are a
+    `burst-batch` (an import: previewed batch enrollment). Because arrival ids are derived (F4) and names come
+    from bytes, two devices that enroll the same arrival write identical bytes; events never change WHAT is
+    written, only WHEN.
+  Tested: Cmd+N empty -> held; "Untitled 3.md" -> notes/buy-milk-and-eggs.md; agent files enrolled in place,
+  every byte kept, second pass idempotent; Untitled/Untitled 1/Untitled 2 titled Groceries beside an existing
+  groceries -> -2, -3, -4; sources/Untitled.md -> sources/2026/<slug>.md with created; sources/2025/x.md is an
+  arrival, sources/misc/y.md is not; a declared `type: source` in notes/ is kept and reported misplaced; a
+  template-inserted taken id is held (`id-taken`); "Meeting 10.15.md" -> meeting-10-15 (a dot is not a suffix).
+R28. Sol 4 fixed: the sibling makes [[setup]] ambiguous and the Tracker reports became-ambiguous, old
+  notes/setup.md, repair [[notes/setup]]; the reverse direction (a new vault note vs an adopted wiki's own
+  link) is reported the same way; an out-of-band Finder rename + an alias elsewhere -> `retargeted` with repair
+  by id ([[notes/setup-old]]), reported once; draft links that come to resolve report nothing;
+  shadows-folder-scoped is gone; link_text writes bare names within a scope and path forms across scopes,
+  falling back to [[/root/path]] when the shortest suffix is itself ambiguous.
+R29. The unrelated draft link no longer blocks filing a source (gate09 refuses, gate10 passes); a draft link
+  in the plan is a diagnostic `unresolved`; a broken relation it adds is refused; one already there does not
+  block an edit; a duplicate id it adds is refused.
+
+0.9 VECTORS RE-RUN on links10 (test_links10.py; every change classified, 0 unexplained)
+  kit/vectors/links.json: 195 Markdown destinations unchanged; 205 wikilink destinations, 19 change; 661
+  document occurrences, 16 change (12 of 169 documents). 35 changed outcomes:
+    29  shadow-warning-dropped              resolved, same target, `shadows-folder-scoped` removed
+     5  own-scope-now-ambiguous-with-vault  0.9 resolved in the source's folder scope (D30); now ambiguous
+                                            with the vault-scope record of the same key
+     1  ambiguous-gains-vault-candidates    already ambiguous inside its scope; now also lists vault names
+  generated corpus (gen_links seed 7: 4,000 documents + 6,000 destinations = 20,822 outcomes): 557 change:
+    430 shadow-warning-dropped, 125 own-scope-now-ambiguous-with-vault, 2 ambiguous-gains-vault-candidates.
+  kit/vectors/globs.json: all 48 keep their outcome under the new location rule.
+  The kit's expected outputs must be regenerated for these 35 (R28 changes the standard, not a bug).
+
+=====================================================================================================
+3. AMENDMENTS (where the staged rules failed in a test; spec-ready wording)
+=====================================================================================================
+F1  (R27) Failed: "a type that names a contract" makes membership depend on ANOTHER file. Deleting
+    types/meeting.md in Finder, or a sync that delivers types/ last, silently de-records every meeting
+    (fresh copy: 1 record instead of 3) and links to them go missing.
+    Rule: "A Markdown file is a record when no winning `unmanaged` glob covers it and its header parses and has
+    a string `type` and a string `id`. Whether the type has a contract does not change this: a record whose
+    type has none is `type-absent`, a Typed fault."
+F2  (R27) Failed: "the later path gets a new id" — "later" is not in the bytes; devices would propose
+    different keepers. Rule: "The proposed keeper of a duplicate id is the file at its computed path, then the
+    one with the earliest `created`, then the smallest path by code point. Every other file gets a new id
+    when a person confirms."
+F3  (R27) Failed: if activation is not stored, "active" must be recomputed as "the folder holds only its
+    records"; one Cmd+N file in notes/ then takes `note` off its folder on every copy and the file is never
+    enrolled. Rule: "A contract claims its collection folder only when its header says `status: active`. The
+    engine writes it once the folder holds nothing but the type's records (after a batch enrollment if
+    needed). A contract without it is a draft: it validates records of its type and claims no folder."
+F4  (R26) Failed: two engines enrolling the same synced arrival with random ids write different headers (a
+    conflict). Rule: "An id minted on arrival or batch enrollment is `pk_` + the first 20 lowercase base32
+    characters of SHA-256("pkf-arrival/1" 0 vault id 0 path 0 bytes 0 n), n the smallest from 0 that gives an
+    id no record has."
+F5  (R26) Failed: AGENTS.md and README.md written at the root are moved into notes/. Rule: "`init` writes
+    `unmanaged: [README.md, AGENTS.md, CLAUDE.md, GEMINI.md, CONTRIBUTING.md, CHANGELOG.md, LICENSE.md]`."
+F6  (R26) "Folded to the slug grammar" is not an algorithm. Rule: "Fold: NFC; lowercase; drop U+0027,
+    U+2019 and U+02BC; replace every run of characters the slug grammar does not allow with one hyphen; trim
+    hyphens and leading marks; cut at the last hyphen at or before 60 characters (hard cut if that hyphen is
+    before 20); an empty result is `untitled`. A folded name that is a device name counts as taken."
+    Vectors in test_records10.Fold (Grandma's Soup -> grandmas-soup, C# tips -> c-tips, 🚀 Launch! -> launch,
+    ??? -> untitled, NFD Café -> café, メモ・ノート kept, CON -> con-2).
+F7  (R26) Failed: Cmd+N, then the inline title "Kitchen plan" (Obsidian renames the file) -> named from the
+    first body line, the person's title lost. Rule: "The title is the `title` key, else the first `# `
+    heading, else the file name unless it is an editor placeholder (`Untitled`, `Untitled N` and the forms
+    the host reports), else the first non-empty line without list, quote or heading markers. When the title
+    came from the file name and the name changes, `title` is written."
+F8  (R26) Failed: two Excalidraw drawings arrive as notes excalidraw-data and excalidraw-data-2. Rule: "A
+    file whose name ends in a dotted suffix that a contract or the host lists (`.excalidraw.md`), or whose
+    header has a host plugin's marker key (`excalidraw-plugin`, `kanban-plugin`), arrives only as the type
+    that lists the suffix and is titled by its file name; with no such type it is not an arrival."
+F9  (R26) Failed: "anywhere else -> inbox" empties a folder the person just made (Projects/Kitchen/plan.md ->
+    notes/plan.md) and flattens an export dropped into a collection (notes/Old export/a.md -> notes/a.md).
+    Rule: "Files at the root, or in the host's new-note folder when it is set to a folder, go to the inbox.
+    An id-less file in any other folder outside collections (`stray-new`), or in a collection subfolder the
+    path template never makes (`import-subfolder`), stays where it is as an attention item whose default is a
+    previewed enrollment. With the host's 'same folder as current file', new files anywhere are `stray-new`."
+F10 (R26) Failed: the staged rule keeps any valid slug, so `Kitchen-Plan.md` lands beside kitchen-plan.md (two
+    names, one key; one file on APFS), and root `setup.md` collides with notes/setup.md with no rule
+    (`path-taken`). Rule: "An arrival keeps its file name only when the name is already its own fold and free
+    in the target scope; otherwise it is named from its title, and a taken name gets the smallest free -2, -3."
+F11 (R26) Failed: "renamed once, before anything links to it" is false in Obsidian's ordinary flow: Home links
+    [[Kitchen plan]], clicking it creates `Kitchen plan.md`, and the staged rename leaves the link missing (also
+    a moved-in "Grandma's Soup.md" linked from an adopted file). Rule: "When an arrival is renamed, its former
+    name, unless a placeholder, becomes an alias, and every wikilink that names it is rewritten in the same
+    plan to the new name with the former text as its label, in path form when the source is in another scope.
+    A file where the same text also appears outside a link (code) is not rewritten; the alias carries it."
+F12 (R27) Failed: with the staged reading, writing types/meeting.md turns legacy/standup.md (`type: meeting`
+    from an older tool) into a record, outside the occupancy check. Rule: "The activation preview lists every
+    file outside the collection folder whose header names the type; they are validated by it from activation
+    on." (With F1 they are records already; the change is only in how they validate.)
+F13 (R29) Failed: "only for faults it introduces on records it changes" accepts deleting a hub that another
+    record relates to (`up: [[hub-x]]`), and accepts creating notes/setup.md that silently makes an adopted
+    guide's [[setup]] ambiguous. Rule: "A plan is refused for a fault it introduces on a record it writes, or
+    on a typed relation of any other record. A body link of another record that the plan would make ambiguous
+    or point elsewhere is rewritten, in the same plan and shown in its preview, to the path form of its old
+    target. Faults present before the plan never refuse it."
+F14 (obsidian profile) Observed: a template carrying `type` and `id` makes the template and every note made
+    from it one duplicate-id group (3 files). Rule: "The `obsidian` profile adds the host's template folder to
+    `unmanaged` at init, and `check_type` refuses a `## Template` that contains `id`." (The first half is
+    tested; check_type is not.)
+F15 (R28 x R26) Failed: under R28 an engine-chosen name makes an adopted wiki's own [[ideas]] ambiguous the
+    moment a new note is named `ideas`. Rule: "A name the engine chooses (create, arrival, rename) is free
+    only when no registry entry in a scope that could see it holds its key: for a vault-scope name, no scope
+    at all; for a folder-scope name, neither its folder nor the vault." (The new note becomes ideas-2; its
+    title stays "Ideas".)
+F16 (R28, wording) "every record whose name key matches" must read "every registry entry" (records, aliases,
+    adopted files not yet records, assets): the 0.9 vectors and Sol 4's sibling (an unenrolled file) depend on it.
+
+=====================================================================================================
+4. WHAT STAYS UNTESTED
+=====================================================================================================
+- No real Obsidian: the timing of the inline-title rename vs enrollment (a placeholder-named file should not
+  be enrolled while open; the plugin knows), enrolling through the editor API while a note is open (R34),
+  localised placeholder names, how the core Templates plugin merges a template's frontmatter, and what
+  Obsidian shows for an ambiguous basename or for [[/root/path]] (the repair and cross-scope forms).
+- The cost of R28 on real adopted vaults: on the generated corpus 125 of 20,822 outcomes (0.6%) become
+  ambiguous inside an adopted folder; common names (index, todo, ideas, readme) in a real legacy wiki may be
+  far more. F15 stops the engine causing it; files that arrive by sync or Finder still do (reported).
+- Devices with different registry views can choose different -2 suffixes for two arrivals of one title
+  (F4 makes ids converge, not names).
+- A record renamed in Obsidian to a non-slug name after enrollment: no rule (0.9 calls it a Files fault).
+- Burst limits (3 files / 5 s) are guesses; the link rewrite is text-level with a parsed-count guard, not
+  positional; retype, move, supersede and init beyond the manifest are other areas.
+- All vaults here are in memory except the 0.9 repros (on APFS); no case-sensitive volume was used.
+
+Cleanup: the 0.9 repro vaults go to the session scratchpad (r5-files/), deleted with `trash` after the run; no
+__pycache__ is written (PYTHONDONTWRITEBYTECODE=1, -B). Nothing outside proto/review5/files/ was written.

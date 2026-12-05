@@ -1,0 +1,1340 @@
+{
+  "after_confirmed_activation_sha256_inventory": {
+    "External/foreign-metadata.md": {
+      "bytes": 110,
+      "sha256": "98aaee7c5387968121d61b7ca05cb5216cf86e16d1bac75d6f6e84d393b124b1"
+    },
+    "Notes/duplicate-a.md": {
+      "bytes": 81,
+      "sha256": "069370ca5cd2a8fec91482ebebe6c2fe604118d28d5a5aa297fc9690f38cdb37"
+    },
+    "Notes/duplicate-b.md": {
+      "bytes": 81,
+      "sha256": "069370ca5cd2a8fec91482ebebe6c2fe604118d28d5a5aa297fc9690f38cdb37"
+    },
+    "Notes/malformed-id.md": {
+      "bytes": 64,
+      "sha256": "b578bbf51fb1dfc847fa7ae1c948ac8a4f5c850f88a50f10b13fffb0a2efea24"
+    },
+    "Notes/no-status.md": {
+      "bytes": 48,
+      "sha256": "f37d956b4b34e7917333b20eee4d4ab906153ef271bc112322ac07c2b803c38d"
+    },
+    "Notes/unenabled-meeting.md": {
+      "bytes": 89,
+      "sha256": "8d72925bb762f9c920c74c456ef5e821a7a1308a0a7cec03ff6c73e8e018355b"
+    },
+    "Notes/valid-id.md": {
+      "bytes": 83,
+      "sha256": "a8de71cccdb1675f85eefdeeb596f0000d5f75813eecf0301ba28404d50bbb12"
+    },
+    "plainkeep/legacy-note.md": {
+      "bytes": 112,
+      "sha256": "4b5bc3a6b2e60c9472ee7ac3d9e7a969e9c09152c6dfe5fd25c81eee851dace3"
+    },
+    "plainkeep/local.ini": {
+      "bytes": 18,
+      "sha256": "b6b9fd56cda4ca0ae25abe5e390662edb95c526a1949e734aad3c2f654a1fd09"
+    },
+    "plainkeep/types/task.type.md": {
+      "bytes": 234,
+      "sha256": "912dd0ddf595d238a6d65e2637026724e107c2ceb9adfe80fbb4d8b0b8727b1e"
+    },
+    "plainkeep/vault.md": {
+      "bytes": 213,
+      "sha256": "c63749f6a8d5c778c995b6d1a214acfa93b92e8a5e86235f8903c6f6463ddac4"
+    },
+    "templates/Personal weekly.md": {
+      "bytes": 39,
+      "sha256": "f67ee894537194f56d3c30b1c1ee3e48123560ae4b374742bfc13b312ae7fd01"
+    },
+    "templates/Task template.md": {
+      "bytes": 68,
+      "sha256": "26527fdefcc7ae99886b82950cd889598166ee0f745a8b546563adc15ee80905"
+    }
+  },
+  "after_open_sha256_inventory": {
+    "External/foreign-metadata.md": {
+      "bytes": 110,
+      "sha256": "98aaee7c5387968121d61b7ca05cb5216cf86e16d1bac75d6f6e84d393b124b1"
+    },
+    "Notes/duplicate-a.md": {
+      "bytes": 81,
+      "sha256": "069370ca5cd2a8fec91482ebebe6c2fe604118d28d5a5aa297fc9690f38cdb37"
+    },
+    "Notes/duplicate-b.md": {
+      "bytes": 81,
+      "sha256": "069370ca5cd2a8fec91482ebebe6c2fe604118d28d5a5aa297fc9690f38cdb37"
+    },
+    "Notes/malformed-id.md": {
+      "bytes": 64,
+      "sha256": "b578bbf51fb1dfc847fa7ae1c948ac8a4f5c850f88a50f10b13fffb0a2efea24"
+    },
+    "Notes/no-status.md": {
+      "bytes": 48,
+      "sha256": "f37d956b4b34e7917333b20eee4d4ab906153ef271bc112322ac07c2b803c38d"
+    },
+    "Notes/unenabled-meeting.md": {
+      "bytes": 89,
+      "sha256": "8d72925bb762f9c920c74c456ef5e821a7a1308a0a7cec03ff6c73e8e018355b"
+    },
+    "Notes/valid-id.md": {
+      "bytes": 83,
+      "sha256": "a8de71cccdb1675f85eefdeeb596f0000d5f75813eecf0301ba28404d50bbb12"
+    },
+    "plainkeep/legacy-note.md": {
+      "bytes": 112,
+      "sha256": "4b5bc3a6b2e60c9472ee7ac3d9e7a969e9c09152c6dfe5fd25c81eee851dace3"
+    },
+    "plainkeep/local.ini": {
+      "bytes": 18,
+      "sha256": "b6b9fd56cda4ca0ae25abe5e390662edb95c526a1949e734aad3c2f654a1fd09"
+    },
+    "templates/Personal weekly.md": {
+      "bytes": 39,
+      "sha256": "f67ee894537194f56d3c30b1c1ee3e48123560ae4b374742bfc13b312ae7fd01"
+    },
+    "templates/Task template.md": {
+      "bytes": 68,
+      "sha256": "26527fdefcc7ae99886b82950cd889598166ee0f745a8b546563adc15ee80905"
+    }
+  },
+  "after_preview_sha256_inventory": {
+    "External/foreign-metadata.md": {
+      "bytes": 110,
+      "sha256": "98aaee7c5387968121d61b7ca05cb5216cf86e16d1bac75d6f6e84d393b124b1"
+    },
+    "Notes/duplicate-a.md": {
+      "bytes": 81,
+      "sha256": "069370ca5cd2a8fec91482ebebe6c2fe604118d28d5a5aa297fc9690f38cdb37"
+    },
+    "Notes/duplicate-b.md": {
+      "bytes": 81,
+      "sha256": "069370ca5cd2a8fec91482ebebe6c2fe604118d28d5a5aa297fc9690f38cdb37"
+    },
+    "Notes/malformed-id.md": {
+      "bytes": 64,
+      "sha256": "b578bbf51fb1dfc847fa7ae1c948ac8a4f5c850f88a50f10b13fffb0a2efea24"
+    },
+    "Notes/no-status.md": {
+      "bytes": 48,
+      "sha256": "f37d956b4b34e7917333b20eee4d4ab906153ef271bc112322ac07c2b803c38d"
+    },
+    "Notes/unenabled-meeting.md": {
+      "bytes": 89,
+      "sha256": "8d72925bb762f9c920c74c456ef5e821a7a1308a0a7cec03ff6c73e8e018355b"
+    },
+    "Notes/valid-id.md": {
+      "bytes": 83,
+      "sha256": "a8de71cccdb1675f85eefdeeb596f0000d5f75813eecf0301ba28404d50bbb12"
+    },
+    "plainkeep/legacy-note.md": {
+      "bytes": 112,
+      "sha256": "4b5bc3a6b2e60c9472ee7ac3d9e7a969e9c09152c6dfe5fd25c81eee851dace3"
+    },
+    "plainkeep/local.ini": {
+      "bytes": 18,
+      "sha256": "b6b9fd56cda4ca0ae25abe5e390662edb95c526a1949e734aad3c2f654a1fd09"
+    },
+    "templates/Personal weekly.md": {
+      "bytes": 39,
+      "sha256": "f67ee894537194f56d3c30b1c1ee3e48123560ae4b374742bfc13b312ae7fd01"
+    },
+    "templates/Task template.md": {
+      "bytes": 68,
+      "sha256": "26527fdefcc7ae99886b82950cd889598166ee0f745a8b546563adc15ee80905"
+    }
+  },
+  "after_unconfirmed_activation_sha256_inventory": {
+    "External/foreign-metadata.md": {
+      "bytes": 110,
+      "sha256": "98aaee7c5387968121d61b7ca05cb5216cf86e16d1bac75d6f6e84d393b124b1"
+    },
+    "Notes/duplicate-a.md": {
+      "bytes": 81,
+      "sha256": "069370ca5cd2a8fec91482ebebe6c2fe604118d28d5a5aa297fc9690f38cdb37"
+    },
+    "Notes/duplicate-b.md": {
+      "bytes": 81,
+      "sha256": "069370ca5cd2a8fec91482ebebe6c2fe604118d28d5a5aa297fc9690f38cdb37"
+    },
+    "Notes/malformed-id.md": {
+      "bytes": 64,
+      "sha256": "b578bbf51fb1dfc847fa7ae1c948ac8a4f5c850f88a50f10b13fffb0a2efea24"
+    },
+    "Notes/no-status.md": {
+      "bytes": 48,
+      "sha256": "f37d956b4b34e7917333b20eee4d4ab906153ef271bc112322ac07c2b803c38d"
+    },
+    "Notes/unenabled-meeting.md": {
+      "bytes": 89,
+      "sha256": "8d72925bb762f9c920c74c456ef5e821a7a1308a0a7cec03ff6c73e8e018355b"
+    },
+    "Notes/valid-id.md": {
+      "bytes": 83,
+      "sha256": "a8de71cccdb1675f85eefdeeb596f0000d5f75813eecf0301ba28404d50bbb12"
+    },
+    "plainkeep/legacy-note.md": {
+      "bytes": 112,
+      "sha256": "4b5bc3a6b2e60c9472ee7ac3d9e7a969e9c09152c6dfe5fd25c81eee851dace3"
+    },
+    "plainkeep/local.ini": {
+      "bytes": 18,
+      "sha256": "b6b9fd56cda4ca0ae25abe5e390662edb95c526a1949e734aad3c2f654a1fd09"
+    },
+    "templates/Personal weekly.md": {
+      "bytes": 39,
+      "sha256": "f67ee894537194f56d3c30b1c1ee3e48123560ae4b374742bfc13b312ae7fd01"
+    },
+    "templates/Task template.md": {
+      "bytes": 68,
+      "sha256": "26527fdefcc7ae99886b82950cd889598166ee0f745a8b546563adc15ee80905"
+    }
+  },
+  "after_unscoped_preview_sha256_inventory": {
+    "External/foreign-metadata.md": {
+      "bytes": 110,
+      "sha256": "98aaee7c5387968121d61b7ca05cb5216cf86e16d1bac75d6f6e84d393b124b1"
+    },
+    "Notes/duplicate-a.md": {
+      "bytes": 81,
+      "sha256": "069370ca5cd2a8fec91482ebebe6c2fe604118d28d5a5aa297fc9690f38cdb37"
+    },
+    "Notes/duplicate-b.md": {
+      "bytes": 81,
+      "sha256": "069370ca5cd2a8fec91482ebebe6c2fe604118d28d5a5aa297fc9690f38cdb37"
+    },
+    "Notes/malformed-id.md": {
+      "bytes": 64,
+      "sha256": "b578bbf51fb1dfc847fa7ae1c948ac8a4f5c850f88a50f10b13fffb0a2efea24"
+    },
+    "Notes/no-status.md": {
+      "bytes": 48,
+      "sha256": "f37d956b4b34e7917333b20eee4d4ab906153ef271bc112322ac07c2b803c38d"
+    },
+    "Notes/unenabled-meeting.md": {
+      "bytes": 89,
+      "sha256": "8d72925bb762f9c920c74c456ef5e821a7a1308a0a7cec03ff6c73e8e018355b"
+    },
+    "Notes/valid-id.md": {
+      "bytes": 83,
+      "sha256": "a8de71cccdb1675f85eefdeeb596f0000d5f75813eecf0301ba28404d50bbb12"
+    },
+    "plainkeep/legacy-note.md": {
+      "bytes": 112,
+      "sha256": "4b5bc3a6b2e60c9472ee7ac3d9e7a969e9c09152c6dfe5fd25c81eee851dace3"
+    },
+    "plainkeep/local.ini": {
+      "bytes": 18,
+      "sha256": "b6b9fd56cda4ca0ae25abe5e390662edb95c526a1949e734aad3c2f654a1fd09"
+    },
+    "templates/Personal weekly.md": {
+      "bytes": 39,
+      "sha256": "f67ee894537194f56d3c30b1c1ee3e48123560ae4b374742bfc13b312ae7fd01"
+    },
+    "templates/Task template.md": {
+      "bytes": 68,
+      "sha256": "26527fdefcc7ae99886b82950cd889598166ee0f745a8b546563adc15ee80905"
+    }
+  },
+  "before_open_sha256_inventory": {
+    "External/foreign-metadata.md": {
+      "bytes": 110,
+      "sha256": "98aaee7c5387968121d61b7ca05cb5216cf86e16d1bac75d6f6e84d393b124b1"
+    },
+    "Notes/duplicate-a.md": {
+      "bytes": 81,
+      "sha256": "069370ca5cd2a8fec91482ebebe6c2fe604118d28d5a5aa297fc9690f38cdb37"
+    },
+    "Notes/duplicate-b.md": {
+      "bytes": 81,
+      "sha256": "069370ca5cd2a8fec91482ebebe6c2fe604118d28d5a5aa297fc9690f38cdb37"
+    },
+    "Notes/malformed-id.md": {
+      "bytes": 64,
+      "sha256": "b578bbf51fb1dfc847fa7ae1c948ac8a4f5c850f88a50f10b13fffb0a2efea24"
+    },
+    "Notes/no-status.md": {
+      "bytes": 48,
+      "sha256": "f37d956b4b34e7917333b20eee4d4ab906153ef271bc112322ac07c2b803c38d"
+    },
+    "Notes/unenabled-meeting.md": {
+      "bytes": 89,
+      "sha256": "8d72925bb762f9c920c74c456ef5e821a7a1308a0a7cec03ff6c73e8e018355b"
+    },
+    "Notes/valid-id.md": {
+      "bytes": 83,
+      "sha256": "a8de71cccdb1675f85eefdeeb596f0000d5f75813eecf0301ba28404d50bbb12"
+    },
+    "plainkeep/legacy-note.md": {
+      "bytes": 112,
+      "sha256": "4b5bc3a6b2e60c9472ee7ac3d9e7a969e9c09152c6dfe5fd25c81eee851dace3"
+    },
+    "plainkeep/local.ini": {
+      "bytes": 18,
+      "sha256": "b6b9fd56cda4ca0ae25abe5e390662edb95c526a1949e734aad3c2f654a1fd09"
+    },
+    "templates/Personal weekly.md": {
+      "bytes": 39,
+      "sha256": "f67ee894537194f56d3c30b1c1ee3e48123560ae4b374742bfc13b312ae7fd01"
+    },
+    "templates/Task template.md": {
+      "bytes": 68,
+      "sha256": "26527fdefcc7ae99886b82950cd889598166ee0f745a8b546563adc15ee80905"
+    }
+  },
+  "checks": {
+    "activation-does-not-replay-actions": true,
+    "all-in-scope-notes-with-role-changes-are-listed": true,
+    "approval-bound-to-observed-inventory-and-manifest-last": true,
+    "changed-existing-note-invalidates-preview-before-write": true,
+    "confirmed-activation-only-creates-planned-paths": true,
+    "duplicate-ids-both-held": true,
+    "every-preexisting-file-hash-preserved": true,
+    "existing-plainkeep-file-preserved": true,
+    "foreign-same-spelling-is-explicitly-out-of-scope": true,
+    "ids-spelling-in-new-contract": true,
+    "malformed-id-held": true,
+    "managed-admission-separate-from-identity": true,
+    "occupied-destination-is-held-without-overwrite": true,
+    "only-enabled-task-contract-interprets-type": true,
+    "open-zero-write": true,
+    "other-template-remains-native": true,
+    "plainkeep-markdown-role-and-keys-previewed-without-task-routing": true,
+    "preview-zero-write": true,
+    "selected-template-listed-and-not-written": true,
+    "template-lookup-role-is-separate-from-adoption": true,
+    "unconfirmed-activation-zero-write": true,
+    "unique-id-candidate-listed": true,
+    "unknown-manifest-blocked": true,
+    "unknown-manifest-no-write": true,
+    "unscoped-foreign-metadata-is-listed-for-explicit-review": true,
+    "unscoped-preview-zero-write": true
+  },
+  "confirmed_activation": {
+    "create_mode": "exclusive no-replace",
+    "manifest_published_last": true,
+    "state": "activated-after-confirmation",
+    "writes": [
+      "plainkeep/types/task.type.md",
+      "plainkeep/vault.md"
+    ]
+  },
+  "fixture": "probes/fixtures/ordinary-verify-claude",
+  "inventory_delta": {
+    "changed_existing": [],
+    "created": [
+      "plainkeep/types/task.type.md",
+      "plainkeep/vault.md"
+    ],
+    "removed": []
+  },
+  "label": "model over a generated fixture; not a live Obsidian or engine measurement",
+  "occupied_destination": {
+    "activation_attempt": {
+      "reason": [
+        "plainkeep/types/task.type.md"
+      ],
+      "state": "held",
+      "writes": []
+    },
+    "after_sha256_inventory": {
+      "External/foreign-metadata.md": {
+        "bytes": 110,
+        "sha256": "98aaee7c5387968121d61b7ca05cb5216cf86e16d1bac75d6f6e84d393b124b1"
+      },
+      "Notes/duplicate-a.md": {
+        "bytes": 81,
+        "sha256": "069370ca5cd2a8fec91482ebebe6c2fe604118d28d5a5aa297fc9690f38cdb37"
+      },
+      "Notes/duplicate-b.md": {
+        "bytes": 81,
+        "sha256": "069370ca5cd2a8fec91482ebebe6c2fe604118d28d5a5aa297fc9690f38cdb37"
+      },
+      "Notes/malformed-id.md": {
+        "bytes": 64,
+        "sha256": "b578bbf51fb1dfc847fa7ae1c948ac8a4f5c850f88a50f10b13fffb0a2efea24"
+      },
+      "Notes/no-status.md": {
+        "bytes": 48,
+        "sha256": "f37d956b4b34e7917333b20eee4d4ab906153ef271bc112322ac07c2b803c38d"
+      },
+      "Notes/unenabled-meeting.md": {
+        "bytes": 89,
+        "sha256": "8d72925bb762f9c920c74c456ef5e821a7a1308a0a7cec03ff6c73e8e018355b"
+      },
+      "Notes/valid-id.md": {
+        "bytes": 83,
+        "sha256": "a8de71cccdb1675f85eefdeeb596f0000d5f75813eecf0301ba28404d50bbb12"
+      },
+      "plainkeep/legacy-note.md": {
+        "bytes": 112,
+        "sha256": "4b5bc3a6b2e60c9472ee7ac3d9e7a969e9c09152c6dfe5fd25c81eee851dace3"
+      },
+      "plainkeep/local.ini": {
+        "bytes": 18,
+        "sha256": "b6b9fd56cda4ca0ae25abe5e390662edb95c526a1949e734aad3c2f654a1fd09"
+      },
+      "plainkeep/types/task.type.md": {
+        "bytes": 24,
+        "sha256": "8f50e2c2ceaf6e1d740653d2058ce72f576c771be75f91af515e2540c66d8435"
+      },
+      "templates/Personal weekly.md": {
+        "bytes": 39,
+        "sha256": "f67ee894537194f56d3c30b1c1ee3e48123560ae4b374742bfc13b312ae7fd01"
+      },
+      "templates/Task template.md": {
+        "bytes": 68,
+        "sha256": "26527fdefcc7ae99886b82950cd889598166ee0f745a8b546563adc15ee80905"
+      }
+    },
+    "before_sha256_inventory": {
+      "External/foreign-metadata.md": {
+        "bytes": 110,
+        "sha256": "98aaee7c5387968121d61b7ca05cb5216cf86e16d1bac75d6f6e84d393b124b1"
+      },
+      "Notes/duplicate-a.md": {
+        "bytes": 81,
+        "sha256": "069370ca5cd2a8fec91482ebebe6c2fe604118d28d5a5aa297fc9690f38cdb37"
+      },
+      "Notes/duplicate-b.md": {
+        "bytes": 81,
+        "sha256": "069370ca5cd2a8fec91482ebebe6c2fe604118d28d5a5aa297fc9690f38cdb37"
+      },
+      "Notes/malformed-id.md": {
+        "bytes": 64,
+        "sha256": "b578bbf51fb1dfc847fa7ae1c948ac8a4f5c850f88a50f10b13fffb0a2efea24"
+      },
+      "Notes/no-status.md": {
+        "bytes": 48,
+        "sha256": "f37d956b4b34e7917333b20eee4d4ab906153ef271bc112322ac07c2b803c38d"
+      },
+      "Notes/unenabled-meeting.md": {
+        "bytes": 89,
+        "sha256": "8d72925bb762f9c920c74c456ef5e821a7a1308a0a7cec03ff6c73e8e018355b"
+      },
+      "Notes/valid-id.md": {
+        "bytes": 83,
+        "sha256": "a8de71cccdb1675f85eefdeeb596f0000d5f75813eecf0301ba28404d50bbb12"
+      },
+      "plainkeep/legacy-note.md": {
+        "bytes": 112,
+        "sha256": "4b5bc3a6b2e60c9472ee7ac3d9e7a969e9c09152c6dfe5fd25c81eee851dace3"
+      },
+      "plainkeep/local.ini": {
+        "bytes": 18,
+        "sha256": "b6b9fd56cda4ca0ae25abe5e390662edb95c526a1949e734aad3c2f654a1fd09"
+      },
+      "plainkeep/types/task.type.md": {
+        "bytes": 24,
+        "sha256": "8f50e2c2ceaf6e1d740653d2058ce72f576c771be75f91af515e2540c66d8435"
+      },
+      "templates/Personal weekly.md": {
+        "bytes": 39,
+        "sha256": "f67ee894537194f56d3c30b1c1ee3e48123560ae4b374742bfc13b312ae7fd01"
+      },
+      "templates/Task template.md": {
+        "bytes": 68,
+        "sha256": "26527fdefcc7ae99886b82950cd889598166ee0f745a8b546563adc15ee80905"
+      }
+    },
+    "fixture": "probes/fixtures/occupied-destination-verify-claude",
+    "preview": {
+      "activation_replays_actions": false,
+      "blockers": [
+        "plainkeep/types/task.type.md"
+      ],
+      "enabled_contracts": [
+        "task"
+      ],
+      "identity_boundary": "the confirmed existing-manifest write; no identity feature flag or registry",
+      "ignore_patterns": [
+        "External/**"
+      ],
+      "managed_replication_admission": "separate explicit admitted id set/scope; header ids and identity activation do not admit; delete outside the admitted set does not make a managed tombstone",
+      "notes": [
+        {
+          "after_role": "ignored by the explicitly previewed manifest scope",
+          "before_role": "ordinary note with foreign properties",
+          "effects_on_activation": [],
+          "foreign_metadata_marker": "cards-board",
+          "keys": {
+            "id": "pk_cccccccccccccccccccc",
+            "source_system": "cards-board",
+            "status": "done",
+            "type": "task"
+          },
+          "path": "External/foreign-metadata.md",
+          "scope": "excluded"
+        },
+        {
+          "after_role": "typed task record",
+          "before_role": "ordinary note",
+          "changes": [
+            "type/status are interpreted by the selected PKF contract"
+          ],
+          "effects_on_activation": [],
+          "identity": "hold-collision",
+          "keys": {
+            "id": "pk_bbbbbbbbbbbbbbbbbbbb",
+            "status": "done",
+            "type": "task"
+          },
+          "path": "Notes/duplicate-a.md",
+          "requires_preview_confirmation": true,
+          "scope": "included",
+          "status_display": "done",
+          "status_source": "explicit-stored-value",
+          "status_valid": true,
+          "type_status": "candidate-contract-match"
+        },
+        {
+          "after_role": "typed task record",
+          "before_role": "ordinary note",
+          "changes": [
+            "type/status are interpreted by the selected PKF contract"
+          ],
+          "effects_on_activation": [],
+          "identity": "hold-collision",
+          "keys": {
+            "id": "pk_bbbbbbbbbbbbbbbbbbbb",
+            "status": "done",
+            "type": "task"
+          },
+          "path": "Notes/duplicate-b.md",
+          "requires_preview_confirmation": true,
+          "scope": "included",
+          "status_display": "done",
+          "status_source": "explicit-stored-value",
+          "status_valid": true,
+          "type_status": "candidate-contract-match"
+        },
+        {
+          "after_role": "typed task record",
+          "before_role": "ordinary note",
+          "changes": [
+            "type/status are interpreted by the selected PKF contract"
+          ],
+          "effects_on_activation": [],
+          "identity": "hold-malformed",
+          "keys": {
+            "id": "pk_BAD",
+            "status": "done",
+            "type": "task"
+          },
+          "path": "Notes/malformed-id.md",
+          "requires_preview_confirmation": true,
+          "scope": "included",
+          "status_display": "done",
+          "status_source": "explicit-stored-value",
+          "status_valid": true,
+          "type_status": "candidate-contract-match"
+        },
+        {
+          "after_role": "typed task record",
+          "before_role": "ordinary note",
+          "changes": [
+            "type/status are interpreted by the selected PKF contract"
+          ],
+          "effects_on_activation": [],
+          "identity": "absent",
+          "keys": {
+            "status": null,
+            "type": "task"
+          },
+          "path": "Notes/no-status.md",
+          "requires_preview_confirmation": true,
+          "scope": "included",
+          "status_display": "inbox",
+          "status_source": "implied-display-only",
+          "type_status": "candidate-contract-match"
+        },
+        {
+          "after_role": "ordinary note",
+          "before_role": "ordinary note",
+          "changes": [
+            "id becomes a PKF identity fact after confirmed manifest activation"
+          ],
+          "effects_on_activation": [],
+          "identity": "candidate-valid-unique",
+          "keys": {
+            "id": "pk_dddddddddddddddddddd",
+            "status": "scheduled",
+            "type": "meeting"
+          },
+          "path": "Notes/unenabled-meeting.md",
+          "requires_preview_confirmation": true,
+          "scope": "included",
+          "type_status": "ordinary-property"
+        },
+        {
+          "after_role": "typed task record",
+          "before_role": "ordinary note",
+          "changes": [
+            "id becomes a PKF identity fact after confirmed manifest activation",
+            "type/status are interpreted by the selected PKF contract"
+          ],
+          "effects_on_activation": [],
+          "identity": "candidate-valid-unique",
+          "keys": {
+            "id": "pk_aaaaaaaaaaaaaaaaaaaa",
+            "status": "active",
+            "type": "task"
+          },
+          "path": "Notes/valid-id.md",
+          "requires_preview_confirmation": true,
+          "scope": "included",
+          "status_display": "active",
+          "status_source": "explicit-stored-value",
+          "status_valid": true,
+          "type_status": "candidate-contract-match"
+        }
+      ],
+      "observed_inventory_sha256": "26a676ad0228214a2dd48a717daa127f60e1fa3d9d583cfa28a109db4e324143",
+      "plainkeep_markdown": [
+        {
+          "after_role": "reserved shared-configuration path; no enabled route claims this file",
+          "before_role": "ordinary Markdown note under an unactivated plainkeep/ folder",
+          "bytes_write": false,
+          "enabled_route": null,
+          "foreign_metadata_marker": "local-indexer",
+          "id_type_status_interpretation": "none; listed for review, not parsed as a typed record",
+          "keys": {
+            "id": "pk_cccccccccccccccccccc",
+            "source_system": "local-indexer",
+            "status": "done",
+            "type": "task"
+          },
+          "path": "plainkeep/legacy-note.md",
+          "sha256": "4b5bc3a6b2e60c9472ee7ac3d9e7a969e9c09152c6dfe5fd25c81eee851dace3"
+        },
+        {
+          "after_role": "reserved shared-configuration path; no enabled route claims this file",
+          "before_role": "ordinary Markdown note under an unactivated plainkeep/ folder",
+          "bytes_write": false,
+          "enabled_route": null,
+          "foreign_metadata_marker": null,
+          "id_type_status_interpretation": "none; listed for review, not parsed as a typed record",
+          "keys": {},
+          "path": "plainkeep/types/task.type.md",
+          "sha256": "8f50e2c2ceaf6e1d740653d2058ce72f576c771be75f91af515e2540c66d8435"
+        }
+      ],
+      "plainkeep_paths": [
+        {
+          "after_role": "inside the reserved configuration namespace; interpreted only by a matching enabled route",
+          "path": "plainkeep/legacy-note.md",
+          "sha256": "4b5bc3a6b2e60c9472ee7ac3d9e7a969e9c09152c6dfe5fd25c81eee851dace3",
+          "write": "none"
+        },
+        {
+          "after_role": "inside the reserved configuration namespace; interpreted only by a matching enabled route",
+          "path": "plainkeep/local.ini",
+          "sha256": "b6b9fd56cda4ca0ae25abe5e390662edb95c526a1949e734aad3c2f654a1fd09",
+          "write": "none"
+        },
+        {
+          "after_role": "inside the reserved configuration namespace; interpreted only by a matching enabled route",
+          "path": "plainkeep/types/task.type.md",
+          "sha256": "8f50e2c2ceaf6e1d740653d2058ce72f576c771be75f91af515e2540c66d8435",
+          "write": "none"
+        }
+      ],
+      "requested_features": [
+        "types",
+        "action"
+      ],
+      "state": "blocked-path-collision",
+      "template_directory": {
+        "adopted_as_type_template": [
+          "templates/Task template.md"
+        ],
+        "after_role": "same Obsidian Templates lookup folder",
+        "before_role": "Obsidian Templates lookup folder",
+        "path": "templates"
+      },
+      "templates": [
+        {
+          "after_role": "still in Obsidian Templates lookup folder",
+          "before_role": "file in Obsidian Templates lookup folder",
+          "bytes_write": false,
+          "explicitly_selected": false,
+          "obsidian_templates_lookup": true,
+          "path": "templates/Personal weekly.md",
+          "pkf_role": "none",
+          "pkf_type_template": false,
+          "sha256": "f67ee894537194f56d3c30b1c1ee3e48123560ae4b374742bfc13b312ae7fd01"
+        },
+        {
+          "after_role": "still in Obsidian Templates lookup folder",
+          "before_role": "file in Obsidian Templates lookup folder",
+          "bytes_write": false,
+          "explicitly_selected": true,
+          "obsidian_templates_lookup": true,
+          "path": "templates/Task template.md",
+          "pkf_role": "referenced by the selected task contract",
+          "pkf_type_template": true,
+          "sha256": "26527fdefcc7ae99886b82950cd889598166ee0f745a8b546563adc15ee80905"
+        }
+      ],
+      "templates_folder": "templates",
+      "writes": [
+        {
+          "operation": "exclusive-create-no-replace",
+          "order": 1,
+          "path": "plainkeep/types/task.type.md",
+          "publish_manifest_last": false
+        },
+        {
+          "operation": "exclusive-create-no-replace",
+          "order": 2,
+          "path": "plainkeep/vault.md",
+          "publish_manifest_last": true
+        }
+      ]
+    },
+    "unchanged": true
+  },
+  "open_result": {
+    "state": "ordinary-vault-no-manifest",
+    "writes": []
+  },
+  "preview": {
+    "activation_replays_actions": false,
+    "blockers": [],
+    "enabled_contracts": [
+      "task"
+    ],
+    "identity_boundary": "the confirmed existing-manifest write; no identity feature flag or registry",
+    "ignore_patterns": [
+      "External/**"
+    ],
+    "managed_replication_admission": "separate explicit admitted id set/scope; header ids and identity activation do not admit; delete outside the admitted set does not make a managed tombstone",
+    "notes": [
+      {
+        "after_role": "ignored by the explicitly previewed manifest scope",
+        "before_role": "ordinary note with foreign properties",
+        "effects_on_activation": [],
+        "foreign_metadata_marker": "cards-board",
+        "keys": {
+          "id": "pk_cccccccccccccccccccc",
+          "source_system": "cards-board",
+          "status": "done",
+          "type": "task"
+        },
+        "path": "External/foreign-metadata.md",
+        "scope": "excluded"
+      },
+      {
+        "after_role": "typed task record",
+        "before_role": "ordinary note",
+        "changes": [
+          "type/status are interpreted by the selected PKF contract"
+        ],
+        "effects_on_activation": [],
+        "identity": "hold-collision",
+        "keys": {
+          "id": "pk_bbbbbbbbbbbbbbbbbbbb",
+          "status": "done",
+          "type": "task"
+        },
+        "path": "Notes/duplicate-a.md",
+        "requires_preview_confirmation": true,
+        "scope": "included",
+        "status_display": "done",
+        "status_source": "explicit-stored-value",
+        "status_valid": true,
+        "type_status": "candidate-contract-match"
+      },
+      {
+        "after_role": "typed task record",
+        "before_role": "ordinary note",
+        "changes": [
+          "type/status are interpreted by the selected PKF contract"
+        ],
+        "effects_on_activation": [],
+        "identity": "hold-collision",
+        "keys": {
+          "id": "pk_bbbbbbbbbbbbbbbbbbbb",
+          "status": "done",
+          "type": "task"
+        },
+        "path": "Notes/duplicate-b.md",
+        "requires_preview_confirmation": true,
+        "scope": "included",
+        "status_display": "done",
+        "status_source": "explicit-stored-value",
+        "status_valid": true,
+        "type_status": "candidate-contract-match"
+      },
+      {
+        "after_role": "typed task record",
+        "before_role": "ordinary note",
+        "changes": [
+          "type/status are interpreted by the selected PKF contract"
+        ],
+        "effects_on_activation": [],
+        "identity": "hold-malformed",
+        "keys": {
+          "id": "pk_BAD",
+          "status": "done",
+          "type": "task"
+        },
+        "path": "Notes/malformed-id.md",
+        "requires_preview_confirmation": true,
+        "scope": "included",
+        "status_display": "done",
+        "status_source": "explicit-stored-value",
+        "status_valid": true,
+        "type_status": "candidate-contract-match"
+      },
+      {
+        "after_role": "typed task record",
+        "before_role": "ordinary note",
+        "changes": [
+          "type/status are interpreted by the selected PKF contract"
+        ],
+        "effects_on_activation": [],
+        "identity": "absent",
+        "keys": {
+          "status": null,
+          "type": "task"
+        },
+        "path": "Notes/no-status.md",
+        "requires_preview_confirmation": true,
+        "scope": "included",
+        "status_display": "inbox",
+        "status_source": "implied-display-only",
+        "type_status": "candidate-contract-match"
+      },
+      {
+        "after_role": "ordinary note",
+        "before_role": "ordinary note",
+        "changes": [
+          "id becomes a PKF identity fact after confirmed manifest activation"
+        ],
+        "effects_on_activation": [],
+        "identity": "candidate-valid-unique",
+        "keys": {
+          "id": "pk_dddddddddddddddddddd",
+          "status": "scheduled",
+          "type": "meeting"
+        },
+        "path": "Notes/unenabled-meeting.md",
+        "requires_preview_confirmation": true,
+        "scope": "included",
+        "type_status": "ordinary-property"
+      },
+      {
+        "after_role": "typed task record",
+        "before_role": "ordinary note",
+        "changes": [
+          "id becomes a PKF identity fact after confirmed manifest activation",
+          "type/status are interpreted by the selected PKF contract"
+        ],
+        "effects_on_activation": [],
+        "identity": "candidate-valid-unique",
+        "keys": {
+          "id": "pk_aaaaaaaaaaaaaaaaaaaa",
+          "status": "active",
+          "type": "task"
+        },
+        "path": "Notes/valid-id.md",
+        "requires_preview_confirmation": true,
+        "scope": "included",
+        "status_display": "active",
+        "status_source": "explicit-stored-value",
+        "status_valid": true,
+        "type_status": "candidate-contract-match"
+      }
+    ],
+    "observed_inventory_sha256": "18ec0e92ab52048ef186637eeb6c913fe7564665e74872b6c51444fc38dbc7d6",
+    "plainkeep_markdown": [
+      {
+        "after_role": "reserved shared-configuration path; no enabled route claims this file",
+        "before_role": "ordinary Markdown note under an unactivated plainkeep/ folder",
+        "bytes_write": false,
+        "enabled_route": null,
+        "foreign_metadata_marker": "local-indexer",
+        "id_type_status_interpretation": "none; listed for review, not parsed as a typed record",
+        "keys": {
+          "id": "pk_cccccccccccccccccccc",
+          "source_system": "local-indexer",
+          "status": "done",
+          "type": "task"
+        },
+        "path": "plainkeep/legacy-note.md",
+        "sha256": "4b5bc3a6b2e60c9472ee7ac3d9e7a969e9c09152c6dfe5fd25c81eee851dace3"
+      }
+    ],
+    "plainkeep_paths": [
+      {
+        "after_role": "inside the reserved configuration namespace; interpreted only by a matching enabled route",
+        "path": "plainkeep/legacy-note.md",
+        "sha256": "4b5bc3a6b2e60c9472ee7ac3d9e7a969e9c09152c6dfe5fd25c81eee851dace3",
+        "write": "none"
+      },
+      {
+        "after_role": "inside the reserved configuration namespace; interpreted only by a matching enabled route",
+        "path": "plainkeep/local.ini",
+        "sha256": "b6b9fd56cda4ca0ae25abe5e390662edb95c526a1949e734aad3c2f654a1fd09",
+        "write": "none"
+      }
+    ],
+    "requested_features": [
+      "types",
+      "action"
+    ],
+    "state": "preview-ready",
+    "template_directory": {
+      "adopted_as_type_template": [
+        "templates/Task template.md"
+      ],
+      "after_role": "same Obsidian Templates lookup folder",
+      "before_role": "Obsidian Templates lookup folder",
+      "path": "templates"
+    },
+    "templates": [
+      {
+        "after_role": "still in Obsidian Templates lookup folder",
+        "before_role": "file in Obsidian Templates lookup folder",
+        "bytes_write": false,
+        "explicitly_selected": false,
+        "obsidian_templates_lookup": true,
+        "path": "templates/Personal weekly.md",
+        "pkf_role": "none",
+        "pkf_type_template": false,
+        "sha256": "f67ee894537194f56d3c30b1c1ee3e48123560ae4b374742bfc13b312ae7fd01"
+      },
+      {
+        "after_role": "still in Obsidian Templates lookup folder",
+        "before_role": "file in Obsidian Templates lookup folder",
+        "bytes_write": false,
+        "explicitly_selected": true,
+        "obsidian_templates_lookup": true,
+        "path": "templates/Task template.md",
+        "pkf_role": "referenced by the selected task contract",
+        "pkf_type_template": true,
+        "sha256": "26527fdefcc7ae99886b82950cd889598166ee0f745a8b546563adc15ee80905"
+      }
+    ],
+    "templates_folder": "templates",
+    "writes": [
+      {
+        "operation": "exclusive-create-no-replace",
+        "order": 1,
+        "path": "plainkeep/types/task.type.md",
+        "publish_manifest_last": false
+      },
+      {
+        "operation": "exclusive-create-no-replace",
+        "order": 2,
+        "path": "plainkeep/vault.md",
+        "publish_manifest_last": true
+      }
+    ]
+  },
+  "stale_preview": {
+    "activation_attempt": {
+      "approved_inventory_sha256": "18ec0e92ab52048ef186637eeb6c913fe7564665e74872b6c51444fc38dbc7d6",
+      "current_inventory_sha256": "599445a05a2e9c256a6e5ab606e273197b492db1626ccc8ff771c0b6681643a2",
+      "state": "held-stale-preview",
+      "writes": []
+    },
+    "after_attempt": {
+      "External/foreign-metadata.md": {
+        "bytes": 110,
+        "sha256": "98aaee7c5387968121d61b7ca05cb5216cf86e16d1bac75d6f6e84d393b124b1"
+      },
+      "Notes/duplicate-a.md": {
+        "bytes": 81,
+        "sha256": "069370ca5cd2a8fec91482ebebe6c2fe604118d28d5a5aa297fc9690f38cdb37"
+      },
+      "Notes/duplicate-b.md": {
+        "bytes": 81,
+        "sha256": "069370ca5cd2a8fec91482ebebe6c2fe604118d28d5a5aa297fc9690f38cdb37"
+      },
+      "Notes/malformed-id.md": {
+        "bytes": 64,
+        "sha256": "b578bbf51fb1dfc847fa7ae1c948ac8a4f5c850f88a50f10b13fffb0a2efea24"
+      },
+      "Notes/no-status.md": {
+        "bytes": 48,
+        "sha256": "f37d956b4b34e7917333b20eee4d4ab906153ef271bc112322ac07c2b803c38d"
+      },
+      "Notes/unenabled-meeting.md": {
+        "bytes": 89,
+        "sha256": "8d72925bb762f9c920c74c456ef5e821a7a1308a0a7cec03ff6c73e8e018355b"
+      },
+      "Notes/valid-id.md": {
+        "bytes": 107,
+        "sha256": "97c71ebf58d7dec3f6f793b8e445cf188cbe93e3dff4e4a39dc0c522433b4e52"
+      },
+      "plainkeep/legacy-note.md": {
+        "bytes": 112,
+        "sha256": "4b5bc3a6b2e60c9472ee7ac3d9e7a969e9c09152c6dfe5fd25c81eee851dace3"
+      },
+      "plainkeep/local.ini": {
+        "bytes": 18,
+        "sha256": "b6b9fd56cda4ca0ae25abe5e390662edb95c526a1949e734aad3c2f654a1fd09"
+      },
+      "templates/Personal weekly.md": {
+        "bytes": 39,
+        "sha256": "f67ee894537194f56d3c30b1c1ee3e48123560ae4b374742bfc13b312ae7fd01"
+      },
+      "templates/Task template.md": {
+        "bytes": 68,
+        "sha256": "26527fdefcc7ae99886b82950cd889598166ee0f745a8b546563adc15ee80905"
+      }
+    },
+    "after_simulated_external_change": {
+      "External/foreign-metadata.md": {
+        "bytes": 110,
+        "sha256": "98aaee7c5387968121d61b7ca05cb5216cf86e16d1bac75d6f6e84d393b124b1"
+      },
+      "Notes/duplicate-a.md": {
+        "bytes": 81,
+        "sha256": "069370ca5cd2a8fec91482ebebe6c2fe604118d28d5a5aa297fc9690f38cdb37"
+      },
+      "Notes/duplicate-b.md": {
+        "bytes": 81,
+        "sha256": "069370ca5cd2a8fec91482ebebe6c2fe604118d28d5a5aa297fc9690f38cdb37"
+      },
+      "Notes/malformed-id.md": {
+        "bytes": 64,
+        "sha256": "b578bbf51fb1dfc847fa7ae1c948ac8a4f5c850f88a50f10b13fffb0a2efea24"
+      },
+      "Notes/no-status.md": {
+        "bytes": 48,
+        "sha256": "f37d956b4b34e7917333b20eee4d4ab906153ef271bc112322ac07c2b803c38d"
+      },
+      "Notes/unenabled-meeting.md": {
+        "bytes": 89,
+        "sha256": "8d72925bb762f9c920c74c456ef5e821a7a1308a0a7cec03ff6c73e8e018355b"
+      },
+      "Notes/valid-id.md": {
+        "bytes": 107,
+        "sha256": "97c71ebf58d7dec3f6f793b8e445cf188cbe93e3dff4e4a39dc0c522433b4e52"
+      },
+      "plainkeep/legacy-note.md": {
+        "bytes": 112,
+        "sha256": "4b5bc3a6b2e60c9472ee7ac3d9e7a969e9c09152c6dfe5fd25c81eee851dace3"
+      },
+      "plainkeep/local.ini": {
+        "bytes": 18,
+        "sha256": "b6b9fd56cda4ca0ae25abe5e390662edb95c526a1949e734aad3c2f654a1fd09"
+      },
+      "templates/Personal weekly.md": {
+        "bytes": 39,
+        "sha256": "f67ee894537194f56d3c30b1c1ee3e48123560ae4b374742bfc13b312ae7fd01"
+      },
+      "templates/Task template.md": {
+        "bytes": 68,
+        "sha256": "26527fdefcc7ae99886b82950cd889598166ee0f745a8b546563adc15ee80905"
+      }
+    },
+    "fixture": "probes/fixtures/stale-preview-verify-claude",
+    "no_activation_write": true,
+    "preview_inventory_sha256": "18ec0e92ab52048ef186637eeb6c913fe7564665e74872b6c51444fc38dbc7d6"
+  },
+  "unconfirmed_activation": {
+    "state": "confirmation-required",
+    "writes": []
+  },
+  "unknown_manifest": {
+    "activation_attempt": {
+      "reason": "plainkeep/vault.md exists but is not a supported PKF 0.12 manifest; preserve and ask",
+      "state": "held",
+      "writes": []
+    },
+    "after_sha256_inventory": {
+      "Notes/ordinary.md": {
+        "bytes": 83,
+        "sha256": "a56a5d9e1d0935e12eda5ec8d88d1b41521dbf456d3b01e1f72a49172321421d"
+      },
+      "plainkeep/local.ini": {
+        "bytes": 18,
+        "sha256": "b6b9fd56cda4ca0ae25abe5e390662edb95c526a1949e734aad3c2f654a1fd09"
+      },
+      "plainkeep/vault.md": {
+        "bytes": 92,
+        "sha256": "4c7a810ad261fcd3a206f339ebf119fadb2bf6da6762854528a42cc70b44bedd"
+      }
+    },
+    "before_sha256_inventory": {
+      "Notes/ordinary.md": {
+        "bytes": 83,
+        "sha256": "a56a5d9e1d0935e12eda5ec8d88d1b41521dbf456d3b01e1f72a49172321421d"
+      },
+      "plainkeep/local.ini": {
+        "bytes": 18,
+        "sha256": "b6b9fd56cda4ca0ae25abe5e390662edb95c526a1949e734aad3c2f654a1fd09"
+      },
+      "plainkeep/vault.md": {
+        "bytes": 92,
+        "sha256": "4c7a810ad261fcd3a206f339ebf119fadb2bf6da6762854528a42cc70b44bedd"
+      }
+    },
+    "fixture": "probes/fixtures/unknown-manifest-verify-claude",
+    "open_result": {
+      "state": "unrecognized-manifest-read-only",
+      "writes": []
+    },
+    "preview": {
+      "manifest_path": "plainkeep/vault.md",
+      "notes": [],
+      "observed_inventory_sha256": "c2def680f5480b167e1702d1b57be321add9563d8516ef95d602976dfda78ce8",
+      "plainkeep_markdown": [],
+      "plainkeep_paths": [],
+      "reason": "plainkeep/vault.md exists but is not a supported PKF 0.12 manifest; preserve and ask",
+      "state": "blocked-unrecognized-manifest",
+      "templates": [],
+      "writes": []
+    },
+    "unchanged": true
+  },
+  "unscoped_preview": {
+    "activation_replays_actions": false,
+    "blockers": [],
+    "enabled_contracts": [
+      "task"
+    ],
+    "identity_boundary": "the confirmed existing-manifest write; no identity feature flag or registry",
+    "ignore_patterns": [],
+    "managed_replication_admission": "separate explicit admitted id set/scope; header ids and identity activation do not admit; delete outside the admitted set does not make a managed tombstone",
+    "notes": [
+      {
+        "after_role": "typed task record",
+        "before_role": "ordinary note",
+        "changes": [
+          "id becomes a PKF identity fact after confirmed manifest activation",
+          "type/status are interpreted by the selected PKF contract"
+        ],
+        "effects_on_activation": [],
+        "foreign_metadata_marker": "cards-board",
+        "identity": "candidate-valid-unique",
+        "keys": {
+          "id": "pk_cccccccccccccccccccc",
+          "source_system": "cards-board",
+          "status": "done",
+          "type": "task"
+        },
+        "ownership": "unknown; spelling and values alone do not prove PKF intent",
+        "path": "External/foreign-metadata.md",
+        "requires_preview_confirmation": true,
+        "scope": "included",
+        "status_display": "done",
+        "status_source": "explicit-stored-value",
+        "status_valid": true,
+        "type_status": "candidate-contract-match"
+      },
+      {
+        "after_role": "typed task record",
+        "before_role": "ordinary note",
+        "changes": [
+          "type/status are interpreted by the selected PKF contract"
+        ],
+        "effects_on_activation": [],
+        "identity": "hold-collision",
+        "keys": {
+          "id": "pk_bbbbbbbbbbbbbbbbbbbb",
+          "status": "done",
+          "type": "task"
+        },
+        "path": "Notes/duplicate-a.md",
+        "requires_preview_confirmation": true,
+        "scope": "included",
+        "status_display": "done",
+        "status_source": "explicit-stored-value",
+        "status_valid": true,
+        "type_status": "candidate-contract-match"
+      },
+      {
+        "after_role": "typed task record",
+        "before_role": "ordinary note",
+        "changes": [
+          "type/status are interpreted by the selected PKF contract"
+        ],
+        "effects_on_activation": [],
+        "identity": "hold-collision",
+        "keys": {
+          "id": "pk_bbbbbbbbbbbbbbbbbbbb",
+          "status": "done",
+          "type": "task"
+        },
+        "path": "Notes/duplicate-b.md",
+        "requires_preview_confirmation": true,
+        "scope": "included",
+        "status_display": "done",
+        "status_source": "explicit-stored-value",
+        "status_valid": true,
+        "type_status": "candidate-contract-match"
+      },
+      {
+        "after_role": "typed task record",
+        "before_role": "ordinary note",
+        "changes": [
+          "type/status are interpreted by the selected PKF contract"
+        ],
+        "effects_on_activation": [],
+        "identity": "hold-malformed",
+        "keys": {
+          "id": "pk_BAD",
+          "status": "done",
+          "type": "task"
+        },
+        "path": "Notes/malformed-id.md",
+        "requires_preview_confirmation": true,
+        "scope": "included",
+        "status_display": "done",
+        "status_source": "explicit-stored-value",
+        "status_valid": true,
+        "type_status": "candidate-contract-match"
+      },
+      {
+        "after_role": "typed task record",
+        "before_role": "ordinary note",
+        "changes": [
+          "type/status are interpreted by the selected PKF contract"
+        ],
+        "effects_on_activation": [],
+        "identity": "absent",
+        "keys": {
+          "status": null,
+          "type": "task"
+        },
+        "path": "Notes/no-status.md",
+        "requires_preview_confirmation": true,
+        "scope": "included",
+        "status_display": "inbox",
+        "status_source": "implied-display-only",
+        "type_status": "candidate-contract-match"
+      },
+      {
+        "after_role": "ordinary note",
+        "before_role": "ordinary note",
+        "changes": [
+          "id becomes a PKF identity fact after confirmed manifest activation"
+        ],
+        "effects_on_activation": [],
+        "identity": "candidate-valid-unique",
+        "keys": {
+          "id": "pk_dddddddddddddddddddd",
+          "status": "scheduled",
+          "type": "meeting"
+        },
+        "path": "Notes/unenabled-meeting.md",
+        "requires_preview_confirmation": true,
+        "scope": "included",
+        "type_status": "ordinary-property"
+      },
+      {
+        "after_role": "typed task record",
+        "before_role": "ordinary note",
+        "changes": [
+          "id becomes a PKF identity fact after confirmed manifest activation",
+          "type/status are interpreted by the selected PKF contract"
+        ],
+        "effects_on_activation": [],
+        "identity": "candidate-valid-unique",
+        "keys": {
+          "id": "pk_aaaaaaaaaaaaaaaaaaaa",
+          "status": "active",
+          "type": "task"
+        },
+        "path": "Notes/valid-id.md",
+        "requires_preview_confirmation": true,
+        "scope": "included",
+        "status_display": "active",
+        "status_source": "explicit-stored-value",
+        "status_valid": true,
+        "type_status": "candidate-contract-match"
+      }
+    ],
+    "observed_inventory_sha256": "18ec0e92ab52048ef186637eeb6c913fe7564665e74872b6c51444fc38dbc7d6",
+    "plainkeep_markdown": [
+      {
+        "after_role": "reserved shared-configuration path; no enabled route claims this file",
+        "before_role": "ordinary Markdown note under an unactivated plainkeep/ folder",
+        "bytes_write": false,
+        "enabled_route": null,
+        "foreign_metadata_marker": "local-indexer",
+        "id_type_status_interpretation": "none; listed for review, not parsed as a typed record",
+        "keys": {
+          "id": "pk_cccccccccccccccccccc",
+          "source_system": "local-indexer",
+          "status": "done",
+          "type": "task"
+        },
+        "path": "plainkeep/legacy-note.md",
+        "sha256": "4b5bc3a6b2e60c9472ee7ac3d9e7a969e9c09152c6dfe5fd25c81eee851dace3"
+      }
+    ],
+    "plainkeep_paths": [
+      {
+        "after_role": "inside the reserved configuration namespace; interpreted only by a matching enabled route",
+        "path": "plainkeep/legacy-note.md",
+        "sha256": "4b5bc3a6b2e60c9472ee7ac3d9e7a969e9c09152c6dfe5fd25c81eee851dace3",
+        "write": "none"
+      },
+      {
+        "after_role": "inside the reserved configuration namespace; interpreted only by a matching enabled route",
+        "path": "plainkeep/local.ini",
+        "sha256": "b6b9fd56cda4ca0ae25abe5e390662edb95c526a1949e734aad3c2f654a1fd09",
+        "write": "none"
+      }
+    ],
+    "requested_features": [
+      "types",
+      "action"
+    ],
+    "state": "preview-ready",
+    "template_directory": {
+      "adopted_as_type_template": [
+        "templates/Task template.md"
+      ],
+      "after_role": "same Obsidian Templates lookup folder",
+      "before_role": "Obsidian Templates lookup folder",
+      "path": "templates"
+    },
+    "templates": [
+      {
+        "after_role": "still in Obsidian Templates lookup folder",
+        "before_role": "file in Obsidian Templates lookup folder",
+        "bytes_write": false,
+        "explicitly_selected": false,
+        "obsidian_templates_lookup": true,
+        "path": "templates/Personal weekly.md",
+        "pkf_role": "none",
+        "pkf_type_template": false,
+        "sha256": "f67ee894537194f56d3c30b1c1ee3e48123560ae4b374742bfc13b312ae7fd01"
+      },
+      {
+        "after_role": "still in Obsidian Templates lookup folder",
+        "before_role": "file in Obsidian Templates lookup folder",
+        "bytes_write": false,
+        "explicitly_selected": true,
+        "obsidian_templates_lookup": true,
+        "path": "templates/Task template.md",
+        "pkf_role": "referenced by the selected task contract",
+        "pkf_type_template": true,
+        "sha256": "26527fdefcc7ae99886b82950cd889598166ee0f745a8b546563adc15ee80905"
+      }
+    ],
+    "templates_folder": "templates",
+    "writes": [
+      {
+        "operation": "exclusive-create-no-replace",
+        "order": 1,
+        "path": "plainkeep/types/task.type.md",
+        "publish_manifest_last": false
+      },
+      {
+        "operation": "exclusive-create-no-replace",
+        "order": 2,
+        "path": "plainkeep/vault.md",
+        "publish_manifest_last": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+Link-first prototype (pk-linkfirst), real Obsidian 1.15.1 (installer 1.14.4), macOS, isolated profile, CDP mouse/key events.
+
+Question: can a plugin make clicking [[Kitchen plan]] (no such page) create notes/kitchen-plan.md directly,
+so the PKF 0.10 §12.4 rename-after-arrival flow (F10/F11) is never needed in Obsidian?
+
+Answer: yes.
+- Obsidian's "Default location for new notes" alone: click created notes/Kitchen plan.md (folder right, name not).
+- Hooking fileManager.createNewMarkdownFileFromLinktext: NOT on the click path in 1.15.1 (plugin never ran).
+  The click path is WorkspaceLeaf.openLinkText -> fileManager.createNewFile. Hooking the public
+  WorkspaceLeaf.openLinkText works: the record is created first, Obsidian is handed its path.
+- First version lost the link rewrite in Reading view (editor buffer is not live there); fixed by using the editor
+  only in edit mode, else save the view and Vault.process.
+- trials.py: 10/10 (5 Live Preview with unsaved typing just before the click, 5 Reading view): only the slug file
+  created, the clicked link and every other link naming the page rewritten to [[slug|Title]], links inside code left,
+  unsaved text kept, the new page opened.
+
+Not covered: quick switcher "create", graph-view click on an unresolved node, Cmd+N, mobile, link text with a path.
+
+FileManager.renameFile (rename_test.py, rename_followup.py, rename_relative.py), Obsidian 1.15.1, newLinkFormat shortest unless noted:
+- Update links ON: every link to the file rewritten in one go, including header properties, labelled links, #heading,
+  #^block, embeds and path links (shortened). Code spans untouched. 4-19 ms.
+- Bare links lose their visible text: [[Kitchen plan 1]] -> [[kitchen-plan-1]] (reads "kitchen-plan-1"). Labels kept.
+- Markdown links are written by name, not path: [md](notes/Kitchen%20plan%201.md) -> [md](kitchen-plan-1.md) from a note
+  in the parent folder. Obsidian still finds it; PKF (and GitHub, other editors) do not.
+  With newLinkFormat "relative": Markdown links correct ([md](notes/kitchen-plan-8.md)), but every wikilink becomes a
+  path ([[notes/kitchen-plan-8]], [[../notes/kitchen-plan-8]]).
+- Update links OFF: the file is renamed at once, then Obsidian shows "Update links? This will affect 11 links in 2 files.
+  Always update / Just once / Do not update"; the promise waits for the answer (still waiting after 4+ minutes),
+  and the next renameFile call queues behind it. "Just once" updated the links and released the queue.
+- Note open with unsaved typing: links in it updated through the editor, typed text kept, on disk within 3 s
+  (after the promise resolved).
+- Moving into a folder that does not exist fails (ENOENT); create the folder first. Moving a whole folder works.
+
+Prototype 0.2 (v2_test.py, v2 Cmd+N rerun), Obsidian 1.15.1, isolated copy of the test vault, real key/mouse events:
+1. Link click: notes/bathroom-plan.md created directly, link rewritten with its label.             OK
+2. Cmd+N: Obsidian focuses the title bar (inline title off); "Buy milk 2" stayed as typed while the
+   note was active, became notes/buy-milk-2.md with "# Buy milk 2" and the alias once left.        OK
+   (first run typed "# Buy milk" into the title bar: file named "# Buy milk"; a leading # is now dropped)
+3. Quick switcher Shift+Enter goes through WorkspaceLeaf.openLinkText too: born as
+   notes/holiday-ideas.md, no rename.                                                                OK
+4. File written from outside (notes/Shopping list.md) while the linking note was open: enrolled
+   after settling, heading added, [[shopping-list|Shopping list]] and the Markdown link path
+   rewritten, through the open editor.                                                               OK
+5. renameFile kitchen-plan -> kitchen-renovation: Obsidian updated wikilinks (label kept), the plugin
+   fixed the Markdown link Obsidian had written by name to notes/kitchen-renovation.md.             OK
+6. New record command: title asked first, notes/paint-colours.md, no rename.                        OK
+Not covered: graph-view click on an unresolved node, mobile, other plugins creating notes, sync arrivals.

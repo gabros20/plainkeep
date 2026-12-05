@@ -1,0 +1,14 @@
+{
+ "8": {
+  "to": "r8/notes/kitchen-plan-8.md",
+  "result": "ok",
+  "Home.md": "---\nup: \"[[notes/kitchen-plan-8]]\"\nrelated:\n  - \"[[notes/kitchen-plan-8|label in a property]]\"\n---\n\n# Home 8\n\n- A bare [[notes/kitchen-plan-8]]\n- B labelled [[notes/kitchen-plan-8|my label]]\n- C heading [[notes/kitchen-plan-8#Budget]]\n- D block [[notes/kitchen-plan-8#^b8]]\n- E embed ![[notes/kitchen-plan-8]]\n- F path [[notes/kitchen-plan-8]]\n- G markdown [md](notes/kitchen-plan-8.md)\n- H code `[[Kitchen plan 8]]`\n- Typed:\n",
+  "weekly.md": "# Weekly 8\n\nSee [[../notes/kitchen-plan-8]] and [[../notes/kitchen-plan-8#Budget|the budget]].\n"
+ },
+ "9": {
+  "to": "r9/projects/kitchen-plan-9.md",
+  "result": "ok",
+  "Home.md": "---\nup: \"[[projects/kitchen-plan-9]]\"\nrelated:\n  - \"[[projects/kitchen-plan-9|label in a property]]\"\n---\n\n# Home 9\n\n- A bare [[projects/kitchen-plan-9]]\n- B labelled [[projects/kitchen-plan-9|my label]]\n- C heading [[projects/kitchen-plan-9#Budget]]\n- D block [[projects/kitchen-plan-9#^b9]]\n- E embed ![[projects/kitchen-plan-9]]\n- F path [[projects/kitchen-plan-9]]\n- G markdown [md](projects/kitchen-plan-9.md)\n- H code `[[Kitchen plan 9]]`\n- Typed:\n",
+  "weekly.md": "# Weekly 9\n\nSee [[../projects/kitchen-plan-9]] and [[../projects/kitchen-plan-9#Budget|the budget]].\n"
+ }
+}

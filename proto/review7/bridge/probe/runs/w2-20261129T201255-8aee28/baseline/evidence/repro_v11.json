@@ -1,0 +1,61 @@
+{
+  "app_version": "1.14.4",
+  "trials": [
+    {
+      "case": "raw-process-overlap",
+      "mark": "q0",
+      "moved": false,
+      "disk": "# Home\n\nPara A edited.\n\nPara B line.\n\nPlan: [[Kitchen plan]]\n"
+    },
+    {
+      "case": "raw-process-overlap",
+      "mark": "q1",
+      "moved": true,
+      "disk": "# Home\n\nPara A edited.\n\nPara B q1 line.\n\nPlan: [[Kitchen plan]]\n"
+    },
+    {
+      "case": "raw-process-overlap",
+      "mark": "q2",
+      "moved": true,
+      "disk": "# Home\n\nPara A edited.\n\nPara B q2 line.\n\nPlan: [[Kitchen plan]]\n"
+    }
+  ],
+  "safe_overlap": {
+    "response": {
+      "ok": false,
+      "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "disk": "# Home\n\nPara A x-overlap line.\n\nPara B line.\n\nPlan: [[Kitchen plan]]\n"
+  },
+  "safe_apart": {
+    "response": {
+      "ok": true,
+      "reason": "applied"
+    },
+    "typing_kept_in_paragraph": true,
+    "edit_applied": true,
+    "disk": "# Home\n\nPara A edited.\n\nPara B line. y-apart\n\nPlan: [[Kitchen plan]]\n"
+  },
+  "create_id_first_write": {
+    "path": "Tasks/W2-D3-baseline.md",
+    "first": "---\ntype: task\nstatus:\ndue:\nprojects: []\n---\n## Log\n",
+    "final": "---\ntype: task\nstatus:\ndue:\nprojects: []\nid: pk_2hzs2clmltagkzxcjjcf\n---\n## Log\n",
+    "first_has_id": false,
+    "final_id": "pk_2hzs2clmltagkzxcjjcf",
+    "events": [
+      {
+        "kind": "create",
+        "path": "Tasks"
+      },
+      {
+        "kind": "create",
+        "path": "Tasks/W2-D3-baseline.md"
+      },
+      {
+        "kind": "modify",
+        "path": "Tasks/W2-D3-baseline.md"
+      }
+    ]
+  }
+}

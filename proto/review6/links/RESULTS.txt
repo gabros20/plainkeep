@@ -1,0 +1,131 @@
+PKF 0.11 R41 links: reference resolver against real Obsidian
+Run 2026-11-29, macOS 27.2 arm64, isolated Obsidian instances (own --user-data-dir under the scratch dir, port
+9561, updates off). App 1.14.4 (installer asar) and app 1.15.1 (asar copied into the isolated profile), both
+on installer 1.14.4 / Electron 43.7.7 / Chrome 150. The user's vaults and profile were never opened.
+
+FILES
+  resolver11.py    navigate(), target(), write_form(), write_markdown_form(), parse_link(); pure, inventory in
+  jscase.py        pinned deltas: ECMAScript toLowerCase / NFC in Obsidian vs CPython 3.12 (generated)
+  make_jscase.py   regenerates jscase.py from a capture
+  fixture.py       inventory (109 files) and 297 link cases in 10 groups; builds the vault
+  harness.py       launches an isolated Obsidian, waits for the index (also used by ../props)
+  capture.py       live capture -> raw/obsidian-<v>.json;  `capture.py restarts` -> raw/restarts.json
+  run_all.py       offline: every check below from the saved JSON (exit 0 = all hold); writes vectors.json
+  vectors.json     conformance vectors: inventory, each case's parse, navigate (model + observed per version),
+                   target, and every written form with Obsidian's own form per version
+  raw/             obsidian-1.14.4.json, obsidian-1.15.1.json, restarts.json, compare.json
+
+HOW OBSIDIAN RESOLVES (read from app.js of both versions; the logic is identical, minified differently)
+  MetadataCache.getLinkpathDest(linkpath, source):
+  1. Candidates: files whose lowercased name equals the link's lowercased last component. If that component
+     contains a dot it is looked up as written first, and `.md` is appended ONLY if nothing has that name
+     (so `[[a.b]]` reaches an attachment `a.b` even when `a.b.md` exists). No candidates -> unresolved.
+  2. A bare name (no `/`) with exactly one candidate resolves to it.
+  3. `./x`, `./../x`, `../x`: the source folder is prefixed (`..` above the root is clamped to the root) and
+     an exact path wins; otherwise the REWRITTEN path falls through to step 5 (so `[[./r6]]` from rel/a/b
+     reached xrel/a/b/r6.md, and `[[./d1]]` from the root found any d1).
+  4. A leading `/` is stripped; an exact path (case-insensitive) wins over everything, a sibling included;
+     a link that started with `/` and has no exact match is unresolved.
+  5. Otherwise files whose lowercased path ENDS WITH the link (plain string suffix), split into "path starts
+     with the source folder" (plain string prefix, no trailing `/`: from p/ it prefers pp/zz/d3.md) and the
+     rest; each group sorted by path length in UTF-16 units; ties keep the internal file order.
+  Link text: wikilinks split at the first `|` (if not at position 0), a trailing `\` is dropped (table
+  escape), then NBSP -> space, trim, NFC; the linkpath is everything before the first `#`. Markdown links:
+  CommonMark destination (`<...>` or no spaces), external if it contains `:` without a leading ./ or ../,
+  decoded with decodeURI (which keeps %2B %3B %23 %2F etc. escaped); a malformed % sequence makes the body
+  link vanish entirely (no cache entry). Paths are NFC (the adapter normalises every listed name).
+
+RESULTS: navigate == Obsidian
+  297 cases x 2 versions; navigate: 225 resolved, 37 unresolved, 30 host-dependent (ties), 5 not-a-link.
+  Every non-tie case equals Obsidian on both versions (getFirstLinkpathDest on the metadata-cache entry,
+  and the same through a direct call). For every case the full ordered candidate list (getLinkpathDest)
+  equals the model's up to permutation within equal-length groups. Obsidian's parsed `link` text equals
+  parse_link() for every case. In every tie Obsidian's choice is one of the model's candidates.
+
+TIES (host-dependent: the result is the candidate list; Obsidian's internal order decides)
+  30 tie cases over 4 names: d1 (dup/a vs dup/b), d5 (t1/aa, t1/bb, t1/cc), d6 (tie2/aa vs tie2/zz),
+  sub/n6 (sfx/p/sub vs sfx/q/sub). In the saved capture the two versions opened different files in 28 of
+  the 30 (d5, d6, sub/n6); d1 happened to agree. The order is NOT a version property:
+  - restarts.json: 3 fresh launches per version on an identical vault gave 3 distinct load orders per
+    version; d5 came first as bb, aa, bb (1.14.4) and aa, bb, aa (1.15.1); d6 flipped within each version.
+  - runtime: a file created later goes to the end of the order; deleting and re-creating rt/zz/d10.md moved
+    the answer of [[d10]] from rt/zz to rt/aa in the same session (both versions).
+  So a tie can change on any restart, sync or delete+create. CONTRADICTS the design sheet's wording ("an
+  internal order that changed between versions"): it is per launch and per history. Proposed text: "Where
+  Obsidian's choice depends on its internal file order (equal-length candidates), the result is the
+  candidate list; the observed choice is not stable across launches or file re-creation, so no version
+  pin can record it." vectors.json records the observed choice per version only as an observation.
+
+RESULTS: target (the stable subset)
+  176 resolved; ambiguous 58 (same-name 43, same-suffix 10, unaligned-competitor 3, host-differs 2);
+  missing 58 (no-such-name 25, no-such-path 20, outside-vault 5, bad-path 3, not-aligned 3,
+  needs-extension 2); not-a-link 5. In every case where target resolves, both Obsidian versions open that
+  same file (0 disagreements). Rules, each pinned to an observation:
+  - Candidates come from Obsidian's own name step (step 1), including the dotted-name quirk.
+  - Exact vault path (with or without .md, case-insensitive, leading `/` allowed) wins: Obsidian does the
+    same deterministically ([[d7]] from f7/ opens the root d7.md, not f7/d7.md; [[api/index7]] opens
+    api/index7.md although docs/api/index7.md also ends with it).
+  - `./` `../` (leading run only, as Obsidian): exact path or missing no-such-path; above the root is
+    missing outside-vault (Obsidian clamps: [[../../../../r4]] opened r4.md).
+  - Unique basename resolves; two or more is ambiguous same-name (Obsidian picks one by folder/length).
+  - Path suffix: must be component-aligned AND the only string-suffix match. NEW RULE, not in the sheet:
+    [[b/x8]] with cmp/a/b/x8.md and cmp/ab/x8.md has a unique aligned suffix, but Obsidian opens the
+    shorter non-aligned cmp/ab/x8.md (both versions), so "unique aligned suffix" alone would act on a file
+    the person never sees -> ambiguous unaligned-competitor. Same for [[sub/x9]] (md2sub/x9.md wins).
+  - Markdown: a real relative path (or root path), `.` and `..` normalised, no `.md` added, no name search.
+    Obsidian searches Markdown links like wikilinks, so [m](mdshadow.md) from md/ opens the ROOT
+    mdshadow.md (exact-path rule) and [m](sub/x9.md) from md2/ opens md2sub/x9.md (string prefix "md2").
+    Both caught by the agreement guard -> ambiguous host-differs; `./mdshadow.md` and `./sub/x9.md` resolve.
+  - Agreement guard (last step): a stable answer Obsidian would not open becomes ambiguous host-differs.
+    It fired only on those 2 Markdown cases; no wikilink needed it once the unaligned-competitor rule exists.
+  - Case: matched with ECMAScript toLowerCase as Obsidian does, plus warning spelling-differs.
+  - Aliases never resolve ([[Nick]], [[Other Name]], [[nick]]: unresolved in both versions).
+
+CASE AND UNICODE (all observed in both versions)
+  toLowerCase, not a full fold: Straße == straße == STRAẞE; STRASSE/strasse unresolved; ẞig == ßig, ssig
+  unresolved; ﬁlename only by itself (filename/FILENAME unresolved); İstanbul == İSTANBUL == i+U+0307stanbul,
+  istanbul/ISTANBUL unresolved; ırmak only by itself (Irmak/IRMAK unresolved); Kelvin sign file == kelvin ==
+  Kelvin; Ωmega == ωmega == ΩMEGA (Ohm sign typed); ＡＢＣ == ａｂｃ (not abc); ǆemal == Ǆemal == ǅemal;
+  Cherokee Ꭰ == ꭰ (JS lowercases Cherokee capitals to the small letters).
+  Final sigma: the name lookup lowercases "<link>.md", so the sigma is not final there: ΟΔΟΣ, οδοσ,
+  ΟΔΟΣ.md resolve; οδος, Οδος, οδος.md do not. Σίσυφος is reached by σίσυφος (typed final ς matches
+  because the file name's ς lowercases to itself) but not by ΣΊΣΥΦΟΣ or σίσυφοσ.
+  NFC/NFD: an NFD file name on disk is listed as NFC; an NFD-typed link is NFC-normalised when parsed;
+  both resolve. (A direct API call with an NFD string is not normalised.)
+  Whole-table check: toLowerCase over all 1,114,112 code points differs from CPython 3.12 str.lower() at 55
+  code points and NFD at 20 (all new in Unicode 16; Obsidian's ICU is newer than unicodedata 15.0). Pinned
+  in jscase.py; contextual lowercasing (final sigma) agrees on all probe strings.
+
+WRITTEN FORMS (write_form / write_markdown_form), 109 files x 12 source folders, both versions
+  - 1308 wikilink forms and 1308 Markdown forms: every one resolves back to its target through
+    getFirstLinkpathDest, and the same 2616 links written into real notes (one per folder) are parsed and
+    resolved by Obsidian to the intended file, both versions.
+  - Forms: 660 bare, 216 shortest aligned suffix, 420 full path, 12 bare with `.md` (dot/a.b.md must be
+    written `a.b.md`, because `a.b` names the attachment dot/a.b).
+  - Against Obsidian's own fileToLinktext(file, source, true) ("shortest"): equal in 1080 of 1308. In all
+    228 others Obsidian writes the FULL path where plainkeep writes a shorter aligned suffix: Obsidian's
+    "shortest" is the bare name only when getLinkpathDest(name) returns exactly one file, else the full
+    path; it never writes an intermediate suffix and it is not source-folder dependent either.
+  - Obsidian's own forms that do NOT reach their target (all 12 folders, both versions):
+    * fileToLinktext(dot/a.b.md) = "dot/a.b", which opens the attachment dot/a.b (12/12).
+    * generateMarkdownLink (relative) for "md/100% done.md" writes `100%%20done.md`: decodeURI throws, and
+      Obsidian then records no link at all (12/12).
+    * generateMarkdownLink from md/ to md/mdshadow.md writes `mdshadow.md`, which opens the root
+      mdshadow.md (1/1).
+    plainkeep's forms avoid all three (a.b.md; 100%25%20done.md; ./mdshadow.md).
+  - Markdown encoding: Obsidian encodes only spaces and control characters and leaves non-ASCII raw;
+    plainkeep percent-encodes UTF-8 (228 forms differ only in that; same after decodeURI). plainkeep must
+    leave `+ ; , = & $ @` literal: decodeURI keeps %2B/%3B escaped, so [m](plus%2Bsign.md) is unresolved.
+
+DISAGREEMENTS WITH THE DESIGN SHEET / OPEN ISSUES
+  1. Ties are per launch and per history, not per version (above).
+  2. "unique path suffix aligned to path components" needs "...and no non-aligned suffix competitor"
+     (unaligned-competitor), else target acts on a file Obsidian does not open.
+  3. "Markdown links ... as real relative paths": a bare relative path to a sibling is shadowed by an
+     exact vault path (root file of the same name) and by string-prefix folder matches; write `./` when
+     target() does not confirm the bare form (write_markdown_form does).
+  4. Obsidian's "shortest" written form is bare-or-full-path. The sheet's "else the shortest unique aligned
+     suffix" is a plainkeep choice that Obsidian never writes itself (it does resolve it correctly).
+  5. Not tested: a case-sensitive volume (two files whose paths differ only by case: Obsidian takes the
+     first in its internal order; the model reports case-only-duplicates); Windows/iOS/Android; links in
+     properties (frontmatterLinks) and canvas; reference-style Markdown links; heading/block existence.

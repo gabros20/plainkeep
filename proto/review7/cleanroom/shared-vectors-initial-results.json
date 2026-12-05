@@ -1,0 +1,463 @@
+{
+  "vector_path": "/Users/tamas/Documents/Personal/Projects/plainkeep/proto/review7/props/vectors.json",
+  "total": 28,
+  "passed": 14,
+  "failed": 14,
+  "cases": [
+    {
+      "id": "format-only-a",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "format-only-b",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "meaning-change",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "equivalent-decimal-a",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "equivalent-decimal-b",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "exact-decimal-long-a",
+      "pass": false,
+      "mismatches": [
+        {
+          "field": "diagnostics",
+          "expected": [
+            [
+              "number-not-portable",
+              "n"
+            ]
+          ],
+          "actual": [
+            [
+              "number-not-portable",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exact-decimal-long-b",
+      "pass": false,
+      "mismatches": [
+        {
+          "field": "diagnostics",
+          "expected": [
+            [
+              "number-not-portable",
+              "n"
+            ]
+          ],
+          "actual": [
+            [
+              "number-not-portable",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "number-prefix-and-exponent-boundaries",
+      "pass": false,
+      "mismatches": [
+        {
+          "field": "diagnostics",
+          "expected": [
+            [
+              "number-not-portable",
+              "n"
+            ]
+          ],
+          "actual": [
+            [
+              "number-not-portable",
+              null
+            ],
+            [
+              "number-not-portable",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "signed-prefixed-integers-remain-text",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "utf16-key-order",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "key-numeric-projection",
+      "pass": false,
+      "mismatches": [
+        {
+          "field": "diagnostics",
+          "expected": [
+            [
+              "key-not-text",
+              "1"
+            ],
+            [
+              "key-not-text",
+              "1.20"
+            ],
+            [
+              "key-not-text",
+              "true"
+            ],
+            [
+              "key-not-text",
+              "null"
+            ]
+          ],
+          "actual": [
+            [
+              "key-not-text",
+              null
+            ],
+            [
+              "key-not-text",
+              null
+            ],
+            [
+              "key-not-text",
+              null
+            ],
+            [
+              "key-not-text",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "key-numeric-projected-duplicate",
+      "pass": false,
+      "mismatches": [
+        {
+          "field": "diagnostics",
+          "expected": [
+            [
+              "key-not-text",
+              "1"
+            ],
+            [
+              "key-not-text",
+              "1.0"
+            ],
+            [
+              "duplicate-key",
+              "1"
+            ]
+          ],
+          "actual": [
+            [
+              "duplicate-key",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "body-normalization",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "no-header-body-branch",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "unsupported-tag-vs-text",
+      "pass": false,
+      "mismatches": [
+        {
+          "field": "diagnostics",
+          "expected": [
+            [
+              "unsupported-value",
+              "v"
+            ]
+          ],
+          "actual": [
+            [
+              "unsupported-value",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supported-text-vs-tag",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "unsupported-block-item-source",
+      "pass": false,
+      "mismatches": [
+        {
+          "field": "diagnostics",
+          "expected": [
+            [
+              "unsupported-value",
+              "items"
+            ]
+          ],
+          "actual": [
+            [
+              "unsupported-value",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported-block-source-comments",
+      "pass": false,
+      "mismatches": [
+        {
+          "field": "diagnostics",
+          "expected": [
+            [
+              "unsupported-value",
+              "x"
+            ]
+          ],
+          "actual": [
+            [
+              "unsupported-value",
+              null
+            ]
+          ]
+        },
+        {
+          "field": "canonical_json",
+          "expected": "{\"x\":{\"$unsupported\":\"map:\\n    inner: !tag value\\n    # internal comment\\n    other: 1\"}}",
+          "actual": "{\"x\":{\"$unsupported\":\"  map:\\n    inner: !tag value\\n    # internal comment\\n    other: 1\"}}"
+        },
+        {
+          "field": "canonical_bytes",
+          "expected": "7b2278223a7b2224756e737570706f72746564223a226d61703a5c6e20202020696e6e65723a20217461672076616c75655c6e202020202320696e7465726e616c20636f6d6d656e745c6e202020206f746865723a2031227d7d0a",
+          "actual": "7b2278223a7b2224756e737570706f72746564223a2220206d61703a5c6e20202020696e6e65723a20217461672076616c75655c6e202020202320696e7465726e616c20636f6d6d656e745c6e202020206f746865723a2031227d7d0a"
+        },
+        {
+          "field": "semantic_content_hash",
+          "expected": "f8795e4622261ec4eec5a4bae9cc1cee6c02e7afcfce2c0a4ad76919043031b7",
+          "actual": "986aa6521dc1d2cd08b6a40ca0992f10768c03ef3a1e26bdbb44346fcb8b0006"
+        }
+      ]
+    },
+    {
+      "id": "unsupported-multiline-flow-source",
+      "pass": false,
+      "mismatches": [
+        {
+          "field": "branch",
+          "expected": "readable-header",
+          "actual": "raw-bytes"
+        },
+        {
+          "field": "diagnostics",
+          "expected": [
+            [
+              "unsupported-value",
+              "items"
+            ]
+          ],
+          "actual": [
+            [
+              "invalid-header",
+              null
+            ]
+          ]
+        },
+        {
+          "field": "canonical_json",
+          "expected": "{\"items\":{\"$unsupported\":\"[a,\\n  [b, c]]\"}}",
+          "actual": null
+        },
+        {
+          "field": "normalized_body",
+          "expected": "",
+          "actual": null
+        },
+        {
+          "field": "semantic_content_hash",
+          "expected": "cefe745ea4a2fd6b5415bed03da1deee0012f20e9c495ca5ae454749552e863f",
+          "actual": "3220c4093e7c41b9251c0f0af63082eefa16c50184a98e6ebd6b48df4d9de7a9"
+        }
+      ]
+    },
+    {
+      "id": "unsupported-multiline-flow-comment-source",
+      "pass": false,
+      "mismatches": [
+        {
+          "field": "branch",
+          "expected": "readable-header",
+          "actual": "raw-bytes"
+        },
+        {
+          "field": "diagnostics",
+          "expected": [
+            [
+              "unsupported-value",
+              "items"
+            ]
+          ],
+          "actual": [
+            [
+              "invalid-header",
+              null
+            ]
+          ]
+        },
+        {
+          "field": "canonical_json",
+          "expected": "{\"items\":{\"$unsupported\":\"[a, # internal flow comment\\n  [b, c]]\"}}",
+          "actual": null
+        },
+        {
+          "field": "normalized_body",
+          "expected": "",
+          "actual": null
+        },
+        {
+          "field": "semantic_content_hash",
+          "expected": "4e17fc3acd423650dbc5db5a0bd9bc273a962d991db82f26b6d8d2ffbf4554c3",
+          "actual": "d73a8153923cc62531cfdc7d561362893420ada6433d64f12d7adf49a4ba1e5a"
+        }
+      ]
+    },
+    {
+      "id": "duplicate-key-raw-a",
+      "pass": false,
+      "mismatches": [
+        {
+          "field": "diagnostics",
+          "expected": [
+            [
+              "duplicate-key",
+              "x"
+            ]
+          ],
+          "actual": [
+            [
+              "duplicate-key",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "duplicate-key-raw-b",
+      "pass": false,
+      "mismatches": [
+        {
+          "field": "diagnostics",
+          "expected": [
+            [
+              "duplicate-key",
+              "x"
+            ]
+          ],
+          "actual": [
+            [
+              "duplicate-key",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "malformed-yaml-raw",
+      "pass": false,
+      "mismatches": [
+        {
+          "field": "diagnostics",
+          "expected": [
+            [
+              "invalid-header",
+              "not-a-key-line"
+            ]
+          ],
+          "actual": [
+            [
+              "invalid-header",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "invalid-unicode-scalar-raw",
+      "pass": false,
+      "mismatches": [
+        {
+          "field": "diagnostics",
+          "expected": [
+            [
+              "invalid-header",
+              "invalid-unicode-scalar"
+            ]
+          ],
+          "actual": [
+            [
+              "invalid-header",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "invalid-utf8-raw",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "path-nfc-composed",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "path-nfc-decomposed",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "path-different",
+      "pass": true,
+      "mismatches": []
+    }
+  ]
+}

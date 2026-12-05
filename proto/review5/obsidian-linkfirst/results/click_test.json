@@ -1,0 +1,73 @@
+{
+ "app": "1.15.1",
+ "hook": "WorkspaceLeaf.openLinkText",
+ "live_preview": {
+  "mode": "source",
+  "unresolved_before": false,
+  "active": "notes/kitchen-plan.md",
+  "files": [
+   "Home.md",
+   "Welcome.md",
+   "notes/kitchen-plan.md",
+   "notes/weekly.md"
+  ]
+ },
+ "reading_view": {
+  "mode": "preview",
+  "unresolved_before": true,
+  "active": "notes/garden-ideas.md",
+  "files": [
+   "Home.md",
+   "Welcome.md",
+   "notes/garden-ideas.md",
+   "notes/kitchen-plan.md",
+   "notes/weekly.md"
+  ]
+ },
+ "log": [
+  {
+   "linktext": "Kitchen plan",
+   "sourcePath": "Home.md",
+   "created": "notes/kitchen-plan.md",
+   "rewritten": [
+    {
+     "src": "Home.md",
+     "links": 1
+    },
+    {
+     "src": "notes/weekly.md",
+     "links": 1
+    }
+   ],
+   "at": 1795902967869
+  },
+  {
+   "linktext": "Garden ideas",
+   "sourcePath": "Home.md",
+   "created": "notes/garden-ideas.md",
+   "rewritten": [
+    {
+     "src": "Home.md",
+     "links": 1
+    }
+   ],
+   "at": 1795902971443
+  }
+ ],
+ "disk": {
+  "Home.md": "# Home\n\nThis week: the [[kitchen-plan|Kitchen plan]] and [[garden-ideas|Garden ideas]].\n",
+  "Welcome.md": "This is your new *vault*.\n\nMake a note of something, [[create a link]], or try [the Importer](obsidian://show-plugin?id=obsidian-importer)!\n\nWhen you are ready, delete this note and make the vault your own.",
+  "notes/garden-ideas.md": "---\ntype: note\nid: pk_2co46toeh3wdo7rwnpe6\naliases:\n  - Garden ideas\n---\n\n# Garden ideas\n\n",
+  "notes/kitchen-plan.md": "---\ntype: note\nid: pk_i2ifgkddhcugygijz2ij\naliases:\n  - Kitchen plan\n---\n\n# Kitchen plan\n\n",
+  "notes/weekly.md": "# Weekly\n\n- Price the [[kitchen-plan#Budget|budget]]\n- Back to [[Home]]\n- Literal, not a link: `[[Kitchen plan]]`\n"
+ },
+ "unresolved_after": {
+  "Home.md": {},
+  "Welcome.md": {
+   "create a link": 1
+  },
+  "notes/weekly.md": {},
+  "notes/kitchen-plan.md": {},
+  "notes/garden-ideas.md": {}
+ }
+}

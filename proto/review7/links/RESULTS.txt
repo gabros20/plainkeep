@@ -1,0 +1,143 @@
+PKF Round 7 · W3 links and names results
+Date: 2026-11-29
+Scope: D2 (action targets) and D9 (link-safe names / Git collision preflight)
+
+## Evidence provenance
+
+- Baseline inputs were copied unchanged from `proto/review6/links/` and `proto/review6/names/` into `v11/`.
+  `diff -qr` returned exit 0 for both directories after the probes.
+- No Git command, Git mutation, live Obsidian session, network request, or vault access was used in this
+  round. Baseline and fixed probes are pure Python over saved inventories and fixtures.
+- Historical host observations are from the saved review6 run, not fresh measurements here:
+  `proto/review6/links/RESULTS.txt`, `proto/review6/links/raw/obsidian-1.14.4.json`,
+  `proto/review6/links/raw/obsidian-1.15.1.json`, and `proto/review6/names/raw_names.txt`.
+
+## Reproduced on the unchanged 0.11 baseline
+
+Command:
+
+```text
+PYTHONDONTWRITEBYTECODE=1 python3 -B repro11.py
+```
+
+- With `Topic.md` and `notes/Topic.md` present, `resolver11.target("[[Topic]]", ...)` returns
+  `resolved Topic.md`. The exact-root shortcut lets a bare link authorize an action despite the duplicate.
+- `resolver11.write_markdown_form("Q#1/Note.md", ...)` emits `Q%231/Note.md`; the 0.11 target returns
+  `missing no-such-path`. Obsidian `decodeURI` keeps `%23` escaped, so this is not a clickable spelling for
+  a path containing `#`.
+- The Core §4.4 ordinary-create repair model starts with `[[Topic]]` bound to `notes/Topic.md`. After adding
+  root `Topic.md`, the old target changes to the root. The plan rewrites the existing body to
+  `[[notes/Topic]]`: one body rewrite for one ordinary create.
+- A pure checkout fixture follows Core r11 §7's target-tree-only description. Its source tree/index has the
+  `Notes.md`/`notes.md` collision while the destination tree is clean: the target-only check reports no
+  collision; the source-tree check reports one. No Git repository was created or mutated.
+
+Historical APFS evidence is in `proto/review6/names/raw_names.txt`: the collision branch's index listed both
+`Notes.md` and `notes.md` while the APFS working tree exposed only `notes.md`; switching back to `main`
+removed the shared APFS file (` D Notes.md`). The saved 16-pair APFS probe found the two names aliasing to
+one file. The source and destination collision findings are modelled from that saved evidence, not rerun.
+
+## Prototype changes
+
+- `resolver12.py` wraps the copied resolver. Bare wikilinks and Markdown basenames with multiple same-name
+  candidates are always `ambiguous same-name`; it does not grant root an exact-path exception. `/full/path`
+  and `./same-folder.md` are explicit and verified. Engine-authored wikilinks use full root-anchored paths;
+  generated same-folder Markdown links start with `./`. Markdown paths emit only after `target()` verifies
+  that Obsidian resolves them back to the intended file.
+- `ordinary_create_impact()` reports only typed relations whose resolution changes and returns no body
+  rewrites. An unchanged pre-existing broken relation is omitted. Repair requires an explicit step.
+- `check_clickable_id()` compares with `navigate()`, even when action `target()` holds. It reports
+  `id-path-mismatch` when the path Obsidian opens has a different ID from a durable citation/reference ID,
+  and holds host-dependent navigation. The durable ID remains authoritative; no silent retarget is performed.
+- `names12.py` applies the confirmed D9 rule after the existing §8.3 name mapping: strip `# ^ [ ] |` from
+  every generated path component and reserve `%` followed by two ASCII hex digits. A literal percent
+  outside that form may remain if its host link verifies; Markdown writes it as `%25`. Diagnostics report
+  inherited link delimiters and percent escapes without changing their paths.
+- `checkout_preflight()` checks the tree being left, the destination tree, and the Git index.
+- `test_d2_d9.py` covers root creation, index rebuild/order changes, duplicate Markdown basenames, explicit
+  root/full/`./` paths, create impact, ID/path mismatch, held host-dependent navigation, all five delimiters,
+  valid/reserved/malformed percent forms, safe literal percent, inherited-name reporting, and
+  source/destination/index collision checks.
+
+## Measurements
+
+Command:
+
+```text
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v test_d2_d9.py
+```
+
+- 18 tests passed; 0 failed.
+- Bare duplicate target: unique before root creation; `ambiguous same-name` after root creation and after
+  index rebuild with reversed inventory order. Duplicate Markdown basename: `ambiguous same-name`; explicit
+  `./Topic.md` and `/Topic.md` resolve to the sibling and root note. Generated same-folder Markdown form
+  starts with `./`.
+- Explicit `[[/Topic.md]]` and `[[/notes/Topic.md]]`: both resolve to the intended files.
+- Ordinary create: 1 changed typed relation listed; 0 body rewrites. An unchanged pre-existing missing
+  relation is omitted.
+- ID/path mismatch: `navigate()` identifies the clickable path, the mismatch reports that path plus
+  expected/actual IDs, and host-dependent navigation is held.
+- Generated safe-path checks: 6/6 (three safe paths × wikilink and Markdown forms) resolved to the
+  intended file; 0 generated-link failures. For inherited `Q#1/Note.md`, both writer paths refuse to emit
+  an unverified link. For inherited names containing `^`, `[`, `]`, or `|`, a writer emits only if its
+  resulting link verifies; otherwise it refuses. All five characters are diagnosed and paths stay intact.
+- Percent vectors: valid `%20` decodes to a space; reserved `%23` remains literal under `decodeURI`; raw
+  malformed `%G0` is not a Markdown link; literal `%` in `100% done.md` is emitted as `%25` and round-trips;
+  an existing literal `%20` name is emitted as `%2520` and round-trips.
+- Pure preflight: source collision count 1, clean destination count 0, source index collision count 1.
+- Python 3.12.0. The copied 0.11 baseline remained byte-for-byte unchanged (`diff -qr`, both directories
+  exit 0). No `__pycache__` was created.
+
+## Text proposals
+
+### PKF §8 and Appendix A N
+
+- §8.3 / N3: apply link-safe filtering to every path component plainkeep creates, including generated
+  folders and type-derived names. Replace `# ^ [ ] |`; replace the percent sign in a `%` + two ASCII-hex
+  sequence. Preserve other literal percent signs only where the eventual host link verifies.
+- §8.1 / N1 diagnostics: report inherited link delimiters and percent escape-shaped components with the
+  existing path unchanged. A conformance check reports; it never renames.
+- §8.2 / N2: a Git checkout preflight examines the current/source tree, the destination tree, and the Git
+  index. Report every collision; do not rename or delete either entry.
+
+### PKF §9 and Appendix A L / R
+
+- §9.3 / L5: `target` refuses any bare wikilink or Markdown basename with more than one candidate, including
+  when one is at the vault root. The root exact-path shortcut stays in `navigate` only. `[[/Topic]]` and
+  `[label](/Topic.md)` explicitly name the root; `[label](./Topic.md)` explicitly names a same-folder note.
+  Typed relations use a full root-anchored wikilink whose result is verified against the host.
+- §9.4 / L5: engine-authored typed relations use verified explicit forms. A native path alone never
+  establishes durable identity; citations continue to use `cite:<id>/<selector>`.
+- §9.4 / L/R: compare clickable-path identity with `navigate`, not `target`; actions can hold an ambiguous
+  link while Obsidian still opens a determinate but wrong file. When its ID differs from the relation/citation
+  ID, report `id-path-mismatch` with both values and hold repair. Host-dependent navigation is also held. Do
+  not change the durable ID or rewrite the visible link silently. Add the condition to the link-occurrence
+  warning/result shape.
+- L2: retain `decodeURI` behavior: reserved escapes such as `%23` remain escaped, and a malformed percent
+  sequence is not a link. Link writers percent-encode literal `%` as `%25`, then verify the host result.
+
+### PKF §23.1
+
+- Keep `cite:<target id>/<selector>` as the durable citation identity. Compare the clickable wikilink's
+  resolved record ID with the citation ID; report mismatch and require explicit repair.
+
+### Core §§4.4, 4.7 (and §7 checkout call site)
+
+- §4.4: an ordinary create does not expand into body rewrites of existing notes. Show only typed relations
+  whose resolution changed, with their old binding and new ambiguous/retargeted result. An unchanged
+  pre-existing broken relation is not a create side effect. Repair is a separate explicit action that
+  verifies the intended ID before writing.
+- §4.7: after full or incremental index rebuild, identical inventories yield identical ambiguous-target
+  results regardless of inventory order. Keep old bindings as diagnostic history only; they cannot grant a
+  bare link action authority. Include clickable-path/ID mismatch in the attention result.
+- §7 must call the preflight before an engine-managed checkout/pull and check the tree being left, the
+  tree being entered, and the Git index. §4.7 supplies stable inventory/index evidence; no scan writes or
+  renames files.
+
+## Open questions / limits
+
+- D2/D9 policy choices are resolved by Sol's mailbox direction. Fresh Obsidian checks and real Git checkout
+  tests were not run under the W3 no-mutation boundary. The historical Obsidian and APFS/Git evidence is
+  clearly labelled above and in its saved raw files.
+- An external Git client can act outside an engine-managed preflight. Keep that limitation in the
+  compatibility table; the worker fixture demonstrates the check contract, not a Git hook.

@@ -1,0 +1,167 @@
+review5 / sync : R33 (a path change is a plan), R34 (one write owner per context), R36 (one attention queue).
+Python 3 stdlib, all in memory. Run: python3 -B run_all.py (about 6 min; each test re-execs itself with
+PYTHONHASHSEED=0 so set order, and so every count below, is reproducible). Raw numbers: raw_*.txt.
+
+FILES
+  v09/          VERBATIM copies (never edited): review4/sync/{model,store,wire,histories,scenarios}.py, the carrier/
+                managed replication model whose rules PKF 0.9 §16 states, and review4/transitions/lineage.py (§21).
+  paths10.py    R33 on top of v09: Replica10 (path plans, `former` chain, late-edit judgement, hold, plan rank,
+                follow-up placement, segment chunking, capped tombstones); every rule behind a flag (R10 / V09).
+  scen33.py     the targeted R33 scenarios;  hist33.py  random carrier histories for R33.
+  owner10.py    R34: editor host / plugin / independent engine model (10 ms ticks), policies v09, staged, hb,
+                atomic_only, amended.
+  attention.py  R36: a year of ordinary carrier-mode use; attention items per month by class.
+  test_repro.py test_paths10.py test_owner10.py test_attention.py run_all.py common.py
+
+MODEL LIMITS
+  Carrier = v09's Syncthing-like per-path 3-way (modify beats delete, conflict files), no real Syncthing/iCloud.
+  The editor model encodes core-r9 §9's measured Obsidian behaviour (merge into a dirty buffer, garbled where
+  spans overlap; Vault.process reads disk; save-first + token refuses overlaps); it is not Obsidian. Counts
+  below "summed over A, B, C" count each replica once (5 records on 3 replicas = 15).
+
+====================================================================================================
+1. REPRODUCTIONS (test_repro.py)
+R33a 0.9 carrier mode, a collection rename done as plain verified moves (no transition), 50 records docs/->wiki/,
+     phone offline with 5 edits at docs/, then B edits 2 of those at wiki/:
+       duplicate ids 15/15 (5 records twice on every replica), docs/ back with 5 files on every replica, the
+       record the engine indexes lacks the edit 15/15, bytes lost 0, attention items raised 0: SILENT.
+       Same with a deletion adapter. Renamed twice (docs->wiki->kb): the same 15/15/15, 0 items. Two devices
+       renaming at once (wiki/ vs notes/): every record in BOTH folders (60 files, 90 duplicate ids), 3 of B's
+       edits only in the notes/ copy. Phone offline 4 months with compaction: 21 duplicate ids, 18 old paths back.
+       Managed mode already works: 5/5 offline plugin edits shown at the new paths, 0 duplicates.
+R33b 0.9 transition (lineage model): with the phone never promising, the proposal was not admitted in 300 of
+       300 rounds; only a retirement ceremony (every other member online) voided it; re-planned without the
+       phone it activated; the phone's offline edit became evidence, not an edit (1 of 1).
+R34  An independent engine writing an open note through the writer lease (300 trials, 164 overlapping the
+       typed line): garbled 163/300 (every overlap that met a dirty buffer), lost 0. The same plans routed by
+       the plugin (save views, then Vault.process with the token): garbled 0, 156 refused with a sibling
+       draft, 144 applied. Obsidian with the plugin DISABLED: garbled 163/300 under every policy (see 5).
+
+2. R33 REDESIGN (test_paths10.py): zero lost edits and zero silent duplicate ids
+  collection rename, 50 records, as above (with and without adapter): 1 plan, 0 duplicate ids, 0 old paths,
+    0 lost; the 3 records unchanged since the move took the late edit (9 = 3 x 3 replicas), the 2 that B had
+    edited came back as siblings (6), stray paths cleared through custody (15).
+  docs->wiki->kb while the phone edits at docs/: 0/0/0, all 5 edits applied. Without the `former` chain: 15
+    duplicate ids (S1).
+  concurrent renames (A wins / B wins the contract): 30 of 30 records in the shown contract's folder, d3's
+    slug rename kept (wiki/d3b.md), B's 3 edits shown, 0 duplicates. 0.9's per-record choice (depth,
+    sha(path)) without the follow-up: the collection split 16/14 across wiki/ and notes/ (S2).
+  phone offline 4 months, docs->wiki (month 1), wiki->kb (month 2), compaction on (80 ops dropped, segments
+    pruned, the phone filled its gap from a checkpoint): 0 duplicates, 0 lost, 3 edits applied, 2 siblings.
+  random carrier histories (200; partial and torn syncs, devices offline, path plans, renames, creates in old
+    folders, Finder moves and deletes, compaction): 0 violations of the 0.9 invariants (no lost write,
+    convergence, no delete without intent, no resurrection), 0 silent duplicates, 0 misplaced records.
+    1,999 plans (6,874 moves), late edits applied 1,677, siblings 838, strays to custody 2,303, concurrent
+    locations settled 3,711, follow-up moves 1,855, 26 plans refused (a source not where the index said).
+    249 duplicates remain, every one with a duplicate-id item: all come from Finder moves racing an engine
+    move (without Finder moves: 0 duplicates in 100). 0.9 baseline, same driver: 1,770 silent duplicates in
+    100 of 100 histories.
+  ablations (100 each): no hold 473 duplicate-id items vs 165 (308 spurious); no follow-up 834 misplaced in
+    80 histories; folders of conflicting contract versions not counted as former: 147 misplaced in 20; no plan
+    rank 3 silent duplicates; no chain 375 duplicates vs 132.
+
+3. R34 REDESIGN (test_owner10.py), 300 trials per cell: garbled / lost / applied twice
+                        healthy  crash        hang                  race         exit mid-plan   no plugin
+  staged (as written)   0/0/0    300 stuck    55 both proposal      88 garbled   153 proposals,  163 garbled
+                                 proposals    and applied           (2 owners)   223 half plans
+  stale hb = gone       0        0            94 GARBLED            88 garbled   0               163
+  atomic registration   0        0            0 (181 expired)       74 garbled   0               163
+  amended (S4-S7)       0/0/0    0, 300 done  0, 181 proposals,     0/0/0        0/0/0, 300      163
+                                 directly     181 expired dropped                recovered
+  Resubmission after the owner died mid-plan WITHOUT a request id: the journal line appended twice 300/300.
+  "exit mid-plan" 70 partial plans under every policy are honest: step 2's token failed because the person's
+  saved text overlapped it (Core 4.4 `partial`).
+
+4. R36 ATTENTION (test_attention.py): a year of ordinary carrier-mode use, ~400 records at year end
+  Items raised on the main desktop A, mean per month (2 years, person answers weekly, no age-out):
+    absence 4.0 (3.5-5; one per Finder delete; x3 across the devices), conflict 22.0 items on 14.8 records
+    (siblings; B offline half the days and the phone two months), duplicate-id 0.1, came-back 0.
+    Person actions on A per month: absences 3.8, conflicts 15.6, duplicates 0.1.
+  Nobody ever answers (adopt-and-forget):
+    no age-out             open on A at month end: absences 3, 6, 8 ... 41 (grows forever); conflicts 18 ... 163
+    age-out as staged      absences stay 3-5; 84 intended deletes logged by default, 1 NOT intended: B had
+                           excluded one file from sync for 50 days; its item aged out and the logged delete
+                           removed the record on every device (S8)
+    S8 guarded + S9        absences 3-5, 91 intended deletes, 0 unintended (the exclusion closed locally);
+                           open conflict items 5-40 instead of 163
+  Weekly answers keep the queue on A at 0-1 absences and 0-6 conflicts open at any month end; 0 violations.
+
+RUN (final): test_repro 3 OK 1.9 s · test_paths10 6 OK 105 s · test_owner10 3 OK 8.7 s · test_attention 2 OK
+181 s. ALL OK.
+
+====================================================================================================
+AMENDMENTS (spec-ready; what failed, then the rule)
+S1 R33 `former` chain. Failed: a record moved twice while a device was offline (A->B->C), or once with the
+   earlier move compacted away: the late copy at A matched nothing in the log; 15 of 15 copies stayed
+   duplicates. Rule: "Every move of a record carries `former`: the record's earlier paths, each with the
+   SHA-256 of the bytes moved away from it (at most 16, oldest dropped first), copied forward by every later
+   move and kept in checkpoints. A file whose id names a live record, at a path in its `former` or at the
+   destination of a concurrent move, is judged against the record's copy at its current path: bytes equal to
+   the hash recorded for that path, or to the current copy, are a stray; otherwise, when the current copy
+   still has the bytes recorded for that path, the file is an edit of the record; otherwise it is a sibling.
+   In every case the stray path is cleared through custody." (The base is the hash recorded for THAT path,
+   not the record's current base: otherwise an edit made between two moves is overwritten.)
+S2 R33 concurrent path plans. Failed: 0.9 resolves concurrent locations per record by (depth, sha(path)),
+   which split one collection 16/14 between two folders; records created or moved concurrently with a plan
+   stayed in the old folder (834 in 80 of 100 histories). Rule: "Concurrent locations of a record are resolved
+   for the collection, not the record: the folder is the one the shown contract names, the slug is the one a
+   move changed relative to the paths both histories share (ties: the greater plan id), and the engine that
+   resolves them logs one move superseding all. A record of the type in one of the contract's former folders
+   whose location the log does not dispute is moved by a follow-up plan by any engine that sees it. The
+   folder of every conflicting version of the contract counts as a former folder. Resolving a conflict on a
+   contract's path is itself a path plan."
+S3 R33 hold. Failed: in carrier mode the bytes and the log travel separately; without a hold 308 of 473
+   duplicate-id items were for copies the log explained a few scans later. Rule: "A copy of a record that the
+   log does not explain is held for a settle interval (four scans) before it is a `duplicate-id` item; the
+   item closes itself when the log later explains the copy." (37 such items in 100 histories outlived 4 scans
+   under torn and partial syncs and must close themselves.)
+S4 R33 plan size. Failed: a 100-record collection rename exceeded PKJ1's 64 operations per segment and the
+   0.9 model refused it outright. Rule: "A plan's outbox spans as many consecutive segments as it needs; a peer
+   may apply part of a path plan before the rest, which is safe because each move is judged per record."
+   Same family (found by the year history): a delete listed every hash the deleter had ever seen; a record
+   saved ~100 times made a 5.6 KB delete, over the 4 KiB operation limit, so it could not be deleted. Rule:
+   "A delete lists the hashes of the record's last 32 values and its live siblings."
+S5 R34 liveness. Failed: staged "registered but does not answer -> proposal" made a crashed owner block every
+   write (300/300 proposals until Obsidian restarts); reading a stale heartbeat as "gone" let an engine write
+   under a frozen Obsidian with unsaved text (94/300 garbled). Rule: "The owner listens on a local socket
+   named in device state. A refused connection means there is no owner: the engine, holding the writer lease,
+   checks again, removes the registration and proceeds. An owner that accepts the connection but does not
+   answer within the wait is silent: the plan becomes a proposal. The heartbeat only says how long to wait."
+   The listener must live in the editor host (the plugin), not in its engine child process.
+S6 R34 expiry. Failed: under the staged rule an owner that woke up applied 55 plans that had already become
+   proposals. Rule: "A submitted plan carries a deadline; an owner that reaches it later drops it and answers
+   `expired`; the proposal is the only outcome."
+S7 R34 registration and view hosts. Failed: read-then-write registration made two owners in 300/300 races
+   (88 garbled); exclusive registration alone still garbled 74, the losing host's open views. Rule:
+   "Registration is an exclusive create made while holding the writer lease. A second editor host registers
+   as a view host and submits its plans to the owner; before applying a step to a file, the owner saves the
+   open views of that file in every registered host, and a host that does not answer makes the step a
+   proposal. Requests carry an idempotency id journaled with the plan: a client whose socket closes resubmits
+   the same id, and whichever engine takes the lease next first recovers the unfinished plan from the shared
+   journal." (Without the id: a journal line appended twice, 300/300.)
+S8 R36 guarded age-out. Failed: "stays deleted after 30 days" in carrier mode deleted a record that one
+   device had excluded from sync for 50 days, on every device (0.7's tombstone failure, by default). Rule:
+   "An absence in carrier mode ages out to `stays deleted` (a logged delete) only when no other member has
+   reported the record present since the absence began; members publish the ids they hold (present, not
+   missing) with their acknowledgement. Otherwise the item closes on that device and logs nothing."
+S9 R36 conflicts in the queue. Measured: with nobody answering, open conflict items grew to 163 on A. Rule:
+   "A sibling nobody looked at for 30 days closes its item and logs nothing: the shown version stays shown and
+   the sibling stays a value in custody. No default may log a `resolve`: a resolve states that a person saw
+   the siblings." (Open conflict items: 163 -> 5-40.)
+
+WHAT I THINK IS WRONG OR MISSING IN THE STAGED DECISIONS
+- R33 says "imported as an edit or a sibling" against "the moved record's base": the base must be the bytes
+  recorded for the former path (S1), and concurrent path plans and concurrent creates are not covered (S2).
+- R33 "in both sync modes": managed mode needs nothing new (moves are values in the log already).
+- R34 conflates a dead owner with a hung one; a heartbeat cannot tell them apart (S5); and it leaves the
+  window where Obsidian runs WITHOUT the plugin: still 163/300 garbled, exactly 0.9. Suggest (untested): with
+  no owner registered, an engine refuses direct writes to files `.obsidian/workspace.json` lists as open.
+- R36's only named age-out is the unsafe one (S8). Items per month (raised on A, weekly answers): ~4 absences,
+  ~22 conflict items (~15 records), ~0.1 duplicates; the queue stays at 0-5 open with weekly answers.
+
+STILL UNTESTED
+- A real Obsidian plugin listening on a socket (desktop Node `net`), its load order versus restored views
+  (a CLI could write before registration), Windows named pipes, the phone (no other engines run there).
+- Real carriers renaming 50+ files (Syncthing rename detection, iCloud `* 2.md`), the git adapter.
+- Link rewrites a path plan causes in other records (path-form links, R28) and their interaction with R34
+  open views; `overwritten-after-apply` (Typora) in the year history; human typing speed and IMEs.

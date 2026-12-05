@@ -1,0 +1,21 @@
+test_checkpoint_rebuild_with_torn_late_duplicate_segments_row_and_resolution (__main__.FreshPeerReplay.test_checkpoint_rebuild_with_torn_late_duplicate_segments_row_and_resolution) ... ok
+test_changed_placeholder_metadata_drops_identity_knowledge_without_tombstone (__main__.IdentityLifecycle.test_changed_placeholder_metadata_drops_identity_knowledge_without_tombstone) ... ok
+test_conflicting_pending_resolutions_stay_held_in_either_arrival_order (__main__.IdentityLifecycle.test_conflicting_pending_resolutions_stay_held_in_either_arrival_order) ... ok
+test_header_write_uses_exact_host_precondition (__main__.IdentityLifecycle.test_header_write_uses_exact_host_precondition) ... ok
+test_late_unlisted_duplicate_reopens_a_resolved_identity (__main__.IdentityLifecycle.test_late_unlisted_duplicate_reopens_a_resolved_identity) ... ok
+test_local_missing_is_not_global_removal_and_placeholder_is_unavailable (__main__.IdentityLifecycle.test_local_missing_is_not_global_removal_and_placeholder_is_unavailable) ... ok
+test_managed_admission_and_delete_are_explicit (__main__.IdentityLifecycle.test_managed_admission_and_delete_are_explicit) ... ok
+test_observed_duplicate_stays_held_after_one_copy_disappears (__main__.IdentityLifecycle.test_observed_duplicate_stays_held_after_one_copy_disappears) ... ok
+test_placeholder_remembered_id_holds_but_cannot_create_shared_contest (__main__.IdentityLifecycle.test_placeholder_remembered_id_holds_but_cannot_create_shared_contest) ... ok
+test_reference_to_split_candidate_waits_for_reference_specific_repair (__main__.IdentityLifecycle.test_reference_to_split_candidate_waits_for_reference_specific_repair) ... ok
+test_resolution_does_not_match_a_reused_path_with_different_bytes (__main__.IdentityLifecycle.test_resolution_does_not_match_a_reused_path_with_different_bytes) ... ok
+test_resolution_header_arrival_orders_and_idempotence (__main__.IdentityLifecycle.test_resolution_header_arrival_orders_and_idempotence) ... ok
+test_similarity_and_hidden_versions_are_repair_evidence_only (__main__.IdentityLifecycle.test_similarity_and_hidden_versions_are_repair_evidence_only) ... ok
+test_unobserved_copy_delete_keeps_surviving_header_identity (__main__.IdentityLifecycle.test_unobserved_copy_delete_keeps_surviving_header_identity) ... ok
+test_300_seeded_abstract_carrier_histories (__main__.RandomizedLifecycle.test_300_seeded_abstract_carrier_histories) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.016s
+
+OK
+MODEL_COUNTS {"histories": 300, "observed_duplicate_holds": 150, "scan_mutations": 0, "silent_retargets_outside_exception": 0, "tombstones_from_absence": 0, "unobserved_copy_delete": 150}

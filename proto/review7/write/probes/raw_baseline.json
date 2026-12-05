@@ -1,0 +1,201 @@
+{
+  "carrier_S4_cases": 12,
+  "carrier_S4_wrong_target_writes": 12,
+  "raw": [
+    {
+      "agent_write": "written",
+      "carrier": "syncthing",
+      "case": "carrier_S4_byte_identical_replacement",
+      "edit_reached_renamed_note": false,
+      "revision": "semantic_hash",
+      "same_content": true,
+      "where": "local",
+      "wrong_target": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "agent_write": "written",
+      "carrier": "syncthing",
+      "case": "carrier_S4_byte_identical_replacement",
+      "edit_reached_renamed_note": false,
+      "revision": "semantic_hash",
+      "same_content": true,
+      "where": "remote",
+      "wrong_target": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "agent_write": "written",
+      "carrier": "dropbox",
+      "case": "carrier_S4_byte_identical_replacement",
+      "edit_reached_renamed_note": false,
+      "revision": "semantic_hash",
+      "same_content": true,
+      "where": "local",
+      "wrong_target": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "agent_write": "written",
+      "carrier": "dropbox",
+      "case": "carrier_S4_byte_identical_replacement",
+      "edit_reached_renamed_note": false,
+      "revision": "semantic_hash",
+      "same_content": true,
+      "where": "remote",
+      "wrong_target": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "agent_write": "written",
+      "carrier": "obsidian-copy",
+      "case": "carrier_S4_byte_identical_replacement",
+      "edit_reached_renamed_note": false,
+      "revision": "semantic_hash",
+      "same_content": true,
+      "where": "local",
+      "wrong_target": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "agent_write": "written",
+      "carrier": "obsidian-copy",
+      "case": "carrier_S4_byte_identical_replacement",
+      "edit_reached_renamed_note": false,
+      "revision": "semantic_hash",
+      "same_content": true,
+      "where": "remote",
+      "wrong_target": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "agent_write": "written",
+      "carrier": "obsidian-merge",
+      "case": "carrier_S4_byte_identical_replacement",
+      "edit_reached_renamed_note": false,
+      "revision": "semantic_hash",
+      "same_content": true,
+      "where": "local",
+      "wrong_target": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "agent_write": "written",
+      "carrier": "obsidian-merge",
+      "case": "carrier_S4_byte_identical_replacement",
+      "edit_reached_renamed_note": false,
+      "revision": "semantic_hash",
+      "same_content": true,
+      "where": "remote",
+      "wrong_target": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "agent_write": "written",
+      "carrier": "icloud",
+      "case": "carrier_S4_byte_identical_replacement",
+      "edit_reached_renamed_note": false,
+      "revision": "semantic_hash",
+      "same_content": true,
+      "where": "local",
+      "wrong_target": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "agent_write": "written",
+      "carrier": "icloud",
+      "case": "carrier_S4_byte_identical_replacement",
+      "edit_reached_renamed_note": false,
+      "revision": "semantic_hash",
+      "same_content": true,
+      "where": "remote",
+      "wrong_target": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "agent_write": "written",
+      "carrier": "git",
+      "case": "carrier_S4_byte_identical_replacement",
+      "edit_reached_renamed_note": false,
+      "revision": "semantic_hash",
+      "same_content": true,
+      "where": "local",
+      "wrong_target": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "agent_write": "written",
+      "carrier": "git",
+      "case": "carrier_S4_byte_identical_replacement",
+      "edit_reached_renamed_note": false,
+      "revision": "semantic_hash",
+      "same_content": true,
+      "where": "remote",
+      "wrong_target": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "byte_sha256_after": "d6536c0128279f7adca9c4a5c08763a45649652045ef5960d52a2501bbb50010",
+      "byte_sha256_before": "b240a5c1f65ef20c01998bf22bb0be7745145e2c4e5f42c0a4f68ef653c7cd8e",
+      "byte_sha256_equal": false,
+      "case": "semantic_revision_byte_change",
+      "change": "body LF to CRLF",
+      "consequence": "semantic revision accepts changed bytes; exact byte precondition refuses",
+      "legacy_revision_equal": true,
+      "semantic_content_hash_equal": true
+    },
+    {
+      "case": "owner_refused_endpoint_fallthrough",
+      "consequence": "a missing registration while Obsidian is open falls through to direct engine writes",
+      "crash_control": {
+        "direct_writes": 300,
+        "done": 300,
+        "garbled": 0,
+        "out_of": 300,
+        "scenario": "crash (owner process dead)"
+      },
+      "direct_writes": 300,
+      "done": 300,
+      "garbled": 163,
+      "out_of": 300,
+      "policy": "amended",
+      "scenario": "no_plugin (Obsidian open, bridge disabled, no registration)"
+    }
+  ]
+}

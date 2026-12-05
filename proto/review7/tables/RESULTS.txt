@@ -1,0 +1,71 @@
+W7 · D8 tables/2 views and storage authority
+=============================================
+
+Fresh local probe: Python 3.12.0, sqlite3 3.42.0, in-memory SQLite only; no Obsidian host
+was opened. This is a model of the Core storage coordinator, not a measurement of Core.
+
+Reproduction, before the fix
+----------------------------
+- Copied the 0.11 checker, PKF 0.11 spec and old tables/1 view template under `v11/`;
+  `cmp` passed for all three copies. Ran `PYTHONDONTWRITEBYTECODE=1 python3 -B
+  v11/proto/review6/tables2_check.py`: 8/8 PASS.
+- Installed both generated views from the unchanged old template against the copied
+  tables/2 DDL. `SELECT *` on `t_note` and `t_note_exact` both failed with
+  `no such column: slug`.
+- A same-key disk file fixture did not prevent a row insert with that `path_key`;
+  `records_path` only constrains other rows.
+
+Fixed probe
+-----------
+- `tables-2-views.sql.tmpl` uses tables/2 columns `id, name, path, rev`, then declared
+  properties in code-point order. Properties use the existing grammar
+  `[A-Za-z_][A-Za-z0-9_-]*`; the generator also rejects reserved and SQLite-colliding
+  aliases. Convenience values use `json_extract`; exact values preserve number text with
+  `->` and explicitly handle text, null, true and false.
+- `tables2_check_r7.py` executes the copied Appendix B SQL (30 statements), generates
+  three type pairs (6 statements), and queries all 10 fixed/generated views. Empty,
+  populated, and zero-property types pass. The views preserve a 20-digit integer and a
+  long decimal exactly; the convenience view returns SQLite REAL values. `pk_fields_exact`
+  distinguishes an explicit null from an absent key by row presence. Repeated generation
+  produces identical view definitions. The full type set is checked for generated view-name
+  collisions before installation. Result: **53/53 checks passed; 0 failed**.
+- The Core coordinator model uses the active type contract as the only steady-state
+  storage authority; verified transition state takes precedence. An active type without
+  a storage field uses PKF's Files default; a missing or inconsistent typed route is held;
+  an untyped ordinary note uses Files. A requested per-write store cannot override the
+  contract. The coordinator checks a shared full-path collision key across disk files and
+  rows, refuses a same-key mixed placement, and returns the chosen store in its receipt.
+  Successful row/file commits remain unmixed. Row targets resolve by id and have no
+  Obsidian-clickable path; native link resolution searches files only.
+- The full view set holds `task` plus `task_exact` with a diagnostic for their shared
+  `t_task_exact` name; either type alone remains valid.
+- **D1 gap found:** the current `pk_tokens` token has epoch, id, semantic `rev` and path,
+  but no distinct exact row-byte precondition. Proposed `records.byte_hash` is an engine-
+  computed guarded digest over UTF-8 SQLite TEXT fields in this order:
+  `id,name,path,path_key,header,body,hash,rev`; each is prefixed by an unsigned 8-byte
+  big-endian byte length after `pkf-row-precondition/1\0`. The tested Appendix B proposal
+  appends it to a versioned `pkt2.t` token. An unprivileged connection reads the token but
+  cannot update the guarded digest; it can submit a pending inbox row but cannot update or
+  delete it. A matching token commits and a stale one is refused inside the transaction.
+  Semantically equal JSON stored with different bytes and stale placement produce different
+  hashes. File preconditions remain `byte_sha256` plus file instance.
+- In SQLite 3.42, inherited `pk_fields_exact` returns NULL for an unknown numeric header
+  key containing a double quote. This is reproduced separately; ordinary header keys are
+  not restricted by the type-contract property rule.
+
+Commands and raw evidence
+-------------------------
+- `PYTHONDONTWRITEBYTECODE=1 python3 -B v11/proto/review6/tables2_check.py`
+- `PYTHONDONTWRITEBYTECODE=1 python3 -B repro_tables2_r7.py`
+- `PYTHONDONTWRITEBYTECODE=1 python3 -B tables2_check_r7.py`
+- `evidence/old_checker.txt`, `evidence/stale_views_and_collision.txt`, and
+  `evidence/tables2_check_r7.txt` contain captured outputs. `v11/` contains unchanged
+  baseline copies. The earlier `proto/review4/tables/RESULTS.txt` is historical evidence
+  dated 2026-11-27; it is not a fresh host measurement.
+- `tables-2-byte-hash-ddl.patch` is the exact proposed Appendix B delta exercised by the
+  r12 token probe.
+
+No files outside this area and the run report were written. No Obsidian or external service
+was used. At initialization, `plainkeep vault status` was run once under the supplied
+AGENTS instructions to locate the operating manual. Claude later clarified those vault
+instructions do not apply to this round; no CLI behavior was used in the D8 probes.

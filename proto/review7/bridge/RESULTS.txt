@@ -1,0 +1,53 @@
+# W2 · Bridge ownership and native Obsidian edits
+
+Run date: 2026-11-29. Fresh desktop host probes ran on Obsidian 1.14.4 in isolated profiles and disposable vaults. The copied `v11/` baseline remains unchanged from `proto/review6/bridge/`.
+
+## Results
+
+- **0.11 raw `Vault.process` control:** 2/3 fresh trials moved the typed marker from Para A to Para B. In q0 the marker was absent; this harness did not capture an immediate editor snapshot, so it cannot say whether input was swallowed or lost. The larger historical review6 measurement is 10/10 moved. The copied safe route refused an overlapping edit 1/1 and applied an apart edit 1/1.
+- **D3 first write:** copied 0.11 created a task without an id, then added the id in a separate modify event. The host bridge create endpoint accepted a complete ID-free-template rendering with a valid id and `status: inbox`; the first stored bytes contained both, with exactly one create and no modify (1/1). This exercises the bridge payload/New Record renderer model, not the project's CLI executable.
+- **D1 exact host checks:** valid two-pane edit applied once and left both panes equal to disk (1/1). A wrong target id became a `target-id-mismatch` proposal with unchanged bytes (1/1). Deleting and recreating a path with identical bytes changed the TFile instance; the stale request became `file-instance-changed` with no write (1/1).
+- **Late typing:** the initial cursor coordinates in `host_probe.json` did not point into Para A/B; the stored strings show one marker under the heading/frontmatter and the saved-apart marker under `# Home`. Those original placement flags only checked marker presence. The corrected rerun asserts the editor cursor line and focused contenteditable before submission. Typing into Para A after save starts became an `open-editor-changed` proposal; typing into Para B after save starts also became an `open-editor-changed` proposal. Both markers stayed in their asserted paragraphs and both panes converged with disk. For the overlap case, CDP key events alone did not insert the marker, so the harness used CDP `Input.insertText` after the key attempt. The apart case used CDP key events. The saved-apart control explicitly saved both views before reading the precondition; the edit then applied once and preserved the marker in Para B.
+- **Native rename ownership:** a real Obsidian rename rewrote the inbound wikilink, kept the dirty inbound text, left the `.base` bytes unchanged, and made the competing engine request a `native-rename-in-progress` proposal. Both panes and disk converged. The host probe's dirty marker landed inside the existing link sentence; the separate UI probe placed it at the end of its paragraph. No `.base` repair was attempted.
+- **Bridge absent vs unload:** the UI fixture started with the bridge plugin absent (`bridge_plugin_loaded: false`), while the app was open. A refused loopback socket and a silent-peer timeout were observed and mapped to proposals by the policy probe; the file hash did not change. This is not an end-to-end engine dispatch test. A separate real-app test first loaded the bridge, disabled it, confirmed the plugin/global were gone, then got connection-refused on the stale listener and unchanged file bytes. The close/lease receipt and reopen check is a pure policy model, not app or engine behavior.
+- **Properties and Bases, with bridge absent:** Properties changed null `status` to `closed` and appended `gamma` to `tags`; the id and quoted `big: "12345678901234567890"` stayed unchanged. A Bases number cell changed `12.5` to numeric `13.75` without coercing the large quoted number or changing the id. Duplicate `status` keys produced no Properties UI and left bytes unchanged. Core Templates inserted an ID-free task with null status. The UI native rename rewrote `[[Target]]`, preserved dirty text, left `.base` unchanged, and kept both panes equal.
+
+## Raw evidence and commands
+
+Run directory: `probe/runs/w2-20261129T201255-8aee28/`.
+
+- `baseline/evidence/repro_v11.json`
+- `host/evidence/host_probe.json`
+- `ui/evidence/ui_probe.json`
+- `host/evidence/saved_apart_rerun.json` (first corrected-ID cursor attempt; safely held before mutation; unload check passed)
+- `host/evidence/cursor_rerun.json` (correct paragraph placement for both late-input cases; saved-apart snapshot preceded explicit view saves)
+- `host/evidence/cursor_rerun_corrected.json` (final corrected late-input, saved-apart and unload results)
+- Obsidian launch and driver logs are under `probe/runs/w2-20261129T201255-8aee28/evidence/`; controller invocation logs are in the Round 7 scratchpad `logs/` directory.
+
+Main fixture run: `PYTHONDONTWRITEBYTECODE=1 python3 -B probe/run_round.py` (baseline, host and UI, each with a fresh isolated profile and disposable vault; executed by claude because this sandbox denied local socket binding). Targeted final run: `PYTHONDONTWRITEBYTECODE=1 python3 -B probe/run_saved_apart.py <existing-run-directory>` (fresh profile and unique CDP port; only the cursor and unload cases). Static checks: Python AST parsing for the added drivers, `node --check probe/plugin/main.js`, and validation that the phone fixture id is `pk_` plus 20 lowercase base32 characters.
+
+The original host/UI fixtures use synthetic IDs in several ownership and header-preservation cases. Those are string/path/hash/instance comparisons, not PKF ID-format validation. The corrected cursor rerun and bridge-create case use valid PKF IDs.
+
+## §27 compatibility evidence for D10
+
+| Plugin or feature | Setting or boundary for §27 | Measurement status |
+|---|---|---|
+| Templater | ID-free creation templates; body-only snippets for existing records | Historical desktop test, Templater 2.27.0 on Obsidian 1.14.4 and 1.15.1: inserting a header with an id replaced an existing id; three new notes were enrolled with distinct ids. |
+| Dataview | Read-only queries fit; scripts that write are external writers | Historical desktop test: 14 DQL/JS/inline blocks rendered; zero writes, mtime changes or vault events. |
+| Linter | Preserve ids, significant quoted scalars, anchors and protected sections; disable timestamp rules that add invalid keys | Historical desktop test, Linter 1.35.0: typical profile kept ids/properties/anchors; yaml-timestamp added `date created:` and made the record unreadable in 2/2 cases. |
+| Tasks | Choose one recurrence owner: plainkeep repeating task notes or Tasks checkbox tasks | Not measured; policy only. |
+| Periodic Notes | Per-period folder, filename and template must write the correct `kind` and fixed week/year convention | Core Daily Notes was historically measured on Obsidian 1.15.1; community Periodic Notes and non-daily periods were not measured. |
+| QuickAdd | ID-free creation templates; macros that edit existing notes are external writers | Not measured. |
+| Omnisearch | File search may include configuration unless filtered; SQLite rows require plainkeep search | Not measured. |
+| Obsidian Git | Commit-only backup; no pull/reset/checkout/merge while plainkeep writes, or run preflight; one active file carrier | Historical Git/APFS checkout collision behavior was measured in review6/names; the Obsidian Git plugin workflow and preflight integration were not measured. |
+| Excalidraw | Keep it as drawing writer; reopen after a supported rename | Historical desktop test: reopened scenes showed the new link in 5/5 drawings on each tested app version. |
+| Bases and Properties | Ordinary scalar/list edits fit; `.base` references can stay stale after rename and need explicit repair | Fresh W2 Obsidian 1.14.4 tests: Properties, Bases number edit and native rename. Historical review6 desktop rename left `.base` references unchanged in 12/12 cases. |
+| Excluded files | Offer exclusion of `plainkeep/` and `templates/` only with consent; template insertion remains available | Historical review6 tests measured search/graph/switcher/Bases effects. With both excluded, Insert template still listed and inserted all 25 templates; Bases dropped the template. Excluded link suggestions could still appear. |
+
+## Remaining limits
+
+- The phone script is owner-run and unrun. Its fixture now uses `pk_aaaaaaaaaaaaaaaaaaaa`.
+- Fresh W2 Obsidian measurements are macOS desktop 1.14.4. Historical compatibility rows state their own versions.
+- The bridge-absent probe maps observed app-open/refusal/timeout facts to proposal policy; it does not call a production engine. The close receipt and reopen behavior is modeled only.
+- The first raw 0.11 q0 marker has uncertain attribution. The original host cursor cases were mispositioned and are retained as failed fixture evidence; corrected late-input tests are separate artifacts.
+- The corrected overlap case used CDP `Input.insertText` after CDP key dispatch did not type, so the overlapping-target case is a post-save text-input measurement; the apart-target case is the measured keyboard event after save-started.

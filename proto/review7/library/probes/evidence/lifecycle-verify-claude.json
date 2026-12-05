@@ -1,0 +1,345 @@
+{
+  "baseline_first_status": "inbox",
+  "checks": {
+    "backward-step-keeps-freeze-latch": true,
+    "baseline-reproduces-first-status-with-no-stored-status": true,
+    "double-owner-holds-plainkeep-recurrence": true,
+    "empty-string-is-invalid-not-missing": true,
+    "explicit-done-freezes-protected-parts": true,
+    "explicit-transition-fires-one-action-and-one-successor": true,
+    "external-change-without-baseline-is-held": true,
+    "external-status-change-is-detected-not-replayed": true,
+    "first-write-has-id-and-first-status-before-create": true,
+    "freeze-rebuild-survives-index-rebuild": true,
+    "fresh-import-without-freeze-history-holds-protected-write": true,
+    "invalid-status-has-diagnostic-no-effects": true,
+    "missing-status-display-only": true,
+    "native-template-default-has-no-effects": true,
+    "native-template-remains-id-free-and-null-status": true,
+    "no-prior-explicit-state-does-not-fire-recurrence": true,
+    "null-status-display-only": true,
+    "only-explicit-unfreeze-clears-latch": true,
+    "plainkeep-owner-creates-one-task-note-successor": true,
+    "reordered-implied-done-does-not-freeze-or-act": true,
+    "reordering-changes-implied-default-with-identical-note-bytes": true,
+    "required-id-contract-uses-ids-spelling": true,
+    "retry-same-accepted-completion-does-not-add-successor": true,
+    "tasks-owner-model-creates-one-checkbox-successor": true,
+    "typed-kind-defaults-retain-kind-scope": true
+  },
+  "first_write": {
+    "contract_key": "ids: required",
+    "events": [
+      {
+        "bytes": "---\nid: pk_ffffffffffffffffffff\ntype: task\nstatus: inbox\n---\n\n",
+        "event": "Vault.create"
+      }
+    ],
+    "payload": "---\nid: pk_ffffffffffffffffffff\ntype: task\nstatus: inbox\n---\n\n",
+    "post_create_modifications": 0
+  },
+  "label": "model plus direct call into copied 0.11 first_status; not a host measurement",
+  "note_bytes_include_status": false,
+  "note_bytes_sha256_before_and_after_contract_reorder": "05ac4ecad77186cb9150b7d5ec13adbdd57cc62d82b661dec1cb75d3a799ccaf",
+  "recurrence_ownership": {
+    "Tasks_checkbox": {
+      "actions": [
+        "task-completed"
+      ],
+      "effect_key": "None:active->done",
+      "from": "active",
+      "frozen_latch": true,
+      "locked_fields": [
+        "## Outcome",
+        "due"
+      ],
+      "receipt": {
+        "actions": [
+          "task-completed"
+        ],
+        "effect_key": "None:active->done",
+        "from": "active",
+        "frozen_latch": true,
+        "kind": "status-transition",
+        "successor_count": 1,
+        "to": "done",
+        "transition_event": true
+      },
+      "recurrence_hold": null,
+      "state": "transitioned",
+      "successors": [
+        {
+          "id": null,
+          "kind": "checkbox-task",
+          "owner": "Tasks.plugin"
+        }
+      ],
+      "to": "done"
+    },
+    "ambiguous_both": {
+      "actions": [
+        "task-completed"
+      ],
+      "effect_key": "pk_aaaaaaaaaaaaaaaaaaaa:active->done",
+      "from": "active",
+      "frozen_latch": true,
+      "locked_fields": [
+        "## Outcome",
+        "due"
+      ],
+      "receipt": {
+        "actions": [
+          "task-completed"
+        ],
+        "effect_key": "pk_aaaaaaaaaaaaaaaaaaaa:active->done",
+        "from": "active",
+        "frozen_latch": true,
+        "kind": "status-transition",
+        "successor_count": 0,
+        "to": "done",
+        "transition_event": true
+      },
+      "recurrence_hold": "plainkeep successor held; external Tasks route is not controlled here",
+      "state": "transitioned",
+      "successors": [],
+      "to": "done"
+    },
+    "label": "owner model only; no Tasks plugin host execution",
+    "plainkeep_task_note": {
+      "actions": [
+        "task-completed"
+      ],
+      "effect_key": "pk_aaaaaaaaaaaaaaaaaaaa:active->done:accepted-run-1",
+      "from": "active",
+      "frozen_latch": true,
+      "locked_fields": [
+        "## Outcome",
+        "due"
+      ],
+      "receipt": {
+        "actions": [
+          "task-completed"
+        ],
+        "effect_key": "pk_aaaaaaaaaaaaaaaaaaaa:active->done:accepted-run-1",
+        "from": "active",
+        "frozen_latch": true,
+        "kind": "status-transition",
+        "successor_count": 1,
+        "to": "done",
+        "transition_event": true
+      },
+      "recurrence_hold": null,
+      "state": "transitioned",
+      "successors": [
+        {
+          "id": "pk_ffffffffffffffffffff",
+          "kind": "task-note",
+          "owner": "plainkeep.action"
+        }
+      ],
+      "to": "done"
+    }
+  },
+  "reordered_first_status": "active",
+  "states": {
+    "active_to_done": {
+      "actions": [
+        "task-completed"
+      ],
+      "effect_key": "pk_aaaaaaaaaaaaaaaaaaaa:active->done:accepted-run-1",
+      "from": "active",
+      "frozen_latch": true,
+      "locked_fields": [
+        "## Outcome",
+        "due"
+      ],
+      "receipt": {
+        "actions": [
+          "task-completed"
+        ],
+        "effect_key": "pk_aaaaaaaaaaaaaaaaaaaa:active->done:accepted-run-1",
+        "from": "active",
+        "frozen_latch": true,
+        "kind": "status-transition",
+        "successor_count": 1,
+        "to": "done",
+        "transition_event": true
+      },
+      "recurrence_hold": null,
+      "state": "transitioned",
+      "successors": [
+        {
+          "id": "pk_ffffffffffffffffffff",
+          "kind": "task-note",
+          "owner": "plainkeep.action"
+        }
+      ],
+      "to": "done"
+    },
+    "done_to_active": {
+      "actions": [],
+      "effect_key": null,
+      "from": "done",
+      "frozen_latch": true,
+      "locked_fields": [
+        "## Outcome",
+        "due"
+      ],
+      "receipt": {
+        "actions": [],
+        "effect_key": null,
+        "from": "done",
+        "frozen_latch": true,
+        "kind": "status-transition",
+        "successor_count": 0,
+        "to": "active",
+        "transition_event": true
+      },
+      "recurrence_hold": null,
+      "state": "transitioned",
+      "successors": [],
+      "to": "active"
+    },
+    "empty_string": {
+      "actions": [],
+      "diagnostic": "invalid-status",
+      "display": "",
+      "frozen": false,
+      "locked_fields": [],
+      "recurrence": [],
+      "source": "invalid-explicit-value",
+      "transitions": [],
+      "valid": false
+    },
+    "explicit_done": {
+      "actions": [],
+      "display": "done",
+      "frozen": true,
+      "locked_fields": [
+        "## Outcome",
+        "due"
+      ],
+      "recurrence": [],
+      "source": "explicit-stored-value",
+      "transitions": [
+        "active"
+      ],
+      "valid": true
+    },
+    "explicit_unfreeze_result": {
+      "frozen_latch": false,
+      "receipt": {
+        "frozen_latch": false,
+        "kind": "explicit-unfreeze"
+      },
+      "state": "explicitly-unfrozen"
+    },
+    "external_change": {
+      "actions": [],
+      "after": "done",
+      "before": "active",
+      "incoming_bytes": "keep",
+      "state": "diagnosed-external-change",
+      "successors": []
+    },
+    "external_change_without_baseline": {
+      "actions": [],
+      "state": "hold-no-baseline",
+      "successors": []
+    },
+    "freeze_state_after_rebuild": {
+      "frozen_latch": true,
+      "state": "known-from-receipt"
+    },
+    "freeze_state_after_unfreeze_rebuild": {
+      "frozen_latch": false,
+      "state": "known-from-receipt"
+    },
+    "freeze_state_fresh_import": {
+      "frozen_latch": null,
+      "state": "unknown-history"
+    },
+    "invalid": {
+      "actions": [],
+      "diagnostic": "invalid-status",
+      "display": "not-a-status",
+      "frozen": false,
+      "locked_fields": [],
+      "recurrence": [],
+      "source": "invalid-explicit-value",
+      "transitions": [],
+      "valid": false
+    },
+    "missing": {
+      "actions": [],
+      "display": "inbox",
+      "frozen": false,
+      "locked_fields": [],
+      "recurrence": [],
+      "source": "implied-display-only",
+      "transitions": [],
+      "valid": true
+    },
+    "no_prior_explicit_to_done": {
+      "actions": [],
+      "frozen_latch": true,
+      "receipt": {
+        "from": null,
+        "frozen_latch": true,
+        "kind": "status-set",
+        "to": "done",
+        "transition_event": false
+      },
+      "state": "set-explicit-state-no-transition-event",
+      "status": "done",
+      "successors": []
+    },
+    "null": {
+      "actions": [],
+      "display": "inbox",
+      "frozen": false,
+      "locked_fields": [],
+      "recurrence": [],
+      "source": "implied-display-only",
+      "transitions": [],
+      "valid": true
+    },
+    "protected_write_gate_fresh_import": "hold-unknown-freeze-history",
+    "reordered_missing": {
+      "actions": [],
+      "display": "done",
+      "frozen": false,
+      "locked_fields": [],
+      "recurrence": [],
+      "source": "implied-display-only",
+      "transitions": [],
+      "valid": true
+    },
+    "retry_same_accepted_completion": {
+      "actions": [],
+      "effect_key": "pk_aaaaaaaaaaaaaaaaaaaa:active->done:accepted-run-1",
+      "frozen_latch": true,
+      "state": "already-applied",
+      "successors": []
+    }
+  },
+  "template": {
+    "header": {
+      "due": [
+        "null"
+      ],
+      "projects": [
+        "list",
+        []
+      ],
+      "status": [
+        "null"
+      ],
+      "type": [
+        "s",
+        "task"
+      ]
+    },
+    "text": "---\ntype: task\nstatus:\ndue:\nprojects: []\n---\n## Log\n"
+  }
+}

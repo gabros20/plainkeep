@@ -1,0 +1,142 @@
+{
+  "total": 27,
+  "passed": 27,
+  "failed": [],
+  "cases": [
+    {
+      "case": "canonical-scalars-and-body",
+      "pass": true,
+      "detail": "b'{\"a\":[true,0.000001,\"yes\"],\"n\":0,\"z\":12.5}\\nBody  \\n'"
+    },
+    {
+      "case": "base-integers-sign-and-yaml12-text",
+      "pass": true,
+      "detail": "b'{\"hex\":31,\"leading\":17,\"neg\":-12,\"oct\":15,\"plus\":1,\"text\":\"1_000\"}'"
+    },
+    {
+      "case": "oversized-exact-numbers",
+      "pass": true,
+      "detail": "(b'{\"large\":12345678901234567890,\"wide\":1e+400}', [('number-not-portable', 'large'), ('number-not-portable', 'wide')])"
+    },
+    {
+      "case": "wide-exponents-and-portability-boundary",
+      "pass": true,
+      "detail": "(b'{\"at\":1e-300,\"below\":1e-301,\"negativewide\":1e-100000000000000000000,\"positivewide\":1e+100000000000000000000}', [('number-not-portable', 'positivewide'), ('number-not-portable', 'negativewide'), ('number-not-portable', 'below')])"
+    },
+    {
+      "case": "unsupported-tag-is-distinct-from-text",
+      "pass": true,
+      "detail": "b'{\"link\":{\"$unsupported\":\"[[Kitchen]]\"},\"tagged\":{\"$unsupported\":\"!!str yes\"},\"text\":\"!!str yes\"}'"
+    },
+    {
+      "case": "yaml-double-quote-newline-escape",
+      "pass": true,
+      "detail": "b'{\"value\":\"line\\\\nnext\"}'"
+    },
+    {
+      "case": "yaml-single-quote-doubling-and-flow-commas",
+      "pass": true,
+      "detail": "b'{\"items\":[\"a, b\",\"c\\'d\"],\"value\":\"O\\'Reilly\"}'"
+    },
+    {
+      "case": "duplicate-header-raw-fallback",
+      "pass": true,
+      "detail": "('duplicate-key', 'f3881512cbe6bb38097316170e820a609fdf0dab8bd836f9da705bb2d14f440d')"
+    },
+    {
+      "case": "invalid-yaml-raw-fallback",
+      "pass": true,
+      "detail": "('invalid-header', 'ddff1dd3d2daa1b837acc1acecb9c8595cfdd1d8b4771bb93a61cc2228824753')"
+    },
+    {
+      "case": "invalid-utf8-raw-fallback-without-header-diagnostic",
+      "pass": true,
+      "detail": "('invalid-utf8', [])"
+    },
+    {
+      "case": "unsigned-utf16-key-order",
+      "pass": true,
+      "detail": "b'{\"\\xf0\\x9f\\x98\\x80\":\"astral\",\"\\xee\\x80\\x80\":\"bmp\"}'"
+    },
+    {
+      "case": "crlf-lone-cr-and-boundary-blank-lines",
+      "pass": true,
+      "detail": "b'first\\nsecond  \\n'"
+    },
+    {
+      "case": "byte-only-style-edit",
+      "pass": true,
+      "detail": "('f40dfa923267872725323156cf2977812964c115b5b3487ef44c077ffcf08e0c', 'f40dfa923267872725323156cf2977812964c115b5b3487ef44c077ffcf08e0c', False)"
+    },
+    {
+      "case": "byte-precondition-covers-exact-file",
+      "pass": true,
+      "detail": "7046a848a206ae3482b0d9402efc6ce1e154c1c1f2e128cd018ff8b26d58df2f"
+    },
+    {
+      "case": "revision-normalizes-path-to-nfc",
+      "pass": true,
+      "detail": "('bd4604779aeeb99bf3cacd1bfe07b84e4dc4912c594de1222345d53485f043f2', 'bd4604779aeeb99bf3cacd1bfe07b84e4dc4912c594de1222345d53485f043f2')"
+    },
+    {
+      "case": "body-edit-changes-semantic-and-byte-hash",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "case": "bom-header-is-readable-and-diagnosed",
+      "pass": true,
+      "detail": "[('header-after-bom', None)]"
+    },
+    {
+      "case": "lone-cr-header-is-readable-and-diagnosed",
+      "pass": true,
+      "detail": "([('header-lone-cr', None)], b'body\\n')"
+    },
+    {
+      "case": "unsupported-diagnostic",
+      "pass": true,
+      "detail": "[('unsupported-value', 'x')]"
+    },
+    {
+      "case": "unclosed-opener-is-body-not-header",
+      "pass": true,
+      "detail": "(False, b'---\\nx: y\\n')"
+    },
+    {
+      "case": "nonexact-closing-prefix-is-readable-but-diagnosed",
+      "pass": true,
+      "detail": "([('fence-not-exact', None)], b'{\"x\":\"y\"}')"
+    },
+    {
+      "case": "exact-yaml-document-end-closes-and-is-diagnosed",
+      "pass": true,
+      "detail": "([('fence-not-exact', None)], b'body\\n')"
+    },
+    {
+      "case": "plain-scalar-key-projection",
+      "pass": true,
+      "detail": "(b'{\"\":\"n\",\"31\":\"h\",\"true\":\"t\"}', [('key-not-text', 'null'), ('key-not-text', 'true'), ('key-not-text', '0x1F')])"
+    },
+    {
+      "case": "duplicate-after-scalar-key-projection",
+      "pass": true,
+      "detail": "'duplicate-key'"
+    },
+    {
+      "case": "literal-folded-and-keep-chomp",
+      "pass": true,
+      "detail": "b'{\"fold\":\"one two\",\"keep\":\"tail\\\\n\\\\n\",\"lit\":\"alpha\\\\nbeta\\\\n\"}'"
+    },
+    {
+      "case": "block-sequence-unsupported-items-and-final-comments",
+      "pass": true,
+      "detail": "(b'{\"items\":[\"yes\",{\"$unsupported\":\"!!str foo\"},{\"$unsupported\":\"answer: 42\"}]}', [('unsupported-value', 'items')])"
+    },
+    {
+      "case": "block-map-source-spans-and-comments",
+      "pass": true,
+      "detail": "b'{\"value\":{\"$unsupported\":\"first: one\\\\n  # internal note\\\\n  last: two\"}}'"
+    }
+  ]
+}

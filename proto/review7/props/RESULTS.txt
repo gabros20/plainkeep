@@ -1,0 +1,84 @@
+W4 · PKF 0.12 properties codec and vectors
+
+Status
+  Implemented D4 in props12.py. Added 30 hash vectors and one write vector. Sent the approved vector
+  schema and updated file to W8. Focused checks: 229 passed, 0 failed. W8 independently passed 30/30
+  hash cases and 1/1 write case. Saved Obsidian corpus replay: 0 failures.
+
+Baseline reproduction (copied unchanged to v11/)
+  Evidence: baseline-failures.json. The duplicate-key pair
+    --- x:1 / x:2 --- Body
+    --- x:1 / x:3 --- Body
+  received the same old hash, 7f4b0e67ce29105697411c2235c1bbcc0aed98baab333049e3c65dbac8b9c973,
+  because v11 hashed the empty property map instead of the raw unreadable file bytes.
+
+  The 30-digit decimals ending in 890 and 891 both serialized as
+  1.234567890123456789012345679e+29 and received the same old hash,
+  428294c7ec3acd1f7d4059cb350ba8ecfb5cbb2c83eac43c2b2047351fdfd0bb. Decimal.normalize() applied
+  the active 28-digit context.
+
+  The written PKF 0.11 Appendix A C1 maps unsupported source text "!!str x" to JSON string
+  "!!str x", which is the same preimage as a supported string with that value. The copied reference
+  already emitted {"$unsupported":"!!str x"}; its implementation did not reproduce this text defect.
+
+Changes
+  - props12.py accepts original UTF-8 bytes, preserves them on the parsed header, and uses SHA-256 of
+    all original bytes for duplicate-key, invalid-YAML and invalid-UTF-8 cases. Invalid UTF-8 has the
+    file-level reason invalid-utf8 and leaves Appendix A H4 diagnostics unchanged.
+  - Exact decimal serialization uses the coefficient and exponent directly, with no float conversion
+    or Decimal context operation. For exponents beyond Python Decimal limits, ExactDecimal retains
+    coefficient digits and an arbitrary-size exponent; formatting also avoids Python's integer-string
+    digit limit. The serializer supplies exact numeric key projections.
+  - Unsupported values serialize as the tagged object {"$unsupported": source}. Source collection
+    excludes whitespace before the first token, the parent key/colon or sequence marker, and the final
+    comment; line endings normalize to LF, per-line trailing spaces/tabs are stripped, and internal
+    indentation/comment lines are retained.
+  - Added byte_hash(), byte_precondition(), semantic_content_hash(), and semantic_revision().
+    The byte precondition hashes the complete source snapshot and includes a host file-instance token
+    only when supplied. A semantic hash/revision does not authorize a commit.
+  - Kept the existing YAML 1.1 courtesy quoting and narrow write behavior.
+
+Evidence and measurements
+  - baseline-failures.json: exact inputs, old hashes, old canonical decimals, and the written-text
+    unsupported collision versus the already-tagged reference output.
+  - baseline-run.txt: unchanged v11 saved-host-corpus replay; 0 failures.
+  - host-corpus-v12-exponent.txt: final props12 replay of the saved review6 Obsidian captures; 0 failures.
+    The output is byte-for-byte identical to baseline-run.txt. The source corpus is historical capture
+    evidence from Obsidian 1.14.4 and 1.15.1; W4 ran the replay offline and did not run a live Obsidian
+    session.
+  - Reading per Obsidian version: 273 values agree, 41 unsupported, 24 absent. Scalar probes:
+    1,849 agree, 72 unsupported, 1,213 both invalid. Writer: 2,430/2,430 edited values read back
+    exactly; 2,756/2,756 untouched keys stay the same; 2,403 files keep untouched bytes and 27
+    expected empty-property cases; 162/162 appended lines match Obsidian. Quoting decisions: 2,967
+    match and 113 are courtesy quotes; 0 strings are under-quoted.
+  - PYTHONDONTWRITEBYTECODE=1 python3 verify_props12.py: 229 focused checks passed, 0 failed;
+    vectors.json contains 30 codec cases plus one write case, including hand-checked canonical JSON
+    and normalized-body preimages. It includes positive/negative 21-digit exponents and a focused
+    4,301-digit exponent spelling check.
+  - diff -u baseline-run.txt host-corpus-v12-exponent.txt: no differences.
+  - diff -qr review6/props v11: no differences; baseline files remain unchanged.
+
+PKF proposal
+  §§6–7: retain the 0.12 draft. §6.1 specifies numeric plain-key projections and duplicate detection
+  after projection. §7 distinguishes semantic content hash, semantic revision and byte precondition.
+  Appendix A H: keep duplicate keys as no-properties/read-only; keep file-level invalid-UTF-8 reason
+  outside the closed header diagnostic list. Appendix A C: specify the raw-byte fallback, exact
+  coefficient/exponent serialization, tagged unsupported source and its span normalization, and the
+  full-file byte hash separately from semantic content hash.
+
+Core proposal
+  §4.2 Store.mutate should carry a target and byte_precondition (whole-file byte hash plus host file
+  instance where observable) as the read base. §4.4 checks that base at the mutation boundary and
+  returns contested on mismatch. §§4.6 and 9 use the same name for bridge/engine writes; owner
+  uncertainty remains a proposal. Semantic content hash and revision describe meaning/path and do not
+  replace the byte commit check.
+
+Cross-area
+  W1 and W2 received byte-precondition terminology. W2 confirmed a session-local TFile instance token
+  checked with id/path/hash/object inside Vault.process. W7 received the exact decimal/tag rule. W8
+  received only the vector schema, vector file location and case/result summary.
+
+Open questions
+  None pending in D4 after Sol's clarifications on unsupported source spans, invalid UTF-8, numeric
+  key projections, signed prefixed scalars and vector schema. W8 passed the updated clean-room comparison:
+  30/30 hash cases and 1/1 write case.

@@ -1,0 +1,300 @@
+{
+  "app_version": "1.14.4",
+  "vault": "vault",
+  "bridge_plugin_loaded": false,
+  "cases": {
+    "properties_status": {
+      "key": "status",
+      "value": "closed",
+      "ui": {
+        "found": true,
+        "html": "<div class=\"metadata-input-longtext\" placeholder=\"Empty\" contenteditable=\"true\" spellcheck=\"true\" tabindex=\"0\"></div>"
+      },
+      "submitted": true
+    },
+    "properties_list": {
+      "key": "tags",
+      "value": "gamma",
+      "ui": {
+        "found": true,
+        "html": "<div class=\"multi-select-input\" contenteditable=\"true\" tabindex=\"0\" placeholder=\"\" autocapitalize=\"none\"></div>"
+      },
+      "submitted": true
+    },
+    "properties": {
+      "before_bytes": {
+        "text": "---\ntype: note\nid: pk_propsw2fixture00001\ntitle: Property probe\nstatus:\nbig: \"12345678901234567890\"\nrating: 12.50\ntags: [alpha, beta]\n---\n\n# Property probe\n\nOrdinary Properties and Bases edits.\n",
+        "sha256": "d26ceae1d3b30d330ebefa7d69a755fa90d055087037f0953c3a4a5912244389",
+        "bytes_hex": "2d2d2d0a747970653a206e6f74650a69643a20706b5f70726f707377326669787475726530303030310a7469746c653a2050726f70657274792070726f62650a7374617475733a0a6269673a20223132333435363738393031323334353637383930220a726174696e673a2031322e35300a746167733a205b616c7068612c20626574615d0a2d2d2d0a0a232050726f70657274792070726f62650a0a4f7264696e6172792050726f7065727469657320616e642042617365732065646974732e0a"
+      },
+      "after_status_bytes": {
+        "text": "---\ntype: note\nid: pk_propsw2fixture00001\ntitle: Property probe\nstatus: closed\nbig: \"12345678901234567890\"\nrating: 12.5\ntags:\n  - alpha\n  - beta\n---\n\n# Property probe\n\nOrdinary Properties and Bases edits.\n",
+        "sha256": "0360c3a3fd930b68915d8522435925830da77a4ed4ef3f831804c33106ec53cc",
+        "bytes_hex": "2d2d2d0a747970653a206e6f74650a69643a20706b5f70726f707377326669787475726530303030310a7469746c653a2050726f70657274792070726f62650a7374617475733a20636c6f7365640a6269673a20223132333435363738393031323334353637383930220a726174696e673a2031322e350a746167733a0a20202d20616c7068610a20202d20626574610a2d2d2d0a0a232050726f70657274792070726f62650a0a4f7264696e6172792050726f7065727469657320616e642042617365732065646974732e0a"
+      },
+      "after_list_bytes": {
+        "text": "---\ntype: note\nid: pk_propsw2fixture00001\ntitle: Property probe\nstatus: closed\nbig: \"12345678901234567890\"\nrating: 12.5\ntags:\n  - alpha\n  - beta\n  - gamma\n---\n\n# Property probe\n\nOrdinary Properties and Bases edits.\n",
+        "sha256": "a3adfc204444392c5027cd13e8d769438d10618f8c8193094f9eaae68eacc269",
+        "bytes_hex": "2d2d2d0a747970653a206e6f74650a69643a20706b5f70726f707377326669787475726530303030310a7469746c653a2050726f70657274792070726f62650a7374617475733a20636c6f7365640a6269673a20223132333435363738393031323334353637383930220a726174696e673a2031322e350a746167733a0a20202d20616c7068610a20202d20626574610a20202d2067616d6d610a2d2d2d0a0a232050726f70657274792070726f62650a0a4f7264696e6172792050726f7065727469657320616e642042617365732065646974732e0a"
+      },
+      "before_values": {
+        "values": {
+          "type": "note",
+          "id": "pk_propsw2fixture00001",
+          "title": "Property probe",
+          "status": null,
+          "big": "12345678901234567890",
+          "rating": 12.5,
+          "tags": [
+            "alpha",
+            "beta"
+          ]
+        },
+        "types": {
+          "type": "string",
+          "id": "string",
+          "title": "string",
+          "status": "null",
+          "big": "string",
+          "rating": "number",
+          "tags": "array"
+        }
+      },
+      "after_status_values": {
+        "values": {
+          "type": "note",
+          "id": "pk_propsw2fixture00001",
+          "title": "Property probe",
+          "status": "closed",
+          "big": "12345678901234567890",
+          "rating": 12.5,
+          "tags": [
+            "alpha",
+            "beta"
+          ]
+        },
+        "types": {
+          "type": "string",
+          "id": "string",
+          "title": "string",
+          "status": "string",
+          "big": "string",
+          "rating": "number",
+          "tags": "array"
+        }
+      },
+      "after_list_values": {
+        "values": {
+          "type": "note",
+          "id": "pk_propsw2fixture00001",
+          "title": "Property probe",
+          "status": "closed",
+          "big": "12345678901234567890",
+          "rating": 12.5,
+          "tags": [
+            "alpha",
+            "beta",
+            "gamma"
+          ]
+        },
+        "types": {
+          "type": "string",
+          "id": "string",
+          "title": "string",
+          "status": "string",
+          "big": "string",
+          "rating": "number",
+          "tags": "array"
+        }
+      },
+      "big_string_preserved": true,
+      "id_preserved": true,
+      "null_status_before": true,
+      "status_changed_only_as_requested": true,
+      "list_has_new_value": true
+    },
+    "bases_cell": {
+      "action": {
+        "property": "rating",
+        "typed": "13.75",
+        "ui": {
+          "found": true,
+          "tag": "INPUT",
+          "value": "12.5",
+          "html": "<input class=\"metadata-input metadata-input-number\" inputmode=\"decimal\" step=\"any\" type=\"number\" placeholder=\"Empty\">"
+        },
+        "submitted": true
+      },
+      "before_bytes": {
+        "text": "---\ntype: note\nid: pk_propsw2fixture00001\ntitle: Property probe\nstatus: closed\nbig: \"12345678901234567890\"\nrating: 12.5\ntags:\n  - alpha\n  - beta\n  - gamma\n---\n\n# Property probe\n\nOrdinary Properties and Bases edits.\n",
+        "sha256": "a3adfc204444392c5027cd13e8d769438d10618f8c8193094f9eaae68eacc269",
+        "bytes_hex": "2d2d2d0a747970653a206e6f74650a69643a20706b5f70726f707377326669787475726530303030310a7469746c653a2050726f70657274792070726f62650a7374617475733a20636c6f7365640a6269673a20223132333435363738393031323334353637383930220a726174696e673a2031322e350a746167733a0a20202d20616c7068610a20202d20626574610a20202d2067616d6d610a2d2d2d0a0a232050726f70657274792070726f62650a0a4f7264696e6172792050726f7065727469657320616e642042617365732065646974732e0a"
+      },
+      "after_bytes": {
+        "text": "---\ntype: note\nid: pk_propsw2fixture00001\ntitle: Property probe\nstatus: closed\nbig: \"12345678901234567890\"\nrating: 13.75\ntags:\n  - alpha\n  - beta\n  - gamma\n---\n\n# Property probe\n\nOrdinary Properties and Bases edits.\n",
+        "sha256": "691193383a6b6b32df23f4f80a46e1b89c881feab1a4e5ac40161dce3d07a420",
+        "bytes_hex": "2d2d2d0a747970653a206e6f74650a69643a20706b5f70726f707377326669787475726530303030310a7469746c653a2050726f70657274792070726f62650a7374617475733a20636c6f7365640a6269673a20223132333435363738393031323334353637383930220a726174696e673a2031332e37350a746167733a0a20202d20616c7068610a20202d20626574610a20202d2067616d6d610a2d2d2d0a0a232050726f70657274792070726f62650a0a4f7264696e6172792050726f7065727469657320616e642042617365732065646974732e0a"
+      },
+      "before_values": {
+        "values": {
+          "type": "note",
+          "id": "pk_propsw2fixture00001",
+          "title": "Property probe",
+          "status": "closed",
+          "big": "12345678901234567890",
+          "rating": 12.5,
+          "tags": [
+            "alpha",
+            "beta",
+            "gamma"
+          ]
+        },
+        "types": {
+          "type": "string",
+          "id": "string",
+          "title": "string",
+          "status": "string",
+          "big": "string",
+          "rating": "number",
+          "tags": "array"
+        }
+      },
+      "after_values": {
+        "values": {
+          "type": "note",
+          "id": "pk_propsw2fixture00001",
+          "title": "Property probe",
+          "status": "closed",
+          "big": "12345678901234567890",
+          "rating": 13.75,
+          "tags": [
+            "alpha",
+            "beta",
+            "gamma"
+          ]
+        },
+        "types": {
+          "type": "string",
+          "id": "string",
+          "title": "string",
+          "status": "string",
+          "big": "string",
+          "rating": "number",
+          "tags": "array"
+        }
+      },
+      "rating_is_numeric": true,
+      "large_number_and_id_preserved": true
+    },
+    "native_template": {
+      "source_template_bytes": {
+        "text": "---\ntype: task\nstatus:\ntags: []\n---\n\n# {{title}}\n\n## Notes\n",
+        "sha256": "ae72564741c41a1fe42b5947bf0f8c88b9acc8b8d9221c00eac397ce3a7a9307"
+      },
+      "initial_note_bytes": "",
+      "matching_commands": [
+        {
+          "id": "insert-template",
+          "name": "Templates: Insert template"
+        }
+      ],
+      "command_id": "insert-template",
+      "command_return": true,
+      "inserted_via_core_command": true,
+      "after_bytes": {
+        "text": "---\ntype: task\nstatus:\ntags: []\n---\n\n# Native task\n\n## Notes\n",
+        "sha256": "ebc68431f2b6cb7e999e3ddfb03720c2b3522a81a2a166ccab71f840869cd3ff",
+        "bytes_hex": "2d2d2d0a747970653a207461736b0a7374617475733a0a746167733a205b5d0a2d2d2d0a0a23204e6174697665207461736b0a0a2323204e6f7465730a"
+      },
+      "parsed_values": {
+        "values": {
+          "type": "task",
+          "status": null,
+          "tags": []
+        },
+        "types": {
+          "type": "string",
+          "status": "null",
+          "tags": "array"
+        }
+      },
+      "template_source_id_free": true,
+      "inserted_note_id_free": true,
+      "inserted_status_null": true
+    },
+    "unreadable_header": {
+      "before_bytes": {
+        "text": "---\ntype: note\nid: pk_unreadw2fixture0001\nstatus: open\nstatus: waiting\nbig: \"12345678901234567890\"\n---\n\n# Unreadable\n",
+        "sha256": "4ea900ea05c09828d63665ab9fe0e66ad523fded212c5d1c824669b4a015fd40",
+        "bytes_hex": "2d2d2d0a747970653a206e6f74650a69643a20706b5f756e72656164773266697874757265303030310a7374617475733a206f70656e0a7374617475733a2077616974696e670a6269673a20223132333435363738393031323334353637383930220a2d2d2d0a0a2320556e7265616461626c650a"
+      },
+      "after_bytes": {
+        "text": "---\ntype: note\nid: pk_unreadw2fixture0001\nstatus: open\nstatus: waiting\nbig: \"12345678901234567890\"\n---\n\n# Unreadable\n",
+        "sha256": "4ea900ea05c09828d63665ab9fe0e66ad523fded212c5d1c824669b4a015fd40",
+        "bytes_hex": "2d2d2d0a747970653a206e6f74650a69643a20706b5f756e72656164773266697874757265303030310a7374617475733a206f70656e0a7374617475733a2077616974696e670a6269673a20223132333435363738393031323334353637383930220a2d2d2d0a0a2320556e7265616461626c650a"
+      },
+      "parsed_values": null,
+      "properties_ui": {
+        "property_count": 0
+      },
+      "unchanged": true
+    },
+    "native_rename_dirty_inbound": {
+      "native_call_return": 1,
+      "inbound_before": {
+        "text": "---\ntype: note\nid: pk_inbounduiw2fixture001\ntitle: Inbound\n---\n\n# Inbound\n\nSee [[Target]].\n\nInbound paragraph.\n",
+        "sha256": "bcdc84ac32fba6816e0e5e1ef7f009e0792833699fc994c8d9953bb21c89f558",
+        "bytes_hex": "2d2d2d0a747970653a206e6f74650a69643a20706b5f696e626f756e6475697732666978747572653030310a7469746c653a20496e626f756e640a2d2d2d0a0a2320496e626f756e640a0a536565205b5b5461726765745d5d2e0a0a496e626f756e64207061726167726170682e0a"
+      },
+      "inbound_after": {
+        "text": "---\ntype: note\nid: pk_inbounduiw2fixture001\ntitle: Inbound\n---\n\n# Inbound\n\nSee [[Target renamed]].\n\nInbound paragraph. user-dirty\n",
+        "sha256": "39ff61a4087111f8e8b935017896022b1d8f3535ebe5a689f01f6636100c02f7",
+        "bytes_hex": "2d2d2d0a747970653a206e6f74650a69643a20706b5f696e626f756e6475697732666978747572653030310a7469746c653a20496e626f756e640a2d2d2d0a0a2320496e626f756e640a0a536565205b5b5461726765742072656e616d65645d5d2e0a0a496e626f756e64207061726167726170682e20757365722d64697274790a"
+      },
+      "target_before": {
+        "text": "---\ntype: note\nid: pk_targetuiw2fixture00001\ntitle: Target\n---\n\n# Target\n",
+        "sha256": "76f034f8243fdd51b847b2d2bedc0a2e543d5e88697684fd02f5691fb3a504e2",
+        "bytes_hex": "2d2d2d0a747970653a206e6f74650a69643a20706b5f746172676574756977326669787475726530303030310a7469746c653a205461726765740a2d2d2d0a0a23205461726765740a"
+      },
+      "target_exists_after": true,
+      "base_before": {
+        "text": "filters:\n  and:\n    - file.inFolder(\"probes\")\nviews:\n  - type: table\n    name: Host cells\n    order:\n      - file.name\n      - status\n      - rating\n      - tags\n",
+        "sha256": "e43e77f423d4761b3c6cf036dbab5409a3c7705eb78dad492723d709b22374f3",
+        "bytes_hex": "66696c746572733a0a2020616e643a0a202020202d2066696c652e696e466f6c646572282270726f62657322290a76696577733a0a20202d20747970653a207461626c650a202020206e616d653a20486f73742063656c6c730a202020206f726465723a0a2020202020202d2066696c652e6e616d650a2020202020202d207374617475730a2020202020202d20726174696e670a2020202020202d20746167730a"
+      },
+      "base_after": {
+        "text": "filters:\n  and:\n    - file.inFolder(\"probes\")\nviews:\n  - type: table\n    name: Host cells\n    order:\n      - file.name\n      - status\n      - rating\n      - tags\n",
+        "sha256": "e43e77f423d4761b3c6cf036dbab5409a3c7705eb78dad492723d709b22374f3",
+        "bytes_hex": "66696c746572733a0a2020616e643a0a202020202d2066696c652e696e466f6c646572282270726f62657322290a76696577733a0a20202d20747970653a207461626c650a202020206e616d653a20486f73742063656c6c730a202020206f726465723a0a2020202020202d2066696c652e6e616d650a2020202020202d207374617475730a2020202020202d20726174696e670a2020202020202d20746167730a"
+      },
+      "pane_a": "---\ntype: note\nid: pk_inbounduiw2fixture001\ntitle: Inbound\n---\n\n# Inbound\n\nSee [[Target renamed]].\n\nInbound paragraph. user-dirty\n",
+      "pane_b": "---\ntype: note\nid: pk_inbounduiw2fixture001\ntitle: Inbound\n---\n\n# Inbound\n\nSee [[Target renamed]].\n\nInbound paragraph. user-dirty\n",
+      "obsidian_rewrote_link": true,
+      "dirty_input_kept": true,
+      "base_unchanged": true,
+      "panes_equal": true
+    }
+  },
+  "owner_without_bridge": {
+    "bridge_plugin_absent": true,
+    "app_open_observed_by_cdp": true,
+    "workspace_hint": "probes/Properties.md",
+    "refused_socket": true,
+    "refusal_result": "proposal",
+    "silent_owner_timeout": true,
+    "timeout_result": "proposal",
+    "closed_receipt_model": {
+      "fresh_closed_check": {
+        "context": "fixture-vault",
+        "lease_epoch": "lease-7",
+        "open": false,
+        "sequence": 4
+      },
+      "eligible_before_reopen": true,
+      "after_unobserved_reopen": "proposal"
+    },
+    "file_before_sha256": "691193383a6b6b32df23f4f80a46e1b89c881feab1a4e5ac40161dce3d07a420",
+    "file_after_sha256": "691193383a6b6b32df23f4f80a46e1b89c881feab1a4e5ac40161dce3d07a420",
+    "no_engine_bytes_changed": true
+  }
+}

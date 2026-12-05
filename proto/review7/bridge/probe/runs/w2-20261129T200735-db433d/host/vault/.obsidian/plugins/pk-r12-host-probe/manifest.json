@@ -1,0 +1,9 @@
+{
+  "id": "pk-r12-host-probe",
+  "name": "plainkeep r12 host probe",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Isolated PKF host ownership and write contract probe.",
+  "author": "plainkeep",
+  "isDesktopOnly": true
+}

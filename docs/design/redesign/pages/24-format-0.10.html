@@ -1,0 +1,650 @@
+<title>Plainkeep · Page 24 · Format 0.10</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a filing cabinet read top to bottom. Call numbers (00–90) are the recurring mark;
+   dark "file tree" panels show what a person sees in an editor; everything else is quiet paper. */
+:root{
+  --bg:oklch(97.4% .006 250); --surface:oklch(99.5% .003 250); --sunk:oklch(94.6% .008 250);
+  --ink:oklch(23% .03 262); --muted:oklch(47% .025 262); --line:oklch(87% .012 255);
+  --accent:oklch(47% .19 266); --accent-soft:oklch(93% .04 266); --on-accent:oklch(99% 0 0);
+  --old:oklch(52% .15 45); --old-soft:oklch(94% .035 60);
+  --new:oklch(46% .11 165); --new-soft:oklch(94% .035 165);
+  --panel:oklch(22% .022 262); --panel-2:oklch(27% .024 262); --panel-ink:oklch(90% .012 255);
+  --panel-dim:oklch(64% .02 258); --panel-hl:oklch(80% .12 165); --panel-bad:oklch(76% .13 55);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:750;font-stretch:92%;letter-spacing:-.012em}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--sunk);padding:.08em .36em;border-radius:4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-block:56px 36px}
+.kicker{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.16rem;color:var(--muted);margin-top:18px;max-width:60ch}
+.spine{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px}
+.spine span{font:600 .76rem/1 var(--mono);padding:8px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.spine b{color:var(--accent);font-weight:600}
+nav.toc{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:14px;border-block:1px solid var(--line);font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--accent)}
+
+section{padding-block:60px 12px}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.grid>*{min-width:0}
+
+/* file-tree panel */
+.tree{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.tree header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--panel-2);font:600 .76rem/1.3 var(--mono);letter-spacing:.05em}
+.tree header em{font-style:normal;color:var(--panel-dim);font-weight:400}
+.tree pre{margin:0;padding:16px;overflow-x:auto;font:400 .82rem/1.72 var(--mono);flex:1}
+.tree .c{color:var(--panel-dim)} .tree .hl{color:var(--panel-hl)} .tree .bad{color:var(--panel-bad)}
+.tree .n{color:var(--panel-hl);font-weight:600}
+.tag{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:5px 7px;border-radius:3px}
+.tag.old{background:var(--old-soft);color:var(--old)} .tag.new{background:var(--new-soft);color:var(--new)}
+.tag.acc{background:var(--accent-soft);color:var(--accent)}
+
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.tally div{display:grid;gap:2px}
+.tally b{font:800 2.3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tally span{font-size:.86rem;color:var(--muted);max-width:22ch}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start}
+.card p{font-size:.93rem;color:var(--muted)}
+.card .ev{font:400 .8rem/1.5 var(--mono);color:var(--old)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.no{color:var(--muted)}
+
+/* axes */
+.axes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+.axis{border-top:3px solid var(--accent);background:var(--surface);padding:16px;display:grid;gap:6px;border-radius:0 0 8px 8px}
+.axis q{quotes:none;font:700 1.05rem/1.25 var(--display)}
+.axis .by{font:500 .82rem/1.4 var(--mono);color:var(--accent)}
+.axis p{font-size:.88rem;color:var(--muted)}
+
+/* shelves */
+.shelves{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.shelves{grid-template-columns:1fr}}
+.shelf-list{display:grid;gap:4px}
+.shelf-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:baseline;padding:9px 12px;border-radius:6px;border:1px solid transparent}
+.shelf-list button:hover{background:var(--sunk)}
+.shelf-list button:focus-visible{outline:2px solid var(--accent)}
+.shelf-list button[aria-pressed="true"]{background:var(--surface);border-color:var(--line)}
+.shelf-list .no{font:600 .95rem/1 var(--mono);color:var(--accent)}
+.shelf-list .nm{font:700 1rem/1.2 var(--display)}
+.shelf-list .key{grid-column:2;font-size:.8rem;color:var(--muted)}
+.shelf-detail{display:grid;gap:14px}
+.shelf-detail .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.shelf-detail .meta div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:3px}
+.shelf-detail .meta span{font:600 .68rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.shelf-detail .meta b{font-weight:500;font-size:.9rem}
+
+/* picker */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 .86rem/1 var(--body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.answer{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:10px}
+.answer .path{font:600 clamp(.86rem,2.3vw,1.06rem)/1.4 var(--mono);color:var(--new);overflow-wrap:anywhere}
+.answer dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.9rem}
+.answer dt{font:600 .7rem/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.answer dd{margin:0}
+
+/* code block */
+.code{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow-x:auto}
+.code pre{margin:0;padding:18px;font:400 .82rem/1.7 var(--mono)}
+.code .k{color:var(--panel-hl)} .code .c{color:var(--panel-dim)} .code .b{color:var(--panel-bad)}
+.notes{display:grid;gap:10px;align-content:start}
+.notes li{font-size:.93rem;color:var(--muted)} .notes ul{margin:0;padding-left:18px;display:grid;gap:9px}
+.notes b{color:var(--ink);font-weight:600}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.col{background:var(--sunk);border-radius:8px;padding:10px;display:grid;gap:8px;align-content:start;min-height:150px}
+.col h4{margin:0;font:600 .72rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.tk{all:unset;cursor:pointer;display:grid;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:.86rem;line-height:1.35}
+.tk:hover{border-color:var(--accent)} .tk:focus-visible{outline:2px solid var(--accent)}
+.tk small{font:400 .72rem/1.2 var(--mono);color:var(--muted)}
+.diff{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.diff>div{border-radius:8px;padding:14px;display:grid;gap:8px;min-width:0}
+.diff .was{background:var(--old-soft)} .diff .now{background:var(--new-soft)}
+.diff pre{margin:0;font:400 .8rem/1.6 var(--mono);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:0;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.rung{padding:16px;border-right:1px solid var(--line);display:grid;gap:6px;align-content:start;position:relative}
+.rung:last-child{border-right:0}
+.rung i{font:600 .68rem/1 var(--mono);font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.rung b{font:700 1.05rem/1.2 var(--display)}
+.rung p{font-size:.84rem;color:var(--muted)}
+.rung code{justify-self:start}
+
+/* readers */
+.readers{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.reader{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.reader b{font:700 .98rem/1.2 var(--display)}
+.reader p{font-size:.86rem;color:var(--muted)}
+.reader code{justify-self:start}
+.core{background:var(--accent);color:var(--on-accent);border-radius:8px;padding:16px 18px;display:grid;gap:4px;margin-bottom:10px}
+.core b{font:800 1.15rem/1.2 var(--display)} .core span{font-size:.9rem;opacity:.9}
+
+.phases{display:grid;gap:8px;counter-reset:p}
+.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;counter-increment:p}
+.phase::before{content:counter(p);font:800 1.5rem/1 var(--display);color:var(--accent)}
+.phase p{font-size:.9rem;color:var(--muted)} .phase b{font-weight:600}
+.dec{display:grid;gap:10px}
+.dec>div{display:grid;gap:4px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}
+.dec p{font-size:.9rem;color:var(--muted)}
+footer{padding-block:44px 64px;color:var(--muted);font-size:.86rem}
+footer p{max-width:80ch}
+/* pk-nav: standard Pages section */
+.pk-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.pk-nav a,.pk-nav div{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--ink)}
+.pk-nav a:hover{border-color:var(--accent)}
+.pk-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-nav small{font:600 .68rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pk-nav b{font:700 .98rem/1.25 var(--display)}
+.pk-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+<style>
+.stack{display:grid;gap:10px}
+.layer{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,220px);gap:16px;align-items:center;border-radius:10px;padding:16px 18px;border:1px solid var(--line);background:var(--surface)}
+@media (max-width:760px){.layer{grid-template-columns:1fr;gap:6px}}
+.layer b{font:800 1.25rem/1.15 var(--display)}
+.layer .what{font-size:.92rem;color:var(--muted)}
+.layer .eg{font:500 .8rem/1.5 var(--mono);color:var(--muted)}
+.layer.f{border-left:4px solid var(--new)} .layer.e{border-left:4px solid var(--accent)} .layer.p{border-left:4px solid var(--old)}
+.chip{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:3px}
+.chip.f{background:var(--new-soft);color:var(--new)} .chip.e{background:var(--accent-soft);color:var(--accent)} .chip.p{background:var(--old-soft);color:var(--old)}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filter button{font:500 .86rem/1 var(--body);padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.filter button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.four div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.four b{font:700 1.05rem/1.2 var(--display)} .four p{font-size:.88rem;color:var(--muted)}
+.vers{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.vers a{display:grid;gap:4px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;color:var(--ink)}
+.vers a:hover{border-color:var(--accent)}
+.vers b{font:700 1rem/1.2 var(--display)} .vers span{font-size:.86rem;color:var(--muted)}
+.vers .cur{border-color:var(--accent);background:var(--accent-soft)}
+.rulebox{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface);padding:18px 20px;font-size:1.08rem;line-height:1.55}
+</style>
+
+<style>
+.views{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.views button{font:500 .86rem/1 var(--body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.views button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.views button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hashrow{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font:500 .8rem/1.5 var(--mono);color:var(--muted)}
+.hashrow b{color:var(--new);font-weight:600}
+.prof{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.prof>div{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--new);border-radius:0 0 8px 8px;padding:16px;display:grid;gap:8px;align-content:start}
+.prof h3{font:750 1.08rem/1.2 var(--display)}
+.prof p,.prof li{font-size:.88rem;color:var(--muted)}
+.prof ul{margin:0;padding-left:18px;display:grid;gap:5px}
+.prof code{font-size:.8em}
+.lineage{display:grid;gap:0;grid-template-columns:repeat(9,minmax(120px,1fr));overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.lineage>div{padding:16px;border-right:1px solid var(--line);display:grid;gap:6px;align-content:start}
+.lineage>div:last-child{border-right:0;background:var(--accent-soft)}
+.lineage i{font:600 .68rem/1 var(--mono);font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.lineage b{font:800 1.5rem/1 var(--display)}
+.lineage p{font-size:.84rem;color:var(--muted)}
+.lineage a{font:600 .78rem/1.3 var(--mono)}
+.shelf-list.scroll{max-height:720px;overflow:auto;padding-right:4px}
+.shelf-list .no{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+.shelf-detail .rules{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.9rem;color:var(--muted)}
+.tree .dim{color:var(--panel-dim);opacity:.75}
+.tree .grp{color:var(--panel-dim);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.pages-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.pages-nav a{display:grid;gap:4px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;color:var(--ink)}
+.pages-nav a:hover{border-color:var(--accent)}
+.pages-nav b{font:700 1rem/1.2 var(--display)} .pages-nav span{font-size:.86rem;color:var(--muted)}
+.pages-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+td.w{white-space:normal}
+</style>
+
+<style>
+.causes{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.causes>div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:8px;align-content:start}
+.causes h3{font:750 1.05rem/1.25 var(--display)}
+.causes p{font-size:.9rem;color:var(--muted)}
+.causes .fix{color:var(--ink)}
+.causes .fix b{color:var(--new)}
+.rate td.n{font-variant-numeric:tabular-nums;text-align:center}
+.scen{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:14px}
+@media (max-width:760px){.scen{grid-template-columns:1fr}}
+.scen-list{display:grid;gap:6px;align-content:start}
+.scen-list button{text-align:left;font:500 .92rem/1.3 var(--body);padding:11px 13px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;gap:3px}
+.scen-list button small{font:500 .72rem/1.3 var(--mono);color:var(--muted)}
+.scen-list button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.scen-list button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.scen-out{display:grid;gap:10px;align-content:start;min-width:0}
+.scen-out .rules{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.92rem;color:var(--muted)}
+.scen-out .verdict{font:650 1rem/1.4 var(--body)}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.uses>div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:8px;align-content:start}
+.uses>div.yes{border-top:3px solid var(--new)} .uses>div.no{border-top:3px solid var(--line)}
+.uses h3{font:750 1.02rem/1.2 var(--display)} .uses p,.uses li{font-size:.9rem;color:var(--muted)}
+.uses ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.packs{display:flex;flex-wrap:wrap;gap:6px}
+.packs span{font:500 .8rem/1 var(--mono);padding:7px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.packs span.st{border-color:var(--new);background:var(--new-soft);color:var(--new)}
+td code{white-space:nowrap}
+</style>
+
+<div class="wrap">
+<header class="top" id="top">
+  <div class="kicker">Plainkeep · Page 24 · explainer · 28 Nov 2026 · superseded by Page 26 · Format 0.11</div>
+  <h1 style="margin-top:16px">Plainkeep Format 0.10.</h1>
+  <p class="lede">PKF is an open file format for personal and agent-kept knowledge, work and records: Markdown files with a flat header, organised by type into folders and connected by wikilinks, readable in Obsidian and any editor. In the fifth review round two reviewers judged 0.9 the right foundation, with changes. It solved the rare, hard problems in depth and left the daily, easy ones open, and its optional machinery read as foundation. 0.10 is rebuilt rather than amended. The record model, the header, hashes and names are unchanged; the parts are rearranged in tiers, a new file from Obsidian or an agent is a record from the start, and types are data installed one at a time. The full text is <span class="mono">spec/pkf-0.10.md</span>; the engine is <span class="mono">engine/core-r10.md</span>.</p>
+  <div class="tally">
+    <div><b>4</b><span>root causes behind the reviewers' findings, removed instead of patched</span></div>
+    <div><b>28</b><span>rules the tests changed before they went into the spec (F1–F16, S1–S9, L1–L3)</span></div>
+    <div><b>22</b><span>library types, each of which installs alone</span></div>
+    <div><b>0</b><span>silent duplicate ids in 200 sync histories with folder renames, against 1,770 under 0.9's rules</span></div>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections">
+  <a href="#review">The review</a><a href="#tiers">Five parts</a><a href="#ordinary">An ordinary vault</a><a href="#life">A record's life</a><a href="#links">Links</a><a href="#types">Types</a><a href="#library">The library</a><a href="#paths">Renaming a folder</a><a href="#owner">One writer</a><a href="#attention">Attention</a><a href="#wiki">An LLM wiki</a><a href="#changed">Changes from 0.9</a><a href="#tested">How it is tested</a><a href="#lineage">Versions</a><a href="#pages">Pages</a>
+</nav>
+
+<section id="review">
+  <div class="sec-head">
+    <h2>What the fifth review found</h2>
+    <p>Sol 6.2, in its fifth review, and Fable 5.2, in its first, were given the same brief: judge the foundation, not the fine print. Both said yes, with changes.</p>
+  </div>
+  <div class="tbl rate"><table>
+    <thead><tr><th>Area</th><th>Sol 6.2</th><th>Fable 5.2</th></tr></thead>
+    <tbody>
+    <tr><td>Logical structure of the format</td><td class="n">8</td><td class="n">7</td></tr>
+    <tr><td>Topology: folders, names, links on disk</td><td class="n">7</td><td class="n">7</td></tr>
+    <tr><td>Ontology: types, kinds, properties, the library</td><td class="n">7</td><td class="n">6</td></tr>
+    <tr><td>Flexibility and expandability</td><td class="n">7</td><td class="n">6</td></tr>
+    <tr><td>Adopt and forget, for someone who does not want to think about it</td><td class="n">6</td><td class="n">5</td></tr>
+    <tr><td>Agents and the LLM wiki</td><td class="n">8</td><td class="n">7</td></tr>
+    <tr><td>Obsidian fit</td><td class="n">7</td><td class="n">6</td></tr>
+    <tr><td>Engine, core and modules</td><td class="n">8</td><td class="n">7</td></tr>
+    <tr><td>Simplicity</td><td class="n">6</td><td class="n">4</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:18px">A patch per finding would have added a new mechanism to each old one. The findings had four causes, and 0.10 removes those.</p>
+  <div class="causes" style="margin-top:12px">
+    <div><h3>Organised by mechanism</h3><p>Creating, naming, enrolling, retyping and moving a record were spread over five sections, and the commonest act, a new file from an editor, was in none.</p><p class="fix"><b>Fix:</b> one section, the life of a record.</p></div>
+    <div><h3>Facts outside the file</h3><p>Whether a file was enrolled lived in one device's state; which file a link meant depended on what was found first; a folder rename needed every device to agree.</p><p class="fix"><b>Fix:</b> the file says what it is; resolution never prefers; a path change is a plan.</p></div>
+    <div><h3>Types bundled with behaviour</h3><p>A profile held rules and types, so none could be installed alone, and the rules of decisions, invoices and journal entries were prose.</p><p class="fix"><b>Fix:</b> four contract keys and a library of types, installed one at a time.</p></div>
+    <div><h3>Foundation and options mixed</h3><p>Tables, managed sync, transitions and attestations read as foundation, and two engines could write one open note.</p><p class="fix"><b>Fix:</b> five parts in tiers, one write owner, one attention queue.</p></div>
+  </div>
+</section>
+
+<section id="tiers">
+  <div class="sec-head">
+    <h2>Five parts, each resting on the ones before</h2>
+    <p>A profile is now one optional rule set: a convention or a capability. Types are not profiles; they live in <code>types/</code> and come from the library.</p>
+  </div>
+  <div class="stack">
+    <div class="layer f"><b>I · Files</b><span class="what">The vault, records, the header, names, links, assets, sections, the life of a record, conformance. Appendix A is its grammar.</span><span class="eg">every implementation</span></div>
+    <div class="layer f"><b>II · Types</b><span class="what">Contracts, datatypes and one property vocabulary, paths and slugs, packages, behaviour keys, adding and changing a type, the library.</span><span class="eg">everything that validates</span></div>
+    <div class="layer e"><b>III · Conventions</b><span class="what"><code>knowledge</code>, <code>evidence</code>, <code>media</code>, <code>action</code>, <code>obsidian</code>: what particular keys and sections mean.</span><span class="eg">wikis, media, tasks, Obsidian</span></div>
+    <div class="layer p"><b>IV · Capabilities</b><span class="what"><code>replication</code> (carrier mode; managed mode an option), <code>tables</code> with Appendix B, transitions.</span><span class="eg">sync and rows</span></div>
+    <div class="layer e"><b>V · Around</b><span class="what">Versions, exports and backups, the conformance suite, the changes.</span><span class="eg">everyone</span></div>
+  </div>
+</section>
+
+<section id="ordinary">
+  <div class="sec-head">
+    <h2>What an ordinary vault uses</h2>
+    <p>A person who wants a wiki, a knowledge base, tasks and a journal, in Obsidian now and in plainkeep's own app later, plus an agent that helps. Nothing on the left depends on anything on the right.</p>
+  </div>
+  <div class="uses">
+    <div class="yes"><h3>Uses</h3><ul>
+      <li>Parts I and II</li>
+      <li>The starter set: <code>note</code>, <code>source</code>, <code>capture</code>, <code>task</code>, <code>project</code>, <code>entry</code>, <code>person</code>, and the built-in <code>hub</code></li>
+      <li>The <code>knowledge</code>, <code>action</code> and <code>obsidian</code> conventions</li>
+      <li><code>replication</code> in carrier mode, once it has a second device</li>
+    </ul></div>
+    <div class="no"><h3>Never needs to know about</h3><ul>
+      <li><code>evidence</code>: reviews, corrections, redaction and purge</li>
+      <li><code>tables</code> and Appendix B</li>
+      <li>Managed replication and transitions</li>
+      <li>The third-party module sandbox</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="life">
+  <div class="sec-head">
+    <h2>The life of a record</h2>
+    <p>A file is a record when its header has a <code>type</code> and an <code>id</code>, and nothing else decides it: not device state, not history, not whether the contract has arrived yet. Pick something that happens in a real week to see what 0.10 does.</p>
+  </div>
+  <div class="scen">
+    <div class="scen-list" id="scList" role="group" aria-label="What happens when"></div>
+    <div class="scen-out" id="scOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="links">
+  <div class="sec-head">
+    <h2>Resolution never prefers</h2>
+    <p>A bare link's candidates are every name it can see, in its own folder and in the whole vault together. One is a target; two are <code>ambiguous</code>. No scope wins, so nothing created later can quietly take a link.</p>
+  </div>
+  <div class="grid two">
+    <div class="tree"><header><span>legacy/guide.md links [[setup]]</span><em>0.9</em></header><pre>notes/setup.md       <span class="c">the link reached this</span>
+legacy/setup.md      <span class="c">appears later (an import)</span>
+
+<span class="c">0.9 looked in the link's own folder first,</span>
+<span class="c">so [[setup]] silently moved to legacy/setup.md</span></pre></div>
+    <div class="tree"><header><span>the same vault</span><em>0.10</em></header><pre>[[setup]]            ambiguous
+attention            became-ambiguous
+                     was notes/setup.md
+repair               [[notes/setup]]
+
+<span class="c">the engine also writes path forms across folders,</span>
+<span class="c">and never picks a name another scope already uses</span></pre></div>
+  </div>
+  <div class="notes" style="margin-top:14px"><ul>
+    <li><b>Drafts are normal.</b> A link to a page not written yet is a diagnostic, <code>unresolved</code>, as in Obsidian. A plan is refused only for faults it introduces.</li>
+    <li><b>Bindings.</b> The engine remembers what each link last reached and reports <code>became-ambiguous</code> or <code>retargeted</code> once, with a repair.</li>
+    <li>35 of the kit's 1,340 vectors change outcome, each classified; they are regenerated before 0.10 is final.</li>
+  </ul></div>
+</section>
+
+<section id="types">
+  <div class="sec-head">
+    <h2>Types are data</h2>
+    <p>Everything a type does is a key in its contract, defined once in Part II, so another implementation reads the same contract and enforces the same things. A contract is valid on its own.</p>
+  </div>
+  <div class="grid two">
+    <div class="code"><pre><span class="c"># types/meeting.md</span>
+---
+type: type
+id: pk_475818a8b17049cc8277
+status: active             <span class="c"># claims meetings/</span>
+name: meeting
+collection: meetings
+path: "{created:yyyy}/{slug}"
+<span class="k">slug</span>: "{start:date}-{title}"
+statuses: [scheduled, held, cancelled]
+required: [title, start]
+properties: ["start: datetime",
+  "people: links(person)",
+  "projects: links(project)", "file: file"]
+uses: [action]
+library: meeting@1
+---</pre></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Key</th><th>Does</th></tr></thead>
+      <tbody>
+      <tr><td><code>slug</code></td><td class="w">How a new record is named: <code>2026-12-05-weekly-sync</code>, and <code>-2</code> for a second one that day. Journal entries use <code>{period}</code>, and their ids come from the period, so a phone and a laptop make one entry</td></tr>
+      <tr><td><code>frozen</code>, <code>frozen_from</code></td><td class="w">What a status locks: a decision's <code>## Decision</code> from <code>accepted</code>, an invoice's lines and amounts from <code>issued</code>. Marking it paid is allowed; a retype from a locked status is not</td></tr>
+      <tr><td><code>unique</code></td><td class="w">An invoice number once in the vault; drafts without one are not counted</td></tr>
+      <tr><td><code>@kind</code> scopes</td><td class="w">On statuses, required keys, append-only sections and word limits: an area is <code>active</code>, <code>paused</code> or <code>archived</code>, never <code>done</code></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="notes" style="margin-top:14px"><ul>
+    <li><b>Kinds never move files.</b> <code>kind_fixed</code> and <code>{kind}</code> in paths are gone: correcting a source from <code>pdf</code> to <code>paper</code> is an edit.</li>
+    <li><b>Nothing is reserved.</b> <code>types/</code> is folder-scoped, so a vault about agents can have notes named <code>agent</code>, <code>skill</code> and <code>prompt</code>.</li>
+    <li><b>One page type.</b> <code>note</code> absorbs <code>doc</code>: a page that grows stays the same page. The strict one-idea note is the kind <code>claim</code>.</li>
+    <li>A contract linking a type the vault lacks is a warning, <code>type-absent</code>, never a failure.</li>
+  </ul></div>
+</section>
+
+<section id="library">
+  <div class="sec-head">
+    <h2>The library</h2>
+    <p>A catalogue of types, installed one at a time as the vault's own copies. A newer library version is offered as a diff, never applied by itself. <code>init</code> installs the starter set; the rest arrive when first used, or as a pack.</p>
+  </div>
+  <div class="packs" style="margin-bottom:12px"><span class="st">starter: note, source, capture, task, project, entry, person</span> <span class="">people: person, organization</span> <span class="">meetings: meeting, decision</span> <span class="">writing: manuscript, chapter</span> <span class="">invoicing: invoice, organization</span> <span class="">agents: prompt, instruction, skill, agent, workflow</span> <span class="">media: drawing, canvas, dataset</span> <span class="">tools: tool</span></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Type</th><th>Folder</th><th>Path</th><th>Kinds</th><th>Statuses</th><th>Uses</th></tr></thead>
+    <tbody>
+    <tr><td><code>note</code></td><td><code>notes/</code></td><td><code>{slug}</code></td><td class="w">topic · concept · guide · reference · howto · claim · question · answer · research · spec · runbook · policy</td><td class="w">draft · active · snapshot · superseded</td><td>knowledge</td></tr>
+    <tr><td><code>source</code></td><td><code>sources/</code></td><td><code>{created:yyyy}/{slug}</code></td><td class="w">bookmark · article · post · paper · book · image · video · podcast · course · pdf · product · recording · email · chat</td><td class="w">queued · reading · read · dropped</td><td>knowledge, media</td></tr>
+    <tr><td><code>capture</code></td><td><code>captures/</code></td><td><code>{created:yyyy}/{slug}</code></td><td class="w">text · voice · screenshot</td><td class="w">inbox · processed</td><td>knowledge</td></tr>
+    <tr><td><code>person</code></td><td><code>people/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td><td>knowledge</td></tr>
+    <tr><td><code>organization</code></td><td><code>organizations/</code></td><td><code>{slug}</code></td><td class="w">company · institution · nonprofit · community · government</td><td class="w">—</td><td>knowledge</td></tr>
+    <tr><td><code>tool</code></td><td><code>tools/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">evaluating · using · dropped</td><td>knowledge</td></tr>
+    <tr><td><code>drawing</code></td><td><code>drawings/</code></td><td><code>{slug}</code></td><td class="w">excalidraw · tldraw</td><td class="w">—</td><td>media</td></tr>
+    <tr><td><code>canvas</code></td><td><code>canvases/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td><td>media</td></tr>
+    <tr><td><code>dataset</code></td><td><code>datasets/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td><td>media</td></tr>
+    <tr><td><code>task</code></td><td><code>tasks/</code></td><td><code>{created:yyyy}/{slug}</code></td><td class="w">—</td><td class="w">inbox · active · waiting · done · dropped</td><td>action</td></tr>
+    <tr><td><code>project</code></td><td><code>projects/</code></td><td><code>{slug}</code></td><td class="w">project · area · goal</td><td class="w">idea @project,goal · active · paused · done @project,goal · dropped @project,goal · archived @area</td><td>action</td></tr>
+    <tr><td><code>entry</code></td><td><code>journal/</code></td><td><code>{created:yyyy}/{slug}</code></td><td class="w">day · week · month · quarter · year</td><td class="w">—</td><td>action</td></tr>
+    <tr><td><code>meeting</code></td><td><code>meetings/</code></td><td><code>{created:yyyy}/{slug}</code></td><td class="w">—</td><td class="w">scheduled · held · cancelled</td><td>action</td></tr>
+    <tr><td><code>decision</code></td><td><code>decisions/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">proposed · accepted · rejected · superseded</td><td>action</td></tr>
+    <tr><td><code>manuscript</code></td><td><code>manuscripts/</code></td><td><code>{slug}/MAIN</code></td><td class="w">book · paper · article · essay · post · newsletter · talk · proposal · letter</td><td class="w">idea · drafting · revising · final · published</td><td>action</td></tr>
+    <tr><td><code>chapter</code></td><td><code>chapters/</code></td><td><code>{slug}</code></td><td class="w">chapter · scene · appendix · front · back</td><td class="w">drafting · revising · final</td><td>action</td></tr>
+    <tr><td><code>invoice</code></td><td><code>invoices/</code></td><td><code>{created:yyyy}/{slug}</code></td><td class="w">invoice · credit-note</td><td class="w">draft · issued · paid · void</td><td>action</td></tr>
+    <tr><td><code>workflow</code></td><td><code>workflows/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">active · paused</td><td>action</td></tr>
+    <tr><td><code>prompt</code></td><td><code>prompts/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td><td>—</td></tr>
+    <tr><td><code>skill</code></td><td><code>skills/</code></td><td><code>{slug}/SKILL</code></td><td class="w">—</td><td class="w">draft · stable</td><td>—</td></tr>
+    <tr><td><code>agent</code></td><td><code>agents/</code></td><td><code>{slug}/AGENT</code></td><td class="w">—</td><td class="w">draft · stable</td><td>—</td></tr>
+    <tr><td><code>instruction</code></td><td><code>instructions/</code></td><td><code>{slug}</code></td><td class="w">—</td><td class="w">—</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="paths">
+  <div class="sec-head">
+    <h2>Renaming a folder is a plan</h2>
+    <p>Ids are stable and every move remembers where the record was, so renaming <code>docs/</code> to <code>wiki/</code> is one ordinary plan of verified moves. No device has to promise it, and a phone in a drawer cannot block it.</p>
+  </div>
+  <div class="grid two">
+    <div class="tree"><header><span>a phone saved docs/setup.md offline</span><em>after the move</em></header><pre>wiki/setup.md        <span class="c">the record, id pk_7d2e…</span>
+  former             docs/setup.md  sha 3f2a…
+
+docs/setup.md        <span class="c">arrives late, same id</span>
+  bytes = 3f2a…      → a stray: cleared
+  wiki copy = 3f2a…  → an edit: applied in wiki/
+  both changed       → a sibling for review</pre></div>
+    <div class="notes"><ul>
+      <li><b>Measured.</b> 50 records moved while a phone held 5 offline edits. Under 0.9's rules: 15 silent duplicate ids and <code>docs/</code> back. With the <code>former</code> chain: 0 duplicates, 0 old paths, 0 lost.</li>
+      <li><b>Two devices renaming at once</b> agree per collection: the folder is the one the shown contract names.</li>
+      <li><b>200 random histories:</b> 0 violations, 0 silent duplicates, 0 misplaced records.</li>
+      <li>Transitions remain only for files ↔ rows and format upgrades.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="owner">
+  <div class="sec-head">
+    <h2>One writer while Obsidian is open</h2>
+    <p>Only Obsidian can see text you have typed but not saved. So while it runs with the plugin, the plugin is the vault's write owner, and the CLI, an MCP agent and the scheduler hand their changes to it.</p>
+  </div>
+  <div class="grid three">
+    <div class="card"><h3>Owner</h3><p>The plugin registers once, exclusively, and listens on a local socket. Before each step it saves the open views of that file in every window.</p></div>
+    <div class="card"><h3>Gone or silent</h3><p>A refused connection means no owner: the engine writes itself. An owner that accepts but does not answer is silent: the change becomes a proposal, never a direct write.</p></div>
+    <div class="card"><h3>Measured</h3><p>An engine writing on its own under unsaved text garbled 163 of 300 trials. Through the owner: 0 garbled, 0 lost, 0 applied twice, including crashes and hangs.</p></div>
+  </div>
+</section>
+
+<section id="attention">
+  <div class="sec-head">
+    <h2>One place for what waits for you</h2>
+    <p>Every outcome that needs a person is an item in one queue, with a default. A default never states something nobody saw: an absence becomes a delete only if no other device still has the record, and an unanswered conflict closes without picking a side.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Items a month, ordinary use</th><th>Raised</th><th>If nobody answers for a year</th></tr></thead>
+    <tbody>
+    <tr><td>A file went missing (carrier mode)</td><td class="n">4.0</td><td class="w">3–5 open, with the safe age-out; 41 without</td></tr>
+    <tr><td>Two versions of a record</td><td class="n">22.0</td><td class="w">5–40 open; 163 without</td></tr>
+    <tr><td>Two files with one id</td><td class="n">0.1</td><td class="w">Waits; confirming gives the copies new ids</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:10px;color:var(--muted);font-size:.9rem">About 400 records, a year of carrier sync with Finder deletes, git pulls, Typora saves and conflicts, a person answering weekly: the queue stays at 0–5 open.</p>
+</section>
+
+<section id="wiki">
+  <div class="sec-head">
+    <h2>An LLM wiki, with nothing new</h2>
+    <p>An agent-maintained wiki uses only the starter types, so it opens in Obsidian as ordinary pages.</p>
+  </div>
+  <div class="grid two">
+    <div class="tree"><header><span>my-vault/</span><em>after three compile runs</em></header><pre>Home.md                   <span class="c">links the wiki hub</span>
+hubs/
+  climate-wiki.md         <span class="c">## Index · ## Log</span>
+sources/2026/
+  ipcc-ar7-summary.md     <span class="c">captured version</span>
+  ipcc-ar7-summary.pdf
+notes/
+  carbon-budget.md        <span class="c">cites sources by section</span>
+  tipping-points.md</pre></div>
+    <div class="notes"><ul>
+      <li><b>The wiki</b> is a topic hub with an <code>## Index</code> the agent keeps and an append-only <code>## Log</code>, one line per run.</li>
+      <li><b>Sources</b> keep the version they were captured from; <b>pages</b> are notes that cite sections, so drift is reported.</li>
+      <li><b>A run</b> searches before it creates, extends instead of duplicating, and is a proposal by default. You can grant it routine apply rights for the hub's scope only.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="changed">
+  <div class="sec-head">
+    <h2>What changed from 0.9</h2>
+    <p>Content hashes, revisions and ids are unchanged. Contracts gain <code>status: active</code> and the behaviour keys, <code>docs/</code> merges into <code>notes/</code>, and sources leave their kind folders, each as one previewed plan.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>0.9</th><th>0.10</th></tr></thead>
+    <tbody>
+    <tr><td class="w">One required part and six profiles, types inside them</td><td class="w">Five parts in tiers; conventions and capabilities; types in a library</td></tr>
+    <tr><td class="w">Cmd+N in Obsidian makes a stray</td><td class="w">It arrives: enrolled by one plan, named from its title, its links kept</td></tr>
+    <tr><td class="w">Enrollment is device state</td><td class="w">The header says it: a <code>type</code> and an <code>id</code></td></tr>
+    <tr><td class="w">A link looks in its own folder first</td><td class="w">No scope wins; a change that retargets a link is reported with a repair</td></tr>
+    <tr><td class="w">Every link must resolve</td><td class="w">Typed relations must; body links may wait for their page</td></tr>
+    <tr><td class="w">Note up to 250 words, doc beyond</td><td class="w">One page type; the claim is a kind</td></tr>
+    <tr><td class="w">Decision and invoice locks in prose</td><td class="w"><code>frozen</code>, <code>unique</code>, <code>slug</code> and kind scopes in the contract</td></tr>
+    <tr><td class="w">Type and collection names reserved</td><td class="w">Nothing reserved</td></tr>
+    <tr><td class="w">A folder rename is a transition</td><td class="w">A plan, with the <code>former</code> chain</td></tr>
+    <tr><td class="w">Any writer with the lock</td><td class="w">One write owner while Obsidian is open</td></tr>
+    <tr><td class="w">Review items everywhere</td><td class="w">One attention queue with safe defaults</td></tr>
+    <tr><td class="w">The kernel writes a journal line per change</td><td class="w">A module writes one line per run</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="tested">
+  <div class="sec-head">
+    <h2>How it is tested</h2>
+    <p>Each reviewer's failure was reproduced on copied 0.9 code before anything changed. Every redesign then failed somewhere as first written, and the tests' amendments are in the spec.</p>
+  </div>
+  <div class="grid three">
+    <div class="card"><h3>Library</h3><p>Each 0.9 profile alone failed its checks. In 0.10 every type, every pack and 3,000 random subsets pass; behaviour keys, retype and period ids tested. Amendments L1–L3.</p></div>
+    <div class="card"><h3>Records and links</h3><p>9 failures reproduced; 39 tests of membership from bytes, arrivals, naming, resolution and the plan gate. Amendments F1–F16.</p></div>
+    <div class="card"><h3>Sync and the owner</h3><p>Folder renames with late edits, 200 random histories, 300 owner trials per case, a year of attention items. Amendments S1–S9.</p></div>
+    <div class="card"><h3>The kit</h3><p>1,340 vectors, two implementations; 35 link outcomes change with the new resolution and are classified.</p></div>
+    <div class="card"><h3>Real hosts</h3><p>The 0.9 run still stands: Obsidian on a Mac and an iPhone, iCloud, Linux power loss, git, vim, Typora, Cursor, Safari.</p></div>
+    <div class="card"><h3>Still to test</h3><p>The plugin as a real socket owner; arrivals in the real app; Obsidian running without the plugin; real carriers renaming 50 files.</p></div>
+  </div>
+</section>
+
+<section id="lineage">
+  <div class="sec-head">
+    <h2>Versions</h2>
+    <p>Each version is kept as a file in <code>spec/</code>.</p>
+  </div>
+  <div class="lineage" style="grid-template-columns:repeat(10,minmax(120px,1fr))">
+    <div><i>25 Nov</i><b>0.1</b><p>The first written specification: records, types, links, the manifest.</p><a href="https://claude.ai/artifact/JpVZcLaHmwEpqx15AnS22o">Page 05 →</a></div>
+    <div><i>25 Nov</i><b>0.2</b><p>Required ids, canonical form, the database row form, copies and merging.</p><a href="https://claude.ai/artifact/GtK3qEEePKtMzkYvCitBoo">Page 07 →</a></div>
+    <div><i>26 Nov</i><b>0.3</b><p>A small Core plus profiles, the fit-test rules, a strict codec with shared vectors.</p><a href="https://claude.ai/artifact/7JgvCDCmSnib5sGHkGMdES">Page 10 →</a></div>
+    <div><i>26 Nov</i><b>0.4</b><p>Fifteen rules from the verification run.</p><a href="https://claude.ai/artifact/QDhKkwp4cmQ76H1RbmvxGK">Page 13 →</a></div>
+    <div><i>27 Nov</i><b>0.5</b><p>The format's own files in <code>plainkeep/</code> and <code>.plainkeep/</code>; maps become hubs.</p><a href="https://claude.ai/artifact/V3iueLYNQCC8KbnW9SoTjp">Page 14 →</a></div>
+    <div><i>27 Nov</i><b>0.6</b><p>Answers the second review: one sync owner, a deletion ledger, deliberate conflicts, Unicode names, pinned citations.</p><a href="https://claude.ai/artifact/TuLTHonQGEGttdrZmke68i">Page 16 →</a></div>
+    <div><i>27 Nov</i><b>0.7</b><p>Answers the third review: one operation log, custody, transitions, engine-only rows, ids everywhere.</p><a href="https://claude.ai/artifact/NPR3XW77pBWQhmSK2Z9wuo">Page 18 →</a></div>
+    <div><i>27 Nov</i><b>0.8</b><p>Answers the fourth review: a closed Files grammar, carrier mode that never infers deletes, tables as an opt-in.</p><a href="https://claude.ai/artifact/GmviPX6dtszvp5SLGLneLB">Page 20 →</a></div>
+    <div><i>27 Nov</i><b>0.9</b><p>The real-world run and a completed type library.</p><a href="https://claude.ai/artifact/AvudTqbm7uT8AWDRrqTUir">Page 22 →</a></div>
+    <div><i>28 Nov</i><b>0.10</b><p>Answers the fifth review: rebuilt in tiers, the life of a record, types as data. Current.</p><a href="#top">This page</a></div>
+  </div>
+</section>
+
+<section id="pages">
+  <div class="sec-head"><h2>Pages</h2><p>Every page keeps its own link. The <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB">Design Map</a> lists every page and document.</p></div>
+  <nav class="pk-nav" aria-label="Related pages">
+    <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB"><small>Map</small><b>Plainkeep · Design Map</b></a>
+    <a href="https://claude.ai/artifact/AvudTqbm7uT8AWDRrqTUir"><small>Previous page</small><b>Page 22 · Format 0.9</b></a>
+    <a href="https://claude.ai/artifact/3P1vzcWBdCsVUfNXR6qGC8"><small>Next page</small><b>Page 26 · Format 0.11</b></a>
+    <a class="cur" href="#top" aria-current="page"><small>This page</small><b>Page 24 · Format 0.10</b></a>
+  </nav>
+</section>
+
+<footer>
+  <p>Source: <span class="mono">docs/design/redesign/spec/pkf-0.10.md</span> and <span class="mono">engine/core-r10.md</span>, 28 November 2026; the decisions and tests are Page 23 (<span class="mono">pages/23-review-response.md</span>) and <span class="mono">proto/review5/</span>. The library table is generated from <span class="mono">proto/review5/library/catalog10.py</span>.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const fmt = s => esc(s).replace(/&lt;c>/g,'<span class="c">').replace(/&lt;\/c>/g,'</span>');
+  const S = [
+    {t:'Cmd+N in Obsidian, then a heading', s:'a new note', v:'It arrives, and becomes a note by one plan.',
+     tree:'Untitled 3.md          <c>root, no header</c>\n# Buy milk and eggs\n\n→ notes/buy-milk-and-eggs.md\n---\ntype: note\nid: pk_q3x…          <c>derived from the bytes</c>\n---\n# Buy milk and eggs',
+     r:['A new file at the root, or in the new-note folder, goes to the inbox collection (notes/).','Its title comes from title, then the first # heading, then the file name unless it is Untitled, then the first line.','The id is derived from the bytes, so two devices enrolling the same synced file write identical bytes.','The plugin waits while the note is open with a placeholder name, so nothing is renamed under your cursor.']},
+    {t:'Click [[Kitchen plan]] before the page exists', s:'Obsidian\'s link-first flow', v:'The page arrives, is named kitchen-plan, and the link follows it.',
+     tree:'Home.md   ... [[Kitchen plan]] ...\nKitchen plan.md        <c>Obsidian creates it</c>\n\n→ notes/kitchen-plan.md   aliases: [Kitchen plan]\n   Home.md   ... [[kitchen-plan|Kitchen plan]] ...',
+     r:['A renamed arrival keeps its former name as an alias.','Every wikilink that named it is rewritten in the same plan, with the old text as its label.','Without this rule (F11) the staged design broke the link Obsidian had just created the page from.']},
+    {t:'An agent writes notes/kitchen-plan.md', s:'shell tools, no engine', v:'It is enrolled in place: one plan, every byte kept.',
+     tree:'notes/kitchen-plan.md  <c>no id, in an active collection</c>\n\n→ notes/kitchen-plan.md\n---\ntype: note\nid: pk_m8d…\n---\n(the agent\'s text, unchanged)',
+     r:['An id-less file directly in an active collection folder arrived after that folder was claimed, so no device needs to remember it.','Only type and id (and created where the path needs it) are added.','An agent with an MCP connection uses create(type, title, body) and needs no enrollment at all.']},
+    {t:'Drop an old export of 40 files into notes/Old export/', s:'an import', v:'Nothing moves until you say so: one previewed batch.',
+     tree:'notes/Old export/a.md   <c>a folder notes/ never makes</c>\nnotes/Old export/b.md\n...\n\nattention  import-subfolder  40 files\n           default: preview a batch enrollment',
+     r:['A subfolder the path template never makes is an import, not an arrival.','A burst (more than 3 files in 5 s) or a cold scan is offered as one batch.','The preview is pure: no byte, mtime or index changes until you accept.']},
+    {t:'Copy a note in Finder', s:'two files, one id', v:'One duplicate-id item; every device proposes the same keeper.',
+     tree:'notes/setup.md          id pk_7d2e…   <c>at its computed path: keeper</c>\nnotes/setup copy.md     id pk_7d2e…\n\nattention  duplicate-id\n           confirm: the copy gets a new id',
+     r:['The keeper is the file at its computed path, then the earliest created, then the smallest path.','Nothing changes until a person confirms.','In carrier mode a copy the log will explain a few scans later is held first, so most such items never appear.']},
+    {t:'Delete types/meeting.md in Finder', s:'a contract goes missing', v:'Every meeting stays a record, reported type-absent.',
+     tree:'meetings/2026/2026-11-28-weekly-sync.md\n---\ntype: meeting           <c>still a record</c>\nid: pk_…\n---\n\nfault  type-absent  meeting  (12 records)',
+     r:['A record is read from its own bytes: a string type and a string id.','A missing contract is a Typed fault, not a reason to forget a record.','A sync that delivers types/ last therefore changes nothing (F1).']},
+    {t:'Turn a capture into a note', s:'retype', v:'One plan: same id, same name, unknown keys kept, moved.',
+     tree:'captures/2026/bridges-hold.md   type: capture  status: inbox\n\n→ notes/bridges-hold.md\n   type: note   status: draft   <c>proposed, shown first</c>\n   mood: curious                <c>kept</c>',
+     r:['A kind or status the new type does not allow is dropped and shown in the preview.','A kind the new type requires is asked for.','A record in a frozen status, such as an issued invoice, cannot be retyped.']},
+    {t:'A template that carries type and id', s:'Templater or Templates', v:'Templates are unmanaged, and a contract template may not hold an id.',
+     tree:'templates/meeting.md      <c>unmanaged, set at init</c>\n---\ntype: meeting\nid: pk_fixed…             <c>would duplicate every note</c>\n---',
+     r:['init lists the host\'s template folder as unmanaged.','check_type refuses a ## Template that contains id (F14).','A note made from a template gets its own id when it arrives.']}
+  ];
+  const list = document.getElementById('scList'), out = document.getElementById('scOut');
+  function show(k){
+    list.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed', i===k ? 'true':'false'));
+    const x = S[k];
+    out.innerHTML = `<p class="verdict">${esc(x.v)}</p>
+      <div class="tree"><header><span>${esc(x.t)}</span><em>${esc(x.s)}</em></header><pre>${fmt(x.tree)}</pre></div>
+      <ul class="rules">${x.r.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`;
+  }
+  S.forEach((x,i)=>{ const b=document.createElement('button'); b.type='button';
+    b.innerHTML = `${esc(x.t)}<small>${esc(x.s)}</small>`; b.addEventListener('click',()=>show(i)); list.appendChild(b); });
+  show(0);
+})();
+</script>

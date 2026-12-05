@@ -1,0 +1,11 @@
+filters:
+  and:
+    - file.inFolder("probes")
+views:
+  - type: table
+    name: Host cells
+    order:
+      - file.name
+      - status
+      - rating
+      - tags

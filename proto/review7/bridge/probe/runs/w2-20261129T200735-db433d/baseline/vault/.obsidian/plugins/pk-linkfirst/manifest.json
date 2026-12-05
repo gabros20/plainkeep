@@ -1,0 +1,9 @@
+{
+  "id": "pk-linkfirst",
+  "name": "plainkeep bridge prototype",
+  "version": "0.3.0",
+  "minAppVersion": "1.14.0",
+  "description": "PKF 0.11 prototype: a bridge with no hooks. Safe edits for the engine and agents, New record from Obsidian templates, Check vault.",
+  "author": "plainkeep",
+  "isDesktopOnly": false
+}

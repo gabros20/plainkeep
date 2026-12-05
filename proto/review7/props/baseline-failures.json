@@ -1,0 +1,50 @@
+{
+  "baseline": "v11/props11.py, copied unchanged from proto/review6/props/props11.py",
+  "duplicate_key": {
+    "input_a": "---\nx: 1\nx: 2\n---\nBody\n",
+    "input_b": "---\nx: 1\nx: 3\n---\nBody\n",
+    "parse_a": {
+      "ok": true,
+      "props": {},
+      "diagnostics": [
+        [
+          "duplicate-key",
+          "x"
+        ]
+      ]
+    },
+    "parse_b": {
+      "ok": true,
+      "props": {},
+      "diagnostics": [
+        [
+          "duplicate-key",
+          "x"
+        ]
+      ]
+    },
+    "content_hash_a": "7f4b0e67ce29105697411c2235c1bbcc0aed98baab333049e3c65dbac8b9c973",
+    "content_hash_b": "7f4b0e67ce29105697411c2235c1bbcc0aed98baab333049e3c65dbac8b9c973",
+    "same_hash": true
+  },
+  "decimal_context_collision": {
+    "input_a": "---\nn: 123456789012345678901234567890\n---\n",
+    "input_b": "---\nn: 123456789012345678901234567891\n---\n",
+    "canonical_a": "1.234567890123456789012345679e+29",
+    "canonical_b": "1.234567890123456789012345679e+29",
+    "content_hash_a": "428294c7ec3acd1f7d4059cb350ba8ecfb5cbb2c83eac43c2b2047351fdfd0bb",
+    "content_hash_b": "428294c7ec3acd1f7d4059cb350ba8ecfb5cbb2c83eac43c2b2047351fdfd0bb",
+    "same_hash": true
+  },
+  "unsupported_text_collision_from_0_11_C1": {
+    "unsupported_input": "---\nv: !!str x\n---\n",
+    "supported_text_input": "---\nv: '!!str x'\n---\n",
+    "source_text": "!!str x",
+    "written_text_rule_preimage_unsupported": "\"!!str x\"",
+    "written_text_rule_preimage_supported": "\"!!str x\"",
+    "written_text_rule_collides": true,
+    "old_reference_preimage_unsupported": "{\"$unsupported\":\"!!str x\"}",
+    "old_reference_preimage_supported": "\"!!str x\"",
+    "old_reference_collides": false
+  }
+}

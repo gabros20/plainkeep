@@ -1,0 +1,66 @@
+W8 · D4 independent codec check
+
+Implementation
+- independent_codec.py: standard-library clean-room reader, exact decimal canonicalizer,
+  semantic and byte hashes, revision calculation, and scalar-property byte-preserving write probe.
+- compare_vectors.py: compares the approved shared vectors, including canonical JSON/body bytes
+  before digest fields and the single untouched-bytes write case.
+
+Fresh clean-room measurements
+- Hand-derived probes: 27 passed, 0 failed. Evidence: hand-probes.json.
+- Initial published vector set: 28 hash cases + 1 write case passed, 0 failed after fixes.
+  Evidence: shared-vectors-v1-results.json.
+- Updated published vector set: 30 hash cases + 1 write case passed, 0 failed (31/31).
+  This includes both 21-digit exponent cases. Evidence: shared-vectors-results.json.
+- First vector comparison was 14/28 passing. The disagreements were diagnostic context pairs,
+  projected-key duplicate diagnostics, leading whitespace in one unsupported block source, and
+  multiline flow collections. The corrected run matches every vector. Evidence:
+  shared-vectors-initial-results.json.
+- The writer probe matched the expected output text, written byte hash, semantic content hash,
+  and every listed untouched byte slice.
+
+Coverage
+- Positive/negative and oversized exact decimals, negative zero, exponent-format boundaries,
+  1e-300 portability boundary, large positive/negative exponents, octal/hex prefixes, and
+  signed prefixed values as text.
+- YAML 1.2 scalar keys, projection and duplicate detection; UTF-16 key order.
+- Supported text versus tagged unsupported values; block and multiline-flow source spans,
+  internal comments, indentation, and final-comment exclusion.
+- Invalid/duplicate header raw-byte fallback, invalid UTF-8 raw-byte branch, NFC revisions,
+  body line-ending/blank-line normalization, byte-only style changes, and byte preconditions.
+
+Section-specific findings and proposals
+- §6.1: Sol clarified that an opener must be exact, an opener without a closer is headerless
+  with the whole file as body, a loose `---` prefix or exact `...` closes and reports
+  `fence-not-exact`, and typed plain keys project to empty/null, lowercase booleans, or the
+  Appendix A C decimal spelling. The implementation follows these rules.
+- Appendix A C1: invalid UTF-8 takes the raw-byte branch with `file_error=invalid-utf8` and no
+  header diagnostic. W4 clarified source spans: omit the sequence marker and whitespace before
+  the first token, preserve internal indentation/comment lines, normalize line endings and
+  trailing spaces/tabs, and omit the final comment. The implementation matches these vectors.
+- §7 / Appendix A C: all canonical JSON, normalized body, semantic content hash, byte hash,
+  and optional path revision fields match the updated vectors.
+- No outstanding design question from the compared set. The §6.1/C1 wording proposals were sent
+  to Sol; Sol confirmed and updated the draft before final comparison.
+
+Baseline and evidence labels
+- W8 did not reproduce a 0.11 failure: the brief says no v11 copy exists and W4 owns baseline
+  reproduction. W8 did not read props11.py or any other W4 file.
+- Historical evidence reported by W4: 228 focused checks passed with 0 failures; the saved
+  Obsidian 1.14.4/1.15.1 corpus replay had 0 failures. W8 did not independently rerun that host
+  corpus.
+- Fresh host measurements: none. The fresh measurements here are the Python 3 standard-library
+  clean-room probes and shared-vector comparisons above; no Obsidian application was run.
+- Known limit: the hand-written YAML reader is a clean-room implementation of the PKF value
+  cases and published vectors, not a claim of complete general YAML 1.2 grammar coverage.
+
+Process notes
+- Before reading run.md, the supplied root AGENTS/operate-plainkeep instructions required two
+  read-only orientation commands (`plainkeep vault status` and `plainkeep orient --line`). They
+  resolved selected-vault status and a one-line orientation only; no writes were made and no
+  vault details are recorded here. Sol and the controller were informed; no replacement run was
+  requested. No further plainkeep command was run.
+- The first shifted-line spec excerpt extended into the beginning of §8. That text was not used;
+  all implementation work used only §§6–7 and Appendix A C.
+- W4's original shared vectors were never modified. No repository git command, network call,
+  package installation, or external transmission was performed.

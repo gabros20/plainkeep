@@ -1,0 +1,68 @@
+{
+  "app_version": "1.14.4",
+  "owner": {
+    "kind": "bridge",
+    "epoch": "ab5501bf4a416f2dbc9bb9997bc4e6fb"
+  },
+  "fixture_id": "pk_aaaaaaaaaaaaaaaaaaaa",
+  "cursor_assertion_before_typing": {
+    "ok": true,
+    "cursor": {
+      "line": 10,
+      "ch": 12
+    },
+    "line_text": "Para B line.",
+    "expected_line": 10,
+    "editor": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n"
+  },
+  "before_submission": {
+    "state": {
+      "disk": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n",
+      "editorA": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n",
+      "editorB": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n",
+      "id": "pk_aaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected_paragraph": "Para B line. z-apart-saved-rerun",
+    "marker_in_para_b_in_disk_and_both_panes": false,
+    "all_three_equal": true
+  },
+  "result": "held-before-submission-marker-placement-assertion-failed",
+  "stale_registration_after_unload": {
+    "bridge_was_loaded_before_unload": true,
+    "disable_result": {
+      "supported": true,
+      "loaded": false,
+      "global": false
+    },
+    "request": {
+      "request_id": "af8b11cb-90fc-4f37-9e49-40b18a309a1c",
+      "target": {
+        "kind": "note",
+        "id": "pk_aaaaaaaaaaaaaaaaaaaa",
+        "path": "Home.md"
+      },
+      "precondition": {
+        "byte_sha256": "0ddf8203667afdb5b371f68d16e18162b19842c9adc2fd9c287201e442a3ede5",
+        "file_instance": "ab5501bf4a416f2dbc9bb9997bc4e6fb:1"
+      },
+      "semantic_revision": null,
+      "owner": {
+        "kind": "bridge",
+        "epoch": "ab5501bf4a416f2dbc9bb9997bc4e6fb"
+      },
+      "operation": {
+        "kind": "replace_text",
+        "find": "Para B line.",
+        "replace": "STALE-REGISTRATION-WRITE"
+      }
+    },
+    "transport": {
+      "kind": "connection-refused",
+      "error_type": "URLError",
+      "error": "<urlopen error [Errno 61] Connection refused>"
+    },
+    "before_sha256": "0ddf8203667afdb5b371f68d16e18162b19842c9adc2fd9c287201e442a3ede5",
+    "after_sha256": "0ddf8203667afdb5b371f68d16e18162b19842c9adc2fd9c287201e442a3ede5",
+    "no_engine_bytes_changed": true
+  }
+}

@@ -1,0 +1,32 @@
+PKF 0.11 bridge prototype (plugin/ 0.3.0), real Obsidian 1.15.1 on installer 1.14.4, macOS, isolated profile,
+real CDP key and mouse events. Drivers: bridge_test.py (results/bridge_test.json), raw_control.py (results/raw_control.json).
+
+The plugin has no hooks: it never intercepts Obsidian, never renames, never rewrites a note by itself.
+
+W. The safe write route (R49): save the open views of the file, then check the precondition inside one Vault.process
+   transform (the text to replace must occur exactly once; optionally the whole file must equal what the caller read).
+   - unsaved typing inside the text an agent wants to replace: refused ("target-changed"), typing kept,
+     disk = editor                                                                                        20/20
+   - unsaved typing elsewhere in the note: edit applied, typing kept, disk = editor                       20/20
+   - CONTROL, Obsidian's raw Vault.process without saving first, typing inside the edited text: the edit
+     applied and the typed text MOVED INTO ANOTHER PARAGRAPH ("Para B q0 line.")                          10/10
+     (nothing lost, so nothing looks wrong: silent corruption). The first bridge_test run counted these as
+     "kept" because it only checked the text was still somewhere; the metric is fixed.
+
+N. No hooks: clicking [[Kitchen plan]] before the page exists made "Kitchen plan.md" (Obsidian's own name and
+   place), the typed text went into it, the link in Home stayed [[Kitchen plan]], nothing renamed anything.  OK
+
+R. New record from ordinary Obsidian template files (contracts with folder, template, id):
+   - meeting "Weekly sync" -> Meetings/Weekly sync.md, template filled ({{title}}, {{date}}), no id (on-reference)
+   - the same title again -> Meetings/Weekly sync 1.md (Obsidian's own suffix style)
+   - task "Re: budget / Q4?" -> Tasks/Re budget Q4.md with an id (id: required)                            OK
+
+C. Check vault found: "Report .md" (trailing space), aux.md (Windows device name), Notes/Ideas.md and
+   Archive/Ideas.md (same name: bare links depend on Obsidian's pick), two notes sharing one id.
+   It also found types/task.md vs templates/Task.md and types/meeting.md vs templates/Meeting.md: contracts
+   and templates collide by name. Decision: contracts move to plainkeep/types/, and files under plainkeep/ and
+   in the templates folder are configuration: never bare-name candidates for target(), never reported as
+   duplicate names (navigation unchanged).
+   An NFD name (Notes/Café.md written decomposed) was not reported: Obsidian lists it under its NFC name,
+   so the check must read names from the file system, not from Obsidian's file list.                       FOLLOW-UP
+Not covered: Obsidian open with the bridge unreachable (the engine's proposal path), mobile.

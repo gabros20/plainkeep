@@ -1,0 +1,78 @@
+{
+  "false_four_scan_settle": {
+    "agent_misdirects": 1,
+    "duplicate_scan_resolution": "held-settling",
+    "id": "pk_sharedidentity00000000",
+    "post_disappearance_path": "Original copy.md",
+    "post_disappearance_resolution": "ok",
+    "post_disappearance_truth": "T2",
+    "reference_intended_truth": "T1",
+    "saved_id_reference_write": "written",
+    "settled_after_original_disappeared": true
+  },
+  "fresh_peer_rows": {
+    "applied_while_offline_with_placeholders": 39,
+    "dup_skips": 103,
+    "log_kinds": [
+      "row"
+    ],
+    "markdown_ops_in_log": 0,
+    "missing_ops": 0,
+    "notes_on_F_from_carrier": 1,
+    "ops_applied": 60,
+    "ops_generated": 60,
+    "ops_total": 60,
+    "table_equal_B": true,
+    "tables_equal_all": true
+  },
+  "label": "historical model reproduction; not a live carrier measurement",
+  "local_absence_and_placeholder": {
+    "A": {
+      "X.md": "missing",
+      "Y.md": "ok",
+      "Z.md": "deleted"
+    },
+    "B": {
+      "X.md": "missing",
+      "Y.md": "ok",
+      "Z.md": "deleted"
+    },
+    "C": {
+      "X.md": "missing",
+      "Y.md": "ok-unavailable",
+      "Z.md": "deleted"
+    },
+    "F": {
+      "X.md": "pending-unavailable",
+      "Y.md": "pending-unavailable",
+      "Z.md": "deleted"
+    },
+    "engine_deletes": 0,
+    "scan_mutations": 0
+  },
+  "path_reuse_hash_only_remote": {
+    "agent_write": "written",
+    "edit_landed_in_new_Untitled_on": [
+      "A",
+      "B",
+      "C"
+    ],
+    "edit_reached_renamed_note": false,
+    "inode_changed_on_A": false
+  },
+  "saved_random_comparison": {
+    "default_hold_four_scans": {
+      "adversarial_histories": 300,
+      "id_contested_items": 1382,
+      "misdirects": 23,
+      "misdirects_inside_settle_hold": 18,
+      "source": "../v11/RESULTS.txt"
+    },
+    "hold_zero": {
+      "adversarial_histories": 300,
+      "extra_id_contested_items": 420,
+      "misdirects": 5,
+      "source": "../v11/RESULTS.txt"
+    }
+  }
+}

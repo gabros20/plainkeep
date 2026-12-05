@@ -1,0 +1,31 @@
+PASS Obsidian 1.15.1, core Templates and Daily notes enabled, no community plugin (none: [])
+PASS (a) Cmd+N + typed title makes `Weekly sync.md` at the vault root (new-note location default); Obsidian applies neither the type's folder `Meetings/` nor its name_format `{date} {title}`
+PASS (a) the safe Meeting template: type meeting, every other field present and empty, no id, no created: {'type': 'meeting', 'status': None, 'start': None, 'people': [], 'projects': []}
+PASS (a) into an empty note the template is inserted byte for byte (bare `key:` and `[]` kept)
+PASS (a) Insert template lists every `<Name> template` (25 files in templates/)
+PASS (a) placeholders (probe template): {{title}} = the note's name, {{date}} / {{time}} = now in the plugin's formats (YYYY-MM-DD, HH:mm), {{date:FMT}} any moment format; `{{ title }}` and `{{unknown}}` stay literal
+PASS (a) check11.fill() reproduces the probe header exactly
+PASS (b) without the folder, 'Open today's daily note' makes nothing and says: ['Failed to create daily note. Folder "Journal" not found.']
+PASS (b) once enabling the journal has made `Journal/`, it makes `Journal/2026-11-29.md`: type entry, kind day, the Entry template's body, no id, no created
+PASS (b) a daily note for another day (2026-11-01): {{title}} is that day, but {{date}} is TODAY (why Entry has no `created`, and the warning `template-date-in-journal`)
+PASS (c) SAFE Meeting template into a note with properties: status held, start, people [[Anna]], id and custom all KEPT; only `type: meeting` and the empty `projects: []` are added (at the end): it can retype, not overwrite: {'id': 'pk_existing00000000001', 'status': 'held', 'tags': ['alpha', 'beta'], 'people': ['[[Anna]]'], 'custom': 'keep me', 'start': '2026-11-20T09:00', 'type': 'meeting', 'projects': []}
+PASS (c) ... but Obsidian still re-serialises the whole header (comment dropped, flow list -> block list)
+PASS (c) Task template into an existing task (status waiting, due, projects): nothing overwritten: {'id': 'pk_existingtask000001', 'status': 'waiting', 'due': '2026-12-01', 'projects': ['[[Home]]'], 'type': 'task'}
+PASS (c) raw rule (unsafe probe template): lists are UNIONED; a null template value (`number:`) leaves the note's value; a set value, even an empty STRING `""`, replaces it (status held -> ""); `type` is replaced; the body goes in at the cursor, mid-line
+PASS (c) a note with no header gets one at the top (re-serialised: block lists) and the body at the cursor
+PASS (c) DATA LOSS: a header Obsidian cannot read (duplicate key) is replaced by the template's; `a` is gone
+PASS (c) the rewrite changes values it did not merge: 12345678901234567890 -> 12345678901234567000 (lost), 12.50 -> 12.5, 1e3 -> 1000, "yes" -> yes (a YAML 1.1 boolean); quoted "0012" and the quoted big number survive
+PASS (c) cursor at 0:0 (Source mode): the template is pasted verbatim BEFORE the existing header; the old header becomes body text (safe templates do not help here)
+PASS (c) source of insertTemplate confirms: cursor at 0:0 -> paste the whole text; else paste the body and merge the header with metadataEditor.insertProperties
+PASS (d) with no such notes, [[Meeting]], [[Task]] and [[task]] are UNRESOLVED (`Meeting template.md`, `task.type.md` are not hit); only the path link resolves: {'Meeting': 1, 'Task': 1, 'task': 1}
+PASS (d) a real click on the unresolved [[Task]] (reading view) creates and opens an empty `Task.md` at the new-note location: {'active': 'Task.md', 'exists': True, 'bytes': '', 'class': 'internal-link is-unresolved'}
+PASS (d) opening a contract and using every template leaves plainkeep/types/*.type.md and templates/* byte for byte (`## Meaning`, `## Not this`, flow lists, quotes)
+PASS (d) the quick switcher now ranks the person's Meeting.md FIRST ['Meeting', 'plainkeep/types/meeting.type', 'Meetings.base', 'templates/Meeting template']; [[Meeting]] goes to it
+PASS (d) link suggestions for `[[tas` still list them (by fuzzy match, not by name): ['Task', 'task.type | plainkeep/types/', 'Task template | templates/', 'Existing task']
+PASS (d) templates/ is excluded from nothing by default: a Base `type == "meeting"` still lists templates/Meeting template.md: ['Existing props.md', 'templates/Meeting template.md', 'Merge source mode.md', 'Weekly sync.md']
+PASS (d) with Excluded files = plainkeep/, templates/: switcher down-ranks them, the Base drops the template, Insert template still lists all 25 templates and works
+PASS (d) .obsidian/types.json from the shared vocabulary is honoured: {'start': 'datetime', 'people': 'multitext', 'due': 'date', 'total': 'number', 'projects': 'multitext', 'created': 'date'}
+PASS (e) renaming the template rewrites the contract's link to the SHORTEST form `[[Team meeting template]]` (not the path) and re-serialises the whole contract header (block lists, quotes dropped)
+PASS (e) check11 still accepts the rewritten contract (template by unique basename among the template files): []
+
+ALL PASS

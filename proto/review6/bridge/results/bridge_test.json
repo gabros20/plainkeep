@@ -1,0 +1,496 @@
+{
+ "summary": {
+  "app": "1.15.1",
+  "plugin": "0.3.0",
+  "W": {
+   "bridge_overlap_refused_and_typing_kept": "20/20",
+   "bridge_apart_applied_and_typing_kept": "20/20",
+   "raw_overlap_typing_kept": "5/5",
+   "raw_examples": [
+    {
+     "typed_kept": true,
+     "editor_line": [
+      "Para A edited."
+     ],
+     "disk_line": [
+      "Para A edited."
+     ]
+    },
+    {
+     "typed_kept": true,
+     "editor_line": [
+      "Para A edited."
+     ],
+     "disk_line": [
+      "Para A edited."
+     ]
+    },
+    {
+     "typed_kept": true,
+     "editor_line": [
+      "Para A edited."
+     ],
+     "disk_line": [
+      "Para A edited."
+     ]
+    }
+   ],
+   "refusal_reasons": [
+    "target-changed"
+   ]
+  },
+  "N": {
+   "active": "Kitchen plan.md",
+   "exists": true,
+   "content": "Measure the walls",
+   "home_link_unchanged": true,
+   "md_files": [
+    "Archive/Ideas.md",
+    "Home.md",
+    "Kitchen plan.md",
+    "Notes/Café.md",
+    "Notes/Copy1.md",
+    "Notes/Copy2.md",
+    "Notes/Ideas.md",
+    "Report .md",
+    "aux.md",
+    "templates/Meeting.md",
+    "templates/Task.md",
+    "types/meeting.md",
+    "types/task.md"
+   ]
+  },
+  "R": {
+   "contracts": [
+    "meeting",
+    "task"
+   ],
+   "meeting": "Meetings/Weekly sync.md",
+   "meeting2": "Meetings/Weekly sync 1.md",
+   "task": "Tasks/Re budget Q4.md",
+   "meeting_text": "---\ntype: meeting\ndate: \"2026-11-29\"\npeople: []\n---\n\n# Weekly sync\n\n## Notes\n\n## Actions\n",
+   "task_text": "---\ntype: task\nstatus: inbox\nid: pk_7lwczgsjam7tjhokizta\n---\n\n"
+  },
+  "C": [
+   "Name breaks on other systems: Report .md (trailing dot or space)",
+   "Name breaks on other systems: aux.md (Windows device name)",
+   "Same name in several folders (a bare link opens Obsidian's pick; plainkeep asks for a path before acting): types/task.md, templates/Task.md",
+   "Same name in several folders (a bare link opens Obsidian's pick; plainkeep asks for a path before acting): types/meeting.md, templates/Meeting.md",
+   "Same name in several folders (a bare link opens Obsidian's pick; plainkeep asks for a path before acting): Notes/Ideas.md, Archive/Ideas.md",
+   "Two notes share the id pk_aaaaaaaaaaaaaaaaaaaa: Notes/Copy2.md, Notes/Copy1.md"
+  ]
+ },
+ "rows": {
+  "bridge_overlap": [
+   {
+    "result": {
+     "ok": false,
+     "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "not_applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": false,
+     "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "not_applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": false,
+     "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "not_applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": false,
+     "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "not_applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": false,
+     "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "not_applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": false,
+     "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "not_applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": false,
+     "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "not_applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": false,
+     "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "not_applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": false,
+     "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "not_applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": false,
+     "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "not_applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": false,
+     "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "not_applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": false,
+     "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "not_applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": false,
+     "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "not_applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": false,
+     "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "not_applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": false,
+     "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "not_applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": false,
+     "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "not_applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": false,
+     "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "not_applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": false,
+     "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "not_applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": false,
+     "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "not_applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": false,
+     "reason": "target-changed"
+    },
+    "typed_kept": true,
+    "not_applied": true,
+    "disk_eq_editor": true
+   }
+  ],
+  "bridge_apart": [
+   {
+    "result": {
+     "ok": true,
+     "reason": "applied"
+    },
+    "typed_kept": true,
+    "applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": true,
+     "reason": "applied"
+    },
+    "typed_kept": true,
+    "applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": true,
+     "reason": "applied"
+    },
+    "typed_kept": true,
+    "applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": true,
+     "reason": "applied"
+    },
+    "typed_kept": true,
+    "applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": true,
+     "reason": "applied"
+    },
+    "typed_kept": true,
+    "applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": true,
+     "reason": "applied"
+    },
+    "typed_kept": true,
+    "applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": true,
+     "reason": "applied"
+    },
+    "typed_kept": true,
+    "applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": true,
+     "reason": "applied"
+    },
+    "typed_kept": true,
+    "applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": true,
+     "reason": "applied"
+    },
+    "typed_kept": true,
+    "applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": true,
+     "reason": "applied"
+    },
+    "typed_kept": true,
+    "applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": true,
+     "reason": "applied"
+    },
+    "typed_kept": true,
+    "applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": true,
+     "reason": "applied"
+    },
+    "typed_kept": true,
+    "applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": true,
+     "reason": "applied"
+    },
+    "typed_kept": true,
+    "applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": true,
+     "reason": "applied"
+    },
+    "typed_kept": true,
+    "applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": true,
+     "reason": "applied"
+    },
+    "typed_kept": true,
+    "applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": true,
+     "reason": "applied"
+    },
+    "typed_kept": true,
+    "applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": true,
+     "reason": "applied"
+    },
+    "typed_kept": true,
+    "applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": true,
+     "reason": "applied"
+    },
+    "typed_kept": true,
+    "applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": true,
+     "reason": "applied"
+    },
+    "typed_kept": true,
+    "applied": true,
+    "disk_eq_editor": true
+   },
+   {
+    "result": {
+     "ok": true,
+     "reason": "applied"
+    },
+    "typed_kept": true,
+    "applied": true,
+    "disk_eq_editor": true
+   }
+  ],
+  "raw_overlap": [
+   {
+    "typed_kept": true,
+    "editor_line": [
+     "Para A edited."
+    ],
+    "disk_line": [
+     "Para A edited."
+    ]
+   },
+   {
+    "typed_kept": true,
+    "editor_line": [
+     "Para A edited."
+    ],
+    "disk_line": [
+     "Para A edited."
+    ]
+   },
+   {
+    "typed_kept": true,
+    "editor_line": [
+     "Para A edited."
+    ],
+    "disk_line": [
+     "Para A edited."
+    ]
+   },
+   {
+    "typed_kept": true,
+    "editor_line": [
+     "Para A edited."
+    ],
+    "disk_line": [
+     "Para A edited."
+    ]
+   },
+   {
+    "typed_kept": true,
+    "editor_line": [
+     "Para A edited."
+    ],
+    "disk_line": [
+     "Para A edited."
+    ]
+   }
+  ]
+ }
+}

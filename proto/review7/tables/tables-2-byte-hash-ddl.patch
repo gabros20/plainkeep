@@ -1,0 +1,21 @@
+--- PKF 0.11 Appendix B (copied baseline)
++++ PKF 0.12 Appendix B proposal
+@@ records table, after the semantic revision column
+   hash      TEXT NOT NULL,                  -- content hash (PKF 7)
+   rev       TEXT NOT NULL,                  -- SHA-256(NFC(path) || 0x0A || hash), lowercase hex (PKF 7)
++  byte_hash TEXT NOT NULL CHECK (typeof(byte_hash) = 'text' AND length(byte_hash) = 64
++                                 AND byte_hash NOT GLOB '*[^0-9a-f]*'), -- engine row-byte precondition
+   type      TEXT GENERATED ALWAYS AS (json_extract(header, '$.type'))   VIRTUAL,
+
+@@ pk_tokens view: bump token grammar and append the guarded row precondition
+ CREATE VIEW pk_tokens(id, token) AS
+-  SELECT r.id, 'pkt1.t.' || m.value || '.' || r.id || '.' || r.rev || '.' || lower(hex(r.path))
++  SELECT r.id, 'pkt2.t.' || m.value || '.' || r.id || '.' || r.rev || '.' || lower(hex(r.path)) || '.' || r.byte_hash
+   FROM records r JOIN pkf_meta m ON m.key = 'epoch'
+
+No new trigger is needed: records_guard_i/u/d already protect every records write. The
+engine computes byte_hash from id,name,path,path_key,header,body,hash,rev as UTF-8 text,
+each preceded by its unsigned 8-byte big-endian byte length and prefixed by
+`pkf-row-precondition/1\0`. The engine writes the value in the same transaction and checks
+it with the token before changing the row. `pk_tokens` remains readable without engine
+privileges; `hash` and `rev` keep their semantic meanings.

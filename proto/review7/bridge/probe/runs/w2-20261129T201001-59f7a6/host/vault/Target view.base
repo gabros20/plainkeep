@@ -1,0 +1,7 @@
+filters:
+  or:
+    - file.name == "Target"
+    - file.hasLink(link("Target"))
+views:
+  - type: table
+    name: Target refs

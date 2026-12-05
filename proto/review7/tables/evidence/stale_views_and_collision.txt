@@ -1,0 +1,4 @@
+t_note: no such column: slug
+t_note_exact: no such column: slug
+disk fixture: 'Notes/Kitchen plan.md' (key='notes/kitchen plan.md')
+row with same key inserted: True (records=1)

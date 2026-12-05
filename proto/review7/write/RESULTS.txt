@@ -1,0 +1,78 @@
+# W1 · D1 checked mutations
+
+## What ran
+
+The historical files under `v11/` are copied unchanged. New probes and the D1 model live beside them, outside
+`v11/`. Python 3 stdlib only; no network, package installs, project CLI, or git writes.
+
+Commands run from this area unless noted:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v test_carrier11
+PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v test_owner10
+PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 -B probes/baseline_probe.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v test_d1_write
+```
+
+Results:
+
+- Copied carrier baseline: **15/15 passed**. The S4 path-reuse test reproduces the byte-identical replacement.
+- Copied owner baseline: **3/3 passed**. The first unittest invocation hit `common.py`'s deterministic re-exec
+  quirk; setting `PYTHONHASHSEED=0` before unittest made the intended command work.
+- Focused carrier S4 probe: **12/12** same-byte path replacements wrote to the replacement across six modeled
+  carriers and local/remote execution.
+- Semantic revision probe: CRLF-only body rewrite preserved `props11.content_hash` and the path+semantic revision;
+  raw byte SHA-256 changed. The old semantic revision therefore accepted different bytes.
+- Owner fallthrough probe: amended model, Obsidian open with bridge disabled/no registration, **163/300 garbled**
+  and **300/300 direct writes**. Dead-owner control: **0/300 garbled**, 300 direct writes after the process died.
+- D1 checked-commit model: **29/29 tests passed**. Eight positive checked writes commit once; all stale, ambiguous,
+  unsupported, or owner-uncertain cases assert zero checked writes. No wrong-target, direct-fallback, or duplicate
+  checked writes occurred.
+
+## Evidence paths
+
+- `probes/raw_baseline.json` — S4 replacement cases, semantic-vs-byte hash, owner fallthrough.
+- `v11/owner/raw_owner10.txt` — full 4-policy × 7-scenario baseline output and no-id retry.
+- `probes/raw_d1_unittest.txt` — full 29-test output.
+- `v11/carrier/RESULTS.txt`, `v11/owner/RESULTS.txt` — copied historical evidence and model limits.
+- `d1_write.py`, `test_d1_write.py` — new policy model and tests.
+
+## Contract proposals
+
+- **Core §4.2:** type the read precondition by target. File writes carry the exact whole-file byte SHA-256 and a
+  host-supplied file-instance token when observable. Row writes carry the separate guarded row hash/token. A
+  mutation also names its target and owner/lease epoch. The result receipt echoes request id, owner/epoch, target,
+  precondition, and committed hash; proposals/refusals include reason and observed target/hash.
+- **Core §§4.4–4.6:** acquire/check the writer lease before commit and recheck owner, target, id and exact
+  precondition at the actual host transaction. Semantic revision remains useful for meaning and snapshots but
+  never authorizes a commit. If the bridge refuses, times out, is disabled, or has stale/unknown workspace
+  evidence, return a proposal; never fall through to an engine write. Engine custody is allowed only with fresh,
+  affirmative closed-vault evidence scoped to vault/context and bound to the current lease. A reopen invalidates
+  the evidence; recheck at publish. A silent registered view host also yields a proposal.
+- **Core §§4.4 and 9:** a create carries its complete initial bytes, including any required id, and checks a free
+  destination in the same transaction. Retrying an applied request id returns its receipt without another write;
+  a deliberate retry after rereading uses a new request id and new base. Obsidian owns native rename rewrites of
+  inbound links; engine edits competing with those writes recheck and become contested when stale.
+- **Core §§11.1 and 13:** distinguish semantic revision from a commit precondition in editor tokens and
+  conformance tests. Add the tested matrix: same bytes/new instance, same meaning/different bytes, changed/held/
+  contested/moved ids, lease changes before and at publish, refusal/timeout/disabled bridge/stale workspace,
+  idempotent retry, dirty and silent views, fresh closed-host custody/reopen, and native rename plus competing
+  edit. Count wrong, fallback, and duplicate writes as violations.
+- **PKF §§7, 12.1–12.3, 13.5:** keep the semantic hash/revision definition; say it is not write authorization.
+  A path target is explicit and valid for one operation only; a durable target is by id. The write route checks
+  exact bytes and instance evidence where available, and holds an id that is contested. Keep Obsidian's native
+  inbound rewrite as a host write and let plainkeep observe it. Apply D3's `ids: required` and first-write id
+  rule where §12.2 describes records.
+
+## Evidence limits and open questions
+
+- The carrier and owner results are simulations, not real sync services or Obsidian behavior. The new D1 model is
+  also policy-only; its counts do not establish host or filesystem guarantees.
+- W2 reports a planned real-host check using a retained `TFile` object plus path/id/SHA inside `Vault.process`.
+  That object token is session-local. The OS writer lease and close/reopen proof remain policy-model evidence,
+  not a measured host capability. The host report should confirm the actual outcomes and versions.
+- An adapter that cannot affirm no editor session must hold. The design should name each adapter's tested ability
+  to establish closure; stale `workspace.json` and a refused socket alone are insufficient.
+- Row preconditions and placement belong to the common coordinator: W7 proposes `{kind: row-byte-hash,
+  field: byte_hash, value}` checked against the SQL token in the same transaction; file receipts remain
+  `{kind: file-bytes, field: byte_sha256, instance?}`.

@@ -2,12 +2,13 @@
 doc: page-23f
 title: "Page 23 · Foundation review (Fable, verbatim)"
 kind: review
-status: open
+status: record
+folded_into: [page-23r]
 date: 2026-11-28
 ---
 # Page 23 · Foundation review (Fable, verbatim)
 
-**Status:** open, not yet answered · **Date:** 28 Nov 2026
+**Status:** record, answered in [Page 23 · Response to the fifth review](23-review-response.md) · **Date:** 28 Nov 2026
 
 **See also:** [PKF 0.9](../spec/pkf-0.9.md) · [Core r9](../engine/core-r9.md) · [Page 23 · Fifth review (Codex, verbatim)](23-codex-review.md)
 

@@ -1,0 +1,133 @@
+PKF 0.11 R42 properties: reference reader, hash and writer against real Obsidian
+Run 2026-11-29, macOS 27.2 arm64, isolated Obsidian instances (own --user-data-dir under the scratch dir, port
+9561, updates off), app 1.14.4 and app 1.15.1 on installer 1.14.4. A test-only plugin (pk-probe/, enabled at
+run time in the throwaway vault) exposes the obsidian module (parseYaml, stringifyYaml, getFrontMatterInfo).
+Every result below was IDENTICAL on both versions (reads, round trips, probes), although 1.15.1 reads
+headers with a new built-in fast parser (falling back to the `yaml` library that 1.14.4 uses alone).
+
+FILES
+  props11.py   parse() -> value model + diagnostics, split(), content_hash(), write(), needs_quotes()
+  fixture.py   184 header files (134 scalar cases `v: X` + a per-case key kNNN: X, 50 structural cases),
+               the 80-string quoting probe (+3000 random strings each for parsing and quoting), 15 writer edits
+  capture.py   live capture -> raw/obsidian-<v>.json (imports ../links/harness.py)
+  run_all.py   offline: every check below from the saved JSON (exit 0 = all hold); writes vectors.json
+  vectors.json each case: text, our model, diagnostics, hash, and Obsidian's frontmatter + Properties type
+  pk-probe/    the test plugin (3 lines)
+
+READING (props11.parse vs app.metadataCache.getFileCache(f).frontmatter)
+  184 files: 273 values agree, 41 values we classify unsupported-value (Obsidian reads a nested list/map,
+  an anchor/alias/tag result, or Infinity/NaN), 24 files where both read no properties; 0 disagreements.
+  Probe through Obsidian's parseYaml("v: " + s): 3134 strings (fixture + 3000 random over YAML's
+  indicator characters): 1849 agree, 72 unsupported, 1213 both invalid, 0 disagreements.
+
+SCALAR RULES PINNED TO OBSIDIAN (YAML 1.2 core schema; what Properties shows -> type widget)
+  strings: yes no on off y n Yes NO tRUE nUll 0X1F 0O17 0b101 1_000 10:30 1:20:30 a:b a#b -x :x ?x = <<
+           a, b  a]  a}  dates 2026-11-29 (widget date) and datetimes 2026-11-29T10:00:00Z /
+           2026-11-29 10:00 / with +01:00 (widget text: a zone or a space is not Obsidian's datetime)
+  bool:    true True TRUE false False FALSE (checkbox)
+  null:    ~ null Null NULL and empty (widget text)
+  numbers: 1e3 1E3 1e+3 -> 1000; 1e-7; 0x1F -> 31; 0o17 -> 15; 017 -> 17 (decimal); 0012 -> 12 (zeros lost);
+           .5 -.5 +.5 5. 00 +1 -12 12.50 (=12.5) 1.10 (=1.1); -0 and -0.0 are -0 in memory, written back 0;
+           above 2^53 rounded (9007199254740993 -> ...992, 12345678901234567890 -> ...567000);
+           1.0000000000000001 -> 1; 1e400 -> Infinity (written .inf); 1e-400 -> 0; .inf/.nan -> Infinity/NaN.
+           Model: exact Decimal; > 15 significant digits, beyond 2^53 or out of double range -> diagnostic
+           number-not-portable (Obsidian's next write changes the value); .inf/.nan -> unsupported-value.
+  links:   "[[link]]" and '[[link]]' are strings; unquoted [[link]] is a nested list [["link"]] (widget
+           unknown) -> unsupported-value; `v: [[a]], [[b]]` makes the WHOLE header unreadable.
+  lists:   [a, b], [], [ ] -> multitext; [a, "b c", 1, true, null] is read, but its widget is `unknown`
+           (Properties cannot edit a mixed list) although it is inside the value model. `v: -` is [null].
+  quoted:  "" and '' -> ""; double quotes take YAML escapes (\t \u00e9 \x41 \U0001F389 \"); single quotes
+           only '' (a backslash is literal); multi-line quoted and plain scalars fold to one line.
+  blocks:  | |- |+ > keep/strip/fold exactly as YAML; a lone | or > is "".
+  comments: ` #` starts a comment, `a#b` does not; `v: #x` is null.
+  invalid header (Obsidian shows no properties, processFrontMatter refuses): `a: b` as a value, @x `x` %x
+           `? x` `- x` `,x` unclosed quotes/flows, `*alias` with no anchor, bad tags/anchors (`!!`, `&`,
+           `!x"`), tab indentation, `%YAML` directive, top-level list or scalar.
+  kept as unsupported-value (Obsidian reads them): nested maps, nested lists, &anchor value (-> "value"),
+           *alias of a defined anchor, !!str 123 (-> "123"), !!int 3 (-> 3), !custom x (-> "x").
+  keys:    spaces fine (`date created`); quoted keys unquoted; keys are case-sensitive (Title and title
+           both kept); plain keys YAML types are String(value): `1:` -> "1", `true:` -> "true", `null:` -> ""
+           (diagnostic key-not-text); DUPLICATE KEYS: Obsidian shows NO properties for the file
+           ("Map keys must be unique") and processFrontMatter refuses. props11: duplicate-key, read-only,
+           no properties (as Obsidian).
+  tabs:    `v:\tx` -> "x"; a tab inside a value is kept; tab before the key or in indentation -> invalid.
+
+WHERE THE HEADER IS (the two Obsidian readers disagree; props11 follows what Properties shows)
+  Metadata cache (Properties): BOM dropped; opens on `---` + LF/CRLF/lone CR; closes at the first later line
+  that STARTS with `---` (`--- ` and `----` close it). getFrontMatterInfo (processFrontMatter): no BOM, no
+  lone CR, closing line exactly `---`. Observed consequences, both versions:
+  - BOM file: Properties shows the header; processFrontMatter does not see it and PREPENDS a second header
+    before the BOM ('---\ntouched: 1\n---\n\ufeff---\nv: 1\n---...'): corruption. Diagnostic header-after-bom.
+  - lone-CR file: same corruption. Diagnostic header-lone-cr.
+  - `--- ` (trailing space) inside: Properties reads `v: 1`; processFrontMatter throws "multiple documents".
+    Diagnostic fence-not-exact, read-only.
+  - `...` ends the YAML document (`v: 1\n...` reads v: 1). `--- ` as the OPENING line, a leading blank line,
+    or no closing line: no header in both readers. Empty, blank or comment-only header: no properties.
+  props11.write keeps a BOM, lone CRs and CRLFs byte for byte (it never adds a header in front).
+
+WHAT OBSIDIAN WRITES (processFrontMatter; 184 files x {no-op, touched = 1, change v})
+  - refuses 17 (invalid YAML, duplicate keys, fence-not-exact) and leaves the bytes. On the 5 files without
+    a readable map (plainkeep does not write those): no-close, open-trailing-space, leading-blank-line get
+    a new header prepended; a top-level list header is left alone; a top-level SCALAR header ("just text")
+    is DELETED by a no-op call and replaced by `touched: 1` (its text is lost).
+  - a NO-OP call rewrites the header whenever its own serialisation differs: 81 of 162 unchanged.
+  - every comment line is dropped (0 of 5 kept), trailing comments too; flow lists -> block lists with
+    `  - `; `- a` at column 0 -> `  - a`; quotes minimised ('single' -> single, "quoted key" -> quoted key,
+    '' -> "", "yes" -> yes); numbers re-printed (12.50 -> 12.5, 1.0 -> 1, -0 -> 0, 1e3 -> 1000, 0x1F -> 31,
+    0o17 -> 15, -.5 -> -0.5, big ints rounded, 1e400 -> .inf); anchors and aliases expanded, tags dropped
+    (!!str 123 -> "123"); `>` folded -> `|` literal; plain/quoted multi-line -> one line; numeric keys
+    quoted ("1": one); null -> `key:`; [] stays []; multi-line strings -> |-; no line folding (lineWidth 0).
+  - CRLF file: header lines rewritten with LF, fences and body keep CRLF (mixed line endings).
+  - body bytes unchanged except the two corruption cases.
+
+CONTENT HASH (value model -> canonical JSON, then the body normalised as 0.10 §7.5)
+  hash = sha256(canonical_json(props) + "\n" + normalise_body(body)); keys by code point, numbers in
+  ECMAScript Number::toString form of the exact decimal (= RFC 8785 for portable numbers), body CRLF/CR -> LF,
+  blank lines trimmed at both ends, one final LF.
+  - no-op round trips: hash kept in 140 of 162; touched round trips: hash == hash(model + touched: 1) in
+    138 of 162; value change: hash changed in 162 of 162.
+  - every hash change on a formatting-only Obsidian rewrite is explained: 6 number-not-portable (Obsidian
+    really changed the number: correct to report), 16 unsupported-value (see open issue 2), 2 the BOM /
+    lone-CR corruption. 0 unexplained.
+
+WRITER (props11.write: change only edited keys, untouched lines byte for byte, new keys after the last
+entry, block lists, double quotes only where needed, large numbers as quoted text)
+  162 writable cases x 15 edits = 2430 files read back by Obsidian (both versions):
+  2430/2430 edited keys read exactly as intended; 2756/2756 untouched keys read as before; every untouched
+  header line, the fences and the body kept byte for byte (2403/2403 files; plus 27 files whose last key
+  was deleted, read as no properties); the appended `touched: 1` line is the same line Obsidian writes
+  (162/162). Quoting: needs_quotes() makes the same plain/quoted decision as stringifyYaml for 2974 of
+  3080 strings; the 106 others we quote and Obsidian does not (tabs, U+2028, `...`, `---`): there is no
+  string Obsidian quotes and we leave plain, and all 3080 of our written forms read back exactly.
+  Multi-line strings are written as JSON-style double-quoted strings (Obsidian writes |-); both read back.
+
+DISAGREEMENTS WITH THE DESIGN SHEET / OPEN ISSUES
+  1. "Duplicate keys: duplicate-key, the header is read-only" - Obsidian goes further: it shows no
+     properties at all. props11 reads none either; the sheet should say so (type/id unreadable).
+  2. "Unsupported values kept byte for byte, ignored by plainkeep" vs "same hash = no change": hashing an
+     unsupported value by its source text (as implemented) makes 16 of 162 Obsidian formatting-only rewrites
+     look like changes; leaving them out of the hash would hide real edits to them. Choose one (or define
+     their value as Obsidian's JSON reading, which needs a full YAML reader).
+  3. "keys sorted by code point" + "canonical JSON (RFC 8785)": RFC 8785 sorts by UTF-16 code units; they
+     differ for keys mixing astral and U+E000..U+FFFF characters ({"！","🎉"}). Implemented as the sheet says.
+  4. RFC 8785 serialises IEEE doubles; exact decimals with more than 15 significant digits are serialised
+     here with every digit (not rounded), so the hash of a non-portable number is not RFC 8785's.
+  5. The sheet's "quote strings Obsidian would quote" is satisfied, but Obsidian writes `yes`, `no`, `on`
+     plain (YAML 1.2). A YAML 1.1 reader (PyYAML, older Jekyll) reads them as booleans; 0.10's BARE rule
+     quoted them. props11 follows Obsidian.
+  6. Mixed lists ([a, 1, true]) are in the value model but Obsidian's Properties widget is `unknown`.
+  7. Properties types are vault-wide per key name (the first capture, with one shared key `v`, gave
+     `text` on 1.14.4 and `checkbox` on 1.15.1 for the same files, by index order); per-value types were
+     measured with a key of each case's own.
+  8. Not tested: Obsidian Properties UI edits (only processFrontMatter), Bases cell edits, mobile.
+
+DECISIONS TAKEN FOR PKF 0.11 (after this run; props11.py updated, run_all.py rerun: 0 failures)
+  1. Duplicate keys: the note has no properties (as Obsidian); `duplicate-key`, read-only for header writes.
+  2. Unsupported values are hashed by their source text: an Obsidian rewrite of one is reported as a change
+     once; plainkeep never writes them.
+  3. Key order is RFC 8785's (UTF-16 code units); props11.canonical_json changed accordingly.
+  4. A non-portable number is hashed with every digit (PKF-specific; RFC 8785 would round it).
+  5. Writers quote yes/no/on/off/y/n (any case): Obsidian reads quoted and plain alike as text (YAML 1.2),
+     a YAML 1.1 reader would read them plain as booleans. Obsidian's next write unquotes them; same hash.
+     (Quoting more than stringifyYaml is within the measured invariant: never quote less.)
+  6. Mixed lists stay in the value model, but writers do not write them and contracts' `list` is homogeneous.

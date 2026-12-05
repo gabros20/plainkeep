@@ -2,13 +2,14 @@
 doc: pkf-0.9
 title: "PKF 0.9 · Plainkeep Format specification"
 kind: spec
-status: current
+status: superseded
+superseded_by: pkf-0.10
 supersedes: pkf-0.8
 date: 2026-11-27
 ---
 # PKF 0.9 · Plainkeep Format specification
 
-**Status:** current · **Date:** 27 Nov 2026 · **Supersedes:** [PKF 0.8](pkf-0.8.md)
+**Status:** superseded by [PKF 0.10](pkf-0.10.md) · **Date:** 27 Nov 2026 · **Supersedes:** [PKF 0.8](pkf-0.8.md)
 
 **See also:** [Core r9](../engine/core-r9.md) · [Page 21 · Real-world test run](../pages/21-real-world-tests.md) · [Page 22 · Format 0.9](https://claude.ai/artifact/AvudTqbm7uT8AWDRrqTUir)
 

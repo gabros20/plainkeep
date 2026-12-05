@@ -1,0 +1,176 @@
+{
+ "app": {
+  "version": "1.15.1",
+  "files": 57,
+  "enabled": [
+   "file-explorer",
+   "global-search",
+   "switcher",
+   "graph",
+   "backlink",
+   "canvas",
+   "outgoing-link",
+   "tag-pane",
+   "properties",
+   "page-preview",
+   "daily-notes",
+   "templates",
+   "note-composer",
+   "command-palette",
+   "editor-status",
+   "bookmarks",
+   "outline",
+   "word-count",
+   "file-recovery",
+   "sync",
+   "bases"
+  ],
+  "community": []
+ },
+ "drive": {
+  "real key events": "Cmd+N + inline-title typing; Cmd+P command palette + typing + Enter for 'Templates: Insert template' and 'Daily notes: Open today's daily note'; typing into the template suggester; Cmd+O quick switcher; typing `[[tas` into an editor",
+  "internal calls": "editor.setCursor (position only), vault.setConfig (Excluded files, the Settings toggle), daily-notes instance.getDailyNote(moment) for a day other than today (no core UI makes one), fileManager.renameFile (what a file-explorer rename calls), adapter reads"
+ },
+ "cases": {
+  "a_meeting": {
+   "path": "Weekly sync.md",
+   "listed": [
+    "Agent template",
+    "Canvas template",
+    "Capture template",
+    "Chapter template",
+    "Dataset template",
+    "Decision template",
+    "Drawing template",
+    "Entry template",
+    "Instruction template",
+    "Invoice template",
+    "Manuscript template",
+    "Meeting template",
+    "Merge A",
+    "Merge B",
+    "Note template",
+    "Organization template",
+    "Person template",
+    "Probe",
+    "Project template",
+    "Prompt template",
+    "Skill template",
+    "Source template",
+    "Task template",
+    "Tool template",
+    "Workflow template"
+   ],
+   "text": "---\ntype: meeting\nstatus:\nstart:\npeople: []\nprojects: []\n---\n## Agenda\n\n## Notes\n\n## Decisions\n\n## Actions\n",
+   "frontmatter": {
+    "type": "meeting",
+    "status": null,
+    "start": null,
+    "people": [],
+    "projects": []
+   }
+  },
+  "a_probe": {
+   "text": "---\ntype: probe\nprobe_title: \"Probe target\"\nprobe_date: \"2026-11-29\"\nprobe_time: \"01:06\"\nprobe_fmt: \"Sunday 29 November 2026\"\n---\nTitle Probe target on 2026-11-29 at 01:06; 2026-11-29 01:06:43 {{ title }} {{unknown}}\n"
+  },
+  "b_daily": {
+   "palette": [
+    "Daily notesOpen today's daily note"
+   ],
+   "notice_without_folder": [
+    "Failed to create daily note. Folder \"Journal\" not found."
+   ],
+   "path": "Journal/2026-11-29.md",
+   "text": "---\ntype: entry\nkind: day\n---\n## Log\n"
+  },
+  "b_other_day": {
+   "path": "Journal/2026-11-01.md",
+   "text": "---\ntype: probe\nprobe_title: \"2026-11-01\"\nprobe_date: \"2026-11-29\"\nprobe_time: \"01:06\"\nprobe_fmt: \"Sunday 29 November 2026\"\n---\nTitle 2026-11-01 on 2026-11-29 at 01:06; 2026-11-29 01:06:52 {{ title }} {{unknown}}\n"
+  },
+  "c_existing_meeting": "---\nid: pk_existing00000000001\nstatus: held\ntags:\n  - alpha\n  - beta\npeople:\n  - \"[[Anna]]\"\ncustom: keep me\nstart: 2026-11-20T09:00\ntype: meeting\nprojects: []\n---\nExisting body line.\n## Agenda\n\n## Notes\n\n## Decisions\n\n## Actions\n",
+  "c_existing_task": "---\nid: pk_existingtask000001\nstatus: waiting\ndue: 2026-12-01\nprojects:\n  - \"[[Home]]\"\ntype: task\n---\n## Log\nOld task body.\n",
+  "c_lists": "---\ntype: probe\ntags:\n  - alpha\n  - gamma\npeople:\n  - \"[[Anna]]\"\n  - \"[[Bob]]\"\nnumber: 2026-014\nstatus: \"\"\ncustom2: x\n---\nLineMerged body.\n one\nLine two\n",
+  "c_no_header": "---\ntype: probe\ntags:\n  - gamma\npeople:\n  - \"[[Bob]]\"\nnumber:\nstatus: \"\"\ncustom2: x\n---\nLineMerged body.\n one\nLine two\n",
+  "c_duplicate_keys": "---\ntype: probe\ntags:\n  - gamma\npeople:\n  - \"[[Bob]]\"\nnumber:\nstatus: \"\"\ncustom2: x\n---\nMerged body.\nLine one\n",
+  "c_values": "---\ncode: \"0012\"\nbig: \"12345678901234567890\"\nbignum: 12345678901234567000\nflag: yes\nwhen: 2026-11-27\nprice: 12.5\ndate created: 2026-01-01\nempty:\nquoted: \"a: b\"\nlink: \"[[Anna]]\"\nlst:\n  - \"[[A]]\"\n  - b\nnum: 1000\ntype: x\n---\nBody\n",
+  "c_source_mode_start": "---\ntype: meeting\nstatus:\nstart:\npeople: []\nprojects: []\n---\n## Agenda\n\n## Notes\n\n## Decisions\n\n## Actions\n---\nstatus: held\ncustom: keep\n---\nBody line\n",
+  "d": {
+   "resolve_without_notes": {
+    "Meeting": null,
+    "Task": null,
+    "task": null,
+    "unresolved": {
+     "Meeting": 1,
+     "Task": 1,
+     "task": 1
+    },
+    "resolved": {
+     "templates/Meeting template.md": 1
+    }
+   },
+   "click_unresolved_task": {
+    "active": "Task.md",
+    "exists": true,
+    "bytes": "",
+    "class": "internal-link is-unresolved"
+   },
+   "opened": "plainkeep/types/meeting.type.md",
+   "switcher": [
+    "Meeting",
+    "plainkeep/types/meeting.type",
+    "Meetings.base",
+    "templates/Meeting template"
+   ],
+   "suggest": [
+    "Task",
+    "task.type | plainkeep/types/",
+    "Task template | templates/",
+    "Existing task",
+    "dataset.type | plainkeep/types/",
+    "Dataset template | templates/",
+    "Meetings.base",
+    "Probe | templates/",
+    "Merge B | templates/",
+    "Merge A | templates/",
+    "Tool template | templates/",
+    "Note template | templates/"
+   ],
+   "resolve_meeting_with_note": "Meeting.md",
+   "bases": [
+    "Existing props.md",
+    "templates/Meeting template.md",
+    "Merge source mode.md",
+    "Weekly sync.md"
+   ],
+   "widgets": {
+    "start": "datetime",
+    "people": "multitext",
+    "due": "date",
+    "total": "number",
+    "projects": "multitext",
+    "created": "date"
+   },
+   "ignore_default": [],
+   "switcher_excluded": [
+    "Meeting",
+    "Meetings.base",
+    "plainkeep/types/meeting.type [down]",
+    "templates/Meeting template [down]"
+   ],
+   "bases_excluded": [
+    "Existing props.md",
+    "Merge source mode.md",
+    "Weekly sync.md"
+   ],
+   "templates_listed_excluded": 25,
+   "insert_excluded": "---\ntype: task\nstatus:\ndue:\nprojects: []\n---\n## Log\n",
+   "config_changed": []
+  },
+  "e_rename_contract": "---\ntype: type\nname: meeting\nfolder: Meetings\ntemplate: \"[[Team meeting template]]\"\nname_format: \"{date} {title}\"\nids: on-reference\nstatuses:\n  - scheduled\n  - held\n  - cancelled\nrequired:\n  - start\nproperties:\n  - \"start: datetime\"\n  - \"people: links(person)\"\n  - \"organizations: links(organization)\"\n  - \"projects: links(project)\"\n  - \"file: file\"\nuses:\n  - action\nlibrary: meeting@2\n---\n## Meaning\n\nA conversation that is planned or happened, often with its recording as a twin.\n\n## Not this\n\n- **entry**: your day\n- **decision**: a choice the meeting made (link it from ## Decisions)\n"
+ },
+ "insertTemplate": {
+  "cursor_at_0_0_pastes_whole_text": true,
+  "else_merges_header_with": "metadataEditor.insertProperties",
+  "invalid_template_header": "notice msgFailInvalidTemplateProperties, nothing inserted"
+ }
+}

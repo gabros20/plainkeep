@@ -1,0 +1,12870 @@
+{
+ "reads": {
+  "1.14.4": [
+   [
+    "s000",
+    "v",
+    "agree",
+    "yes",
+    {
+     "t": "str",
+     "v": "yes"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s000",
+    "k000",
+    "agree",
+    "yes",
+    {
+     "t": "str",
+     "v": "yes"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s001",
+    "v",
+    "agree",
+    "no",
+    {
+     "t": "str",
+     "v": "no"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s001",
+    "k001",
+    "agree",
+    "no",
+    {
+     "t": "str",
+     "v": "no"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s002",
+    "v",
+    "agree",
+    "on",
+    {
+     "t": "str",
+     "v": "on"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s002",
+    "k002",
+    "agree",
+    "on",
+    {
+     "t": "str",
+     "v": "on"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s003",
+    "v",
+    "agree",
+    "off",
+    {
+     "t": "str",
+     "v": "off"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s003",
+    "k003",
+    "agree",
+    "off",
+    {
+     "t": "str",
+     "v": "off"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s004",
+    "v",
+    "agree",
+    "y",
+    {
+     "t": "str",
+     "v": "y"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s004",
+    "k004",
+    "agree",
+    "y",
+    {
+     "t": "str",
+     "v": "y"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s005",
+    "v",
+    "agree",
+    "n",
+    {
+     "t": "str",
+     "v": "n"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s005",
+    "k005",
+    "agree",
+    "n",
+    {
+     "t": "str",
+     "v": "n"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s006",
+    "v",
+    "agree",
+    "Yes",
+    {
+     "t": "str",
+     "v": "Yes"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s006",
+    "k006",
+    "agree",
+    "Yes",
+    {
+     "t": "str",
+     "v": "Yes"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s007",
+    "v",
+    "agree",
+    "NO",
+    {
+     "t": "str",
+     "v": "NO"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s007",
+    "k007",
+    "agree",
+    "NO",
+    {
+     "t": "str",
+     "v": "NO"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s008",
+    "v",
+    "agree",
+    true,
+    {
+     "t": "bool",
+     "v": true
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s008",
+    "k008",
+    "agree",
+    true,
+    {
+     "t": "bool",
+     "v": true
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s009",
+    "v",
+    "agree",
+    true,
+    {
+     "t": "bool",
+     "v": true
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s009",
+    "k009",
+    "agree",
+    true,
+    {
+     "t": "bool",
+     "v": true
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s010",
+    "v",
+    "agree",
+    true,
+    {
+     "t": "bool",
+     "v": true
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s010",
+    "k010",
+    "agree",
+    true,
+    {
+     "t": "bool",
+     "v": true
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s011",
+    "v",
+    "agree",
+    "tRUE",
+    {
+     "t": "str",
+     "v": "tRUE"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s011",
+    "k011",
+    "agree",
+    "tRUE",
+    {
+     "t": "str",
+     "v": "tRUE"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s012",
+    "v",
+    "agree",
+    false,
+    {
+     "t": "bool",
+     "v": false
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s012",
+    "k012",
+    "agree",
+    false,
+    {
+     "t": "bool",
+     "v": false
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s013",
+    "v",
+    "agree",
+    false,
+    {
+     "t": "bool",
+     "v": false
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s013",
+    "k013",
+    "agree",
+    false,
+    {
+     "t": "bool",
+     "v": false
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s014",
+    "v",
+    "agree",
+    false,
+    {
+     "t": "bool",
+     "v": false
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s014",
+    "k014",
+    "agree",
+    false,
+    {
+     "t": "bool",
+     "v": false
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s015",
+    "v",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s015",
+    "k015",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s016",
+    "v",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s016",
+    "k016",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s017",
+    "v",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s017",
+    "k017",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s018",
+    "v",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s018",
+    "k018",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s019",
+    "v",
+    "agree",
+    "nUll",
+    {
+     "t": "str",
+     "v": "nUll"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s019",
+    "k019",
+    "agree",
+    "nUll",
+    {
+     "t": "str",
+     "v": "nUll"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s020",
+    "v",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s020",
+    "k020",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s021",
+    "v",
+    "agree",
+    {
+     "num": "1000"
+    },
+    {
+     "t": "number",
+     "s": "1000"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s021",
+    "k021",
+    "agree",
+    {
+     "num": "1000"
+    },
+    {
+     "t": "number",
+     "s": "1000"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s022",
+    "v",
+    "agree",
+    {
+     "num": "1000"
+    },
+    {
+     "t": "number",
+     "s": "1000"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s022",
+    "k022",
+    "agree",
+    {
+     "num": "1000"
+    },
+    {
+     "t": "number",
+     "s": "1000"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s023",
+    "v",
+    "agree",
+    {
+     "num": "1000"
+    },
+    {
+     "t": "number",
+     "s": "1000"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s023",
+    "k023",
+    "agree",
+    {
+     "num": "1000"
+    },
+    {
+     "t": "number",
+     "s": "1000"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s024",
+    "v",
+    "agree",
+    {
+     "num": "1e-7"
+    },
+    {
+     "t": "number",
+     "s": "1e-7"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s024",
+    "k024",
+    "agree",
+    {
+     "num": "1e-7"
+    },
+    {
+     "t": "number",
+     "s": "1e-7"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s025",
+    "v",
+    "agree",
+    {
+     "num": "31"
+    },
+    {
+     "t": "number",
+     "s": "31"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s025",
+    "k025",
+    "agree",
+    {
+     "num": "31"
+    },
+    {
+     "t": "number",
+     "s": "31"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s026",
+    "v",
+    "agree",
+    "0X1F",
+    {
+     "t": "str",
+     "v": "0X1F"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s026",
+    "k026",
+    "agree",
+    "0X1F",
+    {
+     "t": "str",
+     "v": "0X1F"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s027",
+    "v",
+    "agree",
+    {
+     "num": "15"
+    },
+    {
+     "t": "number",
+     "s": "15"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s027",
+    "k027",
+    "agree",
+    {
+     "num": "15"
+    },
+    {
+     "t": "number",
+     "s": "15"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s028",
+    "v",
+    "agree",
+    "0O17",
+    {
+     "t": "str",
+     "v": "0O17"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s028",
+    "k028",
+    "agree",
+    "0O17",
+    {
+     "t": "str",
+     "v": "0O17"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s029",
+    "v",
+    "agree",
+    {
+     "num": "17"
+    },
+    {
+     "t": "number",
+     "s": "17"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s029",
+    "k029",
+    "agree",
+    {
+     "num": "17"
+    },
+    {
+     "t": "number",
+     "s": "17"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s030",
+    "v",
+    "agree",
+    "0b101",
+    {
+     "t": "str",
+     "v": "0b101"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s030",
+    "k030",
+    "agree",
+    "0b101",
+    {
+     "t": "str",
+     "v": "0b101"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s031",
+    "v",
+    "agree",
+    "1_000",
+    {
+     "t": "str",
+     "v": "1_000"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s031",
+    "k031",
+    "agree",
+    "1_000",
+    {
+     "t": "str",
+     "v": "1_000"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s032",
+    "v",
+    "agree",
+    {
+     "num": "0.5"
+    },
+    {
+     "t": "number",
+     "s": "0.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s032",
+    "k032",
+    "agree",
+    {
+     "num": "0.5"
+    },
+    {
+     "t": "number",
+     "s": "0.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s033",
+    "v",
+    "agree",
+    {
+     "num": "-0.5"
+    },
+    {
+     "t": "number",
+     "s": "-0.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s033",
+    "k033",
+    "agree",
+    {
+     "num": "-0.5"
+    },
+    {
+     "t": "number",
+     "s": "-0.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s034",
+    "v",
+    "agree",
+    {
+     "num": "0.5"
+    },
+    {
+     "t": "number",
+     "s": "0.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s034",
+    "k034",
+    "agree",
+    {
+     "num": "0.5"
+    },
+    {
+     "t": "number",
+     "s": "0.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s035",
+    "v",
+    "agree",
+    {
+     "num": "5"
+    },
+    {
+     "t": "number",
+     "s": "5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s035",
+    "k035",
+    "agree",
+    {
+     "num": "5"
+    },
+    {
+     "t": "number",
+     "s": "5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s036",
+    "v",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "-0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s036",
+    "k036",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "-0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s037",
+    "v",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s037",
+    "k037",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s038",
+    "v",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "-0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s038",
+    "k038",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "-0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s039",
+    "v",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s039",
+    "k039",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s040",
+    "v",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s040",
+    "k040",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s041",
+    "v",
+    "agree",
+    {
+     "num": "12.5"
+    },
+    {
+     "t": "number",
+     "s": "12.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s041",
+    "k041",
+    "agree",
+    {
+     "num": "12.5"
+    },
+    {
+     "t": "number",
+     "s": "12.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s042",
+    "v",
+    "agree",
+    {
+     "num": "1.1"
+    },
+    {
+     "t": "number",
+     "s": "1.1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s042",
+    "k042",
+    "agree",
+    {
+     "num": "1.1"
+    },
+    {
+     "t": "number",
+     "s": "1.1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s043",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s043",
+    "k043",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s044",
+    "v",
+    "agree",
+    {
+     "num": "12.5"
+    },
+    {
+     "t": "number",
+     "s": "12.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s044",
+    "k044",
+    "agree",
+    {
+     "num": "12.5"
+    },
+    {
+     "t": "number",
+     "s": "12.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s045",
+    "v",
+    "agree",
+    {
+     "num": "-12"
+    },
+    {
+     "t": "number",
+     "s": "-12"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s045",
+    "k045",
+    "agree",
+    {
+     "num": "-12"
+    },
+    {
+     "t": "number",
+     "s": "-12"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s046",
+    "v",
+    "agree",
+    {
+     "num": "9007199254740992"
+    },
+    {
+     "t": "number",
+     "s": "9007199254740992"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s046",
+    "k046",
+    "agree",
+    {
+     "num": "9007199254740992"
+    },
+    {
+     "t": "number",
+     "s": "9007199254740992"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s047",
+    "v",
+    "agree",
+    {
+     "num": "9007199254740993"
+    },
+    {
+     "t": "number",
+     "s": "9007199254740992"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s047",
+    "k047",
+    "agree",
+    {
+     "num": "9007199254740993"
+    },
+    {
+     "t": "number",
+     "s": "9007199254740992"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s048",
+    "v",
+    "agree",
+    {
+     "num": "12345678901234567890"
+    },
+    {
+     "t": "number",
+     "s": "12345678901234567000"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s048",
+    "k048",
+    "agree",
+    {
+     "num": "12345678901234567890"
+    },
+    {
+     "t": "number",
+     "s": "12345678901234567000"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s049",
+    "v",
+    "agree",
+    {
+     "num": "123456789012345"
+    },
+    {
+     "t": "number",
+     "s": "123456789012345"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s049",
+    "k049",
+    "agree",
+    {
+     "num": "123456789012345"
+    },
+    {
+     "t": "number",
+     "s": "123456789012345"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s050",
+    "v",
+    "agree",
+    {
+     "num": "1234567890123456"
+    },
+    {
+     "t": "number",
+     "s": "1234567890123456"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s050",
+    "k050",
+    "agree",
+    {
+     "num": "1234567890123456"
+    },
+    {
+     "t": "number",
+     "s": "1234567890123456"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s051",
+    "v",
+    "agree",
+    {
+     "num": "1.0000000000000001"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s051",
+    "k051",
+    "agree",
+    {
+     "num": "1.0000000000000001"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s052",
+    "v",
+    "agree",
+    {
+     "num": "0.1"
+    },
+    {
+     "t": "number",
+     "s": "0.1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s052",
+    "k052",
+    "agree",
+    {
+     "num": "0.1"
+    },
+    {
+     "t": "number",
+     "s": "0.1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s053",
+    "v",
+    "agree",
+    {
+     "num": "0.30000000000000004"
+    },
+    {
+     "t": "number",
+     "s": "0.30000000000000004"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s053",
+    "k053",
+    "agree",
+    {
+     "num": "0.30000000000000004"
+    },
+    {
+     "t": "number",
+     "s": "0.30000000000000004"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s054",
+    "v",
+    "agree",
+    {
+     "num": "1e+400"
+    },
+    {
+     "t": "number",
+     "s": "Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s054",
+    "k054",
+    "agree",
+    {
+     "num": "1e+400"
+    },
+    {
+     "t": "number",
+     "s": "Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s055",
+    "v",
+    "agree",
+    {
+     "num": "-1e+400"
+    },
+    {
+     "t": "number",
+     "s": "-Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s055",
+    "k055",
+    "agree",
+    {
+     "num": "-1e+400"
+    },
+    {
+     "t": "number",
+     "s": "-Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s056",
+    "v",
+    "agree",
+    {
+     "num": "1e-400"
+    },
+    {
+     "t": "number",
+     "s": "0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s056",
+    "k056",
+    "agree",
+    {
+     "num": "1e-400"
+    },
+    {
+     "t": "number",
+     "s": "0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s057",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s057",
+    "k057",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s058",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "-Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s058",
+    "k058",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "-Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s059",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s059",
+    "k059",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s060",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s060",
+    "k060",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s061",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "NaN"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s061",
+    "k061",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "NaN"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s062",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "NaN"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s062",
+    "k062",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "NaN"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s063",
+    "v",
+    "agree",
+    "2026-11-29",
+    {
+     "t": "str",
+     "v": "2026-11-29"
+    },
+    [
+     "date",
+     "date"
+    ]
+   ],
+   [
+    "s063",
+    "k063",
+    "agree",
+    "2026-11-29",
+    {
+     "t": "str",
+     "v": "2026-11-29"
+    },
+    [
+     "date",
+     "date"
+    ]
+   ],
+   [
+    "s064",
+    "v",
+    "agree",
+    "2026-11-29T10:00:00Z",
+    {
+     "t": "str",
+     "v": "2026-11-29T10:00:00Z"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s064",
+    "k064",
+    "agree",
+    "2026-11-29T10:00:00Z",
+    {
+     "t": "str",
+     "v": "2026-11-29T10:00:00Z"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s065",
+    "v",
+    "agree",
+    "2026-11-29 10:00",
+    {
+     "t": "str",
+     "v": "2026-11-29 10:00"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s065",
+    "k065",
+    "agree",
+    "2026-11-29 10:00",
+    {
+     "t": "str",
+     "v": "2026-11-29 10:00"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s066",
+    "v",
+    "agree",
+    "2026-11-29T10:00:00+01:00",
+    {
+     "t": "str",
+     "v": "2026-11-29T10:00:00+01:00"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s066",
+    "k066",
+    "agree",
+    "2026-11-29T10:00:00+01:00",
+    {
+     "t": "str",
+     "v": "2026-11-29T10:00:00+01:00"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s067",
+    "v",
+    "agree",
+    "10:30",
+    {
+     "t": "str",
+     "v": "10:30"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s067",
+    "k067",
+    "agree",
+    "10:30",
+    {
+     "t": "str",
+     "v": "10:30"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s068",
+    "v",
+    "agree",
+    "1:20:30",
+    {
+     "t": "str",
+     "v": "1:20:30"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s068",
+    "k068",
+    "agree",
+    "1:20:30",
+    {
+     "t": "str",
+     "v": "1:20:30"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s069",
+    "v",
+    "agree",
+    "190:20:30",
+    {
+     "t": "str",
+     "v": "190:20:30"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s069",
+    "k069",
+    "agree",
+    "190:20:30",
+    {
+     "t": "str",
+     "v": "190:20:30"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s070",
+    "v",
+    "agree",
+    "[[link]]",
+    {
+     "t": "str",
+     "v": "[[link]]"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s070",
+    "k070",
+    "agree",
+    "[[link]]",
+    {
+     "t": "str",
+     "v": "[[link]]"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s071",
+    "v",
+    "agree",
+    "[[link]]",
+    {
+     "t": "str",
+     "v": "[[link]]"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s071",
+    "k071",
+    "agree",
+    "[[link]]",
+    {
+     "t": "str",
+     "v": "[[link]]"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s072",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "nested"
+    },
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "link"
+        }
+       ]
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s072",
+    "k072",
+    "unsupported",
+    {
+     "unsupported": "nested"
+    },
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "link"
+        }
+       ]
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s073",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "text-after-value"
+     ]
+    ]
+   ],
+   [
+    "s074",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "nested"
+    },
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "a|b"
+        }
+       ]
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s074",
+    "k074",
+    "unsupported",
+    {
+     "unsupported": "nested"
+    },
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "a|b"
+        }
+       ]
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s075",
+    "v",
+    "agree",
+    "[[a|b]]",
+    {
+     "t": "str",
+     "v": "[[a|b]]"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s075",
+    "k075",
+    "agree",
+    "[[a|b]]",
+    {
+     "t": "str",
+     "v": "[[a|b]]"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s076",
+    "v",
+    "agree",
+    [
+     "a",
+     "b"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "str",
+       "v": "b"
+      }
+     ]
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "s076",
+    "k076",
+    "agree",
+    [
+     "a",
+     "b"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "str",
+       "v": "b"
+      }
+     ]
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "s077",
+    "v",
+    "agree",
+    [
+     "a",
+     "b c",
+     {
+      "num": "1"
+     },
+     true,
+     null
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "str",
+       "v": "b c"
+      },
+      {
+       "t": "number",
+       "s": "1"
+      },
+      {
+       "t": "bool",
+       "v": true
+      },
+      {
+       "t": "null"
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s077",
+    "k077",
+    "agree",
+    [
+     "a",
+     "b c",
+     {
+      "num": "1"
+     },
+     true,
+     null
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "str",
+       "v": "b c"
+      },
+      {
+       "t": "number",
+       "s": "1"
+      },
+      {
+       "t": "bool",
+       "v": true
+      },
+      {
+       "t": "null"
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s078",
+    "v",
+    "agree",
+    [],
+    {
+     "t": "list",
+     "v": []
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "s078",
+    "k078",
+    "agree",
+    [],
+    {
+     "t": "list",
+     "v": []
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "s079",
+    "v",
+    "agree",
+    [],
+    {
+     "t": "list",
+     "v": []
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "s079",
+    "k079",
+    "agree",
+    [],
+    {
+     "t": "list",
+     "v": []
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "s080",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "nested"
+    },
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "b"
+        }
+       ]
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s080",
+    "k080",
+    "unsupported",
+    {
+     "unsupported": "nested"
+    },
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "b"
+        }
+       ]
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s081",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "nested"
+    },
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "map",
+       "v": {
+        "b": {
+         "t": "number",
+         "s": "1"
+        }
+       }
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s081",
+    "k081",
+    "unsupported",
+    {
+     "unsupported": "nested"
+    },
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "map",
+       "v": {
+        "b": {
+         "t": "number",
+         "s": "1"
+        }
+       }
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s082",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "map"
+    },
+    {
+     "t": "map",
+     "v": {
+      "a": {
+       "t": "number",
+       "s": "1"
+      }
+     }
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s082",
+    "k082",
+    "unsupported",
+    {
+     "unsupported": "map"
+    },
+    {
+     "t": "map",
+     "v": {
+      "a": {
+       "t": "number",
+       "s": "1"
+      }
+     }
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s083",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "map"
+    },
+    {
+     "t": "map",
+     "v": {}
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s083",
+    "k083",
+    "unsupported",
+    {
+     "unsupported": "map"
+    },
+    {
+     "t": "map",
+     "v": {}
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s084",
+    "v",
+    "agree",
+    "",
+    {
+     "t": "str",
+     "v": ""
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s084",
+    "k084",
+    "agree",
+    "",
+    {
+     "t": "str",
+     "v": ""
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s085",
+    "v",
+    "agree",
+    "",
+    {
+     "t": "str",
+     "v": ""
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s085",
+    "k085",
+    "agree",
+    "",
+    {
+     "t": "str",
+     "v": ""
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s086",
+    "v",
+    "agree",
+    "a\tbé\n",
+    {
+     "t": "str",
+     "v": "a\tbé\n"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s086",
+    "k086",
+    "agree",
+    "a\tbé\n",
+    {
+     "t": "str",
+     "v": "a\tbé\n"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s087",
+    "v",
+    "agree",
+    "it's",
+    {
+     "t": "str",
+     "v": "it's"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s087",
+    "k087",
+    "agree",
+    "it's",
+    {
+     "t": "str",
+     "v": "it's"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s088",
+    "v",
+    "agree",
+    "say \"hi\"",
+    {
+     "t": "str",
+     "v": "say \"hi\""
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s088",
+    "k088",
+    "agree",
+    "say \"hi\"",
+    {
+     "t": "str",
+     "v": "say \"hi\""
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s089",
+    "v",
+    "agree",
+    "a\\nb",
+    {
+     "t": "str",
+     "v": "a\\nb"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s089",
+    "k089",
+    "agree",
+    "a\\nb",
+    {
+     "t": "str",
+     "v": "a\\nb"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s090",
+    "v",
+    "agree",
+    "🎉",
+    {
+     "t": "str",
+     "v": "🎉"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s090",
+    "k090",
+    "agree",
+    "🎉",
+    {
+     "t": "str",
+     "v": "🎉"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s091",
+    "v",
+    "agree",
+    "A",
+    {
+     "t": "str",
+     "v": "A"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s091",
+    "k091",
+    "agree",
+    "A",
+    {
+     "t": "str",
+     "v": "A"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s092",
+    "v",
+    "agree",
+    "a",
+    {
+     "t": "str",
+     "v": "a"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s092",
+    "k092",
+    "agree",
+    "a",
+    {
+     "t": "str",
+     "v": "a"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s093",
+    "v",
+    "agree",
+    "a#b",
+    {
+     "t": "str",
+     "v": "a#b"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s093",
+    "k093",
+    "agree",
+    "a#b",
+    {
+     "t": "str",
+     "v": "a#b"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s094",
+    "v",
+    "agree",
+    "a",
+    {
+     "t": "str",
+     "v": "a"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s094",
+    "k094",
+    "agree",
+    "a",
+    {
+     "t": "str",
+     "v": "a"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s095",
+    "v",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s095",
+    "k095",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s096",
+    "v",
+    "agree",
+    "#tag",
+    {
+     "t": "str",
+     "v": "#tag"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s096",
+    "k096",
+    "agree",
+    "#tag",
+    {
+     "t": "str",
+     "v": "#tag"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s097",
+    "v",
+    "agree",
+    "a:b",
+    {
+     "t": "str",
+     "v": "a:b"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s097",
+    "k097",
+    "agree",
+    "a:b",
+    {
+     "t": "str",
+     "v": "a:b"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s098",
+    "v",
+    "agree",
+    "https://example.com/x?y=1#z",
+    {
+     "t": "str",
+     "v": "https://example.com/x?y=1#z"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s098",
+    "k098",
+    "agree",
+    "https://example.com/x?y=1#z",
+    {
+     "t": "str",
+     "v": "https://example.com/x?y=1#z"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s099",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "colon-in-plain"
+     ]
+    ]
+   ],
+   [
+    "s100",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "anchor"
+    },
+    {
+     "t": "str",
+     "v": "value"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s100",
+    "k100",
+    "unsupported",
+    {
+     "unsupported": "anchor"
+    },
+    {
+     "t": "str",
+     "v": "value"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s101",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "undefined-alias"
+     ]
+    ]
+   ],
+   [
+    "s102",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "tag"
+    },
+    {
+     "t": "str",
+     "v": "123"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s102",
+    "k102",
+    "unsupported",
+    {
+     "unsupported": "tag"
+    },
+    {
+     "t": "str",
+     "v": "123"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s103",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "tag"
+    },
+    {
+     "t": "number",
+     "s": "3"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s103",
+    "k103",
+    "unsupported",
+    {
+     "unsupported": "tag"
+    },
+    {
+     "t": "number",
+     "s": "3"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s104",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "tag"
+    },
+    {
+     "t": "str",
+     "v": "x"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s104",
+    "k104",
+    "unsupported",
+    {
+     "unsupported": "tag"
+    },
+    {
+     "t": "str",
+     "v": "x"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s105",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "reserved-indicator"
+     ]
+    ]
+   ],
+   [
+    "s106",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "reserved-indicator"
+     ]
+    ]
+   ],
+   [
+    "s107",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "reserved-indicator"
+     ]
+    ]
+   ],
+   [
+    "s108",
+    "v",
+    "agree",
+    "=",
+    {
+     "t": "str",
+     "v": "="
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s108",
+    "k108",
+    "agree",
+    "=",
+    {
+     "t": "str",
+     "v": "="
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s109",
+    "v",
+    "agree",
+    "<<",
+    {
+     "t": "str",
+     "v": "<<"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s109",
+    "k109",
+    "agree",
+    "<<",
+    {
+     "t": "str",
+     "v": "<<"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s110",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "reserved-indicator"
+     ]
+    ]
+   ],
+   [
+    "s111",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "reserved-indicator"
+     ]
+    ]
+   ],
+   [
+    "s112",
+    "v",
+    "agree",
+    "-x",
+    {
+     "t": "str",
+     "v": "-x"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s112",
+    "k112",
+    "agree",
+    "-x",
+    {
+     "t": "str",
+     "v": "-x"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s113",
+    "v",
+    "agree",
+    ":x",
+    {
+     "t": "str",
+     "v": ":x"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s113",
+    "k113",
+    "agree",
+    ":x",
+    {
+     "t": "str",
+     "v": ":x"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s114",
+    "v",
+    "agree",
+    "?x",
+    {
+     "t": "str",
+     "v": "?x"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s114",
+    "k114",
+    "agree",
+    "?x",
+    {
+     "t": "str",
+     "v": "?x"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s115",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "flow-indicator"
+     ]
+    ]
+   ],
+   [
+    "s116",
+    "v",
+    "agree",
+    "a, b",
+    {
+     "t": "str",
+     "v": "a, b"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s116",
+    "k116",
+    "agree",
+    "a, b",
+    {
+     "t": "str",
+     "v": "a, b"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s117",
+    "v",
+    "agree",
+    "0012",
+    {
+     "t": "str",
+     "v": "0012"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s117",
+    "k117",
+    "agree",
+    "0012",
+    {
+     "t": "str",
+     "v": "0012"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s118",
+    "v",
+    "agree",
+    {
+     "num": "12"
+    },
+    {
+     "t": "number",
+     "s": "12"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s118",
+    "k118",
+    "agree",
+    {
+     "num": "12"
+    },
+    {
+     "t": "number",
+     "s": "12"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s119",
+    "v",
+    "agree",
+    "Ünïcödé",
+    {
+     "t": "str",
+     "v": "Ünïcödé"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s119",
+    "k119",
+    "agree",
+    "Ünïcödé",
+    {
+     "t": "str",
+     "v": "Ünïcödé"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s120",
+    "v",
+    "agree",
+    "名前",
+    {
+     "t": "str",
+     "v": "名前"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s120",
+    "k120",
+    "agree",
+    "名前",
+    {
+     "t": "str",
+     "v": "名前"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s121",
+    "v",
+    "agree",
+    "🎉",
+    {
+     "t": "str",
+     "v": "🎉"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s121",
+    "k121",
+    "agree",
+    "🎉",
+    {
+     "t": "str",
+     "v": "🎉"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s122",
+    "v",
+    "agree",
+    "a  b",
+    {
+     "t": "str",
+     "v": "a  b"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s122",
+    "k122",
+    "agree",
+    "a  b",
+    {
+     "t": "str",
+     "v": "a  b"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s123",
+    "v",
+    "agree",
+    "trailing",
+    {
+     "t": "str",
+     "v": "trailing"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s123",
+    "k123",
+    "agree",
+    "trailing",
+    {
+     "t": "str",
+     "v": "trailing"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s124",
+    "v",
+    "agree",
+    "tabbed",
+    {
+     "t": "str",
+     "v": "tabbed"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s124",
+    "k124",
+    "agree",
+    "tabbed",
+    {
+     "t": "str",
+     "v": "tabbed"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s125",
+    "v",
+    "agree",
+    "x\ty",
+    {
+     "t": "str",
+     "v": "x\ty"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s125",
+    "k125",
+    "agree",
+    "x\ty",
+    {
+     "t": "str",
+     "v": "x\ty"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s126",
+    "v",
+    "agree",
+    "",
+    {
+     "t": "str",
+     "v": ""
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s126",
+    "k126",
+    "agree",
+    "",
+    {
+     "t": "str",
+     "v": ""
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s127",
+    "v",
+    "agree",
+    "",
+    {
+     "t": "str",
+     "v": ""
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s127",
+    "k127",
+    "agree",
+    "",
+    {
+     "t": "str",
+     "v": ""
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s128",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "unclosed-quote"
+     ]
+    ]
+   ],
+   [
+    "s129",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "unclosed-flow"
+     ]
+    ]
+   ],
+   [
+    "s130",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "unclosed-quote"
+     ]
+    ]
+   ],
+   [
+    "s131",
+    "v",
+    "agree",
+    "a]",
+    {
+     "t": "str",
+     "v": "a]"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s131",
+    "k131",
+    "agree",
+    "a]",
+    {
+     "t": "str",
+     "v": "a]"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s132",
+    "v",
+    "agree",
+    "a}",
+    {
+     "t": "str",
+     "v": "a}"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s132",
+    "k132",
+    "agree",
+    "a}",
+    {
+     "t": "str",
+     "v": "a}"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s133",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "unclosed-flow"
+     ]
+    ]
+   ],
+   [
+    "block-list-indented",
+    "v",
+    "agree",
+    [
+     "a",
+     "b"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "str",
+       "v": "b"
+      }
+     ]
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "block-list-flush",
+    "v",
+    "agree",
+    [
+     "a",
+     "b"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "str",
+       "v": "b"
+      }
+     ]
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "block-list-mixed-types",
+    "v",
+    "agree",
+    [
+     {
+      "num": "1"
+     },
+     true,
+     null,
+     "[[x]]",
+     "2026-11-29"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "number",
+       "s": "1"
+      },
+      {
+       "t": "bool",
+       "v": true
+      },
+      {
+       "t": "null"
+      },
+      {
+       "t": "str",
+       "v": "[[x]]"
+      },
+      {
+       "t": "str",
+       "v": "2026-11-29"
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "block-list-nested",
+    "v",
+    "unsupported",
+    [
+     "a",
+     {
+      "unsupported": "nested"
+     }
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "b"
+        },
+        {
+         "t": "str",
+         "v": "c"
+        }
+       ]
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "block-list-of-maps",
+    "v",
+    "unsupported",
+    [
+     {
+      "unsupported": "nested"
+     }
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "map",
+       "v": {
+        "a": {
+         "t": "number",
+         "s": "1"
+        },
+        "b": {
+         "t": "number",
+         "s": "2"
+        }
+       }
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "block-list-comment",
+    "v",
+    "agree",
+    [
+     "a",
+     "b"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "str",
+       "v": "b"
+      }
+     ]
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "literal",
+    "v",
+    "agree",
+    "line one\nline two\n",
+    {
+     "t": "str",
+     "v": "line one\nline two\n"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "literal-strip",
+    "v",
+    "agree",
+    "line one\nline two",
+    {
+     "t": "str",
+     "v": "line one\nline two"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "literal-keep",
+    "v",
+    "agree",
+    "line one\n",
+    {
+     "t": "str",
+     "v": "line one\n"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "folded",
+    "v",
+    "agree",
+    "a b\nc\n",
+    {
+     "t": "str",
+     "v": "a b\nc\n"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "folded-more-indented",
+    "v",
+    "agree",
+    "a\n  b\nc\n",
+    {
+     "t": "str",
+     "v": "a\n  b\nc\n"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "plain-multiline",
+    "v",
+    "agree",
+    "first second",
+    {
+     "t": "str",
+     "v": "first second"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "dq-multiline",
+    "v",
+    "agree",
+    "first second",
+    {
+     "t": "str",
+     "v": "first second"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "comments",
+    "v",
+    "agree",
+    "a",
+    {
+     "t": "str",
+     "v": "a"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "comments",
+    "w",
+    "agree",
+    "b",
+    {
+     "t": "str",
+     "v": "b"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "key-spaces",
+    "date created",
+    "agree",
+    "2026-11-29",
+    {
+     "t": "str",
+     "v": "2026-11-29"
+    },
+    [
+     "date",
+     "date"
+    ]
+   ],
+   [
+    "key-spaces",
+    "my key",
+    "agree",
+    "x",
+    {
+     "t": "str",
+     "v": "x"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "key-quoted",
+    "quoted key",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "key-quoted",
+    "single key",
+    "agree",
+    {
+     "num": "2"
+    },
+    {
+     "t": "number",
+     "s": "2"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "key-quoted",
+    "a: b",
+    "agree",
+    {
+     "num": "3"
+    },
+    {
+     "t": "number",
+     "s": "3"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "key-numeric",
+    "1",
+    "agree",
+    "one",
+    {
+     "t": "str",
+     "v": "one"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "key-numeric",
+    "true",
+    "agree",
+    "t",
+    {
+     "t": "str",
+     "v": "t"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "key-numeric",
+    "",
+    "agree",
+    "n",
+    {
+     "t": "str",
+     "v": "n"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "key-unicode",
+    "név",
+    "agree",
+    "Tamás",
+    {
+     "t": "str",
+     "v": "Tamás"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "key-unicode",
+    "名前",
+    "agree",
+    "値",
+    {
+     "t": "str",
+     "v": "値"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "nested-map",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "map"
+    },
+    {
+     "t": "map",
+     "v": {
+      "a": {
+       "t": "number",
+       "s": "1"
+      },
+      "b": {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "x"
+        }
+       ]
+      }
+     }
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "nested-map",
+    "w",
+    "agree",
+    {
+     "num": "2"
+    },
+    {
+     "t": "number",
+     "s": "2"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "anchor-alias",
+    "base",
+    "unsupported",
+    {
+     "unsupported": "anchor"
+    },
+    {
+     "t": "str",
+     "v": "hello"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "anchor-alias",
+    "copy",
+    "unsupported",
+    {
+     "unsupported": "alias"
+    },
+    {
+     "t": "str",
+     "v": "hello"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "anchor-map",
+    "base",
+    "unsupported",
+    {
+     "unsupported": "anchor"
+    },
+    {
+     "t": "map",
+     "v": {
+      "a": {
+       "t": "number",
+       "s": "1"
+      }
+     }
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "anchor-map",
+    "copy",
+    "unsupported",
+    {
+     "unsupported": "alias"
+    },
+    {
+     "t": "map",
+     "v": {
+      "a": {
+       "t": "number",
+       "s": "1"
+      }
+     }
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "tag-str",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "tag"
+    },
+    {
+     "t": "str",
+     "v": "123"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "tag-str",
+    "w",
+    "unsupported",
+    {
+     "unsupported": "tag"
+    },
+    {
+     "t": "number",
+     "s": "7"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "duplicate-key",
+    "absent",
+    true,
+    [
+     [
+      "duplicate-key",
+      "v"
+     ]
+    ]
+   ],
+   [
+    "duplicate-key-case",
+    "Title",
+    "agree",
+    "a",
+    {
+     "t": "str",
+     "v": "a"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "duplicate-key-case",
+    "title",
+    "agree",
+    "b",
+    {
+     "t": "str",
+     "v": "b"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "bom",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "crlf",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "crlf",
+    "w",
+    "agree",
+    [
+     "a",
+     "b"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "str",
+       "v": "b"
+      }
+     ]
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "lone-cr",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "tab-after-colon",
+    "v",
+    "agree",
+    "x",
+    {
+     "t": "str",
+     "v": "x"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "tab-indent",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "tab-indent"
+     ]
+    ]
+   ],
+   [
+    "tab-in-value",
+    "v",
+    "agree",
+    "a\tb",
+    {
+     "t": "str",
+     "v": "a\tb"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "empty-header",
+    "absent",
+    true,
+    []
+   ],
+   [
+    "blank-header",
+    "absent",
+    true,
+    []
+   ],
+   [
+    "only-comment",
+    "absent",
+    true,
+    []
+   ],
+   [
+    "no-close",
+    "absent",
+    true,
+    []
+   ],
+   [
+    "close-at-eof",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "close-trailing-space",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "open-trailing-space",
+    "absent",
+    true,
+    []
+   ],
+   [
+    "dots-end",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "doc-marker-inside",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "leading-blank-line",
+    "absent",
+    true,
+    []
+   ],
+   [
+    "list-top-level",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "not-a-key-line"
+     ]
+    ]
+   ],
+   [
+    "scalar-top-level",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "not-a-key-line"
+     ]
+    ]
+   ],
+   [
+    "directive",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "document-marker"
+     ]
+    ]
+   ],
+   [
+    "long-string",
+    "v",
+    "agree",
+    "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end",
+    {
+     "t": "str",
+     "v": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "tags-flow",
+    "tags",
+    "agree",
+    [
+     "alpha",
+     "beta/gamma",
+     "#hash"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "alpha"
+      },
+      {
+       "t": "str",
+       "v": "beta/gamma"
+      },
+      {
+       "t": "str",
+       "v": "#hash"
+      }
+     ]
+    },
+    [
+     "tags",
+     "tags"
+    ]
+   ],
+   [
+    "tags-flow",
+    "aliases",
+    "agree",
+    [
+     "One",
+     "Two Words"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "One"
+      },
+      {
+       "t": "str",
+       "v": "Two Words"
+      }
+     ]
+    },
+    [
+     "aliases",
+     "aliases"
+    ]
+   ],
+   [
+    "tags-flow",
+    "cssclasses",
+    "agree",
+    "wide",
+    {
+     "t": "str",
+     "v": "wide"
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "tags-string",
+    "tags",
+    "agree",
+    "alpha, beta",
+    {
+     "t": "str",
+     "v": "alpha, beta"
+    },
+    [
+     "tags",
+     "tags"
+    ]
+   ],
+   [
+    "rich",
+    "type",
+    "agree",
+    "note",
+    {
+     "t": "str",
+     "v": "note"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "rich",
+    "id",
+    "agree",
+    "pk_abcdefghijklmnopqrst",
+    {
+     "t": "str",
+     "v": "pk_abcdefghijklmnopqrst"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "rich",
+    "title",
+    "agree",
+    "Meeting: Q4",
+    {
+     "t": "str",
+     "v": "Meeting: Q4"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "rich",
+    "tags",
+    "agree",
+    [
+     "alpha",
+     "beta"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "alpha"
+      },
+      {
+       "t": "str",
+       "v": "beta"
+      }
+     ]
+    },
+    [
+     "tags",
+     "tags"
+    ]
+   ],
+   [
+    "rich",
+    "price",
+    "agree",
+    {
+     "num": "12.5"
+    },
+    {
+     "t": "number",
+     "s": "12.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "rich",
+    "count",
+    "agree",
+    {
+     "num": "3"
+    },
+    {
+     "t": "number",
+     "s": "3"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "rich",
+    "flag",
+    "agree",
+    "yes",
+    {
+     "t": "str",
+     "v": "yes"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "rich",
+    "when",
+    "agree",
+    "2026-11-27",
+    {
+     "t": "str",
+     "v": "2026-11-27"
+    },
+    [
+     "date",
+     "date"
+    ]
+   ],
+   [
+    "rich",
+    "stamp",
+    "agree",
+    "2026-11-27T10:00:00Z",
+    {
+     "t": "str",
+     "v": "2026-11-27T10:00:00Z"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "rich",
+    "big",
+    "agree",
+    "12345678901234567890",
+    {
+     "t": "str",
+     "v": "12345678901234567890"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "rich",
+    "code",
+    "agree",
+    "0012",
+    {
+     "t": "str",
+     "v": "0012"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "rich",
+    "up",
+    "agree",
+    "[[Parent note]]",
+    {
+     "t": "str",
+     "v": "[[Parent note]]"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "rich",
+    "rel",
+    "agree",
+    [
+     "[[A]]",
+     "[[B]]"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "[[A]]"
+      },
+      {
+       "t": "str",
+       "v": "[[B]]"
+      }
+     ]
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "rich",
+    "empty",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "rich",
+    "quote",
+    "agree",
+    "single",
+    {
+     "t": "str",
+     "v": "single"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "rich",
+    "ratio",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "rich",
+    "neg",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "-0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "rich",
+    "hexed",
+    "agree",
+    {
+     "num": "31"
+    },
+    {
+     "t": "number",
+     "s": "31"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "rich",
+    "link md",
+    "agree",
+    "[x](x.md)",
+    {
+     "t": "str",
+     "v": "[x](x.md)"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "body-whitespace",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "body-none",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "body-crlf-mixed",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ]
+  ],
+  "1.15.1": [
+   [
+    "s000",
+    "v",
+    "agree",
+    "yes",
+    {
+     "t": "str",
+     "v": "yes"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s000",
+    "k000",
+    "agree",
+    "yes",
+    {
+     "t": "str",
+     "v": "yes"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s001",
+    "v",
+    "agree",
+    "no",
+    {
+     "t": "str",
+     "v": "no"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s001",
+    "k001",
+    "agree",
+    "no",
+    {
+     "t": "str",
+     "v": "no"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s002",
+    "v",
+    "agree",
+    "on",
+    {
+     "t": "str",
+     "v": "on"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s002",
+    "k002",
+    "agree",
+    "on",
+    {
+     "t": "str",
+     "v": "on"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s003",
+    "v",
+    "agree",
+    "off",
+    {
+     "t": "str",
+     "v": "off"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s003",
+    "k003",
+    "agree",
+    "off",
+    {
+     "t": "str",
+     "v": "off"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s004",
+    "v",
+    "agree",
+    "y",
+    {
+     "t": "str",
+     "v": "y"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s004",
+    "k004",
+    "agree",
+    "y",
+    {
+     "t": "str",
+     "v": "y"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s005",
+    "v",
+    "agree",
+    "n",
+    {
+     "t": "str",
+     "v": "n"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s005",
+    "k005",
+    "agree",
+    "n",
+    {
+     "t": "str",
+     "v": "n"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s006",
+    "v",
+    "agree",
+    "Yes",
+    {
+     "t": "str",
+     "v": "Yes"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s006",
+    "k006",
+    "agree",
+    "Yes",
+    {
+     "t": "str",
+     "v": "Yes"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s007",
+    "v",
+    "agree",
+    "NO",
+    {
+     "t": "str",
+     "v": "NO"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s007",
+    "k007",
+    "agree",
+    "NO",
+    {
+     "t": "str",
+     "v": "NO"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s008",
+    "v",
+    "agree",
+    true,
+    {
+     "t": "bool",
+     "v": true
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s008",
+    "k008",
+    "agree",
+    true,
+    {
+     "t": "bool",
+     "v": true
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s009",
+    "v",
+    "agree",
+    true,
+    {
+     "t": "bool",
+     "v": true
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s009",
+    "k009",
+    "agree",
+    true,
+    {
+     "t": "bool",
+     "v": true
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s010",
+    "v",
+    "agree",
+    true,
+    {
+     "t": "bool",
+     "v": true
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s010",
+    "k010",
+    "agree",
+    true,
+    {
+     "t": "bool",
+     "v": true
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s011",
+    "v",
+    "agree",
+    "tRUE",
+    {
+     "t": "str",
+     "v": "tRUE"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s011",
+    "k011",
+    "agree",
+    "tRUE",
+    {
+     "t": "str",
+     "v": "tRUE"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s012",
+    "v",
+    "agree",
+    false,
+    {
+     "t": "bool",
+     "v": false
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s012",
+    "k012",
+    "agree",
+    false,
+    {
+     "t": "bool",
+     "v": false
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s013",
+    "v",
+    "agree",
+    false,
+    {
+     "t": "bool",
+     "v": false
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s013",
+    "k013",
+    "agree",
+    false,
+    {
+     "t": "bool",
+     "v": false
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s014",
+    "v",
+    "agree",
+    false,
+    {
+     "t": "bool",
+     "v": false
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s014",
+    "k014",
+    "agree",
+    false,
+    {
+     "t": "bool",
+     "v": false
+    },
+    [
+     "checkbox",
+     "checkbox"
+    ]
+   ],
+   [
+    "s015",
+    "v",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s015",
+    "k015",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s016",
+    "v",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s016",
+    "k016",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s017",
+    "v",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s017",
+    "k017",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s018",
+    "v",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s018",
+    "k018",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s019",
+    "v",
+    "agree",
+    "nUll",
+    {
+     "t": "str",
+     "v": "nUll"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s019",
+    "k019",
+    "agree",
+    "nUll",
+    {
+     "t": "str",
+     "v": "nUll"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s020",
+    "v",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s020",
+    "k020",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s021",
+    "v",
+    "agree",
+    {
+     "num": "1000"
+    },
+    {
+     "t": "number",
+     "s": "1000"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s021",
+    "k021",
+    "agree",
+    {
+     "num": "1000"
+    },
+    {
+     "t": "number",
+     "s": "1000"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s022",
+    "v",
+    "agree",
+    {
+     "num": "1000"
+    },
+    {
+     "t": "number",
+     "s": "1000"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s022",
+    "k022",
+    "agree",
+    {
+     "num": "1000"
+    },
+    {
+     "t": "number",
+     "s": "1000"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s023",
+    "v",
+    "agree",
+    {
+     "num": "1000"
+    },
+    {
+     "t": "number",
+     "s": "1000"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s023",
+    "k023",
+    "agree",
+    {
+     "num": "1000"
+    },
+    {
+     "t": "number",
+     "s": "1000"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s024",
+    "v",
+    "agree",
+    {
+     "num": "1e-7"
+    },
+    {
+     "t": "number",
+     "s": "1e-7"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s024",
+    "k024",
+    "agree",
+    {
+     "num": "1e-7"
+    },
+    {
+     "t": "number",
+     "s": "1e-7"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s025",
+    "v",
+    "agree",
+    {
+     "num": "31"
+    },
+    {
+     "t": "number",
+     "s": "31"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s025",
+    "k025",
+    "agree",
+    {
+     "num": "31"
+    },
+    {
+     "t": "number",
+     "s": "31"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s026",
+    "v",
+    "agree",
+    "0X1F",
+    {
+     "t": "str",
+     "v": "0X1F"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s026",
+    "k026",
+    "agree",
+    "0X1F",
+    {
+     "t": "str",
+     "v": "0X1F"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s027",
+    "v",
+    "agree",
+    {
+     "num": "15"
+    },
+    {
+     "t": "number",
+     "s": "15"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s027",
+    "k027",
+    "agree",
+    {
+     "num": "15"
+    },
+    {
+     "t": "number",
+     "s": "15"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s028",
+    "v",
+    "agree",
+    "0O17",
+    {
+     "t": "str",
+     "v": "0O17"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s028",
+    "k028",
+    "agree",
+    "0O17",
+    {
+     "t": "str",
+     "v": "0O17"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s029",
+    "v",
+    "agree",
+    {
+     "num": "17"
+    },
+    {
+     "t": "number",
+     "s": "17"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s029",
+    "k029",
+    "agree",
+    {
+     "num": "17"
+    },
+    {
+     "t": "number",
+     "s": "17"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s030",
+    "v",
+    "agree",
+    "0b101",
+    {
+     "t": "str",
+     "v": "0b101"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s030",
+    "k030",
+    "agree",
+    "0b101",
+    {
+     "t": "str",
+     "v": "0b101"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s031",
+    "v",
+    "agree",
+    "1_000",
+    {
+     "t": "str",
+     "v": "1_000"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s031",
+    "k031",
+    "agree",
+    "1_000",
+    {
+     "t": "str",
+     "v": "1_000"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s032",
+    "v",
+    "agree",
+    {
+     "num": "0.5"
+    },
+    {
+     "t": "number",
+     "s": "0.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s032",
+    "k032",
+    "agree",
+    {
+     "num": "0.5"
+    },
+    {
+     "t": "number",
+     "s": "0.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s033",
+    "v",
+    "agree",
+    {
+     "num": "-0.5"
+    },
+    {
+     "t": "number",
+     "s": "-0.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s033",
+    "k033",
+    "agree",
+    {
+     "num": "-0.5"
+    },
+    {
+     "t": "number",
+     "s": "-0.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s034",
+    "v",
+    "agree",
+    {
+     "num": "0.5"
+    },
+    {
+     "t": "number",
+     "s": "0.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s034",
+    "k034",
+    "agree",
+    {
+     "num": "0.5"
+    },
+    {
+     "t": "number",
+     "s": "0.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s035",
+    "v",
+    "agree",
+    {
+     "num": "5"
+    },
+    {
+     "t": "number",
+     "s": "5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s035",
+    "k035",
+    "agree",
+    {
+     "num": "5"
+    },
+    {
+     "t": "number",
+     "s": "5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s036",
+    "v",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "-0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s036",
+    "k036",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "-0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s037",
+    "v",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s037",
+    "k037",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s038",
+    "v",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "-0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s038",
+    "k038",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "-0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s039",
+    "v",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s039",
+    "k039",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s040",
+    "v",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s040",
+    "k040",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s041",
+    "v",
+    "agree",
+    {
+     "num": "12.5"
+    },
+    {
+     "t": "number",
+     "s": "12.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s041",
+    "k041",
+    "agree",
+    {
+     "num": "12.5"
+    },
+    {
+     "t": "number",
+     "s": "12.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s042",
+    "v",
+    "agree",
+    {
+     "num": "1.1"
+    },
+    {
+     "t": "number",
+     "s": "1.1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s042",
+    "k042",
+    "agree",
+    {
+     "num": "1.1"
+    },
+    {
+     "t": "number",
+     "s": "1.1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s043",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s043",
+    "k043",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s044",
+    "v",
+    "agree",
+    {
+     "num": "12.5"
+    },
+    {
+     "t": "number",
+     "s": "12.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s044",
+    "k044",
+    "agree",
+    {
+     "num": "12.5"
+    },
+    {
+     "t": "number",
+     "s": "12.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s045",
+    "v",
+    "agree",
+    {
+     "num": "-12"
+    },
+    {
+     "t": "number",
+     "s": "-12"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s045",
+    "k045",
+    "agree",
+    {
+     "num": "-12"
+    },
+    {
+     "t": "number",
+     "s": "-12"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s046",
+    "v",
+    "agree",
+    {
+     "num": "9007199254740992"
+    },
+    {
+     "t": "number",
+     "s": "9007199254740992"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s046",
+    "k046",
+    "agree",
+    {
+     "num": "9007199254740992"
+    },
+    {
+     "t": "number",
+     "s": "9007199254740992"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s047",
+    "v",
+    "agree",
+    {
+     "num": "9007199254740993"
+    },
+    {
+     "t": "number",
+     "s": "9007199254740992"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s047",
+    "k047",
+    "agree",
+    {
+     "num": "9007199254740993"
+    },
+    {
+     "t": "number",
+     "s": "9007199254740992"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s048",
+    "v",
+    "agree",
+    {
+     "num": "12345678901234567890"
+    },
+    {
+     "t": "number",
+     "s": "12345678901234567000"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s048",
+    "k048",
+    "agree",
+    {
+     "num": "12345678901234567890"
+    },
+    {
+     "t": "number",
+     "s": "12345678901234567000"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s049",
+    "v",
+    "agree",
+    {
+     "num": "123456789012345"
+    },
+    {
+     "t": "number",
+     "s": "123456789012345"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s049",
+    "k049",
+    "agree",
+    {
+     "num": "123456789012345"
+    },
+    {
+     "t": "number",
+     "s": "123456789012345"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s050",
+    "v",
+    "agree",
+    {
+     "num": "1234567890123456"
+    },
+    {
+     "t": "number",
+     "s": "1234567890123456"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s050",
+    "k050",
+    "agree",
+    {
+     "num": "1234567890123456"
+    },
+    {
+     "t": "number",
+     "s": "1234567890123456"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s051",
+    "v",
+    "agree",
+    {
+     "num": "1.0000000000000001"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s051",
+    "k051",
+    "agree",
+    {
+     "num": "1.0000000000000001"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s052",
+    "v",
+    "agree",
+    {
+     "num": "0.1"
+    },
+    {
+     "t": "number",
+     "s": "0.1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s052",
+    "k052",
+    "agree",
+    {
+     "num": "0.1"
+    },
+    {
+     "t": "number",
+     "s": "0.1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s053",
+    "v",
+    "agree",
+    {
+     "num": "0.30000000000000004"
+    },
+    {
+     "t": "number",
+     "s": "0.30000000000000004"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s053",
+    "k053",
+    "agree",
+    {
+     "num": "0.30000000000000004"
+    },
+    {
+     "t": "number",
+     "s": "0.30000000000000004"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s054",
+    "v",
+    "agree",
+    {
+     "num": "1e+400"
+    },
+    {
+     "t": "number",
+     "s": "Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s054",
+    "k054",
+    "agree",
+    {
+     "num": "1e+400"
+    },
+    {
+     "t": "number",
+     "s": "Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s055",
+    "v",
+    "agree",
+    {
+     "num": "-1e+400"
+    },
+    {
+     "t": "number",
+     "s": "-Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s055",
+    "k055",
+    "agree",
+    {
+     "num": "-1e+400"
+    },
+    {
+     "t": "number",
+     "s": "-Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s056",
+    "v",
+    "agree",
+    {
+     "num": "1e-400"
+    },
+    {
+     "t": "number",
+     "s": "0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s056",
+    "k056",
+    "agree",
+    {
+     "num": "1e-400"
+    },
+    {
+     "t": "number",
+     "s": "0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s057",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s057",
+    "k057",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s058",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "-Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s058",
+    "k058",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "-Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s059",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s059",
+    "k059",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s060",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s060",
+    "k060",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "Infinity"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s061",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "NaN"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s061",
+    "k061",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "NaN"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s062",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "NaN"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s062",
+    "k062",
+    "unsupported",
+    {
+     "unsupported": "inf-nan"
+    },
+    {
+     "t": "number",
+     "s": "NaN"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s063",
+    "v",
+    "agree",
+    "2026-11-29",
+    {
+     "t": "str",
+     "v": "2026-11-29"
+    },
+    [
+     "date",
+     "date"
+    ]
+   ],
+   [
+    "s063",
+    "k063",
+    "agree",
+    "2026-11-29",
+    {
+     "t": "str",
+     "v": "2026-11-29"
+    },
+    [
+     "date",
+     "date"
+    ]
+   ],
+   [
+    "s064",
+    "v",
+    "agree",
+    "2026-11-29T10:00:00Z",
+    {
+     "t": "str",
+     "v": "2026-11-29T10:00:00Z"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s064",
+    "k064",
+    "agree",
+    "2026-11-29T10:00:00Z",
+    {
+     "t": "str",
+     "v": "2026-11-29T10:00:00Z"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s065",
+    "v",
+    "agree",
+    "2026-11-29 10:00",
+    {
+     "t": "str",
+     "v": "2026-11-29 10:00"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s065",
+    "k065",
+    "agree",
+    "2026-11-29 10:00",
+    {
+     "t": "str",
+     "v": "2026-11-29 10:00"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s066",
+    "v",
+    "agree",
+    "2026-11-29T10:00:00+01:00",
+    {
+     "t": "str",
+     "v": "2026-11-29T10:00:00+01:00"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s066",
+    "k066",
+    "agree",
+    "2026-11-29T10:00:00+01:00",
+    {
+     "t": "str",
+     "v": "2026-11-29T10:00:00+01:00"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s067",
+    "v",
+    "agree",
+    "10:30",
+    {
+     "t": "str",
+     "v": "10:30"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s067",
+    "k067",
+    "agree",
+    "10:30",
+    {
+     "t": "str",
+     "v": "10:30"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s068",
+    "v",
+    "agree",
+    "1:20:30",
+    {
+     "t": "str",
+     "v": "1:20:30"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s068",
+    "k068",
+    "agree",
+    "1:20:30",
+    {
+     "t": "str",
+     "v": "1:20:30"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s069",
+    "v",
+    "agree",
+    "190:20:30",
+    {
+     "t": "str",
+     "v": "190:20:30"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s069",
+    "k069",
+    "agree",
+    "190:20:30",
+    {
+     "t": "str",
+     "v": "190:20:30"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s070",
+    "v",
+    "agree",
+    "[[link]]",
+    {
+     "t": "str",
+     "v": "[[link]]"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s070",
+    "k070",
+    "agree",
+    "[[link]]",
+    {
+     "t": "str",
+     "v": "[[link]]"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s071",
+    "v",
+    "agree",
+    "[[link]]",
+    {
+     "t": "str",
+     "v": "[[link]]"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s071",
+    "k071",
+    "agree",
+    "[[link]]",
+    {
+     "t": "str",
+     "v": "[[link]]"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s072",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "nested"
+    },
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "link"
+        }
+       ]
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s072",
+    "k072",
+    "unsupported",
+    {
+     "unsupported": "nested"
+    },
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "link"
+        }
+       ]
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s073",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "text-after-value"
+     ]
+    ]
+   ],
+   [
+    "s074",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "nested"
+    },
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "a|b"
+        }
+       ]
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s074",
+    "k074",
+    "unsupported",
+    {
+     "unsupported": "nested"
+    },
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "a|b"
+        }
+       ]
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s075",
+    "v",
+    "agree",
+    "[[a|b]]",
+    {
+     "t": "str",
+     "v": "[[a|b]]"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s075",
+    "k075",
+    "agree",
+    "[[a|b]]",
+    {
+     "t": "str",
+     "v": "[[a|b]]"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s076",
+    "v",
+    "agree",
+    [
+     "a",
+     "b"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "str",
+       "v": "b"
+      }
+     ]
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "s076",
+    "k076",
+    "agree",
+    [
+     "a",
+     "b"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "str",
+       "v": "b"
+      }
+     ]
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "s077",
+    "v",
+    "agree",
+    [
+     "a",
+     "b c",
+     {
+      "num": "1"
+     },
+     true,
+     null
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "str",
+       "v": "b c"
+      },
+      {
+       "t": "number",
+       "s": "1"
+      },
+      {
+       "t": "bool",
+       "v": true
+      },
+      {
+       "t": "null"
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s077",
+    "k077",
+    "agree",
+    [
+     "a",
+     "b c",
+     {
+      "num": "1"
+     },
+     true,
+     null
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "str",
+       "v": "b c"
+      },
+      {
+       "t": "number",
+       "s": "1"
+      },
+      {
+       "t": "bool",
+       "v": true
+      },
+      {
+       "t": "null"
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s078",
+    "v",
+    "agree",
+    [],
+    {
+     "t": "list",
+     "v": []
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "s078",
+    "k078",
+    "agree",
+    [],
+    {
+     "t": "list",
+     "v": []
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "s079",
+    "v",
+    "agree",
+    [],
+    {
+     "t": "list",
+     "v": []
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "s079",
+    "k079",
+    "agree",
+    [],
+    {
+     "t": "list",
+     "v": []
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "s080",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "nested"
+    },
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "b"
+        }
+       ]
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s080",
+    "k080",
+    "unsupported",
+    {
+     "unsupported": "nested"
+    },
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "b"
+        }
+       ]
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s081",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "nested"
+    },
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "map",
+       "v": {
+        "b": {
+         "t": "number",
+         "s": "1"
+        }
+       }
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s081",
+    "k081",
+    "unsupported",
+    {
+     "unsupported": "nested"
+    },
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "map",
+       "v": {
+        "b": {
+         "t": "number",
+         "s": "1"
+        }
+       }
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s082",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "map"
+    },
+    {
+     "t": "map",
+     "v": {
+      "a": {
+       "t": "number",
+       "s": "1"
+      }
+     }
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s082",
+    "k082",
+    "unsupported",
+    {
+     "unsupported": "map"
+    },
+    {
+     "t": "map",
+     "v": {
+      "a": {
+       "t": "number",
+       "s": "1"
+      }
+     }
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s083",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "map"
+    },
+    {
+     "t": "map",
+     "v": {}
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s083",
+    "k083",
+    "unsupported",
+    {
+     "unsupported": "map"
+    },
+    {
+     "t": "map",
+     "v": {}
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "s084",
+    "v",
+    "agree",
+    "",
+    {
+     "t": "str",
+     "v": ""
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s084",
+    "k084",
+    "agree",
+    "",
+    {
+     "t": "str",
+     "v": ""
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s085",
+    "v",
+    "agree",
+    "",
+    {
+     "t": "str",
+     "v": ""
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s085",
+    "k085",
+    "agree",
+    "",
+    {
+     "t": "str",
+     "v": ""
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s086",
+    "v",
+    "agree",
+    "a\tbé\n",
+    {
+     "t": "str",
+     "v": "a\tbé\n"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s086",
+    "k086",
+    "agree",
+    "a\tbé\n",
+    {
+     "t": "str",
+     "v": "a\tbé\n"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s087",
+    "v",
+    "agree",
+    "it's",
+    {
+     "t": "str",
+     "v": "it's"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s087",
+    "k087",
+    "agree",
+    "it's",
+    {
+     "t": "str",
+     "v": "it's"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s088",
+    "v",
+    "agree",
+    "say \"hi\"",
+    {
+     "t": "str",
+     "v": "say \"hi\""
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s088",
+    "k088",
+    "agree",
+    "say \"hi\"",
+    {
+     "t": "str",
+     "v": "say \"hi\""
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s089",
+    "v",
+    "agree",
+    "a\\nb",
+    {
+     "t": "str",
+     "v": "a\\nb"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s089",
+    "k089",
+    "agree",
+    "a\\nb",
+    {
+     "t": "str",
+     "v": "a\\nb"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s090",
+    "v",
+    "agree",
+    "🎉",
+    {
+     "t": "str",
+     "v": "🎉"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s090",
+    "k090",
+    "agree",
+    "🎉",
+    {
+     "t": "str",
+     "v": "🎉"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s091",
+    "v",
+    "agree",
+    "A",
+    {
+     "t": "str",
+     "v": "A"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s091",
+    "k091",
+    "agree",
+    "A",
+    {
+     "t": "str",
+     "v": "A"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s092",
+    "v",
+    "agree",
+    "a",
+    {
+     "t": "str",
+     "v": "a"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s092",
+    "k092",
+    "agree",
+    "a",
+    {
+     "t": "str",
+     "v": "a"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s093",
+    "v",
+    "agree",
+    "a#b",
+    {
+     "t": "str",
+     "v": "a#b"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s093",
+    "k093",
+    "agree",
+    "a#b",
+    {
+     "t": "str",
+     "v": "a#b"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s094",
+    "v",
+    "agree",
+    "a",
+    {
+     "t": "str",
+     "v": "a"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s094",
+    "k094",
+    "agree",
+    "a",
+    {
+     "t": "str",
+     "v": "a"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s095",
+    "v",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s095",
+    "k095",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s096",
+    "v",
+    "agree",
+    "#tag",
+    {
+     "t": "str",
+     "v": "#tag"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s096",
+    "k096",
+    "agree",
+    "#tag",
+    {
+     "t": "str",
+     "v": "#tag"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s097",
+    "v",
+    "agree",
+    "a:b",
+    {
+     "t": "str",
+     "v": "a:b"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s097",
+    "k097",
+    "agree",
+    "a:b",
+    {
+     "t": "str",
+     "v": "a:b"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s098",
+    "v",
+    "agree",
+    "https://example.com/x?y=1#z",
+    {
+     "t": "str",
+     "v": "https://example.com/x?y=1#z"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s098",
+    "k098",
+    "agree",
+    "https://example.com/x?y=1#z",
+    {
+     "t": "str",
+     "v": "https://example.com/x?y=1#z"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s099",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "colon-in-plain"
+     ]
+    ]
+   ],
+   [
+    "s100",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "anchor"
+    },
+    {
+     "t": "str",
+     "v": "value"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s100",
+    "k100",
+    "unsupported",
+    {
+     "unsupported": "anchor"
+    },
+    {
+     "t": "str",
+     "v": "value"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s101",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "undefined-alias"
+     ]
+    ]
+   ],
+   [
+    "s102",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "tag"
+    },
+    {
+     "t": "str",
+     "v": "123"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s102",
+    "k102",
+    "unsupported",
+    {
+     "unsupported": "tag"
+    },
+    {
+     "t": "str",
+     "v": "123"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s103",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "tag"
+    },
+    {
+     "t": "number",
+     "s": "3"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s103",
+    "k103",
+    "unsupported",
+    {
+     "unsupported": "tag"
+    },
+    {
+     "t": "number",
+     "s": "3"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s104",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "tag"
+    },
+    {
+     "t": "str",
+     "v": "x"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s104",
+    "k104",
+    "unsupported",
+    {
+     "unsupported": "tag"
+    },
+    {
+     "t": "str",
+     "v": "x"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s105",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "reserved-indicator"
+     ]
+    ]
+   ],
+   [
+    "s106",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "reserved-indicator"
+     ]
+    ]
+   ],
+   [
+    "s107",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "reserved-indicator"
+     ]
+    ]
+   ],
+   [
+    "s108",
+    "v",
+    "agree",
+    "=",
+    {
+     "t": "str",
+     "v": "="
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s108",
+    "k108",
+    "agree",
+    "=",
+    {
+     "t": "str",
+     "v": "="
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s109",
+    "v",
+    "agree",
+    "<<",
+    {
+     "t": "str",
+     "v": "<<"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s109",
+    "k109",
+    "agree",
+    "<<",
+    {
+     "t": "str",
+     "v": "<<"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s110",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "reserved-indicator"
+     ]
+    ]
+   ],
+   [
+    "s111",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "reserved-indicator"
+     ]
+    ]
+   ],
+   [
+    "s112",
+    "v",
+    "agree",
+    "-x",
+    {
+     "t": "str",
+     "v": "-x"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s112",
+    "k112",
+    "agree",
+    "-x",
+    {
+     "t": "str",
+     "v": "-x"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s113",
+    "v",
+    "agree",
+    ":x",
+    {
+     "t": "str",
+     "v": ":x"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s113",
+    "k113",
+    "agree",
+    ":x",
+    {
+     "t": "str",
+     "v": ":x"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s114",
+    "v",
+    "agree",
+    "?x",
+    {
+     "t": "str",
+     "v": "?x"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s114",
+    "k114",
+    "agree",
+    "?x",
+    {
+     "t": "str",
+     "v": "?x"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s115",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "flow-indicator"
+     ]
+    ]
+   ],
+   [
+    "s116",
+    "v",
+    "agree",
+    "a, b",
+    {
+     "t": "str",
+     "v": "a, b"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s116",
+    "k116",
+    "agree",
+    "a, b",
+    {
+     "t": "str",
+     "v": "a, b"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s117",
+    "v",
+    "agree",
+    "0012",
+    {
+     "t": "str",
+     "v": "0012"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s117",
+    "k117",
+    "agree",
+    "0012",
+    {
+     "t": "str",
+     "v": "0012"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s118",
+    "v",
+    "agree",
+    {
+     "num": "12"
+    },
+    {
+     "t": "number",
+     "s": "12"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s118",
+    "k118",
+    "agree",
+    {
+     "num": "12"
+    },
+    {
+     "t": "number",
+     "s": "12"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "s119",
+    "v",
+    "agree",
+    "Ünïcödé",
+    {
+     "t": "str",
+     "v": "Ünïcödé"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s119",
+    "k119",
+    "agree",
+    "Ünïcödé",
+    {
+     "t": "str",
+     "v": "Ünïcödé"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s120",
+    "v",
+    "agree",
+    "名前",
+    {
+     "t": "str",
+     "v": "名前"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s120",
+    "k120",
+    "agree",
+    "名前",
+    {
+     "t": "str",
+     "v": "名前"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s121",
+    "v",
+    "agree",
+    "🎉",
+    {
+     "t": "str",
+     "v": "🎉"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s121",
+    "k121",
+    "agree",
+    "🎉",
+    {
+     "t": "str",
+     "v": "🎉"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s122",
+    "v",
+    "agree",
+    "a  b",
+    {
+     "t": "str",
+     "v": "a  b"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s122",
+    "k122",
+    "agree",
+    "a  b",
+    {
+     "t": "str",
+     "v": "a  b"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s123",
+    "v",
+    "agree",
+    "trailing",
+    {
+     "t": "str",
+     "v": "trailing"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s123",
+    "k123",
+    "agree",
+    "trailing",
+    {
+     "t": "str",
+     "v": "trailing"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s124",
+    "v",
+    "agree",
+    "tabbed",
+    {
+     "t": "str",
+     "v": "tabbed"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s124",
+    "k124",
+    "agree",
+    "tabbed",
+    {
+     "t": "str",
+     "v": "tabbed"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s125",
+    "v",
+    "agree",
+    "x\ty",
+    {
+     "t": "str",
+     "v": "x\ty"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s125",
+    "k125",
+    "agree",
+    "x\ty",
+    {
+     "t": "str",
+     "v": "x\ty"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s126",
+    "v",
+    "agree",
+    "",
+    {
+     "t": "str",
+     "v": ""
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s126",
+    "k126",
+    "agree",
+    "",
+    {
+     "t": "str",
+     "v": ""
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s127",
+    "v",
+    "agree",
+    "",
+    {
+     "t": "str",
+     "v": ""
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s127",
+    "k127",
+    "agree",
+    "",
+    {
+     "t": "str",
+     "v": ""
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s128",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "unclosed-quote"
+     ]
+    ]
+   ],
+   [
+    "s129",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "unclosed-flow"
+     ]
+    ]
+   ],
+   [
+    "s130",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "unclosed-quote"
+     ]
+    ]
+   ],
+   [
+    "s131",
+    "v",
+    "agree",
+    "a]",
+    {
+     "t": "str",
+     "v": "a]"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s131",
+    "k131",
+    "agree",
+    "a]",
+    {
+     "t": "str",
+     "v": "a]"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s132",
+    "v",
+    "agree",
+    "a}",
+    {
+     "t": "str",
+     "v": "a}"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s132",
+    "k132",
+    "agree",
+    "a}",
+    {
+     "t": "str",
+     "v": "a}"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "s133",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "unclosed-flow"
+     ]
+    ]
+   ],
+   [
+    "block-list-indented",
+    "v",
+    "agree",
+    [
+     "a",
+     "b"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "str",
+       "v": "b"
+      }
+     ]
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "block-list-flush",
+    "v",
+    "agree",
+    [
+     "a",
+     "b"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "str",
+       "v": "b"
+      }
+     ]
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "block-list-mixed-types",
+    "v",
+    "agree",
+    [
+     {
+      "num": "1"
+     },
+     true,
+     null,
+     "[[x]]",
+     "2026-11-29"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "number",
+       "s": "1"
+      },
+      {
+       "t": "bool",
+       "v": true
+      },
+      {
+       "t": "null"
+      },
+      {
+       "t": "str",
+       "v": "[[x]]"
+      },
+      {
+       "t": "str",
+       "v": "2026-11-29"
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "block-list-nested",
+    "v",
+    "unsupported",
+    [
+     "a",
+     {
+      "unsupported": "nested"
+     }
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "b"
+        },
+        {
+         "t": "str",
+         "v": "c"
+        }
+       ]
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "block-list-of-maps",
+    "v",
+    "unsupported",
+    [
+     {
+      "unsupported": "nested"
+     }
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "map",
+       "v": {
+        "a": {
+         "t": "number",
+         "s": "1"
+        },
+        "b": {
+         "t": "number",
+         "s": "2"
+        }
+       }
+      }
+     ]
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "block-list-comment",
+    "v",
+    "agree",
+    [
+     "a",
+     "b"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "str",
+       "v": "b"
+      }
+     ]
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "literal",
+    "v",
+    "agree",
+    "line one\nline two\n",
+    {
+     "t": "str",
+     "v": "line one\nline two\n"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "literal-strip",
+    "v",
+    "agree",
+    "line one\nline two",
+    {
+     "t": "str",
+     "v": "line one\nline two"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "literal-keep",
+    "v",
+    "agree",
+    "line one\n",
+    {
+     "t": "str",
+     "v": "line one\n"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "folded",
+    "v",
+    "agree",
+    "a b\nc\n",
+    {
+     "t": "str",
+     "v": "a b\nc\n"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "folded-more-indented",
+    "v",
+    "agree",
+    "a\n  b\nc\n",
+    {
+     "t": "str",
+     "v": "a\n  b\nc\n"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "plain-multiline",
+    "v",
+    "agree",
+    "first second",
+    {
+     "t": "str",
+     "v": "first second"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "dq-multiline",
+    "v",
+    "agree",
+    "first second",
+    {
+     "t": "str",
+     "v": "first second"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "comments",
+    "v",
+    "agree",
+    "a",
+    {
+     "t": "str",
+     "v": "a"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "comments",
+    "w",
+    "agree",
+    "b",
+    {
+     "t": "str",
+     "v": "b"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "key-spaces",
+    "date created",
+    "agree",
+    "2026-11-29",
+    {
+     "t": "str",
+     "v": "2026-11-29"
+    },
+    [
+     "date",
+     "date"
+    ]
+   ],
+   [
+    "key-spaces",
+    "my key",
+    "agree",
+    "x",
+    {
+     "t": "str",
+     "v": "x"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "key-quoted",
+    "quoted key",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "key-quoted",
+    "single key",
+    "agree",
+    {
+     "num": "2"
+    },
+    {
+     "t": "number",
+     "s": "2"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "key-quoted",
+    "a: b",
+    "agree",
+    {
+     "num": "3"
+    },
+    {
+     "t": "number",
+     "s": "3"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "key-numeric",
+    "1",
+    "agree",
+    "one",
+    {
+     "t": "str",
+     "v": "one"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "key-numeric",
+    "true",
+    "agree",
+    "t",
+    {
+     "t": "str",
+     "v": "t"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "key-numeric",
+    "",
+    "agree",
+    "n",
+    {
+     "t": "str",
+     "v": "n"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "key-unicode",
+    "név",
+    "agree",
+    "Tamás",
+    {
+     "t": "str",
+     "v": "Tamás"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "key-unicode",
+    "名前",
+    "agree",
+    "値",
+    {
+     "t": "str",
+     "v": "値"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "nested-map",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "map"
+    },
+    {
+     "t": "map",
+     "v": {
+      "a": {
+       "t": "number",
+       "s": "1"
+      },
+      "b": {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "x"
+        }
+       ]
+      }
+     }
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "nested-map",
+    "w",
+    "agree",
+    {
+     "num": "2"
+    },
+    {
+     "t": "number",
+     "s": "2"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "anchor-alias",
+    "base",
+    "unsupported",
+    {
+     "unsupported": "anchor"
+    },
+    {
+     "t": "str",
+     "v": "hello"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "anchor-alias",
+    "copy",
+    "unsupported",
+    {
+     "unsupported": "alias"
+    },
+    {
+     "t": "str",
+     "v": "hello"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "anchor-map",
+    "base",
+    "unsupported",
+    {
+     "unsupported": "anchor"
+    },
+    {
+     "t": "map",
+     "v": {
+      "a": {
+       "t": "number",
+       "s": "1"
+      }
+     }
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "anchor-map",
+    "copy",
+    "unsupported",
+    {
+     "unsupported": "alias"
+    },
+    {
+     "t": "map",
+     "v": {
+      "a": {
+       "t": "number",
+       "s": "1"
+      }
+     }
+    },
+    [
+     "unknown",
+     "unknown"
+    ]
+   ],
+   [
+    "tag-str",
+    "v",
+    "unsupported",
+    {
+     "unsupported": "tag"
+    },
+    {
+     "t": "str",
+     "v": "123"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "tag-str",
+    "w",
+    "unsupported",
+    {
+     "unsupported": "tag"
+    },
+    {
+     "t": "number",
+     "s": "7"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "duplicate-key",
+    "absent",
+    true,
+    [
+     [
+      "duplicate-key",
+      "v"
+     ]
+    ]
+   ],
+   [
+    "duplicate-key-case",
+    "Title",
+    "agree",
+    "a",
+    {
+     "t": "str",
+     "v": "a"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "duplicate-key-case",
+    "title",
+    "agree",
+    "b",
+    {
+     "t": "str",
+     "v": "b"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "bom",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "crlf",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "crlf",
+    "w",
+    "agree",
+    [
+     "a",
+     "b"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "str",
+       "v": "b"
+      }
+     ]
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "lone-cr",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "tab-after-colon",
+    "v",
+    "agree",
+    "x",
+    {
+     "t": "str",
+     "v": "x"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "tab-indent",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "tab-indent"
+     ]
+    ]
+   ],
+   [
+    "tab-in-value",
+    "v",
+    "agree",
+    "a\tb",
+    {
+     "t": "str",
+     "v": "a\tb"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "empty-header",
+    "absent",
+    true,
+    []
+   ],
+   [
+    "blank-header",
+    "absent",
+    true,
+    []
+   ],
+   [
+    "only-comment",
+    "absent",
+    true,
+    []
+   ],
+   [
+    "no-close",
+    "absent",
+    true,
+    []
+   ],
+   [
+    "close-at-eof",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "close-trailing-space",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "open-trailing-space",
+    "absent",
+    true,
+    []
+   ],
+   [
+    "dots-end",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "doc-marker-inside",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "leading-blank-line",
+    "absent",
+    true,
+    []
+   ],
+   [
+    "list-top-level",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "not-a-key-line"
+     ]
+    ]
+   ],
+   [
+    "scalar-top-level",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "not-a-key-line"
+     ]
+    ]
+   ],
+   [
+    "directive",
+    "absent",
+    true,
+    [
+     [
+      "invalid-header",
+      "document-marker"
+     ]
+    ]
+   ],
+   [
+    "long-string",
+    "v",
+    "agree",
+    "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end",
+    {
+     "t": "str",
+     "v": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "tags-flow",
+    "tags",
+    "agree",
+    [
+     "alpha",
+     "beta/gamma",
+     "#hash"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "alpha"
+      },
+      {
+       "t": "str",
+       "v": "beta/gamma"
+      },
+      {
+       "t": "str",
+       "v": "#hash"
+      }
+     ]
+    },
+    [
+     "tags",
+     "tags"
+    ]
+   ],
+   [
+    "tags-flow",
+    "aliases",
+    "agree",
+    [
+     "One",
+     "Two Words"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "One"
+      },
+      {
+       "t": "str",
+       "v": "Two Words"
+      }
+     ]
+    },
+    [
+     "aliases",
+     "aliases"
+    ]
+   ],
+   [
+    "tags-flow",
+    "cssclasses",
+    "agree",
+    "wide",
+    {
+     "t": "str",
+     "v": "wide"
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "tags-string",
+    "tags",
+    "agree",
+    "alpha, beta",
+    {
+     "t": "str",
+     "v": "alpha, beta"
+    },
+    [
+     "tags",
+     "tags"
+    ]
+   ],
+   [
+    "rich",
+    "type",
+    "agree",
+    "note",
+    {
+     "t": "str",
+     "v": "note"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "rich",
+    "id",
+    "agree",
+    "pk_abcdefghijklmnopqrst",
+    {
+     "t": "str",
+     "v": "pk_abcdefghijklmnopqrst"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "rich",
+    "title",
+    "agree",
+    "Meeting: Q4",
+    {
+     "t": "str",
+     "v": "Meeting: Q4"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "rich",
+    "tags",
+    "agree",
+    [
+     "alpha",
+     "beta"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "alpha"
+      },
+      {
+       "t": "str",
+       "v": "beta"
+      }
+     ]
+    },
+    [
+     "tags",
+     "tags"
+    ]
+   ],
+   [
+    "rich",
+    "price",
+    "agree",
+    {
+     "num": "12.5"
+    },
+    {
+     "t": "number",
+     "s": "12.5"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "rich",
+    "count",
+    "agree",
+    {
+     "num": "3"
+    },
+    {
+     "t": "number",
+     "s": "3"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "rich",
+    "flag",
+    "agree",
+    "yes",
+    {
+     "t": "str",
+     "v": "yes"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "rich",
+    "when",
+    "agree",
+    "2026-11-27",
+    {
+     "t": "str",
+     "v": "2026-11-27"
+    },
+    [
+     "date",
+     "date"
+    ]
+   ],
+   [
+    "rich",
+    "stamp",
+    "agree",
+    "2026-11-27T10:00:00Z",
+    {
+     "t": "str",
+     "v": "2026-11-27T10:00:00Z"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "rich",
+    "big",
+    "agree",
+    "12345678901234567890",
+    {
+     "t": "str",
+     "v": "12345678901234567890"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "rich",
+    "code",
+    "agree",
+    "0012",
+    {
+     "t": "str",
+     "v": "0012"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "rich",
+    "up",
+    "agree",
+    "[[Parent note]]",
+    {
+     "t": "str",
+     "v": "[[Parent note]]"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "rich",
+    "rel",
+    "agree",
+    [
+     "[[A]]",
+     "[[B]]"
+    ],
+    {
+     "t": "list",
+     "v": [
+      {
+       "t": "str",
+       "v": "[[A]]"
+      },
+      {
+       "t": "str",
+       "v": "[[B]]"
+      }
+     ]
+    },
+    [
+     "multitext",
+     "multitext"
+    ]
+   ],
+   [
+    "rich",
+    "empty",
+    "agree",
+    null,
+    {
+     "t": "null"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "rich",
+    "quote",
+    "agree",
+    "single",
+    {
+     "t": "str",
+     "v": "single"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "rich",
+    "ratio",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "rich",
+    "neg",
+    "agree",
+    {
+     "num": "0"
+    },
+    {
+     "t": "number",
+     "s": "-0"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "rich",
+    "hexed",
+    "agree",
+    {
+     "num": "31"
+    },
+    {
+     "t": "number",
+     "s": "31"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "rich",
+    "link md",
+    "agree",
+    "[x](x.md)",
+    {
+     "t": "str",
+     "v": "[x](x.md)"
+    },
+    [
+     "text",
+     "text"
+    ]
+   ],
+   [
+    "body-whitespace",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "body-none",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ],
+   [
+    "body-crlf-mixed",
+    "v",
+    "agree",
+    {
+     "num": "1"
+    },
+    {
+     "t": "number",
+     "s": "1"
+    },
+    [
+     "number",
+     "number"
+    ]
+   ]
+  ]
+ },
+ "round_notes": {
+  "1.14.4": [
+   [
+    "rt-noop",
+    "s047",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "9007199254740993"
+      },
+      {
+       "num": "9007199254740992"
+      }
+     ],
+     [
+      "k047",
+      {
+       "num": "9007199254740993"
+      },
+      {
+       "num": "9007199254740992"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s047",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "9007199254740993"
+      },
+      {
+       "num": "9007199254740992"
+      }
+     ],
+     [
+      "k047",
+      {
+       "num": "9007199254740993"
+      },
+      {
+       "num": "9007199254740992"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s048",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "12345678901234567890"
+      },
+      {
+       "num": "12345678901234567000"
+      }
+     ],
+     [
+      "k048",
+      {
+       "num": "12345678901234567890"
+      },
+      {
+       "num": "12345678901234567000"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s048",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "12345678901234567890"
+      },
+      {
+       "num": "12345678901234567000"
+      }
+     ],
+     [
+      "k048",
+      {
+       "num": "12345678901234567890"
+      },
+      {
+       "num": "12345678901234567000"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s051",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "1.0000000000000001"
+      },
+      {
+       "num": "1"
+      }
+     ],
+     [
+      "k051",
+      {
+       "num": "1.0000000000000001"
+      },
+      {
+       "num": "1"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s051",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "1.0000000000000001"
+      },
+      {
+       "num": "1"
+      }
+     ],
+     [
+      "k051",
+      {
+       "num": "1.0000000000000001"
+      },
+      {
+       "num": "1"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s054",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "1e+400"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ],
+     [
+      "k054",
+      {
+       "num": "1e+400"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s054",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "1e+400"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ],
+     [
+      "k054",
+      {
+       "num": "1e+400"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s055",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "-1e+400"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ],
+     [
+      "k055",
+      {
+       "num": "-1e+400"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s055",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "-1e+400"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ],
+     [
+      "k055",
+      {
+       "num": "-1e+400"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s056",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "1e-400"
+      },
+      {
+       "num": "0"
+      }
+     ],
+     [
+      "k056",
+      {
+       "num": "1e-400"
+      },
+      {
+       "num": "0"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s056",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "1e-400"
+      },
+      {
+       "num": "0"
+      }
+     ],
+     [
+      "k056",
+      {
+       "num": "1e-400"
+      },
+      {
+       "num": "0"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s059",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ],
+     [
+      "k059",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s059",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ],
+     [
+      "k059",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s060",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ],
+     [
+      "k060",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s060",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ],
+     [
+      "k060",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s062",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ],
+     [
+      "k062",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s062",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ],
+     [
+      "k062",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s072",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "nested"
+      },
+      [
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ],
+     [
+      "k072",
+      {
+       "unsupported": "nested"
+      },
+      [
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s072",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "nested"
+      },
+      [
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ],
+     [
+      "k072",
+      {
+       "unsupported": "nested"
+      },
+      [
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s074",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "nested"
+      },
+      [
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ],
+     [
+      "k074",
+      {
+       "unsupported": "nested"
+      },
+      [
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s074",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "nested"
+      },
+      [
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ],
+     [
+      "k074",
+      {
+       "unsupported": "nested"
+      },
+      [
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s080",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "nested"
+      },
+      [
+       "a",
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ],
+     [
+      "k080",
+      {
+       "unsupported": "nested"
+      },
+      [
+       "a",
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s080",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "nested"
+      },
+      [
+       "a",
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ],
+     [
+      "k080",
+      {
+       "unsupported": "nested"
+      },
+      [
+       "a",
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s081",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "nested"
+      },
+      [
+       "a",
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ],
+     [
+      "k081",
+      {
+       "unsupported": "nested"
+      },
+      [
+       "a",
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s081",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "nested"
+      },
+      [
+       "a",
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ],
+     [
+      "k081",
+      {
+       "unsupported": "nested"
+      },
+      [
+       "a",
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s082",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "map"
+      },
+      {
+       "unsupported": "map"
+      }
+     ],
+     [
+      "k082",
+      {
+       "unsupported": "map"
+      },
+      {
+       "unsupported": "map"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s082",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "map"
+      },
+      {
+       "unsupported": "map"
+      }
+     ],
+     [
+      "k082",
+      {
+       "unsupported": "map"
+      },
+      {
+       "unsupported": "map"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s100",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "anchor"
+      },
+      "value"
+     ],
+     [
+      "k100",
+      {
+       "unsupported": "anchor"
+      },
+      "value"
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s100",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "anchor"
+      },
+      "value"
+     ],
+     [
+      "k100",
+      {
+       "unsupported": "anchor"
+      },
+      "value"
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s102",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "tag"
+      },
+      "123"
+     ],
+     [
+      "k102",
+      {
+       "unsupported": "tag"
+      },
+      "123"
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s102",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "tag"
+      },
+      "123"
+     ],
+     [
+      "k102",
+      {
+       "unsupported": "tag"
+      },
+      "123"
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s103",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "tag"
+      },
+      {
+       "num": "3"
+      }
+     ],
+     [
+      "k103",
+      {
+       "unsupported": "tag"
+      },
+      {
+       "num": "3"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s103",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "tag"
+      },
+      {
+       "num": "3"
+      }
+     ],
+     [
+      "k103",
+      {
+       "unsupported": "tag"
+      },
+      {
+       "num": "3"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s104",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "tag"
+      },
+      "x"
+     ],
+     [
+      "k104",
+      {
+       "unsupported": "tag"
+      },
+      "x"
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s104",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "tag"
+      },
+      "x"
+     ],
+     [
+      "k104",
+      {
+       "unsupported": "tag"
+      },
+      "x"
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "nested-map",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "map"
+      },
+      {
+       "unsupported": "map"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "nested-map",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "map"
+      },
+      {
+       "unsupported": "map"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "anchor-alias",
+    "unsupported-value",
+    [
+     [
+      "base",
+      {
+       "unsupported": "anchor"
+      },
+      "hello"
+     ],
+     [
+      "copy",
+      {
+       "unsupported": "alias"
+      },
+      "hello"
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "anchor-alias",
+    "unsupported-value",
+    [
+     [
+      "base",
+      {
+       "unsupported": "anchor"
+      },
+      "hello"
+     ],
+     [
+      "copy",
+      {
+       "unsupported": "alias"
+      },
+      "hello"
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "anchor-map",
+    "unsupported-value",
+    [
+     [
+      "base",
+      {
+       "unsupported": "anchor"
+      },
+      {
+       "unsupported": "map"
+      }
+     ],
+     [
+      "copy",
+      {
+       "unsupported": "alias"
+      },
+      {
+       "unsupported": "map"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "anchor-map",
+    "unsupported-value",
+    [
+     [
+      "base",
+      {
+       "unsupported": "anchor"
+      },
+      {
+       "unsupported": "map"
+      }
+     ],
+     [
+      "copy",
+      {
+       "unsupported": "alias"
+      },
+      {
+       "unsupported": "map"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "tag-str",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "tag"
+      },
+      "123"
+     ],
+     [
+      "w",
+      {
+       "unsupported": "tag"
+      },
+      {
+       "num": "7"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "tag-str",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "tag"
+      },
+      "123"
+     ],
+     [
+      "w",
+      {
+       "unsupported": "tag"
+      },
+      {
+       "num": "7"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "bom",
+    "obsidian-duplicates-header:header-after-bom",
+    "﻿---\nv: 1\n---\n\nBody.\n",
+    "---\ntouched: 1\n---\n﻿---\nv: 1\n---\n\nBody.\n"
+   ],
+   [
+    "rt-touch",
+    "lone-cr",
+    "obsidian-duplicates-header:header-lone-cr",
+    "---\rv: 1\r---\r\rBody.\r",
+    "---\ntouched: 1\n---\n---\rv: 1\r---\r\rBody.\r"
+   ],
+   [
+    "rt-touch",
+    "no-close",
+    [],
+    "---\nv: 1\n\nBody.\n",
+    "---\ntouched: 1\n---\n---\nv: 1\n\nBody.\n"
+   ],
+   [
+    "rt-change",
+    "no-close",
+    [],
+    "---\nv: 1\n\nBody.\n",
+    "---\npk_changed: changed\n---\n---\nv: 1\n\nBody.\n"
+   ],
+   [
+    "rt-touch",
+    "open-trailing-space",
+    [],
+    "--- \nv: 1\n---\n\nBody.\n",
+    "---\ntouched: 1\n---\n--- \nv: 1\n---\n\nBody.\n"
+   ],
+   [
+    "rt-change",
+    "open-trailing-space",
+    [],
+    "--- \nv: 1\n---\n\nBody.\n",
+    "---\npk_changed: changed\n---\n--- \nv: 1\n---\n\nBody.\n"
+   ],
+   [
+    "rt-touch",
+    "leading-blank-line",
+    [],
+    "\n---\nv: 1\n---\n\nBody.\n",
+    "---\ntouched: 1\n---\n\n---\nv: 1\n---\n\nBody.\n"
+   ],
+   [
+    "rt-change",
+    "leading-blank-line",
+    [],
+    "\n---\nv: 1\n---\n\nBody.\n",
+    "---\npk_changed: changed\n---\n\n---\nv: 1\n---\n\nBody.\n"
+   ],
+   [
+    "rt-change-bytes-unchanged",
+    "list-top-level",
+    "---\n- a\n- b\n---\n\nBody.\n"
+   ],
+   [
+    "rt-noop",
+    "scalar-top-level",
+    [
+     [
+      "invalid-header",
+      "not-a-key-line"
+     ]
+    ],
+    "---\njust text\n---\n\nBody.\n",
+    "\nBody.\n"
+   ],
+   [
+    "rt-touch",
+    "scalar-top-level",
+    [
+     [
+      "invalid-header",
+      "not-a-key-line"
+     ]
+    ],
+    "---\njust text\n---\n\nBody.\n",
+    "---\ntouched: 1\n---\n\nBody.\n"
+   ],
+   [
+    "rt-change",
+    "scalar-top-level",
+    [
+     [
+      "invalid-header",
+      "not-a-key-line"
+     ]
+    ],
+    "---\njust text\n---\n\nBody.\n",
+    "---\npk_changed: changed\n---\n\nBody.\n"
+   ]
+  ],
+  "1.15.1": [
+   [
+    "rt-noop",
+    "s047",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "9007199254740993"
+      },
+      {
+       "num": "9007199254740992"
+      }
+     ],
+     [
+      "k047",
+      {
+       "num": "9007199254740993"
+      },
+      {
+       "num": "9007199254740992"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s047",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "9007199254740993"
+      },
+      {
+       "num": "9007199254740992"
+      }
+     ],
+     [
+      "k047",
+      {
+       "num": "9007199254740993"
+      },
+      {
+       "num": "9007199254740992"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s048",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "12345678901234567890"
+      },
+      {
+       "num": "12345678901234567000"
+      }
+     ],
+     [
+      "k048",
+      {
+       "num": "12345678901234567890"
+      },
+      {
+       "num": "12345678901234567000"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s048",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "12345678901234567890"
+      },
+      {
+       "num": "12345678901234567000"
+      }
+     ],
+     [
+      "k048",
+      {
+       "num": "12345678901234567890"
+      },
+      {
+       "num": "12345678901234567000"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s051",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "1.0000000000000001"
+      },
+      {
+       "num": "1"
+      }
+     ],
+     [
+      "k051",
+      {
+       "num": "1.0000000000000001"
+      },
+      {
+       "num": "1"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s051",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "1.0000000000000001"
+      },
+      {
+       "num": "1"
+      }
+     ],
+     [
+      "k051",
+      {
+       "num": "1.0000000000000001"
+      },
+      {
+       "num": "1"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s054",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "1e+400"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ],
+     [
+      "k054",
+      {
+       "num": "1e+400"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s054",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "1e+400"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ],
+     [
+      "k054",
+      {
+       "num": "1e+400"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s055",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "-1e+400"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ],
+     [
+      "k055",
+      {
+       "num": "-1e+400"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s055",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "-1e+400"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ],
+     [
+      "k055",
+      {
+       "num": "-1e+400"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s056",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "1e-400"
+      },
+      {
+       "num": "0"
+      }
+     ],
+     [
+      "k056",
+      {
+       "num": "1e-400"
+      },
+      {
+       "num": "0"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s056",
+    "number-not-portable",
+    [
+     [
+      "v",
+      {
+       "num": "1e-400"
+      },
+      {
+       "num": "0"
+      }
+     ],
+     [
+      "k056",
+      {
+       "num": "1e-400"
+      },
+      {
+       "num": "0"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s059",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ],
+     [
+      "k059",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s059",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ],
+     [
+      "k059",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s060",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ],
+     [
+      "k060",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s060",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ],
+     [
+      "k060",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s062",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ],
+     [
+      "k062",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s062",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ],
+     [
+      "k062",
+      {
+       "unsupported": "inf-nan"
+      },
+      {
+       "unsupported": "inf-nan"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s072",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "nested"
+      },
+      [
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ],
+     [
+      "k072",
+      {
+       "unsupported": "nested"
+      },
+      [
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s072",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "nested"
+      },
+      [
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ],
+     [
+      "k072",
+      {
+       "unsupported": "nested"
+      },
+      [
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s074",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "nested"
+      },
+      [
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ],
+     [
+      "k074",
+      {
+       "unsupported": "nested"
+      },
+      [
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s074",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "nested"
+      },
+      [
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ],
+     [
+      "k074",
+      {
+       "unsupported": "nested"
+      },
+      [
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s080",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "nested"
+      },
+      [
+       "a",
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ],
+     [
+      "k080",
+      {
+       "unsupported": "nested"
+      },
+      [
+       "a",
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s080",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "nested"
+      },
+      [
+       "a",
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ],
+     [
+      "k080",
+      {
+       "unsupported": "nested"
+      },
+      [
+       "a",
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s081",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "nested"
+      },
+      [
+       "a",
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ],
+     [
+      "k081",
+      {
+       "unsupported": "nested"
+      },
+      [
+       "a",
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s081",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "nested"
+      },
+      [
+       "a",
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ],
+     [
+      "k081",
+      {
+       "unsupported": "nested"
+      },
+      [
+       "a",
+       {
+        "unsupported": "nested"
+       }
+      ]
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s082",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "map"
+      },
+      {
+       "unsupported": "map"
+      }
+     ],
+     [
+      "k082",
+      {
+       "unsupported": "map"
+      },
+      {
+       "unsupported": "map"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s082",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "map"
+      },
+      {
+       "unsupported": "map"
+      }
+     ],
+     [
+      "k082",
+      {
+       "unsupported": "map"
+      },
+      {
+       "unsupported": "map"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s100",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "anchor"
+      },
+      "value"
+     ],
+     [
+      "k100",
+      {
+       "unsupported": "anchor"
+      },
+      "value"
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s100",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "anchor"
+      },
+      "value"
+     ],
+     [
+      "k100",
+      {
+       "unsupported": "anchor"
+      },
+      "value"
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s102",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "tag"
+      },
+      "123"
+     ],
+     [
+      "k102",
+      {
+       "unsupported": "tag"
+      },
+      "123"
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s102",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "tag"
+      },
+      "123"
+     ],
+     [
+      "k102",
+      {
+       "unsupported": "tag"
+      },
+      "123"
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s103",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "tag"
+      },
+      {
+       "num": "3"
+      }
+     ],
+     [
+      "k103",
+      {
+       "unsupported": "tag"
+      },
+      {
+       "num": "3"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s103",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "tag"
+      },
+      {
+       "num": "3"
+      }
+     ],
+     [
+      "k103",
+      {
+       "unsupported": "tag"
+      },
+      {
+       "num": "3"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "s104",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "tag"
+      },
+      "x"
+     ],
+     [
+      "k104",
+      {
+       "unsupported": "tag"
+      },
+      "x"
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "s104",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "tag"
+      },
+      "x"
+     ],
+     [
+      "k104",
+      {
+       "unsupported": "tag"
+      },
+      "x"
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "nested-map",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "map"
+      },
+      {
+       "unsupported": "map"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "nested-map",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "map"
+      },
+      {
+       "unsupported": "map"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "anchor-alias",
+    "unsupported-value",
+    [
+     [
+      "base",
+      {
+       "unsupported": "anchor"
+      },
+      "hello"
+     ],
+     [
+      "copy",
+      {
+       "unsupported": "alias"
+      },
+      "hello"
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "anchor-alias",
+    "unsupported-value",
+    [
+     [
+      "base",
+      {
+       "unsupported": "anchor"
+      },
+      "hello"
+     ],
+     [
+      "copy",
+      {
+       "unsupported": "alias"
+      },
+      "hello"
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "anchor-map",
+    "unsupported-value",
+    [
+     [
+      "base",
+      {
+       "unsupported": "anchor"
+      },
+      {
+       "unsupported": "map"
+      }
+     ],
+     [
+      "copy",
+      {
+       "unsupported": "alias"
+      },
+      {
+       "unsupported": "map"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "anchor-map",
+    "unsupported-value",
+    [
+     [
+      "base",
+      {
+       "unsupported": "anchor"
+      },
+      {
+       "unsupported": "map"
+      }
+     ],
+     [
+      "copy",
+      {
+       "unsupported": "alias"
+      },
+      {
+       "unsupported": "map"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-noop",
+    "tag-str",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "tag"
+      },
+      "123"
+     ],
+     [
+      "w",
+      {
+       "unsupported": "tag"
+      },
+      {
+       "num": "7"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "tag-str",
+    "unsupported-value",
+    [
+     [
+      "v",
+      {
+       "unsupported": "tag"
+      },
+      "123"
+     ],
+     [
+      "w",
+      {
+       "unsupported": "tag"
+      },
+      {
+       "num": "7"
+      }
+     ]
+    ]
+   ],
+   [
+    "rt-touch",
+    "bom",
+    "obsidian-duplicates-header:header-after-bom",
+    "﻿---\nv: 1\n---\n\nBody.\n",
+    "---\ntouched: 1\n---\n﻿---\nv: 1\n---\n\nBody.\n"
+   ],
+   [
+    "rt-touch",
+    "lone-cr",
+    "obsidian-duplicates-header:header-lone-cr",
+    "---\rv: 1\r---\r\rBody.\r",
+    "---\ntouched: 1\n---\n---\rv: 1\r---\r\rBody.\r"
+   ],
+   [
+    "rt-touch",
+    "no-close",
+    [],
+    "---\nv: 1\n\nBody.\n",
+    "---\ntouched: 1\n---\n---\nv: 1\n\nBody.\n"
+   ],
+   [
+    "rt-change",
+    "no-close",
+    [],
+    "---\nv: 1\n\nBody.\n",
+    "---\npk_changed: changed\n---\n---\nv: 1\n\nBody.\n"
+   ],
+   [
+    "rt-touch",
+    "open-trailing-space",
+    [],
+    "--- \nv: 1\n---\n\nBody.\n",
+    "---\ntouched: 1\n---\n--- \nv: 1\n---\n\nBody.\n"
+   ],
+   [
+    "rt-change",
+    "open-trailing-space",
+    [],
+    "--- \nv: 1\n---\n\nBody.\n",
+    "---\npk_changed: changed\n---\n--- \nv: 1\n---\n\nBody.\n"
+   ],
+   [
+    "rt-touch",
+    "leading-blank-line",
+    [],
+    "\n---\nv: 1\n---\n\nBody.\n",
+    "---\ntouched: 1\n---\n\n---\nv: 1\n---\n\nBody.\n"
+   ],
+   [
+    "rt-change",
+    "leading-blank-line",
+    [],
+    "\n---\nv: 1\n---\n\nBody.\n",
+    "---\npk_changed: changed\n---\n\n---\nv: 1\n---\n\nBody.\n"
+   ],
+   [
+    "rt-change-bytes-unchanged",
+    "list-top-level",
+    "---\n- a\n- b\n---\n\nBody.\n"
+   ],
+   [
+    "rt-noop",
+    "scalar-top-level",
+    [
+     [
+      "invalid-header",
+      "not-a-key-line"
+     ]
+    ],
+    "---\njust text\n---\n\nBody.\n",
+    "\nBody.\n"
+   ],
+   [
+    "rt-touch",
+    "scalar-top-level",
+    [
+     [
+      "invalid-header",
+      "not-a-key-line"
+     ]
+    ],
+    "---\njust text\n---\n\nBody.\n",
+    "---\ntouched: 1\n---\n\nBody.\n"
+   ],
+   [
+    "rt-change",
+    "scalar-top-level",
+    [
+     [
+      "invalid-header",
+      "not-a-key-line"
+     ]
+    ],
+    "---\njust text\n---\n\nBody.\n",
+    "---\npk_changed: changed\n---\n\nBody.\n"
+   ]
+  ]
+ }
+}

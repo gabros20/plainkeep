@@ -1,0 +1,21 @@
+-- PKF 0.12 profile `tables`, schema version tables/2: generated views for each type
+-- whose type contract opts into table storage. Generate types in ascending code-point
+-- order and each type's declared properties in ascending code-point order.
+-- Validate the complete generated view-name set before activation; a collision holds
+-- the type pair with a diagnostic, even if either type alone has valid views.
+-- Contract property names follow [A-Za-z_][A-Za-z0-9_-]*; ordinary header keys are not
+-- constrained by this SQL projection rule.
+-- Base column order is always id, name, path, rev; property columns follow.
+-- A table type is invalid if a declared projection name collides with a base column
+-- or another projection name under SQLite identifier matching. File types are unaffected.
+-- The type name is validated as lower-case and its filter value is a SQL string literal.
+-- The generated column lists are empty when the type declares no view properties;
+-- otherwise each property expression is appended as comma, newline, four spaces, expression.
+-- Property keys and SQL identifiers are escaped by the generator.
+CREATE VIEW "t_{type}" AS
+  SELECT id, name, path, rev{cols}
+  FROM records WHERE type = {type_literal}
+;;
+CREATE VIEW "t_{type}_exact" AS
+  SELECT id, name, path, rev{exact_cols}
+  FROM records WHERE type = {type_literal}

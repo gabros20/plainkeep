@@ -1,0 +1,385 @@
+test_carrier11.py Ran 15 tests in 6.672s OK 6.7 s
+
+== S1 offline rename (A, Obsidian) + edit at the old path (phone C offline) ==
+  syncthing       id paths on B ['Kitchen plan.md', 'Kitchen.md']  refs ['held-contested']  misdirect 0  phone edit kept True  items B ['id-contested']
+  dropbox         id paths on B ['Kitchen plan.md', 'Kitchen.md']  refs ['held-contested']  misdirect 0  phone edit kept True  items B ['id-contested']
+  obsidian-copy   id paths on B ['Kitchen plan.md', 'Kitchen.md']  refs ['held-contested']  misdirect 0  phone edit kept True  items B ['id-contested']
+  obsidian-merge  id paths on B ['Kitchen plan.md', 'Kitchen.md']  refs ['held-contested']  misdirect 0  phone edit kept True  items B ['id-contested']
+  icloud          id paths on B ['Kitchen plan.md', 'Kitchen.md']  refs ['held-contested']  misdirect 0  phone edit kept True  items B ['id-contested']
+  git             id paths on B ['Kitchen.md']  refs ['ok']  misdirect 0  phone edit kept True  items B []
+
+== S2 concurrent renames (A: Kitchen.md, offline C: Kitchen ideas.md) ==
+  syncthing       id paths on B ['Kitchen ideas.md', 'Kitchen.md']  refs ['held-contested']  misdirect 0
+  dropbox         id paths on B ['Kitchen ideas.md', 'Kitchen.md']  refs ['held-contested']  misdirect 0
+  obsidian-copy   id paths on B ['Kitchen ideas.md', 'Kitchen.md']  refs ['held-contested']  misdirect 0
+  obsidian-merge  id paths on B ['Kitchen ideas.md', 'Kitchen.md']  refs ['held-contested']  misdirect 0
+  icloud          id paths on B ['Kitchen ideas.md', 'Kitchen.md']  refs ['held-contested']  misdirect 0
+  git             id paths on B ['Kitchen ideas.md', 'Kitchen.md']  refs ['held-contested']  misdirect 0
+
+== S3 first-assignment race: A and offline C each give id-less Trip.md an id and cite it ==
+  syncthing       last=C none            ids 2  B files {"Trip.md": ["pk_n64qdafza7vpuemopj4f"], "Trip.sync-conflict-20261129-120049-C.md": ["pk_zt6wnisigqjtgev6gw3u"]}
+                  refs {"A's ref on A": "held-contested", "A's ref on B": "held-contested", "A's ref on C": "held-contested", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  syncthing       last=C detect          ids 2  B files {"Trip.md": ["pk_n64qdafza7vpuemopj4f"], "Trip.sync-conflict-20261129-120049-C.md": ["pk_zt6wnisigqjtgev6gw3u"]}
+                  refs {"A's ref on A": "held-contested", "A's ref on B": "held-contested", "A's ref on C": "held-contested", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on ['A', 'B', 'C']  after a person on B {"ok": 6}
+  syncthing       last=C create-with-id  ids 1  B files {"Trip.md": ["pk_y2cq7zt6wnisigqjtgev"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  syncthing       last=C derived         ids 1  B files {"Trip.md": ["pk_vtlc5zpd3kg5qzsgfljg"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  syncthing       last=C derived+phone-edit ids 2 refs {"A's ref on A": "held-contested", "A's ref on B": "held-contested", "A's ref on C": "held-contested", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"} detected on ['A', 'B', 'C']
+  syncthing       last=A none            ids 2  B files {"Trip.md": ["pk_n64qdafza7vpuemopj4f"], "Trip.sync-conflict-20261129-120049-C.md": ["pk_zt6wnisigqjtgev6gw3u"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "held-contested", "C's ref on B": "held-contested", "C's ref on C": "held-contested"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  syncthing       last=A detect          ids 2  B files {"Trip.md": ["pk_n64qdafza7vpuemopj4f"], "Trip.sync-conflict-20261129-120049-C.md": ["pk_zt6wnisigqjtgev6gw3u"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "held-contested", "C's ref on B": "held-contested", "C's ref on C": "held-contested"}  misdirect 0  detected on ['A', 'B', 'C']  after a person on B {"ok": 6}
+  syncthing       last=A create-with-id  ids 1  B files {"Trip.md": ["pk_y2cq7zt6wnisigqjtgev"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  syncthing       last=A derived         ids 1  B files {"Trip.md": ["pk_vtlc5zpd3kg5qzsgfljg"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  syncthing       last=A derived+phone-edit ids 2 refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "held-contested", "C's ref on B": "held-contested", "C's ref on C": "held-contested"} detected on ['A', 'B', 'C']
+  dropbox         last=C none            ids 2  B files {"Trip (C's conflicted copy 2026-11-29).md": ["pk_zt6wnisigqjtgev6gw3u"], "Trip.md": ["pk_n64qdafza7vpuemopj4f"]}
+                  refs {"A's ref on A": "held-contested", "A's ref on B": "held-contested", "A's ref on C": "held-contested", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  dropbox         last=C detect          ids 2  B files {"Trip (C's conflicted copy 2026-11-29).md": ["pk_zt6wnisigqjtgev6gw3u"], "Trip.md": ["pk_n64qdafza7vpuemopj4f"]}
+                  refs {"A's ref on A": "held-contested", "A's ref on B": "held-contested", "A's ref on C": "held-contested", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on ['A', 'B', 'C']  after a person on B {"ok": 6}
+  dropbox         last=C create-with-id  ids 1  B files {"Trip.md": ["pk_y2cq7zt6wnisigqjtgev"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  dropbox         last=C derived         ids 1  B files {"Trip.md": ["pk_vtlc5zpd3kg5qzsgfljg"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  dropbox         last=C derived+phone-edit ids 2 refs {"A's ref on A": "held-contested", "A's ref on B": "held-contested", "A's ref on C": "held-contested", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"} detected on ['A', 'B', 'C']
+  dropbox         last=A none            ids 2  B files {"Trip (C's conflicted copy 2026-11-29).md": ["pk_zt6wnisigqjtgev6gw3u"], "Trip.md": ["pk_n64qdafza7vpuemopj4f"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "held-contested", "C's ref on B": "held-contested", "C's ref on C": "held-contested"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  dropbox         last=A detect          ids 2  B files {"Trip (C's conflicted copy 2026-11-29).md": ["pk_zt6wnisigqjtgev6gw3u"], "Trip.md": ["pk_n64qdafza7vpuemopj4f"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "held-contested", "C's ref on B": "held-contested", "C's ref on C": "held-contested"}  misdirect 0  detected on ['A', 'B', 'C']  after a person on B {"ok": 6}
+  dropbox         last=A create-with-id  ids 1  B files {"Trip.md": ["pk_y2cq7zt6wnisigqjtgev"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  dropbox         last=A derived         ids 1  B files {"Trip.md": ["pk_vtlc5zpd3kg5qzsgfljg"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  dropbox         last=A derived+phone-edit ids 2 refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "held-contested", "C's ref on B": "held-contested", "C's ref on C": "held-contested"} detected on ['A', 'B', 'C']
+  obsidian-copy   last=C none            ids 2  B files {"Trip (conflict).md": ["pk_zt6wnisigqjtgev6gw3u"], "Trip.md": ["pk_n64qdafza7vpuemopj4f"]}
+                  refs {"A's ref on A": "held-contested", "A's ref on B": "held-contested", "A's ref on C": "held-contested", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  obsidian-copy   last=C detect          ids 2  B files {"Trip (conflict).md": ["pk_zt6wnisigqjtgev6gw3u"], "Trip.md": ["pk_n64qdafza7vpuemopj4f"]}
+                  refs {"A's ref on A": "held-contested", "A's ref on B": "held-contested", "A's ref on C": "held-contested", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on ['A', 'B', 'C']  after a person on B {"ok": 6}
+  obsidian-copy   last=C create-with-id  ids 1  B files {"Trip.md": ["pk_y2cq7zt6wnisigqjtgev"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  obsidian-copy   last=C derived         ids 1  B files {"Trip.md": ["pk_vtlc5zpd3kg5qzsgfljg"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  obsidian-copy   last=C derived+phone-edit ids 2 refs {"A's ref on A": "held-contested", "A's ref on B": "held-contested", "A's ref on C": "held-contested", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"} detected on ['A', 'B', 'C']
+  obsidian-copy   last=A none            ids 2  B files {"Trip (conflict).md": ["pk_zt6wnisigqjtgev6gw3u"], "Trip.md": ["pk_n64qdafza7vpuemopj4f"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "held-contested", "C's ref on B": "held-contested", "C's ref on C": "held-contested"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  obsidian-copy   last=A detect          ids 2  B files {"Trip (conflict).md": ["pk_zt6wnisigqjtgev6gw3u"], "Trip.md": ["pk_n64qdafza7vpuemopj4f"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "held-contested", "C's ref on B": "held-contested", "C's ref on C": "held-contested"}  misdirect 0  detected on ['A', 'B', 'C']  after a person on B {"ok": 6}
+  obsidian-copy   last=A create-with-id  ids 1  B files {"Trip.md": ["pk_y2cq7zt6wnisigqjtgev"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  obsidian-copy   last=A derived         ids 1  B files {"Trip.md": ["pk_vtlc5zpd3kg5qzsgfljg"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  obsidian-copy   last=A derived+phone-edit ids 2 refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "held-contested", "C's ref on B": "held-contested", "C's ref on C": "held-contested"} detected on ['A', 'B', 'C']
+  obsidian-merge  last=C none            ids 2  B files {"Trip.md": ["pk_zt6wnisigqjtgev6gw3u"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "missing", "C's ref on B": "missing", "C's ref on C": "missing"}  misdirect 0  detected on []  after a person on B {"missing": 3, "ok": 3}
+  obsidian-merge  last=C detect          ids 2  B files {"Trip.md": ["pk_zt6wnisigqjtgev6gw3u"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "held-competing", "C's ref on B": "held-competing", "C's ref on C": "held-competing"}  misdirect 0  detected on ['A', 'B', 'C']  after a person on B {"ok": 6}
+  obsidian-merge  last=C create-with-id  ids 1  B files {"Trip.md": ["pk_y2cq7zt6wnisigqjtgev"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  obsidian-merge  last=C derived         ids 1  B files {"Trip.md": ["pk_vtlc5zpd3kg5qzsgfljg"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  obsidian-merge  last=C derived+phone-edit ids 2 refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "held-competing", "C's ref on B": "held-competing", "C's ref on C": "held-competing"} detected on ['A', 'B', 'C']
+  obsidian-merge  last=A none            ids 2  B files {"Trip.md": ["pk_n64qdafza7vpuemopj4f"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "missing", "C's ref on B": "missing", "C's ref on C": "missing"}  misdirect 0  detected on []  after a person on B {"missing": 3, "ok": 3}
+  obsidian-merge  last=A detect          ids 2  B files {"Trip.md": ["pk_n64qdafza7vpuemopj4f"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "held-competing", "C's ref on B": "held-competing", "C's ref on C": "held-competing"}  misdirect 0  detected on ['A', 'B', 'C']  after a person on B {"ok": 6}
+  obsidian-merge  last=A create-with-id  ids 1  B files {"Trip.md": ["pk_y2cq7zt6wnisigqjtgev"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  obsidian-merge  last=A derived         ids 1  B files {"Trip.md": ["pk_vtlc5zpd3kg5qzsgfljg"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  obsidian-merge  last=A derived+phone-edit ids 2 refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "held-competing", "C's ref on B": "held-competing", "C's ref on C": "held-competing"} detected on ['A', 'B', 'C']
+  icloud          last=C none            ids 2  B files {"Trip.md": ["pk_n64qdafza7vpuemopj4f"]}
+                  refs {"A's ref on A": "missing", "A's ref on B": "missing", "A's ref on C": "missing", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"missing": 3, "ok": 3}
+  icloud          last=C detect          ids 2  B files {"Trip.md": ["pk_n64qdafza7vpuemopj4f"]}
+                  refs {"A's ref on A": "held-competing", "A's ref on B": "held-competing", "A's ref on C": "held-competing", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on ['A', 'B', 'C']  after a person on B {"ok": 6}
+  icloud          last=C create-with-id  ids 1  B files {"Trip.md": ["pk_y2cq7zt6wnisigqjtgev"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  icloud          last=C derived         ids 1  B files {"Trip.md": ["pk_vtlc5zpd3kg5qzsgfljg"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  icloud          last=C derived+phone-edit ids 2 refs {"A's ref on A": "held-competing", "A's ref on B": "held-competing", "A's ref on C": "held-competing", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"} detected on ['A', 'B', 'C']
+  icloud          last=A none            ids 2  B files {"Trip.md": ["pk_n64qdafza7vpuemopj4f"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "missing", "C's ref on B": "missing", "C's ref on C": "missing"}  misdirect 0  detected on []  after a person on B {"missing": 3, "ok": 3}
+  icloud          last=A detect          ids 2  B files {"Trip.md": ["pk_n64qdafza7vpuemopj4f"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "held-competing", "C's ref on B": "held-competing", "C's ref on C": "held-competing"}  misdirect 0  detected on ['A', 'B', 'C']  after a person on B {"ok": 6}
+  icloud          last=A create-with-id  ids 1  B files {"Trip.md": ["pk_y2cq7zt6wnisigqjtgev"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  icloud          last=A derived         ids 1  B files {"Trip.md": ["pk_vtlc5zpd3kg5qzsgfljg"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  icloud          last=A derived+phone-edit ids 2 refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "held-competing", "C's ref on B": "held-competing", "C's ref on C": "held-competing"} detected on ['A', 'B', 'C']
+  git             last=C none            ids 2  B files {"Trip.md": ["pk_n64qdafza7vpuemopj4f"]}
+                  refs {"A's ref on A": "missing", "A's ref on B": "missing", "A's ref on C": "missing", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"missing": 3, "ok": 3}
+  git             last=C detect          ids 2  B files {"Trip.md": ["pk_n64qdafza7vpuemopj4f"]}
+                  refs {"A's ref on A": "held-competing", "A's ref on B": "missing", "A's ref on C": "missing", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on ['A']  after a person on B {"held-competing": 3, "ok": 3}
+  git             last=C create-with-id  ids 1  B files {"Trip.md": ["pk_y2cq7zt6wnisigqjtgev"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  git             last=C derived         ids 1  B files {"Trip.md": ["pk_vtlc5zpd3kg5qzsgfljg"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  git             last=C derived+phone-edit ids 2 refs {"A's ref on A": "held-competing", "A's ref on B": "missing", "A's ref on C": "missing", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"} detected on ['A']
+  git             last=A none            ids 2  B files {"Trip.md": ["pk_zt6wnisigqjtgev6gw3u"]}
+                  refs {"A's ref on A": "missing", "A's ref on B": "missing", "A's ref on C": "missing", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"missing": 3, "ok": 3}
+  git             last=A detect          ids 2  B files {"Trip.md": ["pk_zt6wnisigqjtgev6gw3u"]}
+                  refs {"A's ref on A": "held-competing", "A's ref on B": "missing", "A's ref on C": "missing", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on ['A']  after a person on B {"held-competing": 3, "ok": 3}
+  git             last=A create-with-id  ids 1  B files {"Trip.md": ["pk_y2cq7zt6wnisigqjtgev"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  git             last=A derived         ids 1  B files {"Trip.md": ["pk_vtlc5zpd3kg5qzsgfljg"]}
+                  refs {"A's ref on A": "ok", "A's ref on B": "ok", "A's ref on C": "ok", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"}  misdirect 0  detected on []  after a person on B {"ok": 6}
+  git             last=A derived+phone-edit ids 2 refs {"A's ref on A": "held-competing", "A's ref on B": "missing", "A's ref on C": "missing", "C's ref on A": "ok", "C's ref on B": "ok", "C's ref on C": "ok"} detected on ['A']
+
+== S4 path reuse: agent saved Untitled.md by path+revision; renamed; a new Untitled.md ==
+  syncthing       rev=hash       bytes=identical rename+create local : written       edit landed in the new note on ['A', 'B', 'C']
+  syncthing       rev=hash       bytes=identical rename+create remote: written       edit landed in the new note on ['A', 'B', 'C']
+  syncthing       rev=hash       bytes=distinct  rename+create local : refused-stale edit landed in the new note on []
+  syncthing       rev=hash       bytes=distinct  rename+create remote: refused-stale edit landed in the new note on []
+  syncthing       rev=hash       carrier re-downloads identical bytes (new inode): written
+  syncthing       rev=hash+inode bytes=identical rename+create local : refused-stale edit landed in the new note on []
+  syncthing       rev=hash+inode bytes=identical rename+create remote: written       edit landed in the new note on ['A', 'B', 'C']
+  syncthing       rev=hash+inode bytes=distinct  rename+create local : refused-stale edit landed in the new note on []
+  syncthing       rev=hash+inode bytes=distinct  rename+create remote: refused-stale edit landed in the new note on []
+  syncthing       rev=hash+inode carrier re-downloads identical bytes (new inode): refused-stale
+  dropbox         rev=hash       bytes=identical rename+create local : written       edit landed in the new note on ['A', 'B', 'C']
+  dropbox         rev=hash       bytes=identical rename+create remote: written       edit landed in the new note on ['A', 'B', 'C']
+  dropbox         rev=hash       bytes=distinct  rename+create local : refused-stale edit landed in the new note on []
+  dropbox         rev=hash       bytes=distinct  rename+create remote: refused-stale edit landed in the new note on []
+  dropbox         rev=hash       carrier re-downloads identical bytes (new inode): written
+  dropbox         rev=hash+inode bytes=identical rename+create local : refused-stale edit landed in the new note on []
+  dropbox         rev=hash+inode bytes=identical rename+create remote: written       edit landed in the new note on ['A', 'B', 'C']
+  dropbox         rev=hash+inode bytes=distinct  rename+create local : refused-stale edit landed in the new note on []
+  dropbox         rev=hash+inode bytes=distinct  rename+create remote: refused-stale edit landed in the new note on []
+  dropbox         rev=hash+inode carrier re-downloads identical bytes (new inode): refused-stale
+  obsidian-copy   rev=hash       bytes=identical rename+create local : written       edit landed in the new note on ['A', 'B', 'C']
+  obsidian-copy   rev=hash       bytes=identical rename+create remote: written       edit landed in the new note on ['A', 'B', 'C']
+  obsidian-copy   rev=hash       bytes=distinct  rename+create local : refused-stale edit landed in the new note on []
+  obsidian-copy   rev=hash       bytes=distinct  rename+create remote: refused-stale edit landed in the new note on []
+  obsidian-copy   rev=hash       carrier re-downloads identical bytes (new inode): written
+  obsidian-copy   rev=hash+inode bytes=identical rename+create local : refused-stale edit landed in the new note on []
+  obsidian-copy   rev=hash+inode bytes=identical rename+create remote: written       edit landed in the new note on ['A', 'B', 'C']
+  obsidian-copy   rev=hash+inode bytes=distinct  rename+create local : refused-stale edit landed in the new note on []
+  obsidian-copy   rev=hash+inode bytes=distinct  rename+create remote: refused-stale edit landed in the new note on []
+  obsidian-copy   rev=hash+inode carrier re-downloads identical bytes (new inode): refused-stale
+  obsidian-merge  rev=hash       bytes=identical rename+create local : written       edit landed in the new note on ['A', 'B', 'C']
+  obsidian-merge  rev=hash       bytes=identical rename+create remote: written       edit landed in the new note on ['A', 'B', 'C']
+  obsidian-merge  rev=hash       bytes=distinct  rename+create local : refused-stale edit landed in the new note on []
+  obsidian-merge  rev=hash       bytes=distinct  rename+create remote: refused-stale edit landed in the new note on []
+  obsidian-merge  rev=hash       carrier re-downloads identical bytes (new inode): written
+  obsidian-merge  rev=hash+inode bytes=identical rename+create local : refused-stale edit landed in the new note on []
+  obsidian-merge  rev=hash+inode bytes=identical rename+create remote: written       edit landed in the new note on ['A', 'B', 'C']
+  obsidian-merge  rev=hash+inode bytes=distinct  rename+create local : refused-stale edit landed in the new note on []
+  obsidian-merge  rev=hash+inode bytes=distinct  rename+create remote: refused-stale edit landed in the new note on []
+  obsidian-merge  rev=hash+inode carrier re-downloads identical bytes (new inode): refused-stale
+  icloud          rev=hash       bytes=identical rename+create local : written       edit landed in the new note on ['A', 'B', 'C']
+  icloud          rev=hash       bytes=identical rename+create remote: written       edit landed in the new note on ['A', 'B', 'C']
+  icloud          rev=hash       bytes=distinct  rename+create local : refused-stale edit landed in the new note on []
+  icloud          rev=hash       bytes=distinct  rename+create remote: refused-stale edit landed in the new note on []
+  icloud          rev=hash       carrier re-downloads identical bytes (new inode): written
+  icloud          rev=hash+inode bytes=identical rename+create local : refused-stale edit landed in the new note on []
+  icloud          rev=hash+inode bytes=identical rename+create remote: written       edit landed in the new note on ['A', 'B', 'C']
+  icloud          rev=hash+inode bytes=distinct  rename+create local : refused-stale edit landed in the new note on []
+  icloud          rev=hash+inode bytes=distinct  rename+create remote: refused-stale edit landed in the new note on []
+  icloud          rev=hash+inode carrier re-downloads identical bytes (new inode): refused-stale
+  git             rev=hash       bytes=identical rename+create local : written       edit landed in the new note on ['A', 'B', 'C']
+  git             rev=hash       bytes=identical rename+create remote: written       edit landed in the new note on ['A', 'B', 'C']
+  git             rev=hash       bytes=distinct  rename+create local : refused-stale edit landed in the new note on []
+  git             rev=hash       bytes=distinct  rename+create remote: refused-stale edit landed in the new note on []
+  git             rev=hash       carrier re-downloads identical bytes (new inode): written
+  git             rev=hash+inode bytes=identical rename+create local : refused-stale edit landed in the new note on []
+  git             rev=hash+inode bytes=identical rename+create remote: written       edit landed in the new note on ['A', 'B', 'C']
+  git             rev=hash+inode bytes=distinct  rename+create local : refused-stale edit landed in the new note on []
+  git             rev=hash+inode bytes=distinct  rename+create remote: refused-stale edit landed in the new note on []
+  git             rev=hash+inode carrier re-downloads identical bytes (new inode): refused-stale
+
+== S5 duplicate ids ==
+  syncthing       finder-copy                B paths ['Meeting copy.md', 'Meeting.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-contested']
+  syncthing       finder-copy-hold0          B paths ['Meeting copy.md', 'Meeting.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-contested']
+  syncthing       template                   B paths ['Retro.md', 'Standup.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-contested', 'template-has-id']
+  syncthing       copy-then-obsidian-delete  B paths ['Meeting copy.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-reappeared']
+  syncthing       copy-then-finder-delete    B paths ['Meeting copy.md'] refs ['ok'] to another note 3 engine rewrites 0 items B []
+  dropbox         finder-copy                B paths ['Meeting copy.md', 'Meeting.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-contested']
+  dropbox         finder-copy-hold0          B paths ['Meeting copy.md', 'Meeting.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-contested']
+  dropbox         template                   B paths ['Retro.md', 'Standup.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-contested', 'template-has-id']
+  dropbox         copy-then-obsidian-delete  B paths ['Meeting copy.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-reappeared']
+  dropbox         copy-then-finder-delete    B paths ['Meeting copy.md'] refs ['ok'] to another note 3 engine rewrites 0 items B []
+  obsidian-copy   finder-copy                B paths ['Meeting copy.md', 'Meeting.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-contested']
+  obsidian-copy   finder-copy-hold0          B paths ['Meeting copy.md', 'Meeting.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-contested']
+  obsidian-copy   template                   B paths ['Retro.md', 'Standup.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-contested', 'template-has-id']
+  obsidian-copy   copy-then-obsidian-delete  B paths ['Meeting copy.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-reappeared']
+  obsidian-copy   copy-then-finder-delete    B paths ['Meeting copy.md'] refs ['ok'] to another note 3 engine rewrites 0 items B []
+  obsidian-merge  finder-copy                B paths ['Meeting copy.md', 'Meeting.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-contested']
+  obsidian-merge  finder-copy-hold0          B paths ['Meeting copy.md', 'Meeting.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-contested']
+  obsidian-merge  template                   B paths ['Retro.md', 'Standup.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-contested', 'template-has-id']
+  obsidian-merge  copy-then-obsidian-delete  B paths ['Meeting copy.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-reappeared']
+  obsidian-merge  copy-then-finder-delete    B paths ['Meeting copy.md'] refs ['ok'] to another note 3 engine rewrites 0 items B []
+  icloud          finder-copy                B paths ['Meeting copy.md', 'Meeting.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-contested']
+  icloud          finder-copy-hold0          B paths ['Meeting copy.md', 'Meeting.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-contested']
+  icloud          template                   B paths ['Retro.md', 'Standup.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-contested', 'template-has-id']
+  icloud          copy-then-obsidian-delete  B paths ['Meeting copy.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-reappeared']
+  icloud          copy-then-finder-delete    B paths ['Meeting copy.md'] refs ['ok'] to another note 3 engine rewrites 0 items B []
+  git             finder-copy                B paths ['Meeting copy.md', 'Meeting.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-contested']
+  git             finder-copy-hold0          B paths ['Meeting copy.md', 'Meeting.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-contested']
+  git             template                   B paths ['Retro.md', 'Standup.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-contested', 'template-has-id']
+  git             copy-then-obsidian-delete  B paths ['Meeting copy.md'] refs ['held-contested'] to another note 0 engine rewrites 0 items B ['id-reappeared']
+  git             copy-then-finder-delete    B paths ['Meeting copy.md'] refs ['ok'] to another note 3 engine rewrites 0 items B []
+
+== S6 table rows to a fresh peer (duplicated segments, shuffled arrival, evicted segments, offline) ==
+  syncthing       {"applied_while_offline_with_placeholders": 39, "dup_skips": 103, "log_kinds": ["row"], "markdown_ops_in_log": 0, "missing_ops": 0, "notes_on_F_from_carrier": 1, "ops_applied": 60, "ops_generated": 60, "ops_total": 60, "table_equal_B": true, "tables_equal_all": true}
+  dropbox         {"applied_while_offline_with_placeholders": 39, "dup_skips": 103, "log_kinds": ["row"], "markdown_ops_in_log": 0, "missing_ops": 0, "notes_on_F_from_carrier": 1, "ops_applied": 60, "ops_generated": 60, "ops_total": 60, "table_equal_B": true, "tables_equal_all": true}
+  obsidian-copy   {"applied_while_offline_with_placeholders": 39, "dup_skips": 103, "log_kinds": ["row"], "markdown_ops_in_log": 0, "missing_ops": 0, "notes_on_F_from_carrier": 1, "ops_applied": 60, "ops_generated": 60, "ops_total": 60, "table_equal_B": true, "tables_equal_all": true}
+  obsidian-merge  {"applied_while_offline_with_placeholders": 39, "dup_skips": 103, "log_kinds": ["row"], "markdown_ops_in_log": 0, "missing_ops": 0, "notes_on_F_from_carrier": 1, "ops_applied": 60, "ops_generated": 60, "ops_total": 60, "table_equal_B": true, "tables_equal_all": true}
+  icloud          {"applied_while_offline_with_placeholders": 46, "dup_skips": 132, "log_kinds": ["row"], "markdown_ops_in_log": 0, "missing_ops": 0, "notes_on_F_from_carrier": 1, "ops_applied": 60, "ops_generated": 60, "ops_total": 60, "table_equal_B": true, "tables_equal_all": true}
+  git             {"applied_while_offline_with_placeholders": 19, "dup_skips": 92, "log_kinds": ["row"], "markdown_ops_in_log": 0, "missing_ops": 0, "notes_on_F_from_carrier": 1, "ops_applied": 60, "ops_generated": 60, "ops_total": 60, "table_equal_B": true, "tables_equal_all": true}
+
+== S7 absence: X Finder-deleted on A, Y evicted on C (and never downloaded on fresh F), Z deleted in Obsidian on A ==
+  syncthing       {"A": {"X.md": "missing", "Y.md": "ok", "Z.md": "deleted"}, "B": {"X.md": "missing", "Y.md": "ok", "Z.md": "deleted"}, "C": {"X.md": "missing", "Y.md": "ok-unavailable", "Z.md": "deleted"}, "F": {"X.md": "pending-unavailable", "Y.md": "pending-unavailable", "Z.md": "deleted"}, "engine_deletes": 0, "scan_mutations": 0}
+  dropbox         {"A": {"X.md": "missing", "Y.md": "ok", "Z.md": "deleted"}, "B": {"X.md": "missing", "Y.md": "ok", "Z.md": "deleted"}, "C": {"X.md": "missing", "Y.md": "ok-unavailable", "Z.md": "deleted"}, "F": {"X.md": "pending-unavailable", "Y.md": "pending-unavailable", "Z.md": "deleted"}, "engine_deletes": 0, "scan_mutations": 0}
+  obsidian-copy   {"A": {"X.md": "missing", "Y.md": "ok", "Z.md": "deleted"}, "B": {"X.md": "missing", "Y.md": "ok", "Z.md": "deleted"}, "C": {"X.md": "missing", "Y.md": "ok-unavailable", "Z.md": "deleted"}, "F": {"X.md": "pending-unavailable", "Y.md": "pending-unavailable", "Z.md": "deleted"}, "engine_deletes": 0, "scan_mutations": 0}
+  obsidian-merge  {"A": {"X.md": "missing", "Y.md": "ok", "Z.md": "deleted"}, "B": {"X.md": "missing", "Y.md": "ok", "Z.md": "deleted"}, "C": {"X.md": "missing", "Y.md": "ok-unavailable", "Z.md": "deleted"}, "F": {"X.md": "pending-unavailable", "Y.md": "pending-unavailable", "Z.md": "deleted"}, "engine_deletes": 0, "scan_mutations": 0}
+  icloud          {"A": {"X.md": "missing", "Y.md": "ok", "Z.md": "deleted"}, "B": {"X.md": "missing", "Y.md": "ok", "Z.md": "deleted"}, "C": {"X.md": "missing", "Y.md": "ok-unavailable", "Z.md": "deleted"}, "F": {"X.md": "pending-unavailable", "Y.md": "pending-unavailable", "Z.md": "deleted"}, "engine_deletes": 0, "scan_mutations": 0}
+  git             {"A": {"X.md": "missing", "Y.md": "ok", "Z.md": "deleted"}, "B": {"X.md": "missing", "Y.md": "ok", "Z.md": "deleted"}, "C": {"X.md": "missing", "Y.md": "ok-unavailable", "Z.md": "deleted"}, "F": {"X.md": "pending-unavailable", "Y.md": "pending-unavailable", "Z.md": "deleted"}, "engine_deletes": 0, "scan_mutations": 0}
+
+== S8 ablation: resolve an id through the last binding without reading the header ==
+  syncthing       engine {"agent_write": "refused-held-contested", "wrote_to_other_note": 0}  naive {"agent_write": "written", "wrote_to_other_note": 1}
+  dropbox         engine {"agent_write": "refused-held-contested", "wrote_to_other_note": 0}  naive {"agent_write": "written", "wrote_to_other_note": 1}
+  obsidian-copy   engine {"agent_write": "refused-held-contested", "wrote_to_other_note": 0}  naive {"agent_write": "written", "wrote_to_other_note": 1}
+  obsidian-merge  engine {"agent_write": "refused-held-contested", "wrote_to_other_note": 0}  naive {"agent_write": "written", "wrote_to_other_note": 1}
+  icloud          engine {"agent_write": "refused-held-contested", "wrote_to_other_note": 0}  naive {"agent_write": "written", "wrote_to_other_note": 1}
+  git             engine {"agent_write": "refused-held-contested", "wrote_to_other_note": 0}  naive {"agent_write": "written", "wrote_to_other_note": 1}
+
+== RANDOM default / adversarial: 300 histories (50 seeds x 6 carriers), 3.9 s ==
+  totals {"agent_misdirect_id": 0, "agent_misdirect_path": 0, "automatic_id_rewrites": 0, "engine_deletes": 0, "fresh_dup_skips": 8510, "fresh_missing_ops": 0, "fresh_table_unequal": 0, "lost_citation_lines": 429, "markdown_ops_in_log": 0, "misdirect_post": 28, "misdirect_pre": 23, "misdirect_pre_silent": 23, "not_converged": 0, "ops_total": 8346, "race_lost_ids": 270, "race_truths": 607, "scan_mutations": 0, "settled_without_item": 174, "tables_unequal": 0}
+  refs at quiescence, before any person answers (all devices) {"MISDIRECT": 23, "agent-held-ref": 22, "deleted": 403, "held-competing": 811, "held-contested": 3033, "held-resolving": 60, "held-settling": 448, "merged-by-carrier": 233, "missing": 662, "ok": 7701, "pending-unavailable": 42}
+  refs to ids that lost a first-assignment race: before {"MISDIRECT": 15, "deleted": 140, "held-competing": 278, "held-contested": 21, "held-settling": 6, "missing": 334, "ok": 9, "pending-unavailable": 10} after a person on B {"MISDIRECT": 19, "deleted": 143, "held-competing": 51, "missing": 324, "ok": 16, "pending-unavailable": 23}
+  misdirect causes before {"Finder copy holds the id, intended note gone everywhere, two paths seen and settled inside the hold": 3, "Finder copy holds the id, intended note still exists, two paths seen and settled inside the hold": 15, "template instances share the id, intended note gone everywhere": 5} after {"Finder copy holds the id, intended note gone everywhere, two paths seen and settled inside the hold": 4, "Finder copy holds the id, intended note still exists, two paths seen and settled inside the hold": 19, "template instances share the id, intended note gone everywhere": 5}
+  attention items raised (all devices) {"conflict-markers": 395, "duplicate-key": 384, "id-competing": 2559, "id-contested": 3729, "id-in-conflict-copy": 4628, "id-left-note": 627, "id-reappeared": 254, "missing": 511, "template-has-id": 875}
+  agent writes {"refused-deleted": 15, "refused-held-competing": 45, "refused-held-contested": 66, "refused-held-settling": 42, "refused-missing": 55, "refused-stale": 226, "refused-unreadable": 7, "written": 702}
+  deletes by cause {"del:carrier": 3134, "del:finder": 452, "del:git-merge": 84, "del:obsidian": 729, "del:person-plainkeep": 290}
+  0.10 oracle over B's open items {"carrier conflict copy of one note: 0.10 sibling in custody, refs kept resolving": 131, "contest still held after one copy left (sticky)": 436, "different notes share an id (Finder copy/template): 0.10 also reports": 240, "id-competing: a different note now at the path (path reuse)": 131, "id-competing: first-assignment race (another id won the header); 0.10 F4 derived id avoided it only when both devices held the same bytes": 234, "id-competing: path gone": 18, "id-competing: the id line was lost to a carrier conflict (concurrent edit won); 0.10 kept both header values as a conflict": 58, "missing (absent, id): 0.10 absence item aging out to a logged delete (S8)": 341, "rename + late edit / concurrent rename, logged: 0.10 former chain recovered automatically": 2, "rename not logged (Finder): 0.10 also reports duplicate-id": 1, "unavailable placeholder: same in 0.10": 39}
+   syncthing       ok 55.7%  held 39.8%  missing/deleted  4.5%  merged-by-carrier 0  misdirect 0  races 113 lost ids 19  items/history 56.5  conflicts 613
+   dropbox         ok 55.7%  held 40.0%  missing/deleted  4.0%  merged-by-carrier 0  misdirect 9  races 121 lost ids 16  items/history 58.6  conflicts 581
+   obsidian-copy   ok 56.0%  held 39.8%  missing/deleted  4.0%  merged-by-carrier 0  misdirect 3  races 125 lost ids 18  items/history 58.9  conflicts 597
+   obsidian-merge  ok 55.8%  held 26.0%  missing/deleted 12.5%  merged-by-carrier 128  misdirect 0  races 83 lost ids 71  items/history 33.0  conflicts 678
+   icloud          ok 64.1%  held 26.3%  missing/deleted  6.9%  merged-by-carrier 0  misdirect 11  races 94 lost ids 80  items/history 35.9  conflicts 557
+   git             ok 58.5%  held 16.9%  missing/deleted 18.8%  merged-by-carrier 105  misdirect 0  races 71 lost ids 66  items/history 36.2  conflicts 708
+
+== RANDOM default / calm: 300 histories (50 seeds x 6 carriers), 2.5 s ==
+  totals {"agent_misdirect_id": 0, "agent_misdirect_path": 0, "automatic_id_rewrites": 0, "engine_deletes": 0, "fresh_dup_skips": 5280, "fresh_missing_ops": 0, "fresh_table_unequal": 0, "lost_citation_lines": 176, "markdown_ops_in_log": 0, "misdirect_post": 0, "misdirect_pre": 0, "misdirect_pre_silent": 0, "not_converged": 0, "ops_total": 4888, "race_lost_ids": 96, "race_truths": 271, "scan_mutations": 0, "settled_without_item": 51, "tables_unequal": 0}
+  refs at quiescence, before any person answers (all devices) {"agent-held-ref": 17, "deleted": 188, "held-competing": 411, "held-contested": 1019, "held-settling": 187, "merged-by-carrier": 20, "missing": 184, "ok": 7333, "pending-unavailable": 119}
+  refs to ids that lost a first-assignment race: before {"deleted": 80, "held-competing": 86, "held-contested": 15, "missing": 99, "pending-unavailable": 8} after a person on B {"deleted": 94, "held-competing": 22, "missing": 97, "ok": 3, "pending-unavailable": 8}
+  misdirect causes before {} after {}
+  attention items raised (all devices) {"conflict-markers": 110, "duplicate-key": 33, "id-competing": 1260, "id-contested": 1363, "id-in-conflict-copy": 2371, "id-left-note": 259, "id-reappeared": 94, "missing": 181, "template-has-id": 241}
+  agent writes {"refused-deleted": 1, "refused-held-competing": 21, "refused-held-contested": 8, "refused-held-settling": 13, "refused-missing": 26, "refused-pending-unavailable": 1, "refused-stale": 200, "refused-unreadable": 6, "written": 575}
+  deletes by cause {"del:carrier": 1652, "del:finder": 125, "del:git-merge": 22, "del:obsidian": 221, "del:person-plainkeep": 120}
+  0.10 oracle over B's open items {"carrier conflict copy of one note: 0.10 sibling in custody, refs kept resolving": 57, "contest still held after one copy left (sticky)": 189, "different notes share an id (Finder copy/template): 0.10 also reports": 40, "dup-key header (two ids in one file): 0.10 n/a, derived arrival id": 4, "id-competing: a different note now at the path (path reuse)": 48, "id-competing: first-assignment race (another id won the header); 0.10 F4 derived id avoided it only when both devices held the same bytes": 114, "id-competing: path gone": 19, "id-competing: the id line was lost to a carrier conflict (concurrent edit won); 0.10 kept both header values as a conflict": 20, "missing (absent, id): 0.10 absence item aging out to a logged delete (S8)": 124, "rename + late edit / concurrent rename, logged: 0.10 former chain recovered automatically": 1, "unavailable placeholder: same in 0.10": 80}
+   syncthing       ok 75.3%  held 20.8%  missing/deleted  4.0%  merged-by-carrier 0  misdirect 0  races 57 lost ids 3  items/history 23.4  conflicts 241
+   dropbox         ok 74.6%  held 22.7%  missing/deleted  2.6%  merged-by-carrier 0  misdirect 0  races 66 lost ids 10  items/history 26.1  conflicts 249
+   obsidian-copy   ok 73.9%  held 23.5%  missing/deleted  2.6%  merged-by-carrier 0  misdirect 0  races 64 lost ids 10  items/history 26.5  conflicts 249
+   obsidian-merge  ok 86.0%  held 10.3%  missing/deleted  3.2%  merged-by-carrier 9  misdirect 0  races 29 lost ids 20  items/history 11.7  conflicts 251
+   icloud          ok 72.5%  held 15.6%  missing/deleted  3.0%  merged-by-carrier 0  misdirect 0  races 35 lost ids 33  items/history 15.6  conflicts 249
+   git             ok 82.7%  held  7.6%  missing/deleted  8.9%  merged-by-carrier 11  misdirect 0  races 20 lost ids 20  items/history 14.9  conflicts 246
+
+== RANDOM hold_scans=0 / adversarial: 300 histories (50 seeds x 6 carriers), 3.9 s ==
+  totals {"agent_misdirect_id": 1, "agent_misdirect_path": 0, "automatic_id_rewrites": 0, "engine_deletes": 0, "fresh_dup_skips": 9819, "fresh_missing_ops": 0, "fresh_table_unequal": 0, "lost_citation_lines": 456, "markdown_ops_in_log": 0, "misdirect_post": 6, "misdirect_pre": 5, "misdirect_pre_silent": 5, "not_converged": 0, "ops_total": 9691, "race_lost_ids": 269, "race_truths": 605, "scan_mutations": 0, "settled_without_item": 0, "tables_unequal": 0}
+  refs at quiescence, before any person answers (all devices) {"MISDIRECT": 5, "agent-held-ref": 35, "deleted": 313, "held-competing": 1146, "held-contested": 3362, "held-resolving": 82, "merged-by-carrier": 245, "missing": 480, "ok": 7792, "pending-unavailable": 37}
+  refs to ids that lost a first-assignment race: before {"deleted": 76, "held-competing": 460, "held-contested": 43, "merged-by-carrier": 2, "missing": 192, "ok": 16, "pending-unavailable": 8} after a person on B {"deleted": 92, "held-competing": 7, "merged-by-carrier": 3, "missing": 242, "ok": 40, "pending-unavailable": 18}
+  misdirect causes before {"template instances share the id, intended note gone everywhere": 5} after {"template instances share the id, intended note gone everywhere": 5, "template instances share the id, intended note still exists": 1}
+  attention items raised (all devices) {"conflict-markers": 400, "duplicate-key": 443, "id-competing": 2883, "id-contested": 4149, "id-in-conflict-copy": 4742, "id-left-note": 505, "id-reappeared": 190, "missing": 521, "template-has-id": 909}
+  agent writes {"refused-deleted": 16, "refused-held-competing": 51, "refused-held-contested": 105, "refused-held-ref": 3, "refused-missing": 52, "refused-stale": 224, "refused-unreadable": 5, "written": 691}
+  deletes by cause {"del:carrier": 3142, "del:finder": 445, "del:git-merge": 90, "del:obsidian": 733, "del:person-plainkeep": 346}
+
+== RANDOM no tombstone ids, no id-left / adversarial: 300 histories (50 seeds x 6 carriers), 3.8 s ==
+  totals {"agent_misdirect_id": 0, "agent_misdirect_path": 0, "automatic_id_rewrites": 0, "engine_deletes": 0, "fresh_dup_skips": 7900, "fresh_missing_ops": 0, "fresh_table_unequal": 0, "lost_citation_lines": 438, "markdown_ops_in_log": 0, "misdirect_post": 49, "misdirect_pre": 40, "misdirect_pre_silent": 40, "not_converged": 0, "ops_total": 7646, "race_lost_ids": 264, "race_truths": 586, "scan_mutations": 0, "settled_without_item": 172, "tables_unequal": 0}
+  refs at quiescence, before any person answers (all devices) {"MISDIRECT": 40, "agent-held-ref": 16, "deleted": 56, "held-competing": 1298, "held-contested": 1474, "held-resolving": 46, "held-settling": 680, "merged-by-carrier": 237, "missing": 961, "ok": 8666, "pending-unavailable": 65}
+  refs to ids that lost a first-assignment race: before {"MISDIRECT": 15, "deleted": 13, "held-competing": 296, "held-contested": 4, "held-settling": 6, "missing": 421, "ok": 15, "pending-unavailable": 19} after a person on B {"MISDIRECT": 19, "deleted": 14, "held-competing": 71, "missing": 403, "ok": 27, "pending-unavailable": 33}
+  misdirect causes before {"Finder copy holds the id, intended note gone everywhere": 6, "Finder copy holds the id, intended note gone everywhere, two paths seen and settled inside the hold": 7, "Finder copy holds the id, intended note still exists, two paths seen and settled inside the hold": 16, "other, intended note gone everywhere": 3, "template instances share the id, intended note gone everywhere": 5, "template instances share the id, intended note gone everywhere, two paths seen and settled inside the hold": 3} after {"Finder copy holds the id, intended note gone everywhere": 8, "Finder copy holds the id, intended note gone everywhere, two paths seen and settled inside the hold": 9, "Finder copy holds the id, intended note still exists, two paths seen and settled inside the hold": 19, "other, intended note gone everywhere": 4, "template instances share the id, intended note gone everywhere": 5, "template instances share the id, intended note gone everywhere, two paths seen and settled inside the hold": 4}
+  attention items raised (all devices) {"conflict-markers": 395, "duplicate-key": 357, "id-competing": 2588, "id-contested": 2235, "id-in-conflict-copy": 4534, "missing": 495, "template-has-id": 865}
+  agent writes {"refused-deleted": 13, "refused-held-competing": 42, "refused-held-contested": 36, "refused-held-settling": 43, "refused-missing": 66, "refused-stale": 227, "refused-unreadable": 7, "written": 717}
+  deletes by cause {"del:carrier": 3130, "del:finder": 473, "del:git-merge": 85, "del:obsidian": 724, "del:person-plainkeep": 296}
+
+== RANDOM no placeholder metadata check / adversarial: 300 histories (50 seeds x 6 carriers), 3.9 s ==
+  totals {"agent_misdirect_id": 0, "agent_misdirect_path": 0, "automatic_id_rewrites": 0, "engine_deletes": 0, "fresh_dup_skips": 8510, "fresh_missing_ops": 0, "fresh_table_unequal": 0, "lost_citation_lines": 429, "markdown_ops_in_log": 0, "misdirect_post": 28, "misdirect_pre": 23, "misdirect_pre_silent": 23, "not_converged": 0, "ops_total": 8347, "race_lost_ids": 270, "race_truths": 607, "scan_mutations": 0, "settled_without_item": 173, "tables_unequal": 0}
+  refs at quiescence, before any person answers (all devices) {"MISDIRECT": 23, "agent-held-ref": 22, "deleted": 403, "held-competing": 811, "held-contested": 3033, "held-resolving": 60, "held-settling": 448, "merged-by-carrier": 233, "missing": 681, "ok": 7711, "pending-unavailable": 13}
+  refs to ids that lost a first-assignment race: before {"MISDIRECT": 15, "deleted": 140, "held-competing": 278, "held-contested": 21, "held-settling": 6, "missing": 342, "ok": 9, "pending-unavailable": 2} after a person on B {"MISDIRECT": 19, "deleted": 143, "held-competing": 51, "missing": 331, "ok": 16, "pending-unavailable": 16}
+  misdirect causes before {"Finder copy holds the id, intended note gone everywhere, two paths seen and settled inside the hold": 3, "Finder copy holds the id, intended note still exists, two paths seen and settled inside the hold": 15, "template instances share the id, intended note gone everywhere": 5} after {"Finder copy holds the id, intended note gone everywhere, two paths seen and settled inside the hold": 4, "Finder copy holds the id, intended note still exists, two paths seen and settled inside the hold": 19, "template instances share the id, intended note gone everywhere": 5}
+  attention items raised (all devices) {"conflict-markers": 395, "duplicate-key": 384, "id-competing": 2559, "id-contested": 3734, "id-in-conflict-copy": 4628, "id-left-note": 627, "id-reappeared": 252, "missing": 511, "template-has-id": 875}
+  agent writes {"refused-deleted": 15, "refused-held-competing": 45, "refused-held-contested": 66, "refused-held-settling": 42, "refused-missing": 55, "refused-stale": 226, "refused-unreadable": 7, "written": 702}
+  deletes by cause {"del:carrier": 3134, "del:finder": 452, "del:git-merge": 84, "del:obsidian": 729, "del:person-plainkeep": 290}
+
+== RANDOM detection off (receipts, conflict copies) / adversarial: 300 histories (50 seeds x 6 carriers), 3.2 s ==
+  totals {"agent_misdirect_id": 0, "agent_misdirect_path": 0, "automatic_id_rewrites": 0, "engine_deletes": 0, "fresh_dup_skips": 6912, "fresh_missing_ops": 0, "fresh_table_unequal": 0, "lost_citation_lines": 420, "markdown_ops_in_log": 0, "misdirect_post": 19, "misdirect_pre": 14, "misdirect_pre_silent": 14, "not_converged": 0, "ops_total": 6744, "race_lost_ids": 289, "race_truths": 613, "scan_mutations": 0, "settled_without_item": 165, "tables_unequal": 0}
+  refs at quiescence, before any person answers (all devices) {"MISDIRECT": 14, "agent-held-ref": 11, "deleted": 408, "held-contested": 3123, "held-resolving": 34, "held-settling": 431, "merged-by-carrier": 232, "missing": 1048, "ok": 8259, "pending-unavailable": 174}
+  refs to ids that lost a first-assignment race: before {"MISDIRECT": 12, "deleted": 177, "held-contested": 27, "held-settling": 6, "missing": 590, "ok": 9, "pending-unavailable": 95} after a person on B {"MISDIRECT": 15, "deleted": 214, "missing": 756, "ok": 22, "pending-unavailable": 129}
+  misdirect causes before {"Finder copy holds the id, intended note gone everywhere, two paths seen and settled inside the hold": 2, "Finder copy holds the id, intended note still exists, two paths seen and settled inside the hold": 12} after {"Finder copy holds the id, intended note gone everywhere, two paths seen and settled inside the hold": 3, "Finder copy holds the id, intended note still exists, two paths seen and settled inside the hold": 16}
+  attention items raised (all devices) {"conflict-markers": 406, "duplicate-key": 364, "id-contested": 3703, "id-left-note": 640, "id-reappeared": 267, "missing": 506, "template-has-id": 881}
+  agent writes {"refused-deleted": 9, "refused-held-contested": 63, "refused-held-settling": 41, "refused-missing": 63, "refused-pending-unavailable": 3, "refused-stale": 218, "refused-unreadable": 7, "written": 728}
+  deletes by cause {"del:carrier": 3085, "del:finder": 451, "del:git-merge": 86, "del:obsidian": 718, "del:person-plainkeep": 290}
+
+== RANDOM create with id (plainkeep-made notes) / adversarial: 300 histories (50 seeds x 6 carriers), 4.1 s ==
+  totals {"agent_misdirect_id": 0, "agent_misdirect_path": 0, "automatic_id_rewrites": 0, "engine_deletes": 0, "fresh_dup_skips": 9195, "fresh_missing_ops": 0, "fresh_table_unequal": 0, "lost_citation_lines": 423, "markdown_ops_in_log": 0, "misdirect_post": 14, "misdirect_pre": 9, "misdirect_pre_silent": 9, "not_converged": 0, "ops_total": 9027, "race_lost_ids": 276, "race_truths": 533, "scan_mutations": 0, "settled_without_item": 208, "tables_unequal": 0}
+  refs at quiescence, before any person answers (all devices) {"MISDIRECT": 9, "agent-held-ref": 30, "deleted": 385, "held-competing": 955, "held-contested": 3156, "held-resolving": 26, "held-settling": 390, "merged-by-carrier": 241, "missing": 609, "ok": 7245, "pending-unavailable": 64}
+  refs to ids that lost a first-assignment race: before {"MISDIRECT": 6, "deleted": 126, "held-competing": 332, "held-contested": 87, "missing": 277, "ok": 4, "pending-unavailable": 13} after a person on B {"MISDIRECT": 8, "deleted": 135, "held-competing": 75, "held-contested": 4, "missing": 314, "ok": 37, "pending-unavailable": 27}
+  misdirect causes before {"Finder copy holds the id, intended note gone everywhere": 3, "Finder copy holds the id, intended note still exists": 6} after {"Finder copy holds the id, intended note gone everywhere": 4, "Finder copy holds the id, intended note still exists": 8, "other, intended note still exists": 2}
+  attention items raised (all devices) {"conflict-markers": 349, "duplicate-key": 467, "id-competing": 3392, "id-contested": 4472, "id-in-conflict-copy": 5267, "id-left-note": 723, "id-reappeared": 267, "missing": 596, "template-has-id": 828}
+  agent writes {"refused-deleted": 10, "refused-held-competing": 32, "refused-held-contested": 65, "refused-held-ref": 2, "refused-held-settling": 34, "refused-missing": 68, "refused-pending-unavailable": 2, "refused-stale": 278, "refused-unreadable": 9, "written": 639}
+  deletes by cause {"del:carrier": 3294, "del:finder": 437, "del:git-merge": 99, "del:obsidian": 684, "del:person-plainkeep": 363}
+
+== RANDOM create with id (plainkeep-made notes) / calm: 300 histories (50 seeds x 6 carriers), 2.6 s ==
+  totals {"agent_misdirect_id": 0, "agent_misdirect_path": 0, "automatic_id_rewrites": 0, "engine_deletes": 0, "fresh_dup_skips": 5432, "fresh_missing_ops": 0, "fresh_table_unequal": 0, "lost_citation_lines": 180, "markdown_ops_in_log": 0, "misdirect_post": 0, "misdirect_pre": 3, "misdirect_pre_silent": 3, "not_converged": 0, "ops_total": 5267, "race_lost_ids": 96, "race_truths": 231, "scan_mutations": 0, "settled_without_item": 92, "tables_unequal": 0}
+  refs at quiescence, before any person answers (all devices) {"MISDIRECT": 3, "agent-held-ref": 19, "deleted": 186, "held-competing": 393, "held-contested": 936, "held-resolving": 6, "held-settling": 167, "merged-by-carrier": 43, "missing": 248, "ok": 7336, "pending-unavailable": 109}
+  refs to ids that lost a first-assignment race: before {"deleted": 43, "held-competing": 92, "held-contested": 7, "missing": 73, "pending-unavailable": 13} after a person on B {"deleted": 53, "held-competing": 28, "missing": 73, "ok": 3, "pending-unavailable": 13}
+  misdirect causes before {"Finder copy holds the id, intended note still exists": 3} after {}
+  attention items raised (all devices) {"conflict-markers": 105, "duplicate-key": 74, "id-competing": 1528, "id-contested": 1382, "id-in-conflict-copy": 2874, "id-left-note": 245, "id-reappeared": 83, "missing": 277, "template-has-id": 255}
+  agent writes {"refused-deleted": 6, "refused-held-competing": 20, "refused-held-contested": 13, "refused-held-settling": 12, "refused-missing": 33, "refused-stale": 189, "refused-unreadable": 4, "written": 471}
+  deletes by cause {"del:carrier": 1798, "del:finder": 160, "del:git-merge": 29, "del:obsidian": 236, "del:person-plainkeep": 120}
+
+== RANDOM derived ids (0.10 F4) / adversarial: 300 histories (50 seeds x 6 carriers), 3.9 s ==
+  totals {"agent_misdirect_id": 0, "agent_misdirect_path": 0, "automatic_id_rewrites": 0, "engine_deletes": 0, "fresh_dup_skips": 8031, "fresh_missing_ops": 0, "fresh_table_unequal": 0, "lost_citation_lines": 427, "markdown_ops_in_log": 0, "misdirect_post": 34, "misdirect_pre": 27, "misdirect_pre_silent": 21, "not_converged": 0, "ops_total": 7821, "race_lost_ids": 165, "race_truths": 422, "scan_mutations": 0, "settled_without_item": 179, "tables_unequal": 0}
+  refs at quiescence, before any person answers (all devices) {"MISDIRECT": 27, "agent-held-ref": 26, "deleted": 352, "held-competing": 681, "held-contested": 3011, "held-resolving": 20, "held-settling": 388, "merged-by-carrier": 218, "missing": 486, "ok": 7851, "pending-unavailable": 60}
+  refs to ids that lost a first-assignment race: before {"deleted": 127, "held-competing": 205, "held-contested": 33, "missing": 157, "ok": 7, "pending-unavailable": 10} after a person on B {"deleted": 138, "held-competing": 25, "missing": 166, "ok": 32, "pending-unavailable": 19}
+  misdirect causes before {"Finder copy holds the id, intended note gone everywhere, two paths seen and settled inside the hold": 18, "one derived id given to two different notes (same path, same bytes), intended note still exists": 9} after {"Finder copy holds the id, intended note gone everywhere, two paths seen and settled inside the hold": 24, "one derived id given to two different notes (same path, same bytes), intended note still exists": 10}
+  attention items raised (all devices) {"conflict-markers": 340, "duplicate-key": 351, "id-competing": 1773, "id-contested": 3490, "id-in-conflict-copy": 4648, "id-left-note": 482, "id-reappeared": 263, "missing": 414, "template-has-id": 903}
+  agent writes {"refused-deleted": 5, "refused-held-competing": 18, "refused-held-contested": 46, "refused-held-ref": 4, "refused-held-settling": 44, "refused-missing": 66, "refused-offline": 1, "refused-stale": 257, "refused-unreadable": 5, "written": 656}
+  deletes by cause {"del:carrier": 3368, "del:finder": 471, "del:git-merge": 78, "del:obsidian": 697, "del:person-plainkeep": 369}
+
+== RANDOM derived ids + create with id / calm: 300 histories (50 seeds x 6 carriers), 2.6 s ==
+  totals {"agent_misdirect_id": 0, "agent_misdirect_path": 0, "automatic_id_rewrites": 0, "engine_deletes": 0, "fresh_dup_skips": 5136, "fresh_missing_ops": 0, "fresh_table_unequal": 0, "lost_citation_lines": 170, "markdown_ops_in_log": 0, "misdirect_post": 0, "misdirect_pre": 2, "misdirect_pre_silent": 2, "not_converged": 0, "ops_total": 5043, "race_lost_ids": 34, "race_truths": 163, "scan_mutations": 0, "settled_without_item": 50, "tables_unequal": 0}
+  refs at quiescence, before any person answers (all devices) {"MISDIRECT": 2, "agent-held-ref": 9, "deleted": 131, "held-competing": 345, "held-contested": 893, "held-resolving": 9, "held-settling": 272, "merged-by-carrier": 40, "missing": 148, "ok": 6843, "pending-unavailable": 122}
+  refs to ids that lost a first-assignment race: before {"deleted": 10, "held-competing": 32, "missing": 30, "pending-unavailable": 2} after a person on B {"deleted": 13, "held-competing": 1, "missing": 21, "pending-unavailable": 4}
+  misdirect causes before {"Finder copy holds the id, intended note still exists": 2} after {}
+  attention items raised (all devices) {"conflict-markers": 110, "duplicate-key": 84, "id-competing": 1335, "id-contested": 1371, "id-in-conflict-copy": 3042, "id-left-note": 207, "id-reappeared": 49, "missing": 237, "template-has-id": 200}
+  agent writes {"refused-deleted": 2, "refused-held-competing": 33, "refused-held-contested": 14, "refused-held-settling": 27, "refused-missing": 22, "refused-offline": 2, "refused-pending-unavailable": 3, "refused-stale": 193, "refused-unreadable": 2, "written": 541}
+  deletes by cause {"del:carrier": 1604, "del:finder": 127, "del:git-merge": 16, "del:obsidian": 192, "del:person-plainkeep": 142}
+
+== RANDOM items not replicated (device-local) / adversarial: 300 histories (50 seeds x 6 carriers), 3.7 s ==
+  totals {"agent_misdirect_id": 0, "agent_misdirect_path": 0, "automatic_id_rewrites": 0, "engine_deletes": 0, "fresh_dup_skips": 5559, "fresh_missing_ops": 0, "fresh_table_unequal": 0, "lost_citation_lines": 444, "markdown_ops_in_log": 0, "misdirect_post": 29, "misdirect_pre": 31, "misdirect_pre_silent": 31, "not_converged": 0, "ops_total": 5174, "race_lost_ids": 283, "race_truths": 604, "scan_mutations": 0, "settled_without_item": 1015, "tables_unequal": 0}
+  refs at quiescence, before any person answers (all devices) {"MISDIRECT": 31, "deleted": 156, "held-competing": 994, "held-contested": 1923, "held-resolving": 15, "held-settling": 789, "merged-by-carrier": 246, "missing": 942, "ok": 8300, "pending-unavailable": 74}
+  refs to ids that lost a first-assignment race: before {"MISDIRECT": 6, "deleted": 56, "held-competing": 287, "held-contested": 17, "held-settling": 6, "missing": 439, "ok": 9, "pending-unavailable": 13} after a person on B {"MISDIRECT": 4, "deleted": 38, "held-competing": 105, "held-contested": 7, "missing": 436, "ok": 21, "pending-unavailable": 18}
+  misdirect causes before {"Finder copy holds the id, intended note gone everywhere": 4, "Finder copy holds the id, intended note gone everywhere, two paths seen and settled inside the hold": 7, "Finder copy holds the id, intended note still exists": 5, "Finder copy holds the id, intended note still exists, two paths seen and settled inside the hold": 9, "other, intended note gone everywhere": 2, "template instances share the id, intended note gone everywhere": 4} after {"Finder copy holds the id, intended note gone everywhere": 6, "Finder copy holds the id, intended note gone everywhere, two paths seen and settled inside the hold": 7, "Finder copy holds the id, intended note still exists": 6, "Finder copy holds the id, intended note still exists, two paths seen and settled inside the hold": 4, "template instances share the id, intended note gone everywhere": 6}
+  attention items raised (all devices) {"conflict-markers": 394, "duplicate-key": 367, "id-competing": 1935, "id-contested": 1011, "id-in-conflict-copy": 4609, "id-left-note": 1020, "id-reappeared": 91, "missing": 499, "template-has-id": 869}
+  agent writes {"refused-deleted": 15, "refused-held-competing": 29, "refused-held-contested": 61, "refused-held-settling": 38, "refused-missing": 59, "refused-offline": 1, "refused-pending-unavailable": 1, "refused-stale": 225, "refused-unreadable": 7, "written": 707}
+  deletes by cause {"del:carrier": 3128, "del:finder": 447, "del:git-merge": 83, "del:obsidian": 731, "del:person-plainkeep": 290}
+
+== RANDOM not sticky / adversarial: 300 histories (50 seeds x 6 carriers), 3.9 s ==
+  totals {"agent_misdirect_id": 1, "agent_misdirect_path": 0, "automatic_id_rewrites": 0, "engine_deletes": 0, "fresh_dup_skips": 8404, "fresh_missing_ops": 0, "fresh_table_unequal": 0, "lost_citation_lines": 436, "markdown_ops_in_log": 0, "misdirect_post": 44, "misdirect_pre": 35, "misdirect_pre_silent": 27, "not_converged": 0, "ops_total": 8291, "race_lost_ids": 262, "race_truths": 590, "scan_mutations": 0, "settled_without_item": 175, "tables_unequal": 0}
+  refs at quiescence, before any person answers (all devices) {"MISDIRECT": 35, "agent-held-ref": 16, "deleted": 400, "held-competing": 1207, "held-contested": 1831, "held-resolving": 52, "held-settling": 436, "merged-by-carrier": 225, "missing": 645, "ok": 8625, "pending-unavailable": 44}
+  refs to ids that lost a first-assignment race: before {"MISDIRECT": 15, "deleted": 135, "held-competing": 287, "held-contested": 20, "held-settling": 6, "missing": 310, "ok": 12, "pending-unavailable": 10} after a person on B {"MISDIRECT": 19, "deleted": 138, "held-competing": 50, "missing": 284, "ok": 23, "pending-unavailable": 23}
+  misdirect causes before {"Finder copy holds the id, intended note gone everywhere, two paths seen and settled inside the hold": 3, "Finder copy holds the id, intended note still exists": 3, "Finder copy holds the id, intended note still exists, two paths seen and settled inside the hold": 18, "template instances share the id, intended note gone everywhere": 11} after {"Finder copy holds the id, intended note gone everywhere, two paths seen and settled inside the hold": 4, "Finder copy holds the id, intended note still exists": 4, "Finder copy holds the id, intended note still exists, two paths seen and settled inside the hold": 23, "template instances share the id, intended note gone everywhere": 13}
+  attention items raised (all devices) {"conflict-markers": 395, "duplicate-key": 365, "id-competing": 2532, "id-contested": 4087, "id-in-conflict-copy": 4529, "id-left-note": 651, "id-reappeared": 299, "missing": 499, "template-has-id": 863}
+  agent writes {"refused-deleted": 13, "refused-held-competing": 47, "refused-held-contested": 38, "refused-held-settling": 42, "refused-missing": 59, "refused-stale": 223, "refused-unreadable": 7, "written": 715}
+  deletes by cause {"del:carrier": 3133, "del:finder": 463, "del:git-merge": 85, "del:obsidian": 728, "del:person-plainkeep": 290}
+
+== RANDOM naive binding / adversarial: 300 histories (50 seeds x 6 carriers), 3.9 s ==
+  totals {"agent_misdirect_id": 13, "agent_misdirect_path": 0, "automatic_id_rewrites": 0, "engine_deletes": 0, "fresh_dup_skips": 8750, "fresh_missing_ops": 0, "fresh_table_unequal": 0, "lost_citation_lines": 444, "markdown_ops_in_log": 0, "misdirect_post": 523, "misdirect_pre": 611, "misdirect_pre_silent": 215, "not_converged": 0, "ops_total": 8529, "race_lost_ids": 274, "race_truths": 617, "scan_mutations": 0, "settled_without_item": 176, "tables_unequal": 0}
+  refs at quiescence, before any person answers (all devices) {"MISDIRECT": 611, "agent-held-ref": 30, "deleted": 348, "held-competing": 532, "held-contested": 2126, "held-resolving": 35, "held-settling": 223, "merged-by-carrier": 378, "missing": 481, "ok": 9313, "pending-unavailable": 36}
+  refs to ids that lost a first-assignment race: before {"MISDIRECT": 58, "deleted": 113, "held-competing": 180, "held-contested": 17, "held-settling": 4, "merged-by-carrier": 47, "missing": 214, "ok": 201, "pending-unavailable": 7} after a person on B {"MISDIRECT": 51, "deleted": 145, "held-competing": 16, "merged-by-carrier": 30, "missing": 262, "ok": 117, "pending-unavailable": 21}
+  misdirect causes before {"Finder copy holds the id, intended note gone everywhere, two paths seen and settled inside the hold": 3, "Finder copy holds the id, intended note still exists": 25, "Finder copy holds the id, intended note still exists, two paths seen and settled inside the hold": 19, "other, intended note gone everywhere": 71, "other, intended note gone everywhere, two paths seen and settled inside the hold": 3, "other, intended note still exists": 419, "other, intended note still exists, two paths seen and settled inside the hold": 58, "template instances share the id, intended note gone everywhere": 5, "template instances share the id, intended note still exists": 8} after {"Finder copy holds the id, intended note gone everywhere, two paths seen and settled inside the hold": 3, "Finder copy holds the id, intended note still exists": 11, "Finder copy holds the id, intended note still exists, two paths seen and settled inside the hold": 16, "other, intended note gone everywhere": 51, "other, intended note gone everywhere, two paths seen and settled inside the hold": 2, "other, intended note still exists": 376, "other, intended note still exists, two paths seen and settled inside the hold": 55, "template instances share the id, intended note gone everywhere": 5, "template instances share the id, intended note still exists": 4}
+  attention items raised (all devices) {"conflict-markers": 399, "duplicate-key": 379, "id-competing": 2571, "id-contested": 3905, "id-in-conflict-copy": 4764, "id-left-note": 639, "id-reappeared": 233, "missing": 507, "template-has-id": 874}
+  agent writes {"refused-deleted": 13, "refused-held-competing": 34, "refused-held-contested": 49, "refused-held-settling": 21, "refused-missing": 51, "refused-offline": 1, "refused-stale": 229, "refused-unreadable": 7, "written": 742}
+  deletes by cause {"del:carrier": 3145, "del:finder": 451, "del:git-merge": 89, "del:obsidian": 709, "del:person-plainkeep": 323}
+
+== RANDOM path revision = hash only / adversarial: 300 histories (50 seeds x 6 carriers), 3.9 s ==
+  totals {"agent_misdirect_id": 0, "agent_misdirect_path": 1, "automatic_id_rewrites": 0, "engine_deletes": 0, "fresh_dup_skips": 8501, "fresh_missing_ops": 0, "fresh_table_unequal": 0, "lost_citation_lines": 429, "markdown_ops_in_log": 0, "misdirect_post": 28, "misdirect_pre": 23, "misdirect_pre_silent": 23, "not_converged": 0, "ops_total": 8337, "race_lost_ids": 270, "race_truths": 606, "scan_mutations": 0, "settled_without_item": 174, "tables_unequal": 0}
+  refs at quiescence, before any person answers (all devices) {"MISDIRECT": 23, "agent-held-ref": 22, "deleted": 403, "held-competing": 811, "held-contested": 3033, "held-resolving": 60, "held-settling": 448, "merged-by-carrier": 232, "missing": 660, "ok": 7705, "pending-unavailable": 42}
+  refs to ids that lost a first-assignment race: before {"MISDIRECT": 15, "deleted": 140, "held-competing": 278, "held-contested": 21, "held-settling": 6, "missing": 332, "ok": 9, "pending-unavailable": 10} after a person on B {"MISDIRECT": 19, "deleted": 143, "held-competing": 51, "missing": 325, "ok": 16, "pending-unavailable": 23}
+  misdirect causes before {"Finder copy holds the id, intended note gone everywhere, two paths seen and settled inside the hold": 3, "Finder copy holds the id, intended note still exists, two paths seen and settled inside the hold": 15, "template instances share the id, intended note gone everywhere": 5} after {"Finder copy holds the id, intended note gone everywhere, two paths seen and settled inside the hold": 4, "Finder copy holds the id, intended note still exists, two paths seen and settled inside the hold": 19, "template instances share the id, intended note gone everywhere": 5}
+  attention items raised (all devices) {"conflict-markers": 394, "duplicate-key": 384, "id-competing": 2555, "id-contested": 3729, "id-in-conflict-copy": 4625, "id-left-note": 627, "id-reappeared": 254, "missing": 511, "template-has-id": 875}
+  agent writes {"refused-deleted": 15, "refused-held-competing": 45, "refused-held-contested": 66, "refused-held-settling": 42, "refused-missing": 55, "refused-stale": 225, "refused-unreadable": 7, "written": 703}
+  deletes by cause {"del:carrier": 3135, "del:finder": 452, "del:git-merge": 84, "del:obsidian": 729, "del:person-plainkeep": 290}

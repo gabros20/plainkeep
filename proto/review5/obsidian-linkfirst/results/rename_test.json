@@ -1,0 +1,132 @@
+{
+ "app": "1.15.1",
+ "newLinkFormat": "shortest",
+ "cases": [
+  {
+   "case": 1,
+   "label": "rename in place, update links ON",
+   "alwaysUpdateLinks": true,
+   "renamed_to": "r1/notes/kitchen-plan-1.md",
+   "result": {
+    "ms": 4,
+    "modal": []
+   },
+   "modal_after_3s": [],
+   "typed": null,
+   "editor_text": null,
+   "files_at_resolve": {
+    "r1/notes/kitchen-plan-1.md": "# Kitchen plan 1\n\n## Budget\n\nText. ^b1\n",
+    "r1/Home.md": "---\nup: \"[[kitchen-plan-1]]\"\nrelated:\n  - \"[[kitchen-plan-1|label in a property]]\"\n---\n\n# Home 1\n\n- A bare [[kitchen-plan-1]]\n- B labelled [[kitchen-plan-1|my label]]\n- C heading [[kitchen-plan-1#Budget]]\n- D block [[kitchen-plan-1#^b1]]\n- E embed ![[kitchen-plan-1]]\n- F path [[kitchen-plan-1]]\n- G markdown [md](kitchen-plan-1.md)\n- H code `[[Kitchen plan 1]]`\n- Typed:\n",
+    "r1/other/weekly.md": "# Weekly 1\n\nSee [[kitchen-plan-1]] and [[kitchen-plan-1#Budget|the budget]].\n"
+   },
+   "files_after_3s": {
+    "r1/notes/kitchen-plan-1.md": "# Kitchen plan 1\n\n## Budget\n\nText. ^b1\n",
+    "r1/Home.md": "---\nup: \"[[kitchen-plan-1]]\"\nrelated:\n  - \"[[kitchen-plan-1|label in a property]]\"\n---\n\n# Home 1\n\n- A bare [[kitchen-plan-1]]\n- B labelled [[kitchen-plan-1|my label]]\n- C heading [[kitchen-plan-1#Budget]]\n- D block [[kitchen-plan-1#^b1]]\n- E embed ![[kitchen-plan-1]]\n- F path [[kitchen-plan-1]]\n- G markdown [md](kitchen-plan-1.md)\n- H code `[[Kitchen plan 1]]`\n- Typed:\n",
+    "r1/other/weekly.md": "# Weekly 1\n\nSee [[kitchen-plan-1]] and [[kitchen-plan-1#Budget|the budget]].\n"
+   },
+   "changed_after_resolve": [],
+   "unresolved_after": {}
+  },
+  {
+   "case": 2,
+   "label": "rename in place, update links OFF",
+   "alwaysUpdateLinks": false,
+   "renamed_to": "r2/notes/kitchen-plan-2.md",
+   "result": {
+    "ms": 123066,
+    "modal": []
+   },
+   "modal_after_3s": [],
+   "typed": null,
+   "editor_text": null,
+   "files_at_resolve": {
+    "r2/notes/kitchen-plan-2.md": "# Kitchen plan 2\n\n## Budget\n\nText. ^b2\n",
+    "r2/Home.md": "---\nup: \"[[kitchen-plan-2]]\"\nrelated:\n  - \"[[kitchen-plan-2|label in a property]]\"\n---\n\n# Home 2\n\n- A bare [[kitchen-plan-2]]\n- B labelled [[kitchen-plan-2|my label]]\n- C heading [[kitchen-plan-2#Budget]]\n- D block [[kitchen-plan-2#^b2]]\n- E embed ![[kitchen-plan-2]]\n- F path [[kitchen-plan-2]]\n- G markdown [md](kitchen-plan-2.md)\n- H code `[[Kitchen plan 2]]`\n- Typed:\n",
+    "r2/other/weekly.md": "# Weekly 2\n\nSee [[kitchen-plan-2]] and [[kitchen-plan-2#Budget|the budget]].\n"
+   },
+   "files_after_3s": {
+    "r2/notes/kitchen-plan-2.md": "# Kitchen plan 2\n\n## Budget\n\nText. ^b2\n",
+    "r2/Home.md": "---\nup: \"[[kitchen-plan-2]]\"\nrelated:\n  - \"[[kitchen-plan-2|label in a property]]\"\n---\n\n# Home 2\n\n- A bare [[kitchen-plan-2]]\n- B labelled [[kitchen-plan-2|my label]]\n- C heading [[kitchen-plan-2#Budget]]\n- D block [[kitchen-plan-2#^b2]]\n- E embed ![[kitchen-plan-2]]\n- F path [[kitchen-plan-2]]\n- G markdown [md](kitchen-plan-2.md)\n- H code `[[Kitchen plan 2]]`\n- Typed:\n",
+    "r2/other/weekly.md": "# Weekly 2\n\nSee [[kitchen-plan-2]] and [[kitchen-plan-2#Budget|the budget]].\n"
+   },
+   "changed_after_resolve": [],
+   "unresolved_after": {}
+  },
+  {
+   "case": 3,
+   "label": "rename while Home has unsaved typing, ON",
+   "alwaysUpdateLinks": true,
+   "renamed_to": "r3/notes/kitchen-plan-3.md",
+   "result": {
+    "ms": 19,
+    "modal": []
+   },
+   "modal_after_3s": [],
+   "typed": " unsaved3",
+   "editor_text": "---\nup: \"[[kitchen-plan-3]]\"\nrelated:\n  - \"[[kitchen-plan-3|label in a property]]\"\n---\n\n# Home 3\n\n- A bare [[kitchen-plan-3]]\n- B labelled [[kitchen-plan-3|my label]]\n- C heading [[kitchen-plan-3#Budget]]\n- D block [[kitchen-plan-3#^b3]]\n- E embed ![[kitchen-plan-3]]\n- F path [[kitchen-plan-3]]\n- G markdown [md](kitchen-plan-3.md)\n- H code `[[Kitchen plan 3]]`\n- Typed:\n unsaved3",
+   "files_at_resolve": {
+    "r3/notes/kitchen-plan-3.md": "# Kitchen plan 3\n\n## Budget\n\nText. ^b3\n",
+    "r3/Home.md": "---\nup: \"[[kitchen-plan-3]]\"\nrelated:\n  - \"[[kitchen-plan-3|label in a property]]\"\n---\n\n# Home 3\n\n- A bare [[kitchen-plan-3]]\n- B labelled [[kitchen-plan-3|my label]]\n- C heading [[kitchen-plan-3#Budget]]\n- D block [[kitchen-plan-3#^b3]]\n- E embed ![[kitchen-plan-3]]\n- F path [[kitchen-plan-3]]\n- G markdown [md](kitchen-plan-3.md)\n- H code `[[Kitchen plan 3]]`\n- Typed:\n",
+    "r3/other/weekly.md": "# Weekly 3\n\nSee [[kitchen-plan-3]] and [[kitchen-plan-3#Budget|the budget]].\n"
+   },
+   "files_after_3s": {
+    "r3/notes/kitchen-plan-3.md": "# Kitchen plan 3\n\n## Budget\n\nText. ^b3\n",
+    "r3/Home.md": "---\nup: \"[[kitchen-plan-3]]\"\nrelated:\n  - \"[[kitchen-plan-3|label in a property]]\"\n---\n\n# Home 3\n\n- A bare [[kitchen-plan-3]]\n- B labelled [[kitchen-plan-3|my label]]\n- C heading [[kitchen-plan-3#Budget]]\n- D block [[kitchen-plan-3#^b3]]\n- E embed ![[kitchen-plan-3]]\n- F path [[kitchen-plan-3]]\n- G markdown [md](kitchen-plan-3.md)\n- H code `[[Kitchen plan 3]]`\n- Typed:\n unsaved3",
+    "r3/other/weekly.md": "# Weekly 3\n\nSee [[kitchen-plan-3]] and [[kitchen-plan-3#Budget|the budget]].\n"
+   },
+   "changed_after_resolve": [
+    "r3/Home.md"
+   ],
+   "unresolved_after": {}
+  },
+  {
+   "case": 4,
+   "label": "move to another folder + rename, ON",
+   "alwaysUpdateLinks": true,
+   "renamed_to": "r4/projects/kitchen-plan-4.md",
+   "result": {
+    "error": "Error: ENOENT: no such file or directory, rename '/private/tmp/claude-501/-Users-tamas-Documents-Personal-Projects-plainkeep/a5cf69e8-7f30-4453-b848-5059d8074f7e/scratchpad/linkfirst/vault2/r4/notes/Kitchen plan 4.md' -> '/private/tmp/claude-501/-Users-tamas-Documents-Personal-Projects-plainkeep/a5cf69e8-7f30-4453-b848-5059d8074f7e/scratchpad/linkfirst/vault2/r4/projects/kitchen-plan-4.md'"
+   },
+   "modal_after_3s": [],
+   "typed": null,
+   "editor_text": null,
+   "files_at_resolve": {
+    "r4/projects/kitchen-plan-4.md": null,
+    "r4/Home.md": "---\nup: \"[[Kitchen plan 4]]\"\nrelated:\n  - \"[[Kitchen plan 4|label in a property]]\"\n---\n\n# Home 4\n\n- A bare [[Kitchen plan 4]]\n- B labelled [[Kitchen plan 4|my label]]\n- C heading [[Kitchen plan 4#Budget]]\n- D block [[Kitchen plan 4#^b4]]\n- E embed ![[Kitchen plan 4]]\n- F path [[r4/notes/Kitchen plan 4]]\n- G markdown [md](notes/Kitchen%20plan%204.md)\n- H code `[[Kitchen plan 4]]`\n- Typed:\n",
+    "r4/other/weekly.md": "# Weekly 4\n\nSee [[Kitchen plan 4]] and [[Kitchen plan 4#Budget|the budget]].\n"
+   },
+   "files_after_3s": {
+    "r4/projects/kitchen-plan-4.md": null,
+    "r4/Home.md": "---\nup: \"[[Kitchen plan 4]]\"\nrelated:\n  - \"[[Kitchen plan 4|label in a property]]\"\n---\n\n# Home 4\n\n- A bare [[Kitchen plan 4]]\n- B labelled [[Kitchen plan 4|my label]]\n- C heading [[Kitchen plan 4#Budget]]\n- D block [[Kitchen plan 4#^b4]]\n- E embed ![[Kitchen plan 4]]\n- F path [[r4/notes/Kitchen plan 4]]\n- G markdown [md](notes/Kitchen%20plan%204.md)\n- H code `[[Kitchen plan 4]]`\n- Typed:\n",
+    "r4/other/weekly.md": "# Weekly 4\n\nSee [[Kitchen plan 4]] and [[Kitchen plan 4#Budget|the budget]].\n"
+   },
+   "changed_after_resolve": [],
+   "unresolved_after": {}
+  },
+  {
+   "case": 5,
+   "label": "move the whole folder notes -> archive, ON",
+   "alwaysUpdateLinks": true,
+   "renamed_to": "r5/archive/Kitchen plan 5.md",
+   "result": {
+    "ms": 8,
+    "modal": []
+   },
+   "modal_after_3s": [],
+   "typed": null,
+   "editor_text": null,
+   "files_at_resolve": {
+    "r5/archive/Kitchen plan 5.md": "# Kitchen plan 5\n\n## Budget\n\nText. ^b5\n",
+    "r5/Home.md": "---\nup: \"[[Kitchen plan 5]]\"\nrelated:\n  - \"[[Kitchen plan 5|label in a property]]\"\n---\n\n# Home 5\n\n- A bare [[Kitchen plan 5]]\n- B labelled [[Kitchen plan 5|my label]]\n- C heading [[Kitchen plan 5#Budget]]\n- D block [[Kitchen plan 5#^b5]]\n- E embed ![[Kitchen plan 5]]\n- F path [[Kitchen plan 5]]\n- G markdown [md](Kitchen%20plan%205.md)\n- H code `[[Kitchen plan 5]]`\n- Typed:\n",
+    "r5/other/weekly.md": "# Weekly 5\n\nSee [[Kitchen plan 5]] and [[Kitchen plan 5#Budget|the budget]].\n"
+   },
+   "files_after_3s": {
+    "r5/archive/Kitchen plan 5.md": "# Kitchen plan 5\n\n## Budget\n\nText. ^b5\n",
+    "r5/Home.md": "---\nup: \"[[Kitchen plan 5]]\"\nrelated:\n  - \"[[Kitchen plan 5|label in a property]]\"\n---\n\n# Home 5\n\n- A bare [[Kitchen plan 5]]\n- B labelled [[Kitchen plan 5|my label]]\n- C heading [[Kitchen plan 5#Budget]]\n- D block [[Kitchen plan 5#^b5]]\n- E embed ![[Kitchen plan 5]]\n- F path [[Kitchen plan 5]]\n- G markdown [md](Kitchen%20plan%205.md)\n- H code `[[Kitchen plan 5]]`\n- Typed:\n",
+    "r5/other/weekly.md": "# Weekly 5\n\nSee [[Kitchen plan 5]] and [[Kitchen plan 5#Budget|the budget]].\n"
+   },
+   "changed_after_resolve": [],
+   "unresolved_after": {}
+  }
+ ]
+}

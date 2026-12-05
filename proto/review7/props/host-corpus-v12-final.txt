@@ -1,0 +1,170 @@
+== versions: ['1.14.4', '1.15.1'] identical results per part: {'read': True, 'round': True, 'probe': True}
+== reading: props11.parse against Obsidian's metadata cache (c/<case>.md)
+  1.14.4: {'value-agree': 273, 'diag:number-not-portable': 18, 'value-unsupported': 41, 'diag:unsupported-value': 41, 'agree-absent': 24, 'diag:key-not-text': 3, 'diag:header-after-bom': 1, 'diag:header-lone-cr': 1, 'diag:fence-not-exact': 1}
+  1.15.1: {'value-agree': 273, 'diag:number-not-portable': 18, 'value-unsupported': 41, 'diag:unsupported-value': 41, 'agree-absent': 24, 'diag:key-not-text': 3, 'diag:header-after-bom': 1, 'diag:header-lone-cr': 1, 'diag:fence-not-exact': 1}
+== scalar probe: `v: <text>` through Obsidian's parseYaml (fixture scalars + 3000 random strings)
+  1.14.4: {'agree': 1849, 'unsupported': 72, 'both-invalid': 1213}
+  1.15.1: {'agree': 1849, 'unsupported': 72, 'both-invalid': 1213}
+== writer quoting: props11.needs_quotes vs Obsidian's stringifyYaml, and readback of our written form
+  1.14.4: {'same-decision': 2967, 'obsidian-roundtrip-ok': 3080, 'we-quote-obsidian-plain': 113, 'our-form-read-back-exactly': 3080, 'OUR-FORM-LOST': 0}
+     we quote, Obsidian plain:        'yes'            Obsidian: 'v: yes'
+     we quote, Obsidian plain:        'no'             Obsidian: 'v: no'
+     we quote, Obsidian plain:        'on'             Obsidian: 'v: on'
+     we quote, Obsidian plain:        'off'            Obsidian: 'v: off'
+     we quote, Obsidian plain:        'y'              Obsidian: 'v: y'
+     we quote, Obsidian plain:        'n'              Obsidian: 'v: n'
+     we quote, Obsidian plain:        'a\tb'           Obsidian: 'v: a\tb'
+     we quote, Obsidian plain:        '...'            Obsidian: 'v: ...'
+     we quote, Obsidian plain:        '---'            Obsidian: 'v: ---'
+     we quote, Obsidian plain:        'a\u2028b'       Obsidian: 'v: a\u2028b'
+     we quote, Obsidian plain:        '+\t 9\t{9'      Obsidian: 'v: +\t 9\t{9'
+     we quote, Obsidian plain:        '+\t@`]?>`'      Obsidian: 'v: +\t@`]?>`'
+  1.15.1: {'same-decision': 2967, 'obsidian-roundtrip-ok': 3080, 'we-quote-obsidian-plain': 113, 'our-form-read-back-exactly': 3080, 'OUR-FORM-LOST': 0}
+     we quote, Obsidian plain:        'yes'            Obsidian: 'v: yes'
+     we quote, Obsidian plain:        'no'             Obsidian: 'v: no'
+     we quote, Obsidian plain:        'on'             Obsidian: 'v: on'
+     we quote, Obsidian plain:        'off'            Obsidian: 'v: off'
+     we quote, Obsidian plain:        'y'              Obsidian: 'v: y'
+     we quote, Obsidian plain:        'n'              Obsidian: 'v: n'
+     we quote, Obsidian plain:        'a\tb'           Obsidian: 'v: a\tb'
+     we quote, Obsidian plain:        '...'            Obsidian: 'v: ...'
+     we quote, Obsidian plain:        '---'            Obsidian: 'v: ---'
+     we quote, Obsidian plain:        'a\u2028b'       Obsidian: 'v: a\u2028b'
+     we quote, Obsidian plain:        '+\t 9\t{9'      Obsidian: 'v: +\t 9\t{9'
+     we quote, Obsidian plain:        '+\t@`]?>`'      Obsidian: 'v: +\t@`]?>`'
+  stringifyYaml of other values:
+     {"v":12.5}                   -> 'v: 12.5\n'
+     {"v":0}                      -> 'v: 0\n'
+     {"v":1e+21}                  -> 'v: 1e+21\n'
+     {"v":1e-7}                   -> 'v: 1e-7\n'
+     {"v":123456789012345680000}  -> 'v: 123456789012345680000\n'
+     {"v":[1,"a",null,true]}      -> 'v:\n  - 1\n  - a\n  - \n  - true\n'
+     {"v":[]}                     -> 'v: []\n'
+     {"v":null}                   -> 'v:\n'
+     {"v":true}                   -> 'v: true\n'
+     {"v":{"a":1}}                -> 'v:\n  a: 1\n'
+     {"date created":1}           -> 'date created: 1\n'
+     {"a: b":1}                   -> '"a: b": 1\n'
+     {"#k":1}                     -> '"#k": 1\n'
+     {"1":1}                      -> '"1": 1\n'
+     {"":1}                       -> '"": 1\n'
+     {"v":"x\ny"}                 -> 'v: |-\n  x\n  y\n'
+     {"v":"x\ny\n"}               -> 'v: |\n  x\n  y\n'
+     {"v":" lead\nx"}             -> 'v: |2-\n   lead\n  x\n'
+     {"v":0.30000000000000004}    -> 'v: 0.30000000000000004\n'
+     {"v":[["a"]]}                -> 'v:\n  - - a\n'
+     {"v":"[[x]]"}                -> 'v: "[[x]]"\n'
+     {"v":["[[x]]","[[y]]"]}      -> 'v:\n  - "[[x]]"\n  - "[[y]]"\n'
+== Obsidian processFrontMatter round trips (rt-noop: fm => {}, rt-touch: fm.touched = 1, rt-change: a value)
+  1.14.4: {'rt-change:bytes-unchanged': 1, 'rt-change:hash-changed': 162, 'rt-change:on-header-we-do-not-write': 5, 'rt-change:refused': 17, 'rt-noop:bytes-unchanged': 81, 'rt-noop:hash-changed:number-not-portable': 6, 'rt-noop:hash-changed:unsupported-value': 16, 'rt-noop:hash-kept': 140, 'rt-noop:on-header-we-do-not-write': 5, 'rt-noop:refused': 17, 'rt-touch:bytes-unchanged': 1, 'rt-touch:hash-changed:number-not-portable': 6, 'rt-touch:hash-changed:obsidian-duplicates-header:header-after-bom': 1, 'rt-touch:hash-changed:obsidian-duplicates-header:header-lone-cr': 1, 'rt-touch:hash-changed:unsupported-value': 16, 'rt-touch:hash-kept': 138, 'rt-touch:on-header-we-do-not-write': 5, 'rt-touch:refused': 17}
+  1.14.4 rewrite detail (rt-touch, files Obsidian rewrote): {'key-lines-identical': 152, 'key-lines-rewritten': 161, 'comment-lines-before': 5, 'comment-lines-kept': 0, 'body-bytes-changed': 2}
+  1.15.1: {'rt-change:bytes-unchanged': 1, 'rt-change:hash-changed': 162, 'rt-change:on-header-we-do-not-write': 5, 'rt-change:refused': 17, 'rt-noop:bytes-unchanged': 81, 'rt-noop:hash-changed:number-not-portable': 6, 'rt-noop:hash-changed:unsupported-value': 16, 'rt-noop:hash-kept': 140, 'rt-noop:on-header-we-do-not-write': 5, 'rt-noop:refused': 17, 'rt-touch:bytes-unchanged': 1, 'rt-touch:hash-changed:number-not-portable': 6, 'rt-touch:hash-changed:obsidian-duplicates-header:header-after-bom': 1, 'rt-touch:hash-changed:obsidian-duplicates-header:header-lone-cr': 1, 'rt-touch:hash-changed:unsupported-value': 16, 'rt-touch:hash-kept': 138, 'rt-touch:on-header-we-do-not-write': 5, 'rt-touch:refused': 17}
+  1.15.1 rewrite detail (rt-touch, files Obsidian rewrote): {'key-lines-identical': 152, 'key-lines-rewritten': 161, 'comment-lines-before': 5, 'comment-lines-kept': 0, 'body-bytes-changed': 2}
+      ('rt-noop', 's047', 'number-not-portable', [('v', {'num': '9007199254740993'}, {'num': '9007199254740992'}), ('k047', {'num': '9007199254740993'}, {'num': '9007199254740992'})])
+      ('rt-touch', 's047', 'number-not-portable', [('v', {'num': '9007199254740993'}, {'num': '9007199254740992'}), ('k047', {'num': '9007199254740993'}, {'num': '9007199254740992'})])
+      ('rt-noop', 's048', 'number-not-portable', [('v', {'num': '12345678901234567890'}, {'num': '12345678901234567000'}), ('k048', {'num': '12345678901234567890'}, {'num': '12345678901234567000'})])
+      ('rt-touch', 's048', 'number-not-portable', [('v', {'num': '12345678901234567890'}, {'num': '12345678901234567000'}), ('k048', {'num': '12345678901234567890'}, {'num': '12345678901234567000'})])
+      ('rt-noop', 's051', 'number-not-portable', [('v', {'num': '1.0000000000000001'}, {'num': '1'}), ('k051', {'num': '1.0000000000000001'}, {'num': '1'})])
+      ('rt-touch', 's051', 'number-not-portable', [('v', {'num': '1.0000000000000001'}, {'num': '1'}), ('k051', {'num': '1.0000000000000001'}, {'num': '1'})])
+      ('rt-noop', 's054', 'number-not-portable', [('v', {'num': '1e+400'}, {'unsupported': 'inf-nan'}), ('k054', {'num': '1e+400'}, {'unsupported': 'inf-nan'})])
+      ('rt-touch', 's054', 'number-not-portable', [('v', {'num': '1e+400'}, {'unsupported': 'inf-nan'}), ('k054', {'num': '1e+400'}, {'unsupported': 'inf-nan'})])
+      ('rt-noop', 's055', 'number-not-portable', [('v', {'num': '-1e+400'}, {'unsupported': 'inf-nan'}), ('k055', {'num': '-1e+400'}, {'unsupported': 'inf-nan'})])
+      ('rt-touch', 's055', 'number-not-portable', [('v', {'num': '-1e+400'}, {'unsupported': 'inf-nan'}), ('k055', {'num': '-1e+400'}, {'unsupported': 'inf-nan'})])
+      ('rt-noop', 's056', 'number-not-portable', [('v', {'num': '1e-400'}, {'num': '0'}), ('k056', {'num': '1e-400'}, {'num': '0'})])
+      ('rt-touch', 's056', 'number-not-portable', [('v', {'num': '1e-400'}, {'num': '0'}), ('k056', {'num': '1e-400'}, {'num': '0'})])
+      ('rt-noop', 's059', 'unsupported-value', [('v', {'unsupported': 'inf-nan'}, {'unsupported': 'inf-nan'}), ('k059', {'unsupported': 'inf-nan'}, {'unsupported': 'inf-nan'})])
+      ('rt-touch', 's059', 'unsupported-value', [('v', {'unsupported': 'inf-nan'}, {'unsupported': 'inf-nan'}), ('k059', {'unsupported': 'inf-nan'}, {'unsupported': 'inf-nan'})])
+      ('rt-noop', 's060', 'unsupported-value', [('v', {'unsupported': 'inf-nan'}, {'unsupported': 'inf-nan'}), ('k060', {'unsupported': 'inf-nan'}, {'unsupported': 'inf-nan'})])
+      ('rt-touch', 's060', 'unsupported-value', [('v', {'unsupported': 'inf-nan'}, {'unsupported': 'inf-nan'}), ('k060', {'unsupported': 'inf-nan'}, {'unsupported': 'inf-nan'})])
+      ('rt-noop', 's062', 'unsupported-value', [('v', {'unsupported': 'inf-nan'}, {'unsupported': 'inf-nan'}), ('k062', {'unsupported': 'inf-nan'}, {'unsupported': 'inf-nan'})])
+      ('rt-touch', 's062', 'unsupported-value', [('v', {'unsupported': 'inf-nan'}, {'unsupported': 'inf-nan'}), ('k062', {'unsupported': 'inf-nan'}, {'unsupported': 'inf-nan'})])
+      ('rt-noop', 's072', 'unsupported-value', [('v', {'unsupported': 'nested'}, [{'unsupported': 'nested'}]), ('k072', {'unsupported': 'nested'}, [{'unsupported': 'nested'}])])
+      ('rt-touch', 's072', 'unsupported-value', [('v', {'unsupported': 'nested'}, [{'unsupported': 'nested'}]), ('k072', {'unsupported': 'nested'}, [{'unsupported': 'nested'}])])
+      ('rt-noop', 's074', 'unsupported-value', [('v', {'unsupported': 'nested'}, [{'unsupported': 'nested'}]), ('k074', {'unsupported': 'nested'}, [{'unsupported': 'nested'}])])
+      ('rt-touch', 's074', 'unsupported-value', [('v', {'unsupported': 'nested'}, [{'unsupported': 'nested'}]), ('k074', {'unsupported': 'nested'}, [{'unsupported': 'nested'}])])
+      ('rt-noop', 's080', 'unsupported-value', [('v', {'unsupported': 'nested'}, ['a', {'unsupported': 'nested'}]), ('k080', {'unsupported': 'nested'}, ['a', {'unsupported': 'nested'}])])
+      ('rt-touch', 's080', 'unsupported-value', [('v', {'unsupported': 'nested'}, ['a', {'unsupported': 'nested'}]), ('k080', {'unsupported': 'nested'}, ['a', {'unsupported': 'nested'}])])
+      ('rt-noop', 's081', 'unsupported-value', [('v', {'unsupported': 'nested'}, ['a', {'unsupported': 'nested'}]), ('k081', {'unsupported': 'nested'}, ['a', {'unsupported': 'nested'}])])
+      ('rt-touch', 's081', 'unsupported-value', [('v', {'unsupported': 'nested'}, ['a', {'unsupported': 'nested'}]), ('k081', {'unsupported': 'nested'}, ['a', {'unsupported': 'nested'}])])
+      ('rt-noop', 's082', 'unsupported-value', [('v', {'unsupported': 'map'}, {'unsupported': 'map'}), ('k082', {'unsupported': 'map'}, {'unsupported': 'map'})])
+      ('rt-touch', 's082', 'unsupported-value', [('v', {'unsupported': 'map'}, {'unsupported': 'map'}), ('k082', {'unsupported': 'map'}, {'unsupported': 'map'})])
+      ('rt-noop', 's100', 'unsupported-value', [('v', {'unsupported': 'anchor'}, 'value'), ('k100', {'unsupported': 'anchor'}, 'value')])
+      ('rt-touch', 's100', 'unsupported-value', [('v', {'unsupported': 'anchor'}, 'value'), ('k100', {'unsupported': 'anchor'}, 'value')])
+      ('rt-noop', 's102', 'unsupported-value', [('v', {'unsupported': 'tag'}, '123'), ('k102', {'unsupported': 'tag'}, '123')])
+      ('rt-touch', 's102', 'unsupported-value', [('v', {'unsupported': 'tag'}, '123'), ('k102', {'unsupported': 'tag'}, '123')])
+      ('rt-noop', 's103', 'unsupported-value', [('v', {'unsupported': 'tag'}, {'num': '3'}), ('k103', {'unsupported': 'tag'}, {'num': '3'})])
+      ('rt-touch', 's103', 'unsupported-value', [('v', {'unsupported': 'tag'}, {'num': '3'}), ('k103', {'unsupported': 'tag'}, {'num': '3'})])
+      ('rt-noop', 's104', 'unsupported-value', [('v', {'unsupported': 'tag'}, 'x'), ('k104', {'unsupported': 'tag'}, 'x')])
+      ('rt-touch', 's104', 'unsupported-value', [('v', {'unsupported': 'tag'}, 'x'), ('k104', {'unsupported': 'tag'}, 'x')])
+      ('rt-noop', 'nested-map', 'unsupported-value', [('v', {'unsupported': 'map'}, {'unsupported': 'map'})])
+      ('rt-touch', 'nested-map', 'unsupported-value', [('v', {'unsupported': 'map'}, {'unsupported': 'map'})])
+      ('rt-noop', 'anchor-alias', 'unsupported-value', [('base', {'unsupported': 'anchor'}, 'hello'), ('copy', {'unsupported': 'alias'}, 'hello')])
+      ('rt-touch', 'anchor-alias', 'unsupported-value', [('base', {'unsupported': 'anchor'}, 'hello'), ('copy', {'unsupported': 'alias'}, 'hello')])
+== what Obsidian writes (rt-touch, selected cases)
+  -- rich: error=None
+     before: '---\n# a header comment\ntype: note\nid: pk_abcdefghijklmnopqrst\ntitle: "Meeting: Q4"\ntags: [alpha, beta]\nprice: 12.50\ncount: 3\nflag: "yes"\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: "12345678901234567890"\ncode: "0012"\nup: "[[Parent note]]"\nrel:\n  - "[[A]]"\n  - "[[B]]"\nempty:\nquote: \'single\'\nrat'
+     after:  '---\ntype: note\nid: pk_abcdefghijklmnopqrst\ntitle: "Meeting: Q4"\ntags:\n  - alpha\n  - beta\nprice: 12.5\ncount: 3\nflag: yes\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: "12345678901234567890"\ncode: "0012"\nup: "[[Parent note]]"\nrel:\n  - "[[A]]"\n  - "[[B]]"\nempty:\nquote: single\nratio: 1\nneg: 0\nhexed:'
+  -- comments: error=None
+     before: '---\n# top comment\nv: a # trailing\n# between\nw: b\n---\n\nBody.\n'
+     after:  '---\nv: a\nw: b\ntouched: 1\n---\n\nBody.\n'
+  -- tags-flow: error=None
+     before: '---\ntags: [alpha, beta/gamma, "#hash"]\naliases: [One, "Two Words"]\ncssclasses: wide\n---\n\nBody.\n'
+     after:  '---\ntags:\n  - alpha\n  - beta/gamma\n  - "#hash"\naliases:\n  - One\n  - Two Words\ncssclasses: wide\ntouched: 1\n---\n\nBody.\n'
+  -- crlf: error=None
+     before: '---\r\nv: 1\r\nw: [a, b]\r\n---\r\n\r\nBody.\r\n'
+     after:  '---\r\nv: 1\nw:\n  - a\n  - b\ntouched: 1\n---\r\n\r\nBody.\r\n'
+  -- bom: error=None
+     before: '\ufeff---\nv: 1\n---\n\nBody.\n'
+     after:  '---\ntouched: 1\n---\n\ufeff---\nv: 1\n---\n\nBody.\n'
+  -- lone-cr: error=None
+     before: '---\rv: 1\r---\r\rBody.\r'
+     after:  '---\ntouched: 1\n---\n---\rv: 1\r---\r\rBody.\r'
+  -- literal: error=None
+     before: '---\nv: |\n  line one\n  line two\n---\n\nBody.\n'
+     after:  '---\nv: |\n  line one\n  line two\ntouched: 1\n---\n\nBody.\n'
+  -- folded: error=None
+     before: '---\nv: >\n  a\n  b\n\n  c\n---\n\nBody.\n'
+     after:  '---\nv: |\n  a b\n  c\ntouched: 1\n---\n\nBody.\n'
+  -- key-quoted: error=None
+     before: '---\n"quoted key": 1\n\'single key\': 2\n"a: b": 3\n---\n\nBody.\n'
+     after:  '---\nquoted key: 1\nsingle key: 2\n"a: b": 3\ntouched: 1\n---\n\nBody.\n'
+  -- s041: error=None
+     before: '---\nv: 12.50\nk041: 12.50\n---\n\nBody.\n'
+     after:  '---\nv: 12.5\nk041: 12.5\ntouched: 1\n---\n\nBody.\n'
+  -- s046: error=None
+     before: '---\nv: 9007199254740992\nk046: 9007199254740992\n---\n\nBody.\n'
+     after:  '---\nv: 9007199254740992\nk046: 9007199254740992\ntouched: 1\n---\n\nBody.\n'
+  -- s048: error=None
+     before: '---\nv: 12345678901234567890\nk048: 12345678901234567890\n---\n\nBody.\n'
+     after:  '---\nv: 12345678901234567000\nk048: 12345678901234567000\ntouched: 1\n---\n\nBody.\n'
+  -- s036: error=None
+     before: '---\nv: -0\nk036: -0\n---\n\nBody.\n'
+     after:  '---\nv: 0\nk036: 0\ntouched: 1\n---\n\nBody.\n'
+  -- s019: error=None
+     before: '---\nv: nUll\nk019: nUll\n---\n\nBody.\n'
+     after:  '---\nv: nUll\nk019: nUll\ntouched: 1\n---\n\nBody.\n'
+  -- s001: error=None
+     before: '---\nv: no\nk001: no\n---\n\nBody.\n'
+     after:  '---\nv: no\nk001: no\ntouched: 1\n---\n\nBody.\n'
+  -- s076: error=None
+     before: '---\nv: [a, b]\nk076: [a, b]\n---\n\nBody.\n'
+     after:  '---\nv:\n  - a\n  - b\nk076:\n  - a\n  - b\ntouched: 1\n---\n\nBody.\n'
+  -- s064: error=None
+     before: '---\nv: 2026-11-29T10:00:00Z\nk064: 2026-11-29T10:00:00Z\n---\n\nBody.\n'
+     after:  '---\nv: 2026-11-29T10:00:00Z\nk064: 2026-11-29T10:00:00Z\ntouched: 1\n---\n\nBody.\n'
+  -- s085: error=None
+     before: "---\nv: ''\nk085: ''\n---\n\nBody.\n"
+     after:  '---\nv: ""\nk085: ""\ntouched: 1\n---\n\nBody.\n'
+  -- anchor-alias: error=None
+     before: '---\nbase: &b hello\ncopy: *b\n---\n\nBody.\n'
+     after:  '---\nbase: hello\ncopy: hello\ntouched: 1\n---\n\nBody.\n'
+  -- long-string: error=None
+     before: '---\nv: word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end\n---\n\nBody.\n'
+     after:  '---\nv: word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end\ntouched: 1\n---\n\nBody.\n'
+== props11.write: Obsidian reads back exactly the intended values; untouched lines byte for byte
+  1.14.4: {'edited-key-exact': 2430, 'empty-ok': 27, 'new-key-line-same-as-obsidian': 162, 'untouched-bytes-kept': 2403, 'untouched-key-same-in-obsidian': 2756}
+  1.15.1: {'edited-key-exact': 2430, 'empty-ok': 27, 'new-key-line-same-as-obsidian': 162, 'untouched-bytes-kept': 2403, 'untouched-key-same-in-obsidian': 2756}
+== hash vectors
+  flow+comment+12.50 == block+12.5: True; value change differs: True
+  key order (RFC 8785, UTF-16 code units): {"🎉":2,"！":1}  (U+1F389 sorts before U+FF01 by UTF-16 units)
+== failures: 0

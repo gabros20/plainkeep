@@ -1,0 +1,19 @@
+{
+ "focus_after_cmd_n": {
+  "tag": "DIV",
+  "cls": "view-header-title",
+  "inline": false
+ },
+ "while_in_it": [
+  "notes/Buy milk 2.md",
+  "notes/buy-milk.md"
+ ],
+ "after_leaving": [
+  "notes/buy-milk-2.md",
+  "notes/buy-milk.md"
+ ],
+ "new": "---\ntype: note\nid: pk_ixqsf7nr3rcjp4zz7dom\naliases:\n  - Buy milk 2\n---\n\n# Buy milk 2\n\nand eggs",
+ "log": [
+  "Enrolled \"Buy milk 2\" as notes/buy-milk-2.md, heading added"
+ ]
+}

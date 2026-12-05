@@ -1,0 +1,494 @@
+[
+ {
+  "adopted": [
+   "legacy/wiki/**",
+   "projects/*/notes"
+  ],
+  "unmanaged": [
+   "README.md",
+   "legacy/**"
+  ],
+  "path": "legacy/wiki/a.md",
+  "expect": "adopted"
+ },
+ {
+  "adopted": [
+   "legacy/wiki/**",
+   "projects/*/notes"
+  ],
+  "unmanaged": [
+   "README.md",
+   "legacy/**"
+  ],
+  "path": "legacy/old/a.md",
+  "expect": "unmanaged"
+ },
+ {
+  "adopted": [
+   "legacy/wiki/**",
+   "projects/*/notes"
+  ],
+  "unmanaged": [
+   "README.md",
+   "legacy/**"
+  ],
+  "path": "projects/p/notes/a.md",
+  "expect": "adopted"
+ },
+ {
+  "adopted": [
+   "legacy/wiki/**",
+   "projects/*/notes"
+  ],
+  "unmanaged": [
+   "README.md",
+   "legacy/**"
+  ],
+  "path": "projects/p/other/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "legacy/wiki/**",
+   "projects/*/notes"
+  ],
+  "unmanaged": [
+   "README.md",
+   "legacy/**"
+  ],
+  "path": "README.md",
+  "expect": "unmanaged"
+ },
+ {
+  "adopted": [
+   "legacy/wiki/**",
+   "projects/*/notes"
+  ],
+  "unmanaged": [
+   "README.md",
+   "legacy/**"
+  ],
+  "path": "docs2/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "legacy/wiki/**",
+   "projects/*/notes"
+  ],
+  "unmanaged": [
+   "README.md",
+   "legacy/**"
+  ],
+  "path": "x/y/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "legacy/wiki/**",
+   "projects/*/notes"
+  ],
+  "unmanaged": [
+   "README.md",
+   "legacy/**"
+  ],
+  "path": "x/z/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "legacy/wiki/**",
+   "projects/*/notes"
+  ],
+  "unmanaged": [
+   "README.md",
+   "legacy/**"
+  ],
+  "path": "x/y/z/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "legacy/wiki/**",
+   "projects/*/notes"
+  ],
+  "unmanaged": [
+   "README.md",
+   "legacy/**"
+  ],
+  "path": "STRASSE/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "legacy/wiki/**",
+   "projects/*/notes"
+  ],
+  "unmanaged": [
+   "README.md",
+   "legacy/**"
+  ],
+  "path": "plainkeep/vault.md",
+  "expect": "reserved"
+ },
+ {
+  "adopted": [
+   "legacy/wiki/**",
+   "projects/*/notes"
+  ],
+  "unmanaged": [
+   "README.md",
+   "legacy/**"
+  ],
+  "path": "z/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "docs2/**"
+  ],
+  "unmanaged": [
+   "docs2/**"
+  ],
+  "path": "legacy/wiki/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "docs2/**"
+  ],
+  "unmanaged": [
+   "docs2/**"
+  ],
+  "path": "legacy/old/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "docs2/**"
+  ],
+  "unmanaged": [
+   "docs2/**"
+  ],
+  "path": "projects/p/notes/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "docs2/**"
+  ],
+  "unmanaged": [
+   "docs2/**"
+  ],
+  "path": "projects/p/other/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "docs2/**"
+  ],
+  "unmanaged": [
+   "docs2/**"
+  ],
+  "path": "README.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "docs2/**"
+  ],
+  "unmanaged": [
+   "docs2/**"
+  ],
+  "path": "docs2/a.md",
+  "expect": "unmanaged"
+ },
+ {
+  "adopted": [
+   "docs2/**"
+  ],
+  "unmanaged": [
+   "docs2/**"
+  ],
+  "path": "x/y/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "docs2/**"
+  ],
+  "unmanaged": [
+   "docs2/**"
+  ],
+  "path": "x/z/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "docs2/**"
+  ],
+  "unmanaged": [
+   "docs2/**"
+  ],
+  "path": "x/y/z/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "docs2/**"
+  ],
+  "unmanaged": [
+   "docs2/**"
+  ],
+  "path": "STRASSE/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "docs2/**"
+  ],
+  "unmanaged": [
+   "docs2/**"
+  ],
+  "path": "plainkeep/vault.md",
+  "expect": "reserved"
+ },
+ {
+  "adopted": [
+   "docs2/**"
+  ],
+  "unmanaged": [
+   "docs2/**"
+  ],
+  "path": "z/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "x/**",
+   "x/y/**"
+  ],
+  "unmanaged": [
+   "x/y/*.md"
+  ],
+  "path": "legacy/wiki/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "x/**",
+   "x/y/**"
+  ],
+  "unmanaged": [
+   "x/y/*.md"
+  ],
+  "path": "legacy/old/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "x/**",
+   "x/y/**"
+  ],
+  "unmanaged": [
+   "x/y/*.md"
+  ],
+  "path": "projects/p/notes/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "x/**",
+   "x/y/**"
+  ],
+  "unmanaged": [
+   "x/y/*.md"
+  ],
+  "path": "projects/p/other/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "x/**",
+   "x/y/**"
+  ],
+  "unmanaged": [
+   "x/y/*.md"
+  ],
+  "path": "README.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "x/**",
+   "x/y/**"
+  ],
+  "unmanaged": [
+   "x/y/*.md"
+  ],
+  "path": "docs2/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "x/**",
+   "x/y/**"
+  ],
+  "unmanaged": [
+   "x/y/*.md"
+  ],
+  "path": "x/y/a.md",
+  "expect": "unmanaged"
+ },
+ {
+  "adopted": [
+   "x/**",
+   "x/y/**"
+  ],
+  "unmanaged": [
+   "x/y/*.md"
+  ],
+  "path": "x/z/a.md",
+  "expect": "adopted"
+ },
+ {
+  "adopted": [
+   "x/**",
+   "x/y/**"
+  ],
+  "unmanaged": [
+   "x/y/*.md"
+  ],
+  "path": "x/y/z/a.md",
+  "expect": "adopted"
+ },
+ {
+  "adopted": [
+   "x/**",
+   "x/y/**"
+  ],
+  "unmanaged": [
+   "x/y/*.md"
+  ],
+  "path": "STRASSE/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "x/**",
+   "x/y/**"
+  ],
+  "unmanaged": [
+   "x/y/*.md"
+  ],
+  "path": "plainkeep/vault.md",
+  "expect": "reserved"
+ },
+ {
+  "adopted": [
+   "x/**",
+   "x/y/**"
+  ],
+  "unmanaged": [
+   "x/y/*.md"
+  ],
+  "path": "z/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "Straße/**"
+  ],
+  "unmanaged": [],
+  "path": "legacy/wiki/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "Straße/**"
+  ],
+  "unmanaged": [],
+  "path": "legacy/old/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "Straße/**"
+  ],
+  "unmanaged": [],
+  "path": "projects/p/notes/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "Straße/**"
+  ],
+  "unmanaged": [],
+  "path": "projects/p/other/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "Straße/**"
+  ],
+  "unmanaged": [],
+  "path": "README.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "Straße/**"
+  ],
+  "unmanaged": [],
+  "path": "docs2/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "Straße/**"
+  ],
+  "unmanaged": [],
+  "path": "x/y/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "Straße/**"
+  ],
+  "unmanaged": [],
+  "path": "x/z/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "Straße/**"
+  ],
+  "unmanaged": [],
+  "path": "x/y/z/a.md",
+  "expect": "stray"
+ },
+ {
+  "adopted": [
+   "Straße/**"
+  ],
+  "unmanaged": [],
+  "path": "STRASSE/a.md",
+  "expect": "adopted"
+ },
+ {
+  "adopted": [
+   "Straße/**"
+  ],
+  "unmanaged": [],
+  "path": "plainkeep/vault.md",
+  "expect": "reserved"
+ },
+ {
+  "adopted": [
+   "Straße/**"
+  ],
+  "unmanaged": [],
+  "path": "z/a.md",
+  "expect": "stray"
+ }
+]

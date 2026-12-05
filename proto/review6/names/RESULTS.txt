@@ -1,0 +1,104 @@
+review6 / names : PKF 0.11 R40 (portable names, collision key), plus a real git test on this Mac.
+Run: python3 -B run_all.py <scratch dir>   (writes raw_names.txt; the git test works only inside <scratch dir>)
+Machine: macOS (Darwin 27.2), APFS data volume, git 2.56.1, Python 3.12.0 (Unicode 15.0.0).
+
+FILES
+  portable11.py       check_component / check_path (R40 rules), collision_key, collisions (files and folders),
+                      unicode_report / dump (per-version tables)
+  test_portable11.py  14 unit tests (all pass)
+  gitcheck.py         the real test: APFS probe + git branches with colliding names, an engine scan per step
+  run_all.py          tests + cross-version key tables (Python 3.9 / 3.12 / 3.13 / 3.14) + gitcheck -> raw_names.txt
+
+1. THE R40 CHECK (portable11.py, tested)
+   forbidden `< > : " / \ | ? *`; C0 controls and U+007F (C1 is allowed); in note names also `# ^ [ ] |`
+     (folders may contain them)
+   Windows device names CON PRN AUX NUL COM0-9 LPT0-9 COM¹²³ LPT¹²³, any case, with any extension
+     (`aux.tar.gz`), and with trailing spaces before the dot (`CON .md`), because Win32 strips them.
+     This last part is my reading; R40 does not say it. COM10 / CONSOLE / COM⁴ are allowed.
+   leading dot; trailing dot or space; component <= 255 UTF-8 bytes; path <= 1023 UTF-8 bytes;
+     `name-long` warning above 200 UTF-16 units (applied to the vault-relative path; R40 leaves open whether it
+     means the path or a component); `not-nfc` for names found in NFD.
+
+2. THE COLLISION KEY: the literal R40 key is wrong in a measurable way
+   Python's str.casefold() is Unicode full case folding (CaseFolding C + F, no Turkic T). Python 3.12 uses
+   Unicode 15.0.0, exactly the pinned table.
+   Over 63,881 canonical-caseless equivalence classes (Unicode D145) built from every folding or combining
+   code point plus pairs of 7 combining marks:
+     fold(NFC(x))         (R40 as written)  splits 130 classes, e.g. U+015A `Ś` vs U+017F U+0301 `ſ́`
+     NFC(fold(NFC(x)))                      splits  60, e.g. U+1FB3 U+0301 U+0323 vs U+1FBC U+0323 U+0301
+     NFC(fold(NFD(x)))    (D145, in NFC)    splits   0, merges 0 distinct classes    <- portable11 default
+   Pin the key as NFC(casefold(NFD(x))). Folding can produce non-NFC output, and U+0345 folds to U+03B9 with a
+   different combining class, which is why D145 normalises first with NFD.
+   Python / Unicode versions (code points whose key differs from the code point itself):
+     Python 3.9.6   Unicode 13.0.0  2,576   (40 fewer than 15.0: U+2C2F, U+A7C0, U+A7D0, U+A7D6, U+A7D8, U+10570...)
+     Python 3.12    Unicode 15.0.0  2,616   (the pinned table)
+     Python 3.13.5  Unicode 15.1.0  2,616   identical to 15.0
+     Python 3.14.3  Unicode 16.0.0  2,643   +27: U+1C89->1C8A, U+A7CB->0264, U+A7CC->A7CD, U+A7DA->A7DB,
+                                            U+A7DC->019B, Garay U+10D50-10D65 -> U+10D70-10D85
+     No existing mapping changed between versions. Additions touch only code points unassigned in 15.0, but
+     U+A7CB and U+A7DC fold onto old letters (ɤ U+0264, ƛ U+019B). So a 16.0 key merges a name using them
+     with an existing 15.0 name.
+   What APFS itself merges (real probe: create one name, try O_EXCL on the other, 16 pairs).
+     APFS on this Mac is case-insensitive and normalisation-insensitive. It treated every pair as one file:
+     Notes/notes; Café NFC/NFD; Projects/projects; Straße/Strasse; ẞ/ß; ﬁle/file; ς/σ; K (Kelvin)/k;
+     Ω (Ohm)/ω; İ/i̇; ǅ/ǆ; ᾳ/αι; ſ/s; Cherokee U+13A0/U+AB70. It ALSO merged the two Unicode 16.0 pairs:
+     Garay U+10D50/U+10D70 and U+1C89/U+1C8A.
+     So full folding matches APFS for every pair tested (no over-reporting on a Mac). The pinned 15.0 table
+     UNDER-reports against this Mac for the 27 Unicode-16 code points: such a pair is reported portable, yet
+     the Mac cannot hold both. Re-pin to 16.0, or state that names with code points unassigned in the pinned
+     version are reported `name-unportable` (unassigned-code-point).
+
+3. REAL GIT TEST (gitcheck.py, in the scratch dir, git isolated from the user's config)
+   `git init` here writes core.ignorecase=true and core.precomposeunicode=true.
+   The trees were built with plumbing (hash-object, update-index -z --index-info with
+   core.precomposeunicode=false, write-tree, commit-tree):
+     main          Kitchen plan.md, Résumé ideas.md (NFC), メモ.md, Notes.md (id …upper), Projects/Plan.md, Café.md (NFC)
+     collide       main + notes.md (id …lower), Café.md in NFD (id …nfd), projects/Other.md
+     collide-case  main + notes.md, projects/Other.md
+     collide-nfd   main + Café.md in NFD
+   Results:
+   a. The R40 check on the TREE or INDEX reports exactly the three pairs as `name-collision`: Notes.md/notes.md,
+      Café.md NFC/NFD, Projects/ vs projects/. It also reports the NFD name as `name-unportable` (not-nfc).
+      The same check on the WORKING TREE reports nothing in every step: the Mac holds one file per pair. On a
+      git vault the collision is visible only through the index (git ls-files) or the tree.
+   b. checkout collide-case (from main) succeeds. The working tree holds `notes.md` (lower name) with the lower
+      note's bytes, and `Projects/` holds Other.md and Plan.md. git status: ` M Notes.md`. The tracked
+      Notes.md "changed" because a lookup by either name returns notes.md's bytes.
+   c. Switching back, checkout main succeeds, but the working tree has NO Notes.md. git removed notes.md
+      (absent on main), which on APFS is the same file as main's Notes.md. git status on main: ` D Notes.md`.
+      Every round trip main -> collide-case -> main repeats it. Data stays in git (`git checkout -f main`
+      restores it). But the working tree loses a note of the branch you return to. In carrier mode (the same
+      folder also on iCloud or Obsidian Sync), that deletion travels to every device.
+   d. checkout collide-nfd and checkout collide (NFC/NFD pair) are REFUSED: "The following untracked working
+      tree files would be overwritten by checkout: Café.md ... Aborting". HEAD stays on main.
+      With -f: the working tree lists Café.md in NFD with the NFD note's bytes; status ` M Café.md`, ` M Notes.md`.
+      Back to main: ` D Café.md`, ` D Notes.md`, both files gone from the working tree.
+   e. git clone -b collide prints git's own warning ("the following paths have collided ... only one from the
+      same colliding group is in the working tree: 'Café.md' 'Café.md' 'Notes.md' 'notes.md'"). It does not
+      list Projects/projects, whose files merged into one folder. Status afterwards: ` M Café.md`, ` M Notes.md`.
+      checkout main is then refused ("Your local changes ... would be overwritten").
+   f. core.ignorecase=false (the "trick") makes it stricter, not safer: checkout collide-case is refused
+      (untracked notes.md). With -f: ` M Notes.md` and `?? Projects/Other.md`. Back to main: ` D Notes.md` again.
+   g. Valid spaced Unicode names (Kitchen plan.md, Résumé ideas.md, メモ.md) survived every step unchanged and
+      stayed NFC on disk (precomposeunicode).
+   h. Engine scans between checkouts (16 scans, read-only, verified by snapshots of inode, mtime_ns and sha256
+      before and after each): 0 deletes, 0 id writes, 0 files changed by a scan.
+      Ids observed: after collide-case, …upper is gone and …lower is new. After returning to main, …upper is
+      still gone (the deleted Notes.md). After -f collide, …nfc is gone and …nfd is new.
+      In carrier mode these are `missing` observations, never deletes, as R48 requires. But the note really is
+      gone from the folder that Obsidian and the carrier see.
+
+WHAT CONTRADICTS OR IS MISSING IN THE DESIGN SHEET
+  1. R40 key: "NFC + full Unicode case fold" read literally (fold after NFC) splits canonically equivalent names
+     (130 classes in the sample). Pin NFC(fold(NFD(x))), i.e. D145.
+  2. R40 "pinned table": 15.0 under-reports against this Mac's APFS for Unicode 16.0 pairs. Pin 16.0, or flag
+     unassigned code points.
+  3. R40 "a case-sensitive git checkout can hold Notes.md and notes.md; a Mac cannot. Reported, never renamed":
+     on the Mac the working-tree inventory never sees the pair. The check has to read the git index when the
+     vault is a repo.
+     A colliding branch is not merely unrepresentable: leaving it deletes the surviving file from the branch
+     you switch to (c, d), and NFC/NFD pairs block checkout entirely. Add an R48 warning for git: never switch
+     branches in a vault whose index holds a name-collision (or `git checkout -f` afterwards), and propose the
+     rename in the case-sensitive checkout.
+  4. R40 "warn above 200 UTF-16 units" should say whether it applies to the path or to a component.
+     Trailing spaces before an extension (`CON .md`) should be listed explicitly with the device names.

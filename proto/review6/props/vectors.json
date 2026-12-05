@@ -1,0 +1,7419 @@
+{
+ "format": "pkf-0.11 R42 property vectors",
+ "versions": [
+  "1.14.4",
+  "1.15.1"
+ ],
+ "cases": [
+  {
+   "name": "s000",
+   "text": "---\nv: yes\nk000: yes\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "yes",
+    "k000": "yes"
+   },
+   "hash": "d6a8f20ba5d85f071412748373308cdb27664512db8e4a59bfa996d2cd2abd55",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "yes"
+      },
+      "k000": {
+       "t": "str",
+       "v": "yes"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k000": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s001",
+   "text": "---\nv: no\nk001: no\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "no",
+    "k001": "no"
+   },
+   "hash": "af648e5a1e421c5792f6bd71b3351d4077b0a57872a4c28ae9742d5df208f5e0",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "no"
+      },
+      "k001": {
+       "t": "str",
+       "v": "no"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k001": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s002",
+   "text": "---\nv: on\nk002: on\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "on",
+    "k002": "on"
+   },
+   "hash": "a4c22afee09e29cc6ebcc60306cb782f3af61f93b4250b3d59749dc36c89592e",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "on"
+      },
+      "k002": {
+       "t": "str",
+       "v": "on"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k002": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s003",
+   "text": "---\nv: off\nk003: off\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "off",
+    "k003": "off"
+   },
+   "hash": "16538d5c81bacffc4ab15175692edd738105613ce95d59a6e0f00dfbd4930691",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "off"
+      },
+      "k003": {
+       "t": "str",
+       "v": "off"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k003": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s004",
+   "text": "---\nv: y\nk004: y\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "y",
+    "k004": "y"
+   },
+   "hash": "f955df478a4759825e4584a2407b8cc35fdb359ca20e2d739807937034357508",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "y"
+      },
+      "k004": {
+       "t": "str",
+       "v": "y"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k004": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s005",
+   "text": "---\nv: n\nk005: n\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "n",
+    "k005": "n"
+   },
+   "hash": "bb7899074813cefbeb844636f8d94f9f78751779d43f36336a25080f298f68b0",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "n"
+      },
+      "k005": {
+       "t": "str",
+       "v": "n"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k005": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s006",
+   "text": "---\nv: Yes\nk006: Yes\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "Yes",
+    "k006": "Yes"
+   },
+   "hash": "2b8125173de059ed8697caab5efa364498fdc984b016c02c3a10cab54076164d",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "Yes"
+      },
+      "k006": {
+       "t": "str",
+       "v": "Yes"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k006": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s007",
+   "text": "---\nv: NO\nk007: NO\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "NO",
+    "k007": "NO"
+   },
+   "hash": "f47d33423fc0a44926bf9ce5d1bc52eba7c707cb2df25be7df33069f5224a808",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "NO"
+      },
+      "k007": {
+       "t": "str",
+       "v": "NO"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k007": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s008",
+   "text": "---\nv: true\nk008: true\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": true,
+    "k008": true
+   },
+   "hash": "6b18fbac1b6b9484b82b5fa4287bd13c446a62d8ccf7f01021105dcfc4582ce7",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "bool",
+       "v": true
+      },
+      "k008": {
+       "t": "bool",
+       "v": true
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "checkbox",
+      "checkbox"
+     ],
+     "k008": [
+      "checkbox",
+      "checkbox"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s009",
+   "text": "---\nv: True\nk009: True\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": true,
+    "k009": true
+   },
+   "hash": "d42edde50eb0de151c0ac2246d06fdb24d9c19d7d2778ab311e14034676179bf",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "bool",
+       "v": true
+      },
+      "k009": {
+       "t": "bool",
+       "v": true
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "checkbox",
+      "checkbox"
+     ],
+     "k009": [
+      "checkbox",
+      "checkbox"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s010",
+   "text": "---\nv: TRUE\nk010: TRUE\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": true,
+    "k010": true
+   },
+   "hash": "9dac976df7c801a21dfd64e921f6d52533d0762aeff306ddd8b25799ffa1410a",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "bool",
+       "v": true
+      },
+      "k010": {
+       "t": "bool",
+       "v": true
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "checkbox",
+      "checkbox"
+     ],
+     "k010": [
+      "checkbox",
+      "checkbox"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s011",
+   "text": "---\nv: tRUE\nk011: tRUE\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "tRUE",
+    "k011": "tRUE"
+   },
+   "hash": "54d1af39d1809b412e2979c436a40fa3bbab81e65d0e2a0e48792fe59a396263",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "tRUE"
+      },
+      "k011": {
+       "t": "str",
+       "v": "tRUE"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k011": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s012",
+   "text": "---\nv: false\nk012: false\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": false,
+    "k012": false
+   },
+   "hash": "950b9d3a2b13269e0172a8e4a4cdd45d63cc22fde0dea0c10cf768e5ee335548",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "bool",
+       "v": false
+      },
+      "k012": {
+       "t": "bool",
+       "v": false
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "checkbox",
+      "checkbox"
+     ],
+     "k012": [
+      "checkbox",
+      "checkbox"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s013",
+   "text": "---\nv: False\nk013: False\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": false,
+    "k013": false
+   },
+   "hash": "eb510b0a0897ce6665e5ff9fb38216b63506a8c56e97d5cf068adec6c235e6a9",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "bool",
+       "v": false
+      },
+      "k013": {
+       "t": "bool",
+       "v": false
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "checkbox",
+      "checkbox"
+     ],
+     "k013": [
+      "checkbox",
+      "checkbox"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s014",
+   "text": "---\nv: FALSE\nk014: FALSE\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": false,
+    "k014": false
+   },
+   "hash": "261f16b6a13bceb820ae7268021ea0f6ff924f462b8f91cbadefc7c232505737",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "bool",
+       "v": false
+      },
+      "k014": {
+       "t": "bool",
+       "v": false
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "checkbox",
+      "checkbox"
+     ],
+     "k014": [
+      "checkbox",
+      "checkbox"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s015",
+   "text": "---\nv: ~\nk015: ~\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": null,
+    "k015": null
+   },
+   "hash": "41fc227fb5c782d9f197ea859911305bdaab5fdcfb986ba32fbb6539b673084a",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "null"
+      },
+      "k015": {
+       "t": "null"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k015": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s016",
+   "text": "---\nv: null\nk016: null\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": null,
+    "k016": null
+   },
+   "hash": "ae07d2dd9cf54b6f0e01acd9a7fbb1e8ede7b6c1cbea23f920387c24e0cb1605",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "null"
+      },
+      "k016": {
+       "t": "null"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k016": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s017",
+   "text": "---\nv: Null\nk017: Null\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": null,
+    "k017": null
+   },
+   "hash": "f7ab547edc802b68d29beb18dc4f0d9007c78e672ef8a2487a57803e21ba3b1d",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "null"
+      },
+      "k017": {
+       "t": "null"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k017": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s018",
+   "text": "---\nv: NULL\nk018: NULL\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": null,
+    "k018": null
+   },
+   "hash": "ce18c49dc10a9a35c3398af7cf11ebbd92c5a83b01afc3b8e13ac14207fd44dd",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "null"
+      },
+      "k018": {
+       "t": "null"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k018": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s019",
+   "text": "---\nv: nUll\nk019: nUll\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "nUll",
+    "k019": "nUll"
+   },
+   "hash": "c4072c004975257d17a465bc722e79d0bc6560fe6c48fa994f47352b6da272a1",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "nUll"
+      },
+      "k019": {
+       "t": "str",
+       "v": "nUll"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k019": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s020",
+   "text": "---\nv:\nk020:\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": null,
+    "k020": null
+   },
+   "hash": "9a363583feb509d263f039e544c370d70bf577fced1803ca5572b69ccb35ec4e",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "null"
+      },
+      "k020": {
+       "t": "null"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k020": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s021",
+   "text": "---\nv: 1e3\nk021: 1e3\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "1000"
+    },
+    "k021": {
+     "num": "1000"
+    }
+   },
+   "hash": "0f059c5328c760e26e582d6c8c046a54ea4a481269530eb0bf6f4178da5e91c3",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "1000"
+      },
+      "k021": {
+       "t": "number",
+       "s": "1000"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k021": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s022",
+   "text": "---\nv: 1E3\nk022: 1E3\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "1000"
+    },
+    "k022": {
+     "num": "1000"
+    }
+   },
+   "hash": "c55155e087058a12e4b752deb94e66ab63a81a16d586266fddf30966813cc2ce",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "1000"
+      },
+      "k022": {
+       "t": "number",
+       "s": "1000"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k022": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s023",
+   "text": "---\nv: 1e+3\nk023: 1e+3\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "1000"
+    },
+    "k023": {
+     "num": "1000"
+    }
+   },
+   "hash": "f4f0073217c7168892cec9f5ef97ce311dbeb826c3d632ba73c6922ed5bae0cd",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "1000"
+      },
+      "k023": {
+       "t": "number",
+       "s": "1000"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k023": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s024",
+   "text": "---\nv: 1e-7\nk024: 1e-7\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "1e-7"
+    },
+    "k024": {
+     "num": "1e-7"
+    }
+   },
+   "hash": "966b74c0d4388139a82d015185f569eda9f2a47198a0ddc9ee1edd6469509494",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "1e-7"
+      },
+      "k024": {
+       "t": "number",
+       "s": "1e-7"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k024": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s025",
+   "text": "---\nv: 0x1F\nk025: 0x1F\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "31"
+    },
+    "k025": {
+     "num": "31"
+    }
+   },
+   "hash": "91962d403b64e8b93443b224e8edd427d3ebb32b81db6c88f80a805a28c68641",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "31"
+      },
+      "k025": {
+       "t": "number",
+       "s": "31"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k025": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s026",
+   "text": "---\nv: 0X1F\nk026: 0X1F\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "0X1F",
+    "k026": "0X1F"
+   },
+   "hash": "fd4741f8a30977d8256535e4a5961d497db199929fbeaf0487fc3758a1a9fef4",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "0X1F"
+      },
+      "k026": {
+       "t": "str",
+       "v": "0X1F"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k026": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s027",
+   "text": "---\nv: 0o17\nk027: 0o17\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "15"
+    },
+    "k027": {
+     "num": "15"
+    }
+   },
+   "hash": "b2d59181d95af6e7f377570d2f6193d45ba6ce587713c4c19415692a881765c9",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "15"
+      },
+      "k027": {
+       "t": "number",
+       "s": "15"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k027": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s028",
+   "text": "---\nv: 0O17\nk028: 0O17\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "0O17",
+    "k028": "0O17"
+   },
+   "hash": "0d4ba8b77d0d58079434e421321622e88d5db77e007f97975373bd31ea1dac2f",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "0O17"
+      },
+      "k028": {
+       "t": "str",
+       "v": "0O17"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k028": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s029",
+   "text": "---\nv: 017\nk029: 017\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "17"
+    },
+    "k029": {
+     "num": "17"
+    }
+   },
+   "hash": "c8440e1a56575cd18a1c0cadb89606667317b9508e63c1662fbcd2cf47c4bf9f",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "17"
+      },
+      "k029": {
+       "t": "number",
+       "s": "17"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k029": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s030",
+   "text": "---\nv: 0b101\nk030: 0b101\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "0b101",
+    "k030": "0b101"
+   },
+   "hash": "140cc8aa163c0fe621ad02aed7f0751da71c4babfd6df78fde0cdcebc3f7e73a",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "0b101"
+      },
+      "k030": {
+       "t": "str",
+       "v": "0b101"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k030": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s031",
+   "text": "---\nv: 1_000\nk031: 1_000\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "1_000",
+    "k031": "1_000"
+   },
+   "hash": "f19ea9590418e6dce738c349949b53b7e052e8e62278180c965219a943b24854",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "1_000"
+      },
+      "k031": {
+       "t": "str",
+       "v": "1_000"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k031": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s032",
+   "text": "---\nv: .5\nk032: .5\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "0.5"
+    },
+    "k032": {
+     "num": "0.5"
+    }
+   },
+   "hash": "5448a6577b40fc4be2b5e06a8f0599a468fec95c2b66d678fd8be15dac72eb03",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "0.5"
+      },
+      "k032": {
+       "t": "number",
+       "s": "0.5"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k032": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s033",
+   "text": "---\nv: -.5\nk033: -.5\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "-0.5"
+    },
+    "k033": {
+     "num": "-0.5"
+    }
+   },
+   "hash": "ea491d5eed523c75dce3c5f6be72ab6ef59fd823a986c738f36f72c4b1da8762",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "-0.5"
+      },
+      "k033": {
+       "t": "number",
+       "s": "-0.5"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k033": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s034",
+   "text": "---\nv: +.5\nk034: +.5\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "0.5"
+    },
+    "k034": {
+     "num": "0.5"
+    }
+   },
+   "hash": "96f1d715f1173463567b0994bf8a41ce1a5b81c7414e2ddb4cf83330030d24ff",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "0.5"
+      },
+      "k034": {
+       "t": "number",
+       "s": "0.5"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k034": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s035",
+   "text": "---\nv: 5.\nk035: 5.\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "5"
+    },
+    "k035": {
+     "num": "5"
+    }
+   },
+   "hash": "836442abd048f40948c8a4cc0eb845703186e41b191c2155f0386b2117d97754",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "5"
+      },
+      "k035": {
+       "t": "number",
+       "s": "5"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k035": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s036",
+   "text": "---\nv: -0\nk036: -0\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "0"
+    },
+    "k036": {
+     "num": "0"
+    }
+   },
+   "hash": "fc4bbc7c0ba6620cce9bcbf93cc8b0f0619bf694d14f9ace31d5f58f30310ee8",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "-0"
+      },
+      "k036": {
+       "t": "number",
+       "s": "-0"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k036": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s037",
+   "text": "---\nv: 0\nk037: 0\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "0"
+    },
+    "k037": {
+     "num": "0"
+    }
+   },
+   "hash": "70993c0399d3739eaa3e01413e55f1c70753339e4e6bdd0e79048c6e0bc8986d",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "0"
+      },
+      "k037": {
+       "t": "number",
+       "s": "0"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k037": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s038",
+   "text": "---\nv: -0.0\nk038: -0.0\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "0"
+    },
+    "k038": {
+     "num": "0"
+    }
+   },
+   "hash": "4a7d951a202a89ac2d6c78b5a2c5ef27a87b0fd45729101412fb9068da53ee0d",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "-0"
+      },
+      "k038": {
+       "t": "number",
+       "s": "-0"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k038": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s039",
+   "text": "---\nv: 0.0\nk039: 0.0\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "0"
+    },
+    "k039": {
+     "num": "0"
+    }
+   },
+   "hash": "9e31a4edf15307ec767b807a9ffd43b8c479b757ce77e2caef1c7c93394e340a",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "0"
+      },
+      "k039": {
+       "t": "number",
+       "s": "0"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k039": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s040",
+   "text": "---\nv: 00\nk040: 00\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "0"
+    },
+    "k040": {
+     "num": "0"
+    }
+   },
+   "hash": "93338e5ba5c9fc09a345c598c36e9154bfc37117d418a5c925d20a43e2b17d1a",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "0"
+      },
+      "k040": {
+       "t": "number",
+       "s": "0"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k040": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s041",
+   "text": "---\nv: 12.50\nk041: 12.50\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "12.5"
+    },
+    "k041": {
+     "num": "12.5"
+    }
+   },
+   "hash": "bec59993a720c00cdac9aee15e92f6fda4084f660412dd8b4c2faccd195db8c1",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "12.5"
+      },
+      "k041": {
+       "t": "number",
+       "s": "12.5"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k041": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s042",
+   "text": "---\nv: 1.10\nk042: 1.10\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "1.1"
+    },
+    "k042": {
+     "num": "1.1"
+    }
+   },
+   "hash": "ac4a6128fb29ce6e2a5d5db214ac85dc3c3482ccd39ed7040f9ecd39a5d12e8c",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "1.1"
+      },
+      "k042": {
+       "t": "number",
+       "s": "1.1"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k042": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s043",
+   "text": "---\nv: +1\nk043: +1\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "1"
+    },
+    "k043": {
+     "num": "1"
+    }
+   },
+   "hash": "86704fbefb51f32c55d423f9f005fa2a4549dc50b37a69fb518fe3a683e2cff2",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "1"
+      },
+      "k043": {
+       "t": "number",
+       "s": "1"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k043": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s044",
+   "text": "---\nv: +12.5\nk044: +12.5\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "12.5"
+    },
+    "k044": {
+     "num": "12.5"
+    }
+   },
+   "hash": "a71b6e282297a7b574d34d786268a5219ef3f01e40bcbd24e9d2b9361fa4773b",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "12.5"
+      },
+      "k044": {
+       "t": "number",
+       "s": "12.5"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k044": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s045",
+   "text": "---\nv: -12\nk045: -12\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "-12"
+    },
+    "k045": {
+     "num": "-12"
+    }
+   },
+   "hash": "5a431454a07cc412e4d9661a84837ab311cb0066b72913e250f007bc27346127",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "-12"
+      },
+      "k045": {
+       "t": "number",
+       "s": "-12"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k045": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s046",
+   "text": "---\nv: 9007199254740992\nk046: 9007199254740992\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "number-not-portable",
+     "v"
+    ],
+    [
+     "number-not-portable",
+     "k046"
+    ]
+   ],
+   "props": {
+    "v": {
+     "num": "9007199254740992"
+    },
+    "k046": {
+     "num": "9007199254740992"
+    }
+   },
+   "hash": "733344ec53b0c92e0f2713971550dae9ea3aad556a3149709f8dc151679182a9",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "9007199254740992"
+      },
+      "k046": {
+       "t": "number",
+       "s": "9007199254740992"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k046": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s047",
+   "text": "---\nv: 9007199254740993\nk047: 9007199254740993\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "number-not-portable",
+     "v"
+    ],
+    [
+     "number-not-portable",
+     "k047"
+    ]
+   ],
+   "props": {
+    "v": {
+     "num": "9007199254740993"
+    },
+    "k047": {
+     "num": "9007199254740993"
+    }
+   },
+   "hash": "90c8c7130cdfe3a7f9306aba53d589cee2a05ac0dc2ecf1b5957f69573dc3583",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "9007199254740992"
+      },
+      "k047": {
+       "t": "number",
+       "s": "9007199254740992"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k047": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s048",
+   "text": "---\nv: 12345678901234567890\nk048: 12345678901234567890\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "number-not-portable",
+     "v"
+    ],
+    [
+     "number-not-portable",
+     "k048"
+    ]
+   ],
+   "props": {
+    "v": {
+     "num": "12345678901234567890"
+    },
+    "k048": {
+     "num": "12345678901234567890"
+    }
+   },
+   "hash": "0e8a17b422d3520788b903b9839fe4d75693c2c6d13180a26cf88197ba15aaba",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "12345678901234567000"
+      },
+      "k048": {
+       "t": "number",
+       "s": "12345678901234567000"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k048": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s049",
+   "text": "---\nv: 123456789012345\nk049: 123456789012345\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "123456789012345"
+    },
+    "k049": {
+     "num": "123456789012345"
+    }
+   },
+   "hash": "ac07c869cb70185cd334437ba9f6cebc56116304f0a5688823ec496e6ec9ee24",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "123456789012345"
+      },
+      "k049": {
+       "t": "number",
+       "s": "123456789012345"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k049": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s050",
+   "text": "---\nv: 1234567890123456\nk050: 1234567890123456\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "number-not-portable",
+     "v"
+    ],
+    [
+     "number-not-portable",
+     "k050"
+    ]
+   ],
+   "props": {
+    "v": {
+     "num": "1234567890123456"
+    },
+    "k050": {
+     "num": "1234567890123456"
+    }
+   },
+   "hash": "eb774410101c86a590cd7dec1b11a4d9941f8b971657489dbadf8dfcf5bd0e7c",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "1234567890123456"
+      },
+      "k050": {
+       "t": "number",
+       "s": "1234567890123456"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k050": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s051",
+   "text": "---\nv: 1.0000000000000001\nk051: 1.0000000000000001\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "number-not-portable",
+     "v"
+    ],
+    [
+     "number-not-portable",
+     "k051"
+    ]
+   ],
+   "props": {
+    "v": {
+     "num": "1.0000000000000001"
+    },
+    "k051": {
+     "num": "1.0000000000000001"
+    }
+   },
+   "hash": "0dca6b9ac669438a360994dc9f02f8a121c44b9585630202f62eb3aae27eaa8e",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "1"
+      },
+      "k051": {
+       "t": "number",
+       "s": "1"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k051": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s052",
+   "text": "---\nv: 0.1\nk052: 0.1\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "0.1"
+    },
+    "k052": {
+     "num": "0.1"
+    }
+   },
+   "hash": "5f33d98a92a1a7859241f25526d00e9d108ee86d0371b8515497b81ab6b1211a",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "0.1"
+      },
+      "k052": {
+       "t": "number",
+       "s": "0.1"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k052": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s053",
+   "text": "---\nv: 0.30000000000000004\nk053: 0.30000000000000004\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "number-not-portable",
+     "v"
+    ],
+    [
+     "number-not-portable",
+     "k053"
+    ]
+   ],
+   "props": {
+    "v": {
+     "num": "0.30000000000000004"
+    },
+    "k053": {
+     "num": "0.30000000000000004"
+    }
+   },
+   "hash": "162f1dab53d1a36a017b46af6b449d849dff0e6b38b4df1201dbc16be5347178",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "0.30000000000000004"
+      },
+      "k053": {
+       "t": "number",
+       "s": "0.30000000000000004"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k053": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s054",
+   "text": "---\nv: 1e400\nk054: 1e400\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "number-not-portable",
+     "v"
+    ],
+    [
+     "number-not-portable",
+     "k054"
+    ]
+   ],
+   "props": {
+    "v": {
+     "num": "1e+400"
+    },
+    "k054": {
+     "num": "1e+400"
+    }
+   },
+   "hash": "d84916f4a876d6595da2a76279620e754195f6b4a79b109049aad22088e89c48",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "Infinity"
+      },
+      "k054": {
+       "t": "number",
+       "s": "Infinity"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k054": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s055",
+   "text": "---\nv: -1e400\nk055: -1e400\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "number-not-portable",
+     "v"
+    ],
+    [
+     "number-not-portable",
+     "k055"
+    ]
+   ],
+   "props": {
+    "v": {
+     "num": "-1e+400"
+    },
+    "k055": {
+     "num": "-1e+400"
+    }
+   },
+   "hash": "29c663cf4808f98eb77f917f9e5b2d70a2cf464d91a01742ba054f82b7be4ca3",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "-Infinity"
+      },
+      "k055": {
+       "t": "number",
+       "s": "-Infinity"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k055": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s056",
+   "text": "---\nv: 1e-400\nk056: 1e-400\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "number-not-portable",
+     "v"
+    ],
+    [
+     "number-not-portable",
+     "k056"
+    ]
+   ],
+   "props": {
+    "v": {
+     "num": "1e-400"
+    },
+    "k056": {
+     "num": "1e-400"
+    }
+   },
+   "hash": "033caeba7bd004170a6bc35af6dd29b421e6d4d5267b1849650d4687c3770f45",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "0"
+      },
+      "k056": {
+       "t": "number",
+       "s": "0"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k056": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s057",
+   "text": "---\nv: .inf\nk057: .inf\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "v"
+    ],
+    [
+     "unsupported-value",
+     "k057"
+    ]
+   ],
+   "props": {
+    "v": {
+     "unsupported": "inf-nan"
+    },
+    "k057": {
+     "unsupported": "inf-nan"
+    }
+   },
+   "hash": "fa3e51eeb8a622a9ac2d9d4bfeadc71844f9c0167b8ecc7878dd8ff91df07cf6",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "Infinity"
+      },
+      "k057": {
+       "t": "number",
+       "s": "Infinity"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k057": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s058",
+   "text": "---\nv: -.inf\nk058: -.inf\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "v"
+    ],
+    [
+     "unsupported-value",
+     "k058"
+    ]
+   ],
+   "props": {
+    "v": {
+     "unsupported": "inf-nan"
+    },
+    "k058": {
+     "unsupported": "inf-nan"
+    }
+   },
+   "hash": "161bb4b37980967a43c2f37662f962fbf5c6bfcb3bbfbb0a7a28cc129c94906c",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "-Infinity"
+      },
+      "k058": {
+       "t": "number",
+       "s": "-Infinity"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k058": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s059",
+   "text": "---\nv: +.inf\nk059: +.inf\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "v"
+    ],
+    [
+     "unsupported-value",
+     "k059"
+    ]
+   ],
+   "props": {
+    "v": {
+     "unsupported": "inf-nan"
+    },
+    "k059": {
+     "unsupported": "inf-nan"
+    }
+   },
+   "hash": "28a237913bba1eac43f845a4cfc664f0bd98f72aeae09b34ef8d5ec598b15188",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "Infinity"
+      },
+      "k059": {
+       "t": "number",
+       "s": "Infinity"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k059": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s060",
+   "text": "---\nv: .Inf\nk060: .Inf\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "v"
+    ],
+    [
+     "unsupported-value",
+     "k060"
+    ]
+   ],
+   "props": {
+    "v": {
+     "unsupported": "inf-nan"
+    },
+    "k060": {
+     "unsupported": "inf-nan"
+    }
+   },
+   "hash": "b41815a3e59bb970dd9105fa13d9ea4a7aea9f66d48a64a0f896195c193517a4",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "Infinity"
+      },
+      "k060": {
+       "t": "number",
+       "s": "Infinity"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k060": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s061",
+   "text": "---\nv: .nan\nk061: .nan\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "v"
+    ],
+    [
+     "unsupported-value",
+     "k061"
+    ]
+   ],
+   "props": {
+    "v": {
+     "unsupported": "inf-nan"
+    },
+    "k061": {
+     "unsupported": "inf-nan"
+    }
+   },
+   "hash": "17405b41db83ba555bf908265b89f00986785e61ee28982cfcbc9244e171b50f",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "NaN"
+      },
+      "k061": {
+       "t": "number",
+       "s": "NaN"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k061": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s062",
+   "text": "---\nv: .NaN\nk062: .NaN\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "v"
+    ],
+    [
+     "unsupported-value",
+     "k062"
+    ]
+   ],
+   "props": {
+    "v": {
+     "unsupported": "inf-nan"
+    },
+    "k062": {
+     "unsupported": "inf-nan"
+    }
+   },
+   "hash": "20faa0b10a603ee6b9533a014c64c8cb3cda3d51ac03575e5d2edca2731d3f0b",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "NaN"
+      },
+      "k062": {
+       "t": "number",
+       "s": "NaN"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k062": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s063",
+   "text": "---\nv: 2026-11-29\nk063: 2026-11-29\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "2026-11-29",
+    "k063": "2026-11-29"
+   },
+   "hash": "c7e1442e2a7b19b4cb78cb0c3a1e086514a8d2e043f68169bffe4f2f1983accc",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "2026-11-29"
+      },
+      "k063": {
+       "t": "str",
+       "v": "2026-11-29"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "date",
+      "date"
+     ],
+     "k063": [
+      "date",
+      "date"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s064",
+   "text": "---\nv: 2026-11-29T10:00:00Z\nk064: 2026-11-29T10:00:00Z\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "2026-11-29T10:00:00Z",
+    "k064": "2026-11-29T10:00:00Z"
+   },
+   "hash": "8c5f050a9aa45ba49c71d0ad49e310badd96a32bbb1ee33b10865d0b65dfff61",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "2026-11-29T10:00:00Z"
+      },
+      "k064": {
+       "t": "str",
+       "v": "2026-11-29T10:00:00Z"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k064": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s065",
+   "text": "---\nv: 2026-11-29 10:00\nk065: 2026-11-29 10:00\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "2026-11-29 10:00",
+    "k065": "2026-11-29 10:00"
+   },
+   "hash": "9a130e97db4f2e46a39f349f4d07ced6b331b5b2330e13494a2cbaa08da86dc5",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "2026-11-29 10:00"
+      },
+      "k065": {
+       "t": "str",
+       "v": "2026-11-29 10:00"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k065": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s066",
+   "text": "---\nv: 2026-11-29T10:00:00+01:00\nk066: 2026-11-29T10:00:00+01:00\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "2026-11-29T10:00:00+01:00",
+    "k066": "2026-11-29T10:00:00+01:00"
+   },
+   "hash": "ce2b47be8d49d4e81146c91f95d5e2c42b8983c8f3bee046ae97eaca9402aed1",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "2026-11-29T10:00:00+01:00"
+      },
+      "k066": {
+       "t": "str",
+       "v": "2026-11-29T10:00:00+01:00"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k066": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s067",
+   "text": "---\nv: 10:30\nk067: 10:30\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "10:30",
+    "k067": "10:30"
+   },
+   "hash": "bc755549b496c6770af4b5aad790c9f48fb29e14b25066b1a4f89f00bb9668b9",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "10:30"
+      },
+      "k067": {
+       "t": "str",
+       "v": "10:30"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k067": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s068",
+   "text": "---\nv: 1:20:30\nk068: 1:20:30\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "1:20:30",
+    "k068": "1:20:30"
+   },
+   "hash": "062a694e27ffa7f2419eb68b53a002d2617beccea36382c082586a0d47ea5032",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "1:20:30"
+      },
+      "k068": {
+       "t": "str",
+       "v": "1:20:30"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k068": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s069",
+   "text": "---\nv: 190:20:30\nk069: 190:20:30\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "190:20:30",
+    "k069": "190:20:30"
+   },
+   "hash": "1e5630261c423a347d79f79c94aff006f0865e3fc1e216ac4fccca6545035003",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "190:20:30"
+      },
+      "k069": {
+       "t": "str",
+       "v": "190:20:30"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k069": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s070",
+   "text": "---\nv: '[[link]]'\nk070: '[[link]]'\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "[[link]]",
+    "k070": "[[link]]"
+   },
+   "hash": "37ad45cdf5d716ad13ed669a2b39ae8e3007e169f0bd5930b8eb56d8ae62c13b",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "[[link]]"
+      },
+      "k070": {
+       "t": "str",
+       "v": "[[link]]"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k070": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s071",
+   "text": "---\nv: \"[[link]]\"\nk071: \"[[link]]\"\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "[[link]]",
+    "k071": "[[link]]"
+   },
+   "hash": "d21f5a7972755bd68a67621afe33d4c899d93497c6c86fe3d318538c99cc08d4",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "[[link]]"
+      },
+      "k071": {
+       "t": "str",
+       "v": "[[link]]"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k071": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s072",
+   "text": "---\nv: [[link]]\nk072: [[link]]\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "v"
+    ],
+    [
+     "unsupported-value",
+     "k072"
+    ]
+   ],
+   "props": {
+    "v": {
+     "unsupported": "nested"
+    },
+    "k072": {
+     "unsupported": "nested"
+    }
+   },
+   "hash": "2561fc3e986a0ee1c1c6ed718d9ac47c682b040ca628a5af213d4e604a4d4b31",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "list",
+       "v": [
+        {
+         "t": "list",
+         "v": [
+          {
+           "t": "str",
+           "v": "link"
+          }
+         ]
+        }
+       ]
+      },
+      "k072": {
+       "t": "list",
+       "v": [
+        {
+         "t": "list",
+         "v": [
+          {
+           "t": "str",
+           "v": "link"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "unknown",
+      "unknown"
+     ],
+     "k072": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s073",
+   "text": "---\nv: [[a]], [[b]]\nk073: [[a]], [[b]]\n---\n\nBody.\n",
+   "present": true,
+   "ok": false,
+   "read_only": true,
+   "diagnostics": [
+    [
+     "invalid-header",
+     "text-after-value"
+    ]
+   ],
+   "props": {},
+   "hash": null,
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "s074",
+   "text": "---\nv: [[a|b]]\nk074: [[a|b]]\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "v"
+    ],
+    [
+     "unsupported-value",
+     "k074"
+    ]
+   ],
+   "props": {
+    "v": {
+     "unsupported": "nested"
+    },
+    "k074": {
+     "unsupported": "nested"
+    }
+   },
+   "hash": "35e023d8783d7fb4dac91e6c3a3381842a6bbce4ed5ad7120361c03ece01d1d4",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "list",
+       "v": [
+        {
+         "t": "list",
+         "v": [
+          {
+           "t": "str",
+           "v": "a|b"
+          }
+         ]
+        }
+       ]
+      },
+      "k074": {
+       "t": "list",
+       "v": [
+        {
+         "t": "list",
+         "v": [
+          {
+           "t": "str",
+           "v": "a|b"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "unknown",
+      "unknown"
+     ],
+     "k074": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s075",
+   "text": "---\nv: \"[[a|b]]\"\nk075: \"[[a|b]]\"\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "[[a|b]]",
+    "k075": "[[a|b]]"
+   },
+   "hash": "fb1ab186d90a4f15432224b4f12d3c2281d94e4714f7172613bff460a5acc7dc",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "[[a|b]]"
+      },
+      "k075": {
+       "t": "str",
+       "v": "[[a|b]]"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k075": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s076",
+   "text": "---\nv: [a, b]\nk076: [a, b]\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": [
+     "a",
+     "b"
+    ],
+    "k076": [
+     "a",
+     "b"
+    ]
+   },
+   "hash": "2be790314f0bce477dc0c3d15311fbcfcd71759726bbf58b5d879901d87ffde8",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "a"
+        },
+        {
+         "t": "str",
+         "v": "b"
+        }
+       ]
+      },
+      "k076": {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "a"
+        },
+        {
+         "t": "str",
+         "v": "b"
+        }
+       ]
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "multitext",
+      "multitext"
+     ],
+     "k076": [
+      "multitext",
+      "multitext"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s077",
+   "text": "---\nv: [a, \"b c\", 1, true, null]\nk077: [a, \"b c\", 1, true, null]\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": [
+     "a",
+     "b c",
+     {
+      "num": "1"
+     },
+     true,
+     null
+    ],
+    "k077": [
+     "a",
+     "b c",
+     {
+      "num": "1"
+     },
+     true,
+     null
+    ]
+   },
+   "hash": "59967559ce19ccdb29efd8d57034a5c379e611b77b7c5213a80f56680fe03f83",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "a"
+        },
+        {
+         "t": "str",
+         "v": "b c"
+        },
+        {
+         "t": "number",
+         "s": "1"
+        },
+        {
+         "t": "bool",
+         "v": true
+        },
+        {
+         "t": "null"
+        }
+       ]
+      },
+      "k077": {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "a"
+        },
+        {
+         "t": "str",
+         "v": "b c"
+        },
+        {
+         "t": "number",
+         "s": "1"
+        },
+        {
+         "t": "bool",
+         "v": true
+        },
+        {
+         "t": "null"
+        }
+       ]
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "unknown",
+      "unknown"
+     ],
+     "k077": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s078",
+   "text": "---\nv: []\nk078: []\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": [],
+    "k078": []
+   },
+   "hash": "2a2159db29bf616db8910103c3afd4ed6ff22940dd74d51c3fd79ab0a77b5ba8",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "list",
+       "v": []
+      },
+      "k078": {
+       "t": "list",
+       "v": []
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "multitext",
+      "multitext"
+     ],
+     "k078": [
+      "multitext",
+      "multitext"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s079",
+   "text": "---\nv: [ ]\nk079: [ ]\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": [],
+    "k079": []
+   },
+   "hash": "a63ceb0c4034e8399b094de44f2e6da72e906bd03ab285fe309d997c3affda6c",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "list",
+       "v": []
+      },
+      "k079": {
+       "t": "list",
+       "v": []
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "multitext",
+      "multitext"
+     ],
+     "k079": [
+      "multitext",
+      "multitext"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s080",
+   "text": "---\nv: [a, [b]]\nk080: [a, [b]]\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "v"
+    ],
+    [
+     "unsupported-value",
+     "k080"
+    ]
+   ],
+   "props": {
+    "v": {
+     "unsupported": "nested"
+    },
+    "k080": {
+     "unsupported": "nested"
+    }
+   },
+   "hash": "70501038d2f0ad161a1c8d9e51d0d2a0891504b7b24c3a337cc739ae450077fd",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "a"
+        },
+        {
+         "t": "list",
+         "v": [
+          {
+           "t": "str",
+           "v": "b"
+          }
+         ]
+        }
+       ]
+      },
+      "k080": {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "a"
+        },
+        {
+         "t": "list",
+         "v": [
+          {
+           "t": "str",
+           "v": "b"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "unknown",
+      "unknown"
+     ],
+     "k080": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s081",
+   "text": "---\nv: [a, {b: 1}]\nk081: [a, {b: 1}]\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "v"
+    ],
+    [
+     "unsupported-value",
+     "k081"
+    ]
+   ],
+   "props": {
+    "v": {
+     "unsupported": "nested"
+    },
+    "k081": {
+     "unsupported": "nested"
+    }
+   },
+   "hash": "106c59b46f6c3307eba141201fcd4b34da8051315b69aac4c80fa5882f479a9d",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "a"
+        },
+        {
+         "t": "map",
+         "v": {
+          "b": {
+           "t": "number",
+           "s": "1"
+          }
+         }
+        }
+       ]
+      },
+      "k081": {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "a"
+        },
+        {
+         "t": "map",
+         "v": {
+          "b": {
+           "t": "number",
+           "s": "1"
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "unknown",
+      "unknown"
+     ],
+     "k081": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s082",
+   "text": "---\nv: {a: 1}\nk082: {a: 1}\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "v"
+    ],
+    [
+     "unsupported-value",
+     "k082"
+    ]
+   ],
+   "props": {
+    "v": {
+     "unsupported": "map"
+    },
+    "k082": {
+     "unsupported": "map"
+    }
+   },
+   "hash": "e6733555105a52530891e9f0f1f7dea651c7164e3c198b677ac4b4e6d97cf57a",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "map",
+       "v": {
+        "a": {
+         "t": "number",
+         "s": "1"
+        }
+       }
+      },
+      "k082": {
+       "t": "map",
+       "v": {
+        "a": {
+         "t": "number",
+         "s": "1"
+        }
+       }
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "unknown",
+      "unknown"
+     ],
+     "k082": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s083",
+   "text": "---\nv: {}\nk083: {}\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "v"
+    ],
+    [
+     "unsupported-value",
+     "k083"
+    ]
+   ],
+   "props": {
+    "v": {
+     "unsupported": "map"
+    },
+    "k083": {
+     "unsupported": "map"
+    }
+   },
+   "hash": "e9c3cce3de61796c73c4c4d5a8bda64e560dcfd0aa0ad595803151d876eb5602",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "map",
+       "v": {}
+      },
+      "k083": {
+       "t": "map",
+       "v": {}
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "unknown",
+      "unknown"
+     ],
+     "k083": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s084",
+   "text": "---\nv: \"\"\nk084: \"\"\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "",
+    "k084": ""
+   },
+   "hash": "7990a5ef80ee25d94d35cd20c534716a6455300b4fedc104244b6f3aa7322639",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": ""
+      },
+      "k084": {
+       "t": "str",
+       "v": ""
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k084": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s085",
+   "text": "---\nv: ''\nk085: ''\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "",
+    "k085": ""
+   },
+   "hash": "d1f8e76332989a1cc837822024850ebf90dbb7c7db0269d349bd4613c710ba0e",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": ""
+      },
+      "k085": {
+       "t": "str",
+       "v": ""
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k085": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s086",
+   "text": "---\nv: \"a\\tb\\u00e9\\n\"\nk086: \"a\\tb\\u00e9\\n\"\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "a\tbé\n",
+    "k086": "a\tbé\n"
+   },
+   "hash": "67564a19a09ce51c16ada6efb032c0fef72eca7ab3ece17d0a52751896401992",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "a\tbé\n"
+      },
+      "k086": {
+       "t": "str",
+       "v": "a\tbé\n"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k086": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s087",
+   "text": "---\nv: 'it''s'\nk087: 'it''s'\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "it's",
+    "k087": "it's"
+   },
+   "hash": "9b9af3f2c61d793443515559c04867cd5d64479227e16a58f560facd7316ef3c",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "it's"
+      },
+      "k087": {
+       "t": "str",
+       "v": "it's"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k087": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s088",
+   "text": "---\nv: \"say \\\"hi\\\"\"\nk088: \"say \\\"hi\\\"\"\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "say \"hi\"",
+    "k088": "say \"hi\""
+   },
+   "hash": "48bd139d83085686cefbd078f1145c091a793a3fcaaae1175a6b60366e3064af",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "say \"hi\""
+      },
+      "k088": {
+       "t": "str",
+       "v": "say \"hi\""
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k088": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s089",
+   "text": "---\nv: 'a\\nb'\nk089: 'a\\nb'\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "a\\nb",
+    "k089": "a\\nb"
+   },
+   "hash": "f61af2f6ec455fad3290a106f4fc31b621e3ef79d7075a885f5a316d09d33e91",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "a\\nb"
+      },
+      "k089": {
+       "t": "str",
+       "v": "a\\nb"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k089": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s090",
+   "text": "---\nv: \"\\U0001F389\"\nk090: \"\\U0001F389\"\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "🎉",
+    "k090": "🎉"
+   },
+   "hash": "1c70b7cb8fad9ff3aae57f3aa53fda0d67280d440756b1d0d2c4b0bc02a67495",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "🎉"
+      },
+      "k090": {
+       "t": "str",
+       "v": "🎉"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k090": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s091",
+   "text": "---\nv: \"\\x41\"\nk091: \"\\x41\"\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "A",
+    "k091": "A"
+   },
+   "hash": "316762125ced588c964d0a7cca279ac6d31980703a5cbc3dfaaac779b6bce6ae",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "A"
+      },
+      "k091": {
+       "t": "str",
+       "v": "A"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k091": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s092",
+   "text": "---\nv: a # comment\nk092: a # comment\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "a",
+    "k092": "a"
+   },
+   "hash": "60c70e4a0655325a2e19e79d4ad6407bbacef1bbfb1949724e3d47ef337f236a",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "a"
+      },
+      "k092": {
+       "t": "str",
+       "v": "a"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k092": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s093",
+   "text": "---\nv: a#b\nk093: a#b\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "a#b",
+    "k093": "a#b"
+   },
+   "hash": "94ca2c3823d365e92210cfedec129e01019aa6cb803aabd72c896c49c67d77bb",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "a#b"
+      },
+      "k093": {
+       "t": "str",
+       "v": "a#b"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k093": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s094",
+   "text": "---\nv: a #b\nk094: a #b\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "a",
+    "k094": "a"
+   },
+   "hash": "19098f6e26fcf5c56e3d15aa7dd07a6b505656a7d3986c6da4659ce3fd35f1c0",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "a"
+      },
+      "k094": {
+       "t": "str",
+       "v": "a"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k094": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s095",
+   "text": "---\nv: #notag\nk095: #notag\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": null,
+    "k095": null
+   },
+   "hash": "4a831f3ad2ff23adcddfa8d18318b2e4793fe192bd44f3517f9e6da7153cbec9",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "null"
+      },
+      "k095": {
+       "t": "null"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k095": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s096",
+   "text": "---\nv: \"#tag\"\nk096: \"#tag\"\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "#tag",
+    "k096": "#tag"
+   },
+   "hash": "e11a0c181e01805877d096d5d64dfc0be20f71edf9ec4185d418f5a2e29864b6",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "#tag"
+      },
+      "k096": {
+       "t": "str",
+       "v": "#tag"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k096": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s097",
+   "text": "---\nv: a:b\nk097: a:b\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "a:b",
+    "k097": "a:b"
+   },
+   "hash": "7d5dda6556e47713f37141149cdb8e3f82d3c2453ffa2ae5419af3051462408e",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "a:b"
+      },
+      "k097": {
+       "t": "str",
+       "v": "a:b"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k097": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s098",
+   "text": "---\nv: https://example.com/x?y=1#z\nk098: https://example.com/x?y=1#z\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "https://example.com/x?y=1#z",
+    "k098": "https://example.com/x?y=1#z"
+   },
+   "hash": "ad2e8dad7ce5c9839dfa034eb86986796ca86f904d4dfe2670497197122b5017",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "https://example.com/x?y=1#z"
+      },
+      "k098": {
+       "t": "str",
+       "v": "https://example.com/x?y=1#z"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k098": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s099",
+   "text": "---\nv: a: b\nk099: a: b\n---\n\nBody.\n",
+   "present": true,
+   "ok": false,
+   "read_only": true,
+   "diagnostics": [
+    [
+     "invalid-header",
+     "colon-in-plain"
+    ]
+   ],
+   "props": {},
+   "hash": null,
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "s100",
+   "text": "---\nv: &anc value\nk100: &anc value\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "v"
+    ],
+    [
+     "unsupported-value",
+     "k100"
+    ]
+   ],
+   "props": {
+    "v": {
+     "unsupported": "anchor"
+    },
+    "k100": {
+     "unsupported": "anchor"
+    }
+   },
+   "hash": "31aa2b0884d38e4b87fa5d057feb36398ade5e67cb5d723dd8b7d6c3a2d4f044",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "value"
+      },
+      "k100": {
+       "t": "str",
+       "v": "value"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k100": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s101",
+   "text": "---\nv: *alias\nk101: *alias\n---\n\nBody.\n",
+   "present": true,
+   "ok": false,
+   "read_only": true,
+   "diagnostics": [
+    [
+     "invalid-header",
+     "undefined-alias"
+    ]
+   ],
+   "props": {},
+   "hash": null,
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "s102",
+   "text": "---\nv: !!str 123\nk102: !!str 123\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "v"
+    ],
+    [
+     "unsupported-value",
+     "k102"
+    ]
+   ],
+   "props": {
+    "v": {
+     "unsupported": "tag"
+    },
+    "k102": {
+     "unsupported": "tag"
+    }
+   },
+   "hash": "e682aeeb822071cc2bc491d262d3d8cfc5d5c1b5264a113b159ebeb61d7b093d",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "123"
+      },
+      "k102": {
+       "t": "str",
+       "v": "123"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k102": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s103",
+   "text": "---\nv: !!int 3\nk103: !!int 3\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "v"
+    ],
+    [
+     "unsupported-value",
+     "k103"
+    ]
+   ],
+   "props": {
+    "v": {
+     "unsupported": "tag"
+    },
+    "k103": {
+     "unsupported": "tag"
+    }
+   },
+   "hash": "9eaa3e0c251f3119f71d02a2829bffbdd5d1ce36a3375330bb37c9b2e78dd1a1",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "3"
+      },
+      "k103": {
+       "t": "number",
+       "s": "3"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k103": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s104",
+   "text": "---\nv: !custom x\nk104: !custom x\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "v"
+    ],
+    [
+     "unsupported-value",
+     "k104"
+    ]
+   ],
+   "props": {
+    "v": {
+     "unsupported": "tag"
+    },
+    "k104": {
+     "unsupported": "tag"
+    }
+   },
+   "hash": "0cbd219c29ecae3c6aaa7e6c1421c1a6743c699ec24a13fc5ba08c92537e92c9",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "x"
+      },
+      "k104": {
+       "t": "str",
+       "v": "x"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k104": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s105",
+   "text": "---\nv: @x\nk105: @x\n---\n\nBody.\n",
+   "present": true,
+   "ok": false,
+   "read_only": true,
+   "diagnostics": [
+    [
+     "invalid-header",
+     "reserved-indicator"
+    ]
+   ],
+   "props": {},
+   "hash": null,
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "s106",
+   "text": "---\nv: `x`\nk106: `x`\n---\n\nBody.\n",
+   "present": true,
+   "ok": false,
+   "read_only": true,
+   "diagnostics": [
+    [
+     "invalid-header",
+     "reserved-indicator"
+    ]
+   ],
+   "props": {},
+   "hash": null,
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "s107",
+   "text": "---\nv: %x\nk107: %x\n---\n\nBody.\n",
+   "present": true,
+   "ok": false,
+   "read_only": true,
+   "diagnostics": [
+    [
+     "invalid-header",
+     "reserved-indicator"
+    ]
+   ],
+   "props": {},
+   "hash": null,
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "s108",
+   "text": "---\nv: =\nk108: =\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "=",
+    "k108": "="
+   },
+   "hash": "3ff345d6b405db3a0b8c6c12fe33d229884ea1eea0df23820df192308a19468b",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "="
+      },
+      "k108": {
+       "t": "str",
+       "v": "="
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k108": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s109",
+   "text": "---\nv: <<\nk109: <<\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "<<",
+    "k109": "<<"
+   },
+   "hash": "f41bb7b7fd39406c1e384d25ed018f9869ffb5cd4c1196aecc2021775e1400a3",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "<<"
+      },
+      "k109": {
+       "t": "str",
+       "v": "<<"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k109": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s110",
+   "text": "---\nv: ? x\nk110: ? x\n---\n\nBody.\n",
+   "present": true,
+   "ok": false,
+   "read_only": true,
+   "diagnostics": [
+    [
+     "invalid-header",
+     "reserved-indicator"
+    ]
+   ],
+   "props": {},
+   "hash": null,
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "s111",
+   "text": "---\nv: - x\nk111: - x\n---\n\nBody.\n",
+   "present": true,
+   "ok": false,
+   "read_only": true,
+   "diagnostics": [
+    [
+     "invalid-header",
+     "reserved-indicator"
+    ]
+   ],
+   "props": {},
+   "hash": null,
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "s112",
+   "text": "---\nv: -x\nk112: -x\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "-x",
+    "k112": "-x"
+   },
+   "hash": "1a880453c9d571791cb8ab282c9b94b503ad0c6927943431edd8834d78e662bb",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "-x"
+      },
+      "k112": {
+       "t": "str",
+       "v": "-x"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k112": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s113",
+   "text": "---\nv: :x\nk113: :x\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": ":x",
+    "k113": ":x"
+   },
+   "hash": "cd65d3b68159f47e4971d5c97963f09259cf17ff92efc983e233cfae0e958a4d",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": ":x"
+      },
+      "k113": {
+       "t": "str",
+       "v": ":x"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k113": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s114",
+   "text": "---\nv: ?x\nk114: ?x\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "?x",
+    "k114": "?x"
+   },
+   "hash": "a1c9c99e653863387d1ceda1a09ad9a970b91f43fa7f0f5c93e153896d8ef6de",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "?x"
+      },
+      "k114": {
+       "t": "str",
+       "v": "?x"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k114": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s115",
+   "text": "---\nv: ,x\nk115: ,x\n---\n\nBody.\n",
+   "present": true,
+   "ok": false,
+   "read_only": true,
+   "diagnostics": [
+    [
+     "invalid-header",
+     "flow-indicator"
+    ]
+   ],
+   "props": {},
+   "hash": null,
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "s116",
+   "text": "---\nv: a, b\nk116: a, b\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "a, b",
+    "k116": "a, b"
+   },
+   "hash": "f72ba7775d4198b82e06bd6b282f104764770f60ac68b6a14db018f387f2cea3",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "a, b"
+      },
+      "k116": {
+       "t": "str",
+       "v": "a, b"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k116": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s117",
+   "text": "---\nv: '0012'\nk117: '0012'\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "0012",
+    "k117": "0012"
+   },
+   "hash": "139b64f1fb02deeaba63db51f271b2689d63cd34072ca71524e911f4b813a526",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "0012"
+      },
+      "k117": {
+       "t": "str",
+       "v": "0012"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k117": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s118",
+   "text": "---\nv: 0012\nk118: 0012\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "12"
+    },
+    "k118": {
+     "num": "12"
+    }
+   },
+   "hash": "8bf061a3662e4da8b586a810b5e716e6c2d4a6bcbca27175011d82b01bbe06a5",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "12"
+      },
+      "k118": {
+       "t": "number",
+       "s": "12"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "k118": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s119",
+   "text": "---\nv: Ünïcödé\nk119: Ünïcödé\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "Ünïcödé",
+    "k119": "Ünïcödé"
+   },
+   "hash": "9179dc6ff7594eece8194235b44e3ae8b0e3adacf775bc5de5c3b43205da432e",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "Ünïcödé"
+      },
+      "k119": {
+       "t": "str",
+       "v": "Ünïcödé"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k119": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s120",
+   "text": "---\nv: 名前\nk120: 名前\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "名前",
+    "k120": "名前"
+   },
+   "hash": "2a9bc72a661462d95550f27ab94c4859505420109106b45b48dc621353a2fced",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "名前"
+      },
+      "k120": {
+       "t": "str",
+       "v": "名前"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k120": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s121",
+   "text": "---\nv: 🎉\nk121: 🎉\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "🎉",
+    "k121": "🎉"
+   },
+   "hash": "e6a26241d6857b6dcc1456512fc5f34be167efba08597a5127657497b70f997e",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "🎉"
+      },
+      "k121": {
+       "t": "str",
+       "v": "🎉"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k121": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s122",
+   "text": "---\nv: a  b\nk122: a  b\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "a  b",
+    "k122": "a  b"
+   },
+   "hash": "4caab386993b9b3b0b0851f0bb7da7f4d82d47b50f8d4532b6a7d0421eb12511",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "a  b"
+      },
+      "k122": {
+       "t": "str",
+       "v": "a  b"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k122": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s123",
+   "text": "---\nv: trailing  \nk123: trailing  \n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "trailing",
+    "k123": "trailing"
+   },
+   "hash": "552ba95a380b73a294b55d08def3c67108d7bc34341d9608001da1c32d305e96",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "trailing"
+      },
+      "k123": {
+       "t": "str",
+       "v": "trailing"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k123": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s124",
+   "text": "---\nv: \ttabbed\nk124: \ttabbed\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "tabbed",
+    "k124": "tabbed"
+   },
+   "hash": "383bc7e6180a021a88f21ba95895ff345aa979664cd673facd21f840a4039bf8",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "tabbed"
+      },
+      "k124": {
+       "t": "str",
+       "v": "tabbed"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k124": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s125",
+   "text": "---\nv: x\ty\nk125: x\ty\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "x\ty",
+    "k125": "x\ty"
+   },
+   "hash": "fc3478c9e6488ae6524eb3dfddf609088e8810cc0e7ff320fb21d17d289f45e7",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "x\ty"
+      },
+      "k125": {
+       "t": "str",
+       "v": "x\ty"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k125": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s126",
+   "text": "---\nv: |\nk126: |\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "",
+    "k126": ""
+   },
+   "hash": "96f3073dc6b1bf3457edb657ae7c12d52c75867a422ad0aaa3806f12322333d2",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": ""
+      },
+      "k126": {
+       "t": "str",
+       "v": ""
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k126": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s127",
+   "text": "---\nv: >\nk127: >\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "",
+    "k127": ""
+   },
+   "hash": "882e2d5db823729c4f222fda5a4feabcaa3c69bb8938f7e8ff98d1478915c8c0",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": ""
+      },
+      "k127": {
+       "t": "str",
+       "v": ""
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k127": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s128",
+   "text": "---\nv: \"unclosed\nk128: \"unclosed\n---\n\nBody.\n",
+   "present": true,
+   "ok": false,
+   "read_only": true,
+   "diagnostics": [
+    [
+     "invalid-header",
+     "unclosed-quote"
+    ]
+   ],
+   "props": {},
+   "hash": null,
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "s129",
+   "text": "---\nv: [a, b\nk129: [a, b\n---\n\nBody.\n",
+   "present": true,
+   "ok": false,
+   "read_only": true,
+   "diagnostics": [
+    [
+     "invalid-header",
+     "unclosed-flow"
+    ]
+   ],
+   "props": {},
+   "hash": null,
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "s130",
+   "text": "---\nv: 'unclosed\nk130: 'unclosed\n---\n\nBody.\n",
+   "present": true,
+   "ok": false,
+   "read_only": true,
+   "diagnostics": [
+    [
+     "invalid-header",
+     "unclosed-quote"
+    ]
+   ],
+   "props": {},
+   "hash": null,
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "s131",
+   "text": "---\nv: a]\nk131: a]\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "a]",
+    "k131": "a]"
+   },
+   "hash": "a6f03383e4c92c2a8e255ae810a98cf0b0b40cf0593bace51440c1ea91c4a495",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "a]"
+      },
+      "k131": {
+       "t": "str",
+       "v": "a]"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k131": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s132",
+   "text": "---\nv: a}\nk132: a}\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "a}",
+    "k132": "a}"
+   },
+   "hash": "f5a3b3c2e760025e0d24a0038c2fa3ca53bfe111ad8fa0d6df3e1cfe5e77fd31",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "a}"
+      },
+      "k132": {
+       "t": "str",
+       "v": "a}"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "k132": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "s133",
+   "text": "---\nv: {a\nk133: {a\n---\n\nBody.\n",
+   "present": true,
+   "ok": false,
+   "read_only": true,
+   "diagnostics": [
+    [
+     "invalid-header",
+     "unclosed-flow"
+    ]
+   ],
+   "props": {},
+   "hash": null,
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "block-list-indented",
+   "text": "---\nv:\n  - a\n  - b\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": [
+     "a",
+     "b"
+    ]
+   },
+   "hash": "7f76b9df40be659f75af72a7b1390372b7daa985981e8e1408e161a8cf549ba6",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "a"
+        },
+        {
+         "t": "str",
+         "v": "b"
+        }
+       ]
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "multitext",
+      "multitext"
+     ]
+    }
+   }
+  },
+  {
+   "name": "block-list-flush",
+   "text": "---\nv:\n- a\n- b\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": [
+     "a",
+     "b"
+    ]
+   },
+   "hash": "7f76b9df40be659f75af72a7b1390372b7daa985981e8e1408e161a8cf549ba6",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "a"
+        },
+        {
+         "t": "str",
+         "v": "b"
+        }
+       ]
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "multitext",
+      "multitext"
+     ]
+    }
+   }
+  },
+  {
+   "name": "block-list-mixed-types",
+   "text": "---\nv:\n  - 1\n  - true\n  - \n  - \"[[x]]\"\n  - 2026-11-29\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": [
+     {
+      "num": "1"
+     },
+     true,
+     null,
+     "[[x]]",
+     "2026-11-29"
+    ]
+   },
+   "hash": "806f81d682bd12f2a72b11423a6ab19edb81d884dc79519807849ce00f69b1f4",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "list",
+       "v": [
+        {
+         "t": "number",
+         "s": "1"
+        },
+        {
+         "t": "bool",
+         "v": true
+        },
+        {
+         "t": "null"
+        },
+        {
+         "t": "str",
+         "v": "[[x]]"
+        },
+        {
+         "t": "str",
+         "v": "2026-11-29"
+        }
+       ]
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   }
+  },
+  {
+   "name": "block-list-nested",
+   "text": "---\nv:\n  - a\n  - - b\n    - c\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "v"
+    ]
+   ],
+   "props": {
+    "v": [
+     "a",
+     {
+      "unsupported": "nested"
+     }
+    ]
+   },
+   "hash": "162148d5b50d6e05fc525e9d5e91fc8e0e8cfd4ffce036b11ceee41b4f538c23",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "a"
+        },
+        {
+         "t": "list",
+         "v": [
+          {
+           "t": "str",
+           "v": "b"
+          },
+          {
+           "t": "str",
+           "v": "c"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   }
+  },
+  {
+   "name": "block-list-of-maps",
+   "text": "---\nv:\n  - a: 1\n    b: 2\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "v"
+    ]
+   ],
+   "props": {
+    "v": [
+     {
+      "unsupported": "nested"
+     }
+    ]
+   },
+   "hash": "2678304b3f0f429b794142b81f1cc4f239ee25d48af0244d33938ebd755e1887",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "list",
+       "v": [
+        {
+         "t": "map",
+         "v": {
+          "a": {
+           "t": "number",
+           "s": "1"
+          },
+          "b": {
+           "t": "number",
+           "s": "2"
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   }
+  },
+  {
+   "name": "block-list-comment",
+   "text": "---\nv:\n  # first\n  - a\n  - b # tail\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": [
+     "a",
+     "b"
+    ]
+   },
+   "hash": "7f76b9df40be659f75af72a7b1390372b7daa985981e8e1408e161a8cf549ba6",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "a"
+        },
+        {
+         "t": "str",
+         "v": "b"
+        }
+       ]
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "multitext",
+      "multitext"
+     ]
+    }
+   }
+  },
+  {
+   "name": "literal",
+   "text": "---\nv: |\n  line one\n  line two\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "line one\nline two\n"
+   },
+   "hash": "ba0ef379007f0ce8ca83bafb0ae1282a79f645588ad99a212da9bca91c4d1a9d",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "line one\nline two\n"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "literal-strip",
+   "text": "---\nv: |-\n  line one\n  line two\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "line one\nline two"
+   },
+   "hash": "0b4d3f6fd10523ecd9fd8052f0e7f096c4f26e4915956e984c2e2f7aaa2456ce",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "line one\nline two"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "literal-keep",
+   "text": "---\nv: |+\n  line one\n\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "line one\n"
+   },
+   "hash": "63e2d7fe5895c76a54e37b1b69e9160cc0ba1dcf3bc2982749e719d6fe4c3c70",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "line one\n"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "folded",
+   "text": "---\nv: >\n  a\n  b\n\n  c\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "a b\nc\n"
+   },
+   "hash": "2251b88b0f870248a0dc0efb015e798604cf6c50ff5776261cc6c4311d45b548",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "a b\nc\n"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "folded-more-indented",
+   "text": "---\nv: >\n  a\n    b\n  c\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "a\n  b\nc\n"
+   },
+   "hash": "03f3106c2d4f0445c796d54119d407f963100f1eddc02bd77745fadbb14d942b",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "a\n  b\nc\n"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "plain-multiline",
+   "text": "---\nv: first\n  second\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "first second"
+   },
+   "hash": "6bd83c35bc9abfd0ebd93105981bce0565f35a5cdebc9784f393ec2c7619c241",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "first second"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "dq-multiline",
+   "text": "---\nv: \"first\n  second\"\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "first second"
+   },
+   "hash": "6bd83c35bc9abfd0ebd93105981bce0565f35a5cdebc9784f393ec2c7619c241",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "first second"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "comments",
+   "text": "---\n# top comment\nv: a # trailing\n# between\nw: b\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "a",
+    "w": "b"
+   },
+   "hash": "9a2f72d88f1fc2b6266a48e4a3057e665ebe3b7b8cd37a54b98f6c48ef313064",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "a"
+      },
+      "w": {
+       "t": "str",
+       "v": "b"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "w": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "key-spaces",
+   "text": "---\ndate created: 2026-11-29\nmy key: x\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "date created": "2026-11-29",
+    "my key": "x"
+   },
+   "hash": "1efb21e19222d0a5272a7eb3d89fe18ff78608a84505478114fd5adcc8701b33",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "date created": {
+       "t": "str",
+       "v": "2026-11-29"
+      },
+      "my key": {
+       "t": "str",
+       "v": "x"
+      }
+     }
+    },
+    "types": {
+     "date created": [
+      "date",
+      "date"
+     ],
+     "my key": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "key-quoted",
+   "text": "---\n\"quoted key\": 1\n'single key': 2\n\"a: b\": 3\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "quoted key": {
+     "num": "1"
+    },
+    "single key": {
+     "num": "2"
+    },
+    "a: b": {
+     "num": "3"
+    }
+   },
+   "hash": "80112c2f122e9c4601550b6bd5e429df27215db916237b90422c0bd17dc680b3",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "quoted key": {
+       "t": "number",
+       "s": "1"
+      },
+      "single key": {
+       "t": "number",
+       "s": "2"
+      },
+      "a: b": {
+       "t": "number",
+       "s": "3"
+      }
+     }
+    },
+    "types": {
+     "quoted key": [
+      "number",
+      "number"
+     ],
+     "single key": [
+      "number",
+      "number"
+     ],
+     "a: b": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "key-numeric",
+   "text": "---\n1: one\ntrue: t\nnull: n\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "key-not-text",
+     "1"
+    ],
+    [
+     "key-not-text",
+     "true"
+    ],
+    [
+     "key-not-text",
+     "null"
+    ]
+   ],
+   "props": {
+    "1": "one",
+    "true": "t",
+    "": "n"
+   },
+   "hash": "f001a1501a5b6456ac8baade0718bf99fe2aa39f980857656010ef6809930ebd",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "1": {
+       "t": "str",
+       "v": "one"
+      },
+      "true": {
+       "t": "str",
+       "v": "t"
+      },
+      "": {
+       "t": "str",
+       "v": "n"
+      }
+     }
+    },
+    "types": {
+     "1": [
+      "text",
+      "text"
+     ],
+     "true": [
+      "text",
+      "text"
+     ],
+     "": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "key-unicode",
+   "text": "---\nnév: Tamás\n名前: 値\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "név": "Tamás",
+    "名前": "値"
+   },
+   "hash": "b7cf04d1e937ad0062eca297e7849536b3bf62319ccf3d5842218810285c2dd6",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "név": {
+       "t": "str",
+       "v": "Tamás"
+      },
+      "名前": {
+       "t": "str",
+       "v": "値"
+      }
+     }
+    },
+    "types": {
+     "név": [
+      "text",
+      "text"
+     ],
+     "名前": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "nested-map",
+   "text": "---\nv:\n  a: 1\n  b: [x]\nw: 2\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "v"
+    ]
+   ],
+   "props": {
+    "v": {
+     "unsupported": "map"
+    },
+    "w": {
+     "num": "2"
+    }
+   },
+   "hash": "3b1f64f15fb0dad94fbd93a7071bbf6348ccb1a33d052e9d3f7e8963c1373f29",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "map",
+       "v": {
+        "a": {
+         "t": "number",
+         "s": "1"
+        },
+        "b": {
+         "t": "list",
+         "v": [
+          {
+           "t": "str",
+           "v": "x"
+          }
+         ]
+        }
+       }
+      },
+      "w": {
+       "t": "number",
+       "s": "2"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "unknown",
+      "unknown"
+     ],
+     "w": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "anchor-alias",
+   "text": "---\nbase: &b hello\ncopy: *b\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "base"
+    ],
+    [
+     "unsupported-value",
+     "copy"
+    ]
+   ],
+   "props": {
+    "base": {
+     "unsupported": "anchor"
+    },
+    "copy": {
+     "unsupported": "alias"
+    }
+   },
+   "hash": "4e6b83462f188facef9b40a199ca20cf74be8cd7995032e74901382f4fdfa695",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "base": {
+       "t": "str",
+       "v": "hello"
+      },
+      "copy": {
+       "t": "str",
+       "v": "hello"
+      }
+     }
+    },
+    "types": {
+     "base": [
+      "text",
+      "text"
+     ],
+     "copy": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "anchor-map",
+   "text": "---\nbase: &m\n  a: 1\ncopy: *m\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "base"
+    ],
+    [
+     "unsupported-value",
+     "copy"
+    ]
+   ],
+   "props": {
+    "base": {
+     "unsupported": "anchor"
+    },
+    "copy": {
+     "unsupported": "alias"
+    }
+   },
+   "hash": "cd41a861bc8de76bd7b094c78ce73063a3a3282797b26ee3432ed079fe6cc2de",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "base": {
+       "t": "map",
+       "v": {
+        "a": {
+         "t": "number",
+         "s": "1"
+        }
+       }
+      },
+      "copy": {
+       "t": "map",
+       "v": {
+        "a": {
+         "t": "number",
+         "s": "1"
+        }
+       }
+      }
+     }
+    },
+    "types": {
+     "base": [
+      "unknown",
+      "unknown"
+     ],
+     "copy": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tag-str",
+   "text": "---\nv: !!str 123\nw: !!int \"7\"\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "unsupported-value",
+     "v"
+    ],
+    [
+     "unsupported-value",
+     "w"
+    ]
+   ],
+   "props": {
+    "v": {
+     "unsupported": "tag"
+    },
+    "w": {
+     "unsupported": "tag"
+    }
+   },
+   "hash": "cafe2ddee2a9cd84bc42a65efe8733589182ee9bddf8d606cee75421cfa06c47",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "123"
+      },
+      "w": {
+       "t": "number",
+       "s": "7"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ],
+     "w": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "duplicate-key",
+   "text": "---\nv: 1\nv: 2\nw: 3\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": true,
+   "diagnostics": [
+    [
+     "duplicate-key",
+     "v"
+    ]
+   ],
+   "props": {},
+   "hash": "044745603c3610779d7a932d43308d51dcd8c2219c4c48bd1a904826dd736d27",
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "duplicate-key-case",
+   "text": "---\nTitle: a\ntitle: b\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "Title": "a",
+    "title": "b"
+   },
+   "hash": "4b52a4adcecf1ebf2f40be7516aaac36acb94ba6e9f85688733a53d71f41c5c8",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "Title": {
+       "t": "str",
+       "v": "a"
+      },
+      "title": {
+       "t": "str",
+       "v": "b"
+      }
+     }
+    },
+    "types": {
+     "Title": [
+      "text",
+      "text"
+     ],
+     "title": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "bom",
+   "text": "﻿---\nv: 1\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "header-after-bom",
+     null
+    ]
+   ],
+   "props": {
+    "v": {
+     "num": "1"
+    }
+   },
+   "hash": "adf2f445384fe9054e0e168cdfb759b31d2e01c2648b4e80431aa785626f6f14",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "1"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "crlf",
+   "text": "---\r\nv: 1\r\nw: [a, b]\r\n---\r\n\r\nBody.\r\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "1"
+    },
+    "w": [
+     "a",
+     "b"
+    ]
+   },
+   "hash": "645c32de083091c82127e32764c20272af1ae8ceda369d03546ef25f4a01128a",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "1"
+      },
+      "w": {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "a"
+        },
+        {
+         "t": "str",
+         "v": "b"
+        }
+       ]
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ],
+     "w": [
+      "multitext",
+      "multitext"
+     ]
+    }
+   }
+  },
+  {
+   "name": "lone-cr",
+   "text": "---\rv: 1\r---\r\rBody.\r",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [
+    [
+     "header-lone-cr",
+     null
+    ]
+   ],
+   "props": {
+    "v": {
+     "num": "1"
+    }
+   },
+   "hash": "adf2f445384fe9054e0e168cdfb759b31d2e01c2648b4e80431aa785626f6f14",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "1"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tab-after-colon",
+   "text": "---\nv:\tx\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "x"
+   },
+   "hash": "ddc411345db012a4719cc407fa8ddf135324e82a8cb07ac7848bddb7fb9c3010",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "x"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tab-indent",
+   "text": "---\nv:\n\t- a\n---\n\nBody.\n",
+   "present": true,
+   "ok": false,
+   "read_only": true,
+   "diagnostics": [
+    [
+     "invalid-header",
+     "tab-indent"
+    ]
+   ],
+   "props": {},
+   "hash": null,
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "tab-in-value",
+   "text": "---\nv: a\tb\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "a\tb"
+   },
+   "hash": "36c4789818012bda25432d7e5efa1b450e40a99ee14621f9bff12ce516dfc92e",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "a\tb"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "empty-header",
+   "text": "---\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {},
+   "hash": "044745603c3610779d7a932d43308d51dcd8c2219c4c48bd1a904826dd736d27",
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "blank-header",
+   "text": "---\n\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {},
+   "hash": "044745603c3610779d7a932d43308d51dcd8c2219c4c48bd1a904826dd736d27",
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "only-comment",
+   "text": "---\n# nothing\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {},
+   "hash": "044745603c3610779d7a932d43308d51dcd8c2219c4c48bd1a904826dd736d27",
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "no-close",
+   "text": "---\nv: 1\n\nBody.\n",
+   "present": false,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {},
+   "hash": "89de038f6647012c58ff008842a1cd34ddf7a0b7229e6257829c6b0f840a68d4",
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "close-at-eof",
+   "text": "---\nv: 1\n---",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "1"
+    }
+   },
+   "hash": "2b4248702881de2f5638efe96b233de1c0dd9be5dd24ec35ad030d6b06aede9a",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "1"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "close-trailing-space",
+   "text": "---\nv: 1\n--- \nw: 2\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": true,
+   "diagnostics": [
+    [
+     "fence-not-exact",
+     null
+    ]
+   ],
+   "props": {
+    "v": {
+     "num": "1"
+    }
+   },
+   "hash": "33a6e865e7142e3144482f042785de1d4634301b5b176d2c7b2a95d424ff5520",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "1"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "open-trailing-space",
+   "text": "--- \nv: 1\n---\n\nBody.\n",
+   "present": false,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {},
+   "hash": "a7e3b736cc26c4a9a967af5170cb8184c1291433727dbe400e0e5946b82cf1dd",
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "dots-end",
+   "text": "---\nv: 1\n...\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "1"
+    }
+   },
+   "hash": "adf2f445384fe9054e0e168cdfb759b31d2e01c2648b4e80431aa785626f6f14",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "1"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "doc-marker-inside",
+   "text": "---\nv: 1\n---\nw: 2\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "1"
+    }
+   },
+   "hash": "33a6e865e7142e3144482f042785de1d4634301b5b176d2c7b2a95d424ff5520",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "1"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "leading-blank-line",
+   "text": "\n---\nv: 1\n---\n\nBody.\n",
+   "present": false,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {},
+   "hash": "9dbfde2dd0ca4fc4e38f6a36599b28c7dbe0be642b05c094526dbe7ca93d8bbf",
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "list-top-level",
+   "text": "---\n- a\n- b\n---\n\nBody.\n",
+   "present": true,
+   "ok": false,
+   "read_only": true,
+   "diagnostics": [
+    [
+     "invalid-header",
+     "not-a-key-line"
+    ]
+   ],
+   "props": {},
+   "hash": null,
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "scalar-top-level",
+   "text": "---\njust text\n---\n\nBody.\n",
+   "present": true,
+   "ok": false,
+   "read_only": true,
+   "diagnostics": [
+    [
+     "invalid-header",
+     "not-a-key-line"
+    ]
+   ],
+   "props": {},
+   "hash": null,
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "directive",
+   "text": "---\n%YAML 1.2\nv: 1\n---\n\nBody.\n",
+   "present": true,
+   "ok": false,
+   "read_only": true,
+   "diagnostics": [
+    [
+     "invalid-header",
+     "document-marker"
+    ]
+   ],
+   "props": {},
+   "hash": null,
+   "obsidian": {
+    "frontmatter": {
+     "t": "absent"
+    },
+    "types": null
+   }
+  },
+  {
+   "name": "long-string",
+   "text": "---\nv: word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end"
+   },
+   "hash": "33ced38e4ed981d12f88c49aaf97e2c1173ace201bf3acbe115f147a7283a4a3",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "str",
+       "v": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tags-flow",
+   "text": "---\ntags: [alpha, beta/gamma, \"#hash\"]\naliases: [One, \"Two Words\"]\ncssclasses: wide\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "tags": [
+     "alpha",
+     "beta/gamma",
+     "#hash"
+    ],
+    "aliases": [
+     "One",
+     "Two Words"
+    ],
+    "cssclasses": "wide"
+   },
+   "hash": "afe529238b0a4d8d56f86f646f871e6b3d4c71fb145396d7ba04b81349a179f3",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "tags": {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "alpha"
+        },
+        {
+         "t": "str",
+         "v": "beta/gamma"
+        },
+        {
+         "t": "str",
+         "v": "#hash"
+        }
+       ]
+      },
+      "aliases": {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "One"
+        },
+        {
+         "t": "str",
+         "v": "Two Words"
+        }
+       ]
+      },
+      "cssclasses": {
+       "t": "str",
+       "v": "wide"
+      }
+     }
+    },
+    "types": {
+     "tags": [
+      "tags",
+      "tags"
+     ],
+     "aliases": [
+      "aliases",
+      "aliases"
+     ],
+     "cssclasses": [
+      "multitext",
+      "multitext"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tags-string",
+   "text": "---\ntags: alpha, beta\n---\n\nBody.\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "tags": "alpha, beta"
+   },
+   "hash": "227714cd421e15cd949d2dd83f67bce55edbc9e7b16b25aae28ded2bc1b33636",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "tags": {
+       "t": "str",
+       "v": "alpha, beta"
+      }
+     }
+    },
+    "types": {
+     "tags": [
+      "tags",
+      "tags"
+     ]
+    }
+   }
+  },
+  {
+   "name": "rich",
+   "text": "---\n# a header comment\ntype: note\nid: pk_abcdefghijklmnopqrst\ntitle: \"Meeting: Q4\"\ntags: [alpha, beta]\nprice: 12.50\ncount: 3\nflag: \"yes\"\nwhen: 2026-11-27\nstamp: 2026-11-27T10:00:00Z\nbig: \"12345678901234567890\"\ncode: \"0012\"\nup: \"[[Parent note]]\"\nrel:\n  - \"[[A]]\"\n  - \"[[B]]\"\nempty:\nquote: 'single'\nratio: 1.0\nneg: -0\nhexed: 0x1F\nlink md: \"[x](x.md)\"\n---\n\n# Body\n\nText.  \n\n\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "type": "note",
+    "id": "pk_abcdefghijklmnopqrst",
+    "title": "Meeting: Q4",
+    "tags": [
+     "alpha",
+     "beta"
+    ],
+    "price": {
+     "num": "12.5"
+    },
+    "count": {
+     "num": "3"
+    },
+    "flag": "yes",
+    "when": "2026-11-27",
+    "stamp": "2026-11-27T10:00:00Z",
+    "big": "12345678901234567890",
+    "code": "0012",
+    "up": "[[Parent note]]",
+    "rel": [
+     "[[A]]",
+     "[[B]]"
+    ],
+    "empty": null,
+    "quote": "single",
+    "ratio": {
+     "num": "1"
+    },
+    "neg": {
+     "num": "0"
+    },
+    "hexed": {
+     "num": "31"
+    },
+    "link md": "[x](x.md)"
+   },
+   "hash": "10cb2e1307777c7af553ed6048a57c8330c4d380111f2dde297ceb2ce3b9cac3",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "type": {
+       "t": "str",
+       "v": "note"
+      },
+      "id": {
+       "t": "str",
+       "v": "pk_abcdefghijklmnopqrst"
+      },
+      "title": {
+       "t": "str",
+       "v": "Meeting: Q4"
+      },
+      "tags": {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "alpha"
+        },
+        {
+         "t": "str",
+         "v": "beta"
+        }
+       ]
+      },
+      "price": {
+       "t": "number",
+       "s": "12.5"
+      },
+      "count": {
+       "t": "number",
+       "s": "3"
+      },
+      "flag": {
+       "t": "str",
+       "v": "yes"
+      },
+      "when": {
+       "t": "str",
+       "v": "2026-11-27"
+      },
+      "stamp": {
+       "t": "str",
+       "v": "2026-11-27T10:00:00Z"
+      },
+      "big": {
+       "t": "str",
+       "v": "12345678901234567890"
+      },
+      "code": {
+       "t": "str",
+       "v": "0012"
+      },
+      "up": {
+       "t": "str",
+       "v": "[[Parent note]]"
+      },
+      "rel": {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "[[A]]"
+        },
+        {
+         "t": "str",
+         "v": "[[B]]"
+        }
+       ]
+      },
+      "empty": {
+       "t": "null"
+      },
+      "quote": {
+       "t": "str",
+       "v": "single"
+      },
+      "ratio": {
+       "t": "number",
+       "s": "1"
+      },
+      "neg": {
+       "t": "number",
+       "s": "-0"
+      },
+      "hexed": {
+       "t": "number",
+       "s": "31"
+      },
+      "link md": {
+       "t": "str",
+       "v": "[x](x.md)"
+      }
+     }
+    },
+    "types": {
+     "type": [
+      "text",
+      "text"
+     ],
+     "id": [
+      "text",
+      "text"
+     ],
+     "title": [
+      "text",
+      "text"
+     ],
+     "tags": [
+      "tags",
+      "tags"
+     ],
+     "price": [
+      "number",
+      "number"
+     ],
+     "count": [
+      "number",
+      "number"
+     ],
+     "flag": [
+      "text",
+      "text"
+     ],
+     "when": [
+      "date",
+      "date"
+     ],
+     "stamp": [
+      "text",
+      "text"
+     ],
+     "big": [
+      "text",
+      "text"
+     ],
+     "code": [
+      "text",
+      "text"
+     ],
+     "up": [
+      "text",
+      "text"
+     ],
+     "rel": [
+      "multitext",
+      "multitext"
+     ],
+     "empty": [
+      "text",
+      "text"
+     ],
+     "quote": [
+      "text",
+      "text"
+     ],
+     "ratio": [
+      "number",
+      "number"
+     ],
+     "neg": [
+      "number",
+      "number"
+     ],
+     "hexed": [
+      "number",
+      "number"
+     ],
+     "link md": [
+      "text",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "name": "body-whitespace",
+   "text": "---\nv: 1\n---\n\n\n\nBody with blank lines around.\n\n\n\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "1"
+    }
+   },
+   "hash": "f8c11db1d9ca030d64246dd975e85460d74d2677badc6fec29fd1900d0d9124b",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "1"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "body-none",
+   "text": "---\nv: 1\n---\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "1"
+    }
+   },
+   "hash": "2b4248702881de2f5638efe96b233de1c0dd9be5dd24ec35ad030d6b06aede9a",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "1"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  },
+  {
+   "name": "body-crlf-mixed",
+   "text": "---\nv: 1\n---\r\nline one\r\nline two\n",
+   "present": true,
+   "ok": true,
+   "read_only": false,
+   "diagnostics": [],
+   "props": {
+    "v": {
+     "num": "1"
+    }
+   },
+   "hash": "a71093df5b0648b008c0556fa611ba18d4120e02c8561bce4f675968845dedfd",
+   "obsidian": {
+    "frontmatter": {
+     "t": "map",
+     "v": {
+      "v": {
+       "t": "number",
+       "s": "1"
+      }
+     }
+    },
+    "types": {
+     "v": [
+      "number",
+      "number"
+     ]
+    }
+   }
+  }
+ ]
+}

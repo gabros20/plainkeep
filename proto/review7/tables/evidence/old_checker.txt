@@ -1,0 +1,8 @@
+PASS statements executed
+PASS records has name and path_key
+PASS records has no slug, scope_key, name_key or title
+PASS path_key unique
+PASS no pk_names table
+PASS pk_folders kept
+PASS profile is tables/2
+PASS a second row with the same path key is refused

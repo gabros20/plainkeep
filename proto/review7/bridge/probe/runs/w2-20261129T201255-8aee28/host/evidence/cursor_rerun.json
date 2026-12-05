@@ -1,0 +1,294 @@
+{
+  "app_version": "1.14.4",
+  "owner": {
+    "kind": "bridge",
+    "epoch": "08364c5a62f51936e151bd569443904e"
+  },
+  "fixture_id": "pk_aaaaaaaaaaaaaaaaaaaa",
+  "cases": {
+    "keypress_after_save_overlap_corrected": {
+      "cursor_assertion_before_save": {
+        "ok": true,
+        "cursor": {
+          "line": 8,
+          "ch": 12
+        },
+        "line_text": "Para A line.",
+        "expected_line": 8,
+        "active_tag": "DIV",
+        "active_class": "cm-content cm-lineWrapping",
+        "active_is_content": true,
+        "active_contenteditable": "true"
+      },
+      "source_read": {
+        "path": "Home.md",
+        "id": "pk_aaaaaaaaaaaaaaaaaaaa",
+        "parse": "readable",
+        "byte_sha256": "0ddf8203667afdb5b371f68d16e18162b19842c9adc2fd9c287201e442a3ede5",
+        "file_instance": "08364c5a62f51936e151bd569443904e:1",
+        "text": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n"
+      },
+      "request": {
+        "request_id": "149307dd-af21-4e43-9dad-dc3a6d4969f0",
+        "target": {
+          "kind": "note",
+          "id": "pk_aaaaaaaaaaaaaaaaaaaa",
+          "path": "Home.md"
+        },
+        "precondition": {
+          "byte_sha256": "0ddf8203667afdb5b371f68d16e18162b19842c9adc2fd9c287201e442a3ede5",
+          "file_instance": "08364c5a62f51936e151bd569443904e:1"
+        },
+        "semantic_revision": null,
+        "owner": {
+          "kind": "bridge",
+          "epoch": "08364c5a62f51936e151bd569443904e"
+        },
+        "operation": {
+          "kind": "replace_text",
+          "find": "Para A line.",
+          "replace": "Para A edited after save."
+        },
+        "test_pause_after_save_ms": 900
+      },
+      "save_event": {
+        "kind": "save-started",
+        "request_id": "149307dd-af21-4e43-9dad-dc3a6d4969f0",
+        "path": "Home.md",
+        "panes": 4,
+        "at": 1795980902828
+      },
+      "response": {
+        "status": "proposal",
+        "request_id": "149307dd-af21-4e43-9dad-dc3a6d4969f0",
+        "reason": "open-editor-changed",
+        "observed": {
+          "path": "Home.md",
+          "id": "pk_aaaaaaaaaaaaaaaaaaaa",
+          "byte_sha256": "0ddf8203667afdb5b371f68d16e18162b19842c9adc2fd9c287201e442a3ede5",
+          "file_instance": "08364c5a62f51936e151bd569443904e:1",
+          "same_object_as_process_file": true,
+          "same_object_as_read_instance": true,
+          "expected_generation": 0,
+          "observed_generation": 0,
+          "live_editor_sha256": [
+            "fb47b24f51387af8d297a14d42739fd260f4a76ea1257253a3992226a3acfca2",
+            "fb47b24f51387af8d297a14d42739fd260f4a76ea1257253a3992226a3acfca2",
+            "fb47b24f51387af8d297a14d42739fd260f4a76ea1257253a3992226a3acfca2",
+            "fb47b24f51387af8d297a14d42739fd260f4a76ea1257253a3992226a3acfca2"
+          ]
+        },
+        "owner": {
+          "kind": "bridge",
+          "epoch": "08364c5a62f51936e151bd569443904e"
+        },
+        "semantic_revision": null
+      },
+      "input": {
+        "method": "dispatch-key-events-then-insertText",
+        "after_keys": {
+          "disk": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n",
+          "editorA": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n",
+          "editorB": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n",
+          "id": "pk_aaaaaaaaaaaaaaaaaaaa"
+        },
+        "state": {
+          "disk": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n",
+          "editorA": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line. x-overlap-cursor-rerun\n\nPara B line.\n",
+          "editorB": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n",
+          "id": "pk_aaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "immediate": {
+        "disk": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n",
+        "editorA": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line. x-overlap-cursor-rerun\n\nPara B line.\n",
+        "editorB": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n",
+        "id": "pk_aaaaaaaaaaaaaaaaaaaa"
+      },
+      "settled": {
+        "disk": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line. x-overlap-cursor-rerun\n\nPara B line.\n",
+        "editorA": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line. x-overlap-cursor-rerun\n\nPara B line.\n",
+        "editorB": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line. x-overlap-cursor-rerun\n\nPara B line.\n",
+        "id": "pk_aaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected_paragraph": "Para A line. x-overlap-cursor-rerun",
+      "typing_stays_in_target_paragraph": true,
+      "both_panes_and_disk_equal": true,
+      "result": "measured"
+    },
+    "keypress_after_save_apart_corrected": {
+      "cursor_assertion_before_save": {
+        "ok": true,
+        "cursor": {
+          "line": 10,
+          "ch": 12
+        },
+        "line_text": "Para B line.",
+        "expected_line": 10,
+        "active_tag": "DIV",
+        "active_class": "cm-content cm-lineWrapping",
+        "active_is_content": true,
+        "active_contenteditable": "true"
+      },
+      "source_read": {
+        "path": "Home.md",
+        "id": "pk_aaaaaaaaaaaaaaaaaaaa",
+        "parse": "readable",
+        "byte_sha256": "0ddf8203667afdb5b371f68d16e18162b19842c9adc2fd9c287201e442a3ede5",
+        "file_instance": "08364c5a62f51936e151bd569443904e:1",
+        "text": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n"
+      },
+      "request": {
+        "request_id": "e6005b35-7702-4ebf-b599-4f94a7c95ce3",
+        "target": {
+          "kind": "note",
+          "id": "pk_aaaaaaaaaaaaaaaaaaaa",
+          "path": "Home.md"
+        },
+        "precondition": {
+          "byte_sha256": "0ddf8203667afdb5b371f68d16e18162b19842c9adc2fd9c287201e442a3ede5",
+          "file_instance": "08364c5a62f51936e151bd569443904e:1"
+        },
+        "semantic_revision": null,
+        "owner": {
+          "kind": "bridge",
+          "epoch": "08364c5a62f51936e151bd569443904e"
+        },
+        "operation": {
+          "kind": "replace_text",
+          "find": "Para A line.",
+          "replace": "Para A edited after save."
+        },
+        "test_pause_after_save_ms": 900
+      },
+      "save_event": {
+        "kind": "save-started",
+        "request_id": "e6005b35-7702-4ebf-b599-4f94a7c95ce3",
+        "path": "Home.md",
+        "panes": 4,
+        "at": 1795980907302
+      },
+      "response": {
+        "status": "proposal",
+        "request_id": "e6005b35-7702-4ebf-b599-4f94a7c95ce3",
+        "reason": "bytes-changed",
+        "observed": {
+          "path": "Home.md",
+          "id": "pk_aaaaaaaaaaaaaaaaaaaa",
+          "byte_sha256": "942889d040cec7ab2b4e54b293c9f3261d531a65659205312cb40cca983b5772",
+          "file_instance": "08364c5a62f51936e151bd569443904e:1",
+          "same_object_as_process_file": true,
+          "same_object_as_read_instance": true,
+          "expected_generation": 0,
+          "observed_generation": 0
+        },
+        "owner": {
+          "kind": "bridge",
+          "epoch": "08364c5a62f51936e151bd569443904e"
+        },
+        "semantic_revision": null
+      },
+      "input": {
+        "method": "dispatch-key-events",
+        "state": {
+          "disk": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n",
+          "editorA": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line. y-apart-cursor-rerun\n",
+          "editorB": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n",
+          "id": "pk_aaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "immediate": {
+        "disk": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n",
+        "editorA": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line. y-apart-cursor-rerun\n",
+        "editorB": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n",
+        "id": "pk_aaaaaaaaaaaaaaaaaaaa"
+      },
+      "settled": {
+        "disk": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line. y-apart-cursor-rerun\n",
+        "editorA": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line. y-apart-cursor-rerun\n",
+        "editorB": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line. y-apart-cursor-rerun\n",
+        "id": "pk_aaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected_paragraph": "Para B line. y-apart-cursor-rerun",
+      "typing_stays_in_target_paragraph": true,
+      "both_panes_and_disk_equal": true,
+      "result": "measured"
+    },
+    "saved_apart_typing_corrected": {
+      "cursor_assertion_before_typing": {
+        "ok": true,
+        "cursor": {
+          "line": 10,
+          "ch": 12
+        },
+        "line_text": "Para B line.",
+        "expected_line": 10,
+        "active_tag": "DIV",
+        "active_class": "cm-content cm-lineWrapping",
+        "active_is_content": true,
+        "active_contenteditable": "true"
+      },
+      "before_submission": {
+        "state": {
+          "disk": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n",
+          "editorA": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line. z-apart-saved-rerun\n",
+          "editorB": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n",
+          "id": "pk_aaaaaaaaaaaaaaaaaaaa"
+        },
+        "input": {
+          "method": "dispatch-key-events",
+          "state": {
+            "disk": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n",
+            "editorA": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line. z-apart-saved-rerun\n",
+            "editorB": "---\ntype: note\nid: pk_aaaaaaaaaaaaaaaaaaaa\ntitle: Home\n---\n\n# Home\n\nPara A line.\n\nPara B line.\n",
+            "id": "pk_aaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "expected_paragraph": "Para B line. z-apart-saved-rerun",
+        "marker_in_para_b_in_disk_and_both_panes": false,
+        "all_three_equal": false
+      },
+      "result": "held-before-submission-marker-placement-assertion-failed"
+    },
+    "stale_registration_after_unload": {
+      "bridge_was_loaded_before_unload": true,
+      "disable_result": {
+        "supported": true,
+        "loaded": false,
+        "enabled": false,
+        "global": false
+      },
+      "unload_confirmed": true,
+      "request": {
+        "request_id": "fc797fb5-e2da-492d-b693-ec514c665368",
+        "target": {
+          "kind": "note",
+          "id": "pk_aaaaaaaaaaaaaaaaaaaa",
+          "path": "Home.md"
+        },
+        "precondition": {
+          "byte_sha256": "c24b1b6576970eb5cead2083ed2c4c4199b0f80c9fd6a710ed0afd9f7e9dffc4",
+          "file_instance": "08364c5a62f51936e151bd569443904e:1"
+        },
+        "semantic_revision": null,
+        "owner": {
+          "kind": "bridge",
+          "epoch": "08364c5a62f51936e151bd569443904e"
+        },
+        "operation": {
+          "kind": "replace_text",
+          "find": "Para B line.",
+          "replace": "STALE-REGISTRATION-WRITE"
+        }
+      },
+      "transport": {
+        "kind": "connection-refused",
+        "error_type": "URLError",
+        "error": "<urlopen error [Errno 61] Connection refused>"
+      },
+      "before_sha256": "c24b1b6576970eb5cead2083ed2c4c4199b0f80c9fd6a710ed0afd9f7e9dffc4",
+      "after_sha256": "c24b1b6576970eb5cead2083ed2c4c4199b0f80c9fd6a710ed0afd9f7e9dffc4",
+      "no_engine_bytes_changed": true
+    }
+  }
+}

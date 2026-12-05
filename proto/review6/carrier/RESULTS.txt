@@ -1,0 +1,196 @@
+review6 / carrier : PKF 0.11 R43 (identity) and R48 (carrier mode), by simulation.
+Python 3 stdlib, in memory, deterministic. Run: python3 -B run_all.py (about 1 minute; tests first, then every
+scenario and 14 random batches of 300 histories). Raw numbers: raw_carrier11.txt.
+
+FILES
+  carrier11.py       the model: devices, six carrier kinds, the per-device engine, scenarios, random histories
+  test_carrier11.py  15 tests, one class per invariant (all pass)
+  run_all.py         runs the tests, then the scenarios and batches; writes raw_carrier11.txt
+
+MODEL (what is and is not real)
+  Carrier = per-path state sync with delayed, partial (torn) delivery; a rename is a delete plus a create;
+  modify beats delete. Six kinds:
+    syncthing / dropbox / obsidian-copy   LWW by mtime; the loser becomes a conflict copy
+                                          (`x.sync-conflict-…-DEV.md`, `x (DEV's conflicted copy …).md`, `x (conflict).md`)
+    obsidian-merge                        3-way line merge: both sides of a same-point insertion kept, a same-line
+                                          change goes to the later side (lossy)
+    icloud                                LWW; the loser is a hidden version (NSFileVersion); a create-create
+                                          collision becomes `x 2.md`; files get evicted to placeholders
+    git                                   3-way merge at pull, conflict markers until a person fixes them, merge
+                                          follows a rename at >= 50 % similarity (like merge-ort)
+  None of these is the real service: conflict naming, LWW and the merge rules are models.
+  The engine per device has an index (path -> ids, hash, inode, mtime, state), durable references (citations as
+  `cite: <id>` lines in notes, table rows linked by id, agent saved references by id or by path + revision),
+  attention items, and a log that carries ONLY table rows and feature state (contest, competing, resolve,
+  confirmed-delete). The log travels as segment files carried by the same carrier.
+  Ground truth: each file carries a simulation-only `truth` (which note it is) that the engine never reads.
+  Finder copies and template instances are new notes; carrier conflict copies are versions of the same note;
+  a carrier merge of two different notes gives a merged truth (`merged-by-carrier`, counted separately).
+  A simulated person answers the queue on B at the end. They know the truth and re-point each reference by
+  what it was meant for. Before that answer, every outcome is the engine's own.
+  Two random profiles:
+    adversarial  frequent concurrent edits, renames and offline phases; the invariants are tested on this one
+    calm         one person, mostly one device at a time
+  Neither profile is calibrated to real usage, so items per history are upper bounds, not forecasts.
+
+ENGINE RULES THE TESTS NEEDED (beyond the design sheet; each one fixed a failure the runs showed)
+  E1 Resolve an id only by reading headers, never by the last binding. Ablation `naive binding`: 611
+     misdirected references, 215 of them silent, and 13 agent writes into another note per 300 histories.
+  E2 Two paths with one id are `settling` (references held, no item) for 4 scans. After that the contest is
+     sticky until a person's resolution arrives. hold=4: 174 contests settled with no item; hold=0: +420
+     id-contested items, but 23 -> 5 misdirects (see I2).
+  E3 Contest, competing, resolve and confirmed-delete travel in the log as feature state. Device-local items
+     give 31 misdirects instead of 23, and the devices disagree about which ids are held.
+  E4 A confirmed delete (Obsidian with the plugin, or plainkeep) logs the note's ids. An id that later shows up
+     on any file is held as `id-reappeared`. Without it, and without E5: 40 misdirects instead of 23.
+  E5 `id-left-note`: when an id vanishes from a file that is still there (and plainkeep did not remove it)
+     while another path holds the id, the id is held. This catches LWW dropping the id line from the original
+     while a copy keeps it.
+  E6 Receipts: the engine that wrote an id remembers (path, id, body). If the id is nowhere for 4 scans and the
+     note at the path still looks like that body (similarity >= 0.5), it raises `id-competing` and holds
+     references to the lost id.
+     Conflict-copy and hidden-version detection need the same similarity guard. Without it, two different
+     notes that collided on one name looked like a race: 6,420 id-competing items instead of 2,559.
+  E7 An evicted placeholder keeps its remembered id only while its metadata is unchanged. iCloud replaced a
+     note under an evicted placeholder, and the stale id resolved to the new note (1 misdirect in the calm
+     profile before the fix).
+  E8 A person's resolution carries {keeper, split: path -> new id}. Each device re-points its local agent
+     references by the path they were saved against, or holds them (`agent-held-ref`). The resolving person
+     cannot see another device's local references (44 held refs in 300 histories).
+
+INVARIANTS: 300 adversarial histories (50 seeds x 6 carriers) plus 300 calm ones, then the ablations
+  I1 No delete because a file is absent.
+     Engine deletes 0. File mutations during scans 0. Automatic id rewrites 0, in every one of the 4,200
+     histories. Every delete traces to a person (default adversarial batch): Finder 452, Obsidian 729, a person
+     in plainkeep 290. Carriers propagated 3,134, and git's rename-following merges removed 84 old paths.
+     S7: Finder delete -> `missing` on all devices. Evicted placeholder -> `ok-unavailable`. Never downloaded
+     on a fresh Mac -> `pending-unavailable`. Obsidian delete -> `deleted` on every device (via the logged
+     confirmation). Same on all 6 carriers.
+  I2 References by id never silently resolve to a different note, with one stated exception.
+     S1 offline rename + edit, S2 concurrent renames: 0 misdirects on 6 of 6 carriers.
+       File-sync carriers keep both files: `id-contested`, references held (5 of 5).
+       git follows the rename in S1 (one file, ok), but keeps both files in S2 (held).
+     Random adversarial (13,063 reference resolutions): 23 misdirects, all silent, all in the stated class.
+       18 are a Finder copy holding the id after the original was deleted outside plainkeep (17 of those 18
+       had two paths seen but settled inside the hold).
+       5 are template instances that carried an id, where the first instance was Finder-deleted.
+     Random calm: 0. Default policy otherwise: 0 agent writes into another note (path refs and id refs).
+     The exception: a note copied outside plainkeep whose original is deleted outside plainkeep. The copy then
+     holds the id alone, which no observer can tell from a rename (S5 copy-then-finder-delete: refs follow the
+     copy on 6/6 carriers). With an Obsidian or plainkeep delete it is caught as `id-reappeared` (6/6).
+     hold=0 shrinks the class to copies nobody ever saw beside the original (5 per 300) at +420 items.
+  I3 First-assignment race: A and offline phone C each give id-less Trip.md an id and cite it (S3, both
+     write orders, 60 runs, 360 resolutions). The losing reference is never misdirected (0 of 360).
+       none (no detection)     copy carriers: the loser's id lives in the conflict copy (refs `held-contested` via
+                               E5); obsidian-merge, iCloud, git: the losing reference is `missing` on all devices
+       detect (E5, E6)         held on every device (`held-competing`/`held-contested`); after a person answers
+                               on B, 6/6 references resolve to the note. git: detected only on the assigning
+                               device until its log arrives (after the person on B: 3 still held)
+       create with id          1 id, no race, 6/6 ok on every carrier
+       derived id (0.10 F4)    1 id when both devices held identical bytes. If the phone edited first: 2 ids,
+                               the race again (detected)
+     How often (random): 607 notes got two or more different ids in 300 adversarial histories; 270 ids were
+     lost. Calm: 271 / 96. Create-with-id/calm: 231 / 96. Derived + create-with-id/calm: 163 / 34.
+     Many "races" are not two assignments at once: LWW drops the id line when another device edits the
+     note at the same moment (58 of B's open items), and a later citation assigns a fresh id.
+     References to lost ids, adversarial, before a person answers: 334 missing, 140 deleted, 278 held-competing,
+     21 held-contested, 15 in the I2 copy class.
+       With detection off, the same references become 590 missing and 95 pending.
+       Derived ids give one id to two different notes when the same path holds the same bytes at different
+       times (an empty `Untitled 2.md` on two devices): 6 misdirects, so F4 is not a safe mitigation as is.
+  I4 Path reuse (S4): an agent saved `Untitled.md` by path + revision; the note is renamed and a new note
+     takes the name. Distinct bytes: the write is refused on 6/6 carriers, local or remote, for either revision
+     kind. Identical bytes (an empty `Untitled.md`, the common case):
+       revision = hash         written, into the new note, on all 3 devices (6/6 carriers, local and remote)
+       revision = hash+inode   local: refused. Remote: written into the new note. Nothing changed on the
+                               agent's device (the carrier sent no bytes), so no precondition can see it
+     False refusals: a carrier re-download of identical bytes (new inode) refuses hash+inode on 6/6.
+     Random: 0 agent path misdirects with hash+inode, 1 with hash only (300 histories).
+  I5 Duplicate ids (S5, 6/6 carriers):
+       Finder copy                  both kept, `id-contested`, references held, 0 engine rewrites, 0 scan mutations
+       template with an id          both instances held; `template-has-id` raised on the template file
+       copy, Obsidian-delete orig   `id-reappeared`, held
+       copy, Finder-delete orig     references follow the copy (the I2 exception), 0 rewrites
+     Random: automatic id rewrites 0 in 4,200 histories. Ids change only through a person's resolution.
+  I6 Table rows reach a fresh peer exactly once while files go by carrier.
+     S6, 6/6 carriers: 60 of 60 operations applied, 0 missing, tables equal everywhere, 92-132 duplicate
+     sightings skipped. The faults were duplicated segments (`n 2.seg`), shuffled arrival, half the segments
+     evicted, and the peer offline at first read; evicted segments wait, they are not skipped.
+     Random: 0 missing operations over 8,346, tables equal on every device, 0 Markdown operations in the log.
+     Operation kinds in the log: row, contest, competing, resolve, confirmed-delete.
+     Bug found and fixed: operations logged by the final scans were still in an outbox when the fresh peer
+     joined, so they went missing until flushed.
+  I7 What 0.10 recovered automatically that 0.11 carrier mode now reports. This is the weaker promise R48
+     must state. Counts are B's open items at quiescence, 300 adversarial histories. They come from an oracle
+     applying 0.10 §27.8 to the truth and rename history, not from a re-run of paths10.py.
+     1. Offline edit at the old path after a logged rename. 0.10: the former chain applied it as an edit at
+        the new path (or kept a sibling) and cleared the old path; 0 duplicates.
+        0.11: modify-beats-delete brings the old path back. Two files, one id, `id-contested`, held until a
+        person answers (S1: 5/5 file-sync carriers; git merge-ort follows the rename itself).
+     2. A stale copy that comes back with bytes equal to the recorded hash. 0.10 cleared it through custody;
+        0.11 reports it as id-contested.
+     3. Concurrent renames. 0.10 (S2) settled one location per collection and logged one superseding move.
+        0.11: both files, `id-contested` (S2: 6/6 carriers, git included). Path plans and follow-up moves for
+        collections no longer exist.
+     4. A carrier conflict copy of one note. 0.10 imported it as a sibling value in custody and references
+        kept resolving. 0.11: a second path with the id, references held (131 items).
+     5. iCloud hidden versions. 0.10 imported each unresolved NSFileVersion as a sibling. 0.11 reads them only
+        to detect a competing id.
+     6. Concurrent header writes. 0.10 kept every concurrent value of a key. 0.11 under LWW carriers: an id
+        written by plainkeep is lost to a concurrent body edit (58 `id-competing` items; E5/E6 hold them).
+     7. A copy the log explains. 0.10 (S3) closed the item when the log explained it. 0.11 has no Markdown
+        intent in the log, so contests stay until a person answers (436 sticky contests after one copy left).
+     8. Absence. 0.10 aged a carrier-mode absence out to a logged delete after 30 days (with the S8 guard).
+        0.11 never deletes: the note stays `missing`, references stay missing (341 items with ids).
+     9. First assignment. 0.10 F4 derived ids from the bytes, so two devices enrolling the same synced file
+        wrote the same id. 0.11 random ids race (234 `id-competing` items). Derived ids bring back
+        cross-note collisions (I3).
+     Same in both versions: different notes sharing an id (Finder copy, template: 240), unlogged Finder
+     renames (1), unavailable placeholders (39).
+
+SCENARIO TABLE (raw_carrier11.txt has every line)
+  S1 rename + offline edit     file-sync: both paths, held | git: one path, ok | misdirect 0 | edit kept 6/6
+  S2 concurrent renames        both paths, held on 6/6 | misdirect 0
+  S3 first-assignment race     misdirect 0/360 | detect -> held, then ok after a person | create-with-id, derived -> 1 id
+  S4 path reuse                distinct bytes refused 24/24 | identical bytes: hash 12/12 written into the new
+                               note; hash+inode refused locally 6/6, written remotely 6/6
+  S5 duplicates                held 24/24, 0 rewrites | copy + Finder delete: refs follow the copy 6/6
+  S6 fresh peer rows           60/60 exactly once on 6/6
+  S7 absence kinds             missing / ok-unavailable / pending-unavailable / deleted, distinct on 6/6
+  S8 binding ablation          engine 0 misdirects | naive 6/6 into the new note
+
+WHAT CONTRADICTS OR IS MISSING IN THE DESIGN SHEET
+  1. R43 "path plus observed revision" is unsafe across time. Identical bytes defeat a content-hash revision,
+     and on a remote device nothing changes at all. Rule: a path + revision reference never outlives the one
+     operation that observed it. Anything kept longer (saved agent references, bindings) is by id. R43 lists
+     saved agent references as needing an id; make that exclusive.
+  2. R43 "held until a person resolves" needs four more rules to hold up: the hold and the resolution travel
+     in the log (E3); the resolution reaches device-local references (E8); a settle interval exists and its
+     trade-off is stated (E2: 4 scans = 23 misdirects per 300 adversarial histories, 0 = 5, at +420 items);
+     and ids of confirmed deletes are remembered (E4).
+  3. R43 race: "a later clash is detected" is true only with receipts on the assigning device (E6) plus
+     conflict-copy and hidden-version reading with a similarity guard. On iCloud and git the losing version
+     is invisible to every other device. Add: the engine that writes an id re-verifies it after sync. LWW
+     drops an id written seconds before another device's edit, a race with no second assignment at all.
+  4. R43 templates: the `template-has-id` check is not optional. Template ids produce the only misdirects
+     outside Finder copies (5 per 300).
+  5. R48 "confirmed deletion" is distinct only where it was observed unless the confirmation (with the ids)
+     is logged as feature state (E4). R48 should also say a placeholder's remembered id expires when its
+     metadata changes (E7).
+  6. R48 must state the I2 exception: a copy made outside plainkeep, whose original is deleted outside
+     plainkeep, inherits the identity. It also must state I7 (no automatic recovery of renames racing edits,
+     concurrent renames, conflict copies, stale copies; absences never age out).
+  7. R40/R48: iCloud's collision name `x 2.md` cannot be told apart from Obsidian's own suffix `x 2` (R40
+     "Names plainkeep writes"). Detecting conflict copies by name is ambiguous on iCloud; the model needed a
+     content-similarity guard.
+  8. Merging carriers (Obsidian Sync merge, git) can merge two different notes created under one name on two
+     devices into one file (128 + 105 references point at merged files in the adversarial batch). The modelled
+     Obsidian Sync merge also produced a header with two `id:` keys (`duplicate-key`), or pushed the second
+     front matter block into the body.
+  9. 429 citation lines written by plainkeep were lost to LWW conflicts on the citing note (adversarial).
+     A durable reference kept in Markdown is only as durable as the carrier. Citations whose loss matters
+     belong in the log (rows) or must be re-verified like ids (E6).
+
+NOT TESTED
+  Real Syncthing/Dropbox/Obsidian Sync/iCloud behaviour (naming, merge, delete-vs-modify), real Obsidian, the
+  git adapter of 0.10 §27.4, realistic usage rates, more than four devices, log compaction.

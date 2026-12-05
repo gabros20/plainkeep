@@ -1,0 +1,106 @@
+
+== 1. The 0.11 library
+PASS 22 types, packs and the starter set are those of 0.10
+PASS full library: 0 errors []
+PASS full library: 0 warnings []
+PASS every type installs alone with no error {}
+PASS pack `starter` alone: no error; 9 warnings
+PASS pack `people` alone: no error; 3 warnings
+PASS pack `meetings` alone: no error; 7 warnings
+PASS pack `writing` alone: no error; 4 warnings
+PASS pack `invoicing` alone: no error; 6 warnings
+PASS pack `agents` alone: no error; 3 warnings
+PASS pack `media` alone: no error; 4 warnings
+PASS pack `tools` alone: no error; 3 warnings
+PASS 3,000 random subsets: 0 with an error
+PASS the starter set (note, source, capture, task, project, entry, person + hub) passes; warnings ['neighbour-absent', 'type-absent']
+PASS folders are creation defaults and may be shared: {'Writing': ['manuscript', 'chapter'], 'Agents': ['workflow', 'prompt', 'skill', 'agent', 'instruction']}
+PASS `ids: required` for ['decision', 'invoice', 'project', 'task', 'workflow']; every other type gets an id on reference
+PASS name formats: {title} by default; meeting {date} {title}; entry {period}; invoice {number}
+PASS every template's header starts with its `type` and carries no `id`
+PASS safe templates: only `type` has a value (and `kind: day` for entry); every other key is empty; no `created`, no placeholder
+PASS first-status rule: a record without `status` is in its first applicable status (task inbox, area active, goal idea; person has none)
+PASS one name, one datatype across 47 property names; `manuscript: link(manuscript)` replaces parts
+
+== 2. Errors and warnings
+PASS a sound vault type (recipe, with its template) passes
+PASS a vault type may share another type's folder (`contact` in People): folders are not claimed
+PASS a type without a template is valid: records are created with `type:` alone
+PASS error `vocabulary-conflict`: `client` reused as text
+PASS error `removed-key`: `collection`
+PASS error `removed-key`: `path`
+PASS error `removed-key`: `slug`
+PASS error `removed-key`: contract `status`
+PASS error `removed-key`: `parts`
+PASS error `removed-section`: a `## Template` section
+PASS error `reserved-folder`: folder `templates`
+PASS error `reserved-folder`: folder `plainkeep/recipes`
+PASS error `bad-folder`: folder `.recipes` (leading dot)
+PASS error `bad-folder`: folder `Food: recipes`
+PASS error `bad-folder`: folder `Food/CON` (device name)
+PASS error `bad-folder`: folder `Recipes.` (trailing dot)
+PASS error `bad-name-format`: name_format `{kind}`
+PASS error `bad-name-format`: a property that is not required
+PASS error `bad-name-format`: literal `:`
+PASS error `bad-name-format`: no placeholder
+PASS error `period-not-journal`: `{period}` without uses [journal]
+PASS error `two-journals`: a second journal
+PASS error `bad-ids`: `ids: always`
+PASS error `contract-id-policy`: `id: required` (the contract's own id)
+PASS error `bad-storage`: `storage: sqlite`
+PASS error `bad-template-link`: template not a wikilink
+PASS error `template-missing`: template file absent
+PASS error `template-type-mismatch`: template `type: note`
+PASS error `template-type-mismatch`: template with no header
+PASS error `template-has-id`: template with an id
+PASS error `template-header-invalid`: unquoted {{date}}
+PASS error `template-bad-placeholder`: `{{tp.file.title}}`
+PASS error `template-bad-default`: `servings: many`
+PASS error `template-bad-default`: a status the type does not have
+PASS error `template-bad-default`: an area is never `done` (kind-scoped statuses reach templates)
+PASS warning `template-overwrites`: a template value (servings: 4, created) would replace an existing note's value
+PASS warning `template-unknown-key`: a template key the contract does not list (advice, not refused)
+PASS warning `template-date-in-journal`: Daily notes fills {{date}} with today even for another day's note (found in Obsidian, round six)
+PASS a copy of `note` is near-duplicate advice
+PASS `chapter` alone: `manuscript: link(manuscript)` is type-absent, a warning
+
+== 3. Rendering and reading back
+PASS render() writes 22 plainkeep/types/*.md and 22 templates/*.md; they read back to the catalog and the files check clean ([], [])
+PASS rendering is deterministic
+PASS a contract has `## Meaning` and `## Not this`, no `## Template`, no `id`, no `status`; its template by path
+PASS the contract as Obsidian re-serialised it after a template rename (block lists, `[[Team meeting template]]`) parses and checks clean
+PASS ... and a bare-name template link that two template files answer is ambiguous (refused)
+PASS what Obsidian wrote for `Weekly sync` is the rendered Meeting template, byte for byte
+
+== 4. Names: portable check, collision key, name_for
+PASS `CON` is a Windows device name
+PASS `con` is a Windows device name
+PASS `Nul` is a Windows device name
+PASS `AUX.md` is a Windows device name
+PASS `com1` is a Windows device name
+PASS `LPT9` is a Windows device name
+PASS `COM¹` is a Windows device name
+PASS `lpt³` is a Windows device name
+PASS `CON.txt` is a Windows device name
+PASS `nul .md` is a Windows device name
+PASS `Console`, `COM10`, `Conference/` are not device names
+PASS trailing dot or space (file or folder) and a leading dot are unportable
+PASS forbidden characters everywhere; `# ^ [ ]` only in note names; control characters
+PASS a component over 255 UTF-8 bytes (é counts 2), a path over 1023 bytes; warn above 200 UTF-16 units
+PASS an NFD name is reported (writers write NFC)
+PASS collision key: NFC + full case fold (Unicode 15.0.0): Straße ~ STRASSE, Notes ~ notes, NFD ~ NFC
+PASS `name-collision`: two entries of one folder with one key (`NOTES` the folder is a different name)
+PASS name_for: 'Weekly sync' -> 'Weekly sync', 'Re: budget' -> 'Re budget', 'Re: budget / Q4?' -> 'Re budget Q4', 'INV/2026/015' -> 'INV 2026 015', 'a/b' -> 'a b', '  lots   of\tspace ' -> 'lots of space', 'Done.' -> 'Done', 'Trailing . ' -> 'Trailing', '.hidden' -> 'hidden', '#tag' -> 'tag', '[x] done' -> 'x done', '' -> 'Untitled', '???' -> 'Untitled', 'CON' -> 'CON note', 'nul.txt' -> 'nul note.txt', 'com¹' -> 'com¹ note', 'Kávé ☕️ 🚀' -> 'Kávé ☕️ 🚀', 'Café' -> 'Café', 'a|b^c' -> 'a b c', 'Say "hi" <now>' -> 'Say hi now', 'x\x00y\x1fz' -> 'x y z'
+PASS name_for writes NFC
+PASS taken names get Obsidian's ` 1`, ` 2` (by collision key); a folder `Plan` does not take `Plan.md`
+PASS long titles are cut at a code point to fit 255 bytes with the extension
+PASS every name name_for writes passes the portable check
+PASS this Mac's file system (APFS, case-insensitive): `Straße` and `straße` are one file; `Straße` and `STRASSE` are one file: APFS folds ß -> ss too, so the full case fold is the right key
+
+== 5. New record names (name_format + name_for)
+PASS meetings: '2026-11-29 Weekly sync', a same-day clash '2026-11-29 Weekly sync 1', next week '2026-12-06 Weekly sync'
+PASS journal: 2026-11-29, a second day entry is refused (period-exists), never suffixed; the week is 2026-W48
+PASS invoices by number: '2026-014'; a `/` becomes a space: 'INV 2026 015'
+PASS a note named `Agent` in a folder that already has `agent.md` becomes `Agent 1`; contracts are under plainkeep/types/ and never take a note's name
+
+ALL PASS

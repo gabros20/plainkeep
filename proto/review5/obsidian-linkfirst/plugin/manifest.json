@@ -1,0 +1,9 @@
+{
+  "id": "pk-linkfirst",
+  "name": "plainkeep prototype",
+  "version": "0.2.0",
+  "minAppVersion": "1.14.0",
+  "description": "Prototype of the plainkeep 0.11 Obsidian behaviour: pages created right when a link is clicked, the arrival rule for every other new note, and Markdown links fixed after renames.",
+  "author": "plainkeep",
+  "isDesktopOnly": false
+}

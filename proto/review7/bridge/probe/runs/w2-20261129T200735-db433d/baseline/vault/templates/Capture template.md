@@ -1,0 +1,5 @@
+---
+type: capture
+kind:
+status:
+---

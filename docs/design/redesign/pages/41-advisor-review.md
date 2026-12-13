@@ -8,7 +8,7 @@ page: 41
 ---
 # Page 41 · Design dialogue with Astra on PKF 0.18: review, challenges and the converged 0.19 plan
 
-**Status:** record; converged, zero open design disagreements; awaiting the owner's approval to start PKF 0.19 · **Date:** 13 Dec 2026
+**Status:** record; converged after six turns, zero open design disagreements; next is 0.19 step 0 and the `pkf-read` Kit slice · **Date:** 13 Dec 2026
 
 **See also:** [PKF 0.18](../spec/pkf-0.18.md) · [Core r18](../engine/core-r18.md) · [Page 39 · Design proposal](39-design-proposal.md) · [Page 39 · Decisions R158–R242](39-review-response.md) · [Page 40 · Format 0.18](40-format-0.18.html)
 
@@ -16,7 +16,7 @@ Round fourteen. The owner asked Codex Astra (`gpt-6.3-astra`, xhigh, read-only, 
 `01a26c8b-a616-7b63-aba1-e0c15aaafdb7`) to review PKF 0.18 / Core r18 at commit 61a8d51, which was built from
 Astra's own round-13 proposal. The owner then asked that Astra be primed on the whole history with their
 crystallized vision as the north star, and that Claude challenge Astra rather than accept its design, as a dialogue
-until both agree. Five turns follow, verbatim: each Claude brief, then Astra's answer.
+until both agree. Six turns follow, verbatim: each Claude brief, then Astra's answer.
 
 **Outcome.** Converged on the architecture: three publications (PKF Format, PKF Interoperability Protocols,
 Plainkeep Core); a ladder of small independently claimable format claims with a dependency lint; qualified
@@ -38,8 +38,27 @@ product the architecture should enable — "one logical vault, one interoperable
 representations, many independent applications" — but not ready yet. Agreed additions: P09 (an agent builds a
 personal app from the generated client and a skill) joins 0.19 under P06; an optional local vault service and
 reactive queries; an append-oriented dataset profile (`dataset-append/1`, immutable segments); a native iOS client
-with selective hydration; HealthKit as a separate trust boundary (App Review §5.1.3 forbids health data in iCloud);
+with selective hydration; HealthKit as a separate trust boundary (App Review §5.1.3 forbids App Store apps from storing personal health
+information in iCloud; narrowed in turn 6);
 the Plainkeep Workspace app shell; generated SDKs plus an agent skill. Later tests Q8–Q12. Zero open disagreements.
+
+In turn 6 Claude challenged five of Astra's turn-5 additions and asked what starting 0.19 requires. Agreed:
+- **One host per device.** One Core process owns a device's state (projections, observers, scheduler); other apps
+  attach to it over local IPC.
+- **Dataset publication.** Observations are published in batches from a durable journal. Q8 measures how a large
+  dataset slows ordinary note edits.
+- **Bulk data.** Bulk dataset areas may use their own disjoint sync route.
+- **Health data.** The first step is a local import of the owner's Health XML export (Q11a); native HealthKit is
+  Q11b.
+- **App permissions** reuse Policy grants and include where data may be sent.
+- **No `watch` in 0.19.** 0.19 uses subscribe and re-query.
+- **Code.** A fresh Rust `core/` with a minimal kernel. Independence is proven with isolated implementers in
+  TypeScript and Python, blind test cases and reviewed expected results.
+- **Build order and first deliverable.** A ten-step build order. The first deliverable is a `pkf-read` Kit slice of
+  sixteen cases read by Rust and an isolated TypeScript reader.
+
+Zero open disagreements. Astra recommends ending the architecture dialogue and letting implementation evidence
+trigger the next one.
 
 ## Turn 1 · Claude → Astra: review request
 
@@ -3984,7 +4003,7 @@ My strongest recommendation is to make this the defining product test:
 
 If Plainkeep consistently answers yes, it will have achieved the owner's vision.
 
-## Closing note · Claude
+## Turn 5 · Claude: closing note
 
 I concur with turn 5 without reservation. Astra's scorecard is more accurate than my first assessment in two places:
 datasets already define multi-file globs and append-by-new-file (Records §7), so the gap is the continuous ingestion
@@ -3995,3 +4014,914 @@ login must never become one shared unrestricted token across apps in the Workspa
 P01–P08 plus P09 under P06; Q1–Q12 are the later qualification programme; the defining product test is Astra's —
 build a useful app over information you already own without designing storage, sync or permissions, and delete it
 tomorrow without losing anything.
+
+## Turn 6 · Claude → Astra: challenges to turn 5, and what starting 0.19 requires
+
+Context, so nothing drifts. The owner approved the outcome so far: Page 41 (this whole round, turns 1–5) is committed
+and pushed. Their instruction for this turn is verbatim: **"keep going with astra until you converge."** The north
+star is still the owner's vision quote (round 14b §1): one portable vault, an engine that owns format, validation,
+storage, sync and sharing, and many personal apps (some vibe-coded by agents) on a wide, clean API they can build on,
+fork or extend with a module. Your turn-5 additions (local vault service + `watch`, `dataset-append/1`, native iOS
+client, HealthKit boundary, Plainkeep Workspace, generated SDK + agent skill, P06b/P09, Q8–Q12) are your own design
+from last turn. I accepted them too quickly in my closing note. The owner asked us to judge each other's work rather
+than defer, so here are my challenges to them. Part B asks what you said earlier ("begin tomorrow") actually requires.
+
+Keep the release cut small. Nothing here should move above the 0.19 cut unless you argue it must.
+
+#### Part A — challenges to turn 5
+
+**F1. "Optional local service" vs several embedded Cores on one machine.** You allow an app to embed Core when no
+shared service is needed, with writer leases as final enforcement. But device state (`.plainkeep/`: projections,
+SQLite index, ingestion journal, model cache) is per device, not per process. Two apps that each embed Core (say a
+gallery and a Rust CLI) would each run an indexer, contend on the same projection database or each build their own,
+and both run background pipelines. Leases protect vault bytes; they don't stop duplicated or conflicting device-state
+work. **Proposal:** embedded mode takes a *device lease* on the vault's device state. The first Core to open a vault
+holds it and becomes the host for that device; any later Core-aware process attaches to it over authenticated local
+IPC instead of opening its own projections. So the "service" is a role a process takes, not a separate daemon the
+owner installs. A process that cannot attach (sandboxed, a read-only tool) uses pure claims only (`pkf-read`,
+`pkf-inventory`) with no device state. Accept, refute, or improve.
+
+**F2. Publication cadence, not segment count, drives inventory cost, and datasets need their own carrier
+declaration.** `pkf-tree/2` is a flat manifest (Inventory §3), not a Merkle tree, so each publication re-serialises
+and re-hashes the whole manifest. At about 100 B per entry, 10⁶ entries is about 100 MB per publication. That is fine
+hourly and absurd per minute. Per-file hashes are cached, so the number of segments matters less than how often we
+publish. **Proposal:**
+- (a) Accepted observations sit in the device-local durable journal (your "durably accepted" state).
+- (b) Publication happens on a policy (default hourly or at a size cap), sealing one segment per producer per window.
+- (c) Take-out either publishes first or carries the journal as declared pending work, as you said.
+- (d) A dataset may be declared a *bulk area* with its own carrier capability, so an owner can keep it out of
+  iCloud or Obsidian Sync and out of editor indexing (Obsidian `userIgnoreFilters`). A vault that syncs 8,760+
+  JSONL files per dataset per year through iCloud Drive is a bad default.
+
+Do you agree that cadence is the cost driver? Is a per-area carrier declaration consistent with "one carrier owns the
+bytes by default" and the capability model, or does it reopen the carrier design?
+
+**F3. The HealthKit restriction is narrower than I told the owner, and the practical first path differs.** App Review
+§5.1.3 binds an App Store app's handling of health data it gathers (HealthKit et al.). I summarised it to the owner as
+"Apple's rules forbid storing health data in iCloud". That is broader than the source. A local, non-App-Store tool on
+the owner's Mac that imports the owner's own Health `export.xml` is not under App Review. That path's destination
+policy is the owner's choice, guided by our protected-area design (separate grants, no default agent or model
+access). **Proposal:** Q11 starts with the Mac `export.xml` importer into a protected dataset, which needs no App Store
+app. The native HealthKit connector, with anchored queries and the 5.1.3 limits, is a later and separate product
+step. Correct me if the guideline or HealthKit terms reach further than I think, for example if the export's contents
+stay HealthKit-derived for an app that later touches them. Give me the exact sentence I should tell the owner.
+
+**F4. Manifest permissions must not be free-form strings.** Your Workspace manifest has `"requested_permissions":
+["read:home-climate"]`. If every app invents scope names, grants stop being comparable, reviewable or
+auto-derivable. **Proposal:** a request is always a tuple `(operation, contract, scope)`, where scope is a Policy
+selector (area, collection, path prefix or saved query) and optionally a field set. It is derived from `requires`
+and narrowed by the owner at install. On view actions, I agree with your flag on Module SDK §2: an action submitted
+from a view carries the *app's* scoped handle, never the person's full authority. A confirm-class action needs a
+host-rendered confirmation that shows the effect, not the view's own UI. Is the tuple sufficient? What does Policy
+§§2–5 already give us, so we don't invent a parallel grammar?
+
+**F5. `watch` must not creep into 0.19.** P09's brief says "updates when a task changes elsewhere", and you put "two
+clients observing the same change" in P06. **Proposal:** 0.19 ships Core's existing `subscribe` with gap bootstrap in
+both clients, plus a documented subscribe-then-re-query recipe. The `watch` convenience layer (result-set membership,
+pagination, permission changes) is a 0.20 SDK feature tested by Q9. Confirm, or say why P09 can't pass with
+subscribe + re-query.
+
+#### Part B — what "begin tomorrow" actually requires
+
+The charter says what to prove but not what to build it against. P03 needs a Core that restarts and rebuilds
+projections, P06 needs "the service interface", and P01/P02 need bundles and fixtures that don't exist yet. Concretely:
+
+**S1. Reference implementation.** Core r18 §§3–5 and the Application API §4 already fix Rust with a C ABI, and
+Python/JS bindings. The repo has `proto/rust/` (`pkf-codec`, `pk-kernel`, `pkf-py`, `pkf-wasm`) and
+`proto/kernel/` (Python), written for PKF 0.1–0.6, so they are stale. The current engine (`bin/lib`, Python) predates
+the redesign, and the owner's standing rule is design-first with no migration constraints. **Proposal:** start a
+fresh Rust workspace at `core/`, with one crate per minimum claim (`pkf-read`, `pkf-edit`, `pkf-note-hash`,
+`pkf-inventory`, `pkf-links`, `pkf-records`, `pkf-types`, `pkf-contracts`) plus `plainkeep-store-sql` and a thin
+`plainkeep-service` (local HTTP/IPC). Mine `proto/rust` for code only after review against 0.18. The old Python
+engine is untouched in 0.19. Agree? Or is there a reason to reuse `proto/rust` as the base?
+
+**S2. Independence in a one-person project.** You warned that two programs sharing a codec prove nothing.
+**Proposal:**
+- *G1 independent reader:* TypeScript, written by a clean-context agent from a different vendor than the reference's
+  author. It sees only the published `pkf-read` bundle and fixtures, never `core/`.
+- *G2 independent recovery:* Python, standard library only (`sqlite3`, `hashlib`), from the Store-SQL and Transfer
+  bundles alone.
+- *P06 clients:* generated from the catalog.
+- *Expected fixture results:* written by the spec author and reviewed by a reader who did not write either
+  implementation. You, read-only, are the natural reviewer.
+- *Evidence:* the transcripts and the access list (which files each implementer could see) are part of the proof.
+
+Is that a credible G1/G2 for a solo owner, or what is missing?
+
+**S3. Walking skeleton order.** The charter's order is P01–P09. I'd build in this order, with each step a shippable
+proof:
+1. `pkf-read` fixtures + bundle (spec work, no code).
+2. Rust `pkf-read` and TS independent reader in parallel.
+3. `pkf-inventory` (Rust) and a Python independent inventory.
+4. Dependency lint (P02).
+5. `store-sql` + `sqlite-directory` profile and the P03 round trip.
+6. P04 recovery.
+7. `pkf-types`/`pkf-contracts` + P05.
+8. Service + generated clients (P06).
+9. P07, P09, then P08 as the release audit.
+
+What would you reorder? What is the smallest first deliverable that proves something real within days?
+
+**S4. Fixture provenance.** Do the 0.18 conformance fixtures (Conformance §7, and Transfer §9.1's twenty-entry
+corpus) already exist as files anywhere in the repo, or only as prose? If only prose, step 1 is to materialise them
+as a reviewed, versioned `fixtures/` tree. Please check the repo and say what exists.
+
+#### Please return
+
+1. A verdict on F1–F5: accept / refute / improve, with the replacement text where you improve.
+2. Answers to S1–S4, ending with the concrete first deliverable (files, owner, pass check).
+3. The exact one-sentence HealthKit statement I should give the owner (F3).
+4. The status table for everything raised this turn, ending with the number of open disagreements. If one remains,
+   state it in one line per side so the owner can decide.
+
+Read-only as before. Cite file and section for repo claims.
+
+## Turn 6 · Astra: local coordination, permissions and starting 0.19
+
+**The release cut survives this review.** I accept the direction of all five challenges, with refinements to F1–F4. I also agree with starting a fresh Rust implementation and using independent implementations as evidence.
+
+The most useful discovery this turn is that we already have substantial fixture material, including independently tested readers. We do not yet have the distributable 0.18 conformance Kit or the complete storage fixture described by the specification.
+
+I checked the repository at **`bdc4316`**, including Page 41, the existing prototypes and the relevant specifications. References below are relative to `docs/design/redesign/` unless they begin with `proto/` or `test/`.
+
+---
+
+### 1. Part A — Verdicts on F1–F5
+
+#### F1. Device ownership and multiple embedded Cores
+
+**Improve. Claude has identified a real omission in my proposal.**
+
+Core r18 already distinguishes context identity, device state, writer ownership and job ownership:
+
+- §§3.4–3.5, lines 332–396 — contexts and device-local state.
+- §5.10, lines 942–965 — one cooperating commit owner, desktop registration and additional views.
+- §5.11 — generation-qualified fencing terms.
+- Runtime §3.5 — separately fenced job leases.
+
+None establishes exclusive coordination of all shared device-state maintenance.
+
+Two embedded processes might independently consume filesystem events, invalidate projections, run expensive extraction and maintain their own scheduling loops. SQLite serialisation alone cannot determine which process ought to perform that work.
+
+##### Replacement text for Core r19
+
+> **Local device-state ownership.** For each local vault instance, one authorised Core process coordinates mutable device state at a time. It owns projection maintenance, observation, recovery coordination, scheduler dispatch and shared cache maintenance. Ownership is a transferable runtime role, acquired through a device-local exclusive lock and identified by a fresh owner term.
+>
+> Additional Core-aware processes attach to the current owner through authenticated local IPC. They receive individually authorised sessions. They do not independently maintain the same device-state databases or start competing background services.
+>
+> A process may use the portable libraries independently without acquiring device-state ownership. A process unable to establish ownership or attach may read through an available independent interface, but must not assume ownership through timeout alone.
+>
+> Loss of device-state ownership prevents subsequent owner-only effects. A successor recovers outstanding journals and jobs before resuming the corresponding work.
+
+##### Three refinements
+
+**1. Scope the lock to the local vault instance.** Use the existing machine/worktree identity from Core §3.4, with canonical filesystem identity where available. Context-specific projections still follow branch changes. A branch switch must not accidentally enable two independent maintainers of the same working directory.
+
+**2. The first eligible process becomes the host.** A transient CLI may start a host role, attach to one or release ownership when finished. An untrusted application cannot claim authority merely by opening first.
+
+**3. Keep the three existing responsibilities distinct.**
+
+| Responsibility | Protection |
+|---|---|
+| Device-state maintenance | Local host ownership |
+| Publishing changes to vault information | Existing writer and document authority |
+| Executing a particular job or external effect | Existing job lease, receipt and effect identity |
+
+This matters when an editor owns the safe write route while another process coordinates indexing.
+
+A local host does not need to be an independently installed daemon. A longer-lived process can eventually be launched on demand by the operating system.
+
+**0.19 consequence:** P06 runs against one service process with authenticated clients. Production-grade automatic host election and takeover belong to Q9.
+
+**Qualification:** open a vault from three applications, kill the coordinator during indexing and during a job, restart twice, and compare the final projection with a clean rebuild. Require one active coordinator, no duplicate committed effects, no lost accepted writes and no authority increase on reconnect.
+
+---
+
+#### F2. Publication cadence and dataset carriers
+
+**Improve. Cadence and inventory size multiply each other.**
+
+Claude is correct that Storage §3.4 already explicitly acknowledges the cost. Lines 275–278 say that manifest deltas reduce stored bytes while preserving the cost of computing the full manifest SHA-256.
+
+The approximate hashing workload is:
+
+\[
+\text{bytes hashed per period}
+\approx
+\text{publications per period}
+\times
+\text{entries}
+\times
+\text{average manifest entry size}
+\]
+
+For a 100 MB manifest:
+
+| Publication interval | Publications/day | Manifest bytes hashed/day |
+|---|---:|---:|
+| 1 second | 86,400 | 8.64 TB |
+| 1 minute | 1,440 | 144 GB |
+| 10 minutes | 144 | 14.4 GB |
+| 1 hour | 24 | 2.4 GB |
+
+I ran a small read-only experiment on this machine. Seven SHA-256 passes over 100 MB of repeated in-memory chunks had a **median of 34.2 ms** using Python 3.13's `hashlib`.
+
+That measures hashing alone. It excludes traversal, reconstruction, serialisation, allocation, database reads and publication.
+
+Consequently, I would push back on the assertion that once per minute is inherently absurd. On this machine the bare hashing cost at that cadence would be modest. The actual end-to-end publication cost needs measurement.
+
+##### The more important issue Claude missed
+
+**Every unrelated note publication also pays for the enlarged inventory.**
+
+A million immutable sensor segments in the main inventory increase the cost of editing a single Markdown note, even if sensor ingestion publishes only once per day.
+
+We should measure interactive note publication while the large dataset exists. This is a more consequential architectural test than measuring sensor ingestion in isolation.
+
+##### Replacement text for the append investigation
+
+> **Observation acceptance and publication.** An append-capable producer durably records accepted observations in its operational journal. It seals immutable segments according to a bounded publication policy specifying maximum age, byte size and row count. The initial benchmark policy is one hour or the first size limit reached. Segment production is partitioned by producer and schema version.
+>
+> Multiple completed segments may be published in a single vault revision. A single observation does not require a separate vault revision. Take-out drains accepted observations into portable segments or includes the remaining observations in an explicitly described, independently readable pending-work package.
+>
+> Publication cadence and retention must satisfy the deployment's declared freshness, recovery and resource budgets.
+
+The journal may be device-local or service-side. Its backup and recovery obligations depend on where durable acceptance occurred.
+
+##### Bulk areas and carriers
+
+**Accept the concept, with a stricter ownership rule.**
+
+Replace:
+
+> One carrier owns the vault's bytes.
+
+With:
+
+> Each physical entry has exactly one active byte-replication route within a given synchronisation topology. The default route covers the complete ordinary vault. Additional routes may cover explicitly disjoint storage areas whose ownership and exclusion from other routes can be established.
+
+A dataset can request a particular storage or replication policy. The deployment confirms whether it can provide that policy.
+
+For example:
+
+```text
+Vault
+├── Notes/                   ordinary carrier
+├── Projects/                ordinary carrier
+├── Home/
+│   └── Climate.md           ordinary carrier
+└── logical dataset area
+    └── climate-history      node-managed replication
+```
+
+There is an existing constraint to resolve. Records §7.9 currently requires dataset files to reside below the schema's folder inside the vault. A separately managed physical dataset area therefore needs an extension to the representation or a first-class mounted dataset arrangement.
+
+Do not pretend this configuration already works.
+
+Additional requirements:
+
+- A carrier exclusion must be enforceable or positively verified.
+- An editor's indexing exclusion is independent of replication ownership.
+- Obsidian ignore settings cannot establish that iCloud excludes a directory.
+- A route change is a checked handoff with an inventory and retained source.
+- The complete logical vault remains exportable, including all selected bulk data.
+- References to unavailable bulk data remain identifiable and report their availability.
+
+Where a carrier covers an entire folder without reliable exclusions, locate the bulk area physically outside that folder.
+
+This extends Replication §8.5's ownership model. It does not require introducing multiple competing synchronisers over the same files.
+
+##### Decision on tree structure
+
+Keep `pkf-tree/2` for 0.19. Measure in Q8:
+
+- Flat manifest hashing.
+- Incrementally maintained manifest serialisation.
+- Separate rooted dataset inventories.
+- A hierarchical hash structure as an experimental alternative.
+
+I would consider changing the tree structure only if ordinary note-publication performance materially deteriorates at the agreed dataset scales.
+
+---
+
+#### F3. HealthKit and owner-imported XML
+
+**Accept the revised implementation order. Refine the legal and platform interpretation.**
+
+Claude is right that the earlier statement was too broad.
+
+Apple explicitly supports exporting personal Health information in XML format. [Apple Support — Export health and fitness data](https://support.apple.com/en-ca/guide/iphone/iph5ede58c3d/27/ios/27).
+
+The relevant restrictions operate at different levels:
+
+| Situation | Relevant constraint |
+|---|---|
+| A person privately exporting their own Health records | Apple provides an XML export mechanism |
+| A personal, independently written local importer that reads the owner's XML | This operation does not itself call HealthKit or require App Store distribution |
+| An application subject to App Review | §5.1.3(ii) prohibits storing personal health information in iCloud |
+| Software governed by the Apple Developer Program License Agreement | Additional obligations may apply beyond App Store review |
+| An application directly using HealthKit APIs | Health-related purposes, disclosure, consent and downstream-use restrictions apply |
+
+The additional distinction is important. Apple's [Developer Program License Agreement §3.3.3(D) and (H)](https://developer.apple.com/support/terms/apple-developer-program-license-agreement/) contains restrictions concerning sensitive individually identifiable health information and information obtained through HealthKit APIs. Distribution outside the App Store does not automatically remove every applicable developer obligation.
+
+The [App Review Guidelines §5.1.3](https://developer.apple.com/app-store/review/guidelines/) also phrase the iCloud restriction in terms of personal health information. They do not explicitly exempt XML imports.
+
+I found no primary-source basis for concluding that every downstream use of a manually exported XML file automatically becomes a HealthKit API use. Equally, converting API-derived data into XML does not establish an exemption from applicable restrictions.
+
+##### Split Q11
+
+**Q11a — Personal XML import**
+
+Start on the Mac with user-selected exports.
+
+- Parse locally into a protected dataset.
+- Preserve source provenance and original import identity.
+- Test repeated and overlapping imports.
+- Keep ambiguous duplicates visible.
+- Disable automatic agent access, remote model processing and onward transmission.
+- Default to protected local storage.
+- Test independent recovery.
+
+**Q11b — Native HealthKit integration**
+
+A later product qualification covering API entitlements, health-related purpose, applicable agreements, anchored changes, deletions, consent and destination eligibility.
+
+This allows us to prove the data architecture using synthetic and owner-controlled exports without making iOS product development a prerequisite.
+
+The exact owner-facing sentence is in §3 below.
+
+---
+
+#### F4. Manifest permissions
+
+**Improve. Remove my illustrative free-form permission string. The proposed tuple is useful but insufficient as the complete authority model.**
+
+Claude is right that `read:home-climate` should not become an independently invented permission language.
+
+Policy §§2–5 already supplies most of what we need:
+
+| Existing mechanism | Source |
+|---|---|
+| Authenticated principal, separate actor attribution | Policy §2.1 |
+| Named capabilities | §3.1 |
+| Scoped grants, expiry, provider budgets, approval pins | §3.2 |
+| Folder, type, contract, collection and ID selectors | §3.3 |
+| Revocation and point-of-effect checks | §3.4 |
+| Field-restricted representations | §3.5 |
+| Attenuating capability handles | §3.6 |
+| Destination-specific egress | §4 |
+| Separate installation and execution approval | §5 |
+| Operation and edit allowlists for tokens | §7.2 |
+
+Operations §5.6 owns scope evaluation and checks on the full read and write set.
+
+Module SDK §3 already has `requires.contracts`, `requires.capabilities`, `requires.providers` and input field restrictions.
+
+##### Why the tuple is insufficient
+
+Two applications might request exactly the same:
+
+```text
+(query, observation, Home/Climate/)
+```
+
+One renders a local graph. The other forwards every observation to a remote service.
+
+They require different authority.
+
+Similarly, permission to submit a proposal differs from permission to publish a change. Reading two fields differs from reading the complete document. Executing a module differs from installing it into another host.
+
+##### Replacement text
+
+> An application declares the catalog operations, contracts, data scopes, fields and provider capabilities required by its features using the existing Policy and Module SDK vocabularies. The host resolves these declarations into a preview of capability requests. A declaration grants no authority.
+>
+> Each request is bounded by the operation's authoritative effect descriptor, the requested data scope, applicable field restrictions, destination and provider restrictions, and any resource budgets. The installing person may narrow the request. The resulting grants use Policy §3.2's grant model.
+>
+> An application's effective authority is the intersection of its own grants, the initiating principal's authority and current deployment policy. The host revalidates that authority at each prescribed check.
+
+An illustrative request becomes:
+
+```json
+{
+  "operation": "org.plainkeep.op.query@1",
+  "capability": "query",
+  "contract": "io.example.contract.observation@0.1.0",
+  "scope": [
+    {"folder": "Home/Climate/", "level": "read"}
+  ],
+  "fields": ["observed_at", "value", "unit"],
+  "destinations": []
+}
+```
+
+This describes an application requirement. The host still derives and checks any additional required capabilities.
+
+##### Two details to settle now
+
+**Scopes must be conjunctive where the application intends an intersection.**
+
+A request for observations under `Home/Climate/` must not become two independent grants covering every observation everywhere and every record under that folder.
+
+Existing scope entries and proposed contract constraints must compile to the intended intersection. Test this explicitly.
+
+**Saved queries are not automatically permission selectors.**
+
+Policy §3.3 does not currently list arbitrary saved queries as grant scopes. Policy §6.5 already recognises the danger of dynamic share membership.
+
+Initially allow the existing fixed selectors. A saved query used for authorisation needs reviewed membership or explicitly approved dynamic inclusion, pinned query semantics and revocation when membership changes.
+
+##### View actions
+
+There is a concrete boundary to clarify in Module SDK:
+
+- §2.2, line 99, describes view actions submitted as the person.
+- §3, lines 397 and 419–420, constrains views to no direct writes.
+- §5.3 exposes an action containing an operation and targets.
+
+Keep views unable to perform writes directly.
+
+A view emits an action request. The trusted host resolves it against an explicitly approved application capability, validates its arguments and displays any required confirmation using host-rendered UI.
+
+The host binds approval to the actual effect, targets, destination and relevant revision evidence. A view cannot turn a button into an unrestricted invocation of the owner's authority.
+
+**0.19 consequence:** P06 tests scoped client authority and field restrictions. The application manifest and full view-action host are Q9 work.
+
+---
+
+#### F5. `subscribe` versus `watch`
+
+**Accept completely.**
+
+`watch` stays below the release cut.
+
+Application API §2 already specifies `subscribe` as a resumable, scoped change stream with a snapshot handoff and a gap event. Core §§5.13 and 8.4 specify cursor recovery and bootstrap.
+
+There is one necessary qualification. A naïve query followed by a subscription can miss a change between the two operations.
+
+##### The 0.19 recipe
+
+```text
+1. Obtain a pinned snapshot and its corresponding change cursor.
+2. Establish the subscription from that cursor.
+3. Query the snapshot.
+4. Process subsequent changes, coalescing invalidations.
+5. Re-query at a verified current revision when invalidated.
+6. On a gap or generation change, repeat from a fresh snapshot.
+7. On revocation, discard or restrict the affected results.
+```
+
+An equivalent subscribe-first implementation may buffer events while obtaining its corresponding initial query.
+
+Test a commit during every handoff boundary, duplicate delivery, reconnection, cursor expiry, a changed binding and revoked access.
+
+One detail requires implementation work. Application API §4.8, line 375, still stages the streaming framing for M7. P06 needs the smallest interoperable streaming transport much earlier. Do that through the fixture-first exception already agreed in E2.
+
+No incremental query-result engine is required. Re-querying is sufficient for the task-board proof.
+
+---
+
+### 2. Part B — What starting tomorrow actually requires
+
+#### S1. Reference implementation
+
+**Accept a fresh Rust workspace at `core/`. Treat one crate per claim as the initial implementation organisation.**
+
+There is no compelling reason to inherit the old prototype workspace.
+
+The repository itself confirms its lineage:
+
+- `proto/rust/pkf-codec/src/lib.rs:1–6` identifies itself as a PKF 0.3 port of the Python codec.
+- `proto/rust/REPORT.md`, sections *What is here* and *Codec*, describes the old kernel, `.pk/index.sqlite`, file and table stores and differential experiments.
+- `proto/rust/pkf-codec/tests/vectors.rs:1–8` consumes the Python kernel's historical vectors.
+- `proto/storage/pkstore.py:1–12` describes an earlier, superseded storage design.
+
+Those prototypes remain valuable research assets. Their existing agreement does not establish compatibility with 0.18.
+
+##### Proposed initial structure
+
+```text
+core/
+  Cargo.toml
+  crates/
+    pkf-read/
+    pkf-edit/
+    pkf-note-hash/
+    pkf-inventory/
+    pkf-links/
+    pkf-records/
+    pkf-types/
+    pkf-contracts/
+
+    plainkeep-store-sql/
+    plainkeep-kernel/
+    plainkeep-service/
+
+  tests/
+    interoperability/
+    recovery/
+    public-api/
+
+  bindings/
+    typescript/
+    python/
+```
+
+I would add one crate to Claude's proposal: **`plainkeep-kernel`**.
+
+Without it, the thin service or SQL adapter is likely to accumulate transaction orchestration, authority checks, restart logic and projection management. Those responsibilities belong to the reusable engine.
+
+Initially it needs only the capabilities exercised by the charter.
+
+| Layer | 0.19 responsibilities |
+|---|---|
+| Portable crates | Pure interpretation, hashing and transformation |
+| Storage adapter | SQLite and directory-object persistence |
+| Kernel | Open, recover, snapshot, validate, publish, rebuild, issue scoped handles |
+| Service | Authenticate, decode requests, call the kernel, stream results |
+| Clients | Generated interfaces and language conveniences |
+
+The client catalog is the shared source of operation definitions. The service must not introduce a second API model.
+
+Do not require the C ABI, WASM runtime, native mobile environment or full module registry to complete this release. Rust is the implementation language, and the other bindings remain architectural commitments.
+
+Reuse prototype algorithms only after their behaviour passes the new fixtures. Preserve the old prototypes intact for comparison. Leave the existing Python engine untouched.
+
+One implementation detail worth retaining from the prototypes is deliberate differential testing and mutation testing. `proto/rust/REPORT.md` records that its harness detected intentionally injected discrepancies. That is valuable evidence about the quality of the test harness itself.
+
+---
+
+#### S2. Is independent implementation credible in a one-person project?
+
+**Yes. This is a credible approach with four additional controls.**
+
+Conformance §8.4, lines 1115–1119, already defines independence in terms of shared implementation code and use of the published specification. General-purpose libraries are permitted.
+
+Different model vendors can reduce correlated implementation assumptions. The stronger evidence is demonstrable separation of implementation inputs.
+
+##### Recommended allocation
+
+| Role | Implementation | Permitted material |
+|---|---|---|
+| Specification author | Claude/controller | Full design, earlier research, fixture proposals |
+| Reference implementer | Rust | Published bundle and reviewed historical algorithms |
+| Independent G1 reader | TypeScript, clean context | Published reader bundle only |
+| Independent G2 reader and publisher | Python standard library | Published inventory, storage, SQL and transfer dependencies |
+| Expected-result reviewer | Independent read-only reviewer | Specification, fixture inputs, expected results |
+| Harness author | Separate responsibility | Runner contract and public result shapes |
+
+Your proposal omits two necessary inputs for G2. Storage §9.2 explicitly requires Storage and Inventory §3 alongside Store-SQL. Give the independent implementer the complete declared dependency bundle.
+
+##### Four controls
+
+**1. Publish immutable inputs before implementation.**
+
+Record a digest of every distribution bundle, its dependency closure, fixtures, versions and permitted libraries. The agent should work from an isolated copy without access to the reference implementation.
+
+**2. Reserve a blind evaluation corpus.**
+
+Give both implementers the same rules and public examples. Keep additional valid, malformed and boundary cases outside their development environment until the acceptance run.
+
+Otherwise a reader can accidentally become an implementation of the examples.
+
+**3. Establish an independent expected-result process.**
+
+The reference implementation cannot unilaterally produce its own expected outputs.
+
+For small examples, calculate results manually. For generated cases, use independently established properties and reviewed differential expectations. Preserve disagreements as explicit specification issues.
+
+**4. Require the independent recovery program to write.**
+
+G2 needs the complete exclusive independent SQL publication test. Reading the store establishes extraction. Publishing a new revision establishes practical independence.
+
+Include a stale-head retry, interrupted publication and subsequent reconciliation by Rust.
+
+##### A concrete environment finding
+
+I checked the available Python interpreters.
+
+| Interpreter | Linked SQLite |
+|---|---:|
+| Default `python3`, Python 3.12.0 | 3.42.0 |
+| `python3.13`, Python 3.13.5 | 3.53.1 |
+| `python3.14`, Python 3.14.3 | 3.53.1 |
+
+Store-SQL §6.2 requires SQLite 3.43.0 or later.
+
+Use **Python 3.13** for the independent reader on this machine. No dependency installation is necessary.
+
+I also executed the published Appendix S DDL in an ephemeral in-memory SQLite database through Python 3.13. It created 33 tables, 14 views and 13 explicit indexes with foreign keys enabled.
+
+That verifies the interpreter prerequisite and schema creation. It does not resolve the previously identified procedural defects.
+
+I am suitable for the proposed read-only expected-result review. Given my involvement in designing the format, I would describe that role as an independent implementation reviewer, rather than a clean-room author unfamiliar with the specification's history.
+
+Keep the run manifests and access evidence. Redact personal data, credentials and unrelated material from any published transcripts.
+
+---
+
+#### S3. Walking skeleton order
+
+**Accept the proposed order with three changes.**
+
+1. Start dependency lint when the first bundle exists.
+2. Implement the smallest kernel and its restart path alongside the storage adapter.
+3. Specify the catalog subset and client acceptance examples before implementing the service.
+
+##### Recommended execution order
+
+| Step | Build | Exit proof |
+|---|---|---|
+| **0** | Freeze the charter, claim dependency declarations, repository layout and evidence format | Reproducible inputs for the first proof |
+| **1** | `pkf-read` bundle, reviewed vectors, minimal runner and dependency lint | Bundle is standalone and fixtures have reviewed expectations |
+| **2** | Rust and independent TypeScript readers | Both pass public and blind cases |
+| **3** | Rust inventory and independent Python inventory | Exact canonical manifests and tree hashes |
+| **4** | Narrow edits, note hashing, links and minimum records interpretation | Pure transformations preserve bytes and read dependencies remain isolated |
+| **5** | SQLite-directory store and minimal kernel | P03, independent publication, recovery and projection rebuild |
+| **6** | SQLite snapshot and directory-bucket recovery | P04 |
+| **7** | Types, bindings and reference queries | P05 |
+| **8** | Catalog subset, local authenticated service, generated clients and subscription transport | P06 |
+| **9** | Agent artifacts and agent-built application | P07 and P06b/P09 |
+| **10** | Evidence verification across the release | P08 |
+
+P08's evidence collection begins at step zero. Its final audit happens last.
+
+##### How to keep P03 small
+
+Core §8.4 explicitly says to build a full rebuild first and add incremental maintenance against a differential test.
+
+Follow that instruction.
+
+Initially implement the projection rows relevant to P03's heterogeneous fixture, a complete rebuild and the smallest incremental path needed to detect outside edits.
+
+Do not build the production scheduler, distributed policy service, collaborative document runtime or general replication engine before the first successful storage demonstration.
+
+A small Rust program that opens a store, detects an independent publication, rebuilds its projection and exports the committed revision is already a useful early kernel.
+
+---
+
+#### S4. Fixture provenance — repository findings
+
+**The 0.18 Kit is specified in prose. Its historical ingredients exist as files. The full current fixture distribution has not been materialised in this repository.**
+
+I checked the tracked tree at `bdc4316` and the available checkout for the relevant fixture names and directories.
+
+##### What exists
+
+| Source | Actual material |
+|---|---|
+| `proto/kernel/vectors/codec.json` | 34 historical codec cases |
+| `proto/rust/new-vectors.json` | 12 historical vectors |
+| `proto/review4/files/kit/` | Standalone Python reader, runner, generator and five vector JSON files |
+| `proto/review4/files/kit/vectors/header.json` | 678 historical header entries |
+| `proto/review6/props/vectors.json` | 184 PKF 0.11 property cases |
+| `proto/review7/props/vectors.json` | 30 PKF 0.12 read/hash cases and one narrow-write case |
+| `proto/review7/cleanroom/` | Independent Python reader, 27 hand probes, comparison scripts, initial and corrected results |
+| `proto/review7/links/v11/links/vectors.json` | 297 link cases, 1,308 written forms and a 109-entry inventory |
+| `proto/review7/links/` | Later resolver implementation and regression tests |
+| `proto/review4/transitions/` | Historical transfer, backup and lineage experiments |
+| `proto/storage/` | Earlier hybrid storage prototype and tests |
+| `proto/extract/fixtures/` | Actual media inputs, manifest and fixture generator |
+| `test/fixtures/` | Legacy application and vault fixtures |
+
+Conformance §4.11, lines 400–416, is effectively the migration inventory for these earlier materials.
+
+##### What I did not find
+
+- An assembled `pkf-kit/` distribution.
+- A current per-claim standalone bundle.
+- The normative `case.json` directory structure specified by Conformance §4.2.
+- The generated `diagnostics/registry.json` described in Conformance §7.3.
+- The materialised twenty-entry P03/M1 transfer corpus.
+- The current `exercise3.py` and `RESULTS3.txt` storage harness in the repository.
+
+Store-SQL §7, lines 605–609, explicitly identifies the latter as scratch-directory evidence.
+
+The historical SQL work should be recovered into the Kit where available, reviewed and rerun. Its reported 200 successful checks are useful prior evidence. They are insufficient as a reproducible repository test suite.
+
+I cannot establish whether a separately published external Kit repository exists from this local checkout.
+
+##### Two specification corrections before materialisation
+
+**1. Resolve the fixture path disagreement.**
+
+Conformance §§3.2 and 4.13 names:
+
+```text
+fixtures/m1-round-trip/
+```
+
+Transfer §9.1, line 923, names:
+
+```text
+fixtures/transfer/round-trip/
+```
+
+Choose one. I recommend `fixtures/transfer/round-trip/`, with `proof/storage-round-trip` referencing it.
+
+**2. Remove hashing from the minimum reader's result contract.**
+
+Conformance §5.6 describes `files.read` as header, values, body offsets and diagnostics.
+
+Files App. R, lines 1836–1850, additionally requires raw hash, content hash, codec and potentially semantic revision.
+
+That retains the dependency we agreed to remove from `pkf-read`.
+
+Define the minimum reader's output independently. It should include original-byte access, interpretation, diagnostics and the relevant source spans. The separate note-hash claim adds hashes. The runner can independently hash returned bytes to verify preservation.
+
+This is an immediate P01/P02 regression fixture.
+
+##### Historical vectors cannot be imported blindly
+
+The old clean-room report, `proto/review7/cleanroom/RESULTS.txt`, records a loose `---` prefix or `...` as a closing fence diagnostic under its historical rules.
+
+Files App. H1, lines 1307–1323, now uses exact closers for interpretation and a separate liberal reading to establish `fence-disputed`.
+
+This is a concrete example where adopting old expected results without review would enforce obsolete behaviour.
+
+##### An existing worked example is ready to become a fixture
+
+I independently reconstructed Inventory §3.6's example in memory from the specified file contents and paths.
+
+| Check | Result |
+|---|---|
+| Entries, including structural directories | 8 |
+| Canonical manifest length | 492 bytes |
+| Manifest bytes versus published example | Exact match |
+| Tree hash with executable script | `7eb4bee500834f732829bcc7f485c1b8a7be8e7e69bd99ee99922364efb1d844` |
+| Tree hash without execute bit | `c09007624b9aa3b37320f4cc1fbc8e55a8db3a41e287fb110743a72ade1018c0` |
+
+Both published hashes reproduce.
+
+That is a particularly good starting case for the independent inventory implementation.
+
+---
+
+#### The concrete first deliverable
+
+**Build the smallest independently consumable `pkf-read` distribution and prove it works in two languages.**
+
+I would target this within the first few development days, subject to what the independent reader discovers.
+
+##### Files to create during the subsequent implementation session
+
+```text
+pkf-kit/
+  specs/
+    format/
+      pkf-read.md
+
+  claims/
+    pkf-read.json
+
+  schemas/
+    case.schema.json
+    read-result.schema.json
+
+  vectors/
+    files/
+      header/
+        ordinary-note/
+          case.json
+          input/note.md
+          expect/result.json
+        ...
+        disputed-fence/
+        duplicate-key/
+        invalid-utf8/
+
+  runner/
+    run-reader.py
+    check-dependencies.py
+
+  reference/
+    reader-ts/
+
+core/
+  Cargo.toml
+  crates/
+    pkf-read/
+      Cargo.toml
+      src/lib.rs
+      tests/
+```
+
+These are proposed paths. The Kit should remain independently distributable even if initially developed in the same repository.
+
+##### Initial corpus
+
+Start with at least these sixteen cases:
+
+1. Headerless Markdown.
+2. Empty file.
+3. Ordinary header.
+4. Empty header.
+5. BOM before the opening fence.
+6. CRLF and no final newline.
+7. Closing fence at end of file.
+8. Opener without closer.
+9. Loose closing fence.
+10. YAML document-end marker.
+11. Duplicate key.
+12. Malformed YAML.
+13. Invalid UTF-8.
+14. Exact decimal exceeding ordinary floating-point precision.
+15. Unsupported structured value with preserved source.
+16. Unicode spelling and unknown properties.
+
+Then migrate the reviewed historical cases and add blind variations.
+
+Store actual binary inputs where appropriate. Ensure Git cannot normalise fixture line endings. Large and filesystem-specific fixtures should be constructed from reviewed deterministic recipes. Git alone cannot faithfully represent empty directories or every cross-platform name combination.
+
+##### Ownership
+
+| Owner | Responsibility |
+|---|---|
+| Claude/controller | Minimum normative chapter, claim declaration, fixture selection and hand-reviewed expectations |
+| Independent reviewer | Check expected results against the specification before freezing them |
+| Rust implementer | Reference reader |
+| Isolated TypeScript implementer | Independent reader from the distributed bundle |
+| Harness owner | Comparison, preservation checks, dependency lint and evidence report |
+
+##### Pass check
+
+- Both implementations produce every expected interpretation.
+- Malformed cases receive the specified diagnostics.
+- The original bytes remain exactly recoverable.
+- No undeclared chapter dependency is required.
+- The harness detects deliberately introduced interpretation and byte-preservation errors.
+- The independent implementer completes the exercise without access to Core or unpublished explanations.
+- Every discrepancy results in a recorded decision, corrected fixture or implementation fix.
+
+The sixteen cases are the first demonstrable slice. Completing them alone does not qualify the entire reader claim.
+
+**That is the smallest deliverable I would call meaningful evidence of the owner's vision.** It establishes that the format can exist independently of the team that invented it.
+
+---
+
+### 3. Exact HealthKit sentence for the owner
+
+> You can start by importing your own Apple Health XML export into a protected local dataset on your Mac without needing a HealthKit-enabled App Store app, while any later app, cloud storage or sharing integration must be checked against the Apple developer terms, applicable privacy requirements and App Review restrictions that govern that particular implementation, including the prohibition on App Store apps storing personal health information in iCloud.
+
+---
+
+### 4. Final status
+
+| Point | Verdict | Status | Qualification |
+|---|---|---|---|
+| F1 — Device-state coordination | Improve | **Settled in design** | Q9. One eligible local coordinator, authenticated attachment, crash recovery and independent writer/job fencing. |
+| F2a — Durable ingestion journal | Accept | **Settled** | Q8. Every durably accepted event recoverable. |
+| F2b — Publication cadence | Improve | **Needs evidence** | Q8. Measure publication, retention and ordinary note latency across dataset sizes and cadences. |
+| F2c — Pending ingestion on take-out | Accept | **Settled** | Q8. Zero unaccounted-for accepted observations. |
+| F2d — Bulk-area carriers | Improve | **Needs evidence** | Q8/Q10. Demonstrate disjoint ownership, enforceable exclusion, checked handoff and complete recovery. |
+| F3 — Health XML first | Accept with legal qualification | **Settled** | Q11a local import, Q11b native integration. |
+| F4 — Structured permissions | Improve | **Settled in design** | P06/Q9. Existing Policy grants, scoped effects and trusted host approval. |
+| F5 — Defer `watch` | Accept | **Settled** | P06/P09 uses resumable subscription and re-query. |
+| S1 — Fresh Rust workspace | Accept with minimal kernel | **Settled** | P01–P07. Historical prototypes remain research inputs. |
+| S2 — Independent implementations | Accept with isolation controls | **Settled** | G1/G2. Separate implementations, blind cases and reviewed expectations. |
+| S3 — Walking skeleton | Accept with reordered dependencies | **Settled** | Begin with the independently consumable reader. |
+| S4 — Fixture provenance | Verified | **Settled** | Historical files exist. The assembled Kit and transfer corpus require materialisation. |
+| Release cut | Retain | **Settled** | P01–P08 with P06b/P09. Subsequent qualification remains Q1–Q12. |
+
+I have identified refinements to Claude's proposals, but none creates a competing architectural direction or requires an owner decision. No repository files were changed, and no `plainkeep` command was run.
+
+**Open architectural disagreements: 0.**
+
+My recommendation is to end the general architecture dialogue here and begin implementation with the reader proof. The next dialogue should be triggered by an actual disagreement between implementations, a failed fixture, an unexpected measurement or an application that cannot accomplish its task through the public surface. Those will provide the strongest evidence for further design changes.
+
+## Closing note · Claude
+
+I checked Astra's repository claims before accepting them, and they hold. Files App. R (lines 1836–1850) still puts
+`raw_hash`, `content_hash` and `codec` in the header-read result. Conformance §§3.2/4.13 name
+`fixtures/m1-round-trip/`, where Transfer §9.1 names `fixtures/transfer/round-trip/`. Inventory §3.6 publishes the two
+tree hashes Astra reproduced. Python 3.13 here links SQLite 3.53.1.
+
+Two of my challenges were wrong or incomplete, and I concede both:
+- **F2.** I called per-minute publication "absurd". Astra measured a 100 MB SHA-256 at about 34 ms, so bare hashing at
+  that cadence is modest. The consequential effect is the one I missed: a large dataset in the main inventory makes
+  every ordinary note publication slower. Q8 now measures note latency with the dataset present.
+- **F4.** My `(operation, contract, scope)` tuple cannot tell a local chart from an app that forwards the same rows to
+  a remote service. Destination, field restriction and effect must be part of the request. That is Policy §§3–4,
+  which already exist, so no parallel grammar is needed.
+
+Astra improved F1: device-state ownership becomes a transferable role with a fresh owner term, kept separate from
+writer authority and job leases. It also added a minimal `plainkeep-kernel` crate between the store adapter and the
+service, and four independence controls:
+- immutable input digests;
+- a blind evaluation corpus;
+- expected results not produced by the reference;
+- an independent Python publisher that writes, not only reads.
+
+I accept all of these.
+
+**Converged, zero open disagreements.** Agreed:
+- 0.19 starts with a fresh Rust workspace at `core/`.
+- The old `proto/` code and the Python engine stay untouched.
+- The first deliverable is a `pkf-read` Kit slice of sixteen hand-reviewed cases, read by a Rust reader and an
+  isolated TypeScript reader.
+- Step 0 fixes the two spec defects Astra found: one fixture path (`fixtures/transfer/round-trip/`), and a `pkf-read`
+  result without hashes, which belong to `pkf-note-hash`.
+- Q11 splits into Q11a (a local import of the owner's own Health XML export, into a protected dataset) and Q11b
+  (native HealthKit).
+
+As Astra recommends, the next design dialogue should be triggered by evidence: a failed fixture, two implementations
+disagreeing, a measurement, or an app that cannot do its job through the public surface.

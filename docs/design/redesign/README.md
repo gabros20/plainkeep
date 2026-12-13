@@ -20,7 +20,7 @@ Three series. Each has one file pattern, one title pattern and one place in the 
 |---|---|---|---|
 | Format spec | `spec/pkf-X.Y.md` (the suite) and `spec/pkf-X.Y-<part>.md` (its parts, from 0.16; a part that does not change keeps its version and file) | `PKF X.Y · Plainkeep Format specification`; a part is `PKF X.Y · <Part>` | next files: `pkf-0.19.md` and `pkf-0.19-<part>.md` for the parts that change (Essentials: `pkf-essentials-0.19.md`) |
 | Engine design | `engine/core-rN.md`; companions `engine/<name>-N.md` | `Core rN · plainkeep-core engine design`; a companion is `<Name> N · <subject>` | next file: `core-r19.md`; a companion that changes gets its next number (`live-2.md`) |
-| Pages | `pages/NN-slug.html` and/or `pages/NN-slug.md` | `Page NN · Title` | next number: `42-slug` |
+| Pages | `pages/NN-slug.html` and/or `pages/NN-slug.md` | `Page NN · Title` | next number: `43-slug` |
 
 Rules:
 - **One file per version.** A new spec version or engine revision is a new file. The old one is kept and marked superseded; nothing is overwritten.
@@ -196,6 +196,7 @@ Rules:
 | 146 | 13 Dec | engine | Products · Worked designs on Core r18 (README and eight product designs) | [README.md](products/README.md) | Current. |
 | 147 | 13 Dec | page | [Page 40 · Format 0.18](https://claude.ai/artifact/T7ngDpgLcHBMnVHsiLzEu3) | [40-format-0.18.html](pages/40-format-0.18.html) | Current. |
 | 148 | 13 Dec | review | Page 41 · Design dialogue with Astra on PKF 0.18: review, challenges and the converged 0.19 plan | [41-advisor-review.md](pages/41-advisor-review.md) | Record. Round 14; converged (0 open disagreements): six turns, 0.19 proof charter P01–P09, later tests Q1–Q12 (Q11a/Q11b); first deliverable a `pkf-read` Kit slice read by Rust and an isolated TypeScript reader. |
+| 149 | 13 Dec | review | Page 42 · Design dialogue with Astra: logs, streams and the personal data node | [42-advisor-review-streams.md](pages/42-advisor-review-streams.md) | Record. Round 14 turns 7–8; converged (0 open disagreements): portable streams (`dataset-append/1`), the personal node, the exposure ladder, first product a private price monitor (Q13a), Q8.1–Q8.9 and Q13a–d; one owner decision open (owner notifications). |
 
 Prototypes: `proto/kernel/` (Python reference), `proto/rust/` (Rust codec, kernel, benchmarks), `proto/sandbox/` (wasmtime modules), `proto/obsidian/` (real-Obsidian oracle), `proto/sync2/` (two machines), `proto/extract/` (OCR and speech), `proto/ios-probe/` (the iPhone), `proto/turso/`, `proto/pk2/`, `proto/media/`, `proto/storage/`, `proto/review2/` to `proto/review7/` (the review rounds' tests), `proto/real/` (the real-world run). Reports exist for `sandbox`, `obsidian`, `sync2`, `extract`, `rust` and `ios-probe` (`REPORT.md`), Turso (`results/SUMMARY.md`) and each `review2`, `review3` and `review4` area (`RESULTS.txt`); `kernel`, `pk2`, `media` and `storage` are written up in the pages listed above.
 

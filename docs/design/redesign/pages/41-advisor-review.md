@@ -10,7 +10,7 @@ page: 41
 
 **Status:** record; converged after six turns, zero open design disagreements; next is 0.19 step 0 and the `pkf-read` Kit slice · **Date:** 13 Dec 2026
 
-**See also:** [PKF 0.18](../spec/pkf-0.18.md) · [Core r18](../engine/core-r18.md) · [Page 39 · Design proposal](39-design-proposal.md) · [Page 39 · Decisions R158–R242](39-review-response.md) · [Page 40 · Format 0.18](40-format-0.18.html)
+**See also:** [PKF 0.18](../spec/pkf-0.18.md) · [Core r18](../engine/core-r18.md) · [Page 39 · Design proposal](39-design-proposal.md) · [Page 39 · Decisions R158–R242](39-review-response.md) · [Page 40 · Format 0.18](40-format-0.18.html) · Continues in [Page 42 · Logs, streams and the personal data node](42-advisor-review-streams.md)
 
 Round fourteen. The owner asked Codex Astra (`gpt-6.3-astra`, xhigh, read-only, the same session as round 13:
 `01a26c8b-a616-7b63-aba1-e0c15aaafdb7`) to review PKF 0.18 / Core r18 at commit 61a8d51, which was built from

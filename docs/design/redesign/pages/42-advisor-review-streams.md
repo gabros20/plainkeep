@@ -8,7 +8,7 @@ page: 42
 ---
 # Page 42 · Design dialogue with Astra: logs, streams and the personal data node
 
-**Status:** record; converged after two turns, zero open design disagreements, one owner policy decision (owner notifications) · **Date:** 13 Dec 2026
+**Status:** record; converged after two turns, zero open design disagreements; the owner adopted the owner-notification exception · **Date:** 13 Dec 2026
 
 **See also:** [Page 41 · Design dialogue with Astra on PKF 0.18](41-advisor-review.md) · [PKF 0.18 Records](../spec/pkf-0.18-records.md) · [Deployments 1](../engine/deployments-1.md) · [Policy 1](../engine/policy-1.md) · [Runtime 1](../engine/runtime-1.md)
 
@@ -67,7 +67,7 @@ chooses in an independently readable vault, and gives it to their apps. Nothing 
 - **Later tests.** Q8 is expanded to portable streams (Q8.1–Q8.9). Q13 is the personal node: a monitor, HA, public
   tunnel and durable relay, and existing collectors.
 
-**Owner decision (open).** Claude and Astra recommend a narrow exception to Policy §4.2 for notifications:
+**Owner decision (adopted 13 Dec 2026).** The owner chose the recommended narrow exception to Policy §4.2 for notifications:
 
 - **The exception:** Plainkeep may notify the owner's own registered devices about durable alerts.
 - **The message:** a generic, template-controlled "You have an alert to review".
@@ -2332,6 +2332,6 @@ One factual note on opentunnel: the project site, as Claude read it on 13 Dec 20
 certificate logs because the certificate is a wildcard, but the tunnel hostname appears there and common route names
 can be guessed. That matches Astra's reading of the README. Either way, a hostname is never authorisation.
 
-**Converged: zero open design disagreements.** One decision belongs to the owner: whether to adopt the
-owner-notification exception to Policy §4.2. Nothing here changes the 0.19 start: step 0, then the `pkf-read` Kit
+**Converged: zero open design disagreements.** The owner then adopted the owner-notification exception to Policy §4.2
+as recommended. It is to be written into the next Policy revision, Astra's §3.6 text being the starting point. Nothing here changes the 0.19 start: step 0, then the `pkf-read` Kit
 slice.

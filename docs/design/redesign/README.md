@@ -2,15 +2,15 @@
 
 Page: [Plainkeep · Design Map](https://claude.ai/artifact/JCivTMKVEA1yp55co948FB) · this file is the same map as text.
 
-**Start here: [PKF Essentials 0.15 · The Plainkeep Format on one page](spec/pkf-essentials-0.15.md).** Then the full [PKF 0.15 · Plainkeep Format specification](spec/pkf-0.15.md), [Core r15 · plainkeep-core engine design](engine/core-r15.md), and [Page 30 · decisions](pages/30-review-response.md) for the last design round. The newest explainer page is [Page 26 · Format 0.11](https://claude.ai/artifact/3P1vzcWBdCsVUfNXR6qGC8).
+**Start here: [PKF Essentials 0.18 · The Plainkeep Format on one page](spec/pkf-essentials-0.18.md).** Then the suite [PKF 0.18 · Plainkeep Format specification](spec/pkf-0.18.md) and its fifteen parts, [Core r18 · plainkeep-core engine design](engine/core-r18.md) with its eight companion documents, the [worked product designs](products/README.md), and [Page 39 · decisions](pages/39-review-response.md) for the last design round (Astra's redesign: records, contracts, modules, replication and collaboration split). The explainer pages are [Page 40 · Format 0.18](https://claude.ai/artifact/T7ngDpgLcHBMnVHsiLzEu3), [Page 35 · Format 0.16](https://claude.ai/artifact/YXJmFn9Fk1w4b9LLXdC5LA) for the file rules, and [Page 36 · One vault, every level](https://claude.ai/artifact/Xz2FPt5PNoGxfBb2k6SSZy).
 
 ## Latest versions
 
 | Series | Latest | Older, kept |
 |---|---|---|
-| Format spec | [PKF 0.15 · Plainkeep Format specification](spec/pkf-0.15.md) · one page: [PKF Essentials 0.15](spec/pkf-essentials-0.15.md) | PKF 0.14 to 0.1; Essentials 0.14, 0.13 |
-| Engine design | [Core r15 · plainkeep-core engine design](engine/core-r15.md) | Core r14 to r0 |
-| Pages | [Page 30 · PKF 0.15 and Core r15 decisions](pages/30-review-response.md) · newest explainer [Page 26 · Format 0.11](https://claude.ai/artifact/3P1vzcWBdCsVUfNXR6qGC8) | Pages 01 to 29 |
+| Format spec | [PKF 0.18 · Plainkeep Format specification](spec/pkf-0.18.md) (the suite) and its parts [Files](spec/pkf-0.18-files.md) · [Records](spec/pkf-0.18-records.md) · [Types](spec/pkf-0.18-types.md) · [Contracts](spec/pkf-0.18-contracts.md) · [Query](spec/pkf-0.18-query.md) · [Operations](spec/pkf-0.18-operations.md) · [Inventory](spec/pkf-0.18-inventory.md) · [Storage](spec/pkf-0.18-storage.md) · [Transfer](spec/pkf-0.18-transfer.md) · [Store-SQL](spec/pkf-0.18-store-sql.md) · [Replication](spec/pkf-0.18-replication.md) · [Collaboration](spec/pkf-0.18-collaboration.md) · [Hosts](spec/pkf-0.18-hosts.md) · [Conventions](spec/pkf-0.18-conventions.md) · [Conformance](spec/pkf-0.18-conformance.md) · one page: [PKF Essentials 0.18](spec/pkf-essentials-0.18.md) | PKF 0.17 to 0.1; Essentials 0.17 to 0.13; Capabilities retired |
+| Engine design | [Core r18 · plainkeep-core engine design](engine/core-r18.md) and its companions [Module SDK 1](engine/module-sdk-1.md) · [Runtime 1](engine/runtime-1.md) · [Application API 1](engine/application-api-1.md) · [Policy 1](engine/policy-1.md) · [Storage adapters 1](engine/storage-adapters-1.md) · [Live 1](engine/live-1.md) · [Replica 1](engine/replica-1.md) · [Deployments 1](engine/deployments-1.md) · [Products](products/README.md) (worked designs) | Core r17 to r0 |
+| Pages | [Page 40 · Format 0.18](https://claude.ai/artifact/T7ngDpgLcHBMnVHsiLzEu3) · [Page 36 · One vault, every level](https://claude.ai/artifact/Xz2FPt5PNoGxfBb2k6SSZy) · decisions [Page 39](pages/39-review-response.md) | Pages 01 to 38 |
 
 ## How docs are named
 
@@ -18,9 +18,9 @@ Three series. Each has one file pattern, one title pattern and one place in the 
 
 | Series | File | Title (in the file and on the page) | New version |
 |---|---|---|---|
-| Format spec | `spec/pkf-X.Y.md` | `PKF X.Y · Plainkeep Format specification` | next file: `pkf-0.16.md` (Essentials: `pkf-essentials-0.16.md`) |
-| Engine design | `engine/core-rN.md` | `Core rN · plainkeep-core engine design` | next file: `core-r16.md` |
-| Pages | `pages/NN-slug.html` and/or `pages/NN-slug.md` | `Page NN · Title` | next number: `31-slug` |
+| Format spec | `spec/pkf-X.Y.md` (the suite) and `spec/pkf-X.Y-<part>.md` (its parts, from 0.16; a part that does not change keeps its version and file) | `PKF X.Y · Plainkeep Format specification`; a part is `PKF X.Y · <Part>` | next files: `pkf-0.19.md` and `pkf-0.19-<part>.md` for the parts that change (Essentials: `pkf-essentials-0.19.md`) |
+| Engine design | `engine/core-rN.md`; companions `engine/<name>-N.md` | `Core rN · plainkeep-core engine design`; a companion is `<Name> N · <subject>` | next file: `core-r19.md`; a companion that changes gets its next number (`live-2.md`) |
+| Pages | `pages/NN-slug.html` and/or `pages/NN-slug.md` | `Page NN · Title` | next number: `41-slug` |
 
 Rules:
 - **One file per version.** A new spec version or engine revision is a new file. The old one is kept and marked superseded; nothing is overwritten.
@@ -35,11 +35,14 @@ Rules:
 
 ## Current, in reading order
 
-1. **[PKF Essentials 0.15 · The Plainkeep Format on one page](spec/pkf-essentials-0.15.md)** (current). The format as ten rules, plus what a tool or agent must never do. Start here.
-2. **[PKF 0.15 · Plainkeep Format specification](spec/pkf-0.15.md)** (current). The full specification: Obsidian-native files, types and contracts with presentation hints, defaults and inverses, bundles and collections, host profiles (Obsidian measured, Tolaria documented), replication with proposals and one applying member, tables, Git as history, and §34, the changes from 0.14.
-3. **[Core r15 · plainkeep-core engine design](engine/core-r15.md)** (current). The engine: the checked write (target, exact bytes, owner), bundle writes through custody, topologies with an always-on node, `plainkeep serve` with scoped tokens, the build plan M0–M7 and the open questions.
-4. **[Page 30 · PKF 0.15 and Core r15 decisions](pages/30-review-response.md)** (record). The last design round: what the two Codex reviewers found in 0.14 and how 0.15 answers it. Design reviews stop here; M0–M1 start. Rounds eight and seven are [Page 29](pages/29-review-response.md), [Page 28](pages/28-review-response.md) (from the [landscape review](pages/28-landscape-review.md)) and [Page 27](pages/27-review-response.md).
-5. **[Page 26 · Format 0.11](https://claude.ai/artifact/3P1vzcWBdCsVUfNXR6qGC8)** (current explainer). The newest explainer page. 0.12 to 0.15 kept its file model and added to it; they have no explainer page yet.
+1. **[PKF Essentials 0.18 · The Plainkeep Format on one page](spec/pkf-essentials-0.18.md)** (current). The eight invariants, the levels A0–A5, thirteen rules, what a tool or agent must never do, and a worked example. Start here.
+2. **[PKF 0.18 · Plainkeep Format specification](spec/pkf-0.18.md)** (current). The suite: four products (PKF, the PKF Kit, Core, applications and modules), eight invariants, four promises (portability, replication, live collaboration, disaster recovery), levels as reference configurations, fifteen parts with one owner per rule, the claim set and profiles, peers, the four version systems and the changes from 0.17. Its parts: [Files](spec/pkf-0.18-files.md) · [Records](spec/pkf-0.18-records.md) · [Types](spec/pkf-0.18-types.md) · [Contracts](spec/pkf-0.18-contracts.md) · [Query](spec/pkf-0.18-query.md) · [Operations](spec/pkf-0.18-operations.md) · [Inventory](spec/pkf-0.18-inventory.md) · [Storage](spec/pkf-0.18-storage.md) · [Transfer](spec/pkf-0.18-transfer.md) · [Store-SQL](spec/pkf-0.18-store-sql.md) · [Replication](spec/pkf-0.18-replication.md) · [Collaboration](spec/pkf-0.18-collaboration.md) · [Hosts](spec/pkf-0.18-hosts.md) · [Conventions](spec/pkf-0.18-conventions.md) · [Conformance](spec/pkf-0.18-conformance.md).
+3. **[Core r18 · plainkeep-core engine design](engine/core-r18.md)** (current). A smaller kernel in Rust crates, one write protocol for every source, capability handles and effects, the operation catalog, hybrid persistence, model checking and fault injection, and the build order M0–M11. Its companions: [Module SDK 1](engine/module-sdk-1.md) · [Runtime 1](engine/runtime-1.md) · [Application API 1](engine/application-api-1.md) · [Policy 1](engine/policy-1.md) · [Storage adapters 1](engine/storage-adapters-1.md) · [Live 1](engine/live-1.md) · [Replica 1](engine/replica-1.md) · [Deployments 1](engine/deployments-1.md).
+4. **[Products · Worked designs on Core r18](products/README.md)** (current). Personal wiki, organisation wiki, research library, design collection, pronto, bookmarks, datasets and ledgers, agent context: each one built only from PKF and Core's public surfaces.
+5. **[Page 39 · PKF 0.18 and Core r18 decisions](pages/39-review-response.md)** (record). R158–R242: the owner's open decisions, Astra's design adopted part by part, with what Claude checked. The reviews are [Page 39 · Review](pages/39-advisor-review.md) (Fable 5.2 and Codex Astra 6.3) and the proposal [Page 39 · Design proposal](pages/39-design-proposal.md).
+6. **[Page 40 · Format 0.18](https://claude.ai/artifact/T7ngDpgLcHBMnVHsiLzEu3)** (current explainer). What 0.18 changed, for people: records and representations, contracts, agent skills and modules, file ⇄ database, replication and collaboration, every level.
+7. **[Page 37 · PKF 0.17 and Core r17 decisions](pages/37-live-editing-decisions.md)** (record). Notes in the database and live co-editing: R140–R157 (the Keyhive row is corrected).
+8. **[Page 35 · Format 0.16](https://claude.ai/artifact/YXJmFn9Fk1w4b9LLXdC5LA)** (explainer, superseded by Pages 38 and 40; its file rules are still current) and **[Page 36 · One vault, every level](https://claude.ai/artifact/Xz2FPt5PNoGxfBb2k6SSZy)** (current explainer; its storage and live details are updated by Page 40).
 
 ## Everything, in the order it was made
 
@@ -111,7 +114,7 @@ Rules:
 | 64 | 29 Nov | page | Page 25 · The Obsidian-native format: decisions | [25-plan-response.md](pages/25-plan-response.md) · `proto/review6/` | Record. Folded into PKF 0.11 and Core r11. |
 | 65 | 29 Nov | spec | PKF 0.11 · Plainkeep Format specification | [pkf-0.11.md](spec/pkf-0.11.md) | Superseded by PKF 0.12. |
 | 66 | 29 Nov | engine | Core r11 · plainkeep-core engine design | [core-r11.md](engine/core-r11.md) | Superseded by Core r12. |
-| 67 | 29 Nov | page | [Page 26 · Format 0.11](https://claude.ai/artifact/3P1vzcWBdCsVUfNXR6qGC8) | [26-format-0.11.html](pages/26-format-0.11.html) | Current explainer. 0.12 to 0.15 have no explainer page yet. |
+| 67 | 29 Nov | page | [Page 26 · Format 0.11](https://claude.ai/artifact/3P1vzcWBdCsVUfNXR6qGC8) | [26-format-0.11.html](pages/26-format-0.11.html) | Superseded by Page 31. |
 | 68 | 29 Nov | page | Page 27 · Review of PKF 0.11 and Core r11 (Codex, verbatim) | [27-codex-review.md](pages/27-codex-review.md) | Record. Answered by the Page 27 decisions. |
 | 69 | 29 Nov | page | Page 27 · PKF 0.12 and Core r12 decisions | [27-review-response.md](pages/27-review-response.md) · `proto/review7/` | Record. Folded into PKF 0.12 and Core r12. |
 | 70 | 29 Nov | spec | PKF 0.12 · Plainkeep Format specification | [pkf-0.12.md](spec/pkf-0.12.md) | Superseded by PKF 0.13. |
@@ -128,9 +131,70 @@ Rules:
 | 81 | 5 Dec | spec | PKF Essentials 0.14 · The Plainkeep Format on one page | [pkf-essentials-0.14.md](spec/pkf-essentials-0.14.md) | Superseded by Essentials 0.15. |
 | 82 | 5 Dec | page | Page 30 · Review of PKF 0.14 and Core r14 | [30-codex-review.md](pages/30-codex-review.md) | Record. Answered by the Page 30 decisions. |
 | 83 | 5 Dec | page | Page 30 · PKF 0.15 and Core r15 decisions | [30-review-response.md](pages/30-review-response.md) | Record. Folded into PKF 0.15 and Core r15. |
-| 84 | 5 Dec | spec | PKF 0.15 · Plainkeep Format specification | [pkf-0.15.md](spec/pkf-0.15.md) | Current. |
-| 85 | 5 Dec | engine | Core r15 · plainkeep-core engine design | [core-r15.md](engine/core-r15.md) | Current. |
-| 86 | 5 Dec | spec | PKF Essentials 0.15 · The Plainkeep Format on one page | [pkf-essentials-0.15.md](spec/pkf-essentials-0.15.md) | Current. |
+| 84 | 5 Dec | spec | PKF 0.15 · Plainkeep Format specification | [pkf-0.15.md](spec/pkf-0.15.md) | Superseded by PKF 0.16. |
+| 85 | 5 Dec | engine | Core r15 · plainkeep-core engine design | [core-r15.md](engine/core-r15.md) | Superseded by Core r16. |
+| 86 | 5 Dec | spec | PKF Essentials 0.15 · The Plainkeep Format on one page | [pkf-essentials-0.15.md](spec/pkf-essentials-0.15.md) | Superseded by Essentials 0.16. |
+| 87 | 5 Dec | page | [Page 31 · Format 0.15](https://claude.ai/artifact/D9Bw4fESGoHU9BDfrD2fn8) | [31-format-0.15.html](pages/31-format-0.15.html) | Superseded by Page 35. |
+| 88 | 5 Dec | page | Page 32 · Advisor review of PKF 0.15 and Core r15 against the goals | [32-advisor-review.md](pages/32-advisor-review.md) | Record. Answered by the Page 34 decisions. |
+| 89 | 5 Dec | page | Page 33 · Building on the core | [33-building-on-core.html](pages/33-building-on-core.html) | Superseded by Page 36 (never published). |
+| 90 | 10 Dec | page | Page 34 · Review of PKF 0.15 and Core r15 against mdbase and interoperable.md | [34-advisor-review.md](pages/34-advisor-review.md) | Record. Claude's comparison and proposal, Fable 5.2 and Astra 6.2 verbatim. Answered by the Page 34 decisions. |
+| 91 | 10 Dec | page | Page 34 · PKF 0.16 and Core r16 decisions | [34-review-response.md](pages/34-review-response.md) | Record. R98–R139: the suite, adoption levels A0–A5, Operations and Storage as parts, the cuts. Folded into PKF 0.16 and Core r16. |
+| 92 | 10 Dec | spec | PKF 0.16 · Plainkeep Format specification (suite) | [pkf-0.16.md](spec/pkf-0.16.md) | Superseded by PKF 0.17. |
+| 93 | 10 Dec | spec | PKF 0.16 · Files | [pkf-0.16-files.md](spec/pkf-0.16-files.md) | Superseded by Files 0.17. |
+| 94 | 10 Dec | spec | PKF 0.16 · Types | [pkf-0.16-types.md](spec/pkf-0.16-types.md) | Superseded by Types 0.18. |
+| 95 | 10 Dec | spec | PKF 0.16 · Operations | [pkf-0.16-operations.md](spec/pkf-0.16-operations.md) | Superseded by Operations 0.17. |
+| 96 | 10 Dec | spec | PKF 0.16 · Query | [pkf-0.16-query.md](spec/pkf-0.16-query.md) | Superseded by Query 0.17. |
+| 97 | 10 Dec | spec | PKF 0.16 · Storage | [pkf-0.16-storage.md](spec/pkf-0.16-storage.md) | Superseded by Storage 0.17. |
+| 98 | 10 Dec | spec | PKF 0.16 · Conventions | [pkf-0.16-conventions.md](spec/pkf-0.16-conventions.md) | Superseded by Conventions 0.17. |
+| 99 | 10 Dec | spec | PKF 0.16 · Hosts | [pkf-0.16-hosts.md](spec/pkf-0.16-hosts.md) | Superseded by Hosts 0.17. |
+| 100 | 10 Dec | spec | PKF 0.16 · Capabilities | [pkf-0.16-capabilities.md](spec/pkf-0.16-capabilities.md) | Superseded by Capabilities 0.17. |
+| 101 | 10 Dec | spec | PKF Essentials 0.16 · The Plainkeep Format on one page | [pkf-essentials-0.16.md](spec/pkf-essentials-0.16.md) | Superseded by Essentials 0.17. |
+| 102 | 10 Dec | engine | Core r16 · plainkeep-core engine design | [core-r16.md](engine/core-r16.md) | Superseded by Core r17. |
+| 103 | 10 Dec | page | [Page 35 · Format 0.16](https://claude.ai/artifact/YXJmFn9Fk1w4b9LLXdC5LA) | [35-format-0.16.html](pages/35-format-0.16.html) | Superseded by Page 38; its file rules are still current. |
+| 104 | 10 Dec | page | [Page 36 · One vault, every level](https://claude.ai/artifact/Xz2FPt5PNoGxfBb2k6SSZy) | [36-every-level.html](pages/36-every-level.html) | Current. Replaces Page 33; its A5 storage layout is updated by Page 38. |
+| 105 | 10 Dec | page | Page 37 · PKF 0.17 and Core r17 decisions | [37-live-editing-decisions.md](pages/37-live-editing-decisions.md) | Record. R140–R157: notes in the database, binaries in the bucket; live co-editing on Automerge. |
+| 106 | 10 Dec | spec | PKF 0.17 · Plainkeep Format specification (suite) | [pkf-0.17.md](spec/pkf-0.17.md) | Superseded by PKF 0.18. |
+| 107 | 10 Dec | spec | PKF 0.17 · Files | [pkf-0.17-files.md](spec/pkf-0.17-files.md) | Superseded by Files 0.18. |
+| 108 | 10 Dec | spec | PKF 0.17 · Operations | [pkf-0.17-operations.md](spec/pkf-0.17-operations.md) | Superseded by Operations 0.18 (live documents moved to Collaboration 0.18). |
+| 109 | 10 Dec | spec | PKF 0.17 · Query | [pkf-0.17-query.md](spec/pkf-0.17-query.md) | Superseded by Query 0.18. |
+| 110 | 10 Dec | spec | PKF 0.17 · Storage | [pkf-0.17-storage.md](spec/pkf-0.17-storage.md) | Superseded by Inventory, Storage, Transfer and Store-SQL 0.18. |
+| 111 | 10 Dec | spec | PKF 0.17 · Conventions | [pkf-0.17-conventions.md](spec/pkf-0.17-conventions.md) | Superseded by Conventions 0.18. |
+| 112 | 10 Dec | spec | PKF 0.17 · Hosts | [pkf-0.17-hosts.md](spec/pkf-0.17-hosts.md) | Superseded by Hosts 0.18. |
+| 113 | 10 Dec | spec | PKF 0.17 · Capabilities | [pkf-0.17-capabilities.md](spec/pkf-0.17-capabilities.md) | Retired in PKF 0.18; its rules moved to Records, Replication and Collaboration. |
+| 114 | 10 Dec | spec | PKF Essentials 0.17 · The Plainkeep Format on one page | [pkf-essentials-0.17.md](spec/pkf-essentials-0.17.md) | Superseded by Essentials 0.18. |
+| 115 | 10 Dec | engine | Core r17 · plainkeep-core engine design | [core-r17.md](engine/core-r17.md) | Superseded by Core r18. |
+| 116 | 10 Dec | page | [Page 38 · Format 0.17](https://claude.ai/artifact/FAhAWqmzMVUcsGFszP5fC1) | [38-format-0.17.html](pages/38-format-0.17.html) | Superseded by Page 40. |
+| 117 | 13 Dec | page | Page 39 · Review of PKF 0.17 and Core r17: notes in the database, live co-editing, file ⇄ database interop | [39-advisor-review.md](pages/39-advisor-review.md) | Record. Round 13, Fable 5.2 and Codex Astra 6.3 verbatim. Answered by Page 39 decisions. |
+| 118 | 13 Dec | page | Page 39 · Design proposal for PKF 0.18 and Core r18 (Astra) | [39-design-proposal.md](pages/39-design-proposal.md) | Record. Codex Astra 6.3, same session, given the owner's request verbatim; folded into PKF 0.18 and Core r18. |
+| 119 | 13 Dec | page | Page 39 · PKF 0.18 and Core r18 decisions | [39-review-response.md](pages/39-review-response.md) | Record. R158–R242. |
+| 120 | 13 Dec | spec | PKF 0.18 · Plainkeep Format specification (suite) | [pkf-0.18.md](spec/pkf-0.18.md) | Current. |
+| 121 | 13 Dec | spec | PKF Essentials 0.18 · The Plainkeep Format on one page | [pkf-essentials-0.18.md](spec/pkf-essentials-0.18.md) | Current. |
+| 122 | 13 Dec | spec | PKF 0.18 · Files | [pkf-0.18-files.md](spec/pkf-0.18-files.md) | Current. Appendices restored. |
+| 123 | 13 Dec | spec | PKF 0.18 · Records | [pkf-0.18-records.md](spec/pkf-0.18-records.md) | Current. New part. |
+| 124 | 13 Dec | spec | PKF 0.18 · Types | [pkf-0.18-types.md](spec/pkf-0.18-types.md) | Current. Replaces Types 0.16. |
+| 125 | 13 Dec | spec | PKF 0.18 · Contracts | [pkf-0.18-contracts.md](spec/pkf-0.18-contracts.md) | Current. New part. |
+| 126 | 13 Dec | spec | PKF 0.18 · Query | [pkf-0.18-query.md](spec/pkf-0.18-query.md) | Current. Round-13 SQL fixes reproduced on SQLite. |
+| 127 | 13 Dec | spec | PKF 0.18 · Operations | [pkf-0.18-operations.md](spec/pkf-0.18-operations.md) | Current. |
+| 128 | 13 Dec | spec | PKF 0.18 · Inventory | [pkf-0.18-inventory.md](spec/pkf-0.18-inventory.md) | Current. New part. |
+| 129 | 13 Dec | spec | PKF 0.18 · Storage | [pkf-0.18-storage.md](spec/pkf-0.18-storage.md) | Current. Rewritten. |
+| 130 | 13 Dec | spec | PKF 0.18 · Transfer | [pkf-0.18-transfer.md](spec/pkf-0.18-transfer.md) | Current. New part. |
+| 131 | 13 Dec | spec | PKF 0.18 · Store-SQL | [pkf-0.18-store-sql.md](spec/pkf-0.18-store-sql.md) | Current. New part: `pkf-store/3`, DDL tested on SQLite and PostgreSQL 17 (200 checks, 100 per engine). |
+| 132 | 13 Dec | spec | PKF 0.18 · Replication | [pkf-0.18-replication.md](spec/pkf-0.18-replication.md) | Current. New part. |
+| 133 | 13 Dec | spec | PKF 0.18 · Collaboration | [pkf-0.18-collaboration.md](spec/pkf-0.18-collaboration.md) | Current. New part. |
+| 134 | 13 Dec | spec | PKF 0.18 · Hosts | [pkf-0.18-hosts.md](spec/pkf-0.18-hosts.md) | Current. New `agent-skills` profile. |
+| 135 | 13 Dec | spec | PKF 0.18 · Conventions | [pkf-0.18-conventions.md](spec/pkf-0.18-conventions.md) | Current. New `agent` and `collection` conventions. |
+| 136 | 13 Dec | spec | PKF 0.18 · Conformance | [pkf-0.18-conformance.md](spec/pkf-0.18-conformance.md) | Current. New part, with the diagnostics registry. |
+| 137 | 13 Dec | engine | Core r18 · plainkeep-core engine design | [core-r18.md](engine/core-r18.md) | Current. |
+| 138 | 13 Dec | engine | Module SDK 1 · modules, WIT worlds and the developer kit | [module-sdk-1.md](engine/module-sdk-1.md) | Current. Companion of Core r18. |
+| 139 | 13 Dec | engine | Runtime 1 · jobs, effects, recipes and processing | [runtime-1.md](engine/runtime-1.md) | Current. Companion of Core r18. |
+| 140 | 13 Dec | engine | Application API 1 · the operation catalog, the record API and bindings | [application-api-1.md](engine/application-api-1.md) | Current. Companion of Core r18. |
+| 141 | 13 Dec | engine | Policy 1 · principals, grants, egress, executable content and sharing | [policy-1.md](engine/policy-1.md) | Current. Companion of Core r18. |
+| 142 | 13 Dec | engine | Storage adapters 1 · capability interfaces, guarantees and qualification | [storage-adapters-1.md](engine/storage-adapters-1.md) | Current. Companion of Core r18. |
+| 143 | 13 Dec | engine | Live 1 · the collaborative document engine | [live-1.md](engine/live-1.md) | Current. Companion of Core r18. |
+| 144 | 13 Dec | engine | Replica 1 · folder replicas, watchers and the merge engine | [replica-1.md](engine/replica-1.md) | Current. Companion of Core r18. |
+| 145 | 13 Dec | engine | Deployments 1 · embedded, node, cloud and edge | [deployments-1.md](engine/deployments-1.md) | Current. Companion of Core r18. |
+| 146 | 13 Dec | engine | Products · Worked designs on Core r18 (README and eight product designs) | [README.md](products/README.md) | Current. |
+| 147 | 13 Dec | page | [Page 40 · Format 0.18](https://claude.ai/artifact/T7ngDpgLcHBMnVHsiLzEu3) | [40-format-0.18.html](pages/40-format-0.18.html) | Current. |
 
 Prototypes: `proto/kernel/` (Python reference), `proto/rust/` (Rust codec, kernel, benchmarks), `proto/sandbox/` (wasmtime modules), `proto/obsidian/` (real-Obsidian oracle), `proto/sync2/` (two machines), `proto/extract/` (OCR and speech), `proto/ios-probe/` (the iPhone), `proto/turso/`, `proto/pk2/`, `proto/media/`, `proto/storage/`, `proto/review2/` to `proto/review7/` (the review rounds' tests), `proto/real/` (the real-world run). Reports exist for `sandbox`, `obsidian`, `sync2`, `extract`, `rust` and `ios-probe` (`REPORT.md`), Turso (`results/SUMMARY.md`) and each `review2`, `review3` and `review4` area (`RESULTS.txt`); `kernel`, `pk2`, `media` and `storage` are written up in the pages listed above.
 

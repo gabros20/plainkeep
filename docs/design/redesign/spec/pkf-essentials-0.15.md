@@ -2,13 +2,14 @@
 doc: pkf-essentials-0.15
 title: "PKF Essentials 0.15 · The Plainkeep Format on one page"
 kind: spec
-status: current
+status: superseded
+superseded_by: pkf-essentials-0.16
 supersedes: pkf-essentials-0.14
 date: 2026-12-05
 ---
 # PKF Essentials 0.15 · The Plainkeep Format on one page
 
-**Status:** current · **Date:** 5 Dec 2026 · **Supersedes:** [PKF Essentials 0.14](pkf-essentials-0.14.md)
+**Status:** superseded by [PKF Essentials 0.16](pkf-essentials-0.16.md) · **Date:** 5 Dec 2026 · **Supersedes:** [PKF Essentials 0.14](pkf-essentials-0.14.md)
 
 **See also:** [PKF 0.15](pkf-0.15.md) (the full specification) · [Core r15](../engine/core-r15.md) (the engine)
 

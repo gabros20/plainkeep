@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plainkeep · Page 35 · Format 0.16</title>
+<meta name="claude:search" content="Explainer for PKF 0.16, the Plainkeep Format: one vault of Markdown files that moves without loss between six adoption levels, from a folder or Git repository to a hosted database and bucket. It covers the eleven Essentials rules, the eight-part suite with its claims and kit, the file rules that changed, safe writes and proposals, storage and transfer, types and queries, host profiles and peers, and the build plan. Quiet paper layout with dark file panels, tables and a clickable level ladder, in light and dark.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: the same filing cabinet as Page 31. Dark "file tree" panels show bytes as a person sees them;
+   everything else is quiet paper. Green marks the folder form, indigo the objects form and the current choice. */
+:root{
+  --bg:oklch(97.4% .006 250); --surface:oklch(99.5% .003 250); --sunk:oklch(94.6% .008 250);
+  --ink:oklch(23% .03 262); --muted:oklch(47% .025 262); --line:oklch(87% .012 255);
+  --accent:oklch(47% .19 266); --accent-soft:oklch(93% .04 266); --on-accent:oklch(99% 0 0);
+  --old:oklch(52% .15 45); --old-soft:oklch(94% .035 60);
+  --new:oklch(46% .11 165); --new-soft:oklch(94% .035 165);
+  --panel:oklch(22% .022 262); --panel-2:oklch(27% .024 262); --panel-ink:oklch(90% .012 255);
+  --panel-dim:oklch(64% .02 258); --panel-hl:oklch(80% .12 165); --panel-bad:oklch(76% .13 55);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:750;font-stretch:92%;letter-spacing:-.012em}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--sunk);padding:.08em .36em;border-radius:4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-block:56px 36px}
+.kicker{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.16rem;color:var(--muted);margin-top:18px;max-width:62ch}
+nav.toc{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:14px;border-block:1px solid var(--line);font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--accent)}
+
+section{padding-block:60px 12px}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.grid>*{min-width:0}
+.sub{margin:34px 0 14px}
+
+.tree{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.tree header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--panel-2);font:600 .76rem/1.3 var(--mono);letter-spacing:.05em}
+.tree header em{font-style:normal;color:var(--panel-dim);font-weight:400}
+.tree pre{margin:0;padding:16px;overflow-x:auto;font:400 .82rem/1.72 var(--mono);flex:1}
+.tree .c{color:var(--panel-dim)} .tree .hl{color:var(--panel-hl)} .tree .bad{color:var(--panel-bad)}
+
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.tally div{display:grid;gap:2px}
+.tally b{font:800 2.3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tally span{font-size:.86rem;color:var(--muted);max-width:22ch}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start}
+.card p,.card li{font-size:.93rem;color:var(--muted)}
+.card ul{margin:0;padding-left:18px;display:grid;gap:4px}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.w{white-space:normal}
+td code{white-space:nowrap}
+
+.stack{display:grid;gap:10px}
+.layer{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) minmax(0,240px);gap:16px;align-items:center;border-radius:10px;padding:16px 18px;border:1px solid var(--line);background:var(--surface)}
+@media (max-width:760px){.layer{grid-template-columns:1fr;gap:6px}}
+.layer b{font:800 1.25rem/1.15 var(--display)}
+.layer .what{font-size:.92rem;color:var(--muted)}
+.layer .eg{font:500 .8rem/1.5 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.layer.f{border-left:4px solid var(--new)} .layer.e{border-left:4px solid var(--accent)} .layer.p{border-left:4px solid var(--old)}
+.rulebox{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface);padding:18px 20px;font-size:1.04rem;line-height:1.55}
+.rulebox p{max-width:none}
+
+.rules{counter-reset:r;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));list-style:none;margin:0;padding:0}
+.rules li{counter-increment:r;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px 14px 52px;position:relative;font-size:.92rem;color:var(--muted)}
+.rules li::before{content:counter(r);position:absolute;left:14px;top:12px;font:800 1.35rem/1 var(--display);color:var(--accent)}
+.rules li b{color:var(--ink);display:block;margin-bottom:3px}
+.rules li.nw::after{content:"new";position:absolute;right:12px;top:12px;font:600 .64rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:3px;background:var(--new-soft);color:var(--new)}
+.never{display:grid;gap:6px;margin:8px 0 0;padding-left:20px;font-size:.95rem}
+
+.steps{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--new);border-radius:0 0 8px 8px;padding:14px;font-size:.88rem;color:var(--muted)}
+.steps li::before{content:"Step " counter(s);display:block;font:600 .7rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--new);margin-bottom:6px}
+.steps li b{color:var(--ink)}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.kv{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:8px 14px;font-size:.92rem;margin:0}
+@media (max-width:480px){.kv{grid-template-columns:1fr;gap:2px 0}.kv dd{margin-bottom:8px}}
+.kv dt{font:600 .74rem/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.st{font:600 .68rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:3px;white-space:nowrap;display:inline-block}
+.st.go{background:var(--new-soft);color:var(--new)} .st.gate{background:var(--old-soft);color:var(--old)} .st.later{background:var(--sunk);color:var(--muted)} .st.acc{background:var(--accent-soft);color:var(--accent)}
+
+.views{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.views button{font:500 .84rem/1 var(--mono);padding:9px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:38px}
+.views button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.views button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.diff{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.diff>div{border-radius:8px;padding:14px;display:grid;gap:8px;min-width:0;align-content:start}
+.diff .was{background:var(--old-soft)} .diff .now{background:var(--new-soft)}
+.diff h3{font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.diff .was h3{color:var(--old)} .diff .now h3{color:var(--new)}
+.diff pre{margin:0;font:400 .8rem/1.6 var(--mono);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.diff p{font-size:.86rem}
+
+.cols3{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.cols3>div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:8px;align-content:start}
+.cols3>div.ok{border-top:3px solid var(--new)} .cols3>div.may{border-top:3px solid var(--accent)} .cols3>div.no{border-top:3px solid var(--old)}
+.cols3 h3{font:750 1.02rem/1.2 var(--display)}
+.cols3 ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:.88rem;color:var(--muted)}
+
+/* the hero: six levels */
+.ladder6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.lv{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;gap:5px;align-content:start;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--new);border-radius:0 0 8px 8px;padding:14px 12px 12px}
+.lv.obj{border-top-color:var(--accent)}
+.lv:hover{border-color:var(--accent)}
+.lv:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lv[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.lv i{font:800 1.5rem/1 var(--display);font-style:normal;color:var(--accent)}
+.lv b{font:700 1rem/1.2 var(--display)}
+.lv span{font-size:.8rem;line-height:1.35;color:var(--muted)}
+.lv small{font:600 .64rem/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--new);margin-top:4px}
+.lv.obj small{color:var(--accent)}
+.lv:not(:last-child)::after{content:"⇄";position:absolute;right:-8px;top:50%;transform:translate(50%,-50%);font:600 .95rem/1 var(--mono);color:var(--muted);background:var(--bg);padding:2px 0;pointer-events:none}
+.bands{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:10px}
+.band{border-radius:6px;padding:8px 12px;font:600 .74rem/1.35 var(--mono);letter-spacing:.03em}
+.band.f{grid-column:1/6;background:var(--new-soft);color:var(--new)}
+.band.o{grid-column:6/7;background:var(--accent-soft);color:var(--accent)}
+.flows{display:grid;gap:8px;margin-top:14px}
+.flow{display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr);gap:12px;align-items:center;font-size:.88rem;color:var(--muted)}
+.flow b{font:700 .95rem/1.2 var(--display);color:var(--ink)}
+.flow .ln{position:relative;height:30px;display:flex;align-items:center}
+.flow .ln::before{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;background:currentColor;opacity:.7}
+.flow .ln::after{content:"";position:absolute;top:50%;transform:translateY(-50%);border-block:7px solid transparent}
+.flow.in .ln{color:var(--accent)} .flow.in .ln::after{right:0;border-left:10px solid currentColor}
+.flow.out .ln{color:var(--new)} .flow.out .ln::after{left:0;border-right:10px solid currentColor}
+.flow .ln em{position:relative;margin:0 auto;font-style:normal;background:var(--bg);padding:0 10px;font-size:.84rem;color:var(--muted);text-align:center;max-width:90%}
+@media (max-width:820px){
+  .ladder6{grid-template-columns:1fr;gap:16px}
+  .lv:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-8px;transform:translate(-50%,50%) rotate(90deg)}
+  .bands{grid-template-columns:1fr;gap:6px}
+  .band.f,.band.o{grid-column:auto}
+  .flow{grid-template-columns:1fr;gap:2px}
+  .flow .ln{height:auto;min-height:30px;padding-block:4px}
+}
+.detail{margin-top:16px}
+
+/* parts */
+.parts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.parts>div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.parts h3{font:750 1.05rem/1.2 var(--display)}
+.parts p{font-size:.86rem;color:var(--muted)}
+.parts .cl{display:flex;flex-wrap:wrap;gap:4px}
+.parts .cl code{font-size:.74rem;background:var(--accent-soft);color:var(--accent)}
+
+footer{padding-block:44px 64px;color:var(--muted);font-size:.86rem}
+footer p{max-width:80ch}
+footer p+p{margin-top:10px}
+.pk-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.pk-nav a,.pk-nav div{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--ink)}
+.pk-nav a:hover{border-color:var(--accent)}
+.pk-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-nav small{font:600 .68rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pk-nav b{font:700 .98rem/1.25 var(--display)}
+.pk-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+.note{margin-top:14px;font-size:.93rem;color:var(--muted)}
+.note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top" id="top">
+  <div class="kicker">Plainkeep · Page 35 · explainer · 10 Dec 2026 · superseded by Page 38 (its file rules are still current)</div>
+  <h1 style="margin-top:16px">Plainkeep Format 0.16.</h1>
+  <p class="lede">PKF keeps knowledge, documents and work records as Markdown files with YAML properties, in a folder that Obsidian, any Markdown editor, a Git host and an agent can all use. 0.15 was built around plainkeep's own engine. 0.16 is built around one vault that can live at any level of adoption, from a folder to a hosted web app, and move between levels in both directions without losing a byte that matters. The format is now a suite of eight parts, each with its own conformance claim.</p>
+  <div class="tally">
+    <div><b>6</b><span>adoption levels, A0 to A5, all reading the same logical vault</span></div>
+    <div><b>8</b><span>parts in the suite, each its own file and claim</span></div>
+    <div><b>11</b><span>rules on one page: PKF Essentials 0.16</span></div>
+    <div><b>42</b><span>decisions from round eleven, R98 to R139 (Page 34)</span></div>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections">
+  <a href="#levels">One vault, six levels</a><a href="#essentials">Essentials</a><a href="#suite">The suite</a><a href="#files">Files</a><a href="#writing">Writing safely</a><a href="#storage">Storage</a><a href="#types">Types and Query</a><a href="#hosts">Hosts and peers</a><a href="#build">Cut, deferred, build</a><a href="#pages">Pages</a>
+</nav>
+
+<!-- 1 -->
+<section id="levels">
+  <div class="sec-head">
+    <h2>The idea in one picture</h2>
+    <p>The same vault can be a folder on a laptop, a Git repository an organisation shares, a vault an always-on node serves to a phone, or records in a database and files in a bucket behind a web app. Each level is defined by the claims it makes. Pick a level to see what it runs and how a vault gets there and back.</p>
+  </div>
+  <div class="ladder6" id="ladder" role="group" aria-label="Adoption levels">
+    <button class="lv" type="button" data-k="0"><i>A0</i><b>Files</b><span>A folder or Git repository, any editor</span><small>Needs nothing</small></button>
+    <button class="lv" type="button" data-k="1"><i>A1</i><b>Repo tools</b><span>A0 plus a scripted CLI and a CI check</span><small>The PKF kit</small></button>
+    <button class="lv" type="button" data-k="2"><i>A2</i><b>CLI and MCP</b><span>plainkeep Core on a laptop</span><small>Core</small></button>
+    <button class="lv" type="button" data-k="3"><i>A3</i><b>App</b><span>plainkeep's editor application, later</span><small>Core</small></button>
+    <button class="lv" type="button" data-k="4"><i>A4</i><b>Node</b><span>Always on: carrier sync, jobs, modules, backup</span><small>Core and modules</small></button>
+    <button class="lv obj" type="button" data-k="5"><i>A5</i><b>Cloud</b><span>Hosted web app: database and bucket</span><small>The hosted service</small></button>
+  </div>
+  <div class="bands" aria-hidden="true">
+    <div class="band f">Folder form · a directory or a Git working tree</div>
+    <div class="band o">Objects form · bucket and index</div>
+  </div>
+  <div class="flows">
+    <div class="flow in"><b>Import</b><div class="ln"><em>A0–A4 → A5: the cloud stores the same bytes as objects</em></div></div>
+    <div class="flow out"><b>Take-out</b><div class="ln"><em>A5 → A0: a folder, Git repository or archive, verified against the tree hash</em></div></div>
+  </div>
+  <div class="two detail">
+    <dl class="kv card" id="lvOut" aria-live="polite"></dl>
+    <div class="rulebox">
+      <b>The guarantee</b>
+      <p style="margin-top:6px">Every level reads and writes the same logical vault. Moving between any two levels is a lossless transfer in both directions. Nothing a higher level adds is needed to read or edit the vault at A0.</p>
+      <p style="margin-top:10px;font-size:.92rem;color:var(--muted)">Take-out must be available to every organisation at any time, with no support request, and must not depend on the hosted service still running once the export is in hand. Access control does not travel; actors do.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="essentials">
+  <div class="sec-head">
+    <h2>Essentials 0.16: the format on one page</h2>
+    <p>For a vault, everything beyond rule 1 is optional: a folder of Markdown with no headers, no ids and no types is valid. Features mean something only after the vault turns them on, with a preview. For a tool or agent that writes, the box below is not optional. Full text: <span class="mono">spec/pkf-essentials-0.16.md</span>.</p>
+  </div>
+  <ol class="rules">
+    <li><b>A vault is a folder of Markdown notes.</b> Folders are yours. A folder never decides what a note is, and nothing moves because of its type.</li>
+    <li><b>A note's title is its file name.</b> A type may name new notes by a pattern; a bundle's title is its folder name. Library templates start with <code># {{title}}</code>.</li>
+    <li><b>Properties go in an optional YAML header</b> between two lines that are exactly <code>---</code>. Keep unknown keys and a list's style. <code>_</code> keys belong to the editor that wrote them. A header another editor would read differently is reported and left alone.</li>
+    <li><b>Links are wikilinks or Markdown links.</b> A link in a declared link property is a relation, written as a checked path and stored on one side. A vault may say which form writers use; an edited link keeps its form.</li>
+    <li><b><code>type</code> says what a note is, once types are on.</b> Each type is a note in <code>plainkeep/types/&lt;name&gt;.type.md</code> with <code>## Meaning</code> and <code>## Not this</code>.</li>
+    <li><b>Templates are ordinary templates.</b> One per type. A template sets only <code>type</code> (a journal template also <code>kind</code>) and never has an <code>id</code>.</li>
+    <li><b><code>id</code> is for references that must survive renames.</b> <code>pk_</code> plus 20 base32 characters, added only when such a reference is made. Moving the vault never adds one.</li>
+    <li><b><code>status</code> drives lifecycles only when written.</b> An absent status shows as the first one; a type with no statuses shows none. Nothing with an effect runs on a status that is only shown.</li>
+    <li><b>Some records are folders, some are lists.</b> A bundle is a folder like a <code>SKILL.md</code> skill, moved as one. A collection is a hand-ordered <code>items:</code> list.</li>
+    <li><b><code>plainkeep/</code> is shared; <code>.plainkeep/</code> is this device's.</b> In iCloud keep device state outside the vault; in Git outside the working tree, since a <code>.gitignore</code> entry alone is not enough.</li>
+    <li class="nw"><b>Files can live beside the vault.</b> Large originals may sit in a root the manifest declares (<code>root:files/…</code>). Moving the vault carries them; an undeclared path or a URL is not part of it.</li>
+  </ol>
+  <div class="rulebox" style="margin-top:16px">
+    <b>What a tool or agent must never do</b>
+    <ul class="never">
+      <li>Write to a vault it was only asked to open. Opening writes nothing.</li>
+      <li>Rename, move or rewrite a note because of its type, its name or a link; rewrite a list's style, reorder keys, or touch bytes it was not asked to change.</li>
+      <li>Act on a bare <code>[[Name]]</code> that matches more than one note, or on any bare link to a bundle's main file.</li>
+      <li>Write without the three checks: target, bytes, owner. Changed bytes or target: <b>contested</b>, read again. No owner present: a <b>proposal</b> in <code>plainkeep/proposals/</code>, or a pull request in a Git repository.</li>
+      <li>Edit a note whose header is disputed, or mint ids when importing, exporting or moving a vault.</li>
+      <li>Delete a note because it is missing somewhere. Only an explicit delete deletes.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="suite">
+  <div class="sec-head">
+    <h2>The suite: eight parts, claims and a kit</h2>
+    <p>0.15 was one document of about 2,600 lines that mixed the file format, host evidence, a replication protocol, SQLite tables and backups. 0.16 splits it. <span class="mono">pkf-0.16.md</span> is the suite: philosophy, levels, the part map, claims, the diagnostics registry and versions. Each part carries its own version line, equal to the suite's in 0.16, and may advance alone afterwards.</p>
+  </div>
+  <div class="parts">
+    <div><h3>Files</h3><p>The vault and manifest, notes, properties, the three hashes, names, links, assets and external roots, sections, identity, the life of a note, provenance.</p><div class="cl"><code>files-read</code><code>files-write</code></div></div>
+    <div><h3>Types</h3><p>Type notes, datatypes and the value grammar, persisted, effective and projected values, the JSON Schema projection, templates, read-only bundles, collections, the library and its lock.</p><div class="cl"><code>types</code></div></div>
+    <div><h3>Operations</h3><p>Read, preview, submit, status; the edit vocabulary; rebaseable narrow edits; the three checks; seven outcomes; proposals and receipts; level 1 and level 2; the surfaces.</p><div class="cl"><code>checked-write</code> <span class="mono" style="font-size:.74rem;color:var(--muted)">level 1 or 2</span></div></div>
+    <div><h3>Query</h3><p>Level 1: a structured JSON filter, a total order, pagination, one captured clock and time zone; compilation to SQL, Bases and CEL. Level 2 reserved.</p><div class="cl"><code>query-1</code></div></div>
+    <div><h3>Storage</h3><p>The logical vault, <code>pkf-tree/2</code>, the folder and objects encodings, the <code>pkf-store/1</code> schema, the independence test, transfer, history and backups.</p><div class="cl"><code>store-folder</code><code>store-objects</code><code>transfer</code></div></div>
+    <div><h3>Conventions</h3><p>How notes are used: <code>knowledge</code>, <code>action</code>, <code>media</code>; <code>evidence</code> deferred.</p><div class="cl"><code>knowledge</code><code>action</code><code>media</code></div></div>
+    <div><h3>Hosts</h3><p>Measured profiles of the programs people use: Obsidian, Git, any Markdown editor, Tolaria, mdbase tools; how a profile is added.</p><div class="cl"><code>obsidian</code><code>git</code><code>markdown</code><code>tolaria</code><code>mdbase</code></div></div>
+    <div><h3>Capabilities</h3><p><code>replication</code> (carrier mode supported, managed mode experimental); <code>records</code> and writable bundles reserved.</p><div class="cl"><code>replication</code></div></div>
+  </div>
+
+  <h3 class="sub">A claim document</h3>
+  <div class="two">
+    <div class="tree"><header><span>claim.yaml</span><em>published with each release</em></header><pre>pkf_claim: 1
+implementation: { name: pkf-ref, version: 0.16.0 }
+suite: "0.16"
+claims:
+  - { claim: files-read, part: "files 0.16" }
+  - { claim: files-write, part: "files 0.16" }
+  - { claim: checked-write, part: "operations 0.16", level: 1 }
+  - { claim: store-folder, part: "storage 0.16" }
+  - { claim: git, part: "hosts 0.16", limits: ["no LFS"] }
+evidence:
+  vectors: "pkf-vectors 0.16.0"
+  runner: "pkf-run 0.16.0"
+  run: { date: 2026-12-10, passed: 1834, failed: 0, skipped: 12 }</pre></div>
+    <div class="grid" style="gap:10px">
+      <div class="card"><h3>What a claim says</h3><p>The suite version, each claimed part or profile with its level and limits, and the evidence: vector pack, runner and run. A claim without runner evidence is a statement of intent and must say so. The example is the suite's; no run has happened yet.</p></div>
+      <div class="card"><h3>One diagnostics registry</h3><p>Every diagnostic has a stable kebab-case code, one owning part, a severity (<code>error</code>, <code>warning</code>, <code>info</code>) and an effect (<code>hold</code>, <code>refuse</code>, <code>report</code>). The kit's <code>diagnostics.yaml</code> is the generated union. A code is never reused with another meaning.</p></div>
+    </div>
+  </div>
+
+  <h3 class="sub">The PKF kit</h3>
+  <p class="note" style="margin:0 0 12px">Everything an independent implementer, an A1 repository or an agent needs, and nothing else. It is designed to live in its own public repository, versioned with the suite. Vectors are normative: where the text and a vector disagree, the suite has a defect.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Item</th><th>What it is</th></tr></thead>
+    <tbody>
+      <tr><td><code>spec/</code></td><td class="w">The suite and its parts</td></tr>
+      <tr><td><code>vectors/&lt;part&gt;/</code></td><td class="w">Input bytes, expected values, hashes, link results, diagnostics and written bytes, per part. The vectors in <span class="mono">proto/review*</span> move here in M0</td></tr>
+      <tr><td><code>runner/</code></td><td class="w">A black-box runner that drives an implementation through a small JSON protocol and writes the evidence block of a claim</td></tr>
+      <tr><td><code>claim.schema.json</code></td><td class="w">The claim schema, with <code>diagnostics.yaml</code>, the registry</td></tr>
+      <tr><td><code>pkf</code></td><td class="w">The reference script for A1: one file, Python standard library only. Operations level 1 (<code>read</code>, <code>create</code>, <code>set</code>/<code>add</code>/<code>remove</code>/<code>append</code>, <code>mv</code>, <code>rm</code>, <code>status</code>, <code>proposals</code>, <code>proposal check --git</code>), plus <code>lint</code>. Reads and writes the folder form and a local objects store</td></tr>
+      <tr><td><code>templates/</code></td><td class="w"><code>AGENTS.md</code>, the PKF skill, <code>.gitattributes</code>, a CI workflow that runs <code>pkf lint</code></td></tr>
+      <tr><td><code>starter/</code></td><td class="w">A starter vault: a manifest, starter types, templates and a few linked notes, in both link styles</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 4 -->
+<section id="files">
+  <div class="sec-head">
+    <h2>What changed in the files</h2>
+    <p>The file model of 0.11 holds. 0.16 makes the edges exact: where a header ends, which hash proves what, the bytes of a new note, and what a move may never add. The manifest gains <code>format: pkf</code> with a <code>suite</code>, and two new keys.</p>
+  </div>
+  <div class="two">
+    <div class="tree"><header><span>plainkeep/vault.md</span><em>the manifest, flat values only</em></header><pre>---
+type: vault
+id: pk_vf2c4kaa7dqe5bjc2d4m
+format: pkf
+suite: "0.16"
+features:
+  - types
+  - knowledge
+  - action
+templates: templates
+<span class="hl">links: wikilink</span>            <span class="c">or markdown, for GitHub</span>
+<span class="hl">roots:</span>
+<span class="hl">  - "files: ~/files"</span>        <span class="c">a declared external root</span>
+ignore:
+  - "Archive/Old export/**"
+owner: human:tamas
+timezone: Europe/Budapest
+language: en
+---
+What this vault is for, in a few sentences.</pre></div>
+    <div class="grid" style="gap:10px">
+      <div class="card"><h3>Opening still writes nothing</h3><p>A manifest is created only with consent, when the person activates identity or a feature. A manifest written for 0.15 (<code>format: "0.15"</code>) is still recognised. Raising <code>suite</code> to <code>"0.16"</code> is an activation: its preview lists every header that now reads differently.</p></div>
+      <div class="card"><h3>Host profiles are not features</h3><p>A 0.15 entry <code>obsidian@0.15</code> is read as naming the Obsidian host profile and reported once as <code>feature-unsupported</code>. A profile describes a program, not the vault.</p></div>
+    </div>
+  </div>
+
+  <h3 class="sub">Exact fences, and <code>fence-disputed</code></h3>
+  <p class="note" style="margin:0 0 12px">A header opens with a first line that is exactly <code>---</code> (after an optional byte-order mark) and closes at the first later line that is exactly <code>---</code>, ended by LF, CR LF or the end of the file. <code>...</code> no longer closes. Where a pinned liberal reading, the union of Obsidian's Properties, PKF 0.15's rule and Jekyll's <code>...</code>, would place the end differently, the file is <code>fence-disputed</code>: read by PKF's rule, held for structured edits, hashed by its raw bytes, and reported. A PKF writer never produces one. Pick a case from the fence matrix.</p>
+  <div class="views" id="fenceBar" role="group" aria-label="Fence cases"></div>
+  <div class="two">
+    <dl class="kv card" id="fenceOut" aria-live="polite"></dl>
+    <div class="card" style="border-left:4px solid var(--old)">
+      <h3>Astra's two-reader finding</h3>
+      <p>Codex <span class="mono">gpt-6.2-astra</span> ran both 0.15 reference readers on <code>---\nx: y\n...\nbody\n</code>. <span class="mono">props12.py</span> found no header (content hash <span class="mono">efaaa595…</span>); the clean-room reader found <code>{x: y}</code> (<span class="mono">8d89a544…</span>). The Obsidian fixture behind 0.15's <code>...</code> rule also had a real <code>---</code> after the dots, so <code>...</code> alone was never shown to end a header.</p>
+      <p>0.16 adopts the exact rule mdbase 0.3.0 also uses and gives the case one answer: no header, <code>fence-disputed</code>, content hash equal to the raw hash <span class="mono">1321427299d8…0bad</span>. Both readers must reach it before M0 exits. The host column is <span class="st gate">staged</span> until the matrix runs in Obsidian.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">Three hashes, each with one job</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Hash</th><th>Over</th><th>Job</th></tr></thead>
+    <tbody>
+      <tr><td>Raw hash</td><td class="w">One file's exact bytes: BOM, fences, line endings, comments, key order</td><td class="w">The only hash that may authorize a write. Storage's objects, the inventory, transfers and take-out</td></tr>
+      <tr><td>Content hash</td><td class="w">One note's meaning, under a named codec, <code>pkf-content/2</code></td><td class="w">Change detection, citations, indexes. Equal to 0.15's semantic hash for every file 0.16 reads the same way. Disputed, unreadable and non-UTF-8 files fall back to the raw hash</td></tr>
+      <tr><td>Tree hash</td><td class="w">A set of entries, <code>pkf-tree/2</code>: a bundle or a whole vault</td><td class="w">A bundle's state and the round-trip invariant: a vault moved to another encoding and back gives the same tree hash</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub">The bytes of a new note, and of a narrow edit</h3>
+  <div class="two">
+    <div class="tree"><header><span>Meetings/2026-12-10 Weekly sync.md</span><em>canonical serialisation</em></header><pre>---
+type: meeting               <span class="c">1. template's key order</span>
+status: scheduled           <span class="c">   first applicable status</span>
+start: 2026-12-10T09:00     <span class="c">   plain: needs no quotes</span>
+people:                     <span class="c">2. block list when non-empty</span>
+  - "[[/People/Anna]]"      <span class="c">   quoted: begins with [</span>
+projects: []                <span class="c">   [] when empty</span>
+---
+
+# Weekly sync
+
+## Notes
+
+## Actions
+<span class="c">LF endings, exactly one final newline, exact fences</span></pre></div>
+    <div class="grid" style="gap:10px">
+      <div class="card"><h3>One set of bytes from every writer</h3><p>Key order from the template, then the type's property order, then insertion order; block lists, <code>[]</code> for empty; the quoting rules of App. H5; LF; one final newline; exact fences. The written bytes must read back to the same properties and body, or nothing is written. A note created in the web app has exactly the bytes it will have in a folder. Part of <code>files-write</code>.</p></div>
+      <div class="card"><h3>A narrow write keeps the list's style</h3><p>Changing a key keeps the style it was written in, flow or block. New keys use block; empty lists are <code>[]</code>. A list falls back to block only when an item cannot be written in flow (a null item), and the preview says so with <code>list-style-changed</code>. Untouched entries and the body stay byte-identical. The style rule is <span class="st gate">staged</span>; the writer it extends was read back by Obsidian over 2,430 edits with every untouched byte kept.</p></div>
+    </div>
+  </div>
+  <div class="diff" style="margin-top:12px">
+    <div class="was"><h3>Illustration · before: add <code>garden</code> to tags</h3><pre>tags: [home, renovation]   # rooms
+budget: 12500</pre></div>
+    <div class="now"><h3>After a 0.16 narrow write</h3><pre>tags: [home, renovation, garden]
+budget: 12500</pre><p>Flow stays flow. A comment inside the replaced entry is lost with it, and the preview shows the lines removed. (Obsidian's Properties editor rewrites flow lists to block: that is a host write, not a PKF rule.)</p></div>
+  </div>
+
+  <h3 class="sub">Identity, link form and external roots</h3>
+  <div class="grid three">
+    <div class="card"><h3>Ids are never minted by moves</h3><p>A path names a note for one operation; an optional in-file <code>id</code> is minted only by the explicit, verified step that needs a durable reference. No storage encoding, transfer, import, export, take-out, carrier, rebuild or mirror writes one. An id-less note is first-class at every level; in the database its row has a null id. A saved id is the pair (vault id, note id). A move without an id is only a suggestion for review.</p></div>
+    <div class="card"><h3><code>links: wikilink | markdown</code></h3><p>The manifest names the form writers use for a new body link: <code>wikilink</code> by default, as Obsidian does, or <code>markdown</code> for a repository read on GitHub, which shows wikilinks as text. Both forms stay valid. An edited link keeps the form it has. Relations in properties stay quoted wikilinks. Markdown paths are real relative paths with an exact encoding (<code>%20</code> for a space).</p></div>
+    <div class="card"><h3>Declared external roots</h3><p><code>roots: ["files: ~/files"]</code> gives a folder outside the vault a portable name; the location after <code>: </code> is only a hint, and each device binds the name itself. A note refers to <code>root:files/Clients/Acme/in/contract.pdf</code>. A whole-vault transfer captures the referenced files and remaps the root on restore, never rewriting notes. An undeclared path, a URL or a cloud placeholder is <code>external-unavailable</code>.</p></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="writing">
+  <div class="sec-head">
+    <h2>Writing safely: Operations</h2>
+    <p>Until 0.15 the safe write lived inside plainkeep's engine, so no other app could write a PKF vault safely. Operations is now a language-neutral part: a twenty-line script, an editor plugin, a web service or Core can implement it, and one request means the same thing on each. The life of a request: read, preview (a dry run with the exact bytes), submit, then an outcome and a receipt. The vocabulary (<code>create</code>, <code>update</code>, <code>rename</code>, <code>delete</code>, <code>batch</code>) is shared with mdbase.</p>
+  </div>
+  <div class="stack">
+    <div class="layer f"><b>Target</b><span class="what">The file is the one the edit means: the unique id in its header, or a path this operation allows. An ambiguous link is refused; a different file at the path is contested.</span><span class="eg">target([[Ideas]]) → refused, ambiguous</span></div>
+    <div class="layer e"><b>Bytes</b><span class="what">The raw hash of the exact bytes the edit was computed from, plus the file instance where the host can tell. A rebaseable edit moves this check to fresh bytes in the same commit.</span><span class="eg">pre 4be1…c07a → disk 4be1…c07a ✓</span></div>
+    <div class="layer p"><b>Owner</b><span class="what">The writer is the one allowed to commit now. While Obsidian has the vault open, that is its plugin. If the owner cannot be established, the edit is proposed, held or refused, as the request says.</span><span class="eg">on_unowned: "propose"</span></div>
+  </div>
+
+  <h3 class="sub">Rebaseable narrow edits</h3>
+  <div class="two">
+    <div class="grid" style="gap:10px">
+      <div class="card"><h3>The Obsidian autosave problem</h3><p>A whole-file precondition fails whenever anything else in the file changed. An agent's <code>status: done</code> would be refused because Obsidian autosaved the person's typing in the body a second earlier.</p></div>
+      <div class="card"><h3>The fix</h3><p>A key patch, an unset, a list add or remove, a body or section append, and a section replace carry their own precondition: the prior value of what they change. At commit the writer re-reads, checks that precondition, recomputes the edit on the fresh bytes and applies the byte check to those bytes in the same step, up to three attempts. If the status was already changed to something else, the edit is <code>contested</code>. Body replacement, <code>delete</code>, <code>rename</code>, <code>create</code> and <code>assign_id</code> keep the whole-file precondition. A request bound to an approved preview is never rebased. The live-typing fixture is <span class="st gate">staged</span>.</p></div>
+    </div>
+    <div class="tree"><header><span>step result</span><em>the edit landed on bytes the agent never read</em></header><pre>{"id": "s1", "outcome": "applied",
+ <span class="hl">"rebased": true</span>,
+ "pre":   {"raw_hash": "sha256:4be1…c07a"},  <span class="c">what the agent read</span>
+ "fresh": {"raw_hash": "sha256:77c3…02bd"},  <span class="c">after Obsidian's save</span>
+ "post":  {"raw_hash": "sha256:e019…6a4c"}}  <span class="c">what was written</span></pre></div>
+  </div>
+
+  <h3 class="sub">Seven outcomes</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Outcome</th><th>Meaning</th><th>What the caller does</th></tr></thead>
+    <tbody>
+      <tr><td><code>applied</code></td><td class="w">Every step committed and verified by re-reading, or was already present</td><td class="w">Use the new raw hashes as the next bases</td></tr>
+      <tr><td><code>proposed</code></td><td class="w">Nothing written to the targets; stored as a proposal file</td><td class="w">Do not resubmit; follow it with <code>status</code></td></tr>
+      <tr><td><code>held</code></td><td class="w">Waiting for a condition to clear: unavailable bytes, a disputed header, an identity hold</td><td class="w">Wait, then <code>status</code></td></tr>
+      <tr><td><code>contested</code></td><td class="w">Evidence that something else changed the bytes or the target</td><td class="w">Read again, recompute, submit a new request</td></tr>
+      <tr><td><code>refused</code></td><td class="w">Cannot be done as asked: a safety fault, no authority, a blocking validation fault</td><td class="w">Fix the request</td></tr>
+      <tr><td><code>partial</code></td><td class="w">Some steps applied, others not; each step keeps its own outcome</td><td class="w">Inspect the steps</td></tr>
+      <tr><td><code>unknown</code></td><td class="w">Whether an effect happened cannot be established</td><td class="w">Never retry blindly; re-read first</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Every request returns one envelope, <code>{valid, outcome, result, diagnostics}</code>, as in mdbase. A failed byte check is never turned into a proposal: a proposal from stale bytes would be stale on arrival.</p>
+
+  <h3 class="sub">Proposals as files, and as pull requests</h3>
+  <div class="two">
+    <div class="tree"><header><span>plainkeep/proposals/pkp-7tq2…v4e.md</span><em>abridged</em></header><pre>---
+type: proposal
+uid: pkp-7tq2mzk4hxw3bd5nc6ra2yjv4e
+state: pending
+summary: Mark the roof project done and log the sign-off
+actor: agent:claude-fable-5.2
+targets:
+  - Projects/Roof.md
+---
+# Proposal: Mark the roof project done …
+
+## Step s1 · [Roof](../../Projects/Roof.md)
+```diff
+<span class="bad">-status: active</span>
+<span class="hl">+status: done</span>
+```
+
+## Record
+```json pkf-proposal      <span class="c">the only authoritative part</span>
+{ "pkf_proposal": 1, "batch": { … }, … }
+```</pre></div>
+    <div class="grid" style="gap:10px">
+      <div class="card"><h3>A note that travels with the vault</h3><p>A proposal is a batch whose outcome waits for a person. It is a Markdown note under <code>plainkeep/proposals/</code>, so a carrier, a Git remote, a transfer and a take-out all carry it, and a person reads it in Obsidian or on GitHub with no plainkeep software. The header and rendering are regenerated; only the <code>json pkf-proposal</code> record and the applier's <code>json pkf-outcome</code> blocks count. No MCP tool accepts or rejects a proposal.</p></div>
+      <div class="card"><h3>In a Git repository</h3><ul>
+        <li>Branch <code>pkf/proposal/&lt;uid&gt;</code> and a pull request, with the record file on the branch.</li>
+        <li>Required status check: <code>pkf proposal check --git</code>, the fresh check against the target branch's head.</li>
+        <li>The merge, by someone with write permission, is the acceptance; the merge commit is the receipt.</li>
+        <li>Closing without merging is the rejection. GitHub, GitLab or Forgejo enforce who may merge.</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <h3 class="sub">Level 1: what a repository script needs</h3>
+  <div class="two">
+    <div class="card"><h3>One file, one writer, standard library only</h3><p>Read the bytes and their raw hash, compute the edit, write a temporary file beside the target and flush it, re-check the raw hash, rename it into place, verify by reading back. Creates never replace an existing file. Deletes move the file into <code>.trash/</code>. No journal, no daemon, no database. Level 2 (Core) adds plans, durable receipts, idempotency and fencing terms.</p></div>
+    <div class="card"><h3>The owner rule at level 1</h3><ul>
+      <li><b>registered</b>: Core reports a live owner on this machine. Do not write; forward or refuse.</li>
+      <li><b>person</b>: the person ran it and confirmed, or passed <code>--as-owner</code>. Write.</li>
+      <li><b>exclusive</b>: <code>PKF_EXCLUSIVE=1</code> in a CI checkout, or a clone an agent created and no editor has open. Write.</li>
+      <li><b>unknown</b>: anything else, an open Obsidian vault included. Refuse, or write a proposal file.</li>
+    </ul><p>An agent must never pass <code>--as-owner</code>. Whether a lock file is enough evidence is an open question for M0.</p></div>
+  </div>
+
+  <h3 class="sub">One operation, every surface</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Operation</th><th>CLI (Core)</th><th>MCP</th><th>Kit's <code>pkf</code> (A1)</th><th>Git</th></tr></thead>
+    <tbody>
+      <tr><td>read</td><td><code>plainkeep read &lt;path|id&gt;</code></td><td><code>pkf_read</code></td><td><code>pkf read &lt;path&gt;</code></td><td><code>git show &lt;rev&gt;:&lt;path&gt;</code></td></tr>
+      <tr><td>create</td><td><code>plainkeep create --type --title</code></td><td><code>pkf_create</code></td><td><code>pkf create --type --title</code></td><td>A new file in a commit</td></tr>
+      <tr><td>update</td><td><code>plainkeep update --set --prior</code></td><td><code>pkf_update</code></td><td><code>pkf set</code>, <code>add</code>, <code>remove</code>, <code>append</code></td><td>A changed file in a commit</td></tr>
+      <tr><td>rename</td><td><code>plainkeep rename</code></td><td><code>pkf_rename</code></td><td><code>pkf mv</code></td><td><code>git mv</code> and link rewrites</td></tr>
+      <tr><td>delete</td><td><code>plainkeep delete</code></td><td><code>pkf_delete</code></td><td><code>pkf rm</code></td><td><code>git rm</code></td></tr>
+      <tr><td>status</td><td><code>plainkeep status</code></td><td><code>pkf_status</code></td><td><code>pkf status</code></td><td>The pull request's state</td></tr>
+      <tr><td>accept</td><td><code>plainkeep proposals accept</code>, a person</td><td class="w">none</td><td><code>pkf proposal apply --as-owner</code></td><td>Merge</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">HTTP mirrors the same requests under <code>/pkf/v1/vaults/{vault}</code>. Exit codes let a shell script branch without parsing: <code>0</code> applied, <code>10</code> proposed, <code>11</code> held, <code>12</code> partial, <code>20</code> contested, <code>30</code> refused, <code>40</code> unknown.</p>
+</section>
+
+<!-- 6 -->
+<section id="storage">
+  <div class="sec-head">
+    <h2>Storage: one logical vault, two encodings</h2>
+    <p>0.15's table encoding could not be the database side of a round trip: every row needed an id, so a folder moved in would mint ids and lose comments, quoting, key order and line endings. 0.16 retires it. <b>The bytes are the vault.</b> A logical vault is an inventory of entries, each a path, a kind (<code>d</code>, <code>f</code>, or <code>x</code> for executable), a size and a raw hash. Nothing else: no timestamps, inodes or owners.</p>
+  </div>
+  <div class="two">
+    <div class="grid" style="gap:10px">
+      <div class="card" style="border-top:3px solid var(--new)"><h3>The folder form</h3><p>A directory or a Git working tree, read without following links, names exactly as stored: no NFC rewrite, no case folding. This is A0 to A4.</p></div>
+      <div class="card" style="border-top:3px solid var(--accent)"><h3>The objects form: the bucket is the vault, the database is an index</h3><p>Content-addressed raw bytes in a bucket, <code>pkf-tree/2</code> manifests, and a head advanced by compare-and-swap; a term fences stale writers. The published database schema <code>pkf-store/1</code> runs unchanged on SQLite and PostgreSQL and holds the inventory, decoded headers, links and a nullable id. Dropping it and rebuilding from the bucket must give the same rows. A note written here uses the canonical serialisation and narrow writes: the database never invents a representation. This is A5.</p></div>
+    </div>
+    <div class="tree"><header><span>store root</span><em>a bucket, a prefix, or a local directory</em></header><pre>pkf-store.json           <span class="c">descriptor: ids, head authority,</span>
+                         <span class="c">database location, never a credential</span>
+objects/sha256/&lt;hex&gt;     <span class="c">one file's raw bytes, nothing else</span>
+manifests/sha256/&lt;hex&gt;   <span class="c">pkf-tree/2 manifests</span>
+head/&lt;seq&gt;               <span class="c">head records, 20 digits</span>
+pins/&lt;pin-id&gt;.json       <span class="c">kept from garbage collection</span>
+
+<span class="c">Keys are fixed: no sharding, no suffixes, so any</span>
+<span class="c">program finds an object from a manifest line.</span></pre></div>
+  </div>
+
+  <h3 class="sub"><code>pkf-tree/2</code>: the round-trip invariant</h3>
+  <div class="two">
+    <div class="tree"><header><span>manifest of a six-entry vault</span><em>byte order, one LF per line</em></header><pre>pkf-tree/2
+f 7:Home.md 7 7d48eefb…
+d 8:Projects
+f 15:Projects-old.md 10 63846004…   <span class="c">- (0x2D) sorts before /</span>
+f 16:Projects/Roof.md 51 c49291c6…
+d 14:Projects/empty                 <span class="c">empty folders are entries</span>
+f 17:Résumé ideas.md 7 ba8603cd…    <span class="c">17 bytes in NFC</span>
+d 7:scripts
+<span class="hl">x</span> 14:scripts/run.sh 18 29900186…   <span class="c">the execute bit</span>
+
+<span class="c">tree hash</span> <span class="hl">7eb4bee5…d844</span></pre></div>
+    <div class="grid" style="gap:10px">
+      <div class="card"><h3>Exact, and honest about modes</h3><p>Folder to objects to folder, and objects to folder to objects, must reproduce the tree hash. A path's byte length precedes it, so nothing needs escaping. On a volume that cannot record the execute bit (exFAT, FAT32, some shares), the kind comes from evidence: the pinned manifest, the Git index, or the person's assertion. A tree hash is <code>recorded</code>, <code>evidenced</code> or <code>unverifiable</code>; no copy invents <code>f</code>.</p></div>
+      <div class="card"><h3>The independence test</h3><p>From interoperable.md: a format counts only when it is the tool's working data, where the user chooses, and other programs can read and write it. With plainkeep stopped, programs with no plainkeep code edit the folder form, and read the objects form and publish a new head from the published layout with a shell and a SHA-256 tool. On restart plainkeep picks up the edit and its index equals a rebuild. A5 must offer a bucket and database the customer owns, and complete take-out.</p></div>
+    </div>
+  </div>
+
+  <h3 class="sub">A transfer, in either direction</h3>
+  <ol class="steps">
+    <li><b>Preflight.</b> Read the inventory, probe the destination, list every refusal before a byte moves. The person confirms the preview.</li>
+    <li><b>Pin the source.</b> Record every raw hash; capture each file and verify it against the pin, not timestamps.</li>
+    <li><b>Verify every object.</b> Missing or corrupt objects refuse.</li>
+    <li><b>Stage fresh.</b> A new folder, an empty store root or an archive. Nothing staged is live.</li>
+    <li><b>Verify the inventory.</b> Read the destination back independently; its manifest must equal the pinned one byte for byte.</li>
+    <li><b>Switch authority</b> (a move only), freezing the source with a higher term.</li>
+    <li><b>Keep the source</b> until the person accepts the destination.</li>
+    <li><b>Record the receipt</b>, outside the vault's inventory.</li>
+  </ol>
+  <div class="cols3" style="margin-top:14px">
+    <div class="ok"><h3>Must survive</h3><ul>
+      <li>Every file's exact bytes, notes, assets, canvases and unknown files</li>
+      <li>Path spelling as stored, NFD and case included</li>
+      <li>Empty directories and the execute bit</li>
+      <li>BOMs, CRLF, fences, comments, key order, quoting, list style</li>
+      <li>Ids and hashes, which follow from bytes; id-less notes stay id-less</li>
+      <li>Everything under <code>plainkeep/</code>, proposals included</li>
+      <li>Declared roots' files, in a complete transfer; selected host state</li>
+    </ul></div>
+    <div class="may"><h3>May differ</h3><ul>
+      <li>Timestamps, inodes, hard-link sharing</li>
+      <li>Extended attributes, owners, other mode bits</li>
+      <li>Compression, encryption at rest, bucket versioning, database layout</li>
+      <li><code>.plainkeep/</code> device state, journals, credentials</li>
+      <li>Host state not selected, such as <code>.obsidian/</code></li>
+      <li>Index rows under a different codec version</li>
+    </ul></div>
+    <div class="no"><h3>Refused, never approximated</h3><ul>
+      <li>Symbolic links, special files, mount points</li>
+      <li>Names that are not representable, or that the destination would rewrite</li>
+      <li>Unhydrated placeholders and unreadable files</li>
+      <li>Case or normalisation collisions on an insensitive destination</li>
+      <li>Missing or corrupt objects; Git LFS pointers without content</li>
+      <li><code>external-unavailable</code> references; unverifiable modes; a destination that is not fresh</li>
+    </ul></div>
+  </div>
+  <p class="note">History is not content. A manifest is one point in time, and old manifests are free snapshots. Git history travels as a repository, beside the transfer. Pending proposals travel as files. Device-local unfinished work is the engine's to back up.</p>
+</section>
+
+<!-- 7 -->
+<section id="types">
+  <div class="sec-head">
+    <h2>Types and Query</h2>
+    <p>Type notes stay flat, so Obsidian's Properties can edit them. 0.16 adds what other programs need from them: a normative JSON Schema projection, a lock for library upgrades, and one selection language that gives the same rows everywhere.</p>
+  </div>
+  <div class="two">
+    <div class="tree"><header><span>plainkeep/types/meeting.type.md</span><em>the authored form</em></header><pre>---
+type: type
+name: meeting
+folder: Meetings
+template: "[[/templates/Meeting template]]"
+name_format: "{date} {title}"
+ids: on-reference
+statuses:
+  - scheduled
+  - held
+  - cancelled
+required:
+  - start
+properties:
+  - "start: datetime"
+  - "people: links(person)"
+  - "projects: links(project)"
+library: meeting@2
+---
+## Meaning
+A scheduled conversation.</pre></div>
+    <div class="tree"><header><span>its projection</span><em>JSON Schema 2020-12, abridged</em></header><pre>{
+  "title": "meeting",
+  "description": "A scheduled conversation.",
+  "required": ["type", "start"],
+  "additionalProperties": true,
+  "properties": {
+    "type":   {"const": "meeting"},
+    "status": {"enum": ["scheduled", "held",
+               "cancelled", null]},
+    "start":  {"type": "string", "minLength": 1,
+               <span class="hl">"x-pkf-datatype": "datetime"</span>, …},
+    "people": {"type": ["array", "null"],
+               "x-pkf-link": ["person"], …}
+  },
+  "x-pkf-order": ["start", "people", "projects"]
+}</pre></div>
+  </div>
+  <div class="grid three" style="margin-top:14px">
+    <div class="card"><h3>A projection, not the authority</h3><p>Two implementations compute the same canonical bytes. The projection feeds the mdbase mirror, MCP tool schemas and web-app forms. Where a JSON Schema validator and typed validation disagree (exact decimals, calendar dates, link targets, <code>unique</code>), typed validation wins. A type note never carries a <code>schema:</code> key, and no schema is turned back into a type note.</p></div>
+    <div class="card"><h3>Persisted, effective, projected</h3><p>Persisted values are what the header holds, and the only view written or acted on. Effective values add the displayed default status and computed inverses, for people. Projected values are the JSON form for consumers. A displayed default never activates behaviour.</p></div>
+    <div class="card"><h3>The library lock</h3><p>An installed type note and template are the vault's own (seed semantics; mdbase's managed packs are not adopted). <code>plainkeep/types/library.lock</code> records, per item, the raw hash installed and the hash the library shipped, with the shipped bytes kept beside it. An upgrade is a three-way diff the person decides, with no network needed.</p></div>
+  </div>
+  <p class="note"><b>Bundles are read-only in 0.16.</b> A <code>SKILL.md</code> folder is recognised, read, hashed and targeted, but a move, rename, delete or edit of it is a proposal with reason <code>bundle-read-only</code>, carried out by the person. Writable bundles are a capability for later. The value grammar for <code>enum</code> and <code>set</code> is pinned to Unicode letters, digits, <code>-</code>, <code>_</code>, <code>.</code> and space (vector: <code>set(café, work)</code>).</p>
+
+  <h3 class="sub">Query level 1</h3>
+  <div class="two">
+    <div class="tree"><header><span>a level-1 query</span><em>JSON, no expression language</em></header><pre>{
+  "pkf_query": 1,
+  "where": {"and": [
+    {"field": "type", "eq": "task"},
+    {"field": "status", "in": ["inbox", "active", "waiting"]},
+    {"field": "due", "lte": {"today": 7}}
+  ]},
+  "order_by": [
+    {"field": "due", "direction": "asc"},
+    {"file": "title", "direction": "asc"}
+  ],
+  "select": ["status", "due"],
+  "page": {"size": 20},
+  "timezone": "Europe/Budapest"
+}</pre></div>
+    <div class="grid" style="gap:10px">
+      <div class="card"><h3>The same answer on every surface</h3><ul>
+        <li>One snapshot per query, and one captured instant for <code>today</code> and <code>now</code>.</li>
+        <li>The query's IANA zone, else the vault's, else UTC; never the machine's.</li>
+        <li>Every operator except <code>exists</code> and <code>empty</code> is false on a missing or null value.</li>
+        <li>A total order across value kinds, by code point, ending with the path, so pages never shift.</li>
+        <li>Links match by <code>target</code>, so an ambiguous link matches nothing.</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="tbl" style="margin-top:12px"><table>
+    <thead><tr><th>Compiles to</th><th>Used by</th><th>Fidelity</th></tr></thead>
+    <tbody>
+      <tr><td>SQL</td><td class="w">The A5 service and any database evaluator, over <code>pkf-store/1</code> plus derived <code>pkf-query/1</code> tables; numbers by an exact text key</td><td class="w"><span class="st go">exact</span> on SQLite and PostgreSQL</td></tr>
+      <tr><td>Obsidian Bases</td><td class="w">A generated Base per type, with consent. PKF never reads a Base back</td><td class="w"><span class="st gate">approximate</span> no compiled Base is exact (device zone, JavaScript numbers, Obsidian's link resolution); every row staged</td></tr>
+      <tr><td>CEL</td><td class="w">The mdbase mirror, and level 2 later</td><td class="w"><span class="st acc">mostly exact</span> link and tag predicates approximate</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Level 2 (CEL filters, projections, grouping, body text, saved views as records) is reserved until a named consumer and an oracle corpus exist. Until then saved views belong to each host, and no PKF implementation needs a Bases or CEL evaluator.</p>
+</section>
+
+<!-- 8 -->
+<section id="hosts">
+  <div class="sec-head">
+    <h2>Hosts and peers</h2>
+    <p>A host is a program people use on the vault without being a PKF implementation. Each host gets the same profile: bytes, header, title, links, properties, types, views, assets, agent writes, history, settings, divergences and the claim. Every row is <b>measured</b>, <b>documented</b> or <b>staged</b>, and a write that depends on an unmeasured row is a proposal (<code>host-unmeasured</code>). Where a host differs, PKF keeps its rule and records the divergence.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Profile</th><th>Covers</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td><code>obsidian</code></td><td class="w">The plugin is a bridge and the write owner while Obsidian is open; never <code>processFrontMatter</code> or an unguarded <code>Vault.process</code>. Liberal header closers are recorded, not adopted</td><td class="w"><span class="st go">measured</span> desktop macOS 1.14.4 and 1.15.1; the fence matrix, list-style fixtures and phone bridge staged</td></tr>
+      <tr><td><code>git</code> <span class="st acc">new</span></td><td class="w">An organisation's wiki and procedures in a repository: <code>.gitattributes</code> <code>* -text</code> so Git never rewrites line endings, case collisions on insensitive clones, LFS pointers as unavailable files, commits as provenance, pull requests as proposals, a CI check, <code>links: markdown</code>, <code>AGENTS.md</code> at the root</td><td class="w"><span class="st gate">staged</span> except name and branch rules, measured on APFS; GitHub's web editor unmeasured</td></tr>
+      <tr><td><code>markdown</code> <span class="st acc">new</span></td><td class="w">Any editor with no plugin: VS Code, iA Writer, Typora, vim, GitHub's web editor. Every Files rule holds; there is no write owner, so level 1 refuses unless the person runs it</td><td class="w">Typora, Cursor and vim run; the others not run</td></tr>
+      <tr><td><code>tolaria</code></td><td class="w">Same file model, title from the first heading; a type-note mirror under <code>plainkeep/mirrors/tolaria/</code>, off until measured</td><td class="w"><span class="st later">documented</span> not run</td></tr>
+      <tr><td><code>mdbase</code> <span class="st acc">new</span></td><td class="w">A generated mirror: <code>mdbase.yaml</code> at the root (with consent, the one root file outside <code>plainkeep/</code>) and type files under <code>plainkeep/mirrors/mdbase/</code>. Regenerated only while its bytes match; an edit made there becomes a type-change proposal, never discarded. Built after M2</td><td class="w"><span class="st gate">staged</span> no mdbase tool run yet</td></tr>
+    </tbody>
+  </table></div>
+  <div class="two" style="margin-top:14px">
+    <div class="tree"><header><span>an organisation's repository</span><em>A0 or A1, from the Git profile</em></header><pre>AGENTS.md                 <span class="c">agents: read Essentials, propose by PR</span>
+README.md                 <span class="c">the home hub, shown first by GitHub</span>
+.gitattributes            <span class="c">* -text, from the kit</span>
+.gitignore                <span class="c">.trash/, .obsidian/workspace*.json</span>
+.github/workflows/pkf.yml <span class="c">the CI check</span>
+pkf                       <span class="c">the kit's reference script</span>
+plainkeep/vault.md        <span class="hl">links: markdown</span>
+plainkeep/types/
+templates/
+Engineering/ People/ Policies/ Runbooks/</pre></div>
+    <div class="card"><h3>How PKF adopts from peers</h3><p>The suite's rule: adopt another project's choice when it is better or equal and costs none of PKF's guarantees; otherwise keep PKF's rule and record the divergence in a host profile. Revisit the mdbase choice, making PKF type notes valid mdbase type files, if two independent mdbase-writing tools join the owner's setup.</p></div>
+  </div>
+  <h3 class="sub">What PKF took, and what it did not</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Peer</th><th>What PKF took</th><th>What it did not take, and why</th></tr></thead>
+    <tbody>
+      <tr><td>interoperable.md</td><td class="w">The test for counting a format: working data, a location the user chooses, a published schema for a database</td><td class="w">—</td></tr>
+      <tr><td>mdbase 0.3.0</td><td class="w">Claim documents and separately claimed parts; the operation vocabulary, dry run and result envelope; structured predicates, total order and captured clock; exact <code>---</code> fences; keeping list style; the pack lock</td><td class="w">Path-derived types (folders would decide meaning); a required root marker (opening would write); a link tiebreak unlike Obsidian's (refusal is safer for agents); JSON Schema as the authored form (Obsidian cannot edit nested maps); generic field merges and automatic history transfer; CEL as a requirement</td></tr>
+      <tr><td>Obsidian</td><td class="w">The value model, link resolution, templates and the default link form, measured</td><td class="w">Its liberal header closers, recorded not adopted</td></tr>
+      <tr><td>Git and GitHub</td><td class="w">History, sharing and review: commits as provenance, pull requests as proposals</td><td class="w">—</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 9 -->
+<section id="build">
+  <div class="sec-head">
+    <h2>What was cut or deferred, and the build</h2>
+    <p>Both advisors said the direction was right and the size wrong. 0.16 removes what is ahead of evidence and orders the build so that nothing depends on a later milestone. Each milestone ends with tests that must pass.</p>
+  </div>
+  <div class="grid three">
+    <div class="card" style="border-top:3px solid var(--old)"><h3>Retired</h3><ul>
+      <li>Appendix B <code>tables/2</code> and authoritative per-type tables in device SQLite; SQLite is Core's rebuildable index</li>
+      <li>Transitions, the guard and the inbox</li>
+      <li><code>pkf-tree/1</code>, replaced by <code>pkf-tree/2</code>; <code>fence-not-exact</code> and <code>...</code> as a closer</li>
+      <li>The <code>obsidian</code> convention as a feature, now a host profile</li>
+    </ul></div>
+    <div class="card" style="border-top:3px solid var(--accent)"><h3>Experimental or reserved</h3><ul>
+      <li>Managed replication: experimental, no milestone. Carrier mode plus proposals plus the objects store cover A0–A5</li>
+      <li><code>records</code> for dense data; candidate: sharded JSONL in the vault, SQLite as index, decided on a measured workload</li>
+      <li>Writable bundles, behind the round-ten custody rule</li>
+      <li>Query level 2 and <code>query-2</code></li>
+    </ul></div>
+    <div class="card" style="border-top:3px solid var(--line)"><h3>Deferred or not adopted</h3><ul>
+      <li>Deferred: <code>evidence</code>, presentation mirrors, the third-party WebAssembly ABI, CloudEvents, a durable workflow runtime, application contracts (<code>implements:</code>)</li>
+      <li>Not adopted: read defaults, generic field merges, generators, ranked move detection. A move without an id stays a suggestion</li>
+    </ul></div>
+  </div>
+
+  <h3 class="sub">Build plan</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Milestone</th><th>What</th><th>Exit, in one line</th></tr></thead>
+    <tbody>
+      <tr><td>M0 Kit and codec</td><td class="w">The kit skeleton, vectors, runner, claim schema; the codec with exact fences, three hashes, canonical serialiser, list-keeping narrow writer; Rust with Python and WebAssembly bindings; the <code>pkf</code> script</td><td class="w">Rust, Python and clean-room readers agree on every vector; the fence matrix has one answer per case, run against both readers and Obsidian; <code>pkf</code> passes the runner for <code>files-read</code> and <code>checked-write</code> level 1</td></tr>
+      <tr><td>M1 Kernel, CLI, MCP</td><td class="w">Both stores (native and objects), Operations levels 1 and 2 with rebaseable edits, recovery, the index, CLI and local MCP, transfer both ways, one desktop bridge path</td><td class="w">A kill at every journal boundary recovers with no duplicate effect; the round trip passes both ways; an independent script's edit of each form is picked up; typing in two panes is never garbled</td></tr>
+      <tr><td>M2 Types, Query, trial</td><td class="w">Types with projection and lock, read-only bundles, Query level 1, the desktop plugin, the starter vault and skill</td><td class="w">Types and Query vectors pass; the starter vault opens in Obsidian and another editor and renders on GitHub; the first field trial (a Git repo with the CI check, Obsidian, an agent over MCP and another through <code>pkf</code>) stays green</td></tr>
+      <tr><td>M3 Storage in production</td><td class="w">Transfer, import, export, take-out, external roots, garbage collection, the Git bridge with pull requests as proposals</td><td class="w">Round trips pass on the fixture vault and the owner's real vault; each refusal gives its diagnostic; a take-out archive verifies with <code>pkf</code> alone; the independence test passes on both forms</td></tr>
+      <tr><td>M4 Node and modules</td><td class="w">Carrier sync, <code>plainkeep serve</code> with tokens, proposals across copies with one applying member, backups, first-party modules, the mobile plugin</td><td class="w">The six-step qualification run on a real carrier and phone; a 30-case kill grid gives at most one effect; stale terms refused</td></tr>
+      <tr><td>M5 Cloud</td><td class="w">The multi-tenant service on the objects store, organisations, the web app, bring-your-own bucket and database, import and take-out</td><td class="w">The owner's vault is imported, edited in the web app and by an agent, and taken out with a matching tree hash that opens in Obsidian and as a Git repo, verified after the service stops</td></tr>
+      <tr><td>M6 Editor app</td><td class="w">The Tauri app: one engine, windows as views</td><td class="w">The M1–M2 tests pass through the app's host</td></tr>
+      <tr><td>Later</td><td class="w">The mdbase mirror (any time after M2), Query level 2, contracts, managed replication, dense records, writable bundles, third-party modules</td><td class="w">Each needs a named consumer, a failure fixture and its own claim</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><b>Not tested in this round.</b> Apart from Astra's two-reader comparison, no fixture, host or carrier test ran. The fence matrix, the list-style fixtures, the Git profile and the round trips are <span class="st gate">staged</span> until M0 to M3 run them. Open design questions include where the objects store's head lives (bucket or database), cloud tenancy, live co-editing in the web app, and how the <code>pkf</code> script establishes the owner check.</p>
+</section>
+
+<section id="pages">
+  <div class="sec-head"><h2>Pages</h2><p>Every page keeps its own link. The <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB">Design Map</a> lists every page and document.</p></div>
+  <nav class="pk-nav" aria-label="Related pages">
+    <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB"><small>Map</small><b>Plainkeep · Design Map</b></a>
+    <a href="https://claude.ai/artifact/D9Bw4fESGoHU9BDfrD2fn8"><small>Previous page</small><b>Page 31 · Format 0.15</b></a>
+    <a class="cur" href="#top" aria-current="page"><small>This page</small><b>Page 35 · Format 0.16</b></a>
+    <a href="https://claude.ai/artifact/FAhAWqmzMVUcsGFszP5fC1"><small>Replaced by</small><b>Page 38 · Format 0.17</b></a>
+    <a href="https://claude.ai/artifact/Xz2FPt5PNoGxfBb2k6SSZy"><small>Next page</small><b>Page 36 · One vault, every level</b></a>
+  </nav>
+</section>
+
+<footer>
+  <p>Source: <span class="mono">docs/design/redesign/spec/pkf-0.16.md</span> and its parts (<span class="mono">spec/pkf-0.16-files.md</span>, <span class="mono">-types</span>, <span class="mono">-operations</span>, <span class="mono">-query</span>, <span class="mono">-storage</span>, <span class="mono">-conventions</span>, <span class="mono">-hosts</span>, <span class="mono">-capabilities</span>), <span class="mono">spec/pkf-essentials-0.16.md</span> and <span class="mono">engine/core-r16.md</span> §14, 10 December 2026. Decisions: <span class="mono">pages/34-review-response.md</span> (R98–R139), answering the reviews in <span class="mono">pages/34-advisor-review.md</span>.</p>
+  <p>PKF 0.16 is design. Everything new in it is <b>staged</b>, not tested: the fence matrix, list-style rule, canonical serialisation vectors, rebaseable edits under live typing, the Git, markdown and mdbase profiles, the objects store, transfers and the independence test. The only run behind this round is the two-reader comparison. Obsidian rows come from earlier measured fixtures on desktop macOS; Tolaria's from its documentation. The claim document shown is the suite's example, not a result.</p>
+</footer>
+</div>
+
+<script>
+{
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const fill = (out, rows) => { out.innerHTML = rows.map(([a,b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join(''); };
+
+  const L = [
+    {n:'A0 · Files', runs:'A folder or a Git repository. Obsidian, any Markdown editor, GitHub’s web view. Agents read AGENTS.md and the PKF skill', needs:'Nothing', claims:'None required: following Essentials is enough', form:'Folder', move:'The base every level can export to and import from'},
+    {n:'A1 · Repo tools', runs:'A0 plus a scripted CLI committed in the repository (the kit’s pkf script or the owner’s own) and a CI check', needs:'The PKF kit', claims:'files-read, files-write, checked-write level 1, store-folder, git', form:'Folder', move:'Up from A0: adds a script and a CI check to the repository, nothing to the notes'},
+    {n:'A2 · CLI and MCP', runs:'plainkeep Core on a laptop', needs:'Core', claims:'A1 plus checked-write level 2, types, query-1, transfer, obsidian', form:'Folder (Core’s native store)', move:'Up from A1: installs Core and turns features on with a preview'},
+    {n:'A3 · App', runs:'plainkeep’s editor application (later)', needs:'Core', claims:'As A2', form:'Folder', move:'Same vault and claims as A2, through the app'},
+    {n:'A4 · Node', runs:'An always-on node: carrier sync, jobs, first-party modules, backup', needs:'Core and modules', claims:'A2 plus replication (carrier mode)', form:'Folder', move:'Up from A2: adds a node that carries the vault with the carrier the person already uses'},
+    {n:'A5 · Cloud', runs:'The hosted web app: an organisation’s vaults as records in a database and files in a bucket', needs:'The hosted service', claims:'A2 plus store-objects', form:'Objects: the bucket is the vault, the database is an index', move:'In: an import from A0–A4, the same bytes as objects. Out: take-out to a folder, Git repository or archive, verified against the tree hash. Option: a bucket and database the organisation owns'}
+  ];
+  const lad = document.getElementById('ladder'), lo = document.getElementById('lvOut');
+  const btns = [...lad.querySelectorAll('.lv')];
+  const showL = k => {
+    btns.forEach((b,i) => b.setAttribute('aria-pressed', i===k ? 'true' : 'false'));
+    const t = L[k];
+    fill(lo, [['Level', t.n], ['What runs', t.runs], ['Needs from plainkeep', t.needs], ['Claims', t.claims], ['Encoding', t.form], ['Moving', t.move]]);
+  };
+  btns.forEach((b,i) => b.addEventListener('click', () => showL(i)));
+  showL(0);
+
+  const F = [
+    {c:'dots-standalone', in:'---\\nx: y\\n...\\nbody\\n', pkf:'No header; the body is the whole text', d:'fence-disputed', h:'raw bytes', a:'No header (efaaa595…)', b:'Header {x: y} (8d89a544…)', host:'staged'},
+    {c:'dots-then-dashes', in:'---\\nx: y\\n...\\nz: 1\\n---\\nbody\\n', pkf:'Header text with a document marker inside, so no properties', d:'fence-disputed, invalid-header', h:'raw bytes', a:'Header, unreadable', b:'Header {x: y}, closed at ...', host:'staged (the shape of 0.11’s dots-end fixture)'},
+    {c:'dash-space', in:'---\\nx: y\\n--- \\nbody\\n', pkf:'No header', d:'fence-disputed', h:'raw bytes', a:'Header {x: y}', b:'Header {x: y}', host:'staged'},
+    {c:'dash-tab', in:'---\\nx: y\\n---\\t\\nbody\\n', pkf:'No header', d:'fence-disputed', h:'raw bytes', a:'Header {x: y}', b:'Header {x: y}', host:'staged'},
+    {c:'four-dashes', in:'---\\nx: y\\n----\\nbody\\n', pkf:'No header', d:'fence-disputed', h:'raw bytes', a:'Header {x: y}', b:'Header {x: y}', host:'staged'},
+    {c:'dash-x', in:'---\\nx: y\\n---x\\nbody\\n', pkf:'No header', d:'fence-disputed', h:'raw bytes', a:'Header {x: y}', b:'Header {x: y}', host:'staged'},
+    {c:'no-closer', in:'---\\nx: y\\nbody\\n', pkf:'No header', d:'none', h:'no header', a:'No header', b:'No header', host:'staged'},
+    {c:'bom', in:'\\uFEFF---\\nx: y\\n---\\nbody\\n', pkf:'Header {x: y}, body "body\\n"', d:'header-after-bom', h:'readable header', a:'Header {x: y}', b:'Header {x: y}', host:'staged (0.11: Properties shows it; processFrontMatter prepended a second header)'},
+    {c:'lone-cr', in:'---\\rx: y\\r---\\rbody\\r', pkf:'No header: the first line is not --- ended by LF or CR LF', d:'fence-disputed', h:'raw bytes', a:'Header {x: y}', b:'Header {x: y}', host:'staged (0.11: Properties shows a header)'},
+    {c:'closer-at-eof', in:'---\\nx: y\\n---', pkf:'Header {x: y}, empty body', d:'none', h:'readable header', a:'Header {x: y}', b:'Header {x: y}', host:'staged'},
+    {c:'exact-crlf', in:'---\\r\\nx: y\\r\\n---\\r\\nbody\\r\\n', pkf:'Header {x: y}, body "body\\r\\n"', d:'none', h:'readable header', a:'Header {x: y}', b:'Header {x: y}', host:'measured (0.11), the control case'}
+  ];
+  const fb = document.getElementById('fenceBar'), fo = document.getElementById('fenceOut');
+  const showF = k => {
+    fb.querySelectorAll('button').forEach((b,i) => b.setAttribute('aria-pressed', i===k ? 'true' : 'false'));
+    const t = F[k];
+    fill(fo, [['Case', t.c], ['Input', t.in], ['PKF 0.16 reads', t.pkf], ['Diagnostics', t.d], ['Hash branch', t.h], ['0.15 props12', t.a], ['0.15 clean-room', t.b], ['Obsidian', t.host]]);
+  };
+  F.forEach((t,i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t.c; b.addEventListener('click', () => showF(i)); fb.appendChild(b); });
+  showF(0);
+}
+</script>
+</body>
+</html>

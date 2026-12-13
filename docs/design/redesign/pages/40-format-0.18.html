@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plainkeep · Page 40 · Format 0.18</title>
+<meta name="claude:search" content="Explainer for PKF 0.18, the Plainkeep Format, and Core r18. The format is split into fifteen parts with one owner per rule; records, representations and contracts sit on top of plain files; agent skills are recognised without a PKF key and installed only with separate approval; modules are WebAssembly components. A stepped diagram walks a vault between folder and database by copy before move, restore into a new generation and an unproven Git edit becoming a proposal. Also covers replication versus collaboration, levels, what ran and the build order.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: the same filing cabinet as Pages 35 and 36. Dark "file tree" panels show bytes and rows as a program sees
+   them; everything else is quiet paper. Green marks the folder and flushed bytes, indigo the live and current choice. */
+:root{
+  --bg:oklch(97.4% .006 250); --surface:oklch(99.5% .003 250); --sunk:oklch(94.6% .008 250);
+  --ink:oklch(23% .03 262); --muted:oklch(47% .025 262); --line:oklch(87% .012 255);
+  --accent:oklch(47% .19 266); --accent-soft:oklch(93% .04 266); --on-accent:oklch(99% 0 0);
+  --old:oklch(52% .15 45); --old-soft:oklch(94% .035 60);
+  --new:oklch(46% .11 165); --new-soft:oklch(94% .035 165);
+  --mod:oklch(48% .13 235); --mod-soft:oklch(94% .03 235);
+  --panel:oklch(22% .022 262); --panel-2:oklch(27% .024 262); --panel-ink:oklch(90% .012 255);
+  --panel-dim:oklch(64% .02 258); --panel-hl:oklch(80% .12 165); --panel-bad:oklch(76% .13 55);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --mod:oklch(78% .1 235); --mod-soft:oklch(28% .045 235);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --mod:oklch(78% .1 235); --mod-soft:oklch(28% .045 235);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);margin:0;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:750;font-stretch:92%;letter-spacing:-.012em}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--sunk);padding:.08em .36em;border-radius:4px;overflow-wrap:anywhere}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-block:56px 30px}
+.kicker{font:600 .74rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.16rem;color:var(--muted);margin-top:18px;max-width:64ch}
+blockquote.owner{margin:0;padding:14px 18px;border-left:3px solid var(--old);background:var(--surface);border-radius:0 8px 8px 0;max-width:78ch}
+blockquote.owner p{font-size:.95rem;font-style:italic;max-width:none}
+blockquote.owner cite{display:block;margin-top:6px;font:500 .78rem/1.4 var(--mono);font-style:normal;color:var(--muted)}
+nav.toc{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:14px;border-block:1px solid var(--line);font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--accent)}
+
+section{padding-block:60px 12px}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.grid>*{min-width:0}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.two>*{min-width:0}
+.three{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.three>*{min-width:0}
+.sub{margin:36px 0 14px}
+.note{margin-top:14px;font-size:.93rem;color:var(--muted)}
+.note b{color:var(--ink)}
+
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.tally div{display:grid;gap:2px}
+.tally b{font:800 2.3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tally span{font-size:.86rem;color:var(--muted);max-width:24ch}
+
+/* file-tree and code panels */
+.tree{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.tree header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--panel-2);font:600 .76rem/1.3 var(--mono);letter-spacing:.05em}
+.tree header em{font-style:normal;color:var(--panel-dim);font-weight:400}
+.tree pre{margin:0;padding:16px;overflow-x:auto;font:400 .8rem/1.7 var(--mono);flex:1}
+.tree .c{color:var(--panel-dim)} .tree .hl{color:var(--panel-hl)} .tree .bad{color:var(--panel-bad)}
+.tree .n{color:var(--panel-hl);font-weight:600}
+.panels{display:grid;gap:12px;align-content:start;min-width:0}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start;min-width:0}
+.card p,.card li{font-size:.93rem;color:var(--muted)}
+.card ul,.card ol{margin:0;padding-left:18px;display:grid;gap:5px}
+.card b{color:var(--ink);font-weight:600}
+.card.k-new{border-top:3px solid var(--new)} .card.k-acc{border-top:3px solid var(--accent)} .card.k-old{border-top:3px solid var(--old)} .card.k-mod{border-top:3px solid var(--mod)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.w{white-space:normal}
+td code{white-space:nowrap}
+/* stacked tables: a label per cell under 600px */
+.tbl.stk table{min-width:0}
+@media (max-width:600px){
+  .tbl.stk table{font-size:13px}
+  .tbl.stk thead{display:none}
+  .tbl.stk tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .tbl.stk tr:last-child{border-bottom:0}
+  .tbl.stk td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;white-space:normal!important}
+  .tbl.stk td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;font:600 .7rem/1.7 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .tbl.stk td code{white-space:normal}
+}
+
+.rulebox{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface);padding:18px 20px;font-size:1.04rem;line-height:1.55}
+.rulebox p{max-width:none}
+.rulebox ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;font-size:.97rem}
+.st{font:600 .68rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:3px;white-space:nowrap;display:inline-block}
+.st.go{background:var(--new-soft);color:var(--new)} .st.gate{background:var(--old-soft);color:var(--old)} .st.later{background:var(--sunk);color:var(--muted)} .st.acc{background:var(--accent-soft);color:var(--accent)}
+
+.steps{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:0 0 8px 8px;padding:14px;font-size:.88rem;color:var(--muted)}
+.steps li::before{content:"Step " counter(s);display:block;font:600 .7rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.steps li b{color:var(--ink)}
+
+.diff{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.diff>div{border-radius:8px;padding:14px;display:grid;gap:8px;min-width:0;align-content:start}
+.diff .was{background:var(--old-soft)} .diff .now{background:var(--new-soft)}
+.diff h3{font:600 .72rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.diff .was h3{color:var(--old)} .diff .now h3{color:var(--new)}
+.diff pre{margin:0;font:400 .8rem/1.6 var(--mono);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.diff p{font-size:.86rem}
+
+/* where bytes live */
+.where{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.where{grid-template-columns:1fr}}
+
+/* the live path explorer */
+.views{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.views button{font:500 .86rem/1.2 var(--body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:40px;text-align:left}
+.views button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.views button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ex{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.ex{grid-template-columns:1fr}}
+.canvas{display:grid;gap:6px}
+.floor{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:stretch;border-radius:10px;padding:9px;background:var(--surface);border:1px solid var(--line)}
+@media (max-width:600px){.floor{grid-template-columns:1fr}}
+.floor>.lab{display:grid;align-content:center;gap:3px;padding:6px 8px;border-radius:7px;background:var(--sunk)}
+.floor>.lab b{font:750 .95rem/1.1 var(--display);color:var(--fc,var(--ink))}
+.floor>.lab span{font-size:.72rem;color:var(--muted);line-height:1.3}
+.cells{display:flex;flex-wrap:wrap;gap:6px}
+.cell{flex:1 1 118px;border:1px solid var(--line);border-radius:7px;padding:7px 9px;background:var(--bg);display:grid;gap:2px;position:relative;transition:opacity .2s,border-color .2s,box-shadow .2s;min-width:0}
+.cell b{font-size:.82rem;font-weight:600}
+.cell span{font-size:.71rem;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}
+.cell i{position:absolute;top:-9px;right:-4px;font:600 .66rem/1 var(--mono);font-style:normal;background:var(--surface);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:3px 6px;display:none}
+.canvas.on .cell{opacity:.32}
+.canvas.on .cell.hit{opacity:1;border-color:var(--accent)}
+.canvas.on .cell.hit i{display:block}
+.canvas.on .cell.now{box-shadow:0 0 0 3px var(--accent-soft);background:var(--accent-soft)}
+.canvas.on .cell.now i{background:var(--accent);color:var(--on-accent)}
+.arrow{text-align:center;font:500 .72rem/1.3 var(--mono);color:var(--muted);padding:1px 0}
+.walk{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:16px 18px;display:grid;gap:12px}
+.walk h3{font:750 1.15rem/1.2 var(--display)}
+.walk .meta{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font:500 .74rem/1 var(--mono);padding:6px 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+.pill.ms{border-color:var(--accent);color:var(--accent)}
+.walk ol{margin:0;padding:0;list-style:none;display:grid;gap:4px;counter-reset:w}
+.walk li{counter-increment:w}
+.walk li button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;width:100%;padding:8px 10px;border-radius:7px;font-size:.9rem;line-height:1.5;color:var(--muted)}
+.walk li button::before{content:counter(w);font:600 .74rem/1.9 var(--mono);color:var(--accent);text-align:center;border:1px solid var(--line);border-radius:999px;height:22px}
+.walk li button:hover{background:var(--bg)}
+.walk li button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.walk li button[aria-current="step"]{background:var(--accent-soft);color:var(--ink)}
+.walk li button[aria-current="step"]::before{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctl button{font:500 .84rem/1 var(--mono);padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:38px}
+.ctl button:disabled{opacity:.45;cursor:default}
+.ctl span{font:500 .8rem/1 var(--mono);color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}}
+
+footer{padding-block:44px 64px;color:var(--muted);font-size:.86rem}
+footer p{max-width:84ch}
+footer p+p{margin-top:8px}
+/* pk-nav: the standard Pages section */
+.pk-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.pk-nav a,.pk-nav div{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--ink)}
+.pk-nav a:hover{border-color:var(--accent)}
+.pk-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-nav small{font:600 .68rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pk-nav b{font:700 .98rem/1.25 var(--display)}
+.pk-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+/* Page 40: the three layers as stacked rows */
+.layers{display:grid;gap:6px}
+.layer{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:12px;align-items:center;border:1px solid var(--line);border-left:4px solid var(--lc,var(--accent));border-radius:0 10px 10px 0;background:var(--surface);padding:12px 16px}
+@media (max-width:600px){.layer{grid-template-columns:1fr;gap:6px}}
+.layer b{font:750 1rem/1.2 var(--display)}
+.layer small{display:block;font:500 .72rem/1.4 var(--mono);color:var(--muted);margin-top:3px}
+.layer .chips{display:flex;flex-wrap:wrap;gap:5px}
+.layer .chips span{font:500 .76rem/1 var(--mono);padding:5px 7px;border-radius:5px;background:var(--sunk);color:var(--ink)}
+.inv{margin:0;padding-left:22px;display:grid;gap:6px;font-size:.95rem}
+.inv b{font-weight:600}
+@media (min-width:860px){.inv{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top" id="top">
+  <div class="kicker">Plainkeep · Page 40 · explainer · 13 Dec 2026 · current</div>
+  <h1 style="margin-top:16px">Plainkeep Format 0.18.</h1>
+  <p class="lede">0.18 is a refactor that follows the design Codex Astra 6.3 proposed in round thirteen, which the owner adopted with "Lets follow what astra suggests". The format is split into fifteen parts with one owner per rule. Records and contracts sit on top of plain files. Agent skills and WebAssembly modules get their own trust rules. A vault moves between files and a database by a verified copy before any move, and folder replication and live collaboration are now separate protocols.</p>
+  <div class="tally">
+    <div><b>85</b><span>decisions, R158 to R242 (Page 39), from two reviews and Astra's design proposal</span></div>
+    <div><b>15</b><span>parts in the suite, each the one normative owner of its rules</span></div>
+    <div><b>395</b><span>diagnostic codes in the registry, each with exactly one owning part</span></div>
+    <div><b>200</b><span>Store-SQL checks passed, 100 each on SQLite 3.53.1 and PostgreSQL 17.11, 0 failed</span></div>
+  </div>
+  <div class="rulebox" style="margin-top:26px">
+    <b>What did not change: the note files</b>
+    <ul>
+      <li>A0 still works with any Markdown editor: a folder Obsidian opens is already a valid vault, and opening it writes nothing.</li>
+      <li>No PKF key is required in a note. A Markdown file with no header is a record with empty properties, no id and no type, and nothing is written to give it any.</li>
+      <li>A skill folder needs no PKF key either: <code>SKILL.md</code> with a valid <code>name</code> and <code>description</code> is recognised as it is.</li>
+      <li>Every level reads and writes the same logical vault, and a vault moves between any two levels without loss in both directions.</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#layers">Files, records, contracts</a><a href="#products">Products</a><a href="#skills">Skills and modules</a><a href="#interop">Files ⇄ database</a><a href="#live">Replication and collaboration</a><a href="#levels">Every level</a><a href="#tested">Ran, staged, build order</a><a href="#pages">Pages</a>
+</nav>
+
+<!-- layers -->
+<section id="layers">
+  <div class="sec-head">
+    <h2>Files, records, contracts</h2>
+    <p>0.18 adds a data model above the files without changing them. PKF defines no universal schema of every domain's properties. What is universal is thirteen primitives and the rules for composing them: entry, blob, record, property, body, reference, relation, part, attachment, collection, view, revision and derivation. A lower layer never depends on a higher one, so removing every type, contract and module leaves the files intact and readable.</p>
+  </div>
+
+  <div class="layers" role="list" aria-label="The three layers">
+    <div class="layer" role="listitem" style="--lc:var(--new)"><div><b>Physical inventory</b><small>owned by Files and Inventory</small></div><div class="chips"><span>directory</span><span>file</span><span>exact bytes</span><span>path</span><span>mode</span><span>digest</span></div></div>
+    <div class="arrow">interpreted by</div>
+    <div class="layer" role="listitem" style="--lc:var(--mod)"><div><b>Semantic records</b><small>owned by Records and Types</small></div><div class="chips"><span>identity</span><span>type</span><span>properties</span><span>body</span><span>relations</span><span>attachments</span><span>parts</span><span>provenance</span><span>revision</span></div></div>
+    <div class="arrow">exposed as</div>
+    <div class="layer" role="listitem" style="--lc:var(--accent)"><div><b>Application contracts</b><small>owned by Contracts</small></div><div class="chips"><span>task</span><span>contact</span><span>asset</span><span>bookmark</span><span>skill</span><span>source</span><span>memory</span><span>transaction</span><span>collection</span></div></div>
+  </div>
+  <p class="note">The physical inventory is the portability boundary: what a take-out carries and what every encoding reproduces. A contract tells an application which parts of a record it can rely on, so a task app does not need to know whether the vault's type is called <code>task</code>, <code>todo</code> or <code>issue</code>.</p>
+
+  <h3 class="sub">Five representations</h3>
+  <p class="note" style="margin:0 0 12px">A representation says how a record is encoded; its type says what it means. Each representation must publish six definitions (extraction, round trip, identity, conflict, indexing, recovery) before any implementation may claim to write it, and no module defines authoritative bytes on its own.</p>
+  <div class="tbl stk"><table>
+    <thead><tr><th>Representation</th><th>Authoritative content</th><th>Status in 0.18</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Repr."><code>document</code></td><td class="w" data-l="Content">One Markdown file</td><td class="w" data-l="Status">stable</td><td class="w" data-l="Example"><code>Tasks/Kitchen.md</code>; a bare note with no header is a document too</td></tr>
+      <tr><td data-l="Repr."><code>asset-record</code></td><td class="w" data-l="Content">A Markdown record plus the original its <code>file</code> relation names</td><td class="w" data-l="Status">stable; never writes the original</td><td class="w" data-l="Example"><code>Swiss poster 1964.jpg.md</code> with <code>file: "[[/Design/Editorial/Swiss poster 1964.jpg]]"</code>. An image without a record is served as a transient asset record, never written</td></tr>
+      <tr><td data-l="Repr."><code>bundle</code></td><td class="w" data-l="Content">A main document and a verified folder inventory</td><td class="w" data-l="Status">reading and projection; every change is a proposal</td><td class="w" data-l="Example"><code>Agents/Skills/typography-review/</code>: <code>SKILL.md</code> with <code>scripts/</code>, <code>references/</code>, <code>assets/</code> as members</td></tr>
+      <tr><td data-l="Repr."><code>dataset</code></td><td class="w" data-l="Content">A descriptor note, <code>schema.json</code> and CSV or qualified JSONL data files</td><td class="w" data-l="Status">reading; read-only; no <code>pkf_v1_*</code> view exposes its rows in 0.18</td><td class="w" data-l="Example"><code>Finance/Transactions.md</code> with <code>representation: dataset</code>, beside <code>Transactions/2026-11.csv</code></td></tr>
+      <tr><td data-l="Repr."><code>dataset-row</code></td><td class="w" data-l="Content">A keyed row inside a qualified dataset</td><td class="w" data-l="Status">experimental</td><td class="w" data-l="Example">The row <code>key=2026-11-03,17</code> of that ledger; a row without a stable key can be queried but not durably referenced</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Every fact has one home. Human-authored titles, tags, ratings and notes live in the Markdown record; dimensions, EXIF and thumbnails are a rebuildable index or cache; leases, cursors and credentials stay outside the vault. A model's suggested tag is a proposal or a derived value with provenance, never written silently into a property a person confirms.</p>
+
+  <h3 class="sub">The eight invariants</h3>
+  <p class="note" style="margin:0 0 12px">Every rule in every part is judged against these. A proposal that breaks one is rejected, or the invariant is changed deliberately, never silently.</p>
+  <ol class="inv">
+    <li><b>The owner can leave.</b> A published vault can be recovered as independently readable files, with exact bytes and an explicit inventory.</li>
+    <li><b>Ordinary files remain ordinary.</b> Opening a folder requires no enrolment, ids, migrations or background writes.</li>
+    <li><b>Every fact has one authoritative representation.</b> A property is never independently authoritative in Markdown, an SQL row and a plugin database.</li>
+    <li><b>Meaning is optional and composable.</b> Types, conventions and contracts add interpretation after activation and a preview. Folders never decide meaning.</li>
+    <li><b>Identity, location and content are distinct.</b> Renaming, moving and editing do not create a different entity, and identical bytes do not imply identical identity.</li>
+    <li><b>Every mutation crosses a checked boundary.</b> Modules and agents request changes; the engine verifies target, bytes, authority and intended effects.</li>
+    <li><b>Uncertainty preserves information.</b> An ambiguous link, a disputed header or an unknown base stops a write or becomes a proposal.</li>
+    <li><b>Removing software leaves the user's information useful.</b> A missing module removes an experience, a computation or an automation, never durable information.</li>
+  </ol>
+</section>
+
+<!-- products -->
+<section id="products">
+  <div class="sec-head">
+    <h2>One vault, many products</h2>
+    <p>Eight worked designs show applications built as compositions of Core, a pack of types and contracts, a set of modules and a host. None needs an exception in the kernel. They are staged design: nothing in them has run, and every size is a planning assumption or a benchmark-vault target. Pronto and a design-collection app are the two applications that must prove the architecture at milestone M4, beside the personal wiki.</p>
+  </div>
+  <div class="tbl stk"><table>
+    <thead><tr><th>Product</th><th>Representation</th><th>Packs and contracts</th><th>Modules, in brief</th><th>Levels · milestone</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Product">Personal wiki</td><td class="w" data-l="Repr."><code>document</code></td><td class="w" data-l="Contracts">knowledge and action packs; <code>task@1.0.0</code>; <code>mdbase.person@2.0.0</code>, <code>mdbase.daily-note@1.0.0</code>; page, source, hub, project, entry as candidates</td><td class="w" data-l="Modules">knowledge, action, media, capture, journal, full-text search, schedule; the Obsidian plugin</td><td class="w" data-l="Levels">A0–A4, A5 optional · M0–M3, node M6</td></tr>
+      <tr><td data-l="Product">Organization wiki</td><td class="w" data-l="Repr."><code>document</code></td><td class="w" data-l="Contracts">knowledge, action, people and meetings packs; <code>mdbase.person@2.0.0</code>; page, hub, project as candidates</td><td class="w" data-l="Modules">knowledge, Git bridge, the collaboration engine, review, publish-site, full-text search, the policy service</td><td class="w" data-l="Levels">A0/A1 Git → A5 and back · M6, M7, M9</td></tr>
+      <tr><td data-l="Product">Research library</td><td class="w" data-l="Repr."><code>asset-record</code></td><td class="w" data-l="Contracts">knowledge, media and collection packs; source, page, collection as candidates</td><td class="w" data-l="Modules">capture, a Zotero importer, PDF text, vision OCR, AI assist, knowledge, full-text search</td><td class="w" data-l="Levels">A0–A5; the node runs extraction at A4 · M5</td></tr>
+      <tr><td data-l="Product">Design collection</td><td class="w" data-l="Repr."><code>asset-record</code>, records on demand</td><td class="w" data-l="Contracts">media and collection packs; asset, collection, membership as candidates</td><td class="w" data-l="Modules">capture, media, semantic search, AI assist; third-party Eagle importer, thumbnail and palette modules; the gallery app</td><td class="w" data-l="Levels">A0–A5; <code>edge-object</code> experimental · M4, investigation M1</td></tr>
+      <tr><td data-l="Product">Pronto</td><td class="w" data-l="Repr."><code>bundle</code></td><td class="w" data-l="Contracts">agent pack and <code>io.pronto.pack.studio</code>; skill, prompt, agent, instruction, catalog-entry, evaluation, projection as candidates; <code>io.pronto.contract.target</code></td><td class="w" data-l="Modules">Core under <code>host:agent-skills</code> with types and contracts; interop; Pronto's compile, evaluate and projector modules</td><td class="w" data-l="Levels">A0 (<code>Agents/</code> in Git) to A5; installing stays local to the device · M4</td></tr>
+      <tr><td data-l="Product">Bookmarks</td><td class="w" data-l="Repr."><code>document</code></td><td class="w" data-l="Contracts">knowledge and collection packs; <code>bookmark@1.0.0</code>, two local schemas behind it; collection as a candidate</td><td class="w" data-l="Modules">capture, interop, AI assist, full-text search; third-party web snapshot and link check</td><td class="w" data-l="Levels">A0–A5 · M3, pipeline M5</td></tr>
+      <tr><td data-l="Product">Datasets and ledgers</td><td class="w" data-l="Repr."><code>dataset</code>, <code>dataset-row</code> read-only</td><td class="w" data-l="Contracts">a third-party example pack <code>com.example.pack.ledger</code> with its own transaction and observation contracts; <code>mdbase.contact@1.0.0</code></td><td class="w" data-l="Modules">its bank importer and categoriser; dataset validation and projection in Core. Dataset rows have no public SQL view in 0.18</td><td class="w" data-l="Levels">A0–A5 · investigation M1–M2, M3</td></tr>
+      <tr><td data-l="Product">Agent context</td><td class="w" data-l="Repr."><code>document</code></td><td class="w" data-l="Contracts">agent pack; <code>mdbase.memory@1.0.0</code>; agent, instruction, context-collection, evaluation as candidates</td><td class="w" data-l="Modules">Core's context assembler, full-text search, knowledge, types; MCP and HTTP</td><td class="w" data-l="Levels">A0–A5 · M3, M5</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><b>Which contracts exist.</b> Only two PKF contracts are defined in 0.18: <code>org.plainkeep.contract.bookmark@1.0.0</code> and <code>org.plainkeep.contract.task@1.0.0</code>. Where mdbase already publishes a contract with the needed meaning, PKF reuses it (<code>mdbase.person</code>, <code>mdbase.memory</code>, <code>mdbase.daily-note</code>, <code>mdbase.contact</code>) and defines no competing one. Every other contract named above is a <b>candidate</b>: its fields are stated, and it is published as an artifact only later. Short names here stand for <code>org.plainkeep.contract.&lt;name&gt;</code>.</p>
+  <div class="three" style="margin-top:14px">
+    <div class="card k-acc"><h3>A contract and a binding</h3><p>A contract is a small, immutable JSON artifact at <code>plainkeep/contracts/&lt;id&gt;/&lt;version&gt;.json</code>: required fields, datatypes, cardinalities. A binding maps one local type's properties to it. Only uniquely reversible mapped fields are writable through a contract, unknown fields survive every contract write, and implementing a contract grants no permission.</p></div>
+    <div class="card k-acc"><h3>Packs are passive</h3><p>A pack ships types, templates, contracts, bindings and views. Installing one writes files after a preview, records them in <code>plainkeep/packs/lock.json</code>, and runs no code. Installed types are the vault's own seeds; contracts stay pinned by digest. A pack may recommend modules; installing a schema never installs software.</p></div>
+    <div class="card k-acc"><h3>mdbase compatibility</h3><p>A PKF contract artifact is an mdbase contract's frontmatter with its schemas inline, plus one <code>x-pkf</code> member, so the contract digest is mdbase's. PKF keeps its own physical format, safety rules and hosting. The mapping is staged; the M2 investigation tests packs against mdbase.</p></div>
+  </div>
+</section>
+
+<!-- skills -->
+<section id="skills">
+  <div class="sec-head">
+    <h2>Agent skills and modules</h2>
+    <p>Skills and modules are both content that can make software act, and 0.18 handles them through two separate routes. A skill is a folder in the vault that a host such as Claude Code or Codex loads; plainkeep stores it, inspects it and, with approval, installs it into the host's folder, but never runs it. A module runs inside plainkeep's own runtime, as a sandboxed WebAssembly component with only the capabilities it was granted.</p>
+  </div>
+
+  <div class="two">
+    <div class="tree"><header><span>A skill in the vault</span><em>Records §6.13, abridged</em></header><pre>Agents/Skills/typography-review/
+  <span class="n">SKILL.md</span>             name: typography-review
+                       description: Reviews a layout's…
+  scripts/measure.py   <span class="c">kind x: grants nothing</span>
+  references/house-rules.md
+  assets/specimen.pdf
+  .skillrc             <span class="bad">host state until declared</span>
+
+Agents/Catalog/Typography review.md
+  type: skill
+  bundle: "[[/Agents/Skills/typography-review/SKILL.md]]"
+  id: pk_7m3qk2vd5x4ajw6rnc2e
+  rating: 4                <span class="c">the owner's, not the skill's</span>
+
+<span class="c">plainkeep/vault.md lists agent-skills in features.</span>
+<span class="c">SKILL.md carries no PKF key.</span></pre></div>
+    <div class="panels">
+      <div class="card"><h3>Recognised without running anything</h3><p>With <code>agent-skills</code> in the manifest's features, a folder is a skill when it has a file named exactly <code>SKILL.md</code> whose header has a <code>name</code> of 1–64 characters (<code>a-z</code>, digits, single hyphens) equal to the folder's name, and a non-empty <code>description</code> of up to 1,024 characters. Recognition reads bytes only: it never runs a script, evaluates a <code>!`command`</code> line, follows a symbolic link, loads <code>agents/openai.yaml</code> or contacts a network.</p></div>
+      <div class="card"><h3>Identity lives outside the skill</h3><p>Strict consumers reject unknown frontmatter keys, so an implementation never adds a key to <code>SKILL.md</code> (<code>skill-key-foreign</code>). The PKF id, rating and approval state go into a catalog record that links to the main document. Like every bundle, the skill is read-only to the engine: a move, rename or edit is a proposal a person carries out.</p></div>
+    </div>
+  </div>
+
+  <h3 class="sub">Four separate approvals</h3>
+  <div class="tbl stk"><table>
+    <thead><tr><th>Action</th><th>What it is</th><th>Who authorises</th><th>Goes stale when</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Action">Store</td><td class="w" data-l="What">The bytes are in the vault, versioned and moved like any file</td><td class="w" data-l="Who">A vault write grant</td><td class="w" data-l="Stale">—</td></tr>
+      <tr><td data-l="Action">Inspect</td><td class="w" data-l="What">Recognition, inventory, validation, diffs and previews</td><td class="w" data-l="Who">Read access</td><td class="w" data-l="Stale">—</td></tr>
+      <tr><td data-l="Action">Install</td><td class="w" data-l="What">Projecting the exact compiled inventory and its dependency closure into a host's skills folder</td><td class="w" data-l="Who">The owner of the target scope, per target</td><td class="w" data-l="Stale">Any member, dependency, the compiler or the target folder changes (<code>skill-install-stale</code>)</td></tr>
+      <tr><td data-l="Action">Execute</td><td class="w" data-l="What">The host loading and running it</td><td class="w" data-l="Who">The host's own permissions</td><td class="w" data-l="Stale">—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">None implies the next. A vault, take-out or bundle received from someone else is safe to inspect: receiving it installs no skill and enables no hook, CI job, editor plugin, workflow or module. An agent may preview a projection; it never holds the <code>install</code> effect.</p>
+
+  <div class="two" style="margin-top:14px">
+    <div class="card k-old"><h3>What the install preview must show</h3><p>Everything that lets the installed content act without a further prompt, for each artifact: the target location and profile, every file with its digest, added, replaced and removed files, every executable file, and, for Claude Code, two features line by line:</p><ul>
+      <li><b>Shell commands run on load.</b> Each body line <code>!`&lt;command&gt;`</code>, which Claude Code runs when the skill is invoked, before the model sees it.</li>
+      <li><b>Pre-approved tools.</b> Each tool and pattern in <code>allowed-tools</code>, which Claude Code applies even in a folder that was never trusted.</li>
+    </ul><p>Changing any listed line after approval makes the approval stale, because it binds the exact bytes.</p></div>
+    <div class="card"><h3>The projection pipeline</h3><ol>
+      <li>Select approved artifacts and resolve their dependencies.</li>
+      <li>Validate the native package contracts and compile the target documents.</li>
+      <li>Compare with the deployed inventory and preview.</li>
+      <li>Apply through a trusted host bridge, then verify and record a deployment record: source digest and revision, compiler and version, target, previous and new deployed inventory, approval.</li>
+    </ol><p>A skill a person edited in the host's folder is a divergent working copy: shown, offered for import, never overwritten.</p></div>
+  </div>
+
+  <h3 class="sub">Modules: WebAssembly components with typed capabilities</h3>
+  <div class="three">
+    <div class="card k-mod"><h3>Three trust classes</h3><p><b>Declarative contributions</b> (types, templates, views, contracts, recipes) are data Core interprets. <b>Sandboxed modules</b> (importers, processors, validators, tools, custom views) run as WebAssembly components. <b>Trusted adapters</b> (filesystem, database, authentication, host bridge) are not modules in this sense. First-party modules use the same interface and pass the same tests as third-party ones.</p></div>
+    <div class="card k-mod"><h3>The sandbox</h3><p>Components run under Wasmtime with interfaces in WIT. A module receives capability-bearing handles (a scoped snapshot, a permitted query interface, a staging interface), never ambient filesystem, environment, process or network access. Fuel, memory, wall-time, stack and host-call budgets apply to every call.</p></div>
+    <div class="card k-mod"><h3>Composition and state</h3><p>A module depends on an interface version, not a package; cycles are detected before activation, and delegation only narrows authority. Every durable output has a state class. Uninstalling removes rebuildable caches and asks about durable state; a vault may request a module, but opening it never downloads or runs code.</p></div>
+  </div>
+
+  <div class="card" style="margin-top:14px;border-left:4px solid var(--new)">
+    <h3>The palette module, run in this round <span class="st go">measured</span></h3>
+    <p>A palette processor in Rust (<code>wit-bindgen</code> 0.63.0) reads asset records through <code>org.plainkeep.contract.asset@1</code>, writes a palette as a rebuildable derivation and proposes a <code>colors</code> property, because its manifest says <code>writes: propose</code>. Built for <code>wasm32-wasip2</code>, it is a 119,044-byte component that imports no providers, state, clock, filesystem or sockets. A mock host on wasmtime 51.0.0 ran it on a 64×48 test image:</p>
+  </div>
+  <div class="tbl stk" style="margin-top:10px"><table>
+    <thead><tr><th>Case</th><th>Result</th><th>Fuel</th><th>Host calls</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Case">No grants</td><td class="w" data-l="Result">Denied: <code>capability change.propose not granted</code>; nothing staged</td><td data-l="Fuel">19,768</td><td data-l="Calls">3</td></tr>
+      <tr><td data-l="Case">Four grants</td><td class="w" data-l="Result"><code>record.read</code>, <code>asset.read</code>, <code>derivation.write</code>, <code>change.propose</code>: 1 derivation with 1 declared input, and 1 receipt with outcome <code>proposed</code></td><td data-l="Fuel">606,658</td><td data-l="Calls">27</td></tr>
+      <tr><td data-l="Case">Same, fuel 100,000</td><td class="w" data-l="Result">Trapped out of fuel inside the pixel decoder; nothing staged</td><td data-l="Fuel">100,000</td><td data-l="Calls">8</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The mock host is a reduced one; the full mock host and runner are staged for M2–M3. Uninstalling the module deletes cached palettes and leaves every <code>colors</code> value a person accepted, which is the removal test.</p>
+</section>
+
+<!-- interop -->
+<section id="interop">
+  <div class="sec-head">
+    <h2>Files ⇄ database, step by step</h2>
+    <p>Transfer is now its own part. A verified copy in both directions ships first; a move, which hands write authority from one place to another, is built on it and ships later. A copy and a move never create two independently writable authorities for one lineage. A tree hash identifies content; a <b>revision</b> (<code>rev:&lt;store_id&gt;/&lt;generation&gt;/&lt;sequence&gt;</code>) identifies an event, so a restore or a copy with the same tree is still a new event.</p>
+  </div>
+
+  <div class="three" style="margin-bottom:22px">
+    <div class="card k-acc"><h3>Physical profiles</h3><p><code>folder</code> (normative), <code>sqlite-directory</code> (reference local store), <code>sqlite-snapshot</code> (a read-only export), <code>postgres-object</code> (reference hosted store) and <code>edge-object</code> (experimental). The same vault has the same tree hash in every profile.</p></div>
+    <div class="card k-acc"><h3>The placement rule <code>pkf-place/1</code></h3><p>Unchanged from 0.17. A file of at most 8,388,608 bytes whose name ends in <code>.md</code> or <code>.base</code>, or whose path starts with <code>plainkeep/</code>, is database-class; every other file is object-class, stored at <code>objects/sha256/&lt;hex&gt;</code>. The test is on path and size only, case-sensitive.</p></div>
+    <div class="card k-acc"><h3>Contention is not conflict</h3><p>A publication carries its read set. When the head moved but no input it read changed, the writer recomputes on the new head and retries, which never counts as a rebase. Only a changed input is a semantic conflict, reported <code>contested</code>.</p></div>
+  </div>
+
+  <p class="note" style="margin:0 0 12px">Pick a path, then step through. The numbers show the order in which the parts take part; the current step is filled. Paths, names and hashes are the specifications' examples or illustrative.</p>
+  <div class="views" id="pathBar" role="group" aria-label="Paths"></div>
+  <div class="ex">
+    <div class="canvas" id="cv">
+      <div class="floor" style="--fc:var(--new)"><div class="lab"><b>Files</b><span>folders and Git working trees</span></div><div class="cells" data-floor="f"></div></div>
+      <div class="arrow">capture · pin · change feed · deliveries</div>
+      <div class="floor" style="--fc:var(--mod)"><div class="lab"><b>Transfer</b><span>coordinator, never the vault</span></div><div class="cells" data-floor="t"></div></div>
+      <div class="arrow">stage · verify · activate</div>
+      <div class="floor" style="--fc:var(--accent)"><div class="lab"><b>Store</b><span><code>postgres-object</code> and its bucket</span></div><div class="cells" data-floor="s"></div></div>
+      <div class="floor" style="--fc:var(--old)"><div class="lab"><b>Review</b><span>kept for a person</span></div><div class="cells" data-floor="r"></div></div>
+    </div>
+    <div class="walk" id="walk" aria-live="polite"></div>
+  </div>
+
+  <h3 class="sub">The move state machine</h3>
+  <div class="two">
+    <div class="tbl stk"><table>
+      <thead><tr><th>#</th><th>Transition</th><th>Precondition, in brief</th></tr></thead>
+      <tbody>
+        <tr><td data-l="#">T1</td><td class="w" data-l="Transition">source <code>active → draining</code></td><td class="w" data-l="Precondition">state <code>active</code>, term T, no transfer id yet</td></tr>
+        <tr><td data-l="#">T2</td><td class="w" data-l="Transition">source <code>draining → active</code></td><td class="w" data-l="Precondition">same transfer id</td></tr>
+        <tr><td data-l="#">T3</td><td class="w" data-l="Transition">destination <code>staged → verified</code></td><td class="w" data-l="Precondition">every byte re-read and verified</td></tr>
+        <tr><td data-l="#">T4</td><td class="w" data-l="Transition">source <code>draining → frozen</code></td><td class="w" data-l="Precondition">head sequence equals the pinned revision P's; term becomes T+1</td></tr>
+        <tr><td data-l="#">T5</td><td class="w" data-l="Transition">destination <code>verified → active</code></td><td class="w" data-l="Precondition">outcome slot empty; T4's frozen record presented</td></tr>
+        <tr><td data-l="#">T6</td><td class="w" data-l="Transition">source <code>frozen → moved</code></td><td class="w" data-l="Precondition">destination slot read as <code>active</code></td></tr>
+        <tr><td data-l="#">T7</td><td class="w" data-l="Transition">destination abandon</td><td class="w" data-l="Precondition">outcome slot empty</td></tr>
+        <tr><td data-l="#">T8</td><td class="w" data-l="Transition">source <code>frozen → cancelled</code></td><td class="w" data-l="Precondition">destination slot read as <code>abandoned</code></td></tr>
+        <tr><td data-l="#">T9</td><td class="w" data-l="Transition">source <code>cancelled → active</code></td><td class="w" data-l="Precondition">same transfer id; term T+2</td></tr>
+      </tbody>
+    </table></div>
+    <div class="panels">
+      <div class="card"><h3>One slot decides</h3><p>The destination holds a single outcome slot per transfer id, written at most once with <code>active</code> or <code>abandoned</code>. Activation and abandonment compete for it, so exactly one can ever win. Each transition has its own expected state, term, sequence and transfer id; 0.17's single compare-and-swap requiring <code>state = 'active'</code> made <code>frozen → moved</code> impossible.</p></div>
+      <div class="card"><h3>What never happens</h3><p>No timeout unfreezes a source, because a lost acknowledgement is not evidence that activation failed. A source never returns from <code>frozen</code> to <code>active</code> directly, and a destination is never activated twice. An archive is never a move destination: it holds no authority.</p></div>
+    </div>
+  </div>
+
+  <h3 class="sub">Three kinds of backup</h3>
+  <div class="tbl stk"><table>
+    <thead><tr><th>Product</th><th>Claim</th><th>Holds</th><th>Restores into</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Product">Vault backup</td><td class="w" data-l="Claim"><code>backup-vault</code></td><td class="w" data-l="Holds">The pinned logical vault: vault, host overlay, roots, optional packages</td><td class="w" data-l="Restores">A fresh destination</td></tr>
+      <tr><td data-l="Product">Store backup</td><td class="w" data-l="Claim"><code>backup-vault</code> (store profile)</td><td class="w" data-l="Holds">One store's database and objects, transactionally consistent</td><td class="w" data-l="Restores">A fresh store, or a new generation of the same store</td></tr>
+      <tr><td data-l="Product">Service recovery backup</td><td class="w" data-l="Claim"><code>recovery-service</code></td><td class="w" data-l="Holds">Receipts, pending and unknown effects, collaborative working state, replica registrations, reachable objects; never credentials</td><td class="w" data-l="Restores">A fresh generation of the service</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">A take-out archive is a vault backup at best, never a service recovery backup.</p>
+</section>
+
+<!-- live -->
+<section id="live">
+  <div class="sec-head">
+    <h2>Replication and collaboration, separated</h2>
+    <p>In 0.17, live documents also reconciled whole files, which let a node infer a base from nearby bytes and treat a restore as an echo (Fable C1 and C2). 0.18 gives each problem its own part. <b>Replication</b> reconciles whole files that change in folders and editors. <b>Collaboration</b> lets several people and agents edit one note at once. Whole-file inputs to a live note arrive through Replication; Collaboration never infers causality for a file snapshot.</p>
+  </div>
+  <div class="two">
+    <div class="card k-new"><h3>Replication: whole files, proven ancestry</h3><ul>
+      <li><b>One authority per lineage.</b> The folder and database encodings are not replicas of each other; there can be many folder replicas of one store.</li>
+      <li><b>Proven ancestry.</b> A three-way merge runs only when every candidate base gives the same outcome with the same bytes. Otherwise the version becomes a proposal showing its likely bases.</li>
+      <li><b>No guessed bases or echoes.</b> No base is inferred from the nearest historical bytes, and no restore is called an echo by equality; echoes are recognised by delivery ids and causal acknowledgements.</li>
+      <li><b>Absence is not deletion.</b> A missing file becomes an absence observation and a delete proposal. Delete against edit keeps both. A binary conflict keeps both versions.</li>
+      <li>Claims <code>replica-folder</code> and <code>replica-history</code>; milestone M8.</li>
+    </ul></div>
+    <div class="card k-acc"><h3>Collaboration: one owner per document</h3><ul>
+      <li><b>One logical document owner</b> admits every change, applies Operations edits and publishes, under a path term the store checks.</li>
+      <li><b>Admission before persistence.</b> A participant's change lands in a private staging copy and is checked for actor, role, shape, encoding, size, state and authority. Only accepted changes are persisted, then acknowledged and relayed. A rejected change stays on the participant's own copy.</li>
+      <li><b>A publication record</b> for every publication: document and generation, heads, base and published raw hashes, the vault revision and every actor whose changes it holds.</li>
+      <li><b>Metadata outside the CRDT.</b> The document root holds one key, <code>source</code>. Path, permissions, ownership and publication state live in a Core-owned document record; 0.17's <code>pkf</code> root is removed.</li>
+      <li>Claims <code>live-client</code> and <code>live-authority</code>; milestone M9.</li>
+    </ul></div>
+  </div>
+  <div class="three" style="margin-top:14px">
+    <div class="card"><h3>Publication cadence <span class="st gate">staged</span></h3><p>10 s after the last accepted change, and at least every 60 s while changes arrive (0.17 had 2 s and 30 s). Both are hypotheses: each publication of a database store is a vault revision, so they are to be benchmarked against store growth, head contention and fairness.</p></div>
+    <div class="card"><h3>Branches reviewed whole</h3><p>An agent's larger change goes on a branch. A person reviews a merged preview against the current text and merges the whole branch or discards it; acceptance binds the merged result's hash. No MCP tool and no agent accepts. Accepting single hunks is deferred.</p></div>
+    <div class="card"><h3>Atomic plans with live steps</h3><p>An atomic plan or batch containing a live step is refused with <code>live-plan-refused</code>, because a CRDT change cannot stay invisible until a store commit decides the plan. A non-atomic plan may contain live steps; dependent steps wait for the publication.</p></div>
+  </div>
+  <div class="card k-old" style="margin-top:14px"><h3>Moved to research notes</h3><p>Cut from the normative suite and kept with their fixtures, so the work is not lost: cross-member live-document replication (devices now exchange files through Replication, and a hosted owner serves documents to participants); Obsidian live joining, a research note in Hosts until measured; hunk acceptance; multi-server document ownership. Access is server-mediated; end-to-end encryption is not in the first hosted service (R161). Managed sync mode stays retired.</p></div>
+</section>
+
+<!-- levels -->
+<section id="levels">
+  <div class="sec-head">
+    <h2>Every level after 0.18</h2>
+    <p>Levels are now reference configurations, not capability tiers. What an implementation actually promises is its claim set: an application can be A3 without live editing, and a node can be A4 on SQLite.</p>
+  </div>
+  <div class="tbl stk"><table>
+    <thead><tr><th>Level</th><th>Experience</th><th>Usual storage</th><th>Typical claims</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Level">A0</td><td class="w" data-l="Experience">Ordinary files: Obsidian, any Markdown editor, GitHub's web view, agents that read <code>AGENTS.md</code></td><td class="w" data-l="Storage">Folder or Git working tree</td><td class="w" data-l="Claims">None required; following Essentials is enough</td></tr>
+      <tr><td data-l="Level">A1</td><td class="w" data-l="Experience">Repository with tools: the kit's <code>pkf</code> script, a CI check</td><td class="w" data-l="Storage">Folder or Git</td><td class="w" data-l="Claims"><code>files-read</code>, <code>files-write</code>, <code>store-folder</code></td></tr>
+      <tr><td data-l="Level">A2</td><td class="w" data-l="Experience">Local engine: Core's CLI and MCP on a laptop</td><td class="w" data-l="Storage">Folder plus a derived index, or a local <code>sqlite-directory</code> store</td><td class="w" data-l="Claims">A1 plus <code>records-read</code>, <code>records-write</code>, <code>types</code>, <code>contracts</code>, <code>query-1</code>, <code>views</code>, <code>transfer-copy</code></td></tr>
+      <tr><td data-l="Level">A3</td><td class="w" data-l="Experience">Local application: a knowledge app, a design gallery, Pronto, offline</td><td class="w" data-l="Storage">Folder or local database</td><td class="w" data-l="Claims">A2, optionally <code>live-client</code></td></tr>
+      <tr><td data-l="Level">A4</td><td class="w" data-l="Experience">Personal or team node: remote access, scheduled jobs, pipelines, backups, replication, optional live documents</td><td class="w" data-l="Storage">Folder, or database plus object directory</td><td class="w" data-l="Claims">A2 plus <code>replica-folder</code>, <code>backup-vault</code>, optionally <code>live-authority</code>, <code>store-database</code></td></tr>
+      <tr><td data-l="Level">A5</td><td class="w" data-l="Experience">Hosted service: many users, permissions, collaboration, managed operations</td><td class="w" data-l="Storage"><code>postgres-object</code>; <code>edge-object</code> experimental</td><td class="w" data-l="Claims"><code>store-database</code>, <code>independent-read</code>, <code>transfer-copy</code>, <code>transfer-move</code>, <code>recovery-service</code>, optionally <code>independent-publish</code>, <code>live-authority</code></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">A claim is qualified by profiles of the form <code>kind:name@version</code>: the host it was measured beside (<code>host:obsidian@1.12</code>), the conventions and packs it implements, and the Operations level (<code>operations:level-2</code>), so conventions and host profiles are profiles of claims, not claims of their own. Four promises are claimed separately: portability, replication, live collaboration and disaster recovery; an implementation can pass portability without the other three.</p>
+</section>
+
+<!-- tested -->
+<section id="tested">
+  <div class="sec-head">
+    <h2>What ran, what is staged, and the build order</h2>
+    <p>The decisions are design: nothing in Page 39 has run except where a row says so. These are the runs behind this round, each recorded in the part that owns it.</p>
+  </div>
+  <div class="two">
+    <div class="card k-new"><h3><span class="st go">Ran</span> in round thirteen</h3><ul>
+      <li><b>Store-SQL.</b> Appendix S and its procedures on SQLite 3.53.1 and PostgreSQL 17.11: 33 tables, 14 views, 13 secondary indexes; 200 checks passed, 0 failed, covering publication, contention, sessions, receipts, retention, collection, generations, both sides of the move machine and chunking. A stand-in decoder produced the decoded rows.</li>
+      <li><b>Query.</b> The round-13 SQL fixes on SQLite 3.42.0: the empty-folder predicate, equal-instant and rank-specific ordering, exact numbers, keyset paging; a random differential of 300 vaults × 6 orderings × random page sizes gave 0 mismatches. PostgreSQL was not run.</li>
+      <li><b>Modules.</b> The palette component built against the WIT and ran on wasmtime 51.0.0, with the three outcomes above.</li>
+      <li><b>JSON Schemas.</b> <code>schemas/module-1.json</code> checked with <code>jsonschema</code> 4.26 (draft 2020-12): the example validates and nine malformed manifests are rejected.</li>
+      <li><b>Contracts.</b> The published <code>mdbase.contact</code> 1.0.0 and <code>mdbase.person</code> 2.0.0, converted to PKF artifacts, give the digests mdbase publishes.</li>
+      <li><b>Files.</b> The expected raw and content hashes of the header matrix, computed on 10 Dec, were recomputed on 13 Dec with identical results.</li>
+      <li><b>Conformance.</b> The diagnostics registry was generated from the parts' tables: 395 codes, each with one owner.</li>
+    </ul></div>
+    <div class="card k-old"><h3><span class="st gate">Staged</span>: everything else</h3><ul>
+      <li>All of Collaboration: admission, publication, branches and cadence rest on library documentation; the Automerge admission spike is its entry test.</li>
+      <li>The <code>agent-skills</code> host profile: documented from the Agent Skills, Claude Code and Codex documentation, not run.</li>
+      <li>Replication, move and restore beyond their SQL transitions; a real S3 or R2 object store; durability under power loss; the edge profile.</li>
+      <li>The mdbase mapping beyond the two digests; the 0.18 pack catalogue; the full module mock host and runner.</li>
+      <li>The real Files codec on a store; incremental projection equal to a full rebuild; the round-trip proof of M1.</li>
+      <li>Every product design, and every size in it.</li>
+    </ul></div>
+  </div>
+
+  <h3 class="sub">Build order, Core r18</h3>
+  <p class="note" style="margin:0 0 12px">One developer with agents. Each milestone ends with a proof that must pass, in dependency order. Core r18's Rust workspace follows the layers: <code>pkf-codec</code>, <code>pkf-tree</code>, <code>pkf-model</code>, <code>pkf-schema</code>, <code>pkf-query</code>, <code>plainkeep-kernel</code>, the <code>plainkeep-store-fs</code> and <code>-store-sql</code> adapters, <code>plainkeep-index</code>, <code>-runtime</code>, <code>-replica</code>, <code>-live</code>, <code>-sdk</code> and <code>plainkeep-host-*</code>.</p>
+  <div class="tbl stk"><table>
+    <thead><tr><th>#</th><th>Milestone</th><th>Proof required to advance</th><th>Claims first published</th></tr></thead>
+    <tbody>
+      <tr><td data-l="#">M0</td><td class="w" data-l="Milestone">Portable specification: the Kit skeleton, <code>pkf-codec</code> and <code>pkf-tree</code>, the reference <code>pkf</code> script</td><td class="w" data-l="Proof">The Rust libraries and an independent reader agree on every vector; opening writes nothing; narrow edits keep every untouched byte</td><td class="w" data-l="Claims"><code>files-read</code>, <code>files-write</code></td></tr>
+      <tr><td data-l="#">M1</td><td class="w" data-l="Milestone">Storage proof: folder and SQL stores on SQLite with an object directory, verified copy in both directions</td><td class="w" data-l="Proof">Exact folder → database → folder and the reverse; an independent edit in both; kill and recover at every publication boundary</td><td class="w" data-l="Claims"><code>store-folder</code>, <code>store-database</code>, <code>transfer-copy</code>, <code>independent-read</code>, <code>independent-publish</code></td></tr>
+      <tr><td data-l="#">M2</td><td class="w" data-l="Milestone">Checked kernel: plans, authority, proposals, receipts, terms; CLI, MCP and the library API; full-text search</td><td class="w" data-l="Proof">No silent overwrite, duplicate effect or stale-authority publication across adversarial histories; publication and lease machines model-checked</td><td class="w" data-l="Claims">—</td></tr>
+      <tr><td data-l="#">M3</td><td class="w" data-l="Milestone">Semantic interoperability: types, contracts, packs, records, saved views, Query</td><td class="w" data-l="Proof">Two local schemas implement one contract and a third-party reader works on both; incremental and full projections agree</td><td class="w" data-l="Claims"><code>records-*</code>, <code>types</code>, <code>contracts</code>, <code>query-1</code>, <code>views</code></td></tr>
+      <tr><td data-l="#">M4</td><td class="w" data-l="Milestone">Application proof: Pronto and a design-collection app</td><td class="w" data-l="Proof">Both use only public Core interfaces, no direct SQL, no change to the write engine; removing both leaves useful vaults</td><td class="w" data-l="Claims">—</td></tr>
+      <tr><td data-l="#">M5</td><td class="w" data-l="Milestone">Processing runtime: extractors, recipes, jobs, the effect gateway, provenance</td><td class="w" data-l="Proof">A PDF, image, voice and bookmark pipeline survives crashes, provider failure and human corrections; the 30-case kill grid gives at most one effect</td><td class="w" data-l="Claims">—</td></tr>
+      <tr><td data-l="#">M6</td><td class="w" data-l="Milestone">Node and recovery: scheduled work, authenticated <code>plainkeep serve</code>, backups, history, Git bridge</td><td class="w" data-l="Proof">Operate with the owner's computer offline, restore independently, settle pending work, refuse stale authority</td><td class="w" data-l="Claims"><code>backup-vault</code>, <code>recovery-service</code> (node)</td></tr>
+      <tr><td data-l="#">M7</td><td class="w" data-l="Milestone">Production database: <code>postgres-object</code> with S3-compatible storage, snapshots, retention, <b>move</b></td><td class="w" data-l="Proof">The fault-injected storage and transfer suite on PostgreSQL and a real S3-compatible service, including restoration into a new generation; move and collection machines model-checked</td><td class="w" data-l="Claims"><code>transfer-move</code>, <code>recovery-service</code> (hosted)</td></tr>
+      <tr><td data-l="#">M8</td><td class="w" data-l="Milestone">Replication: the folder replica protocol and carrier routes</td><td class="w" data-l="Proof">Delayed saves, deliberate restores, disappearing files, divergent binaries and expired cursors preserve every unresolved version</td><td class="w" data-l="Claims"><code>replica-folder</code>, <code>replica-history</code></td></tr>
+      <tr><td data-l="#">M9</td><td class="w" data-l="Milestone">Multiplayer: one authenticated owner per document, editor bindings, agent submissions, whole-branch review</td><td class="w" data-l="Proof">Cross-language convergence, durable acknowledgement, authorisation, crash recovery, offline reconnect and exact take-out after co-editing</td><td class="w" data-l="Claims"><code>live-authority</code>, <code>live-client</code></td></tr>
+      <tr><td data-l="#">M10</td><td class="w" data-l="Milestone">Public extension ecosystem: the sandboxed SDK, a registry with TUF metadata</td><td class="w" data-l="Proof">An independent developer builds and distributes a useful module that passes the capability, resource and interoperability tests</td><td class="w" data-l="Claims">—</td></tr>
+      <tr><td data-l="#">M11</td><td class="w" data-l="Milestone">Additional deployments: the edge adapter, other runtimes and host bridges</td><td class="w" data-l="Proof">Each passes the same claims and fixtures as its conventional counterpart, with declared limits</td><td class="w" data-l="Claims">per adapter</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Investigations start earlier: Automerge admission and text offsets (M0–M1), a real 10,000-image collection (M1), CSV and JSONL at 10⁴, 10⁵ and 10⁶ rows (M1–M2), PostgreSQL and S3 publication (M1), mdbase pack interop (M2), a WebAssembly module by an unfamiliar developer (M2–M3), a Durable Object profile (after M1).</p>
+</section>
+
+<section id="pages">
+  <div class="sec-head"><h2>Pages</h2><p>Every page keeps its own link. The <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB">Design Map</a> lists every page and document.</p></div>
+  <nav class="pk-nav" aria-label="Related pages">
+    <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB"><small>Map</small><b>Plainkeep · Design Map</b></a>
+    <a href="https://claude.ai/artifact/FAhAWqmzMVUcsGFszP5fC1"><small>Previous page, superseded by this page</small><b>Page 38 · Format 0.17</b></a>
+    <a href="https://claude.ai/artifact/Xz2FPt5PNoGxfBb2k6SSZy"><small>Levels walkthrough</small><b>Page 36 · One vault, every level</b></a>
+    <a href="https://claude.ai/artifact/YXJmFn9Fk1w4b9LLXdC5LA"><small>Format 0.16 explainer, still valid for the file rules</small><b>Page 35 · Format 0.16</b></a>
+    <a class="cur" href="#top" aria-current="page"><small>This page</small><b>Page 40 · Format 0.18</b></a>
+  </nav>
+</section>
+
+<footer>
+  <p>Sources: <span class="mono">docs/design/redesign/spec/pkf-0.18.md</span> and its parts (<span class="mono">spec/pkf-0.18-*.md</span>: Records, Contracts, Storage, Store-SQL, Transfer, Replication, Collaboration, Hosts, Query, Conformance), <span class="mono">spec/pkf-essentials-0.18.md</span>, <span class="mono">engine/core-r18.md</span>, <span class="mono">engine/module-sdk-1.md</span>, <span class="mono">engine/policy-1.md</span>, <span class="mono">products/README.md</span> and the eight product designs, and <span class="mono">pages/39-review-response.md</span> (decisions R158–R242), 13 December 2026.</p>
+  <p>PKF 0.18 and Core r18 are design. Collaboration, replication, move and restore beyond their SQL transitions, the <code>agent-skills</code> profile, the mdbase mapping, the module runtime beyond the palette run, and every product are <b>staged</b>: specified, not yet run against an implementation. The runs behind this round are the Store-SQL procedures on SQLite 3.53.1 and PostgreSQL 17.11 with a stand-in decoder, the Query fixes on SQLite 3.42.0, the palette component on wasmtime 51.0.0, the module schema check, the two mdbase digests and the Files hash recomputation. Paths, people, hashes and JSON values shown are the specifications' examples or illustrative.</p>
+</footer>
+</div>
+
+<script>
+{
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+  /* nodes of the transfer diagram */
+  const C = {
+    f:[['folder','Folder vault','a folder or Git working tree'],['replica','Replica','a folder with proven bases']],
+    t:[['pin','Capture and pin','a revision, or a folder capture'],['copy','Verified copy','materialise, re-read every byte'],['move','Move state machine','active → draining → frozen → moved'],['receipt','Receipt','the transfer’s immutable account']],
+    s:[['db','Database store','postgres-object · pkf-store/3'],['bucket','Object bucket','objects/sha256/<hex>'],['gen','Backups and generations','a restore claims generation g+1']],
+    r:[['proposal','Proposal','kept for a person, never a guessed merge'],['person','A person decides','a checked publication']]
+  };
+  for (const [fl, cells] of Object.entries(C))
+    document.querySelector(`[data-floor="${fl}"]`).innerHTML = cells.map(([id,b,s]) => `<div class="cell" data-id="${id}"><i></i><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+  /* five paths, each a list of [node, text] steps (Transfer §§1–3, 5–7; Storage §§2–3; Replication §§4–6, 8.6) */
+  const P = [
+    {k:'copy', t:'Copy a folder into a hosted store', ms:'M1 copy · M7 PostgreSQL', lv:'A0–A4 → A5',
+     s:[
+      ['folder','The source is a folder or Git working tree. An import into a database store is a <b>copy</b>: the folder stays authoritative, and the store becomes a verified snapshot of it.'],
+      ['pin','<b>Capture.</b> A folder source has a capture instead of a revision. Its receipt says whether it was a filesystem snapshot, controlled quiescence or a verified observed inventory.'],
+      ['pin','<b>Close and bind.</b> The closure is computed and every refusal listed at once; then the preview is shown and the approval binds its digest. A preview is never shown before the pin.'],
+      ['db','<b>Materialise</b> into a fresh store: the profile’s empty schema. Notes, <code>.base</code> files and files under <code>plainkeep/</code> of at most 8 MiB become <code>contents</code> rows. No head row exists yet.'],
+      ['bucket','Every other file goes to the object store at <code>objects/sha256/&lt;hex&gt;</code>. The placement rule reads only path and size, so every program places a file the same way.'],
+      ['copy','<b>Verify</b> by an independent read-back: manifests are rebuilt from the staged rows and every <code>contents</code> row and object is hashed, never reusing the writer’s buffers. Each manifest must equal the pinned one byte for byte, otherwise <code>tree-mismatch</code>.'],
+      ['receipt','<b>Record.</b> The receipt is written, and the store gets its first head: generation 1, sequence 1, cause <code>transfer-activation</code>, origin <code>capture:&lt;manifest hash&gt;</code>. Unless the person chose a deliberate fork, the head is <code>frozen</code> and every write gets <code>head-fenced</code>.'],
+      ['folder','<b>Keep the source.</b> No transfer deletes, overwrites or collects its source. Keeping both writable and reconciled would be replication, not a transfer.']
+     ]},
+    {k:'move', t:'Move it, so the database is the authority', ms:'M7', lv:'A0–A4 → A5',
+     s:[
+      ['move','<b>Preflight</b> runs the closure checks on a provisional capture, so refusals appear before anything is fenced. <b>T1</b>: the source goes <code>active → draining</code> and records the transfer id.'],
+      ['folder','<b>Drain.</b> New plans, sessions and replica submissions are refused with <code>head-fenced</code> (draining). Open live documents publish and turn read-only. What cannot be published goes into the drafts package, offered as proposals at the destination.'],
+      ['pin','<b>Pin</b> the final revision P. No publication can follow it, because draining refuses new work. Close and bind run on P, and the approval binds the digest.'],
+      ['db','<b>Stage and verify</b> into the destination, with object-class bytes in its bucket. <b>T3</b>: <code>staged → verified</code>. It is still not readable as a vault.'],
+      ['move','<b>T4</b> freezes the source, expecting P’s sequence, under term T+1. A folder fences cooperating plainkeep writers only, so it is captured again; if it drifted, the move re-pins and re-stages, up to 3 rounds, then fails with <code>capture-drift</code>.'],
+      ['db','<b>T5</b> activates the destination: its single outcome slot is written <code>active</code>, and its first head names P as its origin. Repeating T5 with the same transfer id returns the same head.'],
+      ['move','<b>T6</b> marks the source <code>moved</code>, with the destination’s <code>store_id</code> and generation. If the slot cannot be read, the source stays frozen (<code>move-uncertain</code>); no timeout unfreezes it.'],
+      ['receipt','<b>Receipt.</b> The folder is kept until the person accepts the destination. An edit made there later is <code>edited-after-move</code> and is offered to the destination as a replica candidate, with P’s bytes as its known base.']
+     ]},
+    {k:'out', t:'Take it out again as files', ms:'M1 copy · M7 move', lv:'A5 → A0',
+     s:[
+      ['db','Take-out is available at any time without a support request. It is a <b>copy</b> by default, and a move when the owner leaves the service.'],
+      ['pin','The pin waits for each open live document to publish (trigger <code>pin</code>). The receipt records that live documents were published before the pin, and any note pinned at its last publication.'],
+      ['bucket','Take-out may be served from a bucket snapshot. Snapshots let a vault be restored with the database lost; they verify every manifest and its reachable bytes before publication.'],
+      ['folder','<b>Materialise</b> into a fresh folder: a path that does not exist, staged in a directory beside it. An export writes every entry’s exact bytes, wherever the store kept them.'],
+      ['copy','<b>Verify</b> by a fresh walk of the folder that hashes every file. The manifests must equal the revision’s byte for byte.'],
+      ['folder','<b>Executable host state is held.</b> Entries a host profile marks as code (<code>.obsidian/plugins/**</code>, <code>.github/workflows/**</code>) and executable host-overlay entries are carried byte for byte, verified, as the <b>host-held</b> package beside the folder (<code>&lt;destination&gt;.packages/host-held/</code>). They stay inert until moving them in is approved under Policy §5; the host tree hash is unchanged.'],
+      ['receipt','The result is <code>exact</code>, or <code>incomplete</code> when the person excluded named items path by path. An incomplete result is never a move destination and never a verified complete backup.'],
+      ['folder','The take-out carries an unresolved-work report of everything still awaiting resolution. The folder opens in Obsidian and Git can commit it; nothing a higher level added is needed to read it.']
+     ]},
+    {k:'restore', t:'Restore a backup into a new generation', ms:'M6 node · M7 hosted', lv:'A4–A5',
+     s:[
+      ['gen','Three backups are separate: a <b>vault backup</b>, a <b>store backup</b> (database plus objects) and a <b>service recovery backup</b> (receipts, pending effects, collaborative working state, replica registrations). None substitutes for another.'],
+      ['bucket','A vault backup is a pinned, verified copy in the bucket-snapshot layout. Each capture is checked against the pinned hash, never size and timestamps, and <code>head.json</code> is created last with no replace.'],
+      ['gen','A <b>restore</b> verifies first: <code>head.json</code>, every manifest and every object by full SHA-256. It never writes into the place it replaces until verification passed, and it restores no credentials.'],
+      ['gen','Over the same store it claims generation g+1 with a create-only record <code>generations/&lt;20 digits&gt;.json</code>; a lost race takes the next number. Into a fresh place it gets a new <code>store_id</code> and generation 1.'],
+      ['db','The head transaction names the new generation. Every revision (g, n) after the restore point is <b>retired</b>: a fact of history on which nothing is accepted. A writer of the old generation gets <code>head-fenced</code>.'],
+      ['replica','A change that returns naming a retired revision is quarantined (<code>generation-retired</code>). A replica bootstraps against the new generation, and each pending version becomes a proposal showing its retired base.'],
+      ['proposal','Collaborative documents are retired and their accepted, unpublished changes are offered as drafts. A restored service serves read-only until an administrator confirms the recovery report.']
+     ]},
+    {k:'git', t:'A Git pull whose base cannot be proven', ms:'M8', lv:'A0–A4',
+     s:[
+      ['folder','Every copy is a Git clone, so Git is the carrier. A pull, merge, checkout or reset triggers a full reconciliation; file watchers are only hints.'],
+      ['replica','Each changed file whose commit’s parent blob is known has <code>declared</code> evidence: that blob is its base. Otherwise the candidate bases are the newest local anchor and the states after it, within 16 states and 30 days.'],
+      ['replica','Here the base cannot be proven: the replica has no state for the path (<code>base-unknown</code>), or a candidate’s bytes are no longer retained (<code>base-expired</code>). Agreement among the states that happen to be retained is never enough.'],
+      ['proposal','Decision row 8: a <b>version proposal</b>, <code>outside-edit-unbased</code>. No base is inferred from the nearest historical bytes, and nothing is merged.'],
+      ['proposal','The proposal holds the whole version and lists the likely bases, newest first, each with the outcome a merge against it would give. The local file keeps the version; the path is <code>diverged</code>.'],
+      ['person','A person resolves it by a checked publication: publish the version, publish a candidate’s merge, keep the store’s bytes, or publish an edited result, with the proposal’s <code>current</code> as precondition.'],
+      ['db','The store publishes the decision as a new revision. The replica then delivers the decided bytes over its version, with <code>pre</code> = the version’s raw hash. Discarding a version is an explicit, recorded decision.']
+     ]}
+  ];
+
+  const bar = document.getElementById('pathBar'), cv = document.getElementById('cv'), walk = document.getElementById('walk');
+  bar.innerHTML = P.map((p,i) => `<button type="button" data-i="${i}" aria-pressed="false">${esc(p.t)}</button>`).join('');
+  let cur = 0, step = 0;
+  const render = () => {
+    const p = P[cur];
+    bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === cur)));
+    cv.classList.add('on');
+    cv.querySelectorAll('.cell').forEach(c => {
+      const nums = p.s.map((x,j) => x[0] === c.dataset.id ? j + 1 : 0).filter(Boolean);
+      c.classList.toggle('hit', nums.length > 0);
+      c.classList.toggle('now', p.s[step][0] === c.dataset.id);
+      c.querySelector('i').textContent = nums.join(', ');
+    });
+    walk.innerHTML = `<h3>${esc(p.t)}</h3><div class="meta"><span class="pill">level ${esc(p.lv)}</span><span class="pill ms">${esc(p.ms)}</span><span class="pill">staged</span></div>`
+      + `<ol>${p.s.map((x,j) => `<li><button type="button" data-j="${j}"${j === step ? ' aria-current="step"' : ''}><span>${x[1]}</span></button></li>`).join('')}</ol>`
+      + `<div class="ctl"><button type="button" data-m="-1"${step === 0 ? ' disabled' : ''}>Previous</button><button type="button" data-m="1"${step === p.s.length - 1 ? ' disabled' : ''}>Next</button><span>Step ${step + 1} of ${p.s.length}</span></div>`;
+  };
+  bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cur = +b.dataset.i; step = 0; render(); });
+  walk.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.j !== undefined) step = +b.dataset.j;
+    else if (b.dataset.m) step = Math.max(0, Math.min(P[cur].s.length - 1, step + +b.dataset.m));
+    const keep = b.dataset.m ? b.dataset.m : null;
+    render();
+    if (keep) { const n = walk.querySelector(`[data-m="${keep}"]`); if (n && !n.disabled) n.focus(); else { const o = walk.querySelector('.ctl button:not([disabled])'); if (o) o.focus(); } }
+    else { const n = walk.querySelector(`[data-j="${step}"]`); if (n) n.focus(); }
+  });
+  render();
+}
+</script>
+</body>
+</html>

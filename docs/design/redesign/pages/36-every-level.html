@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plainkeep · Page 36 · One vault, every level</title>
+<meta name="claude:search" content="An explainer for the Plainkeep design series showing how one PKF vault is used at each adoption level, from a person's Obsidian folder and an organisation's GitHub handbook, through the plainkeep CLI, app and always-on node, to the hosted web app with a database and a bucket. It walks through each level with file trees and commands, explains lossless moves between levels, and maps how every plainkeep product is built on Core. Paper-and-ink pages with dark file-tree panels, a staircase of levels, and an interactive layer explorer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: the same filing cabinet as Page 31. One recurring picture: a staircase of levels A0–A5
+   standing on one logical vault. Dark "file tree" panels show what a person sees; the rest is quiet paper. */
+:root{
+  --bg:oklch(97.4% .006 250); --surface:oklch(99.5% .003 250); --sunk:oklch(94.6% .008 250);
+  --ink:oklch(23% .03 262); --muted:oklch(47% .025 262); --line:oklch(87% .012 255);
+  --accent:oklch(47% .19 266); --accent-soft:oklch(93% .04 266); --on-accent:oklch(99% 0 0);
+  --old:oklch(52% .15 45); --old-soft:oklch(94% .035 60);
+  --new:oklch(46% .11 165); --new-soft:oklch(94% .035 165);
+  --mod:oklch(48% .13 235); --mod-soft:oklch(94% .03 235);
+  --panel:oklch(22% .022 262); --panel-2:oklch(27% .024 262); --panel-ink:oklch(90% .012 255);
+  --panel-dim:oklch(64% .02 258); --panel-hl:oklch(80% .12 165); --panel-bad:oklch(76% .13 55);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --mod:oklch(78% .1 235); --mod-soft:oklch(28% .045 235);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --mod:oklch(78% .1 235); --mod-soft:oklch(28% .045 235);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);margin:0;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:750;font-stretch:92%;letter-spacing:-.012em}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--sunk);padding:.08em .36em;border-radius:4px;overflow-wrap:anywhere}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-block:56px 30px}
+.kicker{font:600 .74rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.16rem;color:var(--muted);margin-top:18px;max-width:64ch}
+blockquote.owner{margin:22px 0 0;padding:14px 18px;border-left:3px solid var(--old);background:var(--surface);border-radius:0 8px 8px 0;max-width:78ch}
+blockquote.owner p{font-size:.95rem;font-style:italic;max-width:none}
+blockquote.owner cite{display:block;margin-top:6px;font:500 .78rem/1.4 var(--mono);font-style:normal;color:var(--muted)}
+nav.toc{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:14px;border-block:1px solid var(--line);font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--accent)}
+
+section{padding-block:60px 12px}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.grid>*{min-width:0}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.two>*{min-width:0}
+.three{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+
+/* file-tree and code panels */
+.tree{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.tree header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--panel-2);font:600 .76rem/1.3 var(--mono);letter-spacing:.05em}
+.tree header em{font-style:normal;color:var(--panel-dim);font-weight:400}
+.tree pre{margin:0;padding:16px;overflow-x:auto;font:400 .8rem/1.7 var(--mono);flex:1}
+.tree .c{color:var(--panel-dim)} .tree .hl{color:var(--panel-hl)} .tree .bad{color:var(--panel-bad)}
+.tree .n{color:var(--panel-hl);font-weight:600}
+.tree .dim{color:var(--panel-dim);opacity:.8}
+.panels{display:grid;gap:12px;align-content:start;min-width:0}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start;min-width:0}
+.card p,.card li{font-size:.93rem;color:var(--muted)}
+.card ul{margin:0;padding-left:18px;display:grid;gap:5px}
+.card b{color:var(--ink);font-weight:600}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.w{white-space:normal}
+td code{white-space:nowrap}
+/* stacked tables: label per cell under 600px */
+.tbl.stk table{min-width:0}
+@media (max-width:600px){
+  .tbl.stk table{font-size:13px}
+  .tbl.stk thead{display:none}
+  .tbl.stk tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .tbl.stk tr:last-child{border-bottom:0}
+  .tbl.stk td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;white-space:normal!important}
+  .tbl.stk td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;font:600 .7rem/1.7 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .tbl.stk td code{white-space:normal}
+}
+
+.rulebox{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface);padding:18px 20px;font-size:1.04rem;line-height:1.55}
+.rulebox ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;font-size:.97rem}
+.st{font:600 .68rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:3px;white-space:nowrap;display:inline-block}
+.st.go{background:var(--new-soft);color:var(--new)} .st.gate{background:var(--old-soft);color:var(--old)} .st.later{background:var(--sunk);color:var(--muted)} .st.acc{background:var(--accent-soft);color:var(--accent)}
+
+.steps{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--new);border-radius:0 0 8px 8px;padding:14px;font-size:.88rem;color:var(--muted)}
+.steps li::before{content:"Step " counter(s);display:block;font:600 .7rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--new);margin-bottom:6px}
+.steps li b{color:var(--ink)}
+
+/* staircase of levels */
+.stair{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;margin-top:34px}
+.rung{display:grid;gap:6px;align-content:start;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px 8px 0 0;padding:14px 12px;min-height:var(--h);min-width:0}
+.rung:hover{border-color:var(--accent);background:var(--accent-soft)}
+.rung i{font:700 1.4rem/1 var(--display);font-style:normal;color:var(--accent)}
+.rung b{font:700 1rem/1.2 var(--display)}
+.rung span{font-size:.82rem;color:var(--muted);line-height:1.4}
+.rung small{font:500 .7rem/1.45 var(--mono);color:var(--muted);border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
+.rung small em{font-style:normal;color:var(--new)}
+.rung.later{border-top-style:dashed}
+.ground{margin-top:0;background:var(--new-soft);color:var(--new);border-radius:0 0 8px 8px;padding:12px 16px;font:600 .84rem/1.4 var(--mono);text-align:center}
+.moves{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font:500 .8rem/1.4 var(--mono);color:var(--muted)}
+.moves div{border:1px dashed var(--line);border-radius:6px;padding:8px 10px}
+.moves b{color:var(--ink);font-weight:600}
+@media (max-width:820px){
+  .stair{grid-template-columns:1fr;gap:6px}
+  .rung{min-height:0;border-radius:8px;border-top-width:1px;border-left:4px solid var(--accent)}
+  .rung.later{border-left-style:dashed;border-top-style:solid}
+  .ground{border-radius:8px;margin-top:6px}
+  .moves{grid-template-columns:1fr}
+}
+
+/* walkthroughs */
+.walk{border-top:1px solid var(--line);padding-top:34px;margin-top:34px;scroll-margin-top:12px}
+.walk:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.walk-head{display:grid;gap:8px;margin-bottom:20px}
+.walk-head .lv{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.walk-head h3{font:750 clamp(1.3rem,2.6vw,1.65rem)/1.15 var(--display);font-stretch:92%}
+.walk-head p{color:var(--muted)}
+.walk-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:start}
+@media (max-width:860px){.walk-body{grid-template-columns:1fr}}
+.points{margin:0;padding-left:20px;display:grid;gap:9px;font-size:.95rem}
+.points li::marker{color:var(--accent)}
+.points b{font-weight:600}
+.sub{margin-top:22px;display:grid;gap:12px}
+.sub>h4{margin:0;font:700 1rem/1.2 var(--display)}
+
+/* where each part runs */
+.dev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.dev{grid-template-columns:1fr}}
+.dev>div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:8px;align-content:start}
+.dev h4{margin:0;font:750 1.1rem/1.2 var(--display)}
+.dev .role{font:500 .76rem/1.3 var(--mono);color:var(--accent)}
+.dev ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:.88rem;color:var(--muted)}
+
+/* ingestion pipeline */
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media (max-width:980px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.pipe{grid-template-columns:1fr}}
+.pipe>div{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--mod);border-radius:0 0 8px 8px;padding:12px;display:grid;gap:6px;align-content:start}
+.pipe>div:nth-child(1){border-top-color:var(--muted)} .pipe>div:nth-child(3),.pipe>div:nth-child(4){border-top-color:var(--old)} .pipe>div:nth-child(6){border-top-color:var(--new)}
+.pipe small{font:600 .7rem/1 var(--mono);color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.pipe>div>b{font:700 1rem/1.2 var(--display)}
+.pipe p{font-size:.84rem;color:var(--muted)}
+
+/* layer stack */
+.layers{display:grid;gap:6px}
+.layer{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) minmax(0,210px);gap:16px;align-items:center;border-radius:8px;padding:13px 16px;border:1px solid var(--line);background:var(--surface);border-left:4px solid var(--c,var(--accent))}
+@media (max-width:760px){.layer{grid-template-columns:1fr;gap:4px}}
+.layer>b{font:800 1.12rem/1.15 var(--display);color:var(--c,var(--accent))}
+.layer .what{font-size:.9rem;color:var(--muted)}
+.layer .who{font:500 .76rem/1.45 var(--mono);color:var(--muted)}
+.layers .gap{font:500 .74rem/1 var(--mono);color:var(--muted);text-align:center;padding:2px 0}
+
+/* explorer */
+.ex{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.ex{grid-template-columns:1fr}}
+.pick{display:grid;gap:14px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-right:4px}
+@media (max-width:900px){.pick{position:static;max-height:none}}
+.pick h4{margin:0 0 6px;font:600 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pick .g{display:grid;gap:5px}
+.pick button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:2px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:.9rem;min-height:44px;color:var(--ink)}
+.pick button small{font:400 .72rem/1.3 var(--mono);color:var(--muted)}
+.pick button:hover{border-color:var(--accent)}
+.pick button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pick button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.canvas{display:grid;gap:6px}
+.floor{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:stretch;border-radius:10px;padding:9px;background:var(--surface);border:1px solid var(--line)}
+@media (max-width:600px){.floor{grid-template-columns:1fr}}
+.floor>.lab{display:grid;align-content:center;gap:3px;padding:6px 8px;border-radius:7px;background:var(--sunk)}
+.floor>.lab b{font:750 .98rem/1.1 var(--display);color:var(--fc,var(--ink))}
+.floor>.lab span{font-size:.74rem;color:var(--muted);line-height:1.3}
+.floor.nocore{border-style:dashed}
+.cells{display:flex;flex-wrap:wrap;gap:6px}
+.cell{flex:1 1 120px;border:1px solid var(--line);border-radius:7px;padding:7px 9px;background:var(--bg);display:grid;gap:2px;position:relative;transition:opacity .2s,border-color .2s,box-shadow .2s}
+.cell b{font-size:.82rem;font-weight:600}
+.cell span{font-size:.71rem;color:var(--muted);line-height:1.35}
+.cell i{position:absolute;top:-9px;right:-6px;font:600 .68rem/1 var(--mono);font-style:normal;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 6px;display:none}
+.canvas.on .cell{opacity:.3}
+.canvas.on .cell.hit{opacity:1;border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.canvas.on .cell.hit i{display:block}
+.arrow{text-align:center;font:500 .72rem/1.2 var(--mono);color:var(--muted);padding:1px 0}
+.flow{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:16px 18px;display:grid;gap:10px}
+.flow .meta{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font:500 .74rem/1 var(--mono);padding:6px 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+.pill.ms{border-color:var(--accent);color:var(--accent)}
+.flow ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.flow li{font-size:.92rem}
+.flow li b{font-weight:600}
+.flow .note{font-size:.86rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}}
+
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filter button{font:500 .86rem/1 var(--body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:38px}
+.filter button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.filter button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+footer{padding-block:44px 64px;color:var(--muted);font-size:.86rem}
+footer p{max-width:84ch}
+footer p+p{margin-top:8px}
+/* pk-nav: standard Pages section */
+.pk-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.pk-nav a,.pk-nav div{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--ink)}
+.pk-nav a:hover{border-color:var(--accent)}
+.pk-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-nav small{font:600 .68rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pk-nav b{font:700 .98rem/1.25 var(--display)}
+.pk-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top" id="top">
+  <div class="kicker">Plainkeep · Page 36 · explainer · 10 Dec 2026 · current · storage and live details updated in Page 40</div>
+  <h1 style="margin-top:16px">One vault, every level.</h1>
+  <p class="lede">Use PKF as minimally as the format alone, or build on it with plainkeep's engine, node and hosted web app: at every level it stays one vault, which a person or an organisation can move up into the hosted service and take back out to plain files for GitHub or Obsidian, without loss.</p>
+  <blockquote class="owner">
+    <p>"…a user or organisation can import their local format vault into the db + bucket based webapp we host and operate, or do the opposite take out into static format and binaries into their vault that they later might share through github repo instead of using the webapp, or using it with obsidian or other supported editor apps."</p>
+    <cite>The owner's statement, 10 Dec 2026, recorded on Page 34</cite>
+  </blockquote>
+
+  <nav class="stair" aria-label="Adoption levels A0 to A5">
+    <a class="rung" href="#a0" style="--h:230px"><i>A0</i><b>Files</b><span>A folder or a Git repository. Obsidian, any editor, GitHub's web view; agents read <code>AGENTS.md</code> and the skill.</span><small>Needs nothing from plainkeep</small></a>
+    <a class="rung" href="#a1" style="--h:255px"><i>A1</i><b>Repo tools</b><span>A0 plus the kit's <code>pkf</code> script in the repository and a CI check.</span><small>Needs the PKF kit · claims <em>files-read, files-write, checked-write 1, store-folder, git</em></small></a>
+    <a class="rung" href="#a2" style="--h:280px"><i>A2</i><b>CLI and MCP</b><span>Core on a laptop.</span><small>Needs Core · adds <em>checked-write 2, types, query-1, transfer, obsidian</em></small></a>
+    <a class="rung later" href="#a3" style="--h:305px"><i>A3</i><b>App</b><span>The editor application, later.</span><small>Needs Core · claims as A2</small></a>
+    <a class="rung" href="#a4" style="--h:330px"><i>A4</i><b>Node</b><span>An always-on node: carrier sync, jobs, first-party modules, backup.</span><small>Needs Core and modules · adds <em>replication</em> (carrier mode)</small></a>
+    <a class="rung" href="#a5" style="--h:355px"><i>A5</i><b>Cloud</b><span>The hosted web app: records in a database, files in a bucket, organisations.</span><small>Needs the hosted service · adds <em>store-objects</em></small></a>
+  </nav>
+  <div class="ground">The same logical vault at every level: the same bytes at the same paths</div>
+  <div class="moves">
+    <div><b>Going up →</b> add a script and a CI check; install Core and turn features on with a preview; add a node on the carrier you already use; import into the cloud.</div>
+    <div><b>← Going down</b> take-out from the cloud to a folder, a Git repository or an archive; Core can be taken away again; the vault still opens at A0.</div>
+  </div>
+
+  <div class="rulebox" style="margin-top:22px">
+    <b>The guarantee</b> (PKF 0.16, Suite §2)
+    <ul>
+      <li>Every level reads and writes the same logical vault.</li>
+      <li>Moving between any two levels is a lossless transfer, in both directions.</li>
+      <li>Nothing a higher level adds is needed to read or edit the vault at A0.</li>
+      <li>Take-out from A5 is always available, complete, verified against the tree hash, and needs no support request.</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#walk">Six walkthroughs</a><a href="#a0">A0 Obsidian</a><a href="#a1">A0/A1 GitHub</a><a href="#a2">A2 Laptop</a><a href="#a3">A3 App</a><a href="#a4">A4 Node</a><a href="#a5">A5 Cloud</a><a href="#moving">Moving between levels</a><a href="#core">Building on Core</a><a href="#build">Staged and build order</a><a href="#pages">Pages</a>
+</nav>
+
+<section id="walk">
+  <div class="sec-head">
+    <h2>Six walkthroughs, one per level</h2>
+    <p>Each one shows what sits on disk and what a person or agent types. File names and outputs are illustrative; commands, keys and paths come from the 0.16 specifications. Where a command's exact argument form belongs to a tool not yet built, the walkthrough says so.</p>
+  </div>
+
+  <!-- A0 -->
+  <article class="walk" id="a0">
+    <div class="walk-head">
+      <div class="lv"><span class="st acc">A0 · Files</span><span class="st later">needs nothing from plainkeep</span></div>
+      <h3>A person's Obsidian vault</h3>
+      <p>The vault is the folder Obsidian already opens. It is a PKF vault the moment it exists.</p>
+    </div>
+    <div class="walk-body">
+      <ul class="points">
+        <li><b>Opening writes nothing.</b> A folder of Markdown with no headers, ids or types is valid. No tool, plainkeep included, writes to a vault it was only asked to open.</li>
+        <li><b>The title is the file name.</b> Properties go in an optional YAML header between two lines that are exactly <code>---</code>. Links are wikilinks, Obsidian's default.</li>
+        <li><b>Devices carry it as they do today.</b> Obsidian Sync or iCloud moves the files. PKF calls them carriers and asks nothing of them.</li>
+        <li><b>Features wait for the person.</b> Types, ids and conventions mean something only after the vault turns them on, with a preview first. Only then does <code>plainkeep/</code> appear.</li>
+        <li><b>An agent with nothing installed</b> reads <code>AGENTS.md</code> and the PKF skill, finds notes by text search, and edits files directly following Essentials, or writes a proposal file under <code>plainkeep/proposals/</code>.</li>
+        <li><b>The owner check still applies.</b> While Obsidian has the vault open, the owner is Obsidian's plugin. Without the plugin there is no owner to write, so the agent's edit becomes a proposal for the person.</li>
+      </ul>
+      <div class="panels">
+        <div class="tree"><header><span>My vault/</span><em>what Obsidian shows, plus dot folders</em></header><pre>Home.md
+Kitchen renovation.md        <span class="c">title "Kitchen renovation"</span>
+Projects/Roof.md
+Tasks/Kitchen.md
+Rooms/Kitchen.md             <span class="bad">same title: [[Kitchen]] is ambiguous</span>
+Journal/2026-12-10.md
+templates/Task template.md   <span class="c">starts with # {{title}}</span>
+AGENTS.md                    <span class="c">how agents work in this vault</span>
+<span class="dim">.obsidian/                   Obsidian's settings, never notes</span>
+<span class="hl">plainkeep/</span>                   <span class="c">only once a feature is on</span>
+  vault.md  types/  proposals/</pre></div>
+        <div class="tree"><header><span>An agent at A0</span><em>"Mark the kitchen task done"</em></header><pre><span class="n">find</span>    text search: Tasks/Kitchen.md, Rooms/Kitchen.md
+        <span class="bad">[[Kitchen]] matches two notes: not a target</span>
+        use Tasks/Kitchen.md, the path it opened and read
+<span class="n">type</span>    plainkeep/types/task.type.md: done is a status
+<span class="n">edit</span>    status: active  →  status: done
+        nothing else in the file changes
+<span class="n">owner</span>   Obsidian open, no plugin: no owner to write
+        → <span class="hl">plainkeep/proposals/&lt;uid&gt;.md</span> for the person</pre></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- A0/A1 -->
+  <article class="walk" id="a1">
+    <div class="walk-head">
+      <div class="lv"><span class="st acc">A0 / A1 · Repo tools</span><span class="st later">needs the PKF kit at A1</span><span class="st gate">Git profile staged</span></div>
+      <h3>An organisation's handbook on GitHub</h3>
+      <p>One repository is the home of the organisation's wiki and standard operating procedures. People edit in Obsidian, any editor or GitHub's web editor; agents propose by pull request. This is the reference scenario of the Git host profile (Hosts §3.1).</p>
+    </div>
+    <div class="walk-body">
+      <ul class="points">
+        <li><b>Seeded once from the kit, then the organisation's own:</b> <code>AGENTS.md</code>, <code>README.md</code>, <code>.gitattributes</code>, <code>.gitignore</code>, the CI workflow and <code>pkf</code>. No implementation regenerates them.</li>
+        <li><b><code>links: markdown</code></b> in the manifest, because GitHub shows <code>[[wikilinks]]</code> as text. Obsidian is set to Markdown links with relative paths, so GitHub opens them too. An edited link keeps the form it had.</li>
+        <li><b><code>* -text</code></b> in <code>.gitattributes</code>, so Git never converts line endings. Every hash is over the working-tree bytes, and two clones must agree.</li>
+        <li><b>Agents work in their own clone.</b> They set <code>PKF_EXCLUSIVE=1</code> only in a clone they created, never pass <code>--as-owner</code>, and make level-1 checked writes with <code>pkf</code>: read, re-check the raw hash, write aside, rename.</li>
+        <li><b>A pull request is the proposal.</b> Branch <code>pkf/proposal/&lt;uid&gt;</code>, the proposal record <code>plainkeep/proposals/&lt;uid&gt;.md</code> on the branch, and the merge as the acceptance. Who may merge is the Git host's permissions.</li>
+        <li><b>The CI check</b> runs <code>pkf lint</code> on every push and pull request. It fails on an error, or on a hold or refusal the change introduces; faults already in the vault never fail a change that does not touch them.</li>
+        <li><b>At A0 the same repository works without <code>pkf</code>:</b> agents edit following Essentials, and the pull request alone is the proposal.</li>
+        <li><b>Large originals</b> go in a declared external root or in Git LFS. An LFS pointer without its content is an unavailable file: writes to it hold.</li>
+      </ul>
+      <div class="panels">
+        <div class="tree"><header><span>handbook/</span><em>Hosts §3.1</em></header><pre>AGENTS.md                  <span class="c">how agents work here; propose by PR</span>
+README.md                  <span class="c">the home hub, shown first by GitHub</span>
+<span class="dim">.gitattributes             * -text</span>
+<span class="dim">.gitignore                 .trash/, .obsidian/workspace*.json</span>
+<span class="dim">.github/workflows/pkf.yml  the CI check; a dot folder, never notes</span>
+pkf                        <span class="c">the kit's script (A1)</span>
+plainkeep/vault.md         <span class="hl">links: markdown</span>, timezone, features
+plainkeep/types/           <span class="c">type notes, if types are on</span>
+templates/
+Engineering/  People/  Policies/  Runbooks/</pre></div>
+        <div class="tree"><header><span>An agent's change, end to end</span><em>level 1, no Core</em></header><pre><span class="c"># in a clone the agent created for this task</span>
+$ export PKF_EXCLUSIVE=1
+$ git switch -c pkf/proposal/&lt;uid&gt;
+$ pkf read Runbooks/Deploy.md
+$ pkf set Runbooks/Deploy.md …   <span class="c">argument form is the kit's</span>
+  {"valid": true, "outcome": "applied", …}   <span class="c">exit 0</span>
+$ git commit … &amp;&amp; git push        <span class="c">record file on the branch</span>
+<span class="n">pull request</span>
+  CI  pkf lint                   <span class="c">exit 1 on a new hold or refusal</span>
+  CI  pkf proposal check --git   <span class="c">bytes still match at the merge</span>
+<span class="n">merge</span> by a person with write access = <span class="hl">acceptance</span>
+      the merge commit is the receipt</pre></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- A2 -->
+  <article class="walk" id="a2">
+    <div class="walk-head">
+      <div class="lv"><span class="st acc">A2 · CLI and MCP</span><span class="st later">needs Core</span><span class="st go">M1</span></div>
+      <h3>plainkeep on a laptop, with Obsidian open</h3>
+      <p>Core runs over the same folder. Installing it changes nothing in the notes.</p>
+    </div>
+    <div class="walk-body">
+      <ul class="points">
+        <li><b>Every change is one Operations request:</b> read, preview, submit, receipt. The same request is a CLI verb, an MCP tool and an HTTP endpoint, with the same result envelope <code>{valid, outcome, result, diagnostics}</code>.</li>
+        <li><b>Three checks at commit:</b> the target is the note meant, the bytes are still the ones read, and the writer is the owner. While Obsidian has the vault open, its plugin is the owner and applies the edit inside <code>Vault.process</code>.</li>
+        <li><b>Rebaseable narrow edits.</b> A <code>status</code> change carries the prior value as its own precondition. If Obsidian autosaved the body meanwhile, the edit is recomputed on the fresh bytes, at most three times, then held.</li>
+        <li><b>When the owner cannot write</b>, the edit becomes a proposal file. The person accepts it in the plugin or at the terminal (<code>plainkeep proposals accept &lt;uid&gt;</code>). No MCP tool accepts or rejects a proposal.</li>
+        <li><b>Local MCP over stdio</b>, one tool per operation. Tool input schemas come from each type's JSON Schema projection. An agent's default is <code>on_unowned: "propose"</code>.</li>
+        <li><b>Device state</b> (index, plan journal, receipts, custody) is never in the vault's inventory. Core chooses where it lives and says why at the first write: outside the vault on iCloud, inside the Git directory in a working tree, in <code>.plainkeep/</code> with Obsidian Sync only. <code>plainkeep doctor</code> repeats the reason.</li>
+        <li><b>M1 ships one desktop bridge path:</b> single-file updates through the plugin. Renames, creates and bundle writes become proposals until the full plugin in M2.</li>
+      </ul>
+      <div class="panels">
+        <div class="tree"><header><span>On disk</span><em>vault in iCloud Drive</em></header><pre>~/…/Vault/                   <span class="c">the folder: Core's native store</span>
+  Tasks/Kitchen.md
+  plainkeep/vault.md
+  plainkeep/proposals/&lt;uid&gt;.md   <span class="c">an edit waiting for the person</span>
+~/Library/Application Support/plainkeep/&lt;vault&gt;/
+  engine/&lt;context&gt;/index.sqlite    <span class="c">rebuildable</span>
+  engine/&lt;context&gt;/plans.sqlite    <span class="bad">journal, receipts: back up</span>
+  engine/&lt;context&gt;/custody/  grants.sqlite</pre></div>
+        <div class="tree"><header><span>The same task, checked</span><em>outputs abbreviated</em></header><pre>$ plainkeep search "kitchen"
+$ plainkeep target "[[Kitchen]]"
+  <span class="bad">ambiguous: Tasks/Kitchen.md, Rooms/Kitchen.md</span>
+$ plainkeep update Tasks/Kitchen.md \
+    --set status=done --prior status=active --preview
+  - status: active
+  + status: done
+$ plainkeep update Tasks/Kitchen.md \
+    --set status=done --prior status=active
+<span class="hl">exit 0  applied</span>    body autosaved meanwhile; recomputed
+<span class="n">exit 10 proposed</span>   bridge silent: plainkeep/proposals/&lt;uid&gt;.md
+<span class="bad">exit 20 contested</span>  status was already "waiting"; read again</pre></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- A3 -->
+  <article class="walk" id="a3">
+    <div class="walk-head">
+      <div class="lv"><span class="st acc">A3 · App</span><span class="st later">later · M6</span></div>
+      <h3>The editor application</h3>
+      <p>A Tauri app with Core in its backend. One engine; windows are views of it. It uses the same native store, the same checks and the same claims as A2, so moving between the app and the CLI is not a transfer at all. Its exit test is the M1 and M2 tests run through the app's host.</p>
+    </div>
+  </article>
+
+  <!-- A4 -->
+  <article class="walk" id="a4">
+    <div class="walk-head">
+      <div class="lv"><span class="st acc">A4 · Node</span><span class="st later">needs Core and modules</span><span class="st go">M4</span><span class="st gate">qualification run staged</span></div>
+      <h3>An always-on node for agents, jobs, history and backup</h3>
+      <p>A Mac mini or a VPS holds one more full copy of the vault. Agents keep working while the laptop is closed. The node writes its own records and proposes every edit to the person's notes.</p>
+    </div>
+    <div class="walk-body">
+      <ul class="points">
+        <li><b>The carrier the person already uses</b> moves the files: iCloud, Obsidian Sync or Syncthing, with the node as one more copy, or Git with the node as hub remote. A Linux node cannot use iCloud.</li>
+        <li><b>Proposals travel as files.</b> The computer is the applying member: it applies a proposal only after the person accepts it, and the outcome travels back, so nothing applies twice.</li>
+        <li><b>One door from outside:</b> <code>plainkeep serve</code>, for MCP over HTTPS and the CLI over SSH, over a private network such as Tailscale, never a public port. Tokens are named, revocable and scoped; a new agent gets <code>read</code> plus <code>propose</code> on the folders the person names.</li>
+        <li><b>Every effect is fenced.</b> A job presents its lease term at the point of effect; a disconnected Mac that still thinks it runs the morning job is refused with <code>term-stale</code>.</li>
+        <li><b>History and backup are different.</b> History is Git, kept outside the carried folder and committed from verified captures. Backups also hold the log and device state; the computer keeps its own verified backup of its receipts.</li>
+        <li><b>Freshness is reported per route:</b> "phone route last verified at …", never just "synced".</li>
+        <li><b>Recommended only once qualified:</b> a six-step acceptance run on a real carrier with a real phone, each route classified direct or relayed.</li>
+      </ul>
+      <div class="panels">
+        <div class="tree"><header><span>Mac mini (node)</span><em>a member of kind server</em></header><pre>~/Vault/                       <span class="c">full copy, carried by Syncthing</span>
+  Sources/2026-12-10 Acme contract.md   <span class="hl">the node's own record</span>
+  plainkeep/proposals/&lt;uid&gt;.md         <span class="c">an edit to your note</span>
+~/files/                       <span class="c">declared root "files", bound here</span>
+  Clients/Acme/in/contract.pdf  <span class="bad">original: append-only, sealed</span>
+history repository             <span class="c">outside the carried folder</span>
+device state                   <span class="c">index, journal, receipts, cursors</span>
+backups → a second disk or remote</pre></div>
+        <div class="tree"><header><span>plainkeep/vault.md and the record</span><em>Files §10.3</em></header><pre><span class="c"># the manifest declares the root by name</span>
+roots:
+  - "files: ~/files"
+
+<span class="c"># Sources/2026-12-10 Acme contract.md</span>
+---
+type: source
+kind: pdf
+file: "<span class="hl">root:files/Clients/Acme/in/contract.pdf</span>"
+file_sha256: 9c1e…            <span class="c">seals the original</span>
+---
+## Text
+```text pk-derived by="…" at=… sha256=3f2a…
+…derived: may be redone…
+```</pre></div>
+        <div class="tree"><header><span>~/.ssh/authorized_keys</span><em>writable only by the administrator</em></header><pre>command="plainkeep serve --key phone-agent",restrict ssh-ed25519 AAAA…
+<span class="c"># the server picks the principal for "phone-agent";
+# nothing the client sends chooses it</span>
+
+<span class="c"># a capture-only token for a Shortcut</span>
+Inbox/: apply     ops: [create]</pre></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h4>Where each part runs</h4>
+      <div class="dev">
+        <div><h4>Computer</h4><div class="role">editor · the applying member</div><ul>
+          <li>Obsidian with the plugin as the bridge</li>
+          <li>The CLI, the terminal UI, local MCP; the app later</li>
+          <li>Applies proposals from the node and phone once the person accepts them</li>
+          <li>Heavy local models when the node has none (Vision OCR, whisper)</li>
+          <li>Its own verified backup of its device state</li>
+        </ul></div>
+        <div><h4>Phone</h4><div class="role">capture · read · light edits</div><ul>
+          <li>Obsidian mobile: single checked edits; anything else becomes a proposal file</li>
+          <li>Share sheet and Shortcuts post captures to the node with a capture-only token</li>
+          <li>On-device OCR and speech in the languages Apple supports</li>
+          <li>The web app or a remote MCP client to ask and search through the node</li>
+        </ul></div>
+        <div><h4>Node</h4><div class="role">always on · member of kind server</div><ul>
+          <li>The CLI host plus the scheduler</li>
+          <li><code>plainkeep serve</code>: MCP over HTTPS and SSH, scoped tokens</li>
+          <li>Jobs: daily runs, connectors, extraction, enrichment, index, embeddings</li>
+          <li>Git history from verified captures; backups to a second place</li>
+          <li>Writes its own records; proposes every edit to the person's notes</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h4>The node's timetable</h4>
+      <p style="color:var(--muted);font-size:.93rem">Today <code>launchd</code> runs plainkeep verbs on the Mac. On Core the <code>schedule</code> module owns the timetable and the node runs it. Each job has a budget, can be cancelled, resumes after a crash, and records a pending receipt before any call with an effect. Times are examples, set per vault; schedules name a time zone and say what happens on daylight-saving days and after missed runs.</p>
+      <div class="tbl stk"><table><thead><tr><th>Job</th><th>When</th><th>Modules</th><th>What it writes</th></tr></thead><tbody id="jobs"></tbody></table></div>
+    </div>
+
+    <div class="sub">
+      <h4>One ingestion pipeline for everything saved</h4>
+      <p style="color:var(--muted);font-size:.93rem">A bookmark, an article, an X post, a photo, a video or a voice memo take the same six steps; only the extractor changes. The original is kept and sealed; anything a program extracted is marked derived, so a better model can redo it without losing the person's edits.</p>
+      <div class="pipe">
+        <div><small>1 · Arrive</small><b>Sources</b><p>Browser extension, share sheet, Shortcut, a connector, the CLI, Obsidian, a drag into the app. The extension and the phone post to <code>plainkeep serve</code> with a capture-only token.</p></div>
+        <div><small>2 · Capture</small><b>capture</b><p>One <b>new</b> source record through a plan, never an edit of an existing note. Its id comes from its external id, so a second clip is the same record.</p></div>
+        <div><small>3 · Keep</small><b>media</b><p>The original kept as a file, in the vault or a declared root, sealed by <code>file_sha256</code>; an article snapshot or captions sealed as <code>## Content</code>.</p></div>
+        <div><small>4 · Extract</small><b>Extractors</b><p>Images: Apple Vision, tesseract for Hungarian. PDFs: the text layer when a page has 40 or more characters, else OCR. Speech: whisper large-v3-turbo.</p></div>
+        <div><small>5 · Understand</small><b>ai-assist · search</b><p>Description, keywords and summary as derived text with provenance; embeddings; concept notes and hub links as proposals.</p></div>
+        <div><small>6 · File</small><b>knowledge · attention</b><p>The person triages the proposals. If derived text was edited, a rerun writes beside it, for example <code>## Transcript (whisper)</code>.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- A5 -->
+  <article class="walk" id="a5">
+    <div class="walk-head">
+      <div class="lv"><span class="st acc">A5 · Cloud</span><span class="st later">needs the hosted service</span><span class="st go">M5</span><span class="st gate">objects store new</span></div>
+      <h3>The hosted web app: a database and a bucket</h3>
+      <p>The service runs Core over the objects store for every vault it holds. In this form <b>the bucket is the vault and the database is an index</b>: dropping the database and rebuilding it from the bucket gives the same rows.</p>
+    </div>
+    <div class="walk-body">
+      <ul class="points">
+        <li><b>Organisations, members and roles are service policy</b>, never written into the vault. A reader gets <code>read</code>, a contributor <code>propose</code>, an editor <code>apply</code>; an administrator manages members, tokens, roots and the bucket. Writes carry the member as an actor; take-out carries actors, never roles.</li>
+        <li><b>Each vault is its own store:</b> a key prefix in a bucket and its own <code>pkf-store/1</code> tables, which run unchanged on PostgreSQL and SQLite.</li>
+        <li><b>The service is the write owner and the applying member.</b> The web app and every API client submit Operations requests. Concurrent editors of one note are reconciled by narrow edits and per-entry swaps; a body replacement on stale bytes becomes a proposal, accepted in the web app by a member whose role allows it.</li>
+        <li><b>Bring your own bucket and database.</b> An organisation may give the service an S3-compatible bucket and a SQL database it controls. It can revoke the service's access at any time and keep a complete vault.</li>
+        <li><b>Import</b> from a folder, a Git repository or an archive is a transfer with a preview: the refusal list, the size, declared roots, and host state such as <code>.obsidian/</code> or <code>.github/</code> offered opt-in. <code>.plainkeep/</code> is never carried.</li>
+        <li><b>Take-out</b> is self-service, at any time: an archive, a Git repository (with history if asked) or a copy into the organisation's own bucket, verified against the tree hash. The archive verifies with standard tools or the kit's <code>pkf</code> script alone, after the service is gone.</li>
+        <li><b>The web app</b> is a browser client of the service. Its local cache (SQLite WebAssembly on OPFS) is best-effort and never the only copy. Opening a local folder directly works in Chromium-based browsers; Safari can import a folder read-only. Either way a folder enters the cloud only by import.</li>
+        <li><b>A Git bridge per vault</b> mirrors it to a repository, so the handbook of <a href="#a1">A0/A1</a> can be read and reviewed on GitHub while the organisation works at A5.</li>
+      </ul>
+      <div class="panels">
+        <div class="tree"><header><span>s3://acme-vaults/handbook/</span><em>the objects form, Storage §5</em></header><pre>pkf-store.json            <span class="c">descriptor: no credentials</span>
+objects/sha256/&lt;hex&gt;      <span class="hl">raw bytes, one per distinct content</span>
+manifests/sha256/&lt;hex&gt;    <span class="c">pkf-tree/2: vault, host and roots</span>
+head/00000000000000000042  <span class="c">head records, create-only</span>
+pins/&lt;pin-id&gt;.json
+
+<span class="c"># PostgreSQL schema for this vault: pkf-store/1</span>
+notes  note_props  links  entries  …  <span class="c">rebuilt from the bucket</span>
+store_receipts             <span class="bad">not rebuildable: backed up</span></pre></div>
+        <div class="tree"><header><span>handbook take-out</span><em>an archive, Storage §7.5</em></header><pre>pkf-archive.json          <span class="c">tree, host, roots, modes, source</span>
+pkf-tree.txt              <span class="c">its SHA-256 is "tree"</span>
+vault/…                   <span class="hl">every note, file and plainkeep/</span>
+host.pkf-tree.txt  host/… <span class="c">.github/, .obsidian/ if selected</span>
+roots/files.pkf-tree.txt  roots/files/…
+
+$ shasum -a 256 pkf-tree.txt    <span class="c">equals "tree"</span>
+<span class="c"># then each line's hash against its file</span>
+<span class="c"># unpack into a fresh folder, then:</span>
+$ git init &amp;&amp; git add -A &amp;&amp; git commit   <span class="c">→ GitHub</span>
+<span class="c"># or open the folder in Obsidian</span></pre></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section id="moving">
+  <div class="sec-head">
+    <h2>Moving between levels</h2>
+    <p>A level is a change of hosts, not of the vault. Going from A0 to A4 adds software beside the folder. Going to A5 and back is a <b>transfer</b>: the destination's tree hash must equal the source's, and nothing is approximated.</p>
+  </div>
+  <div class="tbl stk"><table>
+    <thead><tr><th>Transfer</th><th>From → to</th><th>Authority</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Transfer">Import</td><td class="w" data-l="From → to">A folder or Git repository (A0–A4) → objects (A5)</td><td class="w" data-l="Authority">Moves; or copies, if the person keeps working in the folder</td></tr>
+      <tr><td data-l="Transfer">Export</td><td class="w" data-l="From → to">Objects → a folder, a Git repository or an archive</td><td class="w" data-l="Authority">Copies</td></tr>
+      <tr><td data-l="Transfer">Take-out</td><td class="w" data-l="From → to">A5 → whatever the organisation chooses</td><td class="w" data-l="Authority">Copies by default; moves when the organisation leaves A5</td></tr>
+      <tr><td data-l="Transfer">Migrate</td><td class="w" data-l="From → to">Between two stores (the service's bucket → the customer's), two folders, two machines</td><td class="w" data-l="Authority">Moves</td></tr>
+      <tr><td data-l="Transfer">Backup, restore</td><td class="w" data-l="From → to">Any → a backup store; a backup store → a fresh folder or store</td><td class="w" data-l="Authority">Copies</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 style="margin:28px 0 12px">Every transfer takes the same steps</h3>
+  <ol class="steps">
+    <li><b>Preflight.</b> Every refusal listed at once, before a byte moves, with a preview the person confirms.</li>
+    <li><b>Pin the source.</b> A folder: catch up, record every raw hash, capture and verify. A store: pin the current head.</li>
+    <li><b>Verify</b> every object: its bytes hash to the manifest's raw hash.</li>
+    <li><b>Stage</b> into a fresh destination that no reader follows. Nothing is staged over an existing vault.</li>
+    <li><b>Verify</b> the full inventory read back: the manifest must equal the pinned one, byte for byte.</li>
+    <li><b>Switch</b> write authority, for a move: freeze the source under a higher term, activate the destination, mark the source moved.</li>
+    <li><b>Keep the source</b> until the person accepts the destination. Deleting it is a separate, explicit act.</li>
+  </ol>
+  <p style="margin-top:12px;color:var(--muted);font-size:.93rem">A receipt records what was pinned, verified and accepted. An editor plainkeep does not control (Obsidian left open on a folder) cannot be fenced: its later edits are found by comparing the source with its pin and offered as <code>source-changed</code> proposals, never dropped.</p>
+
+  <div class="three" style="margin-top:22px">
+    <div class="card"><h3>Must survive</h3><ul>
+      <li>Every file's exact bytes, and each path as spelled (NFD stays NFD, case stays)</li>
+      <li>Empty directories and the execute bit</li>
+      <li>BOMs, CRLF, fences, comments, key order, quoting, list style</li>
+      <li>Ids, hashes and seals; an id-less note stays id-less, and <b>no step mints an id</b></li>
+      <li>Everything under <code>plainkeep/</code>, proposals included</li>
+      <li>Declared roots' referenced files; selected host state</li>
+    </ul></div>
+    <div class="card"><h3>May differ</h3><ul>
+      <li>Timestamps, inodes, extended attributes, owners</li>
+      <li>Compression, encryption at rest, the database's layout</li>
+      <li><code>.plainkeep/</code> device state: never carried; a restore starts a new member</li>
+      <li>Host state not selected</li>
+      <li>Index rows when the codec version differs: rebuilt from bytes</li>
+    </ul></div>
+    <div class="card"><h3>Refused, by name</h3><ul>
+      <li>Symbolic links, special files, other-volume mounts</li>
+      <li>Names the destination cannot store, or case collisions on a case-insensitive one</li>
+      <li>Unhydrated placeholders; LFS pointers without content</li>
+      <li>Missing or corrupt objects</li>
+      <li>References outside every declared root: <code>external-unavailable</code></li>
+      <li>A destination that is not fresh</li>
+    </ul></div>
+  </div>
+
+  <h3 style="margin:28px 0 12px">The independence test</h3>
+  <div class="two">
+    <div class="card"><h3>Folder form</h3><p>With every plainkeep process stopped, programs with no plainkeep code (a text editor, a shell, Obsidian without the plugin) edit a body, add a property, add an asset, delete a note, create an empty folder and rename a note. On restart plainkeep sees each as an outside edit, writes nothing of its own, mints no id, and its index equals a rebuild.</p></div>
+    <div class="card"><h3>Objects form</h3><p>With plainkeep and the service stopped, a program using only the published layout, an object-store client and a SHA-256 tool reads the head, materialises the vault into a folder with the same tree hash, then changes a note, adds and deletes a file, and publishes the next head. On restart plainkeep picks the edit up.</p></div>
+  </div>
+  <p style="margin-top:12px;color:var(--muted);font-size:.93rem">This is the interoperable.md test made normative: working data, in a location the user chooses, readable and writable by other programs. A5 meets it with a bring-your-own store and take-out, and must offer both. A cloud vault and a laptop folder are not both live on the milestone path: one holds write authority, the other is a take-out copy or a Git mirror whose changes arrive as checked plans or proposals.</p>
+</section>
+
+<section id="core">
+  <div class="sec-head">
+    <h2>Building on Core</h2>
+    <p>Core is one Rust library that every plainkeep product embeds. It is one way to run PKF, not a requirement: A0 and A1 need none of it. Each level adds hosts above the same kernel, so search, links and write checks behave the same everywhere. Apps are hosts, not forks.</p>
+  </div>
+
+  <div class="layers">
+    <div class="layer" style="--c:var(--muted)"><b>PKF kit</b><span class="what">The suite text, vectors per part, the black-box runner, the claim schema, the diagnostics registry, the <code>pkf</code> script, <code>AGENTS.md</code> and skill templates, a starter vault.</span><span class="who">A0–A1 stop here · open, copyable</span></div>
+    <div class="gap">implemented by</div>
+    <div class="layer" style="--c:var(--new)"><b>Codec</b><span class="what">Files: header and values, raw, content and tree hashes, the canonical serialiser, the narrow writer, names, both link functions, sections. Depends on nothing; checked by the same runner as any independent implementation.</span><span class="who">plainkeep-codec · Rust, Python, WebAssembly</span></div>
+    <div class="layer" style="--c:var(--accent)"><b>Kernel</b><span class="what">Operations (checks, plans, proposals, receipts, terms), the index on <code>pkf-store/1</code> tables, the graph, Files validation, transfer, egress policy, the module host and jobs, the attention queue.</span><span class="who">imports only the codec and the host interface</span></div>
+    <div class="layer" style="--c:var(--old)"><b>Stores</b><span class="what"><b>Native</b>: the folder or a Git working tree, with custody, inodes and holder evidence. <b>Objects</b>: a bucket plus the database index, with one head swap per plan. The kernel's generic path assumes only compare-and-swap on an entry under a term.</span><span class="who">both from M1</span></div>
+    <div class="layer" style="--c:var(--mod)"><b>Modules</b><span class="what">types · knowledge · action · media · journal · capture · full-text-search · semantic-search · ai-assist · schedule · sync · git-bridge · interop. They use only the kernel's API, never each other, never files.</span><span class="who">first-party, compiled in, under grants</span></div>
+    <div class="layer" style="--c:var(--muted)"><b>Providers</b><span class="what">Embedding, language model, remote, format, extractor. Configured per machine (or per organisation in the cloud), never in the vault; they know nothing about vaults.</span><span class="who">egress-checked at dispatch</span></div>
+    <div class="layer" style="--c:var(--ink)"><b>Hosts</b><span class="what">CLI and MCP (A2) · editor app (A3) · node and <code>plainkeep serve</code> (A4) · cloud service and web app (A5) · Obsidian plugin. Each supplies a store, events, a clock, a lease, a database and, where it can, who holds a file open.</span><span class="who">outside all of it</span></div>
+  </div>
+
+  <h3 style="margin:30px 0 12px">What runs at each level</h3>
+  <div class="tbl stk"><table>
+    <thead><tr><th>Level</th><th>Hosts</th><th>Store</th><th>Core in use</th><th>Product</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Level">A0 Files</td><td class="w" data-l="Hosts">Obsidian, any editor, Git, agents with the skill</td><td class="w" data-l="Store">The folder</td><td class="w" data-l="Core in use">None</td><td class="w" data-l="Product">—</td></tr>
+      <tr><td data-l="Level">A1 Repo tools</td><td class="w" data-l="Hosts">The kit's <code>pkf</code> script, a CI check</td><td class="w" data-l="Store">The folder or Git working tree</td><td class="w" data-l="Core in use">None; level-1 checked writes. Core treats them as outside edits</td><td class="w" data-l="Product">pkf-kit, <code>pkf</code></td></tr>
+      <tr><td data-l="Level">A2 CLI and MCP</td><td class="w" data-l="Hosts"><code>plainkeep</code>, local MCP over stdio, the Obsidian bridge</td><td class="w" data-l="Store">Native</td><td class="w" data-l="Core in use">Codec, kernel, <code>types</code>, index, Operations level 2, transfer</td><td class="w" data-l="Product">plainkeep, plainkeep-mcp, plainkeep-skill, plainkeep-obsidian</td></tr>
+      <tr><td data-l="Level">A3 App</td><td class="w" data-l="Hosts">The editor app (later)</td><td class="w" data-l="Store">Native</td><td class="w" data-l="Core in use">As A2</td><td class="w" data-l="Product">plainkeep-app</td></tr>
+      <tr><td data-l="Level">A4 Node</td><td class="w" data-l="Hosts">The CLI host on an always-on machine; <code>plainkeep serve</code> over SSH and HTTPS</td><td class="w" data-l="Store">Native, carried by a carrier</td><td class="w" data-l="Core in use">As A2, plus <code>sync</code> (carrier mode), <code>schedule</code>, first-party modules, backup, history</td><td class="w" data-l="Product">plainkeep-server</td></tr>
+      <tr><td data-l="Level">A5 Cloud</td><td class="w" data-l="Hosts">The hosted service and its web app; remote MCP and HTTP</td><td class="w" data-l="Store">Objects (bucket plus database)</td><td class="w" data-l="Core in use">As A2, with the objects store as the only store; transfer for import and take-out; <code>git-bridge</code></td><td class="w" data-l="Product">plainkeep-cloud</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 style="margin:30px 0 8px">Pick a feature to see its path through the layers</h3>
+  <p style="color:var(--muted);font-size:.93rem;margin-bottom:14px">Ported from Page 33 and updated to Core r16. The numbers show the order in which the parts take part.</p>
+  <div class="ex">
+    <div class="pick" id="pick" aria-label="Features"></div>
+    <div>
+      <div class="canvas" id="cv">
+        <div class="floor nocore" style="--fc:var(--muted)"><div class="lab"><b>Without Core</b><span>A0–A1: the kit and Git</span></div><div class="cells" data-floor="z"></div></div>
+        <div class="floor" style="--fc:var(--ink)"><div class="lab"><b>Hosts</b><span>where people and agents act</span></div><div class="cells" data-floor="s"></div></div>
+        <div class="arrow">one operation = one CLI verb = one MCP tool = one HTTP endpoint</div>
+        <div class="floor" style="--fc:var(--mod)"><div class="lab"><b>Modules</b><span>behaviour, behind grants</span></div><div class="cells" data-floor="m"></div></div>
+        <div class="arrow">read through the kernel · write only as Operations requests</div>
+        <div class="floor" style="--fc:var(--accent)"><div class="lab"><b>Kernel</b><span>plainkeep-core</span></div><div class="cells" data-floor="k"></div></div>
+        <div class="floor" style="--fc:var(--new)"><div class="lab"><b>Codec</b><span>Files, by the kit's vectors</span></div><div class="cells" data-floor="c"></div></div>
+        <div class="floor" style="--fc:var(--old)"><div class="lab"><b>Stores</b><span>compare-and-swap under a term</span></div><div class="cells" data-floor="t"></div></div>
+        <div class="floor" style="--fc:var(--muted)"><div class="lab"><b>Providers</b><span>per machine, never in the vault</span></div><div class="cells" data-floor="p"></div></div>
+        <div class="floor" style="--fc:var(--new)"><div class="lab"><b>The vault</b><span>PKF 0.16 entries</span></div><div class="cells" data-floor="f"></div></div>
+      </div>
+      <div class="flow" id="flow" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <h3 style="margin:34px 0 8px">One operation on every surface</h3>
+  <p style="color:var(--muted);font-size:.93rem;margin-bottom:14px">Each takes the same request and returns the same envelope. A preview is the same request as a dry run. From Operations §8.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Operation</th><th>CLI (Core)</th><th>MCP</th><th>HTTP <span style="text-transform:none">/pkf/v1/vaults/{vault}</span></th><th><code style="background:none">pkf</code> (A1)</th><th>Git</th></tr></thead>
+    <tbody>
+      <tr><td>read</td><td><code>plainkeep read</code></td><td><code>pkf_read</code></td><td><code>POST …/read</code></td><td><code>pkf read</code></td><td><code>git show &lt;rev&gt;:&lt;path&gt;</code></td></tr>
+      <tr><td>update</td><td><code>plainkeep update</code></td><td><code>pkf_update</code></td><td><code>POST …/edits/update</code></td><td><code>pkf set</code>, <code>add</code>, <code>remove</code>, <code>append</code></td><td class="w">A changed file in a commit</td></tr>
+      <tr><td>rename</td><td><code>plainkeep rename</code></td><td><code>pkf_rename</code></td><td><code>POST …/edits/rename</code></td><td><code>pkf mv</code></td><td class="w"><code>git mv</code> plus link rewrites</td></tr>
+      <tr><td>delete</td><td><code>plainkeep delete</code></td><td><code>pkf_delete</code></td><td><code>POST …/edits/delete</code></td><td><code>pkf rm</code></td><td><code>git rm</code></td></tr>
+      <tr><td>batch</td><td><code>plainkeep submit</code></td><td><code>pkf_submit</code></td><td><code>POST …/submit</code></td><td class="w">Not at level 1</td><td class="w">Several commits on one branch</td></tr>
+      <tr><td>accept</td><td class="w"><code>plainkeep proposals accept</code>, a person at the terminal</td><td class="w"><b>none</b></td><td class="w">A person's session only</td><td class="w"><code>pkf proposal apply --as-owner</code>, one step</td><td class="w">Merge</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 style="margin:34px 0 8px">What today's verbs become</h3>
+  <p style="color:var(--muted);font-size:.93rem;margin-bottom:14px">Each current <code>plainkeep</code> verb keeps its name where it makes sense; it now calls the engine instead of writing files itself, and every write it makes is one Operations request.</p>
+  <div class="filter" id="mf" role="group" aria-label="Filter verbs"></div>
+  <div class="tbl stk"><table>
+    <thead><tr><th>Today</th><th>New home</th><th>How</th><th>Milestone</th></tr></thead>
+    <tbody id="mt"></tbody>
+  </table></div>
+
+  <h3 style="margin:34px 0 12px">Rules every product and feature follows</h3>
+  <div class="three">
+    <div class="card"><h3>Modules never touch files</h3><p>They read through the kernel and submit requests. The kernel writes, stamps <code>generated_by</code> and <code>derived_from</code> from what the module actually read, and runs the three checks.</p></div>
+    <div class="card"><h3>Your notes change only with you</h3><p>The node and agents create their own records freely. An edit to a person's note is a proposal that a person accepts on the applying member. No MCP tool accepts one.</p></div>
+    <div class="card"><h3>Nothing leaves without a grant</h3><p>Every provider call, push and remote client passes the egress policy at dispatch. A rule on the <code>health</code> area follows <code>projects</code> links, so its projects and tasks are withheld too.</p></div>
+    <div class="card"><h3>Every effect is fenced</h3><p>A writer presents its term where the effect happens: the store, the bridge, the provider. A stale term is refused, so a lease lost on one machine cannot be acted on from another.</p></div>
+    <div class="card"><h3>Your own verbs become modules</h3><p>Today's vault-local verbs get a manifest and grants: first-party in M4; a WebAssembly ABI for third parties later, once one has a named consumer.</p></div>
+    <div class="card"><h3>Outbound is always a draft</h3><p>Connectors import; they never send. Invoices, emails and posts stay drafts until the person sends them.</p></div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="sec-head">
+    <h2>What is staged, and the build order</h2>
+    <p>0.16 and Core r16 are design. No fixture, host or carrier test ran in round eleven apart from one comparison of the two reference readers, which disagreed on a header closed by <code>...</code> and settled the rule that only <code>---</code> closes.</p>
+  </div>
+  <div class="three">
+    <div class="card"><h3><span class="st gate">Staged</span> until M0–M3 run them</h3><ul>
+      <li>The fence matrix against Obsidian</li>
+      <li>List-style fixtures for narrow writes</li>
+      <li>The Git profile, apart from names and branches measured on APFS: line endings on other clones, LFS clones, GitHub's web editor and rendering</li>
+      <li>Round trips in both directions; the objects store is new</li>
+      <li>Rebaseable edits under live typing; the bytes Obsidian writes for relative Markdown links</li>
+      <li>The mdbase mirror: no mdbase tool has run against a PKF vault</li>
+      <li>The node's six-step qualification run</li>
+    </ul></div>
+    <div class="card"><h3><span class="st go">Measured</span> in earlier rounds</h3><ul>
+      <li>Links, headers and the bridge on Obsidian 1.14.4 and 1.15.1, macOS</li>
+      <li>Phone file publication on an iPhone 13 mini: no final name torn in 23 kills</li>
+      <li>The default extractors (Vision, tesseract, whisper)</li>
+      <li>The browser cache: Safari 27.2 did not grant persistent storage, so it is best-effort</li>
+      <li>Tolaria comes from its documentation, not a run</li>
+    </ul></div>
+    <div class="card"><h3><span class="st later">Open</span> design questions</h3><ul>
+      <li>Where the objects store's head lives: the bucket or the database</li>
+      <li>Cloud tenancy, per-tenant keys, migrating a customer's database</li>
+      <li>Live co-editing of one body in the web app</li>
+      <li>How <code>pkf</code> at A1 establishes the owner check</li>
+      <li>Where external-id tombstones travel now that tables are retired</li>
+    </ul></div>
+  </div>
+
+  <h3 style="margin:30px 0 12px">Build order</h3>
+  <div class="tbl stk"><table>
+    <thead><tr><th>#</th><th>Milestone</th><th>Exit tests, in brief</th></tr></thead>
+    <tbody>
+      <tr><td data-l="#">M0</td><td class="w" data-l="Milestone">PKF kit and codec: vectors, runner, claim schema, registry; Rust codec with Python and WebAssembly; the <code>pkf</code> script; the first claim</td><td class="w" data-l="Exit tests">Three readers agree on every vector; one answer per fence case; <code>pkf</code> passes the runner for <code>files-read</code> and <code>checked-write</code> level 1</td></tr>
+      <tr><td data-l="#">M1</td><td class="w" data-l="Milestone">Kernel, CLI and MCP: both stores, Operations levels 1 and 2, full-text search, transfer both ways, one desktop bridge path</td><td class="w" data-l="Exit tests">Opening writes nothing; kills at every journal boundary on four file systems; round trip both ways; an independent edit of each form picked up; two-pane typing kept</td></tr>
+      <tr><td data-l="#">M2</td><td class="w" data-l="Milestone">Types, Query level 1, read-only bundles, starter vault, skill, full plugin, first field trial</td><td class="w" data-l="Exit tests">A Git repository with the CI check, edited in Obsidian, one agent through MCP and another through <code>pkf</code> on a second clone; an ambiguous link refused; a stale edit proposed; CI green</td></tr>
+      <tr><td data-l="#">M3</td><td class="w" data-l="Milestone">Storage in production: transfer, import, export, take-out, declared roots, garbage collection, <code>git-bridge</code></td><td class="w" data-l="Exit tests">Round trips on the owner's real vault; a take-out archive verified with <code>pkf</code> alone; merged pull request recorded <code>applied</code>, closed one <code>rejected</code></td></tr>
+      <tr><td data-l="#">M4</td><td class="w" data-l="Milestone">Node, carrier sync, backup, first-party modules, the mobile plugin</td><td class="w" data-l="Exit tests">The six-step qualification run on a real carrier and phone; at most one effect in the 30-case kill grid; the ingestion workflow end to end, then on the objects form</td></tr>
+      <tr><td data-l="#">M5</td><td class="w" data-l="Milestone">Cloud: multi-tenant service, organisations, web app, remote MCP and HTTP, bring-your-own store, import and take-out</td><td class="w" data-l="Exit tests">The owner's vault imported, edited in the web app and by an agent, taken out with a matching tree hash, opened in Obsidian and as a Git repository; the archive verified with the service stopped</td></tr>
+      <tr><td data-l="#">M6</td><td class="w" data-l="Milestone">Editor app</td><td class="w" data-l="Exit tests">The M1–M2 tests through the app's host</td></tr>
+      <tr><td data-l="#">Later</td><td class="w" data-l="Milestone">The mdbase mirror (any time after M2), Query level 2, contracts, managed replication, dense records, writable bundles, third-party modules</td><td class="w" data-l="Exit tests">Each with a named consumer, a failure fixture and its own claim</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="pages">
+  <div class="sec-head"><h2>Pages</h2><p>Every page keeps its own link. The <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB">Design Map</a> lists every page and document.</p></div>
+  <nav class="pk-nav" aria-label="Related pages">
+    <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB"><small>Map</small><b>Plainkeep · Design Map</b></a>
+    <a href="https://claude.ai/artifact/YXJmFn9Fk1w4b9LLXdC5LA"><small>Previous page</small><b>Page 35 · Format 0.16</b></a>
+    <a class="cur" href="#top" aria-current="page"><small>This page</small><b>Page 36 · One vault, every level</b></a>
+    <a href="https://claude.ai/artifact/FAhAWqmzMVUcsGFszP5fC1"><small>Next page</small><b>Page 38 · Format 0.17</b></a>
+    <a href="https://claude.ai/artifact/T7ngDpgLcHBMnVHsiLzEu3"><small>Current format</small><b>Page 40 · Format 0.18</b></a>
+  </nav>
+</section>
+
+<footer>
+  <p>Source: <span class="mono">docs/design/redesign/spec/pkf-0.16.md</span> and its parts (<span class="mono">spec/pkf-0.16-*.md</span>: Files, Types, Operations, Query, Storage, Conventions, Hosts, Capabilities), <span class="mono">spec/pkf-essentials-0.16.md</span>, <span class="mono">engine/core-r16.md</span> and <span class="mono">pages/34-review-response.md</span> (decisions R98–R139 and the owner's statement), 10 December 2026. This page replaces Page 33, "Building on the core", which was never published; its architecture, ingestion, timetable and verb map are carried over and updated to Core r16.</p>
+  <p>Everything here is design. The rules new in 0.16 (exact fences, narrow writes, the Git profile, the objects store, transfer and take-out, the mdbase mirror) are <b>staged</b> until their milestone's tests pass. File names, outputs and job times are illustrative; the <code>pkf</code> script's argument forms are the kit's to define.</p>
+</footer>
+</div>
+
+<script>
+{
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+  /* timetable (Core r16 §6.3) */
+  const J = [
+    ['Morning start','07:00 daily','schedule · action · journal',"The node's own log line; the due list; a proposal to today's entry"],
+    ['Connectors','hourly','connectors','New source records (X bookmarks, readers)'],
+    ['Extraction queue','continuous, budgeted','media · extractors','Derived text and transcripts'],
+    ['Enrich and embed','after extraction','ai-assist · semantic-search','Derived summaries and keywords; vectors in device state'],
+    ['Index refresh','on change, plus a nightly check against a rebuild','kernel index','Device state only'],
+    ['Knowledge freshness','nightly','knowledge','Stale and orphan proposals'],
+    ['Evening close','21:00 daily','schedule · journal',"The node's own log line; a proposal to today's entry"],
+    ['History capture','nightly','sync (history)','A Git commit from a verified capture'],
+    ['Backup','nightly, verified','backup',"The vault, the log and the node's device state"],
+    ['Weekly review','Sunday 18:00','schedule · action · knowledge','A shipped-and-stalled summary, as a proposal']
+  ];
+  const JL = ['Job','When','Modules','What it writes'];
+  document.getElementById('jobs').innerHTML = J.map(r => `<tr>${r.map((c,i) => `<td class="${i ? 'w' : ''}" data-l="${JL[i]}">${esc(c)}</td>`).join('')}</tr>`).join('');
+
+  /* explorer cells */
+  const C = {
+    z:[['agent0','Agent with the skill','AGENTS.md, Essentials (A0)'],['pkf','pkf script','level-1 checked writes (A1)'],['ci','CI check','pkf lint on every push'],['git','Git host','pull requests as proposals']],
+    s:[['cli','CLI','plainkeep verbs (A2)'],['mcp','MCP','stdio; remote on node or cloud'],['obs','Obsidian plugin','the bridge: write owner'],['app','Editor app','Tauri (A3, later)'],['node','Node','plainkeep serve + scheduler'],['cloud','Cloud service','objects store per vault'],['web','Web app','browser client of the service'],['ios','Phone','share sheet, Shortcuts, Obsidian'],['ext','Browser extension','clip a page or selection']],
+    m:[['types','types','type notes, templates, projection'],['know','knowledge','hubs, citations, freshness'],['action','action','statuses, recurrence, due'],['media','media','seals, derived text'],['capture','capture','bundle → new source record'],['journal','journal','one line per run'],['conn','connectors','X, readers, mail, calendar'],['fts','full-text-search','ranked, facets'],['sem','semantic-search','vectors, images'],['ai','ai-assist','describe, distil, triage'],['sched','schedule','jobs, agent queue'],['sync','sync','carrier mode, history'],['gitb','git-bridge','mirror to a Git remote'],['interop','interop','mirrors, conversions']],
+    k:[['ops','Operations','checks, plans, proposals, receipts, terms'],['index','Index','pkf-store/1 tables, rebuildable'],['graph','Graph','navigate · target · bindings'],['valid','Validation','Files rules, fence-disputed'],['transfer','Transfer','pin · verify · stage · switch'],['host','Module host and jobs','grants, budgets, effect receipts'],['egress','Egress policy','what may leave'],['attn','Attention','one queue for a person']],
+    c:[['hdr','Header and values','exact --- fences'],['hash','Three hashes','raw · content · tree'],['ser','Writer','canonical new notes, narrow edits'],['links','Names and links','collision keys, both link functions']],
+    t:[['native','Native store','folder or Git working tree; custody'],['objects','Objects store','bucket + pkf-store/1 database'],['dev','Device state','journal, receipts, index; never carried']],
+    p:[['extract','Extractors','Vision, tesseract, whisper, PDF, readability'],['llm','Language model','Ollama or hosted'],['embed','Embedding','fastembed, Ollama'],['remote','Remote','X API, Git remote, IMAP, a node'],['format','Format','Notion, Craft, Anytype, OKF, JSONL']],
+    f:[['notes','Notes and properties','Markdown, YAML, links'],['pk','plainkeep/','manifest, types, proposals'],['roots','Declared roots','root:files/…, originals'],['hstate','Host state','.obsidian/, .github/ (opt-in)']]
+  };
+  for (const [fl,cells] of Object.entries(C))
+    document.querySelector(`[data-floor="${fl}"]`).innerHTML = cells.map(([id,b,s]) => `<div class="cell" data-id="${id}"><i></i><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+  /* features (Page 33, updated to Core r16) */
+  const F = [
+    {g:'Agents',t:'An agent edits a note on the laptop',sub:'MCP, Obsidian open',lv:'A2',ms:'M1 bridge path · M2 full plugin',path:['mcp','graph','ops','hdr','hash','obs','ser','native','dev','notes','pk'],
+     st:['The agent finds candidates with <code>search</code> and resolves the link with <code>target</code>; an ambiguous <code>[[Kitchen]]</code> is refused, so it uses the path it read.','It previews an <code>update</code> of <code>status</code> that carries the prior value as its own precondition.','The codec reads the header and the raw hash of the exact bytes.','Obsidian has the vault open, so the plugin is the owner: inside <code>Vault.process</code> it re-reads, recomputes the narrow edit on the fresh bytes and keeps every other byte.','The receipt, kept in device state, records the hash the agent read and the hash the edit was applied to. If the bridge does not answer, the edit is a proposal file under <code>plainkeep/proposals/</code>.'],
+     note:'Today: agents run verbs directly on the Mac.'},
+    {g:'Agents',t:'An agent proposes from its own clone',sub:'A1, no Core',lv:'A1',ms:'M0 pkf script · M2 field trial',path:['agent0','pkf','notes','pk','git','ci'],
+     st:['The agent reads <code>AGENTS.md</code> and the skill, and sets <code>PKF_EXCLUSIVE=1</code> in the clone it created.','It writes with the kit\'s <code>pkf</code> script on a branch <code>pkf/proposal/&lt;uid&gt;</code>: re-check the raw hash, write aside, rename.','It adds the record <code>plainkeep/proposals/&lt;uid&gt;.md</code> to the branch and opens a pull request.','CI runs <code>pkf lint</code> and <code>pkf proposal check --git</code> as required checks.','A person with write access merges: the merge is the acceptance, the merge commit the receipt.'],
+     note:'No plainkeep software runs here except the kit. If Core is installed later, it sees these commits as outside edits.'},
+    {g:'Capture and ingest',t:'Clip an article',sub:'browser extension',lv:'A4',ms:'M4',path:['ext','node','capture','ops','extract','media','ai','llm','sem','embed','egress','attn','notes'],
+     st:['The extension posts a capture bundle (URL, HTML, selection) to <code>plainkeep serve</code> on the node with a capture-only token; with no node, it reaches the desktop app through native messaging.','<b>capture</b> makes one new source record through a plan; its id comes from the URL, so a second clip is the same record.','readability produces clean text, sealed as <code>## Content</code>.','<b>ai-assist</b> writes a derived summary and keywords; <b>semantic-search</b> embeds it. A remote model gets only what the egress policy allows.','A proposal to link it from a hub waits in the attention queue.'],
+     note:'Today: <code>plainkeep bookmark &lt;url&gt;</code> plus <code>enrich</code>.'},
+    {g:'Capture and ingest',t:'Save an X bookmark',sub:'connector, on a schedule',lv:'A4',ms:'M4',path:['node','sched','conn','remote','capture','ops','extract','ai','sem','embed','egress','notes'],
+     st:['<b>schedule</b> runs the X connector on the node every hour.','The connector pulls new bookmarks through a remote provider and keeps its cursor as durable state.','Each post becomes a source record with <code>external_ids: ["x:…"]</code>, so reruns and two devices never duplicate.','Images and videos go through extractors; text is derived with provenance.','Nothing is ever posted back: outbound actions are drafts.'],
+     note:'Replaces the separate x-bookmarks archive with vault records.'},
+    {g:'Capture and ingest',t:'Share a photo or screenshot',sub:'iPhone share sheet',lv:'A4',ms:'M4',path:['ios','node','capture','media','extract','ops','notes'],
+     st:['A share sheet or Shortcut posts a capture bundle with the image to the node.','On the phone, OCR runs only in languages Apple supports; the original is kept and sealed by <code>file_sha256</code>.','The node extracts the rest (tesseract for Hungarian), a description and embeddings.','The derived <code>## Text</code> carries <code>by=</code>, <code>model=</code> and its own hash in its fence.'],
+     note:'Today: <code>files ingest</code> then <code>files extract --describe</code> on the Mac.'},
+    {g:'Capture and ingest',t:'Save a video link',sub:'captions or transcript',lv:'A4',ms:'M4',path:['ext','ios','node','capture','extract','media','ai','llm','know','attn','notes'],
+     st:['The URL arrives from the extension, the phone or the CLI.','If the platform has captions, they are captured and sealed; otherwise whisper transcribes the audio as derived <code>## Transcript</code>, lines anchored <code>^t0072</code>.','<b>ai-assist</b> distils concept notes as proposals; <b>knowledge</b> suggests where they belong.','The person accepts the drafts they want.'],
+     note:'Today: <code>files extract</code> and <code>files distill</code>.'},
+    {g:'Capture and ingest',t:'Record a voice memo',sub:'Shortcut',lv:'A4',ms:'M4',path:['ios','node','capture','media','extract','ai','notes'],
+     st:['A Shortcut sends the recording as a capture; the recording is kept and sealed.','Speech to text: Apple on-device for fast English, whisper large-v3-turbo on the node or computer for Hungarian.','If the person edits the transcript, a later rerun writes beside it and keeps the edit.'],
+     note:'Today: <code>files extract</code> on audio.'},
+    {g:'Capture and ingest',t:'File a client document',sub:'PDF in a declared root',lv:'A2–A4',ms:'M4 · roots in transfers M3',path:['cli','capture','media','extract','ops','native','roots','notes','transfer'],
+     st:['The original stays in the declared root <code>files</code>, under <code>Clients/Acme/in/</code>: append-only, kept unchanged and sealed.','The PDF\'s text layer is used where a page has 40 or more characters, otherwise OCR per page.','A source record with <code>file: "root:files/…"</code> is created and linked from the client hub through a checked plan.','A whole-vault transfer captures the referenced file as an object and remaps the root on restore.'],
+     note:'Today: <code>plainkeep files ingest --client</code>.'},
+    {g:'Daily',t:'Quick capture',sub:'any device',lv:'A2–A5',ms:'M2 plain create · M4 pipeline',path:['cli','obs','ios','mcp','capture','ops','notes','ai','attn'],
+     st:['Type it in the CLI, Obsidian, a Shortcut or an agent.','It becomes an ordinary note in the inbox folder.','<b>ai-assist</b> proposes where it goes: a task, a wiki note, a link to a hub.','The person triages the proposals; nothing moves on its own.'],
+     note:'Today: <code>capture</code> then <code>triage</code>.'},
+    {g:'Daily',t:'Start and close the day',sub:'scheduled on the node',lv:'A4',ms:'M4',path:['node','sched','action','journal','ops','pk','sync','obs','attn','notes'],
+     st:['<b>schedule</b> fires the morning and evening jobs, in the vault\'s time zone.','<b>action</b> computes what is due, overdue and recurring.','<b>journal</b> writes one line to the node\'s own log note; today\'s entry changes only as a proposal file, because the person may be typing in it.','The carrier delivers the proposal; the computer applies it through the bridge after the person accepts, and the outcome travels back.'],
+     note:'Today: <code>start</code>, <code>close</code>, <code>week</code> via launchd.'},
+    {g:'Daily',t:'Tasks and projects',sub:'add, move, done',lv:'A2',ms:'M2',path:['cli','obs','types','action','ops','notes','pk'],
+     st:['A task is a note of <code>type: task</code> made from its template; Obsidian\'s own Templates can make it too.','A status change is checked against the type\'s statuses; recurrence creates exactly one successor.','Folders decide nothing: status is a property. The Tasks plugin keeps owning checkbox tasks.'],
+     note:'Today: <code>plainkeep task</code> with status folders.'},
+    {g:'Find',t:'Search and ask',sub:'CLI, MCP, web, phone',lv:'A2–A5',ms:'M1 full text · M4 semantic',path:['cli','mcp','web','fts','sem','embed','index','graph','egress','notes'],
+     st:['The query goes to <b>full-text-search</b>, blended with <b>semantic-search</b> when it is on.','Results come from the kernel index, scoped before counts and links are computed.','For an agent, <code>context</code> returns chunks and a token recording what it was shown.','From the phone the same search runs on the node with a read token; in the cloud, through the service.'],
+     note:'Today: <code>plainkeep search</code>.'},
+    {g:'Storage and sync',t:'History and backup',sub:'nightly on the node',lv:'A4',ms:'M4',path:['node','sched','sync','native','hash','egress','remote','dev','notes','pk'],
+     st:['The node pins the vault and captures every file, verified against the pinned raw hashes.','Git history is committed from that capture, outside the carried folder; it never checks out into it.','Before a push, every commit and blob is checked against the egress policy.','Backups hold the vault, the log and device state; a capture with unavailable files is a failed backup.','A restored node is read-only until the computer sponsors it as a new member.'],
+     note:'Today: <code>plainkeep backup</code>.'},
+    {g:'Storage and sync',t:'Mirror to a Git remote',sub:'git-bridge',lv:'A2–A5',ms:'M3',path:['gitb','remote','egress','ops','transfer','git','notes','pk'],
+     st:['The person configures the remote once; every push is a transmission, checked blob by blob.','Outbound commits are built from a pinned, verified capture (in the objects store, straight from a manifest).','An inbound commit whose base equals the vault\'s current bytes is applied as a checked plan; anything else becomes a proposal. A force-push is refused.','A proposal can be carried as a branch and pull request; a merge records <code>applied</code>, a close <code>rejected</code>.'],
+     note:'Lets an organisation keep its repository as the home of its handbook while working at A2–A5.'},
+    {g:'Storage and sync',t:'Import into the cloud, take it out',sub:'transfer',lv:'A0–A4 ⇄ A5',ms:'M3 transfer · M5 cloud',path:['web','cloud','transfer','native','hash','roots','hstate','objects','notes','pk'],
+     st:['The preview lists refusals, size, declared roots and host state to carry.','The folder is pinned and every file verified; declared roots\' referenced files are captured as objects.','Objects and a manifest are staged under a head no reader follows, then read back: the tree hash must match.','Authority switches with a new term; the folder is kept until the person accepts.','Take-out runs the same steps the other way, to a folder, a Git repository or an archive.'],
+     note:'No id is minted anywhere, in either direction.'},
+    {g:'Storage and sync',t:'Edit in the web app',sub:'an organisation\'s vault',lv:'A5',ms:'M5',path:['web','cloud','ops','hdr','ser','objects','index','attn','notes'],
+     st:['A member\'s role maps to an access level: read, propose or apply.','The web app submits Operations requests; the service is the write owner.','A narrow edit reads the object\'s exact bytes, patches only what changed and stores new bytes as a new object; the head advances by compare-and-swap.','A body replacement on stale bytes becomes a proposal, accepted in the web app by a member whose role allows it.'],
+     note:'Live co-editing of one body is an open question.'},
+    {g:'Extend',t:'mdbase mirror',sub:'host profile',lv:'A2+',ms:'later, after M2',path:['interop','types','ops','pk','notes'],
+     st:['With a preview and the person\'s consent, <code>interop</code> writes <code>mdbase.yaml</code> at the root and type files under <code>plainkeep/mirrors/mdbase/</code>.','The type files come from the JSON Schema projection, with no folder matching.','The mirror is regenerated only while its bytes still match; an edit made in it becomes a type-change proposal.'],
+     note:'Claim: a generic mdbase 0.3.0 reader can read and validate the vault offline. Staged.'},
+    {g:'Extend',t:'Your own commands',sub:'work, invoice, repos',lv:'A2–A4',ms:'M4 first-party · later third-party',path:['cli','host','egress','ops','notes'],
+     st:['Today\'s vault-local verbs become modules with a manifest: what they read, may write and which providers they call.','A grant is pinned to the module\'s artifact and suspended when anything it relies on changes.','Invoices and messages stay drafts.'],
+     note:'Today: <code>plugins/local</code>, <code>new</code>, <code>repo</code>, <code>invoice</code>, <code>archive</code>.'},
+    {g:'Extend',t:'Import from Craft or Notion',sub:'conversion with a receipt',lv:'A2',ms:'later',path:['cli','interop','format','ops','notes'],
+     st:['Cloud editors keep documents in their own database, so they are converted, not edited live.','<b>interop</b> reads the export through a format provider and creates records through plans, with a receipt of what mapped and what did not.'],
+     note:'A whole PKF vault never goes through this route: that is a transfer.'}
+  ];
+  const pick = document.getElementById('pick'), cv = document.getElementById('cv'), flow = document.getElementById('flow');
+  const groups = [...new Set(F.map(f => f.g))];
+  pick.innerHTML = groups.map(g => `<div><h4>${esc(g)}</h4><div class="g">${F.map((f,i) => f.g === g ? `<button type="button" data-i="${i}" aria-pressed="false">${esc(f.t)}<small>${esc(f.sub)}</small></button>` : '').join('')}</div></div>`).join('');
+  const show = i => {
+    const f = F[i];
+    pick.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+    cv.classList.add('on');
+    cv.querySelectorAll('.cell').forEach(c => { const k = f.path.indexOf(c.dataset.id); c.classList.toggle('hit', k >= 0); c.querySelector('i').textContent = k >= 0 ? k + 1 : ''; });
+    flow.innerHTML = `<h3>${esc(f.t)}</h3><div class="meta"><span class="pill">level ${esc(f.lv)}</span><span class="pill ms">${esc(f.ms)}</span></div><ol>${f.st.map(s => `<li>${s}</li>`).join('')}</ol><p class="note">${f.note}</p>`;
+  };
+  pick.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
+  show(0);
+
+  /* today's verbs (Core r16 §11) */
+  const M = [
+    ['search · open','full-text-search (+ semantic-search); navigate and target','The same index in every host and on the node','M1 · M4','Find'],
+    ['vault · setup · doctor','CLI host and activation','Opening writes nothing; activation previews first; doctor explains device-state placement','M1','System'],
+    ['status · orient · ui · complete','CLI host and attention queue','Read-only views over the engine','M1','System'],
+    ['index','kernel index','Incremental, rebuildable, never authoritative','M1','System'],
+    ['capture · triage','capture; ai-assist and the attention queue','A note in the inbox folder; proposals accepted or rejected on any device','M2 · M4','Flow'],
+    ['task','types (task) and action','Status is a property; recurrence makes exactly one successor; folders decide nothing','M2','Flow'],
+    ['wiki new · backlinks','types and the kernel graph',"Create from the type's template; backlinks from the index",'M2','Knowledge'],
+    ['organize','knowledge operations','Extend, confirm, supersede, link: as proposals','M2','Knowledge'],
+    ['wiki stale · orphans · consolidate','knowledge (freshness)','A nightly job writes proposals, never edits','M4','Knowledge'],
+    ['start · close · week','schedule, journal and action',"Jobs on the node; edits to the person's entries are proposals",'M4','Flow'],
+    ['job','schedule module and scheduler host','Budgets, receipts, fencing, time zone and missed-run rules','M4','System'],
+    ['bookmark · files ingest · files extract · files distill · enrich','capture, media, extractors, ai-assist','Original kept and sealed in the vault or a declared root; derived text with provenance; concept notes as proposals','M4','Ingest'],
+    ['wiki canvas','media part readers','Canvas and drawings readable by search and links','M4','Knowledge'],
+    ['x-bookmarks archive','connectors','Vault records with deterministic ids','M4','Ingest'],
+    ['models','providers, per machine','Configured outside the vault; egress-checked','M4','System'],
+    ['backup','backups and history','Verified capture, egress-checked push, rehearsed restore; the applying member\'s own backup','M4','System'],
+    ['share','interop export and the node or service','A filtered export from a pinned snapshot','later','System'],
+    ['plugin · new · repo · archive · sweep · invoice · clone-client',"the owner's own modules, behind a manifest and grants",'Outside PKF; they touch ~/work and ~/files, not the note format. Invoices and messages stay drafts','M4 first-party · third-party later','Work']
+  ];
+  const ML = ['Today','New home','How','Milestone'];
+  const mf = document.getElementById('mf'), mt = document.getElementById('mt');
+  const cats = ['All', ...new Set(M.map(r => r[4]))];
+  mf.innerHTML = cats.map((c,i) => `<button type="button" data-c="${esc(c)}" aria-pressed="${i === 0}">${esc(c)}</button>`).join('');
+  const fill = c => { mt.innerHTML = M.filter(r => c === 'All' || r[4] === c).map(r => `<tr><td class="w" data-l="${ML[0]}"><code>${esc(r[0])}</code></td><td class="w" data-l="${ML[1]}">${esc(r[1])}</td><td class="w" data-l="${ML[2]}">${esc(r[2])}</td><td class="w" data-l="${ML[3]}">${esc(r[3])}</td></tr>`).join(''); };
+  mf.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mf.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); fill(b.dataset.c); });
+  fill('All');
+}
+</script>
+</body>
+</html>

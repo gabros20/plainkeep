@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plainkeep · Page 38 · Format 0.17</title>
+<meta name="claude:search" content="Explainer for PKF 0.17, the Plainkeep Format. A hosted vault now keeps its notes' exact bytes in a database and its binaries in a bucket, and several people and agents can edit one note at once through Automerge live documents that save back to ordinary Markdown. The page covers the database form, a stepped diagram of live editing, agents' branches, what each adoption level sees, peers, and what is staged. Quiet paper layout with dark file panels, tables and an interactive path diagram, in light and dark.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: the same filing cabinet as Pages 35 and 36. Dark "file tree" panels show bytes and rows as a program sees
+   them; everything else is quiet paper. Green marks the folder and flushed bytes, indigo the live and current choice. */
+:root{
+  --bg:oklch(97.4% .006 250); --surface:oklch(99.5% .003 250); --sunk:oklch(94.6% .008 250);
+  --ink:oklch(23% .03 262); --muted:oklch(47% .025 262); --line:oklch(87% .012 255);
+  --accent:oklch(47% .19 266); --accent-soft:oklch(93% .04 266); --on-accent:oklch(99% 0 0);
+  --old:oklch(52% .15 45); --old-soft:oklch(94% .035 60);
+  --new:oklch(46% .11 165); --new-soft:oklch(94% .035 165);
+  --mod:oklch(48% .13 235); --mod-soft:oklch(94% .03 235);
+  --panel:oklch(22% .022 262); --panel-2:oklch(27% .024 262); --panel-ink:oklch(90% .012 255);
+  --panel-dim:oklch(64% .02 258); --panel-hl:oklch(80% .12 165); --panel-bad:oklch(76% .13 55);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --mod:oklch(78% .1 235); --mod-soft:oklch(28% .045 235);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(17.5% .018 262); --surface:oklch(21.5% .02 262); --sunk:oklch(14.5% .016 262);
+  --ink:oklch(93% .01 255); --muted:oklch(71% .02 258); --line:oklch(33% .022 262);
+  --accent:oklch(76% .13 266); --accent-soft:oklch(31% .07 266); --on-accent:oklch(17% .02 262);
+  --old:oklch(78% .12 60); --old-soft:oklch(29% .045 55);
+  --new:oklch(79% .11 165); --new-soft:oklch(28% .045 165);
+  --mod:oklch(78% .1 235); --mod-soft:oklch(28% .045 235);
+  --panel:oklch(13.5% .016 262); --panel-2:oklch(19% .02 262);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);margin:0;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:750;font-stretch:92%;letter-spacing:-.012em}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--sunk);padding:.08em .36em;border-radius:4px;overflow-wrap:anywhere}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-block:56px 30px}
+.kicker{font:600 .74rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.16rem;color:var(--muted);margin-top:18px;max-width:64ch}
+blockquote.owner{margin:0;padding:14px 18px;border-left:3px solid var(--old);background:var(--surface);border-radius:0 8px 8px 0;max-width:78ch}
+blockquote.owner p{font-size:.95rem;font-style:italic;max-width:none}
+blockquote.owner cite{display:block;margin-top:6px;font:500 .78rem/1.4 var(--mono);font-style:normal;color:var(--muted)}
+nav.toc{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:14px;border-block:1px solid var(--line);font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--accent)}
+
+section{padding-block:60px 12px}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.grid>*{min-width:0}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.two>*{min-width:0}
+.three{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.three>*{min-width:0}
+.sub{margin:36px 0 14px}
+.note{margin-top:14px;font-size:.93rem;color:var(--muted)}
+.note b{color:var(--ink)}
+
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.tally div{display:grid;gap:2px}
+.tally b{font:800 2.3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tally span{font-size:.86rem;color:var(--muted);max-width:24ch}
+
+/* file-tree and code panels */
+.tree{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.tree header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--panel-2);font:600 .76rem/1.3 var(--mono);letter-spacing:.05em}
+.tree header em{font-style:normal;color:var(--panel-dim);font-weight:400}
+.tree pre{margin:0;padding:16px;overflow-x:auto;font:400 .8rem/1.7 var(--mono);flex:1}
+.tree .c{color:var(--panel-dim)} .tree .hl{color:var(--panel-hl)} .tree .bad{color:var(--panel-bad)}
+.tree .n{color:var(--panel-hl);font-weight:600}
+.panels{display:grid;gap:12px;align-content:start;min-width:0}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start;min-width:0}
+.card p,.card li{font-size:.93rem;color:var(--muted)}
+.card ul,.card ol{margin:0;padding-left:18px;display:grid;gap:5px}
+.card b{color:var(--ink);font-weight:600}
+.card.k-new{border-top:3px solid var(--new)} .card.k-acc{border-top:3px solid var(--accent)} .card.k-old{border-top:3px solid var(--old)} .card.k-mod{border-top:3px solid var(--mod)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.w{white-space:normal}
+td code{white-space:nowrap}
+/* stacked tables: a label per cell under 600px */
+.tbl.stk table{min-width:0}
+@media (max-width:600px){
+  .tbl.stk table{font-size:13px}
+  .tbl.stk thead{display:none}
+  .tbl.stk tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .tbl.stk tr:last-child{border-bottom:0}
+  .tbl.stk td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;white-space:normal!important}
+  .tbl.stk td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;font:600 .7rem/1.7 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .tbl.stk td code{white-space:normal}
+}
+
+.rulebox{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface);padding:18px 20px;font-size:1.04rem;line-height:1.55}
+.rulebox p{max-width:none}
+.rulebox ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;font-size:.97rem}
+.st{font:600 .68rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:3px;white-space:nowrap;display:inline-block}
+.st.go{background:var(--new-soft);color:var(--new)} .st.gate{background:var(--old-soft);color:var(--old)} .st.later{background:var(--sunk);color:var(--muted)} .st.acc{background:var(--accent-soft);color:var(--accent)}
+
+.steps{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:0 0 8px 8px;padding:14px;font-size:.88rem;color:var(--muted)}
+.steps li::before{content:"Step " counter(s);display:block;font:600 .7rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.steps li b{color:var(--ink)}
+
+.diff{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.diff>div{border-radius:8px;padding:14px;display:grid;gap:8px;min-width:0;align-content:start}
+.diff .was{background:var(--old-soft)} .diff .now{background:var(--new-soft)}
+.diff h3{font:600 .72rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.diff .was h3{color:var(--old)} .diff .now h3{color:var(--new)}
+.diff pre{margin:0;font:400 .8rem/1.6 var(--mono);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.diff p{font-size:.86rem}
+
+/* where bytes live */
+.where{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.where{grid-template-columns:1fr}}
+
+/* the live path explorer */
+.views{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.views button{font:500 .86rem/1.2 var(--body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:40px;text-align:left}
+.views button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.views button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ex{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.ex{grid-template-columns:1fr}}
+.canvas{display:grid;gap:6px}
+.floor{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:stretch;border-radius:10px;padding:9px;background:var(--surface);border:1px solid var(--line)}
+@media (max-width:600px){.floor{grid-template-columns:1fr}}
+.floor>.lab{display:grid;align-content:center;gap:3px;padding:6px 8px;border-radius:7px;background:var(--sunk)}
+.floor>.lab b{font:750 .95rem/1.1 var(--display);color:var(--fc,var(--ink))}
+.floor>.lab span{font-size:.72rem;color:var(--muted);line-height:1.3}
+.cells{display:flex;flex-wrap:wrap;gap:6px}
+.cell{flex:1 1 118px;border:1px solid var(--line);border-radius:7px;padding:7px 9px;background:var(--bg);display:grid;gap:2px;position:relative;transition:opacity .2s,border-color .2s,box-shadow .2s;min-width:0}
+.cell b{font-size:.82rem;font-weight:600}
+.cell span{font-size:.71rem;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}
+.cell i{position:absolute;top:-9px;right:-4px;font:600 .66rem/1 var(--mono);font-style:normal;background:var(--surface);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:3px 6px;display:none}
+.canvas.on .cell{opacity:.32}
+.canvas.on .cell.hit{opacity:1;border-color:var(--accent)}
+.canvas.on .cell.hit i{display:block}
+.canvas.on .cell.now{box-shadow:0 0 0 3px var(--accent-soft);background:var(--accent-soft)}
+.canvas.on .cell.now i{background:var(--accent);color:var(--on-accent)}
+.arrow{text-align:center;font:500 .72rem/1.3 var(--mono);color:var(--muted);padding:1px 0}
+.walk{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:16px 18px;display:grid;gap:12px}
+.walk h3{font:750 1.15rem/1.2 var(--display)}
+.walk .meta{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font:500 .74rem/1 var(--mono);padding:6px 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+.pill.ms{border-color:var(--accent);color:var(--accent)}
+.walk ol{margin:0;padding:0;list-style:none;display:grid;gap:4px;counter-reset:w}
+.walk li{counter-increment:w}
+.walk li button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;width:100%;padding:8px 10px;border-radius:7px;font-size:.9rem;line-height:1.5;color:var(--muted)}
+.walk li button::before{content:counter(w);font:600 .74rem/1.9 var(--mono);color:var(--accent);text-align:center;border:1px solid var(--line);border-radius:999px;height:22px}
+.walk li button:hover{background:var(--bg)}
+.walk li button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.walk li button[aria-current="step"]{background:var(--accent-soft);color:var(--ink)}
+.walk li button[aria-current="step"]::before{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctl button{font:500 .84rem/1 var(--mono);padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:38px}
+.ctl button:disabled{opacity:.45;cursor:default}
+.ctl span{font:500 .8rem/1 var(--mono);color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}}
+
+footer{padding-block:44px 64px;color:var(--muted);font-size:.86rem}
+footer p{max-width:84ch}
+footer p+p{margin-top:8px}
+/* pk-nav: the standard Pages section */
+.pk-nav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.pk-nav a,.pk-nav div{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--ink)}
+.pk-nav a:hover{border-color:var(--accent)}
+.pk-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-nav small{font:600 .68rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pk-nav b{font:700 .98rem/1.25 var(--display)}
+.pk-nav .cur{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top" id="top">
+  <div class="kicker">Plainkeep · Page 38 · explainer · 10 Dec 2026 · superseded by <a href="https://claude.ai/artifact/T7ngDpgLcHBMnVHsiLzEu3">Page 40 · Format 0.18</a></div>
+  <h1 style="margin-top:16px">Plainkeep Format 0.17.</h1>
+  <p class="lede">In the hosted form, a vault's notes now live as exact bytes in a database and its binaries in a bucket. Several people and agents can edit one note at the same time, in the local-first style of Ink &amp; Switch and Automerge, and the merged text is saved back to the note as ordinary Markdown.</p>
+  <div class="tally">
+    <div><b>18</b><span>owner decisions, R140 to R157 (Page 37), from two choices made after 0.16</span></div>
+    <div><b>8 MiB</b><span>the largest note or configuration file kept in the database</span></div>
+    <div><b>2 MiB</b><span>the largest note that can be live</span></div>
+    <div><b>2 s · 30 s</b><span>a live note is saved after 2 s idle, and at least every 30 s while edits arrive</span></div>
+  </div>
+  <div class="rulebox" style="margin-top:26px">
+    <b>What did not change: the note files</b>
+    <ul>
+      <li>No key, document id, marker or CRDT data enters a note. The Files part changed no rule, and Types stays at 0.16.</li>
+      <li>A0 and A1 never see a live document. A folder, a Git repository, Obsidian without the plugin and the kit's <code>pkf</code> script see ordinary notes.</li>
+      <li>Every level still reads and writes the same logical vault, and moves between levels without loss in both directions.</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#database">Database and bucket</a><a href="#live">Live editing</a><a href="#agents">Agents and branches</a><a href="#levels">Every level</a><a href="#peers">Peers</a><a href="#build">Staged and build order</a><a href="#pages">Pages</a>
+</nav>
+
+<!-- 2 -->
+<section id="database">
+  <div class="sec-head">
+    <h2>Notes in the database, binaries in the bucket</h2>
+    <p>In 0.16 the bucket was the source of truth for every file and the database was an index. 0.17 turns the objects form into the <b>database form</b>, with claim <code>store-database</code> in place of <code>store-objects</code> and schema <code>pkf-store/2</code>. The database is now the source of truth for the inventory, the note bytes, the manifests and the head. The bucket holds the other files, addressed only by hash. The schema stays portable SQL for SQLite and PostgreSQL.</p>
+  </div>
+  <div class="two">
+    <blockquote class="owner">
+      <p>"…stores the data in db and binaries in a bucket."</p>
+      <cite>The owner's description of the hosted service, recorded on Page 37</cite>
+    </blockquote>
+    <div class="card"><h3>Why the change</h3><p>The owner described the hosted service that way. Live editing also wants a note's current state in one transaction: a flush writes the note's bytes, its inventory row, the manifest, the head and the decoded rows together, or none of them.</p></div>
+  </div>
+
+  <h3 class="sub">What lives where</h3>
+  <div class="where">
+    <div class="tree"><header><span>PostgreSQL schema for one vault</span><em>pkf-store/2, Appendix S</em></header><pre><span class="c">-- Part 1. Bytes and manifests: the source of truth</span>
+<span class="n">contents</span>          sha256 · size · data   <span class="c">exact bytes, ≤ 8 MiB</span>
+<span class="n">manifests</span>         pkf-tree/2, whole or a delta
+<span class="c">-- Part 2. The head, its history and coordination</span>
+<span class="n">store_head</span>        one row: seq, tree, term, state
+store_heads       one immutable record per head
+store_meta  head_roots  store_pins
+store_receipts    <span class="bad">not rebuildable: back it up</span>
+store_path_terms  <span class="hl">session terms of live notes</span>
+store_snapshots
+<span class="c">-- Part 3. The current inventory</span>
+<span class="n">entries</span>           path · size · sha256 · location
+<span class="c">-- Part 4. The decoded index: rebuildable</span>
+store_index  notes  note_props  note_items
+diagnostics  links  link_candidates
+<span class="c">-- Part 5. Views</span>
+location_expected  decode_pending  …
+
+<span class="c">-- beside it, engine state, never the vault</span>
+x_core_live_*     <span class="c">live documents, flushes, actors</span></pre></div>
+    <div class="tree"><header><span>s3://acme-vaults/handbook/</span><em>the bucket, Storage §§5.3, 5.13</em></header><pre>pkf-store.json         <span class="c">copy of the descriptor;</span>
+                       <span class="c">the database row wins</span>
+<span class="n">objects/sha256/</span>&lt;hex&gt;   <span class="c">binaries, canvases, host state,</span>
+                       <span class="c">root files, and note contents</span>
+                       <span class="c">that snapshots export</span>
+<span class="n">snapshots/</span>00000000000000000042/
+  vault.pkf-tree       <span class="c">the vault manifest, whole</span>
+  host.pkf-tree        <span class="c">when host state was selected</span>
+  roots/files.pkf-tree <span class="c">each declared root</span>
+  <span class="hl">head.json</span>            <span class="c">written last: publishes it</span>
+
+<span class="c">Keys are fixed: no listing is needed to</span>
+<span class="c">find a vault. Hashes come from manifests.</span></pre></div>
+  </div>
+
+  <div class="three" style="margin-top:14px">
+    <div class="card k-acc"><h3>The location rule</h3><p>A file is kept in the database (<code>location = 'db'</code>) when it is at most 8,388,608 bytes and its name ends in <code>.md</code>, its path starts with <code>plainkeep/</code>, or its name ends in <code>.base</code>. Every other file is kept in the bucket. The test is on stored bytes and case-sensitive: <code>Scan.MD</code> and <code>board.canvas</code> go to the bucket. The rule uses path and size only, so turning a feature on never moves bytes.</p></div>
+    <div class="card k-acc"><h3>Manifests and deltas</h3><p>Flushes publish often, so a manifest row may be stored as a delta, <code>pkf-tree-delta/1</code>, on another row, up to a depth of 32. Every manifest a store exports, snapshots, compares or hashes is the whole manifest. In this round's run, a delta that changed one entry, added one and removed one was 218 bytes against a 492-byte manifest.</p></div>
+    <div class="card k-acc"><h3>Path terms</h3><p>While a live note's session is open, its path has its own <b>session term</b>, a row of <code>store_path_terms</code>. Every publication checks the term of each path it writes, in the same transaction as the head's compare-and-swap. A writer without the current term rolls back with <code>term-stale</code>. A path's term only grows.</p></div>
+  </div>
+
+  <h3 class="sub">Source of truth, and what is only an index</h3>
+  <div class="tbl stk"><table>
+    <thead><tr><th>What</th><th>Where</th><th>Authoritative</th></tr></thead>
+    <tbody>
+      <tr><td data-l="What">The head</td><td class="w" data-l="Where">The single <code>store_head</code> row, advanced by compare-and-swap. There is no head in the bucket</td><td class="w" data-l="Authority">Yes</td></tr>
+      <tr><td data-l="What">Published heads</td><td class="w" data-l="Where"><code>store_heads</code> and <code>head_roots</code>; each record names its receipt, writer, actor or a flush's actors, and the tree before and after</td><td class="w" data-l="Authority">Yes</td></tr>
+      <tr><td data-l="What">Inventory and manifests</td><td class="w" data-l="Where"><code>entries</code>, which must equal the head's manifest; <code>manifests</code></td><td class="w" data-l="Authority">Yes</td></tr>
+      <tr><td data-l="What">Bytes of notes and configuration</td><td class="w" data-l="Where"><code>contents</code>, keyed by raw hash; two entries with the same bytes share a row</td><td class="w" data-l="Authority">Yes</td></tr>
+      <tr><td data-l="What">Bytes of every other file</td><td class="w" data-l="Where">Bucket objects <code>objects/sha256/&lt;hex&gt;</code></td><td class="w" data-l="Authority">Yes</td></tr>
+      <tr><td data-l="What">Path terms, pins, receipts</td><td class="w" data-l="Where"><code>store_path_terms</code>, <code>store_pins</code>, <code>store_receipts</code></td><td class="w" data-l="Authority">Yes; coordination that no byte can rebuild, so the database backup must carry it</td></tr>
+      <tr><td data-l="What">Decoded rows</td><td class="w" data-l="Where"><code>notes</code>, <code>note_props</code>, <code>links</code> and the rest of Part 4</td><td class="w" data-l="Authority">No: dropping them and rebuilding from the stored bytes must give identical rows (<code>storage/rebuild-identity</code>)</td></tr>
+      <tr><td data-l="What">Live-document state</td><td class="w" data-l="Where">Core's live tables in the same database, outside Appendix S</td><td class="w" data-l="Authority">Not part of the vault. Losing it costs the changes since each note's last flush and the keystroke history</td></tr>
+      <tr><td data-l="What">Bucket snapshots</td><td class="w" data-l="Where"><code>snapshots/&lt;seq&gt;/</code>, indexed by <code>store_snapshots</code></td><td class="w" data-l="Authority">The bucket</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub">The independence test: an edit in one transaction</h3>
+  <div class="two">
+    <div class="tree"><header><span>An independent program's edit</span><em>abridged from Storage §6.2</em></header><pre><span class="c">-- after putting and verifying any new bucket object</span>
+BEGIN;                 <span class="c">-- SQLite: BEGIN IMMEDIATE</span>
+<span class="c">-- 1. advance the head first; no row: roll back</span>
+UPDATE store_head
+   SET seq = :n + 1, tree = :new_tree, term = :term, …
+ WHERE one_row = 1 AND seq = :n
+   AND term &lt;= :term AND state = 'active'
+RETURNING seq;
+<span class="c">-- 2. the note's new exact bytes</span>
+INSERT INTO contents (sha256, size, data, touched_at)
+  VALUES (:h, :size, :bytes, :at)
+  ON CONFLICT (sha256) DO UPDATE
+    SET touched_at = excluded.touched_at;
+<span class="c">-- 3. the inventory</span>
+UPDATE entries SET size = :size, sha256 = :h,
+  location = 'db' WHERE path = 'Projects/Roof.md';
+<span class="c">-- 4. the new manifest, whole or a delta</span>
+INSERT INTO manifests (tree, base, depth, data, …)
+  VALUES (:new_tree, NULL, 0, :manifest, …)
+  ON CONFLICT (tree) DO NOTHING;
+<span class="c">-- 5. the head record</span>
+INSERT INTO store_heads (seq, tree, …) SELECT :n + 1, …;
+COMMIT;</pre></div>
+    <div class="panels">
+      <div class="card"><h3>What the test asks</h3><p>Stop plainkeep and, for A5, the service's writers and live sessions; sessions flush when they close. Then, with only Appendix S, <code>pkf-tree/2</code>, an SQL client, an object-store client and a SHA-256 tool:</p><ul>
+        <li><b>Read</b>: the head, its manifest and every entry's bytes, materialised into a fresh folder whose tree hash equals the head's.</li>
+        <li><b>Write</b>: change one note, add one file, delete one file, and publish head <code>seq + 1</code> as shown. The program need not touch any decoded table.</li>
+        <li><b>Restart</b>: plainkeep re-decodes every path whose decoded rows are older than its bytes, and its rows then equal a rebuild.</li>
+      </ul></div>
+      <div class="card"><h3>What plainkeep adds to the same transaction</h3><p>When plainkeep publishes, the same transaction also checks the path terms and each step's base hash, updates the decoded rows and records the receipt. An applied outcome and its publication commit together; a crash leaves the previous head and its rows.</p></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px;border-left:4px solid var(--new)">
+    <h3>What ran in this round <span class="st go">measured</span></h3>
+    <p>Appendix S was executed on SQLite 3.54.0 and PostgreSQL 17.11 on 10 Dec 2026, from throwaway scripts driving <code>sqlite3</code> and <code>psql</code>. They used a stand-in decoder, so they tested the schema and the mechanisms, not the Files codec. Every check passed on both engines:</p>
+    <ul>
+      <li>18 tables, 6 views and 13 secondary indexes on each engine; the only difference is <code>BLOB</code> for <code>BYTEA</code> on SQLite.</li>
+      <li>The §6.2 procedure published <code>seq</code> 2 with a delta manifest; a second compare-and-swap expecting the old <code>seq</code> returned no row.</li>
+      <li>Two writers racing for one head: the second waited about 2 s for the first to commit, then updated nothing.</li>
+      <li>Path terms: grant, take-over, release and rename gave the expected terms.</li>
+      <li>Dropping and rebuilding the decoded tables gave identical rows, and the same rows on both engines. Backups restored with equal rows.</li>
+    </ul>
+    <p><b>Not run:</b> the Files codec on a store, garbage collection, bucket snapshots on a real object store, a live flush, the history set, a publication refused by the path-term check, and the round-trip fixtures.</p>
+  </div>
+
+  <h3 class="sub">Snapshots, take-out and import</h3>
+  <div class="three">
+    <div class="card k-new"><h3>Bucket snapshots</h3><p>A store may export a published head to <code>snapshots/&lt;seq&gt;/</code>: the head record as <code>head.json</code>, written last, plus whole manifests. Note contents go into the shared <code>objects/sha256/</code>, so snapshots share every unchanged byte. With the snapshots alone a program can restore the vault without the database. A5 exports one by default, at most every 15 minutes while the vault changes, and before every take-out and transfer. A snapshot covers loss of the database, not loss of the bucket, so the database must still be backed up.</p></div>
+    <div class="card k-new"><h3>Import and take-out</h3><p>Import from a folder or Git repository places every entry by the location rule: notes and configuration into <code>contents</code>, other files into the bucket. Take-out is self-service at any time: an archive, a Git repository, a copy into the organisation's own database and bucket, or a copy of the bucket snapshots. It may be served from a snapshot and is verified against the tree hash. Neither direction changes a byte or mints an id.</p></div>
+    <div class="card k-new"><h3>Flushed bytes, and the history set</h3><p>Every transfer carries flushed bytes. Its pin first asks the live service to flush every open note. A note whose flushes are held is pinned at its last flushed bytes, and the preview names it. Keystroke history leaves only if the person asks for the <b>history set</b>: <code>.automerge/&lt;path&gt;.automerge</code> files in Automerge's saved form, readable by any Automerge tool, carried as host state and never part of the tree hash.</p></div>
+  </div>
+  <p class="note">A5 must offer both a store the organisation owns (its own PostgreSQL and bucket, with access it can revoke at any time) and complete take-out. Client-side encryption of objects or <code>contents</code> is outside <code>pkf-store/2</code>, because an independent program could no longer read the store.</p>
+</section>
+
+<!-- 3 -->
+<section id="live">
+  <div class="sec-head">
+    <h2>Live editing, step by step</h2>
+    <p>From A3 up, a note can be <b>live</b>. Its live document is one Automerge document holding the note's whole file text as one collaborative string. People see each other's changes as they type, and nothing is locked. The live document is engine state. What reaches the store is a <b>flush</b>: the merged text, written as ordinary note bytes through the checked write. Without the <code>live-session</code> claim, an implementation keeps 0.16's rule: a second writer of the same body gets <code>contested</code>.</p>
+  </div>
+
+  <div class="two">
+    <div class="tree"><header><span>The live document of Projects/Roof.md</span><em>its root, two keys</em></header><pre>{ <span class="n">"source"</span>: "---\ntype: project\nstatus: active\n---\n…",
+  <span class="c">// the whole file text: header, body, a BOM as</span>
+  <span class="c">// U+FEFF, every CR and LF (text illustrative)</span>
+  <span class="n">"pkf"</span>: { "v": 1, "path": "Projects/Roof.md",
+           "flushed_raw_hash": "sha256:77c3…02bd",
+           "flushed_heads": ["0b8e4c…a1f2"],
+           "flush_seq": 41,
+           "flusher": "m-3f9c2a", "applier_term": 7 } }
+  <span class="c">// pkf: the flush record, written by the flusher only</span>
+
+<span class="c">The note's bytes are exactly the UTF-8 of "source".</span>
+<span class="c">The id automerge:&lt;id&gt; is never written into the note.</span></pre></div>
+    <div class="panels">
+      <div class="card"><h3>Which notes can be live</h3><p>A Markdown note whose bytes are valid UTF-8, contain no U+0000, are at most 2 MiB (2,097,152 bytes), and that is not a bundle member and not under <code>plainkeep/</code>. Any other note is refused live editing with <code>live-ineligible</code> and its reason, and keeps 0.16's checked writes. A live text that grows past 2 MiB still flushes, accepts no new participants, and is retired when the last one leaves.</p></div>
+      <div class="card"><h3>The session writer</h3><p>While a note's session is open, the live service is the path's <b>session writer</b> and holds its session term. Every other plainkeep write to the path is forwarded to it. A writer that does not know about the session is refused at the store with <code>term-stale</code>, and then forwards. If the session writer is lost, a successor takes the path with a higher term, so the old one cannot flush. Changes were persisted before they were acknowledged, so none is lost.</p></div>
+    </div>
+  </div>
+
+  <h3 class="sub">Four ways into one live note</h3>
+  <p class="note" style="margin:0 0 12px">Pick a writer, then step through. The numbers show the order in which the parts take part; the current step is filled. Projects/Roof.md and the people are illustrative.</p>
+  <div class="views" id="pathBar" role="group" aria-label="Writers"></div>
+  <div class="ex">
+    <div class="canvas" id="cv">
+      <div class="floor" style="--fc:var(--ink)"><div class="lab"><b>Writers</b><span>people, agents, other programs</span></div><div class="cells" data-floor="w"></div></div>
+      <div class="arrow">sync channel · Operations request · a change in the store</div>
+      <div class="floor" style="--fc:var(--mod)"><div class="lab"><b>Arrival</b><span>how a change reaches the note</span></div><div class="cells" data-floor="a"></div></div>
+      <div class="floor" style="--fc:var(--accent)"><div class="lab"><b>Live service</b><span>engine state, never the vault</span></div><div class="cells" data-floor="l"></div></div>
+      <div class="arrow">flush: a checked write, precondition = the store state</div>
+      <div class="floor" style="--fc:var(--old)"><div class="lab"><b>Store</b><span>database or folder</span></div><div class="cells" data-floor="s"></div></div>
+      <div class="floor" style="--fc:var(--new)"><div class="lab"><b>Everyone else</b><span>flushed bytes only</span></div><div class="cells" data-floor="e"></div></div>
+    </div>
+    <div class="walk" id="walk" aria-live="polite"></div>
+  </div>
+
+  <h3 class="sub">When a live note is saved</h3>
+  <div class="two">
+    <div class="tbl stk"><table>
+      <thead><tr><th>Flush trigger</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Trigger"><code>idle</code></td><td class="w" data-l="When">2 s after the last change, if the text differs from the last flush</td></tr>
+        <tr><td data-l="Trigger"><code>max</code></td><td class="w" data-l="When">30 s after the first unflushed change, while changes keep arriving</td></tr>
+        <tr><td data-l="Trigger"><code>leave</code></td><td class="w" data-l="When">When the last participant leaves</td></tr>
+        <tr><td data-l="Trigger"><code>pin</code></td><td class="w" data-l="When">Before a transfer, backup, take-out, snapshot export or Git-bridge pin reads the store</td></tr>
+        <tr><td data-l="Trigger"><code>plan</code></td><td class="w" data-l="When">Before a step that depends on a live step, and for a submit with <code>flush: "wait"</code></td></tr>
+        <tr><td data-l="Trigger"><code>rename</code>, <code>delete</code>, <code>close</code></td><td class="w" data-l="When">Before a rename or delete; when the note becomes ineligible or a person ends live editing</td></tr>
+      </tbody>
+    </table></div>
+    <div class="card"><h3>What a flush proves, and what stops it</h3><p>A flush writes the whole text at the document's current heads, every participant's changes and every submitted edit included. Its precondition is the raw hash of the store state, so stored bytes are always exactly one state of the document, never written over an outside edit the session had not merged. A flush is never refused for validity: the text is what people typed. Only the bytes check and the terms stop it. A text that gains a U+0000, or a path that goes missing, holds flushes (<code>flush-held</code>) and the participants are told.</p></div>
+  </div>
+
+  <h3 class="sub">The receipt: applied now, flushed later</h3>
+  <div class="two">
+    <div class="tree"><header><span>A step on a live note</span><em>abridged from Operations §6.7</em></header><pre>{"id": "s1", "outcome": "applied",
+ "checked": {"raw_hash": "sha256:77c3…02bd",
+             "heads": ["0b8e4c…a1f2"]},
+ "post":    {"raw_hash": "sha256:e019…6a4c",
+             "heads": ["31f9aa…c2d0"]},
+ "live": {"document": "automerge:2pWq…4dA",
+          "session_term": 31, "coarse": false, …},
+ <span class="hl">"flush": "pending"</span>, "flushed": null}
+
+<span class="c">// later, from status, once the flush committed</span>
+ <span class="hl">"flush": "done"</span>,
+ "flushed": {"raw_hash": "sha256:9a4e…5f12",
+             "heads": ["4d02b1…8e6a"], …}</pre></div>
+    <div class="panels">
+      <div class="card"><h3>Reading the receipt</h3><p><code>checked</code> is the state of the document the edit was computed on; <code>post</code> is the text right after the change. A submit returns as soon as the edit is merged into the live document. <code>status</code> later reports the raw hash of the flushed bytes that first contained it. The outcome never changes when the flush happens. A caller that needs the bytes on disk asks for <code>flush: "wait"</code>.</p></div>
+      <div class="card"><h3>Each flush has its own receipt</h3><p>Its id is <code>flush:&lt;document URL&gt;:&lt;flush seq&gt;</code>. It records the trigger, the state replaced and written, the session term, the outside edits it contains and <code>actors</code>: every PKF actor whose changes lie between the two states, with their request ids. Git and history use that list.</p></div>
+    </div>
+  </div>
+
+  <h3 class="sub">Outside edits, and a header the merge broke</h3>
+  <div class="two">
+    <ol class="steps" style="grid-template-columns:1fr">
+      <li><b>No change or echo.</b> The new bytes Y equal the store state, or a retained known state of the document (a flush, a bound save, a merged state) coming back from another copy. Nothing is merged; merging an echo would insert its text twice.</li>
+      <li><b>Unbased.</b> Y cannot be merged three-way: its bytes are ineligible, the base was compacted away, or it is a stale save. <code>outside-edit-unbased</code>: never merged, never dropped, carried as a branch proposal for a person.</li>
+      <li><b>Merge.</b> Fork the document at the base state's heads, apply the splices from X to Y in one change by <code>outside:&lt;source&gt;</code>, and merge the fork. The result keeps every live edit made since X. <code>outside-edit-merged</code>.</li>
+      <li><b>Flush.</b> The next flush writes the merged text with the precondition <code>sha256(Y)</code>.</li>
+    </ol>
+    <div class="panels">
+      <div class="card k-old"><h3><code>header-merge-invalid</code></h3><p>A merge can produce a header that neither side wrote: both edited the fence line, or one changed an entry the other deleted. When both sides read cleanly and the merge does not, every structured edit of the note is held until a person fixes the header. Typing and flushing continue, and the flushed bytes carry the broken header exactly as a person's own typing would. A <code>body</code> or <code>document</code> replacement by someone with <code>apply</code> is one way to fix it.</p></div>
+      <div class="card"><h3>Overlaps are reported, never undone</h3><p>A CRDT merge never loses a character, but two people's edits of one line can blend. When a submitted edit, a branch or an outside edit changes a line a concurrent change also changed, the step stays <code>applied</code> and reports <code>merge-overlap</code> with the line numbers.</p></div>
+    </div>
+  </div>
+
+  <h3 class="sub">Who can do what</h3>
+  <div class="tbl stk"><table>
+    <thead><tr><th>Authority on the note</th><th>Live role</th><th>On the live text</th><th>On branches</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Authority"><code>read</code></td><td class="w" data-l="Role"><code>watch</code></td><td class="w" data-l="Live text">Receives every change and sends none. Watchers keep a session open</td><td class="w" data-l="Branches">Reads the branches it may see</td></tr>
+      <tr><td data-l="Authority"><code>propose</code></td><td class="w" data-l="Role"><code>branch</code></td><td class="w" data-l="Live text">Read-only. A submit to the live text opens a new branch and a proposal (<code>review-required</code>)</td><td class="w" data-l="Branches">Edits its own branches only</td></tr>
+      <tr><td data-l="Authority"><code>apply</code></td><td class="w" data-l="Role"><code>edit</code></td><td class="w" data-l="Live text">Edits the live text</td><td class="w" data-l="Branches">Opens, edits and proposes its own branches; a person with <code>apply</code> reviews and merges others'</td></tr>
+    </tbody>
+  </table></div>
+  <div class="three" style="margin-top:14px">
+    <div class="card"><h3>Same levels as before</h3><p>These are the access levels of Core r16 §11.3, now also deciding the live role. In the cloud they come from the member's role. On a node, an agent's token never edits a person's live note directly, whatever it says: its edits go on branches.</p></div>
+    <div class="card"><h3>Enforced by the sync server <span class="st gate">staged</span></h3><p>The node or the cloud is the only path between participants and must not relay a change the role does not allow, or one under an actor other than the one <code>join</code> assigned. samod's documented seams show no point to drop a single incoming change, so Core enforces roles per connection and attributes a foreign actor's change to <code>outside:unknown</code>, raising an attention item.</p></div>
+    <div class="card"><h3>Not end-to-end encrypted</h3><p>The sync server reads every document: it indexes flushed notes, runs agents and enforces the vault's policy. Keyhive is watched as the route to end-to-end encryption and local-first access control. Nothing depends on it.</p></div>
+  </div>
+
+  <h3 class="sub">Attribution and history</h3>
+  <div class="two">
+    <div class="tbl stk"><table>
+      <thead><tr><th>Who changes the document</th><th>Its Automerge actor maps to</th></tr></thead>
+      <tbody>
+        <tr><td class="w" data-l="Who">A participant</td><td class="w" data-l="Actor">The actor id <code>join</code> assigned to its connection, fresh per connection</td></tr>
+        <tr><td class="w" data-l="Who">A submitted Operations edit</td><td class="w" data-l="Actor">One minted per PKF actor and session-writer instance</td></tr>
+        <tr><td class="w" data-l="Who">An outside edit</td><td class="w" data-l="Actor"><code>outside:&lt;source&gt;</code>: <code>git</code>, <code>sql</code>, <code>folder</code>, <code>carrier</code>, <code>obsidian</code>, <code>script</code>, <code>store</code> or <code>unknown</code>, with an optional detail such as <code>outside:carrier.icloud</code></td></tr>
+        <tr><td class="w" data-l="Who">A hunk merge</td><td class="w" data-l="Actor">A fresh actor for the accepting person, <code>via</code> the branch's author</td></tr>
+        <tr><td class="w" data-l="Who">Document creation, flush records</td><td class="w" data-l="Actor"><code>process:plainkeep-live</code></td></tr>
+      </tbody>
+    </table></div>
+    <div class="card"><h3>Keystroke history is engine state</h3><p>Automerge keeps every change, and automerge-repo's own compaction keeps the full history. Core therefore compacts by starting a new document, an <b>epoch</b>, that replays the flushes in the flush window, one change per flush; the flush receipts keep the real actors. Defaults, all vault settings and all staged: 30 days of keystroke history, a 90-day flush window, a 30-day grace period during which late changes to the old document still merge. A member's unsynced changes are never discarded. Actors gain the form <code>outside:&lt;name&gt;</code> in Files §14.1.</p></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="agents">
+  <div class="sec-head">
+    <h2>Agents and branches</h2>
+    <p>An agent never needs the CRDT. It reads and submits ordinary Operations requests, and the session writer applies them. For a small change that is enough. For a larger change, or whenever its authority is only <code>propose</code>, the agent works on a <b>branch</b>, as in Patchwork: a fork of the live document that people see as a diff in the editor, merge in whole or by hunk, or discard.</p>
+  </div>
+
+  <h3 class="sub" style="margin-top:0">Narrow edits merge cleanly; whole replacements merge coarsely</h3>
+  <div class="diff">
+    <div class="now"><h3>A narrow edit: patch <code>status</code></h3><pre>-status: active
++status: done</pre><p>Computed by the codec on the document's text and applied as splices in one change. A header entry is replaced as whole lines, never spliced inside, so a concurrent change of the same entry leaves a visible duplicate key instead of a blended value. Section edits insert or replace whole lines. A rebaseable edit is computed on the current text, so it is rebased by construction while people type elsewhere.</p></div>
+    <div class="was"><h3>A whole <code>body</code> or <code>document</code> replacement</h3><pre>body = "…the agent's full rewrite…"</pre><p>Applied as a text diff from the base state to the new text and merged. Concurrent changes survive where the diff did not delete their surroundings, but may interleave with the replacement. It is reported <code>merge-coarse</code> every time, to the caller and to the people in the session. Essentials: never replace a whole note when a narrow edit would do; for a larger rewrite, use a branch.</p></div>
+  </div>
+
+  <h3 class="sub">A branch, from open to merge</h3>
+  <ol class="steps">
+    <li><b>Open.</b> <code>branch_open</code> on the note, at a base state. The branch is a new Automerge document sharing the live document's history up to that state. It is engine state: never flushed, never in the vault.</li>
+    <li><b>Edit.</b> The agent submits ordinary edits with <code>branch</code> set; they are applied to the branch as splices. Everyone with <code>read</code> on the note can see the branch's diff.</li>
+    <li><b>Propose.</b> <code>branch_propose</code> writes a proposal file under <code>plainkeep/proposals/</code> that binds the branch's heads and lists its hunks and its steps. Proposing again withdraws the earlier proposal.</li>
+    <li><b>Review.</b> A person sees the diff from the base text to the branch text as hunks, in the web app, the app, the plugin or at the terminal.</li>
+    <li><b>Decide.</b> Merge in whole, merge some hunks and leave others pending, or reject. No MCP tool merges or accepts.</li>
+  </ol>
+
+  <div class="two" style="margin-top:14px">
+    <div class="tree"><header><span>One hunk of a branch proposal</span><em>Operations §8.10</em></header><pre>{"id": "<span class="hl">h-k3q7d2mzx5wb4cna</span>",
+ "base":   {"line": 14, "count": 2,
+            "raw_hash": "sha256:51aa…0c3e"},
+ "branch": {"line": 14, "count": 3,
+            "raw_hash": "sha256:c09d…771a"}}
+
+<span class="c">id: "h-" + 16 base32 characters of the SHA-256</span>
+<span class="c">of the hunk with both heads. Applying every hunk</span>
+<span class="c">to the base text must give the branch text exactly.</span></pre></div>
+    <div class="panels">
+      <div class="card k-acc"><h3>A branch proposal does not go stale</h3><p>Merging a branch is a CRDT merge, which needs no byte precondition: the live text may have changed since the base, and the merge keeps every change. Lines changed on both sides are reported <code>merge-overlap</code>. A person who wants it applied only to an unchanged note accepts with <code>"exact": true</code>.</p></div>
+      <div class="card"><h3>Whole, then by hunk</h3><p>A whole merge brings the branch's changes in under their own actors, so the next flush attributes them to the agent. A hunk merge applies the accepted hunks as splices by the accepting person, <code>via</code> the agent. After any hunk is merged, the rest can only be merged by hunk: a whole merge would insert those lines a second time. Changes the agent made after the proposed heads are left out (<code>branch-moved</code>) and need a new review.</p></div>
+    </div>
+  </div>
+  <div class="three" style="margin-top:14px">
+    <div class="card"><h3>The file means something everywhere</h3><p>The proposal file records the branch and also its changes as ordinary steps from the base raw hash. On a live host it is merged as a branch. At A0, after a take-out, or on a host without live documents, it is an ordinary proposal. If the branch or document is gone, a hunk acceptance is refused with <code>branch-unknown</code> and the whole proposal can still be applied as ordinary steps.</p></div>
+    <div class="card"><h3>As a pull request</h3><p>The Git bridge may carry a branch proposal as a pull request on <code>pkf/proposal/&lt;uid&gt;</code>, from a base commit holding a flushed state. A reviewer on GitHub sees the same diff. The merged pull request reaches the live note as an outside edit, and the applier records <code>applied</code> with the merge commit id.</p></div>
+    <div class="card"><h3>Unmergeable outside edits use it too</h3><p>An outside edit that cannot be merged three-way becomes a branch proposal by <code>outside:&lt;source&gt;</code>. Once a person merges, merges by hunk or discards it, the copy that held it receives the next flushed state.</p></div>
+  </div>
+
+  <h3 class="sub">Branch operations on every surface</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Operation</th><th>CLI (Core)</th><th>MCP</th><th>HTTP <span style="text-transform:none">/pkf/v1/vaults/{vault}</span></th></tr></thead>
+    <tbody>
+      <tr><td><code>join</code></td><td><code>plainkeep live join &lt;target&gt; [--role …]</code></td><td class="w"><b>none</b>: an agent never needs the CRDT</td><td><code>POST …/live/join</code></td></tr>
+      <tr><td><code>branch_open</code></td><td><code>plainkeep branch open &lt;target&gt;</code></td><td><code>pkf_branch_open</code></td><td><code>POST …/live/branches</code></td></tr>
+      <tr><td><code>branches</code></td><td><code>plainkeep branch list</code>, <code>show &lt;id&gt;</code></td><td><code>pkf_branches</code></td><td><code>GET …/live/branches</code></td></tr>
+      <tr><td>edit on a branch</td><td><code>--branch &lt;id&gt;</code> on any edit verb</td><td class="w"><code>branch</code> in <code>pkf_update</code>, <code>pkf_submit</code> …</td><td class="w"><code>branch</code> in the body</td></tr>
+      <tr><td><code>branch_propose</code></td><td><code>plainkeep branch propose &lt;id&gt;</code></td><td><code>pkf_branch_propose</code></td><td><code>POST …/branches/{branch}/propose</code></td></tr>
+      <tr><td><code>branch_discard</code></td><td><code>plainkeep branch discard &lt;id&gt;</code></td><td><code>pkf_branch_discard</code></td><td><code>POST …/branches/{branch}/discard</code></td></tr>
+      <tr><td>merge, by hunk</td><td class="w"><code>plainkeep proposals accept &lt;uid&gt; [--hunk &lt;id&gt;]…</code>, a person</td><td class="w"><b>none</b></td><td class="w"><code>POST …/proposals/{uid}/accept</code> with <code>hunks</code>, a person's session only</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The live sync itself is <code>GET …/live/sync</code>, a WebSocket upgrade carrying the automerge-repo protocol. It is not an Operations request: no request object, no envelope. The kit's <code>pkf</code> script has none of these rows; a level-1 writer never joins a session.</p>
+</section>
+
+<!-- 5 -->
+<section id="levels">
+  <div class="sec-head">
+    <h2>Every level after 0.17</h2>
+    <p>Live editing exists from A3 up. Below that, tools see flushed plain notes, and their edits reach an open session as outside edits.</p>
+  </div>
+  <div class="tbl stk"><table>
+    <thead><tr><th>Level</th><th>Live editing</th><th>What its tools see and do</th><th>Claims</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Level">A0 Files</td><td class="w" data-l="Live">None</td><td class="w" data-l="Tools see">Flushed notes in a folder or Git repository. An edit in Obsidian without the plugin, a script or a pull reaches an open session as an outside edit</td><td class="w" data-l="Claims">None required</td></tr>
+      <tr><td data-l="Level">A1 Repo tools</td><td class="w" data-l="Live">None; the <code>pkf</code> script never joins a session</td><td class="w" data-l="Tools see">The script reads and writes the folder form, and the database form in a local SQLite file. Batches and live sessions stay with Core</td><td class="w" data-l="Claims"><code>files-read</code>, <code>files-write</code>, <code>checked-write</code> 1, <code>store-folder</code>, <code>git</code></td></tr>
+      <tr><td data-l="Level">A2 CLI and MCP</td><td class="w" data-l="Live">None without a live service</td><td class="w" data-l="Tools see">Every note follows the checked writes of 0.16</td><td class="w" data-l="Claims">A1 plus <code>checked-write</code> 2, <code>types</code>, <code>query-1</code>, <code>transfer</code>, <code>obsidian</code></td></tr>
+      <tr><td data-l="Level">A3 App</td><td class="w" data-l="Live">Local-first on live documents, with its own live store (M6)</td><td class="w" data-l="Tools see">Edits made offline merge on reconnect</td><td class="w" data-l="Claims">As A2, plus <code>live-session</code></td></tr>
+      <tr><td data-l="Level">A4 Node</td><td class="w" data-l="Live">May host live sessions for its web view and its agents</td><td class="w" data-l="Tools see">In carrier mode only the node flushes; the carrier delivers flushed files to the laptop and phone, whose saves come back as outside edits. Obsidian joins sessions only under live-document replication</td><td class="w" data-l="Claims">A2 plus <code>replication</code> (carrier mode), optionally <code>live-session</code></td></tr>
+      <tr><td data-l="Level">A5 Cloud</td><td class="w" data-l="Live">Several people in the web app and agents on one note (M5)</td><td class="w" data-l="Tools see">Notes in the database, binaries in the bucket; the service is the write owner and the session writer of open notes</td><td class="w" data-l="Claims">A2 plus <code>store-database</code> and <code>live-session</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="two" style="margin-top:18px">
+    <div class="tree"><header><span>A Git-bridge commit with live notes</span><em>Hosts §3.5</em></header><pre>Update Roof and Kitchen plan
+
+Observed outside edits: git (Projects/Roof.md)
+
+PKF-Run: run-8z2k
+PKF-Request: fable-2026-12-10-0007
+<span class="hl">PKF-Actor: agent:claude-fable-5.2</span>
+<span class="hl">PKF-Actor: human:tamas</span></pre></div>
+    <div class="card"><h3>Git commits flushed states</h3><p>Before it pins, the Git bridge has every open session flush; a live note enters a commit only with bytes a flush wrote, never unflushed text or a bound save. Between two commits, each live path's flushes form one chain, so attribution is exact: one <code>PKF-Actor</code> trailer per actor the flush receipts list (outside sources such as <code>outside:git</code> are named in the message, without a trailer), one <code>PKF-Request</code> per request and one <code>PKF-Run</code> per run, each sorted and without duplicates. Outside edits get no trailer; the message lists their sources as observed. A pull while a session is open is itself an outside edit, merged three ways.</p></div>
+  </div>
+
+  <h3 class="sub">Replication: carrier, or live documents</h3>
+  <div class="tbl stk"><table>
+    <thead><tr><th>Mode</th><th>Manifest</th><th>Status</th><th>Who moves note bytes</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Mode">Carrier</td><td class="w" data-l="Manifest"><code>files_sync: carrier</code>, the default</td><td class="w" data-l="Status"><span class="st go">supported</span> M4</td><td class="w" data-l="Who moves">iCloud, Obsidian Sync, Syncthing, Dropbox or Git owns note and asset bytes. A live session runs on one member only, the node or the cloud</td></tr>
+      <tr><td data-l="Mode">Live documents</td><td class="w" data-l="Manifest"><code>files_sync: live</code>; claim <code>live-replication</code>, which requires <code>replication</code> and <code>live-session</code></td><td class="w" data-l="Status"><span class="st gate">experimental</span> M5+</td><td class="w" data-l="Who moves">Live members (the app, a node, the cloud, a desktop whose plugin joined) sync live documents with the automerge-repo protocol and other entries by hash. Only the applying member flushes; every member's folder is materialised from flushed states</td></tr>
+      <tr><td data-l="Mode">Managed</td><td class="w" data-l="Manifest"><code>files_sync: plainkeep</code></td><td class="w" data-l="Status"><span class="st later">retired</span></td><td class="w" data-l="Who moves">Concurrent bodies kept as siblings and a <code>former</code> chain of paths. Live documents merge text character by character and follow renames, so it is gone. A manifest with this value opens read-only</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">A person moves a vault to live mode only by an explicit change of <code>files_sync</code> with a preview, never as a side effect of adding a node or connecting to the hosted service. Live-document replication leaves experimental only when the ten conditions of Capabilities §2.6.13 hold on the M5 field trial, from "no lost and no duplicated text" to demand that one session plus carriers does not serve. Canvases and drawings are assets, never live documents.</p>
+</section>
+
+<!-- 6 -->
+<section id="peers">
+  <div class="sec-head">
+    <h2>Peers: what PKF took from Ink &amp; Switch, and what it did not</h2>
+    <p>PKF adopts a peer's choice when it is better or equal and costs none of its guarantees. Live documents are taken whole from the Automerge ecosystem. The stored form is not: the vault stays plain notes, so A0–A2 tools and take-out never need a CRDT library.</p>
+  </div>
+  <div class="tbl stk"><table>
+    <thead><tr><th>Peer</th><th>What PKF took</th><th>What it did not take, or what is open</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Peer">Automerge 3</td><td class="w" data-l="Took">One Automerge document per live note, its text in a collaborative string; <code>splice</code> for captured edits and <code>updateText</code> only where edits cannot be captured; <code>fork</code>, <code>forkAt</code> and <code>merge</code> for branches and outside-edit merges; the saved form for the history set</td><td class="w" data-l="Not taken">Automerge documents as the stored form of a note. A flush writes ordinary bytes</td></tr>
+      <tr><td data-l="Peer">automerge-repo</td><td class="w" data-l="Took">Its sync protocol over a WebSocket; <code>Repo</code>, the WebSocket client adapter and the IndexedDB storage adapter in the web app and the Obsidian plugin</td><td class="w" data-l="Not taken">Its compaction as history truncation: it keeps the full history, so Core compacts by epochs</td></tr>
+      <tr><td data-l="Peer">samod</td><td class="w" data-l="Took">Core's live service in Rust, wire-compatible with the JavaScript repo; its storage trait backed by a table in the vault's own database. The service builds with UTF-8 indexing and declares <code>index_units: "utf8"</code></td><td class="w" data-l="Open">A point to inspect and drop one incoming change; whether UTF-8 and UTF-16 peers converge byte for byte</td></tr>
+      <tr><td data-l="Peer">automerge-codemirror</td><td class="w" data-l="Took">The binding of a CodeMirror 6 editor to <code>source</code>, in the web app and inside Obsidian, whose editor is CodeMirror 6</td><td class="w" data-l="Open">Notes with a CR or a leading BOM are not bound (<code>live-bind-unsupported</code>)</td></tr>
+      <tr><td data-l="Peer">Patchwork</td><td class="w" data-l="Took">Branches and diffs for an AI bot's changes, merged by a person in whole or in part</td><td class="w" data-l="Open">Showing and merging branches inside Obsidian</td></tr>
+      <tr><td data-l="Peer">Keyhive</td><td class="w" data-l="Took">—</td><td class="w" data-l="Not taken">Watched as the route to end-to-end encryption and signed authorship. Nothing depends on it</td></tr>
+    </tbody>
+  </table></div>
+  <div class="card" style="margin-top:14px">
+    <h3>Sources, checked 10 Dec 2026 (Page 37)</h3>
+    <ul>
+      <li><a href="https://automerge.org/blog/automerge-3/">Automerge 3.0</a>: collaborative strings are plain strings, and memory use fell by over ten times.</li>
+      <li><a href="https://github.com/automerge/automerge/blob/main/rust/automerge-wasm/README.md">automerge-wasm README</a>: <code>splice</code>, <code>updateText</code>, <code>fork</code>, <code>forkAt</code>, <code>merge</code>.</li>
+      <li><a href="https://github.com/automerge/automerge-repo">automerge-repo</a>: <code>Repo</code>, <code>WebSocketClientAdapter</code>, <code>IndexedDBStorageAdapter</code>, <code>Repo.find</code>.</li>
+      <li><a href="https://github.com/alexjg/samod">samod</a>: a Rust automerge-repo, wire-compatible with the JavaScript one.</li>
+      <li><a href="https://github.com/automerge/automerge-codemirror">automerge-codemirror</a>: binds CodeMirror 6 to an Automerge text; sync is left to automerge-repo.</li>
+      <li><a href="https://inkandswitch.com/patchwork/notebook/07">Patchwork notebook 07</a> and <a href="https://www.inkandswitch.com/">Ink &amp; Switch</a>: an AI bot's edits on a branch merged in whole or in part.</li>
+      <li><a href="https://automerge.org/blog/2026-july/">This Month in Automerge, July 2026</a>: Keyhive in the automerge-repo 2.6.0 alphas.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="build">
+  <div class="sec-head">
+    <h2>Staged, open questions and the build order</h2>
+    <p>No reviewer ran in this round. Apart from the Appendix S run under Storage above, nothing ran: live editing rests on the Automerge, samod and automerge-codemirror documentation.</p>
+  </div>
+  <div class="three">
+    <div class="card"><h3><span class="st gate">Staged</span> until their milestone</h3><ul>
+      <li>All of live documents and sessions (Operations §8); its entry test is the kit's live vectors</li>
+      <li>All of live-document replication (Capabilities §2.6)</li>
+      <li>The Obsidian live join, desktop first, until the fixtures of Hosts §2.5.9 run; mobile later</li>
+      <li>Core §7: sessions, flushes, merges, branches, compaction and its retention defaults</li>
+      <li>Byte-identical convergence of JavaScript (UTF-16) and Rust (UTF-8) peers</li>
+      <li>Per-change enforcement of roles at the sync server</li>
+    </ul></div>
+    <div class="card"><h3><span class="st later">Open</span>: live editing first</h3><ul>
+      <li>Very large notes: what a 2 MiB document with weeks of keystrokes costs in samod, a browser and Obsidian</li>
+      <li>Merged YAML headers: how often they break, and whether a header-aware merge should replace the text merge</li>
+      <li>Branches inside Obsidian, and Obsidian's saves and reloads of a bound view</li>
+      <li>Branches in automerge-repo and samod, and their storage cost</li>
+      <li>Per-tenant storage and flush load: one transaction per open note every 30 s, at a hundred open notes</li>
+      <li>Whether a head record should carry a list of actors, or the receipt is enough</li>
+    </ul></div>
+    <div class="card"><h3>Settled since 0.16</h3><ul>
+      <li>Where the head lives: a database row; the bucket-head option is removed</li>
+      <li>Live co-editing in the web app: live documents, sessions and branches</li>
+      <li>Managed mode: retired in favour of live-document replication</li>
+    </ul></div>
+  </div>
+
+  <h3 class="sub">Build order, what 0.17 changes</h3>
+  <div class="tbl stk"><table>
+    <thead><tr><th>#</th><th>Milestone</th><th>Exit tests, in brief</th></tr></thead>
+    <tbody>
+      <tr><td data-l="#">M1</td><td class="w" data-l="Milestone">Kernel, CLI and MCP with the <b>database form</b> instead of the objects form: SQLite with a local directory as the bucket, notes in <code>contents</code>, the head as a row</td><td class="w" data-l="Exit tests">The independence test on both forms; dropping the decoded rows and rebuilding from <code>contents</code> gives identical rows; a kill before, during and after the commit</td></tr>
+      <tr><td data-l="#">M3</td><td class="w" data-l="Milestone">The database form in production: PostgreSQL and an S3-compatible bucket, bucket snapshots, database backups, import and take-out, the Git bridge</td><td class="w" data-l="Exit tests">Round trips on the owner's real vault; a take-out served from a bucket snapshot equals one served from the database; a restored backup's head matches the pinned tree hash</td></tr>
+      <tr><td data-l="#">M5</td><td class="w" data-l="Milestone">Cloud and live sessions: the <code>live</code> module on samod with storage in PostgreSQL, the web app on CodeMirror 6 with IndexedDB copies, branches for agents with merge in whole or by hunk; live-document replication between the cloud and a node begins, experimental</td><td class="w" data-l="Exit tests">The owner's vault edited in the web app by two people at once and by an agent (an edit and a branch), then taken out with a matching tree hash; the live vectors; an offline web-app edit merges on reconnect; Git commits hold flushed states with one <code>PKF-Actor</code> per actor</td></tr>
+      <tr><td data-l="#">M5–M6</td><td class="w" data-l="Milestone">The Obsidian plugin's live join on desktop, under <code>files_sync: live</code></td><td class="w" data-l="Exit tests">One person in Obsidian and one in the web app type in one note for ten minutes while an agent submits; the laptop's file only ever holds flushed states and bound saves; a second joined device on one Obsidian Sync vault is refused (<code>carrier-overlap</code>)</td></tr>
+      <tr><td data-l="#">M6</td><td class="w" data-l="Milestone">The editor app, local-first on live documents with its own live store</td><td class="w" data-l="Exit tests">An afternoon offline with edits in the app and the web app on the same notes, then reconnect: every edit present, flushed and attributed</td></tr>
+      <tr><td data-l="#">Later</td><td class="w" data-l="Milestone">Live join on phones; live-document replication out of experimental; Keyhive, if it matures</td><td class="w" data-l="Exit tests">Each with a named consumer, a failure fixture and its own claim</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">M0 (kit and codec), M2 (types, query, first field trial) and M4 (node and carrier sync) keep their 0.16 scope, which Page 35 describes, with the database form in place of the objects form.</p>
+</section>
+
+<section id="pages">
+  <div class="sec-head"><h2>Pages</h2><p>Every page keeps its own link. The <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB">Design Map</a> lists every page and document.</p></div>
+  <nav class="pk-nav" aria-label="Related pages">
+    <a href="https://claude.ai/artifact/JCivTMKVEA1yp55co948FB"><small>Map</small><b>Plainkeep · Design Map</b></a>
+    <a href="https://claude.ai/artifact/Xz2FPt5PNoGxfBb2k6SSZy"><small>Previous page</small><b>Page 36 · One vault, every level</b></a>
+    <a href="https://claude.ai/artifact/YXJmFn9Fk1w4b9LLXdC5LA"><small>Format 0.16 explainer, still valid for the file rules</small><b>Page 35 · Format 0.16</b></a>
+    <a href="https://claude.ai/artifact/T7ngDpgLcHBMnVHsiLzEu3"><small>Next page, replaces this one</small><b>Page 40 · Format 0.18</b></a>
+    <a class="cur" href="#top" aria-current="page"><small>This page</small><b>Page 38 · Format 0.17</b></a>
+  </nav>
+</section>
+
+<footer>
+  <p>Sources: <span class="mono">docs/design/redesign/spec/pkf-0.17.md</span> and its parts (<span class="mono">spec/pkf-0.17-*.md</span>: Storage, Operations, Hosts, Capabilities, Files), <span class="mono">spec/pkf-essentials-0.17.md</span>, <span class="mono">engine/core-r17.md</span> and <span class="mono">pages/37-live-editing-decisions.md</span> (decisions R140–R157 and the facts table with its sources), 10 December 2026.</p>
+  <p>PKF 0.17 and Core r17 are design. Live documents, sessions, flushes, outside-edit merges, branches, the Obsidian live join and live-document replication are <b>staged</b>: specified from the libraries' documentation and not yet run against an implementation. The only run behind this round is the execution of Appendix S on SQLite 3.54.0 and PostgreSQL 17.11, with a stand-in decoder. Paths, people, hashes and JSON values shown are the specifications' examples or illustrative.</p>
+</footer>
+</div>
+
+<script>
+{
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+  /* nodes of the live diagram */
+  const C = {
+    w:[['web','Web app','a person in a browser'],['obs','Obsidian + plugin','a bound editor view'],['agent','Agent','MCP, CLI or HTTP'],['out','Outside writer','no plugin · Git · SQL · script']],
+    a:[['sync','Sync channel','automerge-repo over a WebSocket'],['ops','Operations request','forwarded to the session writer'],['seen','Bytes changed','store holds Y, not the state X']],
+    l:[['doc','Live document','source + pkf'],['sw','Session writer','holds the path’s session term'],['merge','Three-way merge','fork at the base, merge back']],
+    s:[['flush','Flush','checked write, one transaction'],['store','Store','contents · entries · manifest · head'],['rcpt','Receipt','flush: pending, then done']],
+    e:[['file','Files and carriers','flushed states only'],['git','Git bridge','one PKF-Actor per editor']]
+  };
+  for (const [fl, cells] of Object.entries(C))
+    document.querySelector(`[data-floor="${fl}"]`).innerHTML = cells.map(([id,b,s]) => `<div class="cell" data-id="${id}"><i></i><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+  /* four paths, each a list of [node, text] steps (Operations §8, Hosts §2.5, Core r17 §7) */
+  const P = [
+    {k:'web', t:'A person in the web app', ms:'M5 cloud', lv:'A5',
+     s:[
+      ['web','Anna opens Projects/Roof.md in the web app. Her client sends <code>join</code> with role <code>edit</code>; her authority on the note is <code>apply</code>.'],
+      ['sync','The result names the document <code>automerge:&lt;id&gt;</code>, the sync endpoint and a fresh Automerge actor id for this connection. The sync server binds the connection to that role and actor.'],
+      ['doc','Each keystroke is a splice on <code>source</code>, captured by automerge-codemirror, never an assignment of the whole text. Everyone in the session sees it as it is typed, and concurrent edits merge.'],
+      ['web','The browser keeps a local copy in IndexedDB. Edits made offline merge on reconnect instead of returning <code>contested</code>; until then the app shows “not yet synced”.'],
+      ['sw','The session writer stores each change before it acknowledges it. A connection silent for 60 s is closed; watchers count as participants.'],
+      ['flush','2 s after the last change, and at least every 30 s while changes arrive, the session writer flushes the whole text at the current heads, with the store state’s raw hash as precondition.'],
+      ['store','In the database form the flush is one transaction: the <code>contents</code> row, the entry, the manifest, the head by compare-and-swap under the store term and the path’s session term, the decoded rows and the receipt.'],
+      ['git','The flush receipt lists every actor whose changes it holds. Readers, carriers, take-out and the Git bridge see an ordinary note.']
+     ]},
+    {k:'obs', t:'A colleague in Obsidian with the plugin', ms:'M5–M6 desktop', lv:'A4–A5',
+     s:[
+      ['obs','The plugin joins only under <code>files_sync: live</code>, on desktop, with the vault connected to a node or the hosted service, after the person turned on <i>Join live sessions</i> with a preview. In carrier mode it does not join: see “An outside edit”.'],
+      ['obs','A view is bound only if the note has no CR and does not start with a BOM, because CodeMirror 6 joins lines with LF, and only if the person holds <code>apply</code>. Otherwise <code>live-bind-unsupported</code>, and Obsidian’s saves of that note are outside edits.'],
+      ['sync','The plugin runs its own automerge-repo <code>Repo</code> and binds Obsidian’s CodeMirror 6 editor to <code>source</code> with <code>automergeSyncPlugin</code>, registered through <code>registerEditorExtension</code>. Typing, editor commands and Templater at the cursor become Automerge changes by the person.'],
+      ['doc','The colleague’s changes merge with the web app’s and the agent’s in the one live document.'],
+      ['obs','Obsidian still autosaves the view. Each save is a whole state of the document, a <b>bound save</b>, registered as a known state with its heads, so no copy mistakes it for an edit. The plugin remembers the last 64 editor states.'],
+      ['file','The plugin writes the local file itself only from flushed states, and never while a bound view shows it. A carrier such as Obsidian Sync therefore only ever carries whole, coherent files.'],
+      ['seen','A file write by another writer (Properties or a Bases cell writing the file, <code>processFrontMatter</code>) unbinds the view and is taken in as an outside edit; the view is then bound again.']
+     ]},
+    {k:'agent', t:'An agent submits an edit', ms:'M5 cloud', lv:'A4–A5',
+     s:[
+      ['agent','The agent submits an ordinary Operations <code>update</code>: set <code>status</code> to <code>done</code>, with the value it read as the precondition. It never touches the CRDT.'],
+      ['ops','The owner forwards every write of a path that has a session to its session writer. A writer that does not know of the session is refused at the store with <code>term-stale</code>, then forwards.'],
+      ['sw','The three checks, in the session: the target through the live map, the bytes as a state of the document (named heads, the current text, or a state it served in the last 10 minutes), the owner as the session term.'],
+      ['doc','The codec computes the edit on the document’s text; the header entry is replaced as whole lines. It is applied as one Automerge change under the agent’s mapped actor, with the message <code>pkf-request:&lt;request_id&gt;</code>. A whole body replacement would be reported <code>merge-coarse</code>.'],
+      ['rcpt','The result is <code>applied</code> with <code>flush: "pending"</code>, and <code>post</code> names the text’s raw hash and heads. With <code>flush: "wait"</code> it returns after the flush instead.'],
+      ['flush','When the flush containing the change commits, the receipt gets <code>flush: "done"</code> and <code>flushed</code>, and <code>status</code> reports the flushed raw hash.']
+     ]},
+    {k:'out', t:'An outside edit', ms:'with any live session', lv:'A0–A5',
+     s:[
+      ['out','Someone changes the note outside the session: Obsidian without the plugin, delivered by a carrier; a <code>git pull</code>; an SQL transaction; a script. An outside writer is never refused.'],
+      ['seen','The session writer sees the store’s bytes change from X, the store state, to Y: by watching the store, when a flush’s precondition fails, or when a session opens and catches up.'],
+      ['merge','If Y is a known state coming back (a flush or a bound save), it is an echo and nothing merges. If Y cannot be merged three-way, it becomes <code>outside-edit-unbased</code>: a branch proposal, never merged and never dropped.'],
+      ['merge','Otherwise: fork the document at the base heads, apply X → Y there in one change by <code>outside:&lt;source&gt;</code>, such as <code>outside:git</code>, and merge the fork. Every live edit made since X survives. <code>outside-edit-merged</code>.'],
+      ['doc','If the merge broke a header that neither side had broken, <code>header-merge-invalid</code> holds structured edits until a person fixes it. Typing and flushing continue.'],
+      ['flush','The next flush writes the merged text with the precondition <code>sha256(Y)</code>, and its receipt lists the outside edit.']
+     ]}
+  ];
+
+  const bar = document.getElementById('pathBar'), cv = document.getElementById('cv'), walk = document.getElementById('walk');
+  bar.innerHTML = P.map((p,i) => `<button type="button" data-i="${i}" aria-pressed="false">${esc(p.t)}</button>`).join('');
+  let cur = 0, step = 0;
+  const render = () => {
+    const p = P[cur];
+    bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === cur)));
+    cv.classList.add('on');
+    cv.querySelectorAll('.cell').forEach(c => {
+      const nums = p.s.map((x,j) => x[0] === c.dataset.id ? j + 1 : 0).filter(Boolean);
+      c.classList.toggle('hit', nums.length > 0);
+      c.classList.toggle('now', p.s[step][0] === c.dataset.id);
+      c.querySelector('i').textContent = nums.join(', ');
+    });
+    walk.innerHTML = `<h3>${esc(p.t)}</h3><div class="meta"><span class="pill">level ${esc(p.lv)}</span><span class="pill ms">${esc(p.ms)}</span><span class="pill">staged</span></div>`
+      + `<ol>${p.s.map((x,j) => `<li><button type="button" data-j="${j}"${j === step ? ' aria-current="step"' : ''}><span>${x[1]}</span></button></li>`).join('')}</ol>`
+      + `<div class="ctl"><button type="button" data-m="-1"${step === 0 ? ' disabled' : ''}>Previous</button><button type="button" data-m="1"${step === p.s.length - 1 ? ' disabled' : ''}>Next</button><span>Step ${step + 1} of ${p.s.length}</span></div>`;
+  };
+  bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cur = +b.dataset.i; step = 0; render(); });
+  walk.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.j !== undefined) step = +b.dataset.j;
+    else if (b.dataset.m) step = Math.max(0, Math.min(P[cur].s.length - 1, step + +b.dataset.m));
+    const keep = b.dataset.m ? b.dataset.m : null;
+    render();
+    if (keep) { const n = walk.querySelector(`[data-m="${keep}"]`); if (n && !n.disabled) n.focus(); else { const o = walk.querySelector('.ctl button:not([disabled])'); if (o) o.focus(); } }
+    else { const n = walk.querySelector(`[data-j="${step}"]`); if (n) n.focus(); }
+  });
+  render();
+}
+</script>
+</body>
+</html>

@@ -2,13 +2,14 @@
 doc: core-r15
 title: "Core r15 · plainkeep-core engine design"
 kind: engine
-status: current
+status: superseded
+superseded_by: core-r16
 supersedes: core-r14
 date: 2026-12-05
 ---
 # Core r15 · plainkeep-core engine design
 
-**Status:** current · **Date:** 5 Dec 2026 · **Supersedes:** [Core r14](core-r14.md)
+**Status:** superseded by [Core r16](core-r16.md) · **Date:** 5 Dec 2026 · **Supersedes:** [Core r14](core-r14.md)
 
 **See also:** [PKF 0.15](../spec/pkf-0.15.md) · [PKF Essentials 0.15](../spec/pkf-essentials-0.15.md) · [Page 30 · Decisions](../pages/30-review-response.md) · [Page 30 · Review](../pages/30-codex-review.md)
 

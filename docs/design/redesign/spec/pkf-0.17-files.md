@@ -1,0 +1,1221 @@
+---
+doc: pkf-0.17-files
+title: "PKF 0.17 · Files"
+kind: spec
+status: superseded
+superseded_by: pkf-0.18-files
+supersedes: pkf-0.16-files
+date: 2026-12-10
+---
+# PKF 0.17 · Files
+
+**Status:** superseded by [Files 0.18](pkf-0.18-files.md) · **Date:** 10 Dec 2026 · **Part of:** [PKF 0.17](pkf-0.17.md) · **Replaces:** [Files 0.16](pkf-0.17-files.md)
+
+**See also:** [PKF Essentials 0.17](pkf-essentials-0.17.md) · [Core r17](../engine/core-r17.md) · [Page 37 · Decisions](../pages/37-live-editing-decisions.md) · [Page 34 · Decisions](../pages/34-review-response.md) · [Types](pkf-0.16-types.md) · [Operations](pkf-0.17-operations.md) · [Storage](pkf-0.17-storage.md) · [Hosts](pkf-0.17-hosts.md) · [Conventions](pkf-0.17-conventions.md)
+
+**Files** is the part of PKF that every implementation needs and every other part builds on. It defines the vault
+as files: its layout and manifest, what a note is, how a header is found and read, the three hashes, names, the two
+link functions, assets and the roots outside the vault that notes may refer to, sections, identity, the life of a
+note and its provenance. It defines the exact bytes a writer produces, both when it creates a note and when it
+changes one. An A0 vault (a folder, a Git repository) needs nothing from this part beyond what
+[Essentials](pkf-essentials-0.17.md) says; a tool that reads or writes a vault for someone else needs all of it.
+This part carries two conformance claims, `files-read` and `files-write` (§15). Its version line is **Files 0.16**.
+MUST, SHOULD and MAY follow RFC 2119. The appendices are normative, and so are the vectors in the kit's
+`vectors/files/` ([Suite §4](pkf-0.17.md)): where this text and a vector disagree, that is a defect in the suite.
+
+---
+
+## 1. Scope
+
+PKF is an open format for personal, organisational and agent-maintained knowledge, work and records: notes,
+research, tasks, people, sources, media, drawings, procedures, prompts, skills, workflows and data. **A PKF vault is
+a folder of Markdown notes as Obsidian keeps them**: files named by their titles, an optional header of properties,
+connected by wikilinks or Markdown links. The same vault may be a folder on a laptop, a Git repository, or notes
+in a database with binaries in a bucket ([Suite §2](pkf-0.17.md)); Files describes it in the folder form, and
+[Storage](pkf-0.17-storage.md) maps that form to the others without loss.
+
+**Goals.** Readable without tools; parseable without a bespoke SDK; identical in meaning whether Obsidian, plainkeep,
+another editor, a script or an agent wrote it; usable from the first note without knowing the format; safe for
+agents to change; the same vault at every adoption level, A0 to A5.
+
+**Non-goals.** A fixed taxonomy; a naming scheme of its own; a query language for people (programs use
+[Query](pkf-0.17-query.md); saved views are the host's); an execution runtime; deciding what is private; access
+control (§14.2).
+
+**What Files does not define, and where it is.**
+
+| Topic | Part |
+|---|---|
+| Type notes, datatypes, defaults and the creation order of values, templates, bundles and collections | [Types](pkf-0.16-types.md) |
+| Reading, previewing and submitting changes; the three checks; outcomes; proposals; receipts | [Operations](pkf-0.17-operations.md) |
+| Filtering and ordering records | [Query](pkf-0.17-query.md) |
+| The logical vault, `pkf-tree/2`, the folder and database encodings, transfer, take-out, backups | [Storage](pkf-0.17-storage.md) |
+| What Obsidian, Git, other editors and mdbase tools do with these files, measured | [Hosts](pkf-0.17-hosts.md) |
+| `knowledge`, `action`, `media` (and `evidence`, deferred) | [Conventions](pkf-0.17-conventions.md) |
+| Device state, the index, the write owner, providers, modules | [Core r17](../engine/core-r17.md) |
+
+Files depends on no other part. A rule of another part that changes how a file is read is a defect.
+
+## 2. Terms
+
+| Term | Meaning |
+|---|---|
+| Vault | A folder of notes and assets. Any folder is one; a manifest records activation (§4) |
+| Note | A Markdown file in the vault outside dot names and `ignore` globs (§§3.3, 5) |
+| Record | A note with an active type or PKF identity (§§4–5) |
+| Header | The optional YAML block at the top of a note, between two lines that are exactly `---` (§6.1, App. H1) |
+| Property | A key and value in a note's header (§6) |
+| Body | Everything in a note after its header, or the whole note when it has none (§6.2) |
+| Asset | A file in the vault that is not a note (§10) |
+| External root | A folder outside the vault that the manifest declares by a portable name, so notes can refer to files in it (§10.3) |
+| Raw hash | The SHA-256 of a file's bytes (§7.1) |
+| Content hash | The codec-versioned hash of what a note means, independent of any host (§7.2) |
+| Tree hash | The `pkf-tree/2` hash of a set of entries: a bundle or a whole vault (§7.3; [Storage §3](pkf-0.17-storage.md)) |
+| Byte precondition | The evidence a write carries that the bytes it was computed from are still on disk (§7.4) |
+| Section | A heading and its own text, up to the next heading of any level (§11) |
+| Durable reference | A reference that must survive renames and moves: by `id` (§12) |
+| Feature | `types`, a convention or a capability, enabled in the manifest (§4) |
+| Host | A program that opens the vault as its own: Obsidian, another editor, a Git host, an mdbase tool. A **host profile** records what it does, measured ([Hosts §1](pkf-0.17-hosts.md)) |
+| Writer | Any program that writes a vault's files: an editor, a script, an agent, plainkeep |
+| Actor | Who did something: a person, an agent or a process (§14.1) |
+| Carrier | A service that carries a vault's files between copies: Obsidian Sync, iCloud, Syncthing, Dropbox, Git ([Capabilities §2](pkf-0.17-capabilities.md)) |
+| Adoption level | A0 (files) to A5 (hosted service), [Suite §2](pkf-0.17.md) |
+
+Proposals, receipts and outcomes are defined in [Operations](pkf-0.17-operations.md); contexts and device state
+in [Core r17 §3](../engine/core-r17.md); members and operation logs in [Capabilities §2](pkf-0.17-capabilities.md).
+
+## 3. Vault layout
+
+```
+Home.md                any note may be the home page; none is required
+<your folders>/        notes and assets, organised as the person likes
+templates/             Obsidian's templates folder (its name is Obsidian's setting)
+plainkeep/             shared PKF files after activation (§3.1): travels with the vault
+.plainkeep/            this device's state, when it may live here (§3.2): never travels
+```
+
+**The folders are the person's.** PKF prescribes no folder at all. A type says where plainkeep *creates* new
+records of that type ([Types §3](pkf-0.16-types.md)); nothing is ever moved because of its type, and a note may
+live anywhere.
+
+**Root files.** Plainkeep writes nothing at the vault root outside `plainkeep/` and `.plainkeep/`, except a file
+that a host profile defines and the person approves in a preview: `mdbase.yaml` ([Hosts §5](pkf-0.17-hosts.md)),
+`AGENTS.md` and `.gitattributes` ([Hosts §3](pkf-0.17-hosts.md)). Until it is approved, a file of that name is the
+person's, read like any other file; afterwards it is regenerated only while its bytes still equal the bytes last
+generated.
+
+### 3.1 `plainkeep/`: shared by every copy
+
+```
+plainkeep/
+  vault.md          the manifest (§4)
+  types/            one type note per type (`<name>.type.md`) and the library lock, with `types` (Types §§3, 10)
+  modules/          one request per module the vault asks for (§14.4)
+  proposals/        proposals and their per-step outcomes (Operations §6)
+  mirrors/<host>/   generated host settings, with a host profile's mirror (Hosts §§1, 5)
+  members/          one record per member, with `replication` (Capabilities §2)
+  log/<member-id>/  each member's operation log, with `replication` (Capabilities §2)
+```
+
+- Shared configuration that plainkeep writes lives under `plainkeep/`. Before activation an existing folder of
+  that name has the same meaning as any other ordinary folder.
+- A confirmed manifest activates the **configuration lookup role** under `plainkeep/`. Preview that role for every
+  existing note in the directory. Interpret a file as PKF configuration only if an enabled feature defines that
+  path. Preserve unclaimed files and leave their properties alone. The configured template directory takes the
+  configuration lookup role when its feature and inventory are approved. A file in that directory becomes a PKF
+  type template when a confirmed active type note names it. The other files remain native templates.
+- Configuration files are visible to Obsidian, which still resolves links to them. Plainkeep addresses them by
+  path and excludes them from bare-name action targeting and same-name diagnostics (§§8.2, 9.3). Type notes use
+  `<name>.type.md` and library templates use `<Name> template.md` ([Types §§3, 7](pkf-0.16-types.md)).
+- **Everything under `plainkeep/` travels.** It is part of the vault at every adoption level: every transfer,
+  take-out and import keeps it byte for byte, pending proposals included ([Storage §8](pkf-0.17-storage.md)).
+
+### 3.2 `.plainkeep/`: this device only
+
+**Rule: every file that the format or an engine produces or uses only on this device is device state, and device
+state never travels.** It is never replicated as files by a carrier, never committed to Git, never part of a
+transfer, a take-out, an import or a tree hash, and never published ([Storage §8](pkf-0.17-storage.md)). A copy of
+device state made by another device (copied by a service, or restored from a backup) is never opened as this
+device's.
+
+**It is not a cache.** Indexes and caches in it can be rebuilt from the files. Some device state cannot: unfinished
+plans, receipts not yet published, outcomes a device has not yet reported. It is backed up separately
+([Core r17 §8](../engine/core-r17.md)) and never deleted to "clean up".
+
+**Where it lives is Core's choice**, made from what the system reports about the vault's folder (never guessed from
+its path) and explained to the person the first time setup needs to write it ([Core r17 §3](../engine/core-r17.md),
+which holds the placement rules, contexts and volume tests that 0.15 kept here). Whatever the placement, these
+constraints hold:
+
+1. Device state lives inside the vault folder, as `.plainkeep/`, only when every service that replicates the folder
+   is **positively known to exclude it**, and no tool that routinely cleans the folder removes it.
+2. **In a Git working tree it never lives in the working tree.** A `.gitignore` entry alone is not enough:
+   `git clean -x` and `git clean -X` delete ignored files, `.plainkeep/` among them, without any sign, and tools
+   that copy a working tree (archives, sync clients, other editors' backups) do not read `.gitignore`. It lives in
+   the per-worktree Git directory or outside the vault.
+3. **On iCloud Drive it always lives outside the vault.** iCloud uploads dot-folders, and its exclusions work only
+   if they exist before the folder's first upload: excluding a folder that was already uploaded deletes it from
+   the server, and so from every other device (3 of 3 in the test).
+4. No database file ever lives in a replicated folder, and no engine state lives on a FAT32 or exFAT volume
+   (measurements in [Core r17 §3](../engine/core-r17.md)).
+
+Obsidian neither shows nor indexes dot-folders, and Obsidian Sync never syncs them.
+
+### 3.3 What the tree contains
+
+- **Dot names are hidden and reserved.** Files and folders whose names start with a dot are never notes or
+  assets. This covers the `._<name>` companions macOS writes on FAT and exFAT volumes, which every reader and every
+  inventory of notes and assets MUST ignore, and `.obsidian/`, `.trash/` and `.git/`. Whether a transfer carries
+  dot entries as host state is [Storage §2](pkf-0.17-storage.md)'s rule, not this one.
+- **`ignore` globs** in the manifest (§4) exclude paths from indexing, validation and every plainkeep write. An
+  ignored note is still a link target, as Obsidian's *Excluded files* are: ignoring never changes where a link goes
+  (App. I). Ignoring never removes a file from the vault: Storage carries ignored files like any other.
+- **Discovery never follows** a symbolic link, a Windows reparse point, or a mount point onto another volume; each
+  is listed and reported, and nothing is read through it (App. L7).
+- **Names are read from the file system**, as stored. A name in NFD (as some tools write on macOS) is reported
+  (§8.1) and never rewritten; Obsidian lists it under its NFC spelling, so a check that reads names from Obsidian's
+  file list misses it (`proto/review6/bridge/`).
+- **Scratch files are not notes.** Editors leave scratch files beside a note while saving (§13.7), and checked
+  writers leave `.<name>.pkf-<16 hex>.tmp` ([Operations §2](pkf-0.17-operations.md)); these names are never notes or
+  assets.
+- **Finding a vault.** Open any folder as a vault. Use its PKF manifest only when it satisfies §4.
+- **Two inventories.** The **inventory of notes and assets** (App. L3) is what readers resolve links against. The
+  **physical inventory** (every entry with its exact path, kind, size and raw hash, empty directories included) is
+  what Storage moves ([Storage §2](pkf-0.17-storage.md)). Every note and asset is in both.
+
+## 4. The manifest: `plainkeep/vault.md`
+
+**Opening a folder writes nothing.** No manifest, folders, settings or note edits. A writer creates the manifest
+with the person's consent when activating PKF identity or a feature that needs shared configuration.
+
+**Recognition.** A file at `plainkeep/vault.md` is a manifest when its header (§6) is a readable map with
+`type: vault`, a valid vault `id` (form of §12.2), and either `format: pkf` with a `suite` value, or (a manifest
+written before 0.16) a `format` whose value is a PKF version string such as `"0.15"`, which is then its suite. A file
+at that path that fails recognition stays as found, is reported (`manifest-unrecognized`) and blocks activation
+there until the person resolves the collision. A recognized manifest whose suite the implementation cannot write
+opens under the write fence below.
+
+```yaml
+---
+type: vault
+id: pk_vf2c4kaa7dqe5bjc2d4m
+format: pkf
+suite: "0.17"
+features:
+  - types
+  - knowledge
+  - action
+templates: templates
+links: wikilink
+roots:
+  - "files: ~/files"
+ignore:
+  - "Archive/Old export/**"
+owner: human:tamas
+timezone: Europe/Budapest
+language: en
+---
+What this vault is for, in a few sentences, for any reader or agent.
+```
+
+The manifest is a note: its header follows §6, so every value is flat (text, a number, a boolean, null, or a list of
+these). Keys:
+
+| Key | Required | Meaning | Default |
+|---|---|---|---|
+| `type` | yes | `vault` | — |
+| `id` | yes | The vault's id, `pk_` plus 20 lowercase base32 characters. It scopes every saved reference (§12.2) and every derived id (§12.4) | — |
+| `format` | yes | `pkf` | — |
+| `suite` | yes | The PKF suite version the vault was written for (`"0.17"`), quoted so YAML reads it as text ([Suite §6](pkf-0.17.md)) | — |
+| `features` | no | `types`, each convention and each capability the vault uses, with its part version (`knowledge@0.17`). A bare name means the suite version | none |
+| `templates` | no | The templates folder, the one Obsidian's core Templates plugin uses | `templates` |
+| `links` | no | `wikilink` or `markdown`: the form writers use for a new body link (§9.4) | `wikilink` |
+| `roots` | no | Declared external roots, one `"<name>"` or `"<name>: <location>"` string each (§10.3) | none |
+| `validation` | no | `error`, `warn` or `off`: how single-record validation failures act on a write ([Operations §5](pkf-0.17-operations.md)). Safety and request failures always block | `error` |
+| `ignore` | no | Globs (App. I) | none |
+| `files_sync` | no | `carrier` when a carrier moves the files; `live` when members replicate live notes as live documents (experimental). The 0.16 value `plainkeep` (managed mode) is retired: a vault that names it opens read-only with `feature-unsupported` ([Capabilities §2](pkf-0.17-capabilities.md)) | `carrier` |
+| `retire_after` | no | Days after which a member not heard from may be retired, with `replication` ([Capabilities §2](pkf-0.17-capabilities.md)) | 90 |
+| `owner` | no | An actor (§14.1), or an organisation `org:<name>`. Descriptive only: never access control (§14.2) | none |
+| `timezone` | no | An IANA zone: what "today" means for daily notes, due dates, freshness and schedules, and the default zone a query captures ([Query §2](pkf-0.17-query.md)) | none: each implementation uses its own zone and states which |
+| `language` | no | A BCP 47 tag | none |
+
+Unknown keys are kept, like any unknown key (§5). A key whose value does not have the form above is
+`manifest-value-invalid`: it is read as absent, its default applies, and a write that would depend on its value
+(a new link under `links`, a reference through `roots`) is held until the person fixes it.
+
+**Features.** `features` lists `types` ([Types](pkf-0.16-types.md)), the conventions (`knowledge`, `action`,
+`media`, and `evidence` when it ships; [Conventions](pkf-0.17-conventions.md)) and the capabilities (`replication`;
+`records` and writable bundles are reserved; [Capabilities](pkf-0.17-capabilities.md)). Host profiles are not
+features: a host profile describes a program, not the vault. A manifest written for 0.15 may list `obsidian@0.15`;
+a 0.16 or later reader treats that entry as naming the Obsidian host profile ([Hosts §2](pkf-0.17-hosts.md)) and reports it
+once as `feature-unsupported`.
+
+**Activation.** A manifest records the vault's PKF identity boundary and the enabled features. In an ordinary vault
+with no recognized manifest, existing `id`, `type` and `status` are ordinary properties, even when a value happens
+to look like a PKF id or type. The states after activation are:
+
+| Existing data | When PKF interprets it |
+|---|---|
+| Note `id` | After consent to activate the vault's PKF identity namespace (§12). Every recognized id is read from the approved header. Report malformed (`id-malformed`) and duplicate (`id-contested`) values |
+| Note `type` | When `types` is enabled and the type has an active type note. Activating or installing a type note previews every note it would validate ([Types §2](pkf-0.16-types.md)) |
+| Note `status` | When an active type note interprets it for the record's kind ([Types §5](pkf-0.16-types.md)). An unrecognized status stays in the file and is diagnosed |
+| Existing templates directory | When the feature using it is enabled and the person approves the directory and its inventory, its files take the configuration lookup role. A template becomes a PKF type template only when an approved active type note names it |
+| Existing `plainkeep/` | Preview and approve the directory's configuration lookup role when publishing the manifest. Only paths named by enabled features supply configuration (§3.1) |
+| Declared `roots` | When the person binds each root on a device (§10.3). Until then references through it are reported, never resolved |
+
+Before confirmation the writer MUST present every note whose meaning, validation, lookup or role would change,
+including same-spelling keys from another system, malformed and duplicate ids, existing type notes, and existing
+template files. Show proposed writes and any conflicting destination. The person may select another template path,
+exclude data using `ignore`, explicitly resolve collisions, or defer activation. The confirmation applies to what was
+previewed. If the affected inputs change, show a new preview. Preserve existing notes byte for byte unless the
+person also approves a specific edit. Plainkeep can activate identity when an explicit operation first needs a
+durable id (§12.2). That operation includes any necessary activation in its preview and verifies the id before it
+writes a reference.
+
+**Changing the suite.** Raising `suite` (for example from a 0.15 manifest to `"0.16"`) is an activation: its preview
+lists every note whose reading changes under the new suite (under 0.16, every header that a 0.15 reader closed at a
+line other than exactly `---` becomes `fence-disputed`, App. H1), and the manifest is rewritten only after
+confirmation ([Suite §6](pkf-0.17.md)). A reader MUST read a vault written for an earlier 0.x suite and report what
+it could not interpret.
+
+**Write fence.** An implementation MUST NOT write to a vault whose `suite` it does not support for writing
+(`suite-unsupported`), or that lists a **capability** it does not implement (`capability-unsupported`); it opens such
+a vault read-only and says why. A **convention** or `types` it does not implement fences only the notes whose type
+note uses it (`feature-unsupported`): it does not write those notes. A reader that does not implement a listed
+feature MUST still read the vault under Files and SHOULD say which features it ignores. The suites an implementation
+supports for writing are the ones its claim document names ([Suite §3.2](pkf-0.17.md)).
+
+## 5. Notes and records
+
+**Every Markdown file is a note.** A `.md` file outside dot names and `ignore` globs is a note, whatever it holds: an
+empty file, a file with no header, a file with an unreadable header, a file that is not valid UTF-8. Nothing enrolls
+it, renames it, moves it or adds to it when it appears. A note is called a **record** where it has an active type or
+PKF identity (§4).
+
+A note is a **path**, a **header** (its properties, possibly none) and a **body**.
+- **Header**: an ordered map from keys to values, read by the value model of §6.1.
+- **Body**: Markdown text (CommonMark plus wikilinks, embeds and block anchors), §6.2.
+
+Core properties. None is required by Files:
+
+| Key | Meaning |
+|---|---|
+| `type` | Names a type ([Types §3](pkf-0.16-types.md)). Without the `types` feature, or without that type note, it is an ordinary property (Types reports `type-absent`) |
+| `id` | A durable identifier in a vault with active PKF identity (§§4, 12). Form `pk_` + 20 lowercase base32 characters |
+| `kind`, `status` | An active type's subtype and explicit lifecycle state ([Types §5](pkf-0.16-types.md)). A type with no statuses has no lifecycle: `status` on its records is an ordinary property, and nothing is displayed for it |
+| `aliases`, `tags`, `cssclasses` | As Obsidian uses them: other names for search and suggestions (they never resolve a link, §9), facets, styling |
+| `created`, `updated` | Dates or datetimes |
+| `description` | One sentence |
+| `author` | An actor (§14.1) |
+| `external_ids` | `system:id` strings identifying this note in other systems (§12.4) |
+| `derived_from`, `generated_by` | Written by the engine on generated notes (§14.1) |
+| `file`, `media_type`, `bytes` | A note's main file, its IANA media type and its size (§10) |
+
+The **title** of a note is its file name without `.md`, as Obsidian shows it (a bundle's title is its folder name,
+[Types §8](pkf-0.16-types.md)). A `title` property and a first `# ` heading are the person's content; plainkeep
+indexes them for search and never derives a name from them after creation.
+
+Unknown keys MUST be preserved by every writer and MUST NOT make a note invalid.
+
+**Host keys.** A key whose name starts with `_` (`_icon`, `_color`, `_order`, `_display`) belongs to the host that
+wrote it: an editor's display settings, such as Tolaria's ([Hosts §4](pkf-0.17-hosts.md)). PKF defines no `_` key and
+gives none a meaning. Their effects are fixed:
+- every writer preserves them, and the codec reads them like any other key (§6). Structural faults in them (a
+  duplicate key, an unreadable value) are reported as for any key;
+- the content hash covers them (§7.2), so a host-key change is a content change. A review projection (`vp2`, §11)
+  covers them too: a changed `_color` shows the review as not current. A later projection version may leave them
+  out; `vp2` does not;
+- a host key's value that is a link under App. L1's header rule (the whole value, or a whole list item, is one
+  wikilink; `_display: "see [[Topic]]"` is text) is a link occurrence for `navigate` (§9.2), as Obsidian and Tolaria
+  see it, and is shown by backlinks. It is never a typed relation, never produces an inverse
+  ([Types §5](pkf-0.16-types.md)) and never authorizes an action (§9.3);
+- a type note never declares, requires or defaults a `_` key (Types reports `reserved-key`), and typed validation
+  ignores them.
+
+## 6. Properties
+
+### 6.1 The header and its value model
+
+**Where the header is.** A header opens on the first line of the file when that line is exactly `---`, ended by LF
+or CRLF (a byte-order mark before it is set aside). It closes at the **first later line that is exactly `---`**,
+ended by LF, CRLF or the end of the file. Nothing else closes a header: not `...`, not `--- ` with trailing space or
+tab, not `----`, not `---x`. A file without both an opener and a closer has no header, and its entire text is the
+body. For example, a leading blank line, an opener with trailing space, or an opener ended by a lone CR prevents
+header recognition. App. H1 defines this exactly.
+
+**Disputed fences.** Hosts read more liberally: Obsidian's metadata cache (what its Properties view shows) closes a
+header at the first line that *starts with* `---` and accepts a lone CR as a line ending; YAML front-matter readers
+such as Jekyll's also close at `...`. Where such a reading would find a different header than PKF's rule (closing
+earlier, or finding a header where PKF finds none), the file is **`fence-disputed`**: it is read with PKF's rule,
+held for structured edits, hashed by its raw bytes (§7.2), and reported. Every file plainkeep writes uses exact
+fences, so it is never disputed. The liberal reading is pinned in App. H1, so whether a file is disputed is the same
+for every implementation, whatever host is installed. The fixture matrix that measures real hosts is App. H1's;
+until it runs, host results are `staged`, and Obsidian's observed behaviour is recorded in
+[Hosts §2](pkf-0.17-hosts.md).
+
+Two cases are read as a header by PKF and still held, because Obsidian's two header readers disagree on them and its
+writer then damages the file: a header after a byte-order mark (`header-after-bom`), where `processFrontMatter`
+prepended a second header, and a header that contains a lone CR (`header-lone-cr`). Plainkeep reports both and does
+not write their headers (App. H4).
+
+**The value model.** A header is a map from keys to values, read with the **YAML 1.2 core schema**, as Obsidian reads
+it. Host probes used Obsidian 1.14.4 and 1.15.1 (`proto/review6/props/`: 184 header files and 3,134 probe strings
+through Obsidian's own `parseYaml`); App. H and C define the codec.
+- **keys** are text and case matters. A quoted key uses its decoded text. For a plain scalar key resolved as null,
+  boolean or number, report `key-not-text` and use the empty string, `true` or `false`, or its exact decimal spelling
+  from App. C2, respectively. These spellings retain the round-six scalar-key vectors. Report a duplicate when two
+  entries project to the same key;
+- **values** are null, true or false, numbers, text, or lists of these:
+  - text: `yes`, `no`, `on`, `off`, `y`, `n` in any case, `1_000`, `0X1F`, `0b101`, `10:30`, dates (`2026-11-29`) and
+    datetimes, `a#b`, and anything quoted. A date is text whose form a type's `date` datatype checks
+    ([Types §4](pkf-0.16-types.md));
+  - true and false: `true`, `True`, `TRUE`, `false`, `False`, `FALSE`;
+  - null: `~`, `null`, `Null`, `NULL`, and nothing at all;
+  - numbers: `12`, `-12`, `+1`, `017` (decimal 17), `12.50`, `.5`, `5.`, `1e3`, `0x1F`, `0o17`. The octal and
+    hexadecimal prefixes are lowercase and unsigned. Signed prefixed scalars such as `-0x1F` are text. A number is an
+    **exact decimal** in the model; it is **portable** when it has at most 15 significant digits, a magnitude whose
+    integer part is at most 2^53 − 1, and either zero or a magnitude of at least 1e-300. A non-portable number
+    (`12345678901234567890`, `1e400`) is `number-not-portable`: Obsidian's next write changes it (rounded, or
+    `.inf`), so writers write such values as quoted text, which a `number` property accepts;
+- **outside the model** (`unsupported-value`, kept byte for byte, never written by a PKF writer): nested lists and
+  maps, anchors and aliases, tags (`!!str`), `.inf` and `.nan`, and an unquoted `[[link]]`, which YAML reads as a
+  nested list. A link in a header is always quoted: `up: "[[Kitchen renovation]]"`. (`v: [[a]], [[b]]` makes the
+  whole header unreadable, in Obsidian too.) Mixed lists (`[a, 1, true]`) are in the model, but Obsidian cannot edit
+  them in Properties, so writers do not write them;
+- **an unreadable header** (invalid YAML: `a: b` as a value, a tab before a key, an unclosed quote, a directive, a
+  document marker, a top-level list or scalar) has **no properties**, as in Obsidian, and is `invalid-header`;
+- **duplicate keys**: Obsidian shows no properties at all for the file, and neither does PKF (`duplicate-key`). Such
+  a note has no readable `type` or `id` until the person fixes it.
+
+**Multi-line text** (`|`, `>`) and quoted text with YAML escapes are read as YAML says. Properties' widget types are
+vault-wide per key name, which is why one name has one datatype ([Types §4](pkf-0.16-types.md)).
+
+**How a writer changes a header** (App. H5). Measured: 2,430 edits read back by Obsidian, every edited key exactly as
+intended, every untouched key unchanged, every untouched line, both fences and the body byte for byte.
+- It changes only the keys it edits: a changed key is rewritten in place, a new key goes after the last one, a
+  removed key's lines go.
+- **A changed list keeps its style**: a flow list (`tags: [a, b]`) stays flow and a block list stays block. A new
+  key's non-empty list is a block list, and an empty list is `[]`. A writer falls back to block only when an item
+  cannot be written in flow (a null item), and says so in the preview (`list-style-changed`).
+- Text is quoted with double quotes only where YAML needs it, and also where an older YAML reader would misread it
+  (`yes`, `no`, `on`, `off`, `y`, `n`), so a PKF writer never quotes less than Obsidian does (3,080 strings: 2,974
+  decided as Obsidian decides, 106 quoted where Obsidian does not, 0 the other way). Obsidian may remove YAML 1.1
+  courtesy quotes on a later write. PKF still reads these words as text.
+- Never through a host's whole-header rewriter, such as Obsidian's `processFrontMatter`, which rewrites the whole
+  header (it changed 81 of 162 headers on a call that changed nothing: comments dropped, quotes and numbers
+  re-printed, anchors expanded, flow lists turned into block lists) and damages the cases above.
+
+**How a writer creates a note** is the canonical serialisation of App. H6 (§13.2): one byte sequence for a given
+header and body, whatever program writes it.
+
+### 6.2 Body
+
+Everything after the header: **CommonMark 0.31.2**, plus wikilinks, embeds and block anchors (§§9, 11), parsed as
+App. L1 says. A byte-order mark and CRLF line endings are accepted, and a lone CR is a line ending in the body, as in
+CommonMark. (Only the header fences use the stricter LF-or-CRLF rule.) When a file has no header, its body is the
+whole decoded text, a byte-order mark included.
+
+**Fenced and indented code, code spans, autolinks and raw HTML are opaque.** Inside them, nothing counts: headings do
+not start sections, ` ^id` endings are not anchors, `[[...]]` is not a link, and `## Name` does not end a sealed
+section. Extracted text goes inside a fence ([Conventions §5](pkf-0.17-conventions.md)), so OCR text that contains
+`# ` or `^t0001` cannot create phantom headings or anchors.
+
+## 7. Hashes and the byte precondition
+
+PKF has **three hashes**, each with one job. None of them depends on which host is installed.
+
+| Hash | Over | Job | Defined |
+|---|---|---|---|
+| **Raw hash** | One file's bytes | Prove exact bytes: the byte precondition, Storage's inventory, contents and objects, transfers, take-out | §7.1, App. C1 |
+| **Content hash** | One note's meaning, under a named codec version | Detect meaningful change: indexes, change detection, the semantic revision, `derived_from` checks | §7.2, App. C2 |
+| **Tree hash** | A set of entries: a bundle, or a whole vault | Prove a whole set: a bundle's state, the round-trip invariant of a vault | §7.3, [Storage §3](pkf-0.17-storage.md) |
+
+### 7.1 Raw hash
+
+The **raw hash** of a file is the SHA-256 of its exact bytes, as 64 lowercase hexadecimal digits: BOM, fences, line
+endings, comments, key order and trailing bytes included. Every file has one: notes, assets, configuration. It is
+the only hash that may authorize a write (§7.4) and the only one Storage uses to identify an object
+([Storage §§2, 5](pkf-0.17-storage.md)).
+
+### 7.2 Content hash
+
+The **content hash** identifies what a note means. It is computed by a **codec version**; this part defines
+**`pkf-content/2`** (App. C2). For every file whose reading did not change between 0.15 and 0.16, `pkf-content/2`
+gives the same value as 0.15's semantic content hash; it differs only for files that 0.16 reads differently (App. H1).
+A content hash is meaningful only together with its codec version: every index, database or record that stores one
+also stores the version ([Storage App. S](pkf-0.17-storage.md)), and two hashes of different codec versions are never
+compared; the newer one is recomputed from the bytes.
+
+Its branches:
+- a note with a **readable header**: the canonical JSON of its properties, one LF, and the normalized body;
+- a note with **no header**: an empty object, one LF, and the normalized body (the whole text);
+- the **raw-bytes branch**, the raw hash itself: a file that is not valid UTF-8 (`invalid-utf8`), a located header
+  that is unreadable (`invalid-header`, `duplicate-key`), and every `fence-disputed` file. So no content hash depends
+  on a contested reading of where a header ends;
+- an **asset**: its raw hash (Files defines no asset codec).
+
+The content hash is the same for two files that differ only in header style (quoting, a comment, flow or block
+lists, CRLF or LF, a final newline, leading or trailing blank lines in the body) and differs for any change of a key,
+a value, a list's order or any other byte of the body's text.
+A host-key change is a content change (§5).
+
+A **semantic revision** combines the NFC vault-relative path and the content hash (App. C3). A rename changes the
+revision while leaving the content hash intact. A header style change may leave both unchanged.
+
+### 7.3 Tree hash
+
+The **tree hash** is the `pkf-tree/2` hash of a set of entries, each a path, a kind and, for a file, its raw hash.
+[Storage §3](pkf-0.17-storage.md) defines the encoding, the mode evidence and what a destination that cannot record
+modes reports. Files uses it in two places:
+- **a bundle** ([Types §8](pkf-0.16-types.md)): the tree hash over the bundle folder is the bundle's state, and the
+  precondition a whole-bundle proposal carries. A bundle's content hash, for change detection only, is its main
+  file's;
+- **a whole vault**: the tree hash over the vault's physical inventory is the round-trip invariant. A vault moved to
+  another encoding and back MUST give the same tree hash ([Storage §§3, 7](pkf-0.17-storage.md)).
+
+A `files-read` implementation need not compute tree hashes; `store-folder` and `store-database` do.
+
+### 7.4 The byte precondition
+
+A **byte precondition** is the evidence a write carries that the file it changes is still the one it read. It holds
+the **raw hash** of the snapshot used to compute the edit, and the **file instance** where the host can tell (a
+native host's device, inode and generation or birth time; [Core r17 §4.2](../engine/core-r17.md)). A writer checks it
+against the bytes on disk at the moment of commit.
+- A **body replacement**, a whole-file write and an asset write carry the whole-file raw hash.
+- A **narrow edit** (a key patch, a list add or remove, a section append) is **rebaseable**: it carries its own
+  precondition, the prior value of what it changes, and at commit the writer re-reads the file, recomputes the same
+  edit against the fresh bytes (App. H5) and applies the byte check to those fresh bytes in the same step
+  ([Operations §4](pkf-0.17-operations.md)). An edit whose prior value no longer holds is not applied.
+- A **create** carries a free-destination precondition: no entry in the folder has the new name's collision key
+  (§8.2).
+- A whole-bundle proposal carries the tree hash (§7.3).
+
+A content hash, a semantic revision or a matching text alone never authorizes a commit: style changes keep the
+content hash, and a same-byte replacement at a reused path can defeat even a raw hash, which is why the instance is
+checked where available (§12.1). The target check and the owner check that go with the byte check are
+[Operations §5](pkf-0.17-operations.md)'s.
+
+## 8. Names
+
+**A note's name is its title.** The file name is what the person or the program that created the note chose:
+`Buy milk.md`, `Weekly sync.md`, `2026-11-29.md`, `Résumé ideas.md`, `メモ.md`. PKF has no slug and no naming scheme of
+its own. Keep inherited names as written.
+
+### 8.1 Portable names
+
+A name is **portable** when it works on every system a vault reaches (Windows, macOS, Linux, iOS, Android, Git on a
+case-sensitive or case-insensitive disk, an object store) and in an Obsidian link. Per path component, file or
+folder:
+- none of `< > : " / \ | ? *` or control characters U+0000–U+001F and U+007F. For a note or any folder component on
+  its path, also avoid `# ^ [ ] |` and any percent sign followed by two ASCII hexadecimal digits;
+- not a Windows device name (`CON`, `PRN`, `AUX`, `NUL`, `COM0`–`COM9`, `LPT0`–`LPT9`, `COM¹`, `COM²`, `COM³`,
+  `LPT¹`, `LPT²`, `LPT³`), in any case, with or without an extension;
+- no leading dot (§3.3), no trailing dot or space;
+- at most 255 UTF-8 bytes; the vault-relative path at most 1023 UTF-8 bytes. Implementations warn (`path-long`) when
+  the vault-relative path exceeds 200 UTF-16 code units (the Windows path limit with a typical root);
+- written in NFC.
+
+**The check reports and never renames.** A name that is not portable is `name-unportable`, with the reason (App. N1);
+it stays as it is. Names plainkeep creates are always portable (§8.3). Whether a transfer can carry a non-portable
+name to a given destination is [Storage §8](pkf-0.17-storage.md)'s rule.
+
+Measured on this Mac (`proto/review6/names/`): APFS treated all 16 probe pairs as one file, including `ß`/`ss`,
+`ﬁ`/`fi`, `İ`/`i̇` and two pairs new in Unicode 16.0; spaced and Unicode names (`Kitchen plan.md`, `Résumé ideas.md`,
+`メモ.md`) stayed stable through every Git checkout, clone and branch switch.
+
+### 8.2 Collisions
+
+Two entries of one folder whose names have the same **collision key** (Unicode's canonical caseless match,
+NFC(fold(NFD(name))), with the pinned Unicode 16.0 table, App. N2) are a `name-collision`: `Notes.md` and `notes.md`,
+`Café.md` composed and decomposed, `Projects/` and `projects/`. A case-sensitive Git checkout can hold both; a Mac or a
+Windows disk cannot. A collision is reported and never renamed, and nothing is deleted because one of the two
+disappeared from a case-insensitive checkout. **In a Git checkout the check also reads the Git index, the tree being
+left and the destination tree**: on the folder alone it never sees the pair, because the disk already merged it
+([Hosts §3](pkf-0.17-hosts.md)). A transfer onto a case-insensitive destination refuses a collision pair
+([Storage §8](pkf-0.17-storage.md)).
+
+**Names need not be unique across the vault.** Two notes called `Ideas.md` in different folders are normal, as in
+Obsidian; links to them follow §9. Plainkeep reports such a pair as `same-name` only where it matters: a bare link to
+that name is then host-dependent for navigation and ambiguous for actions (§9.3). Configuration (§3.1) is never
+reported.
+
+### 8.3 Names plainkeep writes
+
+When plainkeep creates a note it names it from the title or the type's `name_format`
+([Types §7](pkf-0.16-types.md)). Plainkeep applies the same restrictions to each folder component it creates
+(App. N3):
+- forbidden characters and percent escapes (§8.1) become spaces; runs of whitespace become one space; leading and
+  trailing spaces, leading dots and trailing dots are removed; an empty result is `Untitled`; a device name gets
+  ` note` after its device part (`CON` → `CON note`, `nul.txt` → `nul note.txt`: Windows reads a device name up to the
+  first dot);
+- written in NFC, cut to fit 255 bytes at a character boundary;
+- when the name's collision key is taken in the folder, Obsidian's own suffix: ` 1`, ` 2`, … (`Weekly sync 1.md`).
+
+`Re: budget / Q4?` becomes `Re budget Q4.md` (`proto/review6/bridge/`). The title the person typed stays in the note
+where a template puts it (`# {{title}}`).
+
+## 9. Links
+
+PKF has two link functions, kept apart on purpose. **`navigate`** says what a host opens when a person clicks a link;
+**`target`** says what a writer may act on. A link can navigate and still be refused as a target: refusing is safer
+for an agent than a deterministic guess.
+
+### 9.1 Forms and where links are
+
+| Form | Meaning |
+|---|---|
+| `[[Name]]`, `[[Name\|label]]` | A note or asset by name |
+| `[[folder/Name]]` | By a path suffix, or a full vault path |
+| `[[/full/path]]`, `[[./x]]`, `[[../x]]` | Root-anchored or source-relative |
+| `[[Name#Heading]]`, `[[Name#A#B]]`, `[[Name#^id]]` | A section (§11), a nested heading, or a block |
+| `![[...]]` | An embed of any of the above |
+| `[text](Note.md)`, `[text](../dir/Note%20one.md)`, `[text](<Note one.md>)`, `[text][ref]` | Markdown links, inline or reference-style |
+
+Both forms are valid in every vault. Which form a writer uses for a new link is §9.4's rule.
+
+**Where links are** is defined on the parsed document (App. L1): header values that are exactly a quoted wikilink,
+then body occurrences in document order. Text in code, autolinks and raw HTML is never a link. **Link text is parsed
+as Obsidian parses it** (`proto/review6/links/`, every one of 297 cases equal to Obsidian's own parse): a wikilink
+splits at its first `|` (not at position 0), a trailing `\` is dropped (Obsidian's table-cell escape), no-break spaces
+become spaces, the text is trimmed and normalised to NFC, and the link path is everything before the first `#`. A
+Markdown link destination is CommonMark's (`<...>`, or no spaces), external when it holds a `:` before any `/` and does
+not start with `./` or `../`, and decoded as ECMAScript `decodeURI` decodes (which keeps `%2B`, `%3B`, `%23`, `%2F`
+escaped); **a malformed `%` sequence is not a link** in Obsidian, and not in PKF. A `root:` reference (§10.3) is
+external to both link functions.
+
+**Case** is matched as Obsidian matches it: with ECMAScript `toLowerCase`, not a full case fold. `Straße` matches
+`straße` but not `STRASSE`; the ﬁ ligature matches only itself; `İ` matches `i` + U+0307 and `ı` only itself; a final
+sigma is not final once `.md` is appended (`ΟΔΟΣ` reaches `οδοσ.md`, `οδος` does not). Implementations pin the mapping
+(`jscase.py`: 55 code points where it differs from Python's Unicode 15 tables, all new in Unicode 16). (Collisions on
+disk use a full fold, §8.2, because that is what file systems do.) A link whose spelling differs from its target's
+path only by this case mapping is reported `spelling-differs`, because case-sensitive renderers (GitHub, static site
+generators) do not open it ([Hosts §§3–4](pkf-0.17-hosts.md)).
+
+### 9.2 `navigate`: what Obsidian opens
+
+`navigate(link, source)` is Obsidian's resolver, read from its code and checked against both versions on every case
+(225 resolved, 37 unresolved, 5 not a link: all equal to Obsidian):
+1. **Candidates** are the files whose name, lowercased, equals the link's last component lowercased. When that
+   component contains a dot it is looked up as written first, and `.md` is appended only if nothing has that name (so
+   `[[a.b]]` opens an attachment `a.b` even when `a.b.md` exists). No candidate: **unresolved**.
+2. A bare name (no `/`) with exactly one candidate resolves to it.
+3. `./` and `../` prefix the source's folder (`..` above the root is clamped to the root); an exact path wins;
+   otherwise the rewritten path falls through to step 5.
+4. A leading `/` is stripped; an exact vault path (case as in §9.1) wins over everything, a sibling included; a link
+   that began with `/` and has no exact match is unresolved.
+5. Otherwise the files whose lowercased path **ends with** the link, a plain string suffix not aligned to path
+   components: first those whose path starts with the source's folder (a plain string prefix), then the rest; each
+   group by path length in UTF-16 units.
+
+**Ties.** When two candidates are equally ranked (same group, same length), Obsidian opens the one that comes first in
+its internal file order, and **that order is not stable**: three fresh launches of one version on an identical vault
+gave three different orders, and deleting and re-creating a file moved it to the end within one session. No version
+pin can record it. `navigate` returns the candidates and `host-dependent`; Obsidian's choice is one of them.
+
+**Aliases never resolve** (`[[Nick]]` for a note whose `aliases` has `Nick` is unresolved, in Obsidian too). A body
+link to a page not yet written is **unresolved**, which is normal. Other hosts resolve differently (Tolaria by title,
+mdbase tools by a deterministic tiebreak); their profiles record how they differ from `navigate`
+([Hosts §§4–5](pkf-0.17-hosts.md)).
+
+### 9.3 `target`: what a writer may act on
+
+Typed relations, citations, link rewrites and every write an agent derives from a link use `target(link, source)`,
+which resolves only where the answer is stable and is the file Obsidian opens:
+- a **bare name** with two or more note candidates returns `ambiguous same-name` even if one candidate is at the vault
+  root. This covers a bare wikilink and a Markdown destination that contains only the basename. Use `[[/Topic]]` or a
+  qualified path;
+- an **explicit exact vault path**, with or without `.md`, can use a leading `/`;
+- a `./` or `../` path that is exactly a file, else `missing no-such-path`; above the root, `missing outside-vault`
+  (where Obsidian clamps);
+- a **unique bare name** may resolve after the duplicate check;
+- a **path suffix** that is aligned to path components **and is the only string-suffix match**: `[[b/x8]]` with
+  `cmp/a/b/x8.md` and `cmp/ab/x8.md` has one aligned match, but Obsidian opens the shorter `cmp/ab/x8.md`, so it is
+  `ambiguous unaligned-competitor`;
+- a **Markdown link** only by its real relative (or root) path, `.` and `..` normalised, nothing appended, no name
+  search;
+- finally, an **agreement check**: an answer Obsidian would not open is `ambiguous host-differs`. (It fired on 2 of
+  297 cases, both Markdown links shadowed by Obsidian's name search: `[m](mdshadow.md)` from `md/` opens the root
+  `mdshadow.md`.)
+
+A bare name whose candidates include a bundle's main file never targets, even when it is unique (`bundle-main`,
+[Types §8](pkf-0.16-types.md)). Configuration (§3.1) is never a bare-name candidate of `target`.
+
+Anything else is `ambiguous` (with candidates) or `missing` (`no-such-name`, `no-such-path`, `outside-vault`,
+`bad-path`, `not-aligned`, `needs-extension`). Round six measured 176 resolved cases with host agreement in both
+tested versions. Round seven changed the action rule for duplicate bare names. A typed relation whose link is not one
+`target` is a typed fault ([Types §5](pkf-0.16-types.md)), and its repair writes the full form (§9.4).
+
+**An id is not a link.** An action request may name its target by id (§12); that is resolved through the identity
+namespace, never through these link rules. A wikilink whose text happens to be an id (`[[pk_…]]`) is an ordinary name
+link, unresolved unless a file has that name. mdbase tools resolve `[[<id>]]` through `id_field`, and break ties
+between bare names by same folder, fewest segments and code point; PKF adopts neither, and the mdbase profile records
+both as divergences with fixtures ([Hosts §5](pkf-0.17-hosts.md)).
+
+### 9.4 Bindings and written forms
+
+**Bindings.** The index keeps each link's last `target`. When a change makes a link that had one become ambiguous or
+reach another note (a same-name note appeared, a sync delivered one), plainkeep reports `became-ambiguous` or
+`retargeted` once, with the old target and a repair (the path form).
+
+**The vault's link form.** The manifest's `links` key (§4) names the form writers use for a **new body link**:
+`wikilink` (the default, matching Obsidian's default) or `markdown` (for a repository people read on GitHub, which does
+not render wikilinks; [Hosts §3](pkf-0.17-hosts.md)). Both forms stay valid in every vault, and readers resolve both.
+- **An edited link keeps its form.** A writer that changes an existing link (a rename's link update, a repair)
+  writes it in the form it already has, wikilink or Markdown, whatever `links` says, and keeps its label and
+  fragment.
+- **Relations stay wikilinks.** A link stored in a property is always a quoted wikilink (App. L1 recognises no other
+  form in a header), whatever `links` says.
+
+**Written forms of a relation.** For a typed relation the writer writes an **explicit path**, then verifies both
+`target` and host navigation from the source: a root-anchored full wikilink such as `"[[/Projects/Kitchen
+renovation]]"`. Keep `.md` when a dotted filename would otherwise bind as an asset. A relation never stores a bare id
+or `[[pk_…]]`, which no host opens: the id is an action handle (§12.2), and a citation carries both its clickable link
+and the target id ([Conventions §2](pkf-0.17-conventions.md)). An inherited filename may lack a verified spelling (a
+name no written form reaches unambiguously): report `no-verified-spelling` and ask before acting.
+
+**Written forms of a mention.** A body link in wikilink form may use the short native form `[[Name]]` when `target`
+resolves it uniquely to the intended note and `navigate` agrees; otherwise the root-anchored path form. A body link in
+Markdown form always uses a real relative path, as below.
+
+**Markdown paths.** A Markdown link a writer produces uses the real relative path from the source note's folder to the
+target, with its extension (`.md` included), `.` and `..` segments only where needed, and a same-folder basename
+prefixed with `./`. Each path segment is written in NFC with these characters percent-encoded as UTF-8
+(`%20` for a space): space, `%`, `(`, `)`, `<`, `>`, `\`, `` ` ``, `"` and the control characters U+0000–U+001F and
+U+007F. Every other character is written literally, non-ASCII included; in particular `+ ; , = & $ @` stay literal,
+because Obsidian leaves their `decodeURI` escapes intact. A name that contains `#`, `?`, `[`, `]`, `^` or `|` has no
+verified Markdown spelling (`no-verified-spelling`). After writing, the writer verifies that `target` and `navigate`
+both reach the intended file from the source.
+
+## 10. Assets and external roots
+
+### 10.1 Assets
+
+An asset is a file inside the vault that is not a note. Assets are not notes, have no header and no properties, and
+their bytes are kept exactly: in the database form Storage keeps each one as a bucket object, addressed by its raw
+hash ([Storage §5](pkf-0.17-storage.md)).
+- **Where they go** is Obsidian's *Default location for new attachments* when Obsidian adds them, or where the person
+  or plainkeep put them. PKF prescribes no attachments folder.
+- **Links to assets** resolve by §9 like links to notes, with their extension (`[[photo.jpg]]`, `![[diagram.png]]`).
+- **Properties** of a note that owns a file: `file` (datatype `file`, the note's main file, [Types §4](pkf-0.16-types.md)),
+  `media_type` (IANA), `bytes`. A `file` value is a quoted wikilink to an asset in the vault or a `root:` reference
+  (§10.3).
+- **Renaming an asset** is the host's job, as for a note (§13.5).
+- An asset's content hash is its raw hash (§7.2).
+
+### 10.2 Canvases, drawings and other structured files
+
+Some files are structured documents a host edits as a whole. Under Files they are assets or notes like any other;
+what a vault understands of their links is the `media` convention's ([Conventions §5](pkf-0.17-conventions.md)).
+- **JSON Canvas** (`.canvas`) is an **asset**. A reader MAY implement the canvas reader: parse the file as JSON
+  Canvas 1.0 and treat the vault path of each `file` node, and each link in a `text` node's Markdown, as a link
+  occurrence for `navigate` and backlinks. These are mentions: never typed relations, never action targets that
+  authorize a write inside the canvas. A file that does not parse as JSON Canvas is an opaque asset. A canvas is not a
+  record and has no header; Storage preserves its bytes like any file. A change to a canvas is a whole-file write
+  with the whole-file byte precondition (§7.4), and concurrent changes to one canvas are a conflict of the whole
+  document, never merged node by node. (Obsidian rewrites a canvas's bytes when it opens it, so a canvas's raw hash
+  can change with no change a person made; [Hosts §2](pkf-0.17-hosts.md).)
+- **Excalidraw** drawings (`.excalidraw.md`) are notes, read like any note; their drawing links are the `media`
+  convention's.
+- **`.base` files** are the host's saved views (Obsidian Bases). Under Files they are assets; Files never evaluates
+  them ([Query §6](pkf-0.17-query.md), [Hosts §2](pkf-0.17-hosts.md)). Storage classes them with configuration
+  (role `config`) so their small text bytes are kept in the database form's database ([Storage §2.7](pkf-0.17-storage.md));
+  that changes where their bytes live, not what they mean.
+
+### 10.3 External roots
+
+Large originals (recordings, scanned archives, a client's deliverables) may live outside the vault, in folders the
+person already keeps. A vault may **declare** such folders as **external roots**, so a note can refer to a file in one
+by a portable name, and so a whole-vault transfer can carry the referenced files with it
+([Storage §7](pkf-0.17-storage.md)).
+
+**Declaring a root.** The manifest's `roots` key lists one string per root (§4):
+
+```yaml
+roots:
+  - "files: ~/files"
+  - "archive"
+```
+
+- A **root name** is 1–32 characters: a lowercase ASCII letter, then lowercase ASCII letters, digits or `-`
+  (`^[a-z][a-z0-9-]{0,31}$`). Names are unique within the manifest.
+- An optional **location hint** follows `: `. It is where the root usually is on a device: a home-relative path
+  (`~/files`), an absolute path (`/Volumes/Archive`, `D:\Archive`), or a path relative to the vault folder
+  (`../files`). The hint is never authority: it is device-specific, and a device or service may keep the root
+  elsewhere.
+- A malformed entry, or a second entry with the same name, is `root-invalid` and is ignored.
+
+**Binding a root.** Each device (or service) binds each root name to a real folder in its own state, never in the
+vault ([Core r17 §3](../engine/core-r17.md)). The first binding is made with the person's consent; the hint, expanded
+on that device, is the suggested folder. A root that has no binding on a device is `root-unbound` there. At A5 a root
+is bound to storage the service keeps for that vault ([Storage §5](pkf-0.17-storage.md)). A binding is never
+inferred from a path a note happens to contain.
+
+**Referring to a file under a root.** A **root reference** is the text `root:<name>/<path>`:
+- `<name>` is a root name; `<path>` is one or more segments separated by `/`, each non-empty, none `.` or `..`, with no
+  `\`, no NUL and no control character. The path is relative to the root's folder and is matched there exactly as
+  written (after the decoding below), on that device's file system.
+- In a **property**, the whole string value is the reference: `file: "root:files/Clients/Acme/in/contract.pdf"`. It
+  is not percent-decoded.
+- In the **body**, a Markdown link or image whose whole destination is a root reference:
+  `[contract](root:files/Clients/Acme/in/contract.pdf)`. The path is written with §9.4's percent-encoding and
+  decoded with `decodeURI` semantics; a malformed `%` sequence is `root-reference-invalid`. Hosts show such a link as
+  an external link they cannot open; tools that know the vault resolve it.
+- A wikilink cannot hold a root reference (`[[root:files/x.pdf]]` is an ordinary name link).
+- A reference to a root the manifest does not declare is `root-undeclared`; a reference whose text does not follow
+  the grammar is `root-reference-invalid`.
+
+A root reference is neither a `navigate` nor a `target` result: links resolve only inside the vault (App. L7).
+`locate(reference, device)` returns the root, the path and, where the root is bound, the file, or one of `undeclared`,
+`unbound`, `missing` (App. L8). Files defines no writes under a root: a root is outside the vault's write route,
+`ignore` globs and inventories. Whether an engine writes there is its policy ([Core r17 §3](../engine/core-r17.md)).
+
+**File references and availability.** A **file reference** is a reference that says "this file belongs with this
+note": a `file`-datatype property value or the core `file` key, an embed (`![[x]]`, `![](x)`), and every root
+reference. A body link to a web page is not a file reference. A file reference is **available** when it resolves to
+an asset in the vault, or to an existing, fully present file under a declared and bound root. Otherwise it is
+**`external-unavailable`**: an absolute or home-relative path (`/Users/…`, `~/…`, `C:\…`), a `file:` URL, an `http:`
+or `https:` URL used as a file reference, a root reference whose root is undeclared or unbound, a missing file, or an
+unhydrated cloud placeholder. Reading reports it and changes nothing. A complete whole-vault transfer cannot be
+claimed while one remains ([Storage §7](pkf-0.17-storage.md)).
+
+**Transfer.** A whole-vault transfer captures every file that an available root reference names, as an object, with
+the root name and path; on restore it places them under the destination's binding of the same root name. The
+references in the notes do not change: they name the root, not the folder ([Storage §7](pkf-0.17-storage.md)).
+
+## 11. Sections, anchors and projections
+
+Citations, reviews and seals all depend on "the text of a section". Files names one function and three projections.
+
+**Headings.** A heading is an ATX heading (`#` to `######`, a space, the text, an optional closing run of `#`),
+indented by at most three spaces, outside code. Setext headings, lines in block quotes or list items, and lines
+indented by four spaces or a tab are **not** headings. Writers of PKF records write ATX headings.
+
+**Own text** of a section: the lines after its heading up to the next heading of any level, so a parent's own text
+excludes its children. Then:
+1. block anchors are removed: a trailing ` ^id` outside code is dropped, and a line that is only `^id` is dropped.
+   **Anchors are identity, not text**: without this, Obsidian adding a block link to a line changed every citation of
+   its section;
+2. NFC; CRLF and lone CR as LF; trailing spaces and tabs removed from each line (so two trailing spaces, a CommonMark
+   hard break, do not count; a backslash break is text and does);
+3. runs of empty lines outside code collapse to one; leading and trailing empty lines are removed.
+
+**The three projections**, each defined once:
+
+| Projection | Span | Used by |
+|---|---|---|
+| **Selector** | the own text of one section, hashed (first 16 hex characters of SHA-256) | citations ([Conventions §2](pkf-0.17-conventions.md)) |
+| **Seal** | each sealed section's whole **subtree** (its own text and all its child sections), normalised as own text | the `media` convention's seal ([Conventions §5](pkf-0.17-conventions.md)) |
+| **Review** (`vp2`) | the canonical record, with the lines of append-only sections removed **line by line** where they match the convention's line grammar; any other content under those headings is reviewed | review attestations, the `evidence` convention (deferred, [Conventions §4](pkf-0.17-conventions.md)) |
+
+**Heading matching** for `[[Name#Heading]]` and nested paths: NFC, runs of whitespace collapsed, trimmed, the pinned
+case fold. Nested paths name ancestors in order, not necessarily contiguous (App. L6). Two headings that match one link
+are resolved by selector when the link carries one, and are `ambiguous-heading` otherwise.
+
+**Chunks** for retrieval are derived by engines from the same spans (one per section, plus text before the first
+heading); they are an index, not part of a record, and token estimates live only there.
+
+## 12. Identity
+
+### 12.1 Paths name notes for an immediate operation
+
+**A path names a note within one operation**: a read, a preview and the submit that follows it. A mutation carries
+its target, the byte precondition (§7.4) and its write owner; the writer verifies the target evidence at commit
+([Operations §5](pkf-0.17-operations.md)). A path is enough for that: no id is needed to edit, rename, move, link,
+query, index, transfer or take out a note. A same-byte replacement at a reused path can defeat a raw-hash check alone
+(`proto/review7/bridge/RESULTS.txt`), which is why the file instance is part of the evidence where the host can tell.
+
+**Without an id, a move is only a suggestion.** When one note disappears from a path and a file with the same raw
+hash or content hash appears at another path in one inventory, an implementation MAY show it as a suggested move for
+a person to review. It is never an identity: no reference, binding, history, field value or review is transferred
+automatically, and two identical files (two daily notes from one template) stay two notes. Generic field merges and
+automatic history transfer are not part of Files.
+
+**An id-less note is first-class at every level.** It is read, linked, queried, indexed, transferred, imported,
+exported and taken out exactly like a note with an id. The database form keeps its row with a null id
+([Storage App. S](pkf-0.17-storage.md)); its storage row key is never written into a header.
+
+### 12.2 Durable references and ids
+
+An **`id`** is a durable identifier in the active PKF identity namespace (§4). It travels with the header on rename or
+move. Writers MUST NOT reuse an issued id or replace it outside explicit identity repair (§12.3). Ids are optional.
+
+**Form.** `pk_` plus 20 lowercase base32 characters (RFC 4648 alphabet `a`–`z` and `2`–`7`), random unless derived
+(§12.4). Ids carry no time: a creation time inside an id travels everywhere and misleads after imports and clock
+drift. In an active namespace, an `id` value of another form is `id-malformed`: it stays in the file and the note has
+no id.
+
+Some references must survive the note being renamed or moved, by the person, by a host, or on another device. They
+are **durable references**, and they use the id:
+- a **citation**'s target ([Conventions §2](pkf-0.17-conventions.md));
+- a **saved agent reference**: an agent that will come back to "that note" later, through Core's `reference(path)`
+  ([Core r17 §11.1](../engine/core-r17.md));
+- a job, schedule or module that acts on a record later ([Core r17 §6.3](../engine/core-r17.md));
+- a record of a type whose type note says `ids: required` ([Types §3](pkf-0.16-types.md)): records plainkeep tracks,
+  such as tasks and invoices;
+- a note carried by managed replication, when that experimental capability is on
+  ([Capabilities §2](pkf-0.17-capabilities.md)).
+
+**An id is minted only by an explicit, verified step of the action that needs it.** Creating a citation to a note
+that has no id first writes the id into the target, through a checked write ([Operations §5](pkf-0.17-operations.md)),
+verifies it by re-reading the file, and only then writes the citation. Nothing assigns ids in the background, and
+opening, reading, editing, renaming or moving a note never adds one. A record of a type with `ids: required` gets its
+id when plainkeep creates it, in the initial bytes (§13.2). One made by a host's own template gets it the first time
+plainkeep acts on it as a record, as a step of that action.
+
+**Moving a vault never mints an id.** No storage encoding, transfer, import into a database, export, take-out, sync
+carrier, index rebuild or host-profile mirror writes an id into any file, or assigns one to an id-less note in any
+form. (Creating a new note from an external object is a create, not a move: §12.4.)
+
+**A saved id is scoped to its vault.** A durable reference saved outside the vault is the pair (vault id, note id).
+It resolves only in a vault whose manifest has that vault id. A vault with no active identity namespace has no ids;
+a durable reference there needs activation first (§4). A copy of a vault made to become a separate vault SHOULD be
+given a new vault id when it is activated; until then, saved references cannot tell the two apart.
+
+**Ids and links are different things.** A relation property stores the verified path link (§9.4), which every host
+opens; the id is the handle a program acts on. A writer never stores a bare id, or `[[pk_…]]`, as a relation value.
+
+### 12.3 Contested ids
+
+A current readable header supplies a file's id. A remembered path, hidden version, placeholder or similar body
+supplies evidence for repair. It cannot identify a target for a write. Two observed files with one id are
+**`id-contested`**. Keep both and hold references as soon as the duplicate is seen. Losing sight of one copy leaves the
+contest open. Where a copy and the original were never seen together, and there is no explicit deletion or other
+contradictory evidence, the surviving header carries the id as it would after a rename.
+
+A first-assignment race can leave one of two ids absent, present on a conflict copy, or unavailable. Hold or report
+the affected reference according to the evidence. A saved id reference never silently changes to a different id.
+Templates carry no id ([Types §7](pkf-0.16-types.md)).
+
+An explicit identity resolution identifies the contested id, the candidates the person examined and the approved id
+for each resulting file. Candidate evidence names the path, header id and exact whole-file raw hash before and after
+the repair. The keeper retains the contested id. Each split file gets a distinct new id. The resolving writer verifies
+the chosen candidates under the checked write ([Operations §5](pkf-0.17-operations.md)). Keep a reference held until
+the resolution and the expected header outcomes can both be verified. In replicated vaults, the resolution travels as
+feature state and does not rewrite Markdown on receiving peers ([Capabilities §2](pkf-0.17-capabilities.md)). A saved
+reference known to point to a split candidate stays held until the person approves an explicit repair for that
+reference. An id-only reference uses the verified keeper.
+
+Storage carries a contest as it is, both files with both ids; a transfer never resolves one
+([Storage §8](pkf-0.17-storage.md)). The mdbase profile sets `id_field: id` only while the namespace has no contest
+([Hosts §5](pkf-0.17-hosts.md)).
+
+### 12.4 External and derived ids
+
+`external_ids: ["gmail:18c2f…", "x:1795…"]`. Within one vault, a `system:id` pair belongs to at most one record; two
+records that carry the same pair are `external-id-overlap`.
+
+**A note created from an external object has a deterministic id** (App. C5) when it gets one. An ingestion that
+records `external_ids` needs a durable reference to its record (so that a re-import finds it instead of creating a
+second one), and so gives it an id by the ingestion order below:
+
+```
+pk_ + first 20 characters of lowercase base32 (RFC 4648, no padding) of
+SHA-256( "pkf-external-id/1" 0x00 vault-id 0x00 claim )
+```
+
+- **The claim is named by the importer**: the one `system:id` pair the record is derived from. It must be among the
+  record's `external_ids`, and it is recorded. A request with `external_ids`, no claim and no explicit id is refused
+  with `claim-required`. 0.7's rule, "the smallest pair", gave one email two ids when two devices had seen different
+  aliases of it.
+- A claim is canonical when its system part (up to the first `:`) is 1–64 ASCII letters, digits or `. + _ -`,
+  starting with a letter or digit, and is ASCII-lowercased; the id part is 1–1,024 UTF-8 bytes, without U+0000, and is
+  used **byte for byte**, so the NFC and NFD spellings of an external id are different objects. Anything else is
+  `bad-external-id`; an empty vault id is `bad-vault-id`.
+- **Ingestion order**: an explicit id wins; then a named claim; then `claim-required` if there are external ids;
+  otherwise a fresh random id.
+- An external id outlives its record as a tombstone, so a re-import does not resurrect a deliberately deleted record.
+  The same object imported through two systems gets two ids; when records with overlapping `external_ids` meet, both
+  are kept and reported (`external-id-overlap`).
+
+**Ids derived inside the vault** use the same construction with a claim of their own, so that two copies that give the
+same record an id give it one id: a journal entry named by `{period}` ([Types §7](pkf-0.16-types.md)) gets, when it
+needs an id, the claim `pkf-period:<type>:<period>`.
+
+Ids that are not derived are opaque random values.
+
+## 13. The life of a note
+
+Every step, in one place. This section says what each step means for the files; how a writer performs it safely
+(reading, previewing, the three checks, outcomes, proposals and receipts) is [Operations](pkf-0.17-operations.md).
+Each step plainkeep takes is previewed where it changes more than the note in front of the person, applied through a
+checked write, verified by re-reading, and reported.
+
+### 13.1 Open
+
+Opening a folder reads it and writes nothing: no manifest, no ids, no header, no moves, no attention items for
+ordinary notes. Diagnostics (non-portable names, collisions, same-name pairs, contested ids, unreadable and disputed
+headers, unavailable file references) are shown on request and never acted on by themselves. The same holds for a
+vault opened from any encoding: importing a folder into the database form opens it, and writes nothing into it
+([Storage §7](pkf-0.17-storage.md)).
+
+### 13.2 Create
+
+**Anyone creates notes, anywhere**: Obsidian (Cmd+N, a click on a link to a page not yet written, the quick switcher,
+a template, a daily note), another editor, a script, an agent, a sync, the hosted web app. Each is a note from its
+first byte, named as its creator named it. Nothing renames, moves or rewrites it afterwards.
+
+**Through a PKF writer** (plainkeep's command, the plugin's *New record*, an agent through MCP, the kit's `pkf`
+script, the web app): **type and title in; path and bytes out.** The steps, in this order:
+1. **Values.** Compute the header by Types' creation order ([Types §5](pkf-0.16-types.md)): the template's header
+   with its empty values, then the type's defaults for keys the template leaves empty, then the caller's values
+   (a caller's explicit null stays null, except `status`, which falls back), then the first applicable status if
+   `status` is still absent or null. Resolve the scalar values and `kind` first. A type with no applicable status
+   writes none. A record of a type with `ids: required` gets its id here (§12.2).
+2. **Name and path.** Name the note from the title or the type's `name_format`, which may use a date property
+   resolved in step 1 ([Types §7](pkf-0.16-types.md)); make the name portable and free in the type's `folder`
+   (§8.3). This fixes the final path.
+3. **Links.** Resolve every link value by `target` (§9.3) **from the final path**, and write each in the verified form
+   of §9.4. A refused link holds the create; a relative link is never verified from a provisional path.
+4. **Bytes.** Serialise the note canonically (App. H6): key order from the template, then the type's property order,
+   then insertion order; block lists for non-empty lists and `[]` for empty ones; the quoting of App. H5; LF line
+   endings; exactly one final newline; exact fences.
+5. **Write.** Submit a create with a free-destination precondition (§7.4, [Operations §4](pkf-0.17-operations.md)).
+   The written bytes re-read to the same properties and body, or the create is not committed.
+
+A note a writer creates without a type (a script's plain note) follows steps 2, 4 and 5 with the caller's properties
+in insertion order, and with no header at all when it has none.
+
+The same canonical bytes come out of every writer at every level: a note created in the web app, which keeps its exact
+bytes and its decoded rows in the database, has exactly the bytes it will have in a folder ([Storage §5](pkf-0.17-storage.md)). Native
+*Insert template* leaves id and authoritative status assignment to the record workflow.
+
+### 13.3 Edit
+
+An edit is a change a PKF writer submits ([Operations §4](pkf-0.17-operations.md)), or bytes another editor wrote.
+A PKF writer's header edit is a narrow write (App. H5): it changes only the entries it names, keeps each changed list's
+style, and leaves every other byte identical. A writer that cannot make an edit narrowly (a held header, App. H4)
+does not make it: the edit is held or refused, never widened.
+
+**A change is judged by what it introduces.** Validation runs on what an edit changes: an edit is refused only for a
+fault it introduces on a note it writes, or on a typed relation of any other record (deleting a note another record
+relates to by `up:` is refused; [Types §5](pkf-0.16-types.md)). Faults present before the edit never refuse it. A
+reader MUST NOT reject a vault for unknown properties, unknown types or broken links; it reports them. Ordinary
+creation may expose typed links whose bare names become ambiguous. Show the affected links and offer explicit repair.
+Do not add body rewrites of other notes to the create. A body link to a page not yet written is normal
+(`unresolved`).
+
+Bytes another editor wrote are read again, as they are. A content-hash match never makes them the bytes a pending
+edit was computed from (§7.4).
+
+### 13.4 Retype
+
+Changing `type` is an ordinary edit of one property. The note is validated against the new type; a kind or status
+the new type does not allow is shown, not dropped silently; **nothing moves**. A note in a frozen status cannot be
+retyped ([Types §9](pkf-0.16-types.md)).
+
+### 13.5 Rename and move
+
+**The host renames, and updates the links.** In Obsidian, a rename or a move from the file explorer goes through
+Obsidian, which rewrites every link to the note when *Automatically update internal links* is on (tested: every link
+form, in header properties too, in milliseconds, through the editor of an open note;
+`proto/review5/obsidian-linkfirst/`). Because names are titles, Obsidian's rewrite is exactly the right one:
+`[[Kitchen plan]]` becomes `[[Kitchen renovation]]`.
+- **When plainkeep renames** (a command, an agent) while Obsidian is open, it asks Obsidian to do it through the
+  bridge ([Core r17 §9](../engine/core-r17.md)). Obsidian owns every inbound write made by its rename and link
+  updater. Plainkeep observes those writes and waits to verify fresh bytes before proposing any repairs. A requested
+  rename needs a verified target and exact read precondition at the host commit. When *Automatically update internal
+  links* is off, Obsidian would stop and ask. Use a proposal when link updates are off or the required commit check
+  cannot be made ([Hosts §2](pkf-0.17-hosts.md)).
+- **Headless** (no host running), a PKF writer renames the file and rewrites the links itself, keeping each link's
+  form and style (§9.4: a wikilink stays a wikilink, a short link stays short where it still resolves uniquely, a
+  Markdown link keeps a real relative path), and verifies them by re-reading. The rename's result lists the links it
+  updated ([Operations §4](pkf-0.17-operations.md)).
+- **Not covered by any host**: `.base` files (Obsidian does not rewrite them), canvases and Excalidraw files outside
+  Obsidian, root references (§10.3), and renames made in Finder, a shell or a Git checkout. Plainkeep reports the
+  links that broke and offers the repair; for a note with an id it can show which note the link meant.
+- A note's `id` survives every rename. **Aliases are not added**: a rename is not a reason to keep the old name.
+
+### 13.6 Supersede, archive, delete
+
+- **Supersede**: `status: superseded` and `superseded_by`, where the type has them; the note is kept.
+- **Archive**: a status the type lists (`archived`, `dropped`, `snapshot`), or a move the person makes.
+- **Delete**: the person's or the host's act. Through a PKF writer, a note that a durable reference or a typed
+  relation reaches is not deleted without showing what would break. **A file that disappears is an observation, never
+  a delete by itself**: not from a scan, not from a carrier, not from a case-insensitive checkout, not from a transfer
+  that could not read it ([Storage §8](pkf-0.17-storage.md), [Capabilities §2](pkf-0.17-capabilities.md)).
+
+### 13.7 Safe to edit anywhere
+
+Editing a vault in any Markdown editor, with or without plainkeep, at any adoption level, is safe in this precise
+sense, which every implementation MUST keep:
+1. preserve bytes written by another editor. A content-hash match can still invalidate a byte precondition (§7.4);
+2. nothing is deleted because a file failed to parse, was renamed, or disappeared from view;
+3. no id is silently reassigned, and none is minted except as a step of an action that needs it (§12.2);
+4. **no note is renamed, moved or rewritten because it appeared**, or because of its type;
+5. every operation that cannot proceed is explained, and any repair is shown before it is made;
+6. **saves are not atomic for readers**: an editor can leave a file empty for a moment (in-place savers truncate, then
+   write: Cursor, under a millisecond) or absent for a moment (savers that replace the file: Typora), and leave
+   scratch files beside a note (`<name>.md.sb-*` from the macOS atomic write, `<name>~.md`, which Typora uses to hold
+   the **old** bytes for about 20 ms, `.<name>.md.swp` from vim). Scratch names are never notes, and nothing acts on an
+   empty or missing file while that observation is stale or incomplete. Core sets the rescan policy
+   ([Core r17 §4.5](../engine/core-r17.md));
+7. **only a note's bytes are part of it.** Extended attributes (Finder tags, custom attributes) are kept by Typora and
+   Cursor and dropped by vim (29 of 29 saves) and Git, so nothing may depend on them.
+
+## 14. Provenance
+
+### 14.1 Actors and provenance
+
+An **actor** is `human:<name>`, `agent:<name>` (for example `agent:claude-fable-5.2`), `process:<name>` or
+`outside:<name>`. `outside:` names a change that reached the vault from outside every engine that records actors: a
+Git pull (`outside:git`), a carrier (`outside:carrier.icloud`), an editor without the plugin; `outside:unknown` when
+the source cannot be named ([Operations §8.11](pkf-0.17-operations.md)). `<name>` is
+1–128 characters of Unicode letters, digits, `.`, `_`, `-`, `+` and `@`; actors compare exactly. In an organisation's
+vault, a person's actor names the member as the organisation knows them (`human:anna.kovacs`); the format gives the
+name no other meaning. `author` names who wrote a record.
+
+An actor is **attribution, not authentication**: anyone who can write the vault can write any actor's name. A node's
+access tokens ([Core r17 §11.3](../engine/core-r17.md)) and a hosted service's accounts authenticate a caller there,
+which then writes the actor the caller is; to every other copy that name is still attribution. A Git commit's author
+is attribution in the same sense ([Hosts §3](pkf-0.17-hosts.md)).
+
+**Generated records carry their provenance.** A record written by a module carries `generated_by:
+<module>@<version>` and `derived_from: [...]`, the records the module read to produce it. Each `derived_from` item is
+the source's id when the source has one, otherwise the verified root-anchored path link of §9.4: a module run never
+mints ids in its sources to record provenance. These keys are written by the engine that applies the module's change,
+never by the module ([Core r17 §6](../engine/core-r17.md)). A generated record without `derived_from` cannot be traced,
+and engines treat it as derived from everything its module could read.
+
+### 14.2 Organisations, membership and access are not in the format
+
+A vault may belong to a person or to an organisation. **The format records who did what; it never records who may do
+what.** Membership, roles, permissions and sharing belong to whatever runs the vault: the Git host's permissions at
+A0–A1, the engine's policy at A2–A4, the hosted service at A5 ([Suite §2](pkf-0.17.md)). A key such as `owners:`,
+`access:` or `visibility:` in a note or in the manifest is an ordinary property: every writer keeps it, and no reader
+grants or denies anything because of it. Take-out carries actors and every property; it carries no access control.
+
+### 14.3 Privacy is not part of the format
+
+PKF does not classify records as private or public. What a program may send off the machine, publish or export is the
+policy of the engine or tool that reads the vault ([Core r17 §§5, 6.2](../engine/core-r17.md)). Such a policy may match
+anything a record has: a tag, a type, a link to an area such as `health`, a path. Every key is preserved (§5), so a
+vault may keep a key such as `sensitivity` for its tools to read; the format gives it no meaning. Whatever the policy,
+a vault in a synced folder, a Git repository or a hosted bucket is as private as the service that carries it.
+
+### 14.4 Module requests
+
+`plainkeep/modules/<name>.md` records what the vault asks a module to be allowed: the module, a version range, the
+artifact's SHA-256 and the capabilities. Requests from different copies combine with **deny on conflict**, and a
+removal is a revocation. A request **grants nothing by itself**: each device or service decides, and checks a grant
+**when the call runs**, bound to the provider's local configuration ([Core r17 §6.2](../engine/core-r17.md)). Each
+device remembers every revocation it has seen outside the vault, so restoring an old request file together with an
+old grant database cannot bring a revoked grant back. With `replication`, revocations are also operations in the log
+([Capabilities §2](pkf-0.17-capabilities.md)).
+
+## 15. Claims and diagnostics
+
+### 15.1 Claims
+
+An implementation claims Files in its claim document ([Suite §3.2](pkf-0.17.md)) with one or both of:
+
+| Claim | An implementation that makes it |
+|---|---|
+| **`files-read`** | Finds and reads every header as App. H1–H4 say, the disputed fence included; reads values as App. H3 and §6.1 say; computes the raw hash, the `pkf-content/2` content hash and the semantic revision (App. C1–C3) and external and derived ids (App. C5); checks names and collisions (App. N1–N2); computes both link functions, link occurrences, fragments and bindings (§9, App. L); parses root references and reports file-reference availability (§10.3, App. L8); computes section text and the three projections (§11); reads ids and reports contests (§12); applies `ignore` globs (App. I); reports every diagnostic of §15.3 it can observe; and returns the result shapes of App. R |
+| **`files-write`** | Claims `files-read`, and: creates notes with the canonical serialisation (App. H6, §13.2); changes headers only by narrow writes that keep each changed list's style and every untouched byte (App. H5); never writes a value outside the model or a mixed list; holds or refuses writes to held headers (App. H4); names new notes as App. N3 says; writes links in the forms of §9.4, honouring `links` and keeping an edited link's form; mints ids only as §12.2 allows and never on a move; writes nothing at the vault root except as §3 allows |
+
+A Files claim says nothing about the three checks, outcomes or proposals; those are `checked-write`
+([Operations](pkf-0.17-operations.md)). An A1 repository's reference script claims `files-read`, `files-write` and
+`checked-write` level 1 ([Suite §2](pkf-0.17.md)).
+
+A claim names its limits (for example "no canvas reader", "fragments not checked"). A claim without evidence from
+the kit's runner is a statement of intent and MUST say so.
+
+### 15.2 Vectors and evidence
+
+The vectors are normative. They migrate from the prototype folders into the kit's `vectors/files/` in M0
+([Core r17 §14](../engine/core-r17.md)). A case marked `staged` is specified here but not yet run against both reference
+readers and a real host; it becomes a normative vector when it has run.
+
+| Vector set | Source | Checks |
+|---|---|---|
+| Header and hash | `proto/review7/props/vectors.json` (30 read cases, narrow writes); independent implementation in `proto/review7/cleanroom/`; 0.11 host captures in `proto/review6/props/` | Read branch, canonical values and body, content hash, raw hash, semantic revision; narrow-write bytes |
+| Fence matrix (App. H1) | New. **staged** | PKF reading, `fence-disputed`, the raw-bytes branch, both reference readers, Obsidian's Properties, metadata cache, `processFrontMatter` and a Base |
+| List style (App. H5.4) | New. **staged** | Flow and block lists with items containing `,`, `]`, `#`, `: `, quotes, empty strings and quoted wikilinks; inline and adjacent comments; CRLF; empty lists; null items; Obsidian's `parseYaml` value and untouched bytes |
+| Canonical serialisation (App. H6) | New. **staged** | Created bytes from a template, defaults and caller values; key order; quoting; empty lists; body line endings and final newline; round trip |
+| Links | `proto/review6/links/` and `proto/review7/links/`; the pinned case table `jscase.py` | Saved host navigation and parse cases; round-seven cases for duplicate bare targets, explicit written paths, citation mismatch and ordinary-create impact |
+| Link forms (§9.4) | New. **staged** | `links: markdown` and `wikilink` new links; an edited link keeping its form; Markdown path encoding; `spelling-differs` |
+| Names | `proto/review6/names/` and `proto/review7/links/` | The Unicode 16.0 collision key, portability, generated link-safe components and the Git source, destination and index preflight. The saved APFS run records why the preflight includes the source tree |
+| Roots (§10.3) | New. **staged** | Root declarations, root references in properties and Markdown links, `root-undeclared`, `root-unbound`, `external-unavailable` |
+| Identity (§12) | `proto/review7/bridge/` (same-byte replacement) and the round-trip fixtures of [Storage §10](pkf-0.17-storage.md). Partly **staged** | An id-less note through a storage round trip; no id minted; contested ids carried as found; external and derived ids |
+| Earlier vectors that still hold | `proto/review4/files/kit/` | Sections, anchors and projections, citations and drift, external ids, and the 0.10 kit's Markdown link-extraction cases (its header-grammar, slug, name-scope and resolution vectors are replaced by the ones above) |
+| Host keys | Round-eight and round-nine list. **staged** | A `_color` change alters the content hash and leaves typed validation alone; a link only as a whole value |
+
+Every vector that names an Obsidian version is rerun on each new version before an implementation relies on it
+([Hosts §2](pkf-0.17-hosts.md)). The real-host records (`proto/real/`, `proto/review6/bridge/`) are cited by the rules
+they ground.
+
+### 15.3 Diagnostics
+
+Files owns these codes ([Suite §3.3](pkf-0.17.md)). **Effect**: `hold` means the affected write is not applied and
+waits for a person (the outcome `held`, [Operations §5](pkf-0.17-operations.md)); `refuse` means the affected operation
+is refused (`refused`); `report` means it is reported and nothing else changes. Reading is never refused: every
+diagnostic leaves the file as it is.
+
+| Code | Severity | Effect | Meaning |
+|---|---|---|---|
+| `invalid-utf8` | error | refuse | The file is not valid UTF-8. It has no header and no properties; its content hash is its raw hash. Structured edits are refused; a whole-file write the person approves is not (App. H4) |
+| `invalid-header` | error | refuse | A header is located but is not exactly one readable YAML map: invalid YAML, a directive, a document marker, a top-level list or scalar. No properties; content hash is the raw hash. Header edits are refused (App. H2) |
+| `duplicate-key` | error | refuse | Two entries project to one key. No properties; content hash is the raw hash. Header edits are refused (App. H2) |
+| `key-not-text` | warning | report | A plain key resolved as null, boolean or number; it is projected to text (§6.1) |
+| `unsupported-value` | warning | report | A value outside the model, kept byte for byte. An edit that would write such a value is refused; an edit that replaces it with a value in the model is allowed (§6.1, App. H5.5) |
+| `number-not-portable` | warning | report | A number outside the portable range; writers write it as quoted text (§6.1) |
+| `header-after-bom` | warning | hold | A byte-order mark precedes the opening fence. PKF reads the header; header writes are held, because Obsidian's writer prepends a second header (App. H4) |
+| `header-lone-cr` | warning | hold | A header between exact fences contains a lone CR. PKF reads it; header writes are held (App. H4) |
+| `fence-disputed` | warning | hold | The pinned liberal reading finds a different header than PKF's rule. Read with PKF's rule; content hash is the raw hash; every structured edit is held (App. H1) |
+| `header-in-body` | warning | hold | The body holds a second header carrying `type` or `id` (App. H4). Every structured edit is held |
+| `list-style-changed` | info | report | A narrow write rewrote a flow list in block style because an item cannot be written in flow; shown in the preview (App. H5.4) |
+| `manifest-unrecognized` | error | hold | A file at `plainkeep/vault.md` fails recognition; activation is blocked until the person resolves it (§4) |
+| `manifest-value-invalid` | warning | report | A manifest key has a value of the wrong form; it is read as absent, and writes that depend on it are held (§4) |
+| `suite-unsupported` | error | refuse | The vault declares a suite this implementation cannot write; it opens read-only (§4) |
+| `capability-unsupported` | error | refuse | The manifest lists a capability this implementation does not implement; it opens read-only (§4) |
+| `feature-unsupported` | warning | refuse | The manifest lists `types` or a convention this implementation does not implement (or a retired feature name); writes to notes whose type note uses it are refused (§4) |
+| `name-unportable` | warning | report | A name is not portable, with one reason of App. N1 (§8.1) |
+| `path-long` | info | report | The vault-relative path exceeds 200 UTF-16 code units (§8.1) |
+| `name-collision` | warning | report | Two entries of one folder share a collision key (§8.2). A Git checkout that would merge them is held by the preflight ([Hosts §3](pkf-0.17-hosts.md)) |
+| `same-name` | info | report | Two notes share a name in different folders and a bare link to it exists (§8.2) |
+| `symlink-not-followed` | warning | report | A symbolic link or Windows reparse point was listed and not followed (App. L7) |
+| `other-volume-not-followed` | warning | report | A mount point onto another volume was listed and not followed (App. L7) |
+| `glob-invalid` | warning | report | An `ignore` pattern is invalid and is ignored (App. I) |
+| `glob-ignored-reserved` | warning | report | An `ignore` pattern matches a dot folder or reserved configuration, and does not apply there (App. I) |
+| `became-ambiguous` | warning | report | A link that had one `target` now has several; the repair is the path form (§9.4) |
+| `retargeted` | warning | report | A link's `target` changed to another note; the repair is the path form (§9.4) |
+| `spelling-differs` | info | report | A link's spelling differs from its target's path only by case mapping (§9.1) |
+| `no-verified-spelling` | warning | hold | No written form reaches the intended file unambiguously; the writer asks before acting (§9.4) |
+| `id-path-mismatch` | warning | hold | A link that carries an expected id (a citation) navigates to a note with another id (App. R; [Conventions §2](pkf-0.17-conventions.md)) |
+| `broken-heading` | info | report | A fragment names a heading the target does not have (App. L6) |
+| `broken-anchor` | info | report | A fragment names a block id the target does not have (App. L6) |
+| `ambiguous-heading` | info | report | A fragment matches two or more headings and carries no selector (§11, App. L6) |
+| `root-invalid` | warning | report | A `roots` entry is malformed or repeats a name; it is ignored (§10.3) |
+| `root-undeclared` | warning | report | A root reference names a root the manifest does not declare (§10.3) |
+| `root-unbound` | info | report | A declared root has no binding on this device (§10.3) |
+| `root-reference-invalid` | warning | report | A root reference does not follow the grammar, or its percent-encoding is malformed (§10.3) |
+| `external-unavailable` | warning | report | A file reference cannot be captured by a whole-vault transfer: an undeclared absolute path, a URL, an unbound or undeclared root, a missing file or an unhydrated placeholder (§10.3). [Storage §7](pkf-0.17-storage.md) refuses to call a transfer complete while one remains |
+| `id-malformed` | warning | report | An `id` in an active namespace does not have the form `pk_` plus 20 base32 characters; the note has no id (§12.2) |
+| `id-contested` | warning | hold | Two observed files carry one id; references to it are held (§12.3) |
+| `external-id-overlap` | warning | report | Two records carry the same `system:id` pair (§12.4) |
+| `claim-required` | error | refuse | An ingestion with `external_ids` names no claim and no explicit id (§12.4) |
+| `bad-external-id` | error | refuse | A claim is not canonical (§12.4) |
+| `bad-vault-id` | error | refuse | The vault id used to derive an id is empty or malformed (§12.4) |
+
+Codes other parts own and Files refers to: `type-absent`, `reserved-key`, the `bundle-*` codes (Types); the outcome
+names (Operations); transfer refusals (Storage). The result values of `navigate` and `target` (statuses such as
+`unresolved` and `host-dependent`, reasons such as `same-name` and `unaligned-competitor`) are result vocabulary
+(App. R), not diagnostics.
+
+## 16. Changes from 0.16
+
+Files 0.17 changes no rule about notes' bytes. A vault valid under Files 0.16 is valid under Files 0.17, byte for byte, except
+one whose manifest names the retired managed mode (`files_sync: plainkeep`), which opens read-only.
+
+### Changed
+- References to the 0.16 objects form now name the **database form**: in the hosted form a note's exact bytes are kept
+  in the database and an asset's bytes in the bucket ([Storage §5](pkf-0.17-storage.md)) (R140, R141).
+- Claim names: `store-objects` is now `store-database` (R140).
+- Actors gain the form `outside:<name>` for changes that arrive from outside any recording engine, used by live
+  editing's merges of outside edits ([Operations §8.11](pkf-0.17-operations.md)) (R148, R151).
+- The manifest key `files_sync` takes `carrier` or `live`; `plainkeep` (managed mode) is retired ([Capabilities §2](pkf-0.17-capabilities.md)) (R154).
+- Cross-references follow Operations 0.17's numbering: Surfaces is §9, the result envelope and diagnostics §10 (R146).
+
+### Unchanged on purpose
+- No key, property, id or marker for live editing is added to notes. A live document's id and state are engine state;
+  a flushed note is ordinary note bytes ([Operations §8](pkf-0.17-operations.md)) (R144, R156).

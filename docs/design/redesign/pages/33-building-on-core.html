@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plainkeep · Page 33 · Building on the core</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE: an engineer's site drawing, calm and exact.
+   IDEA: a building section cut through the stack: ground (the vault) up to the rooms people use.
+   PICTURE: the layered canvas; pick a feature and its path through the floors lights up, numbered.
+   COLOUR and TYPE: paper, ink, one hue per floor; Archivo for titles, Plex for text and labels.
+   LAYOUT: picker left, section right; then where it runs, then what today's verbs become. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f7f9,#121419);--surface:light-dark(#ffffff,#1a1d24);--sunk:light-dark(#eceef2,#0e1014);
+  --ink:light-dark(#171a21,#e9ebf0);--muted:light-dark(#596070,#9aa1b0);--line:light-dark(#d9dce3,#2c313b);
+  --acc:light-dark(#3d4fd6,#8f9cff);--acc-soft:light-dark(#e6e9ff,#262b4d);
+  --f:light-dark(#11806a,#5fd3b4);--f-soft:light-dark(#e1f4ee,#173129);
+  --k:light-dark(#3d4fd6,#8f9cff);--k-soft:light-dark(#e6e9ff,#232848);
+  --m:light-dark(#1f6fb8,#7bb8f0);--m-soft:light-dark(#e3effa,#1a2a3b);
+  --p:light-dark(#b8620b,#f0a75c);--p-soft:light-dark(#fbeedd,#33261a);
+  --s:light-dark(#2b2f38,#d6d9e0);--s-soft:light-dark(#eceef2,#262a33);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(20px,4vw)}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:750;font-stretch:92%}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{overflow-wrap:anywhere}
+header.top{padding:44px 0 18px;display:grid;gap:14px}
+.crumb{font:500 .8rem/1.4 var(--mono);color:var(--muted)}
+.lede{font-size:1.1rem;color:var(--muted);max-width:68ch}
+section{padding:40px 0 8px}
+.sh{display:grid;gap:8px;margin-bottom:20px}.sh p{color:var(--muted);max-width:72ch}
+
+/* explorer */
+.ex{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.ex{grid-template-columns:1fr}}
+.pick{display:grid;gap:14px;position:sticky;top:12px}
+@media(max-width:900px){.pick{position:static}}
+.pick h3{font:600 .78rem/1 var(--mono);color:var(--muted);margin-bottom:6px}
+.pick .g{display:grid;gap:5px}
+.pick button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:2px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:.92rem;min-height:44px}
+.pick button small{font:400 .74rem/1.3 var(--mono);color:var(--muted)}
+.pick button:hover{border-color:var(--acc)}
+.pick button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pick button[aria-pressed=true]{border-color:var(--acc);background:var(--acc-soft)}
+.canvas{display:grid;gap:8px}
+.floor{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:stretch;border-radius:10px;padding:10px;background:var(--surface);border:1px solid var(--line)}
+@media(max-width:600px){.floor{grid-template-columns:1fr}}
+.floor>.lab{display:grid;align-content:center;gap:3px;padding:6px 8px;border-radius:7px}
+.floor>.lab b{font:750 1rem/1.1 var(--display)}
+.floor>.lab span{font-size:.76rem;color:var(--muted)}
+.cells{display:flex;flex-wrap:wrap;gap:6px}
+.cell{flex:1 1 128px;border:1px solid var(--line);border-radius:7px;padding:7px 9px;background:var(--bg);display:grid;gap:2px;position:relative;transition:opacity .2s,border-color .2s,box-shadow .2s}
+.cell b{font-size:.84rem;font-weight:600}
+.cell span{font-size:.72rem;color:var(--muted);line-height:1.35}
+.cell i{position:absolute;top:-9px;right:-7px;font:600 .7rem/1 var(--mono);font-style:normal;background:var(--acc);color:#fff;border-radius:999px;padding:4px 6px;display:none}
+.f .lab{background:var(--f-soft)}.f .lab b{color:var(--f)}
+.k .lab{background:var(--k-soft)}.k .lab b{color:var(--k)}
+.m .lab{background:var(--m-soft)}.m .lab b{color:var(--m)}
+.p .lab{background:var(--p-soft)}.p .lab b{color:var(--p)}
+.s .lab{background:var(--s-soft)}.s .lab b{color:var(--s)}
+.canvas.on .cell{opacity:.28}
+.canvas.on .cell.hit{opacity:1;border-color:var(--acc);box-shadow:0 0 0 2px var(--acc-soft)}
+.canvas.on .cell.hit i{display:block}
+.arrow{text-align:center;font:500 .74rem/1 var(--mono);color:var(--muted);padding:1px 0}
+.flow{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:0 10px 10px 0;padding:16px 18px;display:grid;gap:10px}
+.flow .meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:500 .74rem/1 var(--mono);padding:6px 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+.tag.ms{border-color:var(--acc);color:var(--acc)}
+.flow ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.flow li{font-size:.93rem}
+.flow li b{font-weight:600}
+.flow .note{font-size:.88rem;color:var(--muted)}
+
+/* where it runs */
+.dev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.dev{grid-template-columns:1fr}}
+.dev>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:8px;align-content:start}
+.dev h3{font-size:1.2rem}
+.dev .role{font:500 .78rem/1.3 var(--mono);color:var(--acc)}
+.dev ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:.9rem}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:12px}
+.links>div{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;font-size:.9rem;display:grid;gap:4px}
+.links b{font-family:var(--display);font-size:1rem}
+.links span{color:var(--muted);font-size:.86rem}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media(max-width:980px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pipe{grid-template-columns:1fr}}
+.pipe>div{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--m);border-radius:0 0 10px 10px;padding:12px;display:grid;gap:6px;align-content:start}
+.pipe>div:nth-child(1){border-top-color:var(--s)}.pipe>div:nth-child(3),.pipe>div:nth-child(4){border-top-color:var(--p)}.pipe>div:nth-child(6){border-top-color:var(--f)}
+.pipe small{font:600 .72rem/1 var(--mono);color:var(--muted)}
+.pipe b{font-family:var(--display);font-size:1.02rem}
+.pipe ul{margin:0;padding-left:16px;font-size:.84rem;display:grid;gap:3px;color:var(--muted)}
+.rec{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:820px){.rec{grid-template-columns:1fr}}
+pre{margin:0;overflow-x:auto;background:light-dark(#1b1f27,#0b0d11);color:#dfe3ea;border-radius:10px;padding:14px 16px;font:400 .8rem/1.65 var(--mono)}
+pre .c{color:#8b93a3}pre .h{color:#7fe0c2}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:8px;align-content:start}
+.card p,.card li{font-size:.92rem;color:var(--muted)}
+.card ul{margin:0;padding-left:18px;display:grid;gap:4px}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .74rem/1.3 var(--mono);color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.filter button{all:unset;cursor:pointer;font-size:.86rem;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);min-height:20px}
+.filter button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.filter button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}
+footer{padding:40px 0 60px;color:var(--muted);font-size:.86rem}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;font:600 .72rem/1.6 var(--mono);color:var(--muted)}}
+@media(prefers-reduced-motion:reduce){.cell{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb">Plainkeep · Page 33 · explainer · 5 Dec 2026 · superseded by Page 36</div>
+  <h1>How today's plainkeep is rebuilt on the format, the core and modules.</h1>
+  <p class="lede">Every feature you use now (the CLI, daily runs, search, bookmarks, file ingest and extraction) becomes a thin app on one engine. The vault stays plain Markdown. The core reads and writes it safely. Modules add behaviour. Providers do the heavy lifting (OCR, speech, models). Apps and the node are just places the engine runs. Pick a feature to see its path.</p>
+</header>
+
+<section id="canvas" style="padding-top:12px">
+  <div class="ex">
+    <div class="pick" id="pick" aria-label="Features"></div>
+    <div>
+      <div class="canvas" id="cv">
+        <div class="floor s"><div class="lab"><b>Apps</b><span>where people and agents act</span></div><div class="cells" data-floor="s"></div></div>
+        <div class="arrow">calls the engine API · CLI · MCP · plainkeep serve</div>
+        <div class="floor m"><div class="lab"><b>Modules</b><span>behaviour, behind grants</span></div><div class="cells" data-floor="m"></div></div>
+        <div class="arrow">read through the kernel · write only as plans</div>
+        <div class="floor k"><div class="lab"><b>Core kernel</b><span>plainkeep-core, Rust</span></div><div class="cells" data-floor="k"></div></div>
+        <div class="arrow">files and rows · egress-checked provider calls ↘</div>
+        <div class="floor p"><div class="lab"><b>Providers</b><span>per machine, never in the vault</span></div><div class="cells" data-floor="p"></div></div>
+        <div class="floor f"><div class="lab"><b>The vault</b><span>PKF 0.15 files</span></div><div class="cells" data-floor="f"></div></div>
+      </div>
+      <div class="flow" id="flow" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="where">
+  <div class="sh">
+    <h2>Where each part runs</h2>
+    <p>One engine, three places. The MacBook is where you edit and where carried proposals are applied. The iPhone captures and reads. The node never sleeps: it runs scheduled jobs, ingestion, history and backups, and is the one door agents use from outside.</p>
+  </div>
+  <div class="dev">
+    <div><h3>MacBook</h3><div class="role">editor · applying member</div><ul>
+      <li>Obsidian with the plugin as a bridge (the safe write route)</li>
+      <li>Desktop app (Tauri): the same engine, windows as views</li>
+      <li>CLI and the terminal UI; local MCP for coding agents</li>
+      <li>Applies proposals from the node and phone once you accept them</li>
+      <li>Heavy local models when the node has none (Vision OCR, whisper)</li>
+    </ul></div>
+    <div><h3>iPhone</h3><div class="role">capture · read · light edits</div><ul>
+      <li>Obsidian mobile: plugin reads; writes become log segments</li>
+      <li>Share sheet and Shortcuts: URL, text, photo, voice memo → capture</li>
+      <li>On-device OCR and speech in languages Apple supports</li>
+      <li>Web app or a remote MCP client to ask and search via the node</li>
+    </ul></div>
+    <div><h3>Node</h3><div class="role">always on · member of kind server</div><ul>
+      <li>Mac mini or VPS with a full copy; the CLI host plus the scheduler</li>
+      <li><code>plainkeep serve</code>: MCP over HTTP and SSH, scoped tokens</li>
+      <li>Jobs: daily runs, connectors, extraction, enrich, index, embeddings</li>
+      <li>Git history from verified captures; backups (restic) to a second place</li>
+      <li>Writes its own records; proposes every edit to your notes</li>
+    </ul></div>
+  </div>
+  <div class="links">
+    <div><b>Files move by a carrier</b><span>iCloud, Obsidian Sync or Syncthing carry the Markdown between all three. A Linux node cannot use iCloud.</span></div>
+    <div><b>Agents and capture reach the node</b><span>Over a private network (Tailscale or SSH), never a public port. Each client gets a named, revocable token: read, propose, or capture-only.</span></div>
+    <div><b>Proposals travel in the shared log</b><span>The node and phone propose; the Mac applies after you accept, and the outcome syncs back, so nothing applies twice.</span></div>
+  </div>
+</section>
+
+<section id="ingest">
+  <div class="sh">
+    <h2>One ingestion pipeline for everything you save</h2>
+    <p>A bookmark, an article, an X post, a photo, a video or a voice memo all take the same six steps. Only the extractor changes. The original is kept and sealed; anything a program extracted is marked as derived, so it can be redone with a better model without losing your edits.</p>
+  </div>
+  <div class="pipe">
+    <div><small>1 · Arrive</small><b>Sources</b><ul><li>Browser extension</li><li>iOS share sheet, Shortcut</li><li>X bookmarks, readers (connector)</li><li>CLI, Obsidian, drag-in</li><li>Email, calendar (later)</li></ul></div>
+    <div><small>2 · Capture</small><b>capture module</b><ul><li>A capture bundle: URL, HTML, selection, files</li><li>New source record only, never an edit</li><li>Deterministic id from the external id: no duplicates</li></ul></div>
+    <div><small>3 · Keep</small><b>Original</b><ul><li>Photo, PDF, recording kept as a file</li><li>Sealed by <code>file_sha256</code></li><li>Article snapshot or platform captions sealed as <code>## Content</code></li></ul></div>
+    <div><small>4 · Extract</small><b>Extractor provider</b><ul><li>Images: Apple Vision, tesseract for Hungarian</li><li>PDF: text layer, else OCR</li><li>Speech: whisper large-v3-turbo</li><li>Web: readability; video: captions or audio</li></ul></div>
+    <div><small>5 · Understand</small><b>ai-assist · search</b><ul><li>Describe, keywords, summary (derived)</li><li>Embeddings for semantic search</li><li>Distil into concept notes: proposals</li><li>Suggest a hub or project: proposal</li></ul></div>
+    <div><small>6 · File</small><b>Knowledge</b><ul><li>You triage proposals in the queue</li><li>Accepted: linked from a hub, cited by notes</li><li>Re-extraction later never overwrites your edits</li></ul></div>
+  </div>
+  <div class="rec">
+    <pre><span class="c"># Sources/2026-12-05 How agents use memory.md</span>
+---
+type: source
+kind: article            <span class="c">bookmark · post · image · video · podcast · pdf …</span>
+url: https://example.com/agents-memory
+creators: [Ana Kovács]
+status: queued
+external_ids: ["url:example.com/agents-memory"]
+sealed: [Content]
+sha256: 7b0e…            <span class="c">the seal over ## Content</span>
+up: "[[/Projects/plainkeep]]"
+---
+## Content
+…the readable article text as captured…
+
+## Summary
+```text pk-derived by="ai-assist 1.0" model=gemma4:e4b at=2026-12-05T09:14Z sha256=41aa…
+…derived, may be redone…
+```
+
+## Notes
+…yours, never touched…</pre>
+    <div class="card"><h3>Why this shape</h3><ul>
+      <li><b>Sealed</b> is what was captured: it proves the snapshot is unchanged.</li>
+      <li><b>Derived</b> carries who made it and with which model in the fence, so a better model can redo it.</li>
+      <li>If you edit derived text, a rerun writes beside it as <code>## Transcript (whisper)</code> and keeps yours.</li>
+      <li><code>external_ids</code> make two offline devices importing the same X post produce one record.</li>
+      <li>Large originals can stay outside the vault, as <code>~/files</code> does today. Where they live is a vault setting still to decide.</li>
+    </ul><p class="mono">Example record; values are illustrative.</p></div>
+  </div>
+</section>
+
+<section id="jobs">
+  <div class="sh">
+    <h2>Scheduled operations on the node</h2>
+    <p>Today launchd runs verbs on the Mac. In the new design the <b>schedule</b> module owns the timetable and the node runs it. Each job has a budget, can be cancelled, resumes after a crash, and records a receipt before any call with an effect. Times are illustrative.</p>
+  </div>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Job</th><th>When</th><th>Module</th><th>What it writes</th></tr></thead>
+    <tbody id="jobs"></tbody>
+  </table></div>
+</section>
+
+<section id="map">
+  <div class="sh">
+    <h2>What today's verbs become</h2>
+    <p>Each current <code>plainkeep</code> verb, and where its work lives in the new design. The command can keep its name; what changes is that it calls the engine instead of writing files itself.</p>
+  </div>
+  <div class="filter" id="mf" role="group" aria-label="Filter"></div>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Today</th><th>New home</th><th>How</th><th>Milestone</th></tr></thead>
+    <tbody id="mt"></tbody>
+  </table></div>
+</section>
+
+<section id="rules">
+  <div class="sh"><h2>Rules every feature follows</h2><p>These are what make it safe to add apps, jobs and pipelines without each one inventing its own file handling.</p></div>
+  <div class="rules">
+    <div class="card"><h3>Modules never touch files</h3><p>They read through the kernel and submit plans. The kernel writes, stamps <code>generated_by</code> and <code>derived_from</code>, and checks target, bytes and owner.</p></div>
+    <div class="card"><h3>Your notes change only with you</h3><p>The node and agents create their own records freely. Any edit to a note you wrote is a proposal, applied on the Mac after you accept it.</p></div>
+    <div class="card"><h3>Nothing leaves without a grant</h3><p>Every provider call and remote client passes the egress policy. Anything linked to the <code>health</code> area, for example, never reaches a hosted model.</p></div>
+    <div class="card"><h3>Apps are hosts, not forks</h3><p>CLI, desktop app, web app, Obsidian plugin and node all embed the same core, so search, links and write checks behave identically everywhere.</p></div>
+    <div class="card"><h3>Your own verbs become modules</h3><p>Today's <code>plugins/local</code> verbs (clone-client, invoice) become modules with a manifest and grants, first-party first, then WebAssembly for third-party (M7).</p></div>
+    <div class="card"><h3>Outbound is always a draft</h3><p>Connectors import; they never send. Invoices, emails and posts stay drafts until you send them.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>Source: <span class="mono">engine/core-r15.md</span> (§2 layers, §5 providers, §6 modules, extraction and connectors, §11 hosts and topologies, §14 build plan) and <span class="mono">spec/pkf-0.15.md</span> (§25 media, §28 replication, §32 backups and history), set against today's <span class="mono">plainkeep help</span>. The ingestion routes for the browser extension and iOS Shortcut, and the job times, are a proposal built from those sections, not yet decided in the spec.</p>
+</footer>
+</div>
+
+<script>
+{
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const C = {
+ s:[['cli','CLI + TUI','plainkeep verbs, terminal UI'],['obs','Obsidian plugin','bridge: safe writes'],['app','Desktop app','Tauri, many windows'],['web','Web app','SQLite wasm in the browser'],['ios','iPhone','share sheet, Shortcuts'],['ext','Browser extension','clip page, selection'],['mcp','Agents','MCP local or via node'],['node','Node','serve + scheduler']],
+ m:[['types','types','contracts, templates'],['know','knowledge','hubs, citations, freshness'],['capture','capture','bundle → source record'],['media','media','seals, derived text'],['conn','connectors','X, readers, mail, calendar'],['ai','ai-assist','describe, distil, triage'],['fts','full-text-search','ranked, facets'],['sem','semantic-search','vectors, images'],['journal','journal','one line per run'],['action','action','tasks, recurrence, due'],['sched','schedule','jobs, agent queue'],['sync','sync','replication, proposals'],['interop','interop','import, export, mirrors'],['own','your modules','work, invoice, repos']],
+ k:[['stores','record stores','files, optional rows'],['plans','plans + custody','journaled, crash-safe'],['owner','write owner','target · bytes · owner'],['index','index + graph','navigate, target'],['egress','grants + egress','what may leave'],['jobs','module host + jobs','budgets, receipts'],['attn','attention queue','proposals, holds']],
+ p:[['extract','extractors','Vision, tesseract, whisper, PDF, readability'],['llm','language model','Ollama local, or hosted'],['embed','embedding','fastembed, Ollama'],['remote','remote','X API, git remote, S3, IMAP'],['format','format','Craft, Notion, JSONL']],
+ f:[['notes','notes + properties','Markdown, YAML, wikilinks'],['ftypes','types + templates','plainkeep/types/'],['assets','captured originals','sealed by file_sha256'],['shared','plainkeep/','settings, logs, proposals'],['device','.plainkeep/','index, custody, receipts']]
+};
+for (const [fl,cells] of Object.entries(C)) document.querySelector(`[data-floor="${fl}"]`).innerHTML = cells.map(([id,b,s])=>`<div class="cell" data-id="${id}"><i></i><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+const F = [
+ {g:'Ingest',t:'Clip an article',sub:'browser extension',ms:'M6 · M5 node',run:'browser → node (or Mac)',path:['ext','node','capture','plans','extract','media','ai','llm','sem','embed','attn','assets','notes'],
+  st:['<b>Extension</b> sends a capture bundle (URL, HTML, selection) to <code>plainkeep serve</code> on the node with a capture-only token; with no node, to the desktop app through native messaging.','<b>capture</b> makes one new source record (<code>kind: article</code>) through a plan; its id comes from the URL, so a second clip is the same record.','<b>Extractor</b> (readability) produces clean text, sealed as <code>## Content</code>.','<b>ai-assist</b> writes a derived summary and keywords; <b>semantic-search</b> embeds it.','A proposal to link it from a hub waits in the <b>attention queue</b>; you accept it on any device.'],
+  note:'Today: <code>plainkeep bookmark &lt;url&gt;</code> plus <code>enrich</code>.'},
+ {g:'Ingest',t:'Save an X bookmark',sub:'connector, on a schedule',ms:'M6',run:'node',path:['node','sched','conn','remote','capture','plans','extract','ai','sem','embed','notes','assets','egress'],
+  st:['<b>schedule</b> runs the X connector on the node every hour.','<b>connector</b> pulls new bookmarks from the X API (remote provider), keeping its cursor as durable state.','Each post becomes a source record (<code>kind: post</code>) with <code>external_ids: ["x:…"]</code>, so reruns and two devices never duplicate.','Images and videos in the post go through <b>extractors</b> (OCR, captions or speech); text is derived with provenance.','<b>ai-assist</b> describes it; <b>semantic-search</b> indexes text and images; nothing is ever posted back.'],
+  note:'Replaces the separate x-bookmarks archive; it becomes records in the vault, searchable with everything else.'},
+ {g:'Ingest',t:'Share a photo or screenshot',sub:'iPhone share sheet',ms:'M6',run:'iPhone → carrier → Mac or node',path:['ios','capture','extract','assets','media','notes','sync','node','ai','sem'],
+  st:['<b>Share sheet or Shortcut</b> creates a capture bundle with the image.','On the phone, Apple Vision OCR runs for English; the original is kept and sealed by <code>file_sha256</code>.','The record arrives on the Mac and node by the <b>carrier</b> (or is posted to the node directly).','The node finishes what the phone cannot: tesseract for Hungarian, a description, embeddings.','The derived <code>## Text</code> carries <code>by=</code>, <code>model=</code> and its own hash.'],
+  note:'Today: <code>files ingest</code> then <code>files extract --describe</code> on the Mac.'},
+ {g:'Ingest',t:'Save a video or YouTube link',sub:'captions or transcript',ms:'M6',run:'node',path:['ext','ios','node','capture','extract','media','ai','llm','know','attn','notes'],
+  st:['The URL arrives from the extension, the phone or the CLI.','<b>capture</b> makes a source record (<code>kind: video</code>).','If the platform has captions, they are captured and sealed; otherwise the audio is transcribed with whisper as derived <code>## Transcript</code>, lines anchored <code>^t0072</code>.','<b>ai-assist</b> distils concept notes as proposals; <b>knowledge</b> suggests where they belong.','You accept the drafts you want; the rest are dropped.'],
+  note:'Today: <code>files extract</code> (yt-dlp) and <code>files distill</code>.'},
+ {g:'Ingest',t:'Record a voice memo',sub:'Shortcut or Obsidian',ms:'M6',run:'iPhone → node',path:['ios','capture','assets','extract','media','ai','notes','node'],
+  st:['A Shortcut sends the recording as a capture.','The recording is kept and sealed.','Speech to text: Apple on-device for fast English, whisper large-v3-turbo on the node or Mac for Hungarian.','Once you accept the transcript, it can be sealed; until then it is derived and may be redone.'],
+  note:'Today: <code>files extract</code> on audio, with <code>--diarize</code>.'},
+ {g:'Ingest',t:'File a client document',sub:'PDF, contract, brief',ms:'M6',run:'Mac',path:['cli','app','capture','extract','assets','media','know','plans','notes'],
+  st:['Drag into the desktop app or run the CLI with the client.','The original is kept unchanged (append-only, as <code>~/files/**/in/</code> today) and sealed.','PDF text layer when a page has 40 or more characters, else OCR per page.','A source record links it from the client hub through a checked plan.'],
+  note:'Today: <code>plainkeep files ingest --client</code>.'},
+ {g:'Daily',t:'Quick capture a thought',sub:'any device',ms:'M2',run:'anywhere',path:['cli','obs','ios','mcp','capture','plans','owner','notes','ai','attn'],
+  st:['Type it in the CLI, Obsidian, a Shortcut or an agent.','It becomes a note in your inbox folder: an ordinary Markdown file.','<b>ai-assist</b> proposes where it goes: a task, a wiki note, or a link to a hub.','You triage the proposals; nothing moves on its own.'],
+  note:'Today: <code>capture</code> then <code>triage</code>.'},
+ {g:'Daily',t:'Start and close the day',sub:'scheduled',ms:'M2 · M5 node',run:'node, with proposals to the Mac',path:['node','sched','journal','action','know','owner','sync','attn','notes'],
+  st:['<b>schedule</b> fires the morning and evening jobs on the node, timezone-aware.','<b>action</b> computes what is due, overdue and recurring.','<b>journal</b> writes one line per run to the node\'s own log note; today\'s entry is changed only as a proposal, because you may be typing in it.','The Mac applies the proposal after you accept it, or you read the node\'s log note.'],
+  note:'Today: <code>start</code> / <code>close</code> / <code>week</code> via launchd.'},
+ {g:'Daily',t:'Tasks and projects',sub:'add, move, done',ms:'M2',run:'anywhere',path:['cli','obs','app','types','action','plans','owner','notes','ftypes'],
+  st:['A task is a note of <code>type: task</code> made from its template; Obsidian can make it natively.','Status changes are checked against the type\'s statuses; recurrence creates exactly one successor.','The Tasks plugin keeps owning checkbox tasks inside notes.'],
+  note:'Today: <code>plainkeep task</code> with status folders. In PKF, status is a property and folders never decide anything.'},
+ {g:'Find',t:'Search and ask',sub:'CLI, app, phone',ms:'M1 · M2',run:'local, or the node for the phone',path:['cli','app','web','mcp','fts','sem','embed','index','egress','notes'],
+  st:['The query goes to <b>full-text-search</b>, blended with <b>semantic-search</b> when it is on.','Results come from the kernel index: notes, parts of canvases and PDFs, transcripts.','For an agent, <code>context(query)</code> also returns a token recording what it was shown, so it cannot claim it checked for duplicates when it did not.','From the phone, the same search runs on the node through a read token.'],
+  note:'Today: <code>plainkeep search</code> (FTS5, graph, LanceDB, rerank).'},
+ {g:'Agents',t:'An agent edits a note',sub:'MCP, from anywhere',ms:'M2 · M3 · M5',run:'agent → node → Mac',path:['mcp','node','index','plans','sync','owner','obs','attn','notes'],
+  st:['The agent resolves the target with <code>target()</code>; an ambiguous <code>[[Name]]</code> is refused.','It submits a plan computed from the exact bytes it read.','On the node, this is a proposal; it travels in the shared log to the Mac.','You accept it; the Mac rechecks target, bytes and owner and applies through the Obsidian bridge, keeping your unsaved typing.','The outcome syncs back; a second copy of the proposal never applies twice.'],
+  note:'Today: agents run verbs directly on the Mac.'},
+ {g:'System',t:'History and backup',sub:'node, nightly',ms:'M5',run:'node',path:['node','sched','plans','egress','remote','shared','device','notes'],
+  st:['The node captures a pinned, byte-verified snapshot of the vault.','Git history is committed from that snapshot, outside the synced folder.','Before a push, every version is checked against what may leave the machine.','Backups capture the vault plus the log and device state; the Mac backs up its own receipts too.','Restores are rehearsed; a restored node stays read-only until the Mac re-admits it.'],
+  note:'Today: <code>plainkeep backup</code> (restic + git bundle).'},
+ {g:'System',t:'Read on the web',sub:'web app or share link',ms:'later',run:'browser, or node',path:['web','node','index','fts','interop','egress','notes'],
+  st:['The web app embeds the same core as WebAssembly, with SQLite in the browser\'s storage.','In Chromium it can open the vault folder directly; Safari treats browser storage as best-effort, so it is never the only copy.','A share link is an export through <b>interop</b>, filtered by the egress policy, served by the node.'],
+  note:'Today: <code>plainkeep share</code> publishes one capability URL.'},
+ {g:'System',t:'Your own commands',sub:'work, invoice, repos',ms:'M7',run:'Mac',path:['cli','own','jobs','egress','plans','notes'],
+  st:['Today\'s vault-local verbs become modules with a manifest: what they read, what they may write, which providers they call.','First-party modules first; third-party ones run in a WebAssembly sandbox with budgets.','A module over budget or outside its grant is stopped while any commit still completes.'],
+  note:'Today: <code>plugins/local</code>, <code>new</code>, <code>repo</code>, <code>invoice</code>, <code>archive</code>.'},
+ {g:'System',t:'Import from Craft or Notion',sub:'conversion with a receipt',ms:'M2+',run:'Mac',path:['cli','app','interop','format','plans','notes','ftypes'],
+  st:['Cloud editors keep documents in their own database, so they are converted, not edited live.','<b>interop</b> reads the export through a format provider and creates records through plans, with a receipt of what mapped and what did not.'],
+  note:'Agents can do the same conversion; the receipt is what makes it checkable.'}
+];
+const pick = document.getElementById('pick'), cv = document.getElementById('cv'), flow = document.getElementById('flow');
+const groups = [...new Set(F.map(f=>f.g))];
+pick.innerHTML = groups.map(g=>`<div><h3>${esc(g)}</h3><div class="g">${F.map((f,i)=>f.g===g?`<button type="button" data-i="${i}" aria-pressed="false">${esc(f.t)}<small>${esc(f.sub)}</small></button>`:'').join('')}</div></div>`).join('');
+const show = i => {
+  const f = F[i];
+  pick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(+b.dataset.i===i)));
+  cv.classList.add('on');
+  cv.querySelectorAll('.cell').forEach(c=>{const k=f.path.indexOf(c.dataset.id); c.classList.toggle('hit',k>=0); c.querySelector('i').textContent = k>=0 ? k+1 : '';});
+  flow.innerHTML = `<h3>${esc(f.t)}</h3><div class="meta"><span class="tag">runs: ${esc(f.run)}</span><span class="tag ms">${esc(f.ms)}</span></div><ol>${f.st.map(s=>`<li>${s}</li>`).join('')}</ol><p class="note">${f.note}</p>`;
+};
+pick.addEventListener('click', e=>{const b=e.target.closest('button'); if(b) show(+b.dataset.i);});
+show(0);
+
+const J = [['Morning start','07:00 daily','schedule · action · journal','Node log line; due list; proposal to today\'s entry'],['Connectors','hourly','connectors','New source records (X bookmarks, readers)'],['Extraction queue','continuous, budgeted','media · extractors','Derived text and transcripts'],['Enrich and embed','after extraction','ai-assist · semantic-search','Derived summaries, keywords, vectors'],['Index refresh','on change, plus nightly check','kernel index','Device state only'],['Knowledge freshness','nightly','knowledge','Stale and orphan proposals'],['Evening close','21:00 daily','schedule · journal','Node log line; proposal to today\'s entry'],['History capture','nightly','sync · history','Git commit from a verified snapshot'],['Backup','nightly, verified','backups','Restic snapshot of vault, log, device state'],['Weekly review','Sunday 18:00','schedule · action · knowledge','Shipped and stalled summary as a proposal']];
+document.getElementById('jobs').innerHTML = J.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${['Job','When','Module','What it writes'][i]}">${esc(c)}</td>`).join('')}</tr>`).join('');
+
+const M = [
+ ['capture','capture module','Any app sends a capture; the module makes a note or source record','M2','Flow'],
+ ['triage','ai-assist + attention queue','Proposals you accept or reject on any device','M2','Flow'],
+ ['start · close · week','schedule + journal + action','Jobs on the node; edits to your entries are proposals','M2 / M5','Flow'],
+ ['task','types (task) + action','Status is a property, recurrence makes one successor','M2','Flow'],
+ ['search · open','full-text + semantic search; navigate/target','Same index in every app and on the node','M1 / M2','Knowledge'],
+ ['wiki new · backlinks','types + kernel graph','Create from the type\'s template; backlinks from the index','M2','Knowledge'],
+ ['wiki stale · orphans · consolidate','knowledge (freshness)','Nightly job writes proposals, never edits','M2','Knowledge'],
+ ['wiki canvas','media part readers','Canvas and drawings readable by search and links','M6','Knowledge'],
+ ['organize','knowledge operations','Extend, confirm, supersede, link: as proposals','M2','Knowledge'],
+ ['bookmark','capture (kind: bookmark/article)','Extension, phone or CLI; readability extractor','M6','Ingest'],
+ ['files ingest','capture + media','Original kept and sealed; source record linked to the hub','M6','Ingest'],
+ ['files extract','media + extractor providers','Derived text with provenance; re-extraction keeps your edits','M6','Ingest'],
+ ['files distill','ai-assist (distil)','Concept notes as proposals','M6','Ingest'],
+ ['enrich','ai-assist (describe) + semantic','Derived summary and keywords; embeddings','M6','Ingest'],
+ ['models','providers, per machine','Configured outside the vault; egress-checked','M2+','System'],
+ ['index','kernel index','Incremental, rebuildable, never authoritative','M1','System'],
+ ['backup','node history + backups','Verified capture, egress-checked push, rehearsed restore','M5','System'],
+ ['job','schedule module + scheduler host','Budgets, receipts, timezone and missed-run rules','M2 / M5','System'],
+ ['share','interop export + node','A filtered export served by the node','later','System'],
+ ['vault · setup · doctor','CLI host + activation','Opening writes nothing; activation previews first','M1','System'],
+ ['status · orient · ui · complete','CLI host + attention queue','Read-only views over the engine','M1','System'],
+ ['plugin','module ABI with grants','First-party, then WebAssembly third-party','M7','System'],
+ ['new · repo · archive · sweep','your modules (work pack)','Outside PKF; they touch ~/work and ~/files, not note format','M7','Work'],
+ ['invoice','your module (business)','Always a draft; never sends','M7','Work'],
+ ['clone-client (plugin)','your module','Same as today, behind a manifest','M7','Work'],
+ ['x-bookmarks archive','connectors','Becomes vault records with deterministic ids','M6','Ingest']
+];
+const mf = document.getElementById('mf'), mt = document.getElementById('mt');
+const cats = ['All',...new Set(M.map(r=>r[4]))];
+mf.innerHTML = cats.map((c,i)=>`<button type="button" data-c="${esc(c)}" aria-pressed="${i===0}">${esc(c)}</button>`).join('');
+const fill = c => { mt.innerHTML = M.filter(r=>c==='All'||r[4]===c).map(r=>`<tr><td data-l="Today"><code>${esc(r[0])}</code></td><td data-l="New home">${esc(r[1])}</td><td data-l="How">${esc(r[2])}</td><td data-l="Milestone">${esc(r[3])}</td></tr>`).join(''); };
+mf.addEventListener('click', e=>{const b=e.target.closest('button'); if(!b) return; mf.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', String(x===b))); fill(b.dataset.c);});
+fill('All');
+}
+</script>
+</body>
+</html>

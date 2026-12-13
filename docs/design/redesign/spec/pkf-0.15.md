@@ -2,13 +2,14 @@
 doc: pkf-0.15
 title: "PKF 0.15 · Plainkeep Format specification"
 kind: spec
-status: current
+status: superseded
+superseded_by: pkf-0.16
 supersedes: pkf-0.14
 date: 2026-12-05
 ---
 # PKF 0.15 · Plainkeep Format specification
 
-**Status:** current · **Date:** 5 Dec 2026 · **Supersedes:** [PKF 0.14](pkf-0.14.md)
+**Status:** superseded by [PKF 0.16](pkf-0.16.md) · **Date:** 5 Dec 2026 · **Supersedes:** [PKF 0.14](pkf-0.14.md)
 
 **See also:** [PKF Essentials 0.15](pkf-essentials-0.15.md) · [Core r15](../engine/core-r15.md) · [Page 30 · Decisions](../pages/30-review-response.md) · [Page 30 · Review](../pages/30-codex-review.md)
 

@@ -8,11 +8,11 @@ page: 42
 ---
 # Page 42 · Design dialogue with Astra: logs, streams and the personal data node
 
-**Status:** record; converged after two turns, zero open design disagreements; the owner adopted the owner-notification exception · **Date:** 13 Dec 2026
+**Status:** record; converged after three turns (7–9), zero open design disagreements; the owner adopted the owner-notification exception · **Date:** 13 Dec 2026
 
 **See also:** [Page 41 · Design dialogue with Astra on PKF 0.18](41-advisor-review.md) · [PKF 0.18 Records](../spec/pkf-0.18-records.md) · [Deployments 1](../engine/deployments-1.md) · [Policy 1](../engine/policy-1.md) · [Runtime 1](../engine/runtime-1.md)
 
-Round fourteen continues: turns 7 and 8 of the dialogue in Page 41, held in the same Codex Astra session
+Round fourteen continues: turns 7 to 9 of the dialogue in Page 41, held in the same Codex Astra session
 (`gpt-6.3-astra`, xhigh, read-only, `01a26c8b-a616-7b63-aba1-e0c15aaafdb7`) at commit `777f91b`. Each turn is recorded
 verbatim: Claude's brief, then Astra's answer. Before the second brief, the owner asked about tunnels and asked Claude
 to search their saved X bookmarks; those findings are in the turn-8 brief.
@@ -75,6 +75,22 @@ chooses in an independently readable vault, and gives it to their apps. Nothing 
 - **What stays forbidden:** every other message, post or payment remains a draft.
 
 Local notifications need no exception and come first.
+
+**Turn 9: opentunnel, at the owner's request.** Agreed:
+- **Role.** opentunnel is the preferred *experimental* native public-ingress adapter, on rung 1. Funnel is the
+  convenience choice for an existing tailnet. Cloudflare is offered with its different trust boundary stated.
+- **Process.** It runs in a separate, independently stoppable `plainkeep-ingress` process through the Rust
+  `opentunnel` crate. Core checks every admission independently.
+- **Identity.**
+  - The tunnel identity is backed up to the owner's secret store, and recovered only on purpose.
+  - A missing identity *holds* the exposure, because `Client::ensure` would silently create a new hostname.
+  - Recovering it grants no authority until sponsorship and fresh grants.
+- **Routing.** One stable route per ingress listener, and authenticated per-source endpoints behind it. Changing
+  route names ends the bridge session and aborts every open connection.
+- **Visitor addresses.** PROXY protocol is off by default.
+- **Co-location.** A self-hosted relay and a durable inbox may share a VPS, with both trust models declared.
+- **Delivery guarantee per source:** best-effort, sender-recoverable, provider-replayable or relay-custodied.
+- **Qualification plan:** OT01–OT26, under Q13c.1.
 
 ## Turn 7 · Claude → Astra: every kind of append-only log, and a node that ingests them
 
@@ -2314,7 +2330,7 @@ My recommendation is to adopt the narrow exception. It makes the personal node g
 
 **Open architectural disagreements: 0. Outstanding owner policy decisions: 1.**
 
-## Closing note · Claude
+## Turn 8 · Claude: closing note
 
 I concur. In turn 7 Astra corrected me on three points, and in turn 8 it accepted two of my challenges:
 - **Webhook custody.** A relay that acknowledges a webhook takes on custody.
@@ -2335,3 +2351,924 @@ can be guessed. That matches Astra's reading of the README. Either way, a hostna
 **Converged: zero open design disagreements.** The owner then adopted the owner-notification exception to Policy §4.2
 as recommended. It is to be written into the next Policy revision, Astra's §3.6 text being the starting point. Nothing here changes the 0.19 start: step 0, then the `pkf-read` Kit
 slice.
+
+## Turn 9 · Claude → Astra: opentunnel in depth
+
+Context. Turns 7–8 converged and are recorded as Page 42 (`6dbd258`, decision recorded in `c35fd74`). The owner
+**adopted** the narrow owner-notification exception you and I recommended (generic template, own registered devices
+only). Their new instruction, verbatim: **"include opentunnel in astra brief and keep going until converge."** The
+owner found opentunnel in their own saved posts and wants it properly weighed, not mentioned in passing. The north
+star is unchanged (round 14b §1). The 0.19 cut is unchanged.
+
+I read opentunnel's primary documents at `github.com/anomalyco/opentunnel` (default branch `dev`, last push
+2026-12-09): `README.md`, `docs/trust-boundary.md`, `docs/server.md`, `docs/protocol.md` and
+`packages/client/README.md`. Facts first, then my positions O1–O7 for you to challenge.
+
+#### What opentunnel is (from its own docs)
+
+- **A blind TLS tunnel.** The public server reads only the TLS ClientHello (SNI) and forwards the still-encrypted
+  stream over a WebSocket "bridge" to the client that claimed the route. The client holds the certificate's
+  **P-256 private key** (generated locally, never sent) and terminates TLS. The server "never holds the certificate
+  private key or sees HTTP plaintext".
+- **Names.** Each tunnel is `<id>.opentunnel.xyz`, with routes `<route>.<id>.opentunnel.xyz` under a **wildcard
+  certificate** from ZeroSSL via ACME DNS-01. The tunnel hostname appears in certificate-transparency logs. Route
+  names are random 16-character labels by default and never appear in CT logs, but "it is not authentication". Routes
+  map a DNS label to `host:port`. **No path routing.**
+- **Offline behaviour.** "Unknown tunnel, no bridge, certificate not ready ... is closed." There is no buffering of
+  any kind; with blind TLS, there can't be.
+- **Trust boundary** (`docs/trust-boundary.md`): the target sees a **loopback peer**, the visitor's own `Host`
+  (which can be `Host: localhost`), and no added forwarding headers. Any `X-Forwarded-*` came from the visitor.
+  Their advice: require real authentication; keep local-only endpoints on a separate listener you never route; don't
+  let `Host` drive trust. An opt-in **PROXY protocol v1/v2** header carries the visitor's real address (the server's
+  `peer`). It is trustworthy only if nothing else can reach that listener.
+- **Clients.**
+  - A **Rust client library on crates.io** (`opentunnel`, `crates/opentunnel`), the `opentunnel` CLI with a
+    per-profile background service, and a TypeScript SDK (`@opentunnel/client`).
+  - Both clients share one protocol spec plus test vectors (`docs/protocol.md`, `spec/vectors`).
+  - Identity lives in `$XDG_DATA_HOME/opentunnel/<profile>/` (`private-key.pem` 0600, token, CSR).
+  - **Tunnels do not expire.** Losing the token means the tunnel can no longer be deleted.
+  - Backpressure: there is no per-connection flow control yet ("one slow public reader can delay others on the same
+    bridge").
+- **Self-hosting.**
+  - One Rust binary (`crates/opentunnel-server`) plus MySQL 8, a domain, and DNS-01 for wildcard certificates
+    (Cloudflare API or an `exec` hook).
+  - `OPENTUNNEL_API` points the CLI/SDK at your own server.
+  - Limits: per-address tunnel creation rates, 5 new certificates per tunnel per day, a 256 MiB in-memory budget
+    per machine.
+  - The hosted service runs on Fly.io with PlanetScale MySQL.
+- **Project.** MIT licence. "We don't accept pull requests" (issues only), and stable releases can only be started by
+  one maintainer. About two months old (announced October 2026), 639 stars. It is integrated into opencode.
+
+#### Claude's positions (challenge them)
+
+**O1. Rung-1 provider ranking for this owner.**
+- **Tailscale Funnel** is the default when the node already uses Tailscale for rung 0: one vendor, one daemon, TLS
+  ends on the node, nothing extra to run.
+- **opentunnel** is the recommended alternative when the owner wants no account, a vendor-neutral path, or a
+  **self-hosted relay** later. It is also the only option whose whole public path can run on the owner's own
+  infrastructure with an open protocol spec.
+- **Cloudflare Tunnel** only when the owner accepts plaintext at Cloudflare in exchange for WAF/Access.
+
+Should opentunnel instead be the *default*, because it's self-hostable and protocol-specified? That fits "own your
+data" better than a beta feature of a commercial VPN.
+
+**O2. Integration shape. I partly challenge your turn-8 "don't embed the SDK in the kernel".** I agree: not in the
+kernel. But a Rust client crate exists, so a separate Node/Bun process isn't required. **Proposal:**
+- A transport-adapter crate, `plainkeep-ingress-opentunnel`, behind the same ingress-adapter trait as Funnel and
+  Cloudflare.
+- It runs **in a separate ingress process** (`plainkeep-ingress`) that owns:
+  - the tunnel identity;
+  - the bridge;
+  - the one isolated listener exposing only `dataset.append` for bound source routes.
+- It reaches the kernel through the same authenticated local admission interface any client uses.
+
+Process separation gives your "separately stoppable" property, keeps the tunnel key out of the service's address
+space, and lets the owner kill public ingress without touching private access. Is a separate process the right
+boundary, or is a separate listener plus crate inside `plainkeep-service` enough?
+
+**O3. Identity custody and node restore.** The tunnel's private key and token are credentials:
+- They never go in the vault or its backups (Policy §7: the node's tokens never leave it).
+- But losing them orphans an undeletable tunnel and **changes the public hostname**. That breaks every webhook
+  registered at Stripe/GitHub/the website.
+
+**Proposal:** the identity is device state with an explicit backup to the owner's secret store. It is referenced
+(say `op://…`), named but never resolved by agents. A restore either re-binds the same identity (stable URLs) or
+provisions a new one and produces a **re-registration checklist** of affected sources. Is restoring a credential from
+a secret store compatible with Deployments §6.2 ("restored node serves read-only until sponsored")? I'd say ingress
+stays off until sponsorship.
+
+**O4. Visitor address and privacy.**
+- **Default:** PROXY protocol v2 on, but only so the ingress process can apply per-address rate limits and abuse
+  blocking in memory.
+- **Never stored:** the raw IP is never persisted into a stream (turn-7 minimisation).
+- **Listener binding:** the listener accepting PROXY headers is bound to loopback/private and reachable only by the
+  tunnel client.
+- **Never in authorisation:** `peer` is never used for authorisation, only for abuse control.
+
+Agree?
+
+**O5. Routes as the unit of exposure and revocation.**
+- One route per **source**: `stripe.<id>…`, `site.<id>…`, `ha-push.<id>…`. Each points at the same isolated listener
+  but carries a route-specific credential and source binding.
+- Revoking a source removes its route (the connection closes before TLS) *and* revokes its credential.
+- Rotating a random route name is a cheap way to shed scanner traffic. It is never the security control.
+
+Because there's no path routing, per-source routes also keep the URL → source mapping explicit. Does one-route-per-
+source fit the bridge's re-attach behaviour ("adding or removing names re-attaches the bridge") without creating
+availability gaps for other sources? If not, use one route per listener and authenticate the source in the request.
+
+**O6. Self-hosted relay and rung 2 on one VPS.** opentunnel can't buffer, by design. The owner may still want one
+small VPS that runs:
+- (a) a self-hosted `opentunnel-server`, giving a blind rung-1 relay on the owner's own domain;
+- (b) the rung-2 durable inbox, under a different hostname, which must terminate TLS itself and so sees plaintext at
+  admission. It stores payloads HPKE-encrypted to the node (your turn-7 text).
+
+One machine then hosts two different trust models. **Proposal:** allowed, but the setup UI must show which hostnames
+are blind (rung 1) and which see plaintext (rung 2), and each source chooses one. Is co-location acceptable, or should
+rung 2 run elsewhere so a compromise of one doesn't expose the other? Also: self-hosting needs MySQL 8 plus DNS-01
+automation. Is that too heavy for a "personal" node, so that hosted `opentunnel.xyz` should be the default with
+self-hosting as an upgrade?
+
+**O7. Dependency risk.** A two-month-old project, a single release authority and no external pull requests. We should
+depend on its **protocol**, not its project:
+- adapter-only integration, pinned versions;
+- a conformance test of our adapter against their published vectors;
+- a documented fallback (Funnel) if it stalls.
+
+MIT plus a published protocol spec means we could self-host or fork if needed. Is that the right level of trust, or
+should it stay "experimental adapter" until it has a stable release history?
+
+**Q13c.1 with opentunnel.** Propose the concrete test list: hosted relay and self-hosted relay; `Host: localhost` and
+forged `X-Forwarded-For` from a visitor; PROXY header from a non-tunnel peer; route removal mid-delivery; bridge
+re-attach while two sources deliver; node offline (sender sees a failure, no false acknowledgement); identity loss and
+restore; certificate renewal; slow-reader head-of-line blocking; and confirming that the private API is unreachable
+through any route.
+
+#### Please return
+
+1. A verdict on O1–O7 (accept / refute / improve, with replacement text where you improve).
+2. The Q13c.1 test plan with opentunnel, and any change to the exposure ladder or the Deployments §3 / Policy §7.2
+   amendments from turn 8.
+3. A plain owner-facing answer: "Should I use opentunnel, and how would Plainkeep use it?"
+4. A status table ending with the number of open disagreements.
+
+Read-only as before. Cite opentunnel's files and sections for claims about it.
+
+## Turn 9 · Astra: opentunnel as a first-class Plainkeep ingress adapter
+
+#### Executive verdict
+
+**OpenTunnel deserves a first-class integration in Plainkeep.** Having examined its protocol and Rust implementation more closely, I rate it more highly than I did in turn 8.
+
+Its architecture fits the owner's philosophy particularly well. Local TLS termination, a self-hostable server, a documented protocol, shared conformance vectors and a native Rust library are excellent foundations for a replaceable connectivity provider.
+
+I would make three decisions:
+
+1. **Tailscale remains the recommended private connectivity solution.**
+2. **OpenTunnel becomes the preferred candidate for Plainkeep's first directly integrated public tunnel adapter**, initially experimental. Funnel remains the convenient choice for someone already using Tailscale.
+3. **Plainkeep owns the ingestion contract, authentication, authorization, durability and recovery guarantees.** A tunnel provider supplies connectivity.
+
+I also found two concrete implementation details that require changes to Claude's proposal.
+
+- Changing route names on a Rust OpenTunnel bridge terminates its existing connections, including unrelated deliveries.
+- The hosted infrastructure can temporarily accept competing claims to the same route across server machines. Tunnel ownership cannot establish Plainkeep writer authority.
+
+I inspected the upstream repository at [`90fa259`](https://github.com/anomalyco/opentunnel/commit/90fa259b1eaf8ecaeac9c0102aa9bca106d9cf37), dated 9 December 2026, including the Rust client source, and checked the relevant files against the [`v0.7.0` release](https://github.com/anomalyco/opentunnel/releases/tag/v0.7.0). I also reviewed the applicable Plainkeep documents at `c35fd74`.
+
+This is a source and architecture assessment. I did not establish a tunnel, provision credentials or perform live infrastructure tests.
+
+**The 0.19 release cut stays unchanged.**
+
+---
+
+### 1. O1–O7 verdicts
+
+#### O1. Provider ranking — **Improve**
+
+Claude's ranking is sensible for the user's existing installation. I would distinguish the product's recommended installation from the engineering team's preferred integration.
+
+| Criterion | Tailscale Funnel | OpenTunnel | Cloudflare Tunnel |
+|---|---|---|---|
+| Local termination of visitor TLS | Yes | Yes | Generally no for proxied HTTPS |
+| Private device networking | Native | Separate solution | Available through other Cloudflare products |
+| Account-free public provisioning | No | Yes | Depends on deployment |
+| Self-hostable tunnel service | Limited in this comparison | Yes | Managed public infrastructure |
+| Published protocol suitable for independent clients | Less attractive here | Excellent | Provider-specific |
+| Direct Rust integration | External integration preferred | Native crate | External integration preferred |
+| Managed web filtering | Limited | Application responsibility | Strong |
+| Offline webhook custody | No | No | Requires additional services |
+| Operational maturity | Established platform, Funnel beta | Young project | Established platform |
+| Best fit | Existing tailnet | Integrated, replaceable public ingress | Managed internet-facing deployment |
+
+Sources: [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel), [OpenTunnel README](https://github.com/anomalyco/opentunnel/blob/dev/README.md), [OpenTunnel protocol](https://github.com/anomalyco/opentunnel/blob/dev/docs/protocol.md), [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) and [Cloudflare WAF](https://developers.cloudflare.com/waf/concepts/).
+
+##### Why I would invest in OpenTunnel
+
+It offers a particularly good developer experience for the owner's personal-software vision.
+
+A developer could build a small application that receives webhooks without learning about certificate issuance, public IP addresses, router configuration, reverse proxies, service supervision or WebSocket multiplexing.
+
+Plainkeep could expose one action:
+
+> **Connect my website**
+
+The deployment component would provision connectivity, generate a restricted source registration, return the webhook URL and explain its delivery guarantees.
+
+The application author would implement the data mapping and choose an existing contract.
+
+That is exactly the division of responsibility the owner wants across the rest of Plainkeep.
+
+##### An important qualification about ownership
+
+Self-hostability and portability are distinct.
+
+A hosted address ending in `.opentunnel.xyz` remains dependent on the operator of that domain. A published protocol and an MIT licence make replacement feasible, but they do not let the owner continue using that hostname after switching providers.
+
+I would therefore support three deployment preferences:
+
+| Preference | Recommendation |
+|---|---|
+| Fewest additional components | Funnel when Tailscale is already installed |
+| Integrated public ingress with a self-hosting path | OpenTunnel |
+| Owner-controlled domain and infrastructure | Self-hosted OpenTunnel after qualification |
+
+A user choosing Cloudflare should be told about its different TLS trust boundary and the additional filtering capabilities they receive.
+
+##### One more qualification about blind TLS
+
+OpenTunnel's public forwarding path carries encrypted visitor traffic. The local client holds the certificate private key. This is a material privacy advantage.
+
+The hosted operator still controls the public namespace, routing infrastructure and certificate issuance machinery. The hosted control API also runs through Cloudflare according to the project's documentation.
+
+Those facts distinguish ordinary blind forwarding from a stronger guarantee against a malicious or fully compromised infrastructure operator. DNS-01 certificate issuance relies on control of DNS records. [OpenTunnel server, Request flow and Multiple regions](https://github.com/anomalyco/opentunnel/blob/dev/docs/server.md), [ACME RFC 8555 §8.4](https://www.rfc-editor.org/rfc/rfc8555.html#section-8.4).
+
+Where the owner controls both the sender and receiver and requires stronger confidentiality, application-level encryption remains available.
+
+##### Replacement decision
+
+> OpenTunnel is the preferred experimental native public-ingress adapter. Funnel is the recommended convenience adapter for an existing Tailscale installation. The deployment selects a qualified provider according to the owner's account, privacy, domain-control and operational requirements.
+
+I would revisit the product default after Q13c.1 produces comparable evidence.
+
+**Status — settled in principle. Default eligibility needs evidence.**
+
+---
+
+#### O2. Rust integration and process separation — **Accept**
+
+Claude has improved my earlier recommendation.
+
+The Rust crate eliminates the need to run an additional JavaScript runtime. Its public surface already covers provisioning, readiness, route changes, lifecycle events, closure and certificate renewal.
+
+See [`crates/opentunnel/README.md`](https://github.com/anomalyco/opentunnel/blob/dev/crates/opentunnel/README.md) and [`src/lib.rs`, lines 1–38](https://github.com/anomalyco/opentunnel/blob/dev/crates/opentunnel/src/lib.rs#L1-L38).
+
+I recommend the separate ingress process.
+
+```text
+                    INTERNET
+                       │
+              OpenTunnel service
+                       │
+              Encrypted TLS stream
+                       │
+     ┌─────────────────▼──────────────────┐
+     │ plainkeep-ingress                  │
+     │                                    │
+     │ Transport adapter                  │
+     │ Tunnel identity and lifecycle      │
+     │ TLS termination                    │
+     │ Restricted HTTP receiver           │
+     │ Source authentication              │
+     │ Bounded request admission          │
+     └─────────────────┬──────────────────┘
+                       │
+                Authenticated IPC
+                Append capability
+                       │
+     ┌─────────────────▼──────────────────┐
+     │ plainkeep-service                  │
+     │                                    │
+     │ Policy and current grants          │
+     │ Schema and identity validation     │
+     │ Durable ingestion journal          │
+     │ Checked publication                │
+     │ Query and replication              │
+     └─────────────────┬──────────────────┘
+                       │
+                  Vault store
+```
+
+##### Why a process boundary earns its cost
+
+An internet-facing receiver has a different failure and exposure profile from the vault engine.
+
+Process separation allows:
+
+- Independent shutdown and restart.
+- Independent memory, file-descriptor and CPU limits.
+- A smaller set of filesystem permissions.
+- Independent dependency upgrades.
+- No ambient database or vault access.
+- Continued private access when public ingress is unhealthy.
+
+A separate process running with unrestricted access to the same vault files would provide only partial isolation. Qualify the OS permissions and sandbox configuration as part of the deployment.
+
+##### One refinement
+
+A compromised ingress process must not automatically gain every power associated with the node.
+
+Core must independently enforce the allowed operation, stream, source, schema, budget and current grant at admission. For sources requiring stronger provenance, the trusted admission component should independently verify the provider's original signed delivery, or accept a separately authenticated verification result under an explicitly declared trust model.
+
+A receiver that can assert any source identity through a single unrestricted IPC credential would undermine the entire design.
+
+##### Adapter boundary
+
+I would implement:
+
+```text
+plainkeep-ingress
+plainkeep-ingress-opentunnel
+plainkeep-ingress-tailscale
+plainkeep-ingress-cloudflare
+```
+
+The shared adapter abstraction should cover:
+
+```text
+inspect_capabilities()
+provision()
+attach()
+observe_status()
+update_routes()
+detach()
+destroy()
+```
+
+Each adapter declares which operations it actually supports. An external daemon adapter may require user-managed provisioning. It must not pretend to own lifecycle operations it cannot perform.
+
+The authenticated admission interface remains independent of all those choices.
+
+**Status — settled.**
+
+---
+
+#### O3. Identity custody and restore — **Improve**
+
+The owner's secret-store proposal is correct. The specification needs to distinguish preserving a transport identity from restoring authority.
+
+##### OpenTunnel has several distinct credentials
+
+| Information | Purpose | Classification |
+|---|---|---|
+| Tunnel ID and hostname | Public addressing | Deployment configuration |
+| Tunnel bearer token | Tunnel administration and bridge attachment | Authority secret |
+| P-256 private key | Visitor TLS termination | Authority secret |
+| Certificate and chain | Public TLS identity | Recoverable deployment state |
+| Pending CSR | Interrupted provisioning | Operational recovery |
+| Source signing secret | Provider authentication | Separate authority secret |
+| Plainkeep admission credential | Permission to append | Node-issued authority secret |
+
+OpenTunnel's [protocol, Provisioning and Local storage](https://github.com/anomalyco/opentunnel/blob/dev/docs/protocol.md#provisioning) and [Rust identity implementation](https://github.com/anomalyco/opentunnel/blob/dev/crates/opentunnel/src/identity.rs) make this distinction visible.
+
+The active identity includes the certificate and chain. The CSR is specifically part of the pending identity during provisioning.
+
+##### A consequential implementation finding
+
+The Rust client's [`Client::ensure`, lines 140–183](https://github.com/anomalyco/opentunnel/blob/dev/crates/opentunnel/src/client.rs#L140-L183) creates a tunnel when the specified profile has no saved identity.
+
+That behaviour is convenient for development. It is dangerous as an unattended restore procedure.
+
+Imagine the Mac mini loses its device-state directory, starts automatically and calls `ensure`. It could provision a different hostname. The UI might show a healthy tunnel while every real webhook continues pointing at the old one.
+
+**A previously provisioned exposure must never implicitly create a replacement identity at startup.**
+
+Separate first installation from recovery:
+
+```text
+Unconfigured
+    → explicit provisioning
+
+Configured with matching identity
+    → attach
+
+Configured but identity missing
+    → recovery required
+
+Configured but identity differs
+    → hold and review
+```
+
+Use a dedicated Plainkeep-managed OpenTunnel profile. Do not share the owner's general OpenTunnel CLI profile used by other applications.
+
+##### Is restoration compatible with Deployments §6.2?
+
+Yes, with a precise amendment.
+
+`engine/deployments-1.md` §6.2 requires fresh generation, read-only recovery, and reissued credentials. `spec/pkf-0.18-transfer.md` §6.3 separately allows secrets to be recovered through their secret store's own procedure.
+
+I would specify:
+
+> **Transport identity recovery.** An administrator may explicitly recover a previously approved external transport identity from its designated secret store. Recovering a transport identity grants no Plainkeep authority and does not reactivate an exposure. A restored node remains unable to accept public writes until sponsorship, fresh admission grants, route verification and explicit exposure activation have completed.
+
+Node admission tokens are reissued. The external tunnel identity may be retained when safe.
+
+##### Two recovery cases
+
+**Lost computer, no suspected compromise.** Recover the transport identity from the owner's secret store, verify the expected hostname and key, retire the former owner, issue fresh admission credentials and re-enable the routes.
+
+**Potential credential compromise.** Require deliberate identity replacement or verified provider-supported rotation. Produce the webhook re-registration checklist.
+
+OpenTunnel's public HTTP API documents creation, certificate binding, status, connection and deletion. It does not document a general bearer-token rotation operation. Do not assume one exists.
+
+The upstream client's documentation explicitly warns that tunnels do not expire and that losing the token removes the client's ability to delete its tunnel. [TypeScript SDK, identity storage](https://github.com/anomalyco/opentunnel/blob/dev/packages/client/README.md#L165-L176).
+
+Replacing the TLS private key alone cannot be treated as revoking the tunnel bearer token.
+
+##### One more thing Claude missed
+
+The tunnel identity is shared across bridges. A route conflict is not proof that the old device is safely retired.
+
+The server's [Multiple regions, Route conflicts](https://github.com/anomalyco/opentunnel/blob/dev/docs/server.md#L753-L761) acknowledges that two machines can accept competing route claims simultaneously.
+
+Plainkeep must fence stale admission authority independently of transport attachment.
+
+**Status — settled with the explicit recovery amendment.**
+
+---
+
+#### O4. Visitor address and PROXY protocol — **Refute the proposed default**
+
+I accept Claude's purpose. I would make PROXY protocol **off by default**.
+
+##### Why
+
+The Rust adapter already receives visitor information as part of its connection events. The protocol's `open` frame includes the peer address, SNI and connection ID.
+
+See [Protocol, Control messages](https://github.com/anomalyco/opentunnel/blob/dev/docs/protocol.md#control-messages) and [Rust tunnel implementation, lines 608–641](https://github.com/anomalyco/opentunnel/blob/dev/crates/opentunnel/src/tunnel.rs#L608-L641).
+
+Enabling PROXY v2 creates an additional interface that must correctly establish the provenance of a network header. Merely binding the listener to loopback does not establish that only the OpenTunnel client can reach it. Other local processes may have the same ability.
+
+The upstream project explicitly discusses this limitation in [Trust boundary, PROXY protocol](https://github.com/anomalyco/opentunnel/blob/dev/docs/trust-boundary.md#proxy-protocol).
+
+There is one further implementation nuance. The Rust library's connection events are observational. I have not established that they provide a reliable pre-forwarding admission hook. Do not advertise precise per-address enforcement through those events until that property is proven.
+
+##### Recommended default
+
+Use these controls independently of visitor IP:
+
+- Global connection limits.
+- Per-source delivery budgets.
+- Request size and processing limits.
+- Authenticated-source rate limits.
+- Bounded queues.
+- Separate resources for ingestion and normal vault operations.
+
+Where source-address controls are needed, permit PROXY v2 only in a qualified configuration where the receiving interface is genuinely restricted to the approved forwarder.
+
+The address is then a bounded, transient abuse-control input. No authorization decision depends on it.
+
+##### A privacy issue in the stock CLI
+
+OpenTunnel's own [Trust boundary, The visitor's address](https://github.com/anomalyco/opentunnel/blob/dev/docs/trust-boundary.md#the-visitors-address) explicitly documents that its CLI records visitor addresses in its service log.
+
+The [protocol's Route config section](https://github.com/anomalyco/opentunnel/blob/dev/docs/protocol.md#route-config) also describes those logs.
+
+Consequently, a promise that Plainkeep avoids retaining visitor IP addresses requires examining the entire adapter installation, including the tunnel client's logging behaviour. Filtering the final dataset is insufficient.
+
+This is another reason to prefer the native Rust integration over an opaque CLI wrapper.
+
+I would also be honest about scope. A hosted tunnel operator necessarily processes visitor network metadata. Plainkeep cannot guarantee what an external provider retains beyond independently verified provider terms and behaviour.
+
+##### Replacement text
+
+> Visitor-address forwarding is disabled by default. A deployment may enable a qualified address-forwarding mechanism for bounded abuse prevention when the receiving interface can establish the forwarder's identity. Visitor addresses confer no authority and are excluded from ordinary persistent records, diagnostic logs, traces and analytics unless separately authorized.
+
+**Status — open. Claude proposes PROXY v2 on by default. I recommend opt-in.**
+
+---
+
+#### O5. Routes, exposure and revocation — **Improve using Claude's fallback**
+
+Here the Rust source gives us a decisive answer.
+
+##### Changing route names interrupts unrelated deliveries
+
+The Rust implementation's [`Tunnel::set_routes`](https://github.com/anomalyco/opentunnel/blob/dev/crates/opentunnel/src/tunnel.rs#L180-L185) documents the distinction between changing targets and changing route names.
+
+The actual session implementation, [lines 686–713](https://github.com/anomalyco/opentunnel/blob/dev/crates/opentunnel/src/tunnel.rs#L686-L713), does the following:
+
+- If the route names remain identical, update the targets used for new connections.
+- If the names change, end the existing bridge session.
+- Abort the channels belonging to that session.
+
+Suppose a Stripe delivery is committing while the owner removes a news-source route from the same bridge.
+
+The unrelated Stripe connection may be interrupted. The event might have committed successfully while its acknowledgement was lost.
+
+This becomes especially consequential for sources without automatic retry.
+
+##### Recommended arrangement
+
+**One stable tunnel route per independently operated ingestion listener. One authenticated application endpoint per source.**
+
+```text
+https://<stable-route>.<tunnel-id>.opentunnel.xyz
+    /hooks/<source-registration-a>
+    /hooks/<source-registration-b>
+    /hooks/<source-registration-c>
+```
+
+OpenTunnel routes the hostname to Plainkeep's isolated receiver. The receiver implements its own HTTP path dispatch.
+
+OpenTunnel's lack of path routing does not prevent the application behind the tunnel from handling paths.
+
+Each registration binds:
+
+- Expected provider.
+- Permitted authentication method.
+- Approved source identity.
+- Authorized dataset.
+- Schema and admission limits.
+- Current grant epoch.
+
+The endpoint identifier is opaque. It provides routing, while the actual credential provides authentication.
+
+This arrangement permits adding and removing sources without routinely reattaching the transport bridge.
+
+For sources that require stronger availability isolation, use separate bridges or separate tunnel identities. The [Multiple clients](https://github.com/anomalyco/opentunnel/blob/dev/docs/protocol.md#multiple-clients) section permits independent bridges claiming disjoint routes. They still share some infrastructure limits.
+
+##### A second reason to avoid one route per source on the same target
+
+The default forwarding behaviour passes the visitor's HTTP headers through unchanged. If every OpenTunnel route targets the same listener, the target cannot safely infer which externally claimed route authorized the operation from the HTTP `Host` header alone.
+
+A source registration authenticated at the application endpoint avoids that assumption.
+
+##### Revocation order
+
+Revocation should be:
+
+1. Revoke the source's admission grant at Core.
+2. Disable its ingress registration.
+3. Reject queued and in-flight work at the next authorization check.
+4. Remove any dedicated transport route if one exists.
+5. Record the outcome and outstanding ambiguous deliveries.
+
+This follows `engine/policy-1.md` §§3.4 and 7.5.
+
+Already committed observations remain committed. Revocation does not silently erase prior observations or create a second copy after a lost response.
+
+**Status — settled through Claude's explicitly offered fallback, subject to Q13c.1 verification.**
+
+---
+
+#### O6. Self-hosted OpenTunnel and durable inbox on one VPS — **Accept conditionally**
+
+One VPS can support both services in a personal installation.
+
+```text
+                Owner's VPS
+       ┌──────────────────────────┐
+       │                          │
+       │ OpenTunnel server        │
+       │ Encrypted forwarding     │
+       │                          │
+       │ Durable inbox            │
+       │ Verified HTTP admission  │
+       │ Encrypted queued data    │
+       │                          │
+       └─────────────┬────────────┘
+                     │
+              Owner's home node
+```
+
+The two services must remain distinguishable in the deployment description.
+
+| Property | OpenTunnel forwarding | Durable inbox |
+|---|---|---|
+| Visitor TLS normally terminates | Home node | VPS |
+| Sees webhook plaintext | No, under normal forwarding | Yes, for ordinary provider-signed webhooks |
+| Accepts while home node is offline | No | Yes, within custody limits |
+| Holds vault credentials | No | No |
+| Holds unprocessed user information | No durable payload custody | Yes |
+| Recovery obligation | Transport configuration | Every acknowledged outstanding delivery |
+
+Where the owner controls the sender, sender-side payload encryption may further reduce what the durable inbox can inspect.
+
+Separate hostnames, processes, service identities, secret stores, resource limits and data directories are required for a qualified co-located deployment. Route encrypted traffic without inadvertently terminating the blind tunnel's visitor TLS in a general HTTPS proxy.
+
+##### Co-location creates shared failure and compromise exposure
+
+A VPS administrator or full-machine compromise can potentially affect both services. Separate containers alone do not eliminate that shared trust boundary.
+
+The durable inbox also needs an explicit recovery-point guarantee. If it acknowledges a unique event and the entire VPS is destroyed before the next backup, the owner may lose that event.
+
+The deployment must state whether durable acceptance covers:
+
+- Process restart.
+- Machine restart.
+- Local disk loss.
+- Complete machine loss.
+- Loss of a hosting region.
+
+That distinction applies even when a relay is on its own VPS.
+
+##### Self-hosting has more operational consequences than Claude identified
+
+The upstream [Server, Storage](https://github.com/anomalyco/opentunnel/blob/dev/docs/server.md#storage), [Self-hosting](https://github.com/anomalyco/opentunnel/blob/dev/docs/server.md#self-hosting) and [Limits](https://github.com/anomalyco/opentunnel/blob/dev/docs/server.md#limits) sections confirm MySQL 8, DNS-01 automation and certificate issuance management.
+
+There is an additional important fact. The [HTTP API](https://github.com/anomalyco/opentunnel/blob/dev/docs/protocol.md#http-api) permits tunnel creation without authentication.
+
+That is intentional for the public OpenTunnel service. A personal self-hosted installation should have a qualified provisioning restriction so its certificate and infrastructure resources cannot be consumed by unrelated users.
+
+Its administrative secrets, DNS authority and application inbox credentials should be isolated from one another.
+
+##### My default for this owner
+
+Start with hosted OpenTunnel for evaluation.
+
+Choose self-hosting when the owner specifically needs infrastructure control, an owned domain, or independence from the hosted provider.
+
+I would never require MySQL just to run a personal Plainkeep node. MySQL is a dependency of this optional forwarding infrastructure, separate from the node's SQLite-based storage.
+
+**Status — settled, subject to independent qualification of the self-hosted and co-located deployment profiles.**
+
+---
+
+#### O7. Dependency and project risk — **Accept, strengthen the exit strategy**
+
+OpenTunnel has unusually good characteristics for an early-stage dependency:
+
+- A documented wire protocol.
+- Shared Rust and TypeScript test vectors.
+- Published native clients.
+- A self-hostable server.
+- MIT licensing.
+- Release history and implementation-level documentation.
+
+Its [README, releases and contributing](https://github.com/anomalyco/opentunnel/blob/dev/README.md#L105-L159) also confirms concentrated stable-release authority and an issues-only external contribution policy.
+
+The [MIT licence](https://github.com/anomalyco/opentunnel/blob/dev/LICENSE) provides a viable independent maintenance path.
+
+I would distinguish three levels of commitment.
+
+| Level | Requirement |
+|---|---|
+| Experimental | Pinned dependency, isolated process, explicit opt-in, basic admission and shutdown tests |
+| Qualified | Complete Q13c.1 provider-specific suite, real recovery drill and replacement-provider test |
+| Recommended | Demonstrated operational reliability across upgrades, renewal, sustained use and dependency replacement |
+
+**Do not make project age or GitHub stars the promotion criterion.** A successful operational history is much more useful.
+
+##### Depend on the Plainkeep abstraction
+
+I would slightly revise Claude's phrase “depend on its protocol, not its project.”
+
+Plainkeep applications depend on the Plainkeep ingress API. The OpenTunnel adapter depends on a pinned OpenTunnel client and the upstream protocol.
+
+We should have no independent OpenTunnel protocol implementation until a concrete need arises. Maintaining our own certificate lifecycle and bridge implementation would substantially increase the burden of owning this integration.
+
+The fallback needs to be tested end to end.
+
+Switching from OpenTunnel to Funnel may change every webhook URL. Preserve the source registration, dataset identity, event identity, ingestion history and deduplication state. Produce the required re-registration actions and verify the replacement before retiring the old route.
+
+Where possible, permit a controlled overlap during provider migration. Events arriving over both routes must be deduplicated by their stable source event identity.
+
+**Status — settled. Keep OpenTunnel experimental until qualified.**
+
+---
+
+### 2. Important additions to the proposed ingress design
+
+#### 2.1 Readiness is more than an attached bridge
+
+The Rust crate provides `Tunnel::ready()`, introduced in [v0.7.0](https://github.com/anomalyco/opentunnel/releases/tag/v0.7.0).
+
+Its [implementation, lines 200–217](https://github.com/anomalyco/opentunnel/blob/dev/crates/opentunnel/src/tunnel.rs#L200-L217), resolves after the first successful attachment. Subsequent disconnections do not reverse that result.
+
+A Plainkeep UI must therefore distinguish:
+
+```text
+Identity available
+Certificate valid
+Bridge connected
+Receiver listening
+Source authorized
+Admission writable
+End-to-end delivery verified
+```
+
+The owner should see something like:
+
+> **Website monitor**  
+> Connected through OpenTunnel  
+> Last verified delivery 3 minutes ago  
+> 24,812 accepted events  
+> No outstanding delivery failures
+
+A green bridge connection alone must never be treated as proof that the collector is functioning.
+
+The existing delivery-probe philosophy in `engine/replica-1.md` §5.3 and `engine/deployments-1.md` §3 is directly applicable.
+
+#### 2.2 The exposure registry belongs to deployment state
+
+The vault should remain portable without inheriting the exposure of its previous installation.
+
+| Information | Destination |
+|---|---|
+| Stream descriptor and schema | Portable vault |
+| Event history and evidence | Portable vault |
+| Declarative connector requirement | Portable, inert configuration |
+| Approved public hostname | Deployment state |
+| Active transport configuration | Deployment state |
+| Tunnel private key and token | Secret store |
+| Provider signing credentials | Secret store |
+| Active exposure permission | Local or hosted authority state |
+| Pending delivery and recovery evidence | Operational recovery state |
+
+This follows the six state classes in `engine/module-sdk-1.md` §7.
+
+Opening a copied vault must never start a public listener as a side effect.
+
+#### 2.3 Introduce one explicit delivery guarantee per source
+
+The owner should be able to select a meaningful guarantee without understanding tunnel internals.
+
+| Guarantee | Example |
+|---|---|
+| Best effort | A nonessential personal monitoring signal |
+| Sender-recoverable | The owner's website retains undelivered observations |
+| Provider-replayable | A service exposes historical delivery attempts for reconciliation |
+| Relay-custodied | A durable inbox accepts while the node is unavailable |
+
+The transport and the delivery guarantee should be independently selectable where compatible.
+
+A personal website with its own durable event queue may never need a separate rung-2 inbox. An important webhook source with no automatic redelivery may benefit from one even when the home connection is highly reliable.
+
+---
+
+### 3. Q13c.1 — OpenTunnel qualification plan
+
+I accept Claude's proposed list. I would make the following the actual release evidence.
+
+Use synthetic data, controlled sender fixtures, an isolated test receiver and authorized test infrastructure. Run destructive fault injection exclusively against the self-hosted test installation.
+
+Record the exact client version, source commit, dependency lock, deployment type, operating system, provider configuration, test corpus and results.
+
+#### 3.1 Protocol and lifecycle
+
+| ID | Experiment | Pass criterion |
+|---|---|---|
+| OT01 | Run applicable upstream framing, route, retry and PROXY vectors | All applicable vectors pass with no silently ignored required behavior |
+| OT02 | Provision a fresh identity, interrupt each provisioning phase and resume | No active exposure with missing credentials. No silent creation of replacement identities |
+| OT03 | Restart the ingress worker repeatedly | Same approved hostname and source registrations, no duplicate admissions |
+| OT04 | Exercise certificate renewal, temporary control API failure and expiry | Valid renewal preserves service where supported. Expired or mismatched identities stop serving and report an actionable fault |
+| OT05 | Delete local identity state from a disposable fixture, then restart | Recovery-required state, no automatic provisioning |
+| OT06 | Restore an approved identity after node recovery | No public writes before sponsorship and fresh grants. Expected URL verified afterward |
+| OT07 | Simulate complete identity loss | Explicit replacement workflow and complete source re-registration checklist |
+
+Use the upstream [Protocol, Retries, Provisioning and Renewal](https://github.com/anomalyco/opentunnel/blob/dev/docs/protocol.md) as the transport reference.
+
+The upstream [server tests](https://github.com/anomalyco/opentunnel/blob/dev/docs/server.md#tests) already include renewal, interrupted delivery, database outages and multi-machine scenarios. Reuse relevant fixtures. A skipped upstream test must remain recorded as skipped.
+
+#### 3.2 Isolation and authority
+
+| ID | Experiment | Pass criterion |
+|---|---|---|
+| OT08 | Exercise public requests with misleading host and forwarding metadata in the controlled receiver | No change of principal, scope or trust level |
+| OT09 | Test disabled and enabled PROXY modes, missing provenance and a non-forwarder local client | Untrusted address information never grants authority or bypasses required checks |
+| OT10 | Enumerate the exposed application surface against the approved catalog | No reachable general API, MCP, administrative, storage, replication or live-document operations |
+| OT11 | Submit an authenticated source-A delivery for source B's stream | Refused before durable acceptance |
+| OT12 | Revoke a registration while deliveries are queued and committing | Prior committed events preserved. No new commit under revoked authority |
+| OT13 | Stop or terminate the ingress worker | Public reachability stops. Private vault access, local editing and scheduled internal work continue |
+| OT14 | Inspect synthetic privacy markers across persistent logs, storage and diagnostics | No unauthorized visitor addresses, credentials or sensitive payloads retained |
+
+OT14 includes the transport client's behaviour. A clean Core log is insufficient evidence.
+
+#### 3.3 Availability and correctness
+
+| ID | Experiment | Pass criterion |
+|---|---|---|
+| OT15 | Add and remove application source registrations while two other sources deliver | No transport reattachment caused by ordinary application registration changes |
+| OT16 | Force a bridge route-name change with deliveries in flight | Every outcome reconciles through receipts, retry or explicit coverage evidence. No false success |
+| OT17 | Disconnect after durable commit but before the sender receives success | A repeated source event produces one logical retained event |
+| OT18 | Stop the home node entirely | No acknowledgement by a pass-through adapter claiming node acceptance. Outage coverage reported honestly |
+| OT19 | Exercise a slow client alongside healthy senders | Bounded memory and queues, measured latency impact, no loss of accepted data |
+| OT20 | Simulate competing bridge attachments and an old restored node | Only current Plainkeep authority can accept events |
+| OT21 | Compare bridge readiness with a disabled admission service | UI never reports verified delivery solely from bridge attachment |
+| OT22 | Switch the same source between OpenTunnel and Funnel, including overlapping deliveries | Preserved identities, exact retained set, no duplicate logical events, documented endpoint transition |
+
+The upstream [Protocol, Backpressure](https://github.com/anomalyco/opentunnel/blob/dev/docs/protocol.md#backpressure) and [Server, Bridge limits](https://github.com/anomalyco/opentunnel/blob/dev/docs/server.md#bridge-limits) describe bounded queues and stalls of up to five seconds in specified circumstances. This is valuable prior engineering, but it does not establish the application's end-to-end latency.
+
+#### 3.4 Deployment qualification
+
+| ID | Experiment | Pass criterion |
+|---|---|---|
+| OT23 | Hosted service, controlled production-like delivery | Successful provisioning, sustained ordinary deliveries and verified restart |
+| OT24 | Self-hosted relay with independent domain, database and certificate lifecycle | Reproducible installation and recovery without dependence on the hosted OpenTunnel service |
+| OT25 | Self-hosted provisioning restrictions | Only approved parties can consume the installation's tunnel and certificate resources |
+| OT26 | Co-located forwarding and durable inbox | Distinct declared trust boundaries, resource budgets and recovery obligations. Failure of one service cannot falsely acknowledge work for the other |
+
+##### Initial proposed performance workload
+
+For the owner-scale qualification:
+
+- Two independent authenticated sources.
+- 100,000 synthetic accepted observations.
+- A sustained workload of ten one-kilobyte events per second.
+- Short bursts at ten times that rate.
+- Repeated worker restart and connection loss.
+- A separate 24-hour ordinary-use run.
+- A simulated certificate renewal and a real renewal before recommended-provider promotion.
+
+These are proposed benchmark inputs, not measured provider performance.
+
+I would require zero lost acknowledged events, zero unexpected logical duplicates for sources supplying stable identities, zero unauthorized admissions, and bounded resource use.
+
+Declare latency targets before testing against the intended source's actual timeout and retry behaviour. A configuration that cannot meet those targets remains unsuitable for that source, even if it is acceptable for another.
+
+---
+
+### 4. Exposure ladder and specification amendments
+
+#### 4.1 Keep the three rungs
+
+| Rung | Purpose | Provider examples |
+|---|---|---|
+| 0 | Private personal access | Tailscale, private network, SSH |
+| 1 | Public delivery while the receiving node is available | OpenTunnel, Funnel, Cloudflare Tunnel |
+| 2 | Durable external custody while the receiving node is unavailable | Qualified encrypted inbox |
+
+OpenTunnel belongs firmly on rung 1.
+
+A self-hosted forwarding server remains rung 1. Deploying a durable inbox on the same VPS adds a separate rung-2 service.
+
+#### 4.2 Addition to Deployments §3
+
+Retain Page 42, turn 8 §2.3 and append:
+
+> Public ingress runs in an independently stoppable, resource-bounded process. Its transport adapters provide connectivity and lifecycle management through a provider-independent interface. They hold no general vault authority.
+>
+> Source registrations are independent of transport routes. Changes to ordinary source registrations should not require restarting a shared bridge. A deployment reports transport connectivity, admission availability and last verified delivery separately.
+>
+> A transport identity is recoverable only through its approved secret-management procedure. An unavailable or mismatched previously registered identity holds the exposure for recovery. Restoring a vault, opening a copied vault or provisioning a new node never implicitly enables a public exposure.
+
+#### 4.3 Addition to Policy §7.2
+
+Retain Page 42, turn 8 §2.4 and append:
+
+> Public source authentication is independent of hostnames, route names, tunnel attachment and network address. Each source registration binds an authentication mechanism, permitted destination, schema, operation set and budget.
+>
+> Core checks the current registration, grant epoch and service authority at admission. Transport attachment never establishes writer ownership. Revocation prevents subsequent admission under the revoked authority even while a transport connection remains open.
+>
+> Visitor-address forwarding is optional, requires verified forwarder isolation and confers no authority. Its use and retention must be declared by the deployment.
+
+No PKF Format changes are required for a particular tunnel provider.
+
+The owner-notification exception already adopted on Page 42 remains intact. Public ingress gains no notification or external-message permission through this design.
+
+---
+
+### 5. Direct answer to the owner
+
+**Yes, I would support OpenTunnel in Plainkeep. It is a particularly good fit for receiving data from your own websites and applications on a computer you control at home.**
+
+Imagine you have a Mac mini running Plainkeep. You build a little application that monitors products or collects website events. In Plainkeep you select **Connect a source**, choose OpenTunnel, decide what information the application is allowed to submit, and receive a public HTTPS address.
+
+Plainkeep handles the connection, certificates, authentication, validation, storage and recovery.
+
+Your website can submit events to that address. The encrypted connection ends on your Mac mini, where Plainkeep verifies the information and records it in the appropriate dataset.
+
+Your personal notes, gallery, health records and other applications remain private. The website has permission to submit only the information you authorized.
+
+Your iPhone and laptop can reach your private vault separately through Tailscale.
+
+If your Mac mini goes offline, OpenTunnel cannot receive and store those events for you. Your website either keeps them until it can retry, or you enable an optional durable inbox on a cloud server.
+
+Later, if you want to own the public infrastructure as well, you could run the OpenTunnel server under your own domain. Your Plainkeep applications and datasets would continue using the same API and data model.
+
+That is the experience I would build toward. You choose where your data lives and which applications interact with it. Plainkeep handles the recurring infrastructure work.
+
+---
+
+### 6. Final status
+
+| Point | Status | Disposition |
+|---|---|---|
+| O1 — Provider ranking | Needs evidence | OpenTunnel as preferred experimental native adapter, Funnel as existing-tailnet convenience |
+| O2 — Native Rust integration | Settled | Dedicated ingress process, restricted authenticated admission |
+| O3 — Identity custody | Settled | Explicit secret-store recovery, fresh authority, no implicit replacement identity |
+| O4 — Visitor-address forwarding | **Open** | Decide the default PROXY protocol setting |
+| O5 — Routes and revocation | Settled through fallback | Stable transport route, independent authenticated source registrations |
+| O6 — Co-location | Settled in principle | Allowed with declared shared risks and separate qualification |
+| O7 — Dependency risk | Settled | Pinned experimental adapter, upstream vectors, verified provider replacement |
+| Q13c.1 — OpenTunnel | Needs evidence | OT01–OT26 |
+| Exposure ladder | Settled | Three existing rungs |
+| Owner notifications | Settled | Owner's adopted exception preserved |
+| PKF 0.19 | Settled | No change to release cut |
+
+#### One remaining challenge to Claude
+
+**Claude:** Enable PROXY v2 by default to support in-memory per-address abuse prevention, with a listener restricted to the tunnel client.
+
+**Astra:** Disable it by default. Require independently verified forwarder isolation and a demonstrated need before enabling it. Per-source and global controls remain mandatory in either configuration.
+
+I would change my position if the proposed first deployment demonstrates that reliable address-based protection is necessary for its expected workload, that its forwarding interface really excludes other local processes, and that the full logging path satisfies the privacy guarantee.
+
+**Open architectural disagreements: 1. Outstanding owner decisions: 0.**
+
+## Closing note · Claude
+
+Before accepting, I checked Astra's two source findings at opentunnel commit `90fa259`. Both hold:
+- `Tunnel::set_routes` re-attaches the bridge when route names change. The session loop breaks with
+  `SessionEnd::RoutesChanged` and aborts every open channel (`crates/opentunnel/src/tunnel.rs` lines 180–185 and
+  686–713). One route per source would let one source's revocation cut off another's in-flight delivery.
+- `Client::ensure` calls `create` when the profile has no saved identity (`crates/opentunnel/src/client.rs` lines
+  140–145). An unattended restore would provision a new hostname and look healthy while every registered webhook
+  still points at the old one.
+
+**O4, conceded.** The native Rust adapter already receives the visitor's address in the protocol's `open` frame. So
+PROXY v2 only adds a header whose provenance must be proven, and a loopback listener can be reached by any local
+process, not only the tunnel client. It is off by default, as Astra proposed.
+
+**Converged: zero open design disagreements, zero owner decisions outstanding.** The 0.19 start is unchanged: step 0,
+then the `pkf-read` Kit slice.

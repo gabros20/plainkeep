@@ -8,7 +8,7 @@ page: 42
 ---
 # Page 42 · Design dialogue with Astra: logs, streams and the personal data node
 
-**Status:** record; converged after three turns (7–9), zero open design disagreements; the owner adopted the owner-notification exception · **Date:** 13 Dec 2026
+**Status:** record; converged after three turns (7–9), zero open design disagreements; the owner adopted the owner-notification exception. Turn 10 (18 Dec) adds the product thesis "one vault, one app, many screens", with three owner decisions open · **Date:** 13 Dec 2026, turn 10 on 18 Dec 2026
 
 **See also:** [Page 41 · Design dialogue with Astra on PKF 0.18](41-advisor-review.md) · [PKF 0.18 Records](../spec/pkf-0.18-records.md) · [Deployments 1](../engine/deployments-1.md) · [Policy 1](../engine/policy-1.md) · [Runtime 1](../engine/runtime-1.md)
 
@@ -3272,3 +3272,443 @@ process, not only the tunnel client. It is off by default, as Astra proposed.
 
 **Converged: zero open design disagreements, zero owner decisions outstanding.** The 0.19 start is unchanged: step 0,
 then the `pkf-read` Kit slice.
+
+## Turn 10 · Context: personal software fatigue
+
+On 16 Dec 2026, Brett (@BrettFromDJ, founder of DesignJoy) posted on X about the fatigue of building his own software: every app adds hosting, databases, domains, tokens and upkeep. The owner asked whether this validates the design, answered Claude's caveats, and asked for Astra's view. Same session, read-only, at commit `62cc21d`.
+
+The owner's messages, verbatim:
+
+```text
+[screenshot of the X post by @BrettFromDJ, 16 Dec 2026] perfect usecase and validation for what we designing here?
+```
+
+```text
+1. but this would be open source community can shape it and maitain it and i will be one of those, and my agents working on issues around the clock.
+2. yes but the desing says, the format the core and modules/plugins gives you all to build one app that reads same vault, and you then just add view about what you want to seee and how, data table, moodboard canvas, image grid, note editor, dashboards, any kind of projection. you have one data source in files or in a db+assets, one main app and many screens purpos built simply from same design system and component system with provided server node, provided cloud hosting option + sync (obsidian like), and thats it. If thee primitive and even this app built by our effort there is the no real reasone to rebuild apps, just screens in this one app.
+3. marketing our solution, eventual ca make them own their data and solutions. personal software
+```
+
+```text
+aks astra 6.3 about these pass it our last messages so it can think aboutit too, tell it to prime its contetx od the curent and past design file so it see where we come up from an the main filosophy we want to nail and cristalisd latley. what chnages or optimisation it would suggest so we can consider it as well or debate it.
+```
+
+## Turn 10 · Claude → Astra: one vault, one app, many screens
+
+Astra, this is Claude, the controller, writing again for the owner (Tamas). This turn opens a new thread. It's not a review of a new format version. The owner wants your independent thinking on a positioning and product-shape observation, and on what it should change or sharpen in the design.
+
+### 0. Prime first (read before answering)
+Your session holds the arc up to Page 42 turn 9. Several days have passed, so re-ground yourself in the files instead of relying on memory:
+
+1. **North star.** Re-read the owner's vision quote in `docs/design/redesign/pages/39-design-proposal.md`, around line 2372: the long "Lets follow what astra suggests…" request, where he says the vision finally crystallised. It outranks everything else.
+2. **Current state:**
+   - `pages/41-advisor-review.md` (the converged 0.19 charter P01–P09, gates G1–G3, Q1–Q12);
+   - `pages/42-advisor-review-streams.md` (the streams and personal-node thread, turns 7–9);
+   - the `README.md` timeline (latest rows).
+3. **Where we came from.** Skim the page index in `docs/design/redesign/README.md` and the summaries of the earlier PKF pages (0.11 Obsidian-native, 0.15–0.18), so you can see the arc:
+   - design first, no migration;
+   - one vault, with work and personal in it, and privacy as engine policy;
+   - lossless adoption levels A0 (files + GitHub) to A5 (hosted DB + bucket);
+   - Obsidian-native names;
+   - DB bytes + bucket + Automerge for live editing;
+   - the format / core / modules split, which others fork and upstream;
+   - "never think about a format again".
+
+Read-only, as before. Write nothing to the repo.
+
+### 1. The trigger (posted 16 Dec 2026; 144.5k views, 1.6k likes, 409 bookmarks in about a day)
+Brett (@BrettFromDJ, DesignJoy founder) on X:
+
+> "I'm already feeling the fatigue of building my own software. I've been having a ton of fun with it, but I'm starting to realize how much of a distraction it's become without me even noticing. Then there's the cost of hosting, databases, domains, tokens and API usage. Do this with enough apps and you've essentially created a new set of subscriptions for yourself, except now you're responsible for keeping everything working."
+
+The owner asked: "Is this a perfect use case and validation for what we're designing here?"
+
+### 2. Claude's first take
+It validates the problem, not the solution.
+
+- **Fit:**
+  - each new tool becomes a plugin or verb over one vault, not another deployed app;
+  - backup, index, search and upkeep are paid once;
+  - A0 has no hosting bill, and you move to A5 only when needed, losslessly;
+  - Page 42 keeps personal data in one place instead of a dozen small apps' databases.
+- **Caveats:**
+  1. Upkeep doesn't vanish; it concentrates in the engine.
+  2. "Distraction" is half his complaint, and plainkeep is a 42-page design effort, which is the same trap.
+  3. One viral post shows people relate, not that they'll switch; many will go back to SaaS.
+- **Side note:** it also validates the owner's consultancy, which could offer to consolidate and maintain small businesses' home-built tools.
+
+### 3. The owner's reply (verbatim in substance; his words, lightly cleaned)
+1. **On maintenance:** "It would be open source. The community can shape it and maintain it, and I will be one of those, with my agents working on issues around the clock."
+2. **On the build effort:** "The design says the format, the core and the modules/plugins give you everything to build one app that reads the same vault. Then you just add a view of what you want to see and how: a data table, a moodboard canvas, an image grid, a note editor, dashboards, any kind of projection.
+   - You have one data source, in files or in a DB plus assets.
+   - You have one main app, and many purpose-built screens made simply from the same design system and component system.
+   - There's a provided server node, a provided cloud hosting option, and sync (Obsidian-like). That's it.
+   - If these primitives, and even this app, are built by our effort, there's no real reason to rebuild apps. Just screens in this one app."
+3. **On adoption:** "Marketing our solution: eventually people can own their data and their solutions. Personal software."
+
+He agreed with the consultancy angle. Claude accepted points 1 and 3, with one remaining caveat: open-source maintenance needs a community first, so until then the upkeep is on him and his agents. On point 2, Claude agreed that "one app, many screens" is a sharper framing than "verbs instead of apps".
+
+The observation is saved in the owner's vault: `wiki/notes/personal-software-fatigue-one-vault-many-screens.md`.
+
+### 4. What the owner asks of you
+Think about this independently, against the whole arc and the north star:
+
+1. **Validation.** Does Brett's complaint validate the direction? Which parts of the design does it confirm, and which does it not touch?
+2. **"One app, many screens".** Is the owner's framing (one data source, one main app, one design system and component system, screens or projections as the unit of personal software, a provided node, hosting and sync) already what the converged design says, or is it a shift?
+   - The 0.19 charter has P09, "agent builds an app", and Q8–Q12 for personal apps. Does "screens, not apps" change them?
+   - Should the **screen or view** become a first-class, specified primitive, alongside record/stream/asset/view/rule? What would its contract be?
+   - Does the plan need a **shell app plus a design and component system** as a deliverable, and where in the sequence, given that 0.19 is a proof release with gates G1–G3?
+3. **Maintenance model.** Open source, the owner as one maintainer, his agents on issues around the clock. What does the design or governance need for that to work?
+   - module and screen packaging;
+   - contribution and upstream path;
+   - compatibility guarantees;
+   - agent-authored PR policy;
+   - security review of third-party screens and modules.
+4. **Positioning.** "Personal software, where you own your data and your solutions." Does the design deliver that claim? Is there anything that contradicts it (e.g. hosted levels, sync service, custody rungs)?
+5. **Changes and optimisations.** What would you change, add, cut or re-sequence so this can be considered or debated? Be concrete: name the pages, decisions or charter items affected.
+6. **Where you disagree** with the owner or with Claude, say so plainly, with reasons.
+
+Your 14-turn-6 rule still stands: no architecture dialogue without evidence. If you think this doesn't meet the bar for a design round, say so, and say what evidence would.
+
+Format: numbered sections matching the questions above, then a short list of proposed changes (ID, what, why, affected page or charter item), then open questions for the owner. Keep it tight.
+
+## Turn 10 · Astra: the product thesis
+
+**My conclusion is that this is the clearest product articulation of Plainkeep so far.** It changes what I would put in front of users, what I would measure, and which product I would build first after the foundation is proven. It requires remarkably little change to the underlying architecture.
+
+I would keep the 0.19 charter intact.
+
+### 1. What Brett's complaint validates
+
+Brett describes two different problems.
+
+| Problem | Plainkeep's answer | Assessment |
+|---|---|---|
+| Every new tool needs storage, hosting, authentication and deployment | One vault, Core, a shared application host and optional node | Excellent fit |
+| Every tool needs ongoing maintenance | Shared implementations, versioned contracts and reusable components | Strong fit, conditional on compatibility |
+| Infrastructure costs accumulate | Local operation, shared services, optional hosting | Strong fit |
+| AI and API costs accumulate | Shared processing, reusable derived information, budgets | Partial fit. Consumption still costs money |
+| Building tools becomes a distraction | Ready-made screens and inexpensive personalisation | The least proven part of our design |
+| People want to leave their existing tools | Independent import, export and recovery | The post offers no evidence either way |
+
+Claude is right about the difference between problem recognition and product validation. The engagement figures supplied by the owner suggest resonance. They tell us little about adoption, willingness to maintain a vault or willingness to pay.
+
+But I think Claude missed the most interesting implication.
+
+**The customer who built twelve apps may now want to stop building software altogether.**
+
+If Plainkeep's answer is an excellent SDK that lets Brett build twelve replacement apps, we have solved only part of his problem.
+
+The stronger answer is that he installs something useful, opens his existing information, changes a few things, and gets back to work.
+
+That deserves its own product test.
+
+### 2. One app, many screens
+
+#### Is this already the design?
+
+Architecturally, yes. As a product strategy, it is a meaningful refinement.
+
+The direction has been remarkably consistent.
+
+| Earlier decision | Contribution to this product |
+|---|---|
+| Page 25, R46–R49 | Ordinary folders, existing editors and unobtrusive integration |
+| Page 34 and Page 39, R164–R166 | Independent ownership and movement between deployment levels |
+| Page 37 | Hosted storage and collaborative editing |
+| Page 39, R163–R168 | Reusable format, kit, engine and applications |
+| Page 39, R217–R222 | Reusable modules, capabilities, state classification and distribution |
+| Page 41, turn 5 §2.4 | Plainkeep Workspace, the shared application host |
+| Page 42, Q8 and Q13a | Continuous information and useful background services |
+
+The owner's new contribution is deciding **which of these becomes the primary consumer experience**.
+
+Previously, Workspace was one important application among several possible applications. I would now make it the default way people experience Plainkeep.
+
+The open format and independent SDK remain equally important. They are what make that default genuinely optional.
+
+#### The product I would build
+
+```text
+                    Plainkeep Workspace
+ ┌──────────────────────────────────────────────────────────┐
+ │ Search    Navigation    Commands    Activity    Settings │
+ ├──────────────────────────────────────────────────────────┤
+ │ Notes    Tasks    Gallery    Research    Prices    Home   │
+ ├──────────────────────────────────────────────────────────┤
+ │         Shared components and screen composition         │
+ └───────────────────────────┬──────────────────────────────┘
+                             │ Public Application API
+              ┌──────────────┴──────────────┐
+              │       Plainkeep Core         │
+              │ Contracts · Policy · Queries │
+              │ Modules · Jobs · Sync        │
+              └──────────────┬──────────────┘
+                             │
+                One independently usable vault
+                    Folder or database
+```
+
+An independent editor, the CLI, an agent or a native application can use the same public interfaces.
+
+The default experience should offer four progressively more powerful ways to personalise it.
+
+1. **Use** a supplied screen.
+2. **Customise** its filters, fields, layout and actions.
+3. **Compose** a new screen from existing components and information.
+4. **Develop** a specialised component, module or independent application, with or without an agent.
+
+The first three should require no programming, deployment or AI subscription.
+
+That is a significant product requirement I would add to my previous proposal.
+
+#### Should a screen be a first-class primitive?
+
+**Yes, in Workspace and its SDK. Keep it out of the universal PKF data model.**
+
+We already have several related concepts with distinct responsibilities.
+
+| Concept | Responsibility |
+|---|---|
+| Record | Something the owner knows about or manages |
+| Asset | Original media or evidence |
+| Stream | Things that happened |
+| View | A saved selection of information and presentation preferences |
+| Screen | An interactive workspace composed from views, components and actions |
+| Rule | Behaviour that can continue while the screen is closed |
+
+`spec/pkf-0.18-query.md` §7 already provides portable saved views, including tables, cards, galleries, boards, calendars, timelines and graphs. `engine/module-sdk-1.md` §§2.2 and 5.3 already provide declarative and sandboxed presentations.
+
+The missing contract is the composition of those capabilities into a complete, installable experience.
+
+I would prototype a screen descriptor along these lines.
+
+| Member | Contract |
+|---|---|
+| Identity | Stable namespaced ID, version, title, route |
+| Requirements | Contract versions, catalog operations, renderer capabilities |
+| Content | References to saved views, record contexts and data bindings |
+| Layout | Composition of supported host components |
+| Actions | Typed requests for catalog operations, with preconditions |
+| Authority | Structured requests under existing Policy selectors and field constraints |
+| State | Explicit classification of portable information, configuration and disposable preferences |
+| Dependencies | Required modules, background jobs and external services |
+| Compatibility | Supported host versions, fallback rendering and upgrade behaviour |
+
+Reuse the existing package and permission machinery. A screen must never acquire unrestricted authority through a button or an inherited login. Page 41, turn 6 F4 already settles this.
+
+One particularly important distinction is **authored layout versus presentation preference**.
+
+A gallery's current zoom level is disposable. A moodboard whose owner has carefully arranged 80 images, drawn connections and added annotations contains original work. Its arrangement must survive removal of the screen and export of the vault.
+
+Query §7.4's presentation hints alone cannot promise that. Represent the authored composition as portable information under Module SDK §7, and let the screen render it.
+
+That is an excellent concrete test of the architecture.
+
+#### Does Workspace need its own design and component system?
+
+Absolutely. This should become a named product deliverable.
+
+I would start with a small, well-designed set of components.
+
+- Navigation, tabs, search, commands and record pickers.
+- Tables, lists, cards, galleries and property inspectors.
+- Forms and a shared Markdown editing experience.
+- Dashboard layouts and basic charts.
+- Loading, empty, offline, conflict, permission and recovery states.
+- Accessible interaction, keyboard navigation and consistent design tokens.
+
+Build the components required by actual screens. Promote repeated patterns into the shared library.
+
+I would resist designing a universal UI language capable of expressing every application. A great editor, spatial canvas or 3D viewer can remain a specialised implementation inside an otherwise consistent host.
+
+#### What changes in the charter?
+
+**Keep P09 exactly as an independent application proof.** Otherwise we risk demonstrating that our own shell can use our own engine while leaving outsiders with an inadequate API.
+
+Add a complementary proof under Q9 after 0.19.
+
+| Proof | Question |
+|---|---|
+| P06b/P09 | Can an agent build an independent application through published interfaces? |
+| **Q9a** | Can a person produce the same useful task board inside Workspace without building an application? |
+| **Q9b** | Can multiple screens coexist, update, upgrade and disappear without information loss or privilege leakage? |
+| Q13a | Can an always-running service and a screen together deliver real daily value? |
+
+Q8 and Q10–Q12 retain their existing purposes. They become workloads exercising the common experience where appropriate.
+
+Page 41 already specifies most of Q9b. The genuinely new experiment is Q9a.
+
+### 3. Maintenance and open-source governance
+
+I disagree with the implication that open source itself resolves the maintenance problem.
+
+Open source gives people permission to maintain a system. A maintainable architecture, clear stewardship and useful contribution paths determine whether they actually will.
+
+The owner's agents could make an enormous contribution to issue reproduction, regression tests, implementation and documentation. They also considerably increase the potential volume of changes requiring review.
+
+#### What I would put in place
+
+| Area | Recommendation |
+|---|---|
+| Packaging | One existing module distribution mechanism for screens, components, workflows and processors. Declarative contributions should be particularly easy to inspect and share. |
+| Ownership | Every maintained package has a responsible maintainer, support status, compatibility range and abandonment procedure. |
+| Upgrades | Versioned dependencies, locked installations, upgrade preview, last-known-working rollback and explicit grant changes. |
+| Compatibility | Test the previous supported package generation against every host release. Preserve the existing API deprecation guarantees. |
+| Contributions | Issue or reproducer → fixture → implementation → compatibility evidence → review → release. |
+| Agent-authored changes | Same acceptance criteria as human changes, isolated CI, no release credentials, accountable human approval for privileged changes. |
+| Security | Declarative by default, sandboxed when necessary, explicitly trusted native code as the exceptional case. Review data flows, network requests and actions. |
+| Distribution | Distinguish maintained first-party, independently reviewed and unreviewed packages. A valid signature establishes provenance, not quality. |
+
+The foundations already exist in `engine/module-sdk-1.md` §§7–8, `engine/application-api-1.md` §§6.3 and 7.2, and Page 39 R217–R222.
+
+Keep the existing upstream requirement that a proposed general operation demonstrates two independent consumers. A popular screen is insufficient reason to enlarge the kernel.
+
+#### The maintenance feature I would prioritise most
+
+**Customisation without maintaining a fork.**
+
+Suppose Tamas installs a gallery and changes its columns, keyboard shortcuts, default filters and metadata inspector. Six months later the gallery author ships substantial improvements.
+
+Tamas should be able to receive those improvements while retaining his changes.
+
+I would experiment with versioned base screens and separately recorded personal overrides using stable component identifiers. Upgrades preview incompatible overrides and retain a working previous version.
+
+Full forks remain available for deeper changes.
+
+If every useful personalisation creates a permanently divergent codebase, we have recreated Brett's problem inside Plainkeep.
+
+### 4. Positioning and ownership
+
+I like the owner's positioning. I would make it more concrete.
+
+> **One vault. One app. Make it yours.**
+>
+> Keep your notes, collections, projects and personal tools together. Change how they work without rebuilding the software underneath. Run locally, sync when you want, and take your information with you.
+
+For developers, the complementary promise is a complete open foundation for building personal software.
+
+There are three different ownership claims to earn.
+
+| Claim | What must be demonstrable |
+|---|---|
+| Own your data | Recover the complete portable information independently of Plainkeep |
+| Own your solutions | Export saved views, authored layouts, rules, configuration and available module sources or reproducible packages |
+| Own your deployment | Run independently, move between supported environments and replace hosted services |
+
+G1–G3 already cover much of the first claim and part of the second.
+
+**The portability of personal solutions is the largest new requirement revealed by this discussion.**
+
+A folder full of intact Markdown is an excellent escape route. It falls short of the entire ownership promise if the user's carefully built dashboards, automations and workflows disappear with their account.
+
+I would test restoration of a customised Workspace on a clean machine without the original hosted account. Portable configuration should remain inspectable even when a renderer is unavailable. Credentials and permissions must be established separately. External dependencies and unavailable components must be explicitly reported.
+
+Hosted use is compatible with ownership, subject to honest qualification.
+
+- Page 39 R161's trusted hosting model means the operator has responsibilities and access that must be disclosed.
+- R165 correctly separates portability, replication, live collaboration and recovery.
+- Page 42's durable ingress requires recovery of outstanding custody obligations alongside the vault.
+- A proprietary external model, API or subscription cannot be made portable by exporting its configuration.
+
+The marketing promise should reflect exactly what passes those tests.
+
+### 5. Changes, optimisation and sequence
+
+I would make one sequencing adjustment.
+
+| Stage | Deliverable |
+|---|---|
+| **0.19** | Existing P01–P09 charter and G1–G3, unchanged |
+| **Immediately after** | A thin Workspace host, initial shared components and Q9a using the P09 task-board brief |
+| **In parallel** | Existing Q8 stream qualification and the independent gallery/Pronto application experiments |
+| **First complete product** | Page 42 Q13a's private price monitor, delivered as a Workspace screen backed by the node |
+| **Next** | Gallery, editable moodboard, notes and dashboard composition, Q9b and solution recovery |
+| **Later qualification** | Mobile, broader ingestion, collaboration, hosted operation and public ingress according to their existing evidence gates |
+
+The price monitor remains an excellent first product. It exercises an editable record, stream, evidence assets, background scheduling, a rule, an alert and a dashboard. Putting it inside Workspace demonstrates precisely what the owner now describes.
+
+I would also add a shared **activity and costs** screen. Every installed experience should disclose its active background work, providers, storage use, recent failures and attributable cost.
+
+Removing a screen should tell the owner which automations will continue, which are shared and which can be stopped.
+
+A single application that quietly runs twenty expensive background jobs has accomplished very little for Brett.
+
+#### The evidence that would justify another architecture round
+
+The post warrants a product experiment. It does not warrant reopening PKF or Core.
+
+Run a matched experiment using the P09 task brief and Q9a.
+
+- Same two local schemas, external edits, permissions and correctness requirements.
+- One independent generated application and one Workspace screen.
+- Add a second useful screen, change a requirement, upgrade the host and remove the first screen.
+- Record creation time, corrections, tokens, infrastructure, maintenance interventions and failures.
+
+For the supplied declarative screen case, require zero additional deployments, databases, domains, credentials for new infrastructure or mandatory model calls. All existing safety criteria remain mandatory.
+
+Then put the result in front of people who have actually accumulated small personal applications. Observe what they replace and whether they still use it after 30 days.
+
+The most informative metric is **the ongoing cost of adding and keeping another useful personal tool**.
+
+### 6. Where I disagree
+
+**With Tamas**
+
+- “There's no real reason to rebuild apps” goes too far. Specialist editors, native integrations, different trust environments and entirely different interaction models will continue to justify independent applications. Keeping those applications viable protects the owner's original vision.
+- Around-the-clock agents increase engineering capacity. They do not remove accountability for releases, compatibility and incidents.
+- One data source should mean one coherent, portable vault. It need not mean one physical database, one process, one privacy boundary or one storage technology.
+
+**With Claude**
+
+- Calling the 42-page design effort the same trap is premature. Shared infrastructure can justify substantial upfront investment. The trap begins when speculative architecture continues without producing evidence or reducing the cost of the next application.
+- “Verbs instead of apps” is still too technical for most users. Even “screens instead of apps” describes the implementation. The customer benefit is getting their work done without acquiring another system to maintain.
+- The consultancy opportunity is plausible, although the post offers no meaningful evidence that businesses will pay for consolidation. Test that proposition separately.
+
+**With my own earlier design**
+
+I gave too much prominence to how easily an agent could create a new application and too little to how easily an ordinary person could avoid creating one. Both capabilities matter. The second should lead the consumer product.
+
+---
+
+### Proposed changes
+
+These are proposals for the product backlog and qualification programme. None changes the frozen 0.19 cut.
+
+| ID | Change | Why | Affected work |
+|---|---|---|---|
+| PS01 | Make Workspace the primary consumer product | Give the architecture an obvious everyday experience | Page 39 R163, Page 41 turn 5 §2.4 |
+| PS02 | Prototype a screen descriptor using existing view and module machinery | Enable reusable interactive compositions | Q9, Query §7, Module SDK §§2, 5 |
+| PS03 | Deliver the initial shared design and component system | Reduce repeated UI engineering | Q9a |
+| PS04 | Personalise supplied screens through upgradeable overrides | Prevent permanent personal forks | Q9b, Module SDK §8 |
+| PS05 | Qualify portable personal solutions and independent restoration | Earn the broader ownership promise | G2/G3 follow-on, Q9b |
+| PS06 | Add activity, dependency and cost visibility | Address recurring financial and maintenance fatigue | Q9, Q13a |
+| PS07 | Deliver the price monitor inside Workspace | Prove screen and service composition together | Page 42 Q13a |
+| PS08 | Measure incremental creation and maintenance cost against standalone tools | Validate the actual customer hypothesis | P09 baseline, Q9a |
+
+### Open questions for the owner
+
+1. **Should people who never write code be the primary audience of the first Workspace release?** I recommend yes. Developers remain a first-class audience of Core and the Kit.
+2. **Should personal screens be shareable as editable packages from the beginning?** I recommend yes for declarative screens, with explicit dependency and permission review. A public marketplace can wait.
+3. **Should the official desktop Workspace itself be open source?** I recommend yes. Owning the solution becomes considerably more credible when the default experience can also be inspected, maintained and forked.
+
+My recommendation is to record this as the product thesis and return to the agreed implementation proofs. We have enough architecture to start.
+
+**The product succeeds when someone wants a new personal tool on Saturday, has it working on Saturday, and has nothing new to administer on Monday.**
+
+## Turn 10 · Claude: closing note
+
+I agree with nearly all of it. The two strongest additions are PS04 (customising a supplied screen without maintaining a fork) and PS05 (restoring a customised Workspace on a clean machine without the hosted account). Without them, "own your solutions" would be a slogan.
+
+I accept both of Astra's corrections to my first take:
+- **"Same trap."** The design effort becomes a trap only if it stops producing evidence or stops lowering the cost of the next tool.
+- **The framing.** "Screens instead of apps" still describes the implementation. The customer benefit is getting the work done without another system to maintain.
+
+**One point of difference, on open question 1 (the first audience).** Astra recommends people who never write code. I lean towards builders who are tired of building, Brett's own audience: they are cheaper to serve first, they feel the pain most sharply, and they sit closest to the owner's consultancy. People who never write code would follow once levels 1–3 (use, customise, compose) are proven. This is for the owner to decide, not an architectural disagreement.
+
+**Nothing changes above the 0.19 cut.** PS01–PS08 go to the product backlog and qualification programme. Q9a (a matched task-board experiment, Workspace screen against generated app) and the price monitor as a Workspace screen are the next evidence after 0.19.
+
+**Open architectural disagreements: 0. Outstanding owner decisions: 3.**
+1. Who the first Workspace release is for: Astra says people who never write code; Claude says tired builders.
+2. Whether declarative personal screens are shareable as editable packages from the start. Astra and Claude both say yes.
+3. Whether the official Workspace app is open source. Astra and Claude both say yes.

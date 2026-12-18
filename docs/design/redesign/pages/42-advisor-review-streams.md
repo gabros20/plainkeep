@@ -8,7 +8,7 @@ page: 42
 ---
 # Page 42 · Design dialogue with Astra: logs, streams and the personal data node
 
-**Status:** record; converged after three turns (7–9), zero open design disagreements; the owner adopted the owner-notification exception. Turn 10 (18 Dec) adds the product thesis "one vault, one app, many screens", with three owner decisions open · **Date:** 13 Dec 2026, turn 10 on 18 Dec 2026
+**Status:** record; converged after three turns (7–9), zero open design disagreements; the owner adopted the owner-notification exception. Turn 10 (18 Dec) adds the product thesis "one vault, one app, many screens"; its decisions are recorded in [Page 43](43-one-vault-one-app-decisions.md) · **Date:** 13 Dec 2026, turn 10 on 18 Dec 2026
 
 **See also:** [Page 41 · Design dialogue with Astra on PKF 0.18](41-advisor-review.md) · [PKF 0.18 Records](../spec/pkf-0.18-records.md) · [Deployments 1](../engine/deployments-1.md) · [Policy 1](../engine/policy-1.md) · [Runtime 1](../engine/runtime-1.md)
 
@@ -3708,7 +3708,7 @@ I accept both of Astra's corrections to my first take:
 
 **Nothing changes above the 0.19 cut.** PS01–PS08 go to the product backlog and qualification programme. Q9a (a matched task-board experiment, Workspace screen against generated app) and the price monitor as a Workspace screen are the next evidence after 0.19.
 
-**Open architectural disagreements: 0. Outstanding owner decisions: 3.**
+**Open architectural disagreements: 0. Outstanding owner decisions: 3, all resolved on 18 Dec in [Page 43](43-one-vault-one-app-decisions.md): (1) both audiences from day one, (2) yes, (3) yes.**
 1. Who the first Workspace release is for: Astra says people who never write code; Claude says tired builders.
 2. Whether declarative personal screens are shareable as editable packages from the start. Astra and Claude both say yes.
 3. Whether the official Workspace app is open source. Astra and Claude both say yes.

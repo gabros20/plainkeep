@@ -11,6 +11,9 @@ date: 2026-12-13
 
 **See also:** [PKF 0.18](../spec/pkf-0.18.md) · [Core r18](../engine/core-r18.md) · [Module SDK 1](../engine/module-sdk-1.md) · [Application API 1](../engine/application-api-1.md) · [Page 39 · Decisions](../pages/39-review-response.md)
 
+> [!note] Direction since 18 Dec 2026 ([Page 43](../pages/43-one-vault-one-app-decisions.md), R243–R255)
+> Plainkeep Workspace is the primary consumer product: one vault, one app, many screens. Most of the products below are meant to reach people as **screens inside Workspace**, built from one shared component system and personalised by using, customising or composing them, without code. Each design also stays buildable as an independent application through the same public interfaces (R244).
+
 Eight end-to-end designs of applications built from PKF, Core and modules. Each is a composition: Core, a pack of
 types and contracts, a set of modules, and a host. None needs an exception in the kernel. They are design documents,
 not specifications: the normative rules live in the parts they link to, and every size, name and example here is
